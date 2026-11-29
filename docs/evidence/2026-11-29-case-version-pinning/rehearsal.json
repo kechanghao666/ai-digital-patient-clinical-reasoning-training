@@ -1,0 +1,194 @@
+{
+  "baseline_commit": "c26f04ad46c2d120f12f3866c8a39cf2857034c1",
+  "case": {
+    "case_id": "TEACH-VER-001",
+    "public_id": "CASE-T100",
+    "A_version": 1,
+    "A_rubric_ex_us_weight": 2,
+    "B_version": 2,
+    "B_rubric_ex_us_weight": 4
+  },
+  "student_a_partial_before_B": {
+    "session_id": "1ff8632f-1a5a-4fd8-aa36-acf696c1a39d",
+    "resumed_after_B": true,
+    "detail_before_seal_case": {
+      "public_id": "CASE-T100",
+      "version": 1,
+      "title": "版本演练 A（超声 2 分）",
+      "specialty": "普外科/急诊",
+      "chief_complaint": "腹痛1天",
+      "review_status": "published",
+      "patient": {
+        "age": 24,
+        "sex": "男"
+      }
+    }
+  },
+  "student_a_final": {
+    "case_version": 1,
+    "score_total": 4.0,
+    "score_max": 17.0,
+    "ex_us": {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 2.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "c7dbc51b-181b-444b-9007-8be30421c0e1"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": ""
+    }
+  },
+  "student_b_new": {
+    "case_version": 2,
+    "score_total": 5.0,
+    "score_max": 19.0,
+    "ex_us": {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 4.0,
+      "max_score": 4.0,
+      "evidence_event_ids": [
+        "ad4ba0df-884f-4be5-91ff-a726a156ab80"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": ""
+    }
+  },
+  "teacher_read_before_review": {
+    "case": {
+      "title": "版本演练 A（超声 2 分）",
+      "public_id": "CASE-T100",
+      "version": 1
+    },
+    "ex_us": {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 2.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "c7dbc51b-181b-444b-9007-8be30421c0e1"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": ""
+    }
+  },
+  "teacher_review": {
+    "revision": 1,
+    "original_ex_us_after": {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 2.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "c7dbc51b-181b-444b-9007-8be30421c0e1"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": ""
+    },
+    "reviewed_ex_us": {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": false,
+      "score": 1.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "c7dbc51b-181b-444b-9007-8be30421c0e1"
+      ],
+      "reason": "合成演练：仅示例裁定超声项，其余项按 0 分记录",
+      "improvement": "请结合教师裁定说明复盘本项训练。"
+    }
+  },
+  "export": {
+    "case_versions": [
+      1,
+      2
+    ],
+    "record_a_check_items": [
+      {
+        "stage": "检查选择",
+        "score": 2.0,
+        "max": 2.0,
+        "hit": true
+      },
+      {
+        "stage": "检查选择",
+        "score": 0.0,
+        "max": 1.0,
+        "hit": false
+      },
+      {
+        "stage": "检查选择",
+        "score": 0.0,
+        "max": 1.0,
+        "hit": false
+      },
+      {
+        "stage": "检查选择",
+        "score": 1.0,
+        "max": 1.0,
+        "hit": true
+      }
+    ],
+    "record_b_check_items": [
+      {
+        "stage": "检查选择",
+        "score": 4.0,
+        "max": 4.0,
+        "hit": true
+      },
+      {
+        "stage": "检查选择",
+        "score": 0.0,
+        "max": 1.0,
+        "hit": false
+      },
+      {
+        "stage": "检查选择",
+        "score": 0.0,
+        "max": 1.0,
+        "hit": false
+      },
+      {
+        "stage": "检查选择",
+        "score": 1.0,
+        "max": 1.0,
+        "hit": true
+      }
+    ]
+  },
+  "dashboard": {
+    "a_case_version": 1,
+    "b_case_version": 2,
+    "a_score_ratio": 0.2353,
+    "b_score_ratio": 0.2632
+  },
+  "student_sessions": {
+    "a": [
+      [
+        "1ff8632f-1a5a-4fd8-aa36-acf696c1a39d",
+        1,
+        true
+      ]
+    ],
+    "b": [
+      [
+        "7ea95eeb-90e4-4a7f-a8e9-138cc44136df",
+        2,
+        true
+      ]
+    ]
+  },
+  "checks": {
+    "resume_same_session_and_A_v1": true,
+    "new_B_session_v2": true,
+    "A_ex_us_2": true,
+    "B_ex_us_4": true,
+    "review_keeps_original": true
+  }
+}
