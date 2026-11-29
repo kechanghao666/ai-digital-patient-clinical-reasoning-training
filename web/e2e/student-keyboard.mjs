@@ -245,16 +245,25 @@ try {
   check("问诊失败保留草稿", (await askInput.inputValue()) === questions[0], await askInput.inputValue());
   check("问诊失败尚未新增问答", (await page.locator(".turn.doctor").count()) === 0);
   await page.unroute(`**/api/sessions/${sessionId}/ask`);
+  const postPath = `/api/sessions/${sessionId}/ask`;
+  const detailPath = `/api/sessions/${sessionId}`;
+  const retryPost = page.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === postPath);
+  const retryRefresh = page.waitForResponse((response) => response.request().method() === "GET" && new URL(response.url()).pathname === detailPath);
   await page.keyboard.press("Enter");
+  await retryPost;
+  await retryRefresh;
   await page.locator(".turn.patient .text").first().waitFor();
-  await waitAskIdle();
   await settle();
   check("键盘原样重试得到唯一回答", (await page.locator(".turn.doctor").count()) === 1 && (await page.locator(".turn.patient .text").count()) === 1);
   for (let index = 1; index < questions.length; index++) {
     await waitAskIdle();
     await tabTo(askInput, { max: 30, label: "问诊内容" });
     await page.keyboard.insertText(questions[index]);
+    const questionPost = page.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === postPath);
+    const questionRefresh = page.waitForResponse((response) => response.request().method() === "GET" && new URL(response.url()).pathname === detailPath);
     await page.keyboard.press("Enter");
+    await questionPost;
+    await questionRefresh;
     await page.waitForFunction((count) => document.querySelectorAll(".turn.patient .text").length >= count, index + 1);
   }
   const answers = await page.locator(".turn.patient .text").allInnerTexts();
