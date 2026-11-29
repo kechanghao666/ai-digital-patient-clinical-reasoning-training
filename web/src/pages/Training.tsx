@@ -236,7 +236,10 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   isActive: (askedSession: string) => boolean; onSavedAsk: (askedSession: string, event: TrainingEvent) => boolean;
 }) {
   const { state, options, history_coverage: coverage } = data;
-  const [question, setQuestion] = useState("");
+  const draftKey = `clinic.askDraft:${sessionId}`;
+  const [question, setQuestion] = useState(() => {
+    try { return sessionStorage.getItem(draftKey) || ""; } catch { return ""; }
+  });
   const [askError, setAskError] = useState<{ reason: string; unconfirmed: boolean } | null>(null);
   const [refreshFailed, setRefreshFailed] = useState(false);
   const [minutes, setMinutes] = useState(5);
@@ -244,6 +247,12 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   const [latency, setLatency] = useState<number | null>(null);
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [state.events.length, busy]);
+  useEffect(() => {
+    try {
+      if (sealed || !question) sessionStorage.removeItem(draftKey);
+      else sessionStorage.setItem(draftKey, question);
+    } catch { /* storage may be unavailable in restricted contexts */ }
+  }, [draftKey, question, sealed]);
   const ordered = state.events.filter((e) => e.action === "order_exam");
   const ask = () => {
     const q = question.trim();
