@@ -1,0 +1,32 @@
+{
+  "mode": "simulator",
+  "auth": "local",
+  "public_case": "CASE-003",
+  "real_model_calls": 0,
+  "isolated_data": true,
+  "temporary_data_removed": true,
+  "code_sha": "c6121620de8a66041ee0295a8ed8e118f4bae9b0",
+  "dirty_worktree": false,
+  "untracked_files": [
+    ".security/",
+    "docs/evidence/2026-11-29-error-decision-audit/",
+    "docs/evidence/2026-11-29-o10a-attribution/"
+  ],
+  "source_sha256": {
+    "web/e2e/demo.py": "1b6e67588a78910d6c159769a256d3cdb442f49bf3f2704b2e09aab9131d18d8",
+    "web/e2e/smoke.mjs": "a17d106f5c3e80671bbaf3b0eeb0fab9b5baabd79a32f9444a525e861d4f04de",
+    "web/e2e/o10a_stack.py": "e6fbfd23cbce554787cc3f90e478b79349c56b4c58468dd96dfc02eec05ca448",
+    "web/dist/index.html": "24d8f4ea079a090ba15b04b53be0eca4adb7102a45c3f17d940ca68d6ecd5773",
+    "web/dist/assets/main.js": "dfb0eb3856c9008084474ff9cb124e90c81be5934394b675e60ed85edf869bc1"
+  },
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.18",
+    "node": "v24.18.0",
+    "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "output": "E:\\AI数字病人临床思维训练\\local-only\\failure-recovery-browser-final"
+  },
+  "browser_exit_code": 0,
+  "checks_passed": 13,
+  "checks_total": 13
+}

@@ -1,0 +1,11 @@
+{
+  "code_sha": "c6121620de8a66041ee0295a8ed8e118f4bae9b0",
+  "selected_samples": [
+    "SIM-04",
+    "SIM-09",
+    "SIM-11"
+  ],
+  "started_at": "2026-11-29T15:02:14.483253+00:00",
+  "output": "E:\\AI数字病人临床思维训练\\local-only\\failure-recovery-samples-final",
+  "note": "中断时保留本目录；重试请使用新的输出目录，不要覆盖失败批次"
+}
