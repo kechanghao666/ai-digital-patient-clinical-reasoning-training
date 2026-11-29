@@ -1,0 +1,24 @@
+{
+  "source": "local-only/student-keyboard-debug-100（浏览器检查失败批次，保留原 run.json/isolation.json）",
+  "code_sha": "8a8aa0192c19523556bbdac712a8d8aaa0083947",
+  "browser_exit_code": 1,
+  "checks_passed": 16,
+  "checks_total": 18,
+  "failed_checks": [
+    {
+      "name": "切换标签后问诊草稿保留",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "流程中断",
+      "ok": false,
+      "detail": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    }
+  ],
+  "run_json_present": true,
+  "isolation_json_present": true,
+  "temporary_data_removed": true,
+  "dirty_worktree": true,
+  "interpretation": "失败批次仍写出 run.json 与 isolation.json；必须查看退出码、checks_passed/checks_total 和 temporary_data_removed，不能只看文件存在。"
+}
