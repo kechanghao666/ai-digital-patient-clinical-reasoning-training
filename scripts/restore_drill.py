@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """M5/M6 recovery drill: offline backup → isolated restore → the restored system keeps teaching.
 
-Scope is deliberately explicit: this drill runs on ONE machine, restoring into a NEW directory of
-the same machine. It is not a container migration or a cross-machine restore.
+Local drill mode restores into a new directory. In CI a second hosted job restores the build artifact.
 
 Modes:
   drill  — build source env, backup, restore, verify (one-shot; default for local runs)
@@ -76,8 +75,13 @@ def _build_source_and_backup(source_dir: Path, backup_dir: Path) -> dict[str, An
                          json={"students": [{"username": "drill_student", "display_name": "恢复演练学生"}]}).json()
     assert issued["results"][0]["status"] == "created", issued["results"]
     student_password = issued["results"][0]["temporary_password"]
+    base = main.CASE_STORE.resolve_for_student("CASE-001", include_unpublished=True)
+    assert main.CASE_STORE.teacher_dir.resolve() == (source_dir / "teacher_cases").resolve()
+    draft = main.CASE_STORE.save_draft(base.model_copy(update={
+        "case_id": "DRILL-STEMI", "public_id": "DRILL-001", "source_case_id": base.case_id,
+        "source_version": base.version}), "synthetic-teacher")
     assignment = client.post(f"/api/teacher/classes/{klass['id']}/assignments", headers=teacher_headers,
-                             json={"case_public_id": "CASE-001", "note": "恢复演练任务"}).json()
+                             json={"case_public_id": draft.public_id, "note": "恢复演练任务"}).json()
 
     student_login = client.post("/api/auth/login", json={"username": "drill_student", "password": student_password})
     assert student_login.status_code == 200, student_login.text
@@ -106,19 +110,24 @@ def _build_source_and_backup(source_dir: Path, backup_dir: Path) -> dict[str, An
     feedback_before = client.post(f"/api/sessions/{session_id}/feedback", headers=student_headers,
                                   json={"request_id": "drill-feedback"}).json()
     assert feedback_before["items"], "源环境封存反馈未生成"
+    dashboard = client.get("/api/teacher/dashboard", params={"class_id": klass["id"]}, headers=teacher_headers).json()
+    sealed_training = next(row for row in dashboard["trainings"] if row["session_id"] == session_id and row["sealed"])
+    assert (sealed_training["case_id"], sealed_training["case_version"]) == (draft.case_id, draft.version)
+    revision = main.CASE_STORE.save_draft(draft, "synthetic-teacher")
+    assert revision.version > sealed_training["case_version"]
     client.close()
 
-    _resolved = main.CASE_STORE.resolve_for_student("CASE-001", include_unpublished=True)
     started_at = time.monotonic()
     create_backup(source_dir, source_dir / "integration.db", backup_dir, confirm_services_stopped=True)
     TIMINGS["backup_s"] = round(time.monotonic() - started_at, 2)
     return {
-        "case_public_id": "CASE-001", "case_id": _resolved.case_id, "case_version": _resolved.version,
+        "build_job": os.getenv("GITHUB_JOB"), "case_public_id": draft.public_id, "case_id": sealed_training["case_id"],
+        "case_version": sealed_training["case_version"], "current_version": revision.version,
         "assignment_id": assignment["id"], "class_id": klass["id"], "class_name": "恢复演练班",
         "session_id": session_id,
         "score_total": score_before["total_score"], "score_max": score_before["max_score"],
         "score_items": [[i["item_id"], i["score"], i["max_score"]] for i in score_before["items"]],
-        "feedback_stages": [i["stage"] for i in feedback_before["items"]],
+        "feedback_items": feedback_before["items"],
         "student_username": "drill_student", "student_final_password": "Drill-Student-2026",
         "teacher_username": "drill_teacher", "teacher_password": password,
     }
@@ -190,11 +199,15 @@ thread.join(timeout=10)
         detail = http.get(f"/api/teacher/classes/{compare['class_id']}", headers=teacher).json()
         check("班级名册随备份恢复", any(m["username"] == compare["student_username"] for m in detail["members"]))
         tasks = [t for t in detail["assignments"] if t["id"] == compare["assignment_id"]]
-        check("教师看到原任务且病例版本一致",
+        check("原任务指向更新后的草稿版本",
               bool(tasks) and tasks[0]["case_public_id"] == compare["case_public_id"]
-              and tasks[0]["case"]["case_version"] == compare["case_version"],
+              and tasks[0]["case"]["case_version"] == compare["current_version"],
               f"case={tasks[0]['case_public_id']}@{tasks[0]['case']['case_version']}" if tasks else "")
 
+        dashboard = http.get("/api/teacher/dashboard", params={"class_id": compare["class_id"]}, headers=teacher).json()
+        history = [row for row in dashboard["trainings"] if row["session_id"] == session_id and row["sealed"]]
+        check("封存训练保留源环境病例及版本", [(row["case_id"], row["case_version"]) for row in history]
+              == [(compare["case_id"], compare["case_version"])])
         student_login = http.post("/api/auth/login", json={"username": compare["student_username"],
                                                            "password": compare["student_final_password"]})
         check("恢复后学生可登录", student_login.status_code == 200)
@@ -212,9 +225,9 @@ thread.join(timeout=10)
               == [tuple(item) for item in compare["score_items"]],
               f"{score_after['total_score']}/{score_after['max_score']}")
         feedback_after = http.get(f"/api/sessions/{session_id}/feedback", headers=student)
-        check("恢复后封存反馈可访问且环节一致", feedback_after.status_code == 200
-              and [i["stage"] for i in feedback_after.json()["items"]] == compare["feedback_stages"],
-              f"stages={compare['feedback_stages']}")
+        check("恢复后封存反馈逐项内容一致", feedback_after.status_code == 200
+              and feedback_after.json()["items"] == compare["feedback_items"],
+              f"items={len(compare['feedback_items'])}")
 
         rejected = http.post(f"/api/sessions/{session_id}/ask", headers=student,
                              json={"request_id": "drill-after-restore", "question": "还能改吗"})
@@ -296,7 +309,8 @@ else:
 
 report = {
     "schema_version": 1,
-    "scope": "同一台机器、同机新目录恢复；非容器迁移或异机恢复",
+    "scope": ("同机新目录恢复" if args.mode == "drill" else "从 build 生成的备份和比较清单恢复"),
+    "source_environment": compare.get("build_job"), "verification_job": os.getenv("GITHUB_JOB"),
     "backup": str(backup), "restored_data": str(restored),
     "session_id": compare["session_id"], "case_public_id": compare["case_public_id"],
     "case_id": compare["case_id"], "case_version": compare["case_version"],

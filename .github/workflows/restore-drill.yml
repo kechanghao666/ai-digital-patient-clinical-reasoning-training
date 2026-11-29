@@ -6,6 +6,9 @@ on:
     paths:
       - "scripts/restore_drill.py"
       - "backend/app/backup_restore.py"
+      - "backend/app/roster.py"
+      - "backend/app/case_store.py"
+      - "backend/app/teacher_dashboard_api.py"
       - ".github/workflows/restore-drill.yml"
 
 permissions:
