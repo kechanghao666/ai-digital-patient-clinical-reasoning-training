@@ -412,7 +412,7 @@
   },
   "real_model_calls": 0,
   "check_failure_batch": {
-    "source": "local-only/student-keyboard-debug-100（浏览器检查失败批次，保留原 run.json/isolation.json）",
+    "source": "check-failure-run.json / check-failure-isolation.json（历史浏览器检查失败批次；原目录 local-only/student-keyboard-debug-100 保留）",
     "code_sha": "8a8aa0192c19523556bbdac712a8d8aaa0083947",
     "browser_exit_code": 1,
     "checks_passed": 16,
