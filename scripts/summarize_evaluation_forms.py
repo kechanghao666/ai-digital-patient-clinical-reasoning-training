@@ -133,20 +133,24 @@ def summarize_qa(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) -> di
         if _tri(row, "是否一致") == YES and _tri(row, "失败或超时") == YES:
             invalid.append({"row": index, "reason": "矛盾标记（失败或超时却判一致）"})
             continue
+        if _tri(row, "失败或超时") == "非法标记":
+            invalid.append({"row": index, "reason": f"失败或超时为非法标记：{row.get('失败或超时')}"})
+            continue
         if _tri(row, "是否一致") == "非法标记":
             invalid.append({"row": index, "reason": f"是否一致为非法标记：{row.get('是否一致')}"})
             continue
     invalid_indexes = {item["row"] for item in invalid}
     valid = [row for index, row in enumerate(rows, start=2)
              if row.get("提问") and index not in invalid_indexes]
-    contradictory = [row for row in valid if _tri(row, "是否一致") == YES and _tri(row, "失败或超时") == YES]
     failed = [row for row in valid if _tri(row, "失败或超时") == YES and _tri(row, "是否一致") != YES]
     judged = [row for row in valid if _tri(row, "是否一致") in (YES, NO)]
     consistent = [row for row in judged if _tri(row, "是否一致") == YES]
     inconsistent = [row for row in judged if _tri(row, "是否一致") == NO]
     nonfailed_judged = [row for row in judged if _tri(row, "失败或超时") != YES]
     consistent_nonfailed = [row for row in consistent if _tri(row, "失败或超时") != YES]
-    undecided = [row for row in valid if _tri(row, "是否一致") == "未填写" and _tri(row, "失败或超时") != YES]
+    undecided = [index for index, row in enumerate(rows, start=2) if row.get("提问")
+                 and index not in invalid_indexes and _tri(row, "是否一致") == "未填写"
+                 and _tri(row, "失败或超时") != YES]
     return {
         "planned_rows": len(rows),
         "filled_rows": len(attempted),
@@ -155,13 +159,14 @@ def summarize_qa(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) -> di
         "inconsistent": len(inconsistent),
         "failed_or_timeout": len(failed),
         "judgement_missing": len(undecided),
+        "judgement_missing_rows": undecided,
         "invalid_rows": invalid,
         "invalid_row_count": len(invalid),
         "agreement_rate_excluding_failures": _rate(
             len(consistent_nonfailed), len(nonfailed_judged),
             "失败或超时的轮次不进分母（描述性比率；评审确认前不作为正式一致率）"),
         "agreement_rate_failures_as_miss": _rate(
-            len(consistent), len(valid),
+            len(consistent), len(nonfailed_judged) + len(failed),
             "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）"),
         "note": "两种口径并列展示；哪一种是正式一致率由评审记录的政策决定，工具不代选。"
                 "仅有效行（冻结版本、请求唯一、标记可用）进入分母。",
@@ -231,11 +236,21 @@ def summarize_student(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) 
 
 def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) -> dict[str, Any]:
     invalid: list[dict[str, str]] = []
+    planned_count = len(rows)
+    valid_rows = []
     triggered_scenarios: list[dict[str, str]] = []
     for index, row in enumerate(rows, start=2):
         marker = _case_marker(row, frozen, case_column="病例ID", version_column="版本")
         if marker:
             invalid.append({"row": index, "scenario": row.get("计划场景ID", ""), "reason": marker})
+            continue
+        bad_columns = [col for col in ("是否纳入错误触发分母", "是否触发", "反馈是否准确") if _tri(row, col) == "非法标记"]
+        if bad_columns:
+            invalid.append({"row": index, "scenario": row.get("计划场景ID", ""),
+                            "reason": "非法标记：" + "、".join(bad_columns)})
+            continue
+        valid_rows.append(row)
+    rows = valid_rows
     inclusion_undecided = [row for row in rows if _tri(row, "是否纳入错误触发分母") == "未填写"]
     in_denominator = [row for row in rows if _tri(row, "是否纳入错误触发分母") == YES]
     triggered = [row for row in in_denominator if _tri(row, "是否触发") == YES]
@@ -251,7 +266,7 @@ def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) ->
             "feedback_accuracy": _tri(row, "反馈是否准确"),
         })
     return {
-        "planned_rows": len(rows),
+        "planned_rows": planned_count,
         "inclusion_undecided": len(inclusion_undecided),
         "in_denominator": len(in_denominator),
         "excluded_from_denominator": len(rows) - len(in_denominator) - len(inclusion_undecided),
@@ -286,6 +301,8 @@ def _write_verdicts(summaries: dict[str, Any], confirmed_by: str, failure_policy
                else qa["agreement_rate_failures_as_miss"])
     if qa["valid_rows"] < MIN_QA_ROUNDS:
         reasons.append(f"问答有效轮次 {qa['valid_rows']} < {MIN_QA_ROUNDS}")
+    if qa["judgement_missing"]:
+        reasons.append(f"成功问答尚未完成一致性评审（CSV 行 {qa['judgement_missing_rows']}）")
     if qa["invalid_row_count"]:
         reasons.append(f"问答有 {qa['invalid_row_count']} 行被排除（重复请求/缺版本/矛盾/非法标记），修正后再判定")
     if student["complete_students"] < MIN_STUDENTS:
@@ -293,7 +310,7 @@ def _write_verdicts(summaries: dict[str, Any], confirmed_by: str, failure_policy
     if student["invalid_rows"]:
         reasons.append(f"学生评分有 {len(student['invalid_rows'])} 行被排除，修正后再判定")
     if error["invalid_rows"]:
-        reasons.append(f"错误决策有 {len(error['invalid_rows'])} 行引用非冻结或格式错误的病例版本")
+        reasons.append(f"错误决策有 {len(error['invalid_rows'])} 行病例版本或判定标记无效")
     if error["inclusion_undecided"] or error["trigger_undecided"]:
         reasons.append("错误决策存在未判定的纳入或触发标记")
     if error["in_denominator"] == 0:

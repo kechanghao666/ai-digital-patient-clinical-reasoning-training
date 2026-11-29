@@ -596,6 +596,13 @@ def test_feedback_accuracy_gates_the_verdict(tmp_path, capsys):
         {"scenario_id": "APPY-001-2", "case_reference": "APPY-001@2", "feedback_accuracy": "是"}]
     assert verdict["applied_rates"]["error_feedback_accuracy"]["display"] == "1/1"
 
+    qa_rows[-1][9] = ""
+    _write_forms(tmp_path, qa_rows, student_rows, [error_row])
+    for policy in ("as_miss", "excluding"):
+        unjudged = _run_summarizer(tmp_path, capsys, "--policy-confirmed-by", "评审组长", "--failure-policy", policy)
+        assert unjudged["summaries"]["qa_20rounds"]["judgement_missing_rows"] == [21]
+        assert unjudged["verdicts_as_recorded"]["verdict"] == "verdict_withheld"
+    qa_rows[-1][9] = "是"
     error_row[12] = "否"  # feedback explicitly inaccurate
     _write_forms(tmp_path, qa_rows, student_rows, [error_row])
     report = run()
