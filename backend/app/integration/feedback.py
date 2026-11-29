@@ -559,7 +559,10 @@ class FeedbackService:
         snapshot = state.score_snapshot
         assert snapshot is not None
         snapshot = student_score_snapshot(snapshot, case)
-        valid_events = {e.event_id for e in state.events[: state.seal_seq or 0]}
+        seal_seq = state.seal_seq or 0
+        valid_events = {e.event_id for e in state.events[:seal_seq]}
+        rule_events = [e for e in state.events[:seal_seq] if e.rule_id]
+        rule_messages = {rule.rule_id: rule.effect.message for rule in case.rules}
         rubric = {r.item_id: r for r in case.rubric}
         items: list[dict[str, Any]] = []
         for stage in FEEDBACK_STAGES:
@@ -568,6 +571,12 @@ class FeedbackService:
             total = sum(i.max_score for i in stage_items)
             misses = [i for i in stage_items if not i.hit]
             lines = [f"本环节得分 {got:g}/{total:g}。"]
+            if stage == "治疗" and rule_events:
+                notices = "；".join(
+                    f"事件 #{event.seq}（模拟 {event.sim_time} 分钟）：{rule_messages.get(event.rule_id or '', '已触发病情演进规则').rstrip('。')}"
+                    for event in rule_events
+                )
+                lines.insert(0, f"训练记录显示已触发病情演进：{notices}。错误环节：治疗处置未及时执行。")
             for entry in stage_items:
                 desc = ("诊断结论" if stage == "诊断" else rubric[entry.item_id].description) if entry.item_id in rubric else stage
                 lines.append(f"{'已完成' if entry.hit else '未完成'}：{desc}（{entry.reason}）")
@@ -579,6 +588,8 @@ class FeedbackService:
                 else "保持当前做法，并在回放中复核时间点。"
             )
             evidence = [e for i in stage_items for e in i.evidence_event_ids if e in valid_events]
+            if stage == "治疗":
+                evidence.extend(event.event_id for event in rule_events)
             items.append(
                 {
                     "stage": stage,

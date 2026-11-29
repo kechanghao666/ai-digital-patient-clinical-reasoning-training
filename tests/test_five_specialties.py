@@ -145,6 +145,25 @@ def test_obvious_error_branch_triggers_and_is_cancelled_by_the_right_treatment(t
 
 
 @pytest.mark.parametrize("public_id", sorted(SPECIALTY_RUNS))
+def test_delay_feedback_names_the_trigger_event_and_error_stage(tmp_path, monkeypatch, public_id):
+    exam_id, first_wait, delay, _ = SPECIALTY_RUNS[public_id]["delay"]
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start(public_id)
+    api.act(sid, "order_exam", {"exam_id": exam_id})
+    api.act(sid, "wait", {"minutes": first_wait})
+    fired = api.act(sid, "wait", {"minutes": delay})
+    api.seal_and_score(sid)
+    response = api.client.post(f"/api/sessions/{sid}/feedback", headers=api.headers,
+                               json={"request_id": "feedback"})
+    assert response.status_code == 200, response.text
+    treatment = next(item for item in response.json()["items"] if item["stage"] == "治疗")
+    assert "训练记录显示已触发病情演进" in treatment["comment"]
+    assert f"事件 #{fired['event']['seq']}" in treatment["comment"]
+    assert "错误环节：治疗处置未及时执行" in treatment["comment"]
+    assert fired["event"]["event_id"] in treatment["evidence_event_ids"]
+
+
+@pytest.mark.parametrize("public_id", sorted(SPECIALTY_RUNS))
 def test_wrong_diagnosis_and_missing_critical_actions_are_deducted(tmp_path, monkeypatch, public_id):
     api = Api(tmp_path, monkeypatch)
     sid = api.start(public_id)
