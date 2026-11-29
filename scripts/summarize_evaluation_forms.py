@@ -194,8 +194,14 @@ def summarize_student(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) 
     invalid: list[dict[str, str]] = []
     seen: dict[tuple[str, str, str, str], int] = {}
     students: dict[str, dict[str, list[tuple[int, dict]]]] = {}
+    attempted_rows = 0
     for index, row in enumerate(rows, start=2):
         student = row.get("实际匿名编号")
+        if not student and not any(row.get(key) for key in
+                                   ("专家独立原分", "系统原分", "事先确认容差", "是否一致",
+                                    "差异说明", "评审人", "日期")):
+            continue
+        attempted_rows += 1
         if not student:
             invalid.append({"row": index, "reason": "缺少实际匿名编号"})
             continue
@@ -243,6 +249,10 @@ def summarize_student(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) 
     valid_total = sum(entry["valid_rows"] for entry in complete)
     complete_rows = sorted(index for entry in complete for index in entry["valid_row_numbers"])
     return {
+        "planned_rows": len(rows),
+        "filled_rows": attempted_rows,
+        "valid_rows": sum(entry["valid_rows"] for entry in result),
+        "valid_row_numbers": sorted(index for entry in result for index in entry["valid_row_numbers"]),
         "students_recorded": len(result),
         "complete_students": len(complete),
         "complete_student_ids": [entry["student"] for entry in complete],
@@ -264,8 +274,15 @@ def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) ->
     valid_pairs: list[tuple[int, dict]] = []
     triggered_scenarios: list[dict[str, str]] = []
     seen_scenarios: dict[str, int] = {}
+    attempted_rows = 0
     for index, row in enumerate(rows, start=2):
         scenario_id = row.get("计划场景ID", "")
+        if not any(row.get(key) for key in
+                   ("当时可见证据", "决策输入", "时间锚点", "预期后果", "例外",
+                    "是否纳入错误触发分母", "实际演进", "是否触发", "反馈是否准确",
+                    "审核人", "结论")):
+            continue
+        attempted_rows += 1
         if not scenario_id:
             invalid.append({"row": index, "scenario": "", "reason": "缺少计划场景ID"})
             continue
@@ -301,6 +318,7 @@ def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) ->
         })
     return {
         "planned_rows": planned_count,
+        "filled_rows": attempted_rows,
         "valid_rows": len(valid_pairs),
         "valid_row_numbers": [index for index, _ in valid_pairs],
         "inclusion_undecided": len(inclusion_undecided),

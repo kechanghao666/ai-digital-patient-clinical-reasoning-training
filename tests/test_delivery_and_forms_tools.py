@@ -763,3 +763,25 @@ def test_summarizer_reports_missing_forms_and_writes_report_once(tmp_path, capsy
         summarize_forms.main()
     assert excinfo.value.code == 2
     assert "不覆盖" in capsys.readouterr().out
+
+
+def test_blank_planned_rows_are_not_reported_as_invalid(tmp_path, capsys):
+    qa_rows = [[f"QA-{number:02d}", "APPY-001", "2", "", "", "", "", "", "", "", "", "", "", ""]
+               for number in range(1, 21)]
+    student_rows = [[f"待招募-{number}", "", "", "", stage, "", "", "", "", "", "", ""]
+                    for number in range(1, 4)
+                    for stage in ("病史采集", "检查选择", "鉴别诊断", "诊断", "治疗")]
+    error_rows = [["APPY-001-1", "APPY-001", "2", "正常对照", "", "", "", "", "", "", "", "", "", "", ""],
+                  ["APPY-001-2", "APPY-001", "2", "漏检查", "", "", "", "", "", "", "", "", "", "", ""],
+                  ["APPY-001-3", "APPY-001", "2", "检查后延误", "", "", "", "", "", "", "", "", "", "", ""]]
+    _write_forms(tmp_path, qa_rows, student_rows, error_rows)
+
+    report = _run_summarizer(tmp_path, capsys)
+    qa = report["summaries"]["qa_20rounds"]
+    student = report["summaries"]["student_expert"]
+    error = report["summaries"]["error_evolution"]
+    assert qa["filled_rows"] == 0 and qa["valid_rows"] == 0 and qa["invalid_rows"] == []
+    assert student["planned_rows"] == 15 and student["filled_rows"] == 0
+    assert student["valid_rows"] == 0 and student["invalid_rows"] == []
+    assert error["planned_rows"] == 3 and error["filled_rows"] == 0
+    assert error["valid_rows"] == 0 and error["invalid_rows"] == []
