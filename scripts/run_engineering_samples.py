@@ -1,4 +1,5 @@
 """Execute the existing twelve engineering scenarios against temporary data, with full request/response evidence."""
+import argparse
 from pathlib import Path
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -15,7 +16,16 @@ import traceback
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / 'local-only/engineering-samples' / datetime.now().strftime('%Y%m%d-%H%M%S')
+sample_ids = [f'SIM-{number:02}' for number in range(1, 13)]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('output', nargs='?', type=Path, help='New evidence directory')
+parser.add_argument('--sample', choices=sample_ids, action='append',
+                    help='Run a selected sample; repeat in the order drawn (default: all twelve)')
+args = parser.parse_args()
+selected = args.sample or sample_ids
+if len(set(selected)) != len(selected):
+    parser.error('Each sample may be selected only once per run')
+OUT = args.output.resolve() if args.output else ROOT / 'local-only/engineering-samples' / datetime.now().strftime('%Y%m%d-%H%M%S')
 OUT.mkdir(parents=True, exist_ok=False)
 bootstrap = tempfile.TemporaryDirectory(prefix='patient-samples-')
 os.environ['APP_DATA_DIR'] = bootstrap.name
@@ -116,10 +126,11 @@ class SampleApi(Api):
 
 
 reports = []
-for number in range(1, 13):
+for sample_id in selected:
+    number = int(sample_id[4:])
     public_id = f'CASE-{number:03}' if number <= 5 else (f'CASE-{number-5:03}' if number <= 10 else ('CASE-001' if number == 11 else 'CASE-002'))
     group = 'normal' if number <= 5 else ('delay' if number <= 10 else 'boundary')
-    report = dict(sample_id=f'SIM-{number:02}', kind='engineering_only', public_id=public_id,
+    report = dict(sample_id=sample_id, kind='engineering_only', public_id=public_id,
                   scenario=group, code_sha=SHA, platform='FastAPI TestClient / Nexent simulator',
                   model='deterministic local simulator; no LLM', python=platform.python_version(),
                   created_at=datetime.now(timezone.utc).isoformat(), requests=[], checks=[],
@@ -201,7 +212,7 @@ for number in range(1, 13):
     reports.append(report)
     print(report['sample_id'], report['complete'], report['engineering_pass'], report.get('execution_error', '')[-350:])
 
-summary = dict(code_sha=SHA, samples=len(reports), complete=sum(r['complete'] for r in reports),
+summary = dict(code_sha=SHA, selected_samples=selected, samples=len(reports), complete=sum(r['complete'] for r in reports),
                engineering_pass=sum(r['engineering_pass'] for r in reports), formal_acceptance=False,
                rows=[dict(sample_id=r['sample_id'], case=r['public_id'], scenario=r['scenario'],
                           complete=r['complete'], engineering_pass=r['engineering_pass'],
@@ -213,4 +224,4 @@ summary['source_sha256'] = SOURCE_HASHES
 (OUT / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')
 print(json.dumps({k: v for k, v in summary.items() if k not in {'rows', 'source_sha256'}}, ensure_ascii=False))
 bootstrap.cleanup()
-assert summary['complete'] == summary['engineering_pass'] == 12
+assert summary['complete'] == summary['engineering_pass'] == len(selected)
