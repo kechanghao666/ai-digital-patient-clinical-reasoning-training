@@ -43,6 +43,10 @@ try:
     SHA = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, stderr=subprocess.DEVNULL).decode().strip()
 except subprocess.CalledProcessError:
     SHA = 'source-archive-without-git'
+(OUT / 'run-plan.json').write_text(json.dumps({
+    'code_sha': SHA, 'selected_samples': selected, 'started_at': datetime.now(timezone.utc).isoformat(),
+    'output': str(OUT), 'note': '中断时保留本目录；重试请使用新的输出目录，不要覆盖失败批次',
+}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 SOURCE_HASHES = {str(p.relative_to(ROOT)).replace('\\', '/'): hashlib.sha256(p.read_bytes()).hexdigest()
                  for folder in ['backend/app', 'cases', 'knowledge', 'tests', 'scripts']
                  for p in (ROOT / folder).rglob('*') if p.is_file() and p.suffix in {'.py', '.json', '.md'}}

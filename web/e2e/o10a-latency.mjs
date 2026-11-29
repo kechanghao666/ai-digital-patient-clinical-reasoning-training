@@ -13,8 +13,8 @@ import { chromium } from "playwright-core";
 const ROOT = process.env.PROJECT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const mode = process.env.NEXENT_MODE || "simulator";
 const threeTurns = process.argv.includes("--three-turns");
-if (!["simulator", "nexent"].includes(mode) || (mode === "nexent" && !threeTurns)) {
-  throw new Error("Select simulator, or explicitly use NEXENT_MODE=nexent with --three-turns after approval");
+if (!["simulator", "nexent", "fake"].includes(mode) || (["nexent", "fake"].includes(mode) && !threeTurns)) {
+  throw new Error("Select simulator, or explicitly use NEXENT_MODE=nexent|fake with --three-turns");
 }
 const OUT = process.env.OUT || mkdtempSync(path.join(tmpdir(), "o10a-latency-"));
 const PYTHON = process.env.PYTHON || path.join(ROOT, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
@@ -29,7 +29,7 @@ if (process.env.OUT) mkdirSync(OUT); // Require a fresh output directory; never 
 
 const evidence = {
   base_commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(),
-  model_policy: mode === "nexent" ? "dual; at most three browser submissions; no retries" : "rule simulator; zero real model calls",
+  model_policy: mode === "nexent" ? "dual; at most three browser submissions; no retries" : mode === "fake" ? "local fake Nexent; zero real model calls" : "rule simulator; zero real model calls",
   case_id: "CASE-001 (synthetic teaching case)",
   checks: [], scenarios: {}, page_errors: [],
 };
@@ -42,7 +42,7 @@ const check = (scenario, name, ok, detail = "") => {
 // NEXENT_MODE=nexent -> real Nexent instance (requires NEXENT_BASE_URL / NEXENT_API_KEY /
 // NEXENT_PATIENT_AGENT / MCP_SERVICE_TOKEN); otherwise the rule simulator. The driver only
 // starts the chosen stack and never auto-starts the simulator when a real instance is requested.
-const STACK = process.env.NEXENT_MODE === "nexent" ? "o10a_nexent_stack.py" : "o10a_stack.py";
+const STACK = mode === "nexent" ? "o10a_nexent_stack.py" : mode === "fake" ? "ask_stack.py" : "o10a_stack.py";
 function startStack() {
   return new Promise((resolve, reject) => {
     const child = spawn(PYTHON, [path.join(ROOT, "web", "e2e", STACK)], {
@@ -53,11 +53,11 @@ function startStack() {
     const timer = setTimeout(() => { child.kill(); reject(new Error(`stack not ready\n${output}`)); }, 90000);
     child.stdout.on("data", (chunk) => {
       output += chunk.toString();
-      const match = output.match(/READY (\S+)/);
+      const match = output.match(/READY (\S+)(?: (\S+))?/);
       if (match && !ready) {
         ready = true;
         clearTimeout(timer);
-        resolve({ child, api: match[1] });
+        resolve({ child, api: match[1], control: match[2] });
       }
     });
     child.stderr.on("data", (chunk) => { output += chunk.toString(); });
@@ -353,6 +353,7 @@ try {
 } finally {
   try { await browser.close(); } finally {
     if (mode === "nexent") stack.child.stdin.end();
+    else if (mode === "fake" && stack.control) await fetch(`${stack.control}/__shutdown`, { method: "POST" }).catch(() => undefined);
     else stack.child.kill();
   }
 }

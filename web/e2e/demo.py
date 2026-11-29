@@ -7,6 +7,7 @@ database or account is used. Temporary data and the local API are closed on exit
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -60,6 +61,11 @@ def main() -> int:
                     "browser": browser,
                     "output": str(out),
                 }}
+    (out / "start.json").write_text(json.dumps({
+        "command": sys.argv, "public_case": args.case, "code_sha": evidence["code_sha"],
+        "started_at": datetime.now(timezone.utc).isoformat(),
+        "note": "中断时保留本目录；重试请使用新的输出目录，不要覆盖失败批次",
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary = tempfile.TemporaryDirectory(prefix="patient-browser-demo-")
     data = temporary.name
     try:
