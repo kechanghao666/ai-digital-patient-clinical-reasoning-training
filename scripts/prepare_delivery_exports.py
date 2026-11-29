@@ -65,7 +65,7 @@ INSTANCE_KEYS = re.compile(r"tenant[_-]?id|knowledge[_-]?base|base[_-]?url|callb
 SCHEMA_OPEN_KEYS = frozenset({"parameters", "schema"})
 # Keys (inside a schema subtree) that carry a literal default/example for a secret-named
 # parameter; such literals cannot be published and must be mapped or removed by the operator.
-LITERAL_KEYS = re.compile(r"^(default|example)$", re.I)
+LITERAL_KEYS = re.compile(r"^(default|example|examples)$", re.I)
 FLAG_URL = re.compile(r"https?://(?!nexent\.test)[^\s\"<>]+", re.I)
 
 
@@ -84,10 +84,14 @@ def _walk(value: Any, path: str, in_schema: bool, redactions: list[dict], flags:
                 continue
             if child_schema and str(key).lower() in SECRET_KEY_NAMES:
                 flags.append({"path": child_path, "kind": "secret_named_parameter_preserved"})
-            if INSTANCE_KEYS.search(str(key)) and isinstance(item, str) and item.strip():
-                blocking.append({"path": child_path, "kind": "instance_specific_value"})
-                result[key] = item
-                continue
+            if INSTANCE_KEYS.search(str(key)):
+                if isinstance(item, str) and item.strip():
+                    blocking.append({"path": child_path, "kind": "instance_specific_value"})
+                elif isinstance(item, list):
+                    for li, lv in enumerate(item):
+                        if isinstance(lv, str) and lv.strip():
+                            blocking.append({"path": f"{child_path}[{li}]",
+                                             "kind": "instance_specific_value"})
             result[key] = _walk(item, child_path, child_schema, redactions, flags, blocking)
         return result
     if isinstance(value, list):
@@ -118,13 +122,21 @@ def _literal_check(value: Any, path: str, in_schema: bool, blocking: list[dict])
         child_schema = in_schema or str(key) in SCHEMA_OPEN_KEYS
         if child_schema and str(key).lower() in SECRET_KEY_NAMES and isinstance(item, dict):
             for literal_key, literal in item.items():
-                if LITERAL_KEYS.match(str(literal_key)) and isinstance(literal, str) and literal.strip():
-                    blocking.append({"path": f"{child_path}.{literal_key}",
-                                     "kind": "secret_named_parameter_with_literal"})
+                if not LITERAL_KEYS.match(str(literal_key)):
+                    continue
+                # One literal (``default``/``example``) or several (``examples``): every non-empty
+                # string is a value that cannot be published and must be mapped or removed.
+                literals = literal if isinstance(literal, list) else [literal]
+                for index, entry in enumerate(literals):
+                    if isinstance(entry, str) and entry.strip():
+                        suffix = f"[{index}]" if isinstance(literal, list) else ""
+                        blocking.append({"path": f"{child_path}.{literal_key}{suffix}",
+                                         "kind": "secret_named_parameter_with_literal"})
         _literal_check(item, child_path, child_schema, blocking)
 
 
 def _structural_summary(data: dict) -> dict | None:
+    """Built from the SANITISED structure so credentials in names never enter the review."""
     root_id = data.get("agent_id")
     agent = data.get("agent_info", {}).get(str(root_id)) if isinstance(data, dict) else None
     if not isinstance(agent, dict) or str(agent.get("agent_id")) != str(root_id) \
@@ -191,13 +203,20 @@ def _claim_and_write(destination: Path, text: str, temp_errors: list[str]) -> No
     destination.parent.mkdir(parents=True, exist_ok=True)
     handle = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     os.close(handle)
-    descriptor, temp = tempfile.mkstemp(dir=destination.parent, prefix=f".{destination.name}.")
+    descriptor: int | None = None
+    temp: str | None = None
     try:
+        descriptor, temp = tempfile.mkstemp(dir=destination.parent, prefix=f".{destination.name}.")
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(text)
         os.replace(temp, destination)
-    except OSError as exc:
-        for leftover in (temp, destination):
+    except OSError:
+        if descriptor is not None:
+            try:
+                os.close(descriptor)
+            except OSError:
+                pass
+        for leftover in filter(None, (temp, destination)):
             try:
                 os.unlink(leftover)
             except OSError:
@@ -249,14 +268,18 @@ def _parse_source(source: Path, destination: Path, mapping: dict[str, str] | Non
         locations = "; ".join(f"{issue['path']} ({issue['kind']})" for issue in blocking)
         raise ValueError(
             f"{source.name}: 存在无法安全公开的实例专属值，须通过 --map 人工映射后再发布 — {locations}")
-    public_text = json.dumps(cleaned, ensure_ascii=False, indent=2) + "\n"
+    # The review summary describes what is actually PUBLISHED: it is derived from the sanitised and
+    # mapped content, never from the original, so a credential inside a name or display name cannot
+    # leak into the review report after it was redacted in the public copy.
     return {
-        "public_text": public_text,
+        # Written to disk only. main() strips it before building the review, so neither the review
+        # JSON nor stdout carries a second copy of the full public text.
+        "public_text": text,
         "source_file": source.name,
         **_provenance(source, raw),
         "destination": destination.relative_to(ROOT).as_posix()
         if destination.is_relative_to(ROOT) else str(destination),
-        "structure": summary,
+        "structure": _structural_summary(cleaned),
         "redactions": redactions,
         "human_mapped": mapped,
         "map_paths_not_present": not_present,
@@ -305,7 +328,8 @@ def main() -> None:
             raise ValueError("包验证未通过；已回滚本次写入")
         review = {
             "ok": True,
-            "exports": records,
+            "exports": [{key: value for key, value in record.items() if key != "public_text"}
+                        for record in records],
             "package_verification": package,
             "pending_human_review": [
                 "平台导出真实性与版本授权",
