@@ -136,6 +136,7 @@ try {
     await page.waitForFunction((n) => document.querySelectorAll(".turn.patient .text").length >= n, questions.indexOf(q) + 1);
   }
   const answers = await page.locator(".turn.patient .text").allInnerTexts();
+  Object.assign(sessionEvidence, { questions });
   const fallbacks = answers.filter((a) => a.includes("换一种方式询问")).length;
   await step(`问诊 ${questions.length} 轮全部得到回答`, answers.length === questions.length && fallbacks === 0, `兜底 ${fallbacks}`);
   const catalogSize = await page.locator(".cat-row").count();
@@ -149,6 +150,7 @@ try {
     await row.locator(".done").waitFor();
   }
   await page.getByLabel("检索检查").fill("");
+  Object.assign(sessionEvidence, { exam_orders: opened.options.exams.filter(e => exams.includes(e.name)).map(e => ({ exam_id: e.exam_id, name: e.name })) });
   let remaining = scenario ? scenario.events.find(e => e.action === "wait").result.advanced_minutes : 60;
   for (const minutes of [60, 30, 15, 10, 5]) {
     if (remaining < minutes) continue;
@@ -229,11 +231,20 @@ try {
   const feedback = await feedbackResponse.json();
   const snapshot = await page.request.get(detail.url(), { headers: await detail.request().allHeaders() });
   const { state } = await snapshot.json();
+  const scoreResponse = await page.request.get(`${detail.url()}/score`, { headers: await detail.request().allHeaders() });
+  const score = await scoreResponse.json();
   const stages = new Set(feedback.items.map(item => item.stage));
   const expectedStages = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"];
   if (state.session_id !== sessionEvidence.session_id || !state.sealed || !state.case_notes || !expectedStages.every(s => stages.has(s)) || stages.size !== 5 || feedback.source !== "local_rules") throw new Error("同次封存训练或五环节反馈不完整");
-  Object.assign(sessionEvidence, { seal_seq: state.seal_seq, feedback_source: feedback.source, feedback_stages: [...stages],
-    events: state.events.map(e => ({ seq: e.seq, action: e.action })) });
+  Object.assign(sessionEvidence, { seal_seq: state.seal_seq,
+    score: { status: score.status, total_score: score.total_score, max_score: score.max_score,
+      items: score.items.map(i => ({ item_id: i.item_id, stage: i.stage, score: i.score, max_score: i.max_score, reason: i.reason })) },
+    feedback_source: feedback.source,
+    feedback_items: feedback.items.map(i => ({ stage: i.stage, comment: i.comment, improvement: i.improvement || "", basis_ids: i.basis_ids })),
+    events: state.events.map(e => ({ seq: e.seq, action: e.action, intent: e.intent || null,
+      exam_results: (e.result.exam_results || []).map(x => ({ name: x.name, result: x.result })),
+      diagnosis: e.result.diagnosis || null, treatment: e.result.treatment || null,
+      clinical_updates: e.result.clinical_updates || [] })) });
   await page.locator("td", { hasText: "病史采集" }).first().waitFor();
   await settle();
   await shot("08-review", true);

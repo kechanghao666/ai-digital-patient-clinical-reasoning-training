@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import secrets
 import shutil
 import subprocess
@@ -51,7 +52,14 @@ def main() -> int:
                 "dirty_worktree": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)),
                 "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in
                                   ("web/e2e/demo.py", "web/e2e/smoke.mjs", "web/e2e/o10a_stack.py",
-                                   "web/dist/index.html", "web/dist/assets/main.js")}}
+                                   "web/dist/index.html", "web/dist/assets/main.js")},
+                "environment": {
+                    "os": platform.platform(),
+                    "python": sys.version.split()[0],
+                    "node": subprocess.check_output([node, "--version"], text=True).strip(),
+                    "browser": browser,
+                    "output": str(out),
+                }}
     temporary = tempfile.TemporaryDirectory(prefix="patient-browser-demo-")
     data = temporary.name
     try:
