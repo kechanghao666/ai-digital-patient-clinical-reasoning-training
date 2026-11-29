@@ -1,0 +1,215 @@
+[
+  {
+    "sample_id": "SIM-02",
+    "public_id": "CASE-002",
+    "scenario": "normal",
+    "case_id": "APPY-001",
+    "case_version": 2,
+    "session_id": "3142d282-6b79-4457-b2c8-9e87c9b36a11",
+    "seal_seq": 14,
+    "score": {
+      "total_score": 17.0,
+      "max_score": 17.0,
+      "status": "complete"
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "request_count": 23,
+    "event_count": 15,
+    "actual_inputs": [
+      {
+        "request_id": "r1",
+        "question": "哪里痛，有没有转移"
+      },
+      {
+        "request_id": "r2",
+        "question": "什么时候开始的，有没有受伤或明显诱因"
+      },
+      {
+        "request_id": "r3",
+        "question": "发热多少度"
+      },
+      {
+        "request_id": "r4",
+        "question": "有没有恶心呕吐，食欲怎么样"
+      },
+      {
+        "request_id": "r5",
+        "question": "既往身体怎么样，有没有做过手术或药物过敏"
+      },
+      {
+        "request_id": "r6",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_us"
+        }
+      },
+      {
+        "request_id": "r7",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_cbc"
+        }
+      },
+      {
+        "request_id": "r8",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_urine"
+        }
+      },
+      {
+        "request_id": "r9",
+        "action": "wait",
+        "payload": {
+          "minutes": 45
+        }
+      },
+      {
+        "request_id": "r10",
+        "action": "update_notes",
+        "payload": {
+          "notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n问：哪里痛，有没有转移\n答：一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。\n问：什么时候开始的，有没有受伤或明显诱因\n答：大约24小时前开始的，没有受伤，没有明显诱因。\n问：发热多少度\n答：自己量过体温，37.8℃，有点发热。\n问：有没有恶心呕吐，食欲怎么样\n答：有恶心，吐过一次，食欲很差。\n问：既往身体怎么样，有没有做过手术或药物过敏\n答：既往体健，没有做过手术，没有药物过敏。\n已回报检查：\n腹部超声：\"阑尾增粗并周围渗出\"\n血常规：\"白细胞及中性粒细胞比例升高\"\n尿常规：\"未见红细胞\"\n模拟时间：45分钟。"
+        }
+      },
+      {
+        "request_id": "r12",
+        "action": "submit_diagnosis",
+        "payload": {
+          "diagnosis": "急性阑尾炎"
+        }
+      },
+      {
+        "request_id": "r13",
+        "action": "execute_treatment",
+        "payload": {
+          "treatment_id": "surgical_consult",
+          "confirm_execution": true
+        }
+      },
+      {
+        "request_id": "r14",
+        "action": "execute_treatment",
+        "payload": {
+          "treatment_id": "fluids_antibiotics",
+          "confirm_execution": true
+        }
+      }
+    ]
+  },
+  {
+    "sample_id": "SIM-07",
+    "public_id": "CASE-002",
+    "scenario": "delay",
+    "case_id": "APPY-001",
+    "case_version": 2,
+    "session_id": "38240b38-2aec-411a-91ef-08c3083bd48d",
+    "seal_seq": 4,
+    "score": {
+      "total_score": 3.0,
+      "max_score": 17.0,
+      "status": "complete"
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "request_count": 13,
+    "event_count": 5,
+    "actual_inputs": [
+      {
+        "request_id": "r1",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_us"
+        }
+      },
+      {
+        "request_id": "r2",
+        "action": "wait",
+        "payload": {
+          "minutes": 45
+        }
+      },
+      {
+        "request_id": "r3",
+        "action": "wait",
+        "payload": {
+          "minutes": 90
+        }
+      },
+      {
+        "request_id": "r4",
+        "action": "update_notes",
+        "payload": {
+          "notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n腹部超声：\"阑尾增粗并周围渗出\"\n模拟时间：135分钟。"
+        }
+      }
+    ]
+  },
+  {
+    "sample_id": "SIM-12",
+    "public_id": "CASE-002",
+    "scenario": "boundary",
+    "case_id": "APPY-001",
+    "case_version": 2,
+    "session_id": "fefc5f42-62cc-4720-9149-d731b4ca40aa",
+    "seal_seq": 1,
+    "score": {
+      "total_score": 0.0,
+      "max_score": 17.0,
+      "status": "complete"
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "request_count": 13,
+    "event_count": 2,
+    "actual_inputs": [
+      {
+        "request_id": "r1",
+        "action": "update_notes",
+        "payload": {
+          "notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n暂无已回报检查。\n模拟时间：0分钟。"
+        }
+      },
+      {
+        "request_id": "r3",
+        "action": "wait",
+        "payload": {
+          "minutes": 1
+        }
+      },
+      {
+        "request_id": "r4",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_us"
+        }
+      },
+      {
+        "request_id": "r5",
+        "action": "execute_treatment",
+        "payload": {
+          "treatment_id": "surgical_consult",
+          "confirm_execution": true
+        }
+      }
+    ]
+  }
+]

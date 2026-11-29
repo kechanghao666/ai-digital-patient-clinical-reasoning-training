@@ -1,0 +1,392 @@
+{
+  "base": "http://127.0.0.1:44889",
+  "session": {
+    "public_id": "CASE-005",
+    "case_id": "DKA-001",
+    "version": 2,
+    "session_id": "73e5b8a6-c25e-4f9f-9ad4-43bf6d7f6763",
+    "questions": [
+      "口渴、多饮和小便次数有变化吗",
+      "有没有恶心呕吐、肚子痛、吃不下东西",
+      "确诊糖尿病几年了，一直怎么用药",
+      "最近有什么诱因，胰岛素有没有按时使用"
+    ],
+    "exam_orders": [
+      {
+        "exam_id": "cat_002",
+        "name": "快速血糖"
+      },
+      {
+        "exam_id": "cat_009",
+        "name": "血气分析"
+      },
+      {
+        "exam_id": "cat_015",
+        "name": "血酮体或尿酮体"
+      }
+    ],
+    "seal_seq": 13,
+    "score": {
+      "status": "complete",
+      "total_score": 14,
+      "max_score": 17,
+      "items": [
+        {
+          "item_id": "f_polyuria",
+          "stage": "病史采集",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "f_insulin",
+          "stage": "病史采集",
+          "score": 2,
+          "max_score": 2,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "ex_ketone",
+          "stage": "检查选择",
+          "score": 2,
+          "max_score": 2,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "ex_abg",
+          "stage": "检查选择",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合病例规则的支持/反对证据"
+        },
+        {
+          "item_id": "hyperosmolar_state",
+          "stage": "鉴别诊断",
+          "score": 0,
+          "max_score": 1,
+          "reason": "未提交该鉴别诊断候选"
+        },
+        {
+          "item_id": "diabetic_ketoacidosis",
+          "stage": "诊断",
+          "score": 2,
+          "max_score": 2,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "fluids_insulin",
+          "stage": "治疗",
+          "score": 0,
+          "max_score": 2,
+          "reason": "未找到满足时点和证据类型的事件"
+        },
+        {
+          "item_id": "monitoring",
+          "stage": "治疗",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1,
+          "max_score": 1,
+          "reason": "未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 110 元）"
+        }
+      ]
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "feedback_items": [
+      {
+        "stage": "病史采集",
+        "comment": "本环节得分 5/5。 已完成：询问多饮多尿（已找到符合条件的事件证据） 已完成：询问恶心呕吐和腹痛（已找到符合条件的事件证据） 已完成：询问糖尿病史和用药（已找到符合条件的事件证据） 已完成：询问诱因和胰岛素是否中断（已找到符合条件的事件证据）",
+        "improvement": "保持当前做法，并在回放中复核时间点。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      },
+      {
+        "stage": "检查选择",
+        "comment": "本环节得分 5/5。 已完成：开立快速血糖（已找到符合条件的事件证据） 已完成：开立血酮体或尿酮体（已找到符合条件的事件证据） 已完成：开立动脉血气分析评估酸碱状态（已找到符合条件的事件证据） 已完成：检查选择（未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 110 元））",
+        "improvement": "保持当前做法，并在回放中复核时间点。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      },
+      {
+        "stage": "鉴别诊断",
+        "comment": "本环节得分 1/2。 已完成：提供急性胃肠炎的支持与反对证据（已找到符合病例规则的支持/反对证据） 未完成：提供高渗高血糖状态的支持与反对证据（未提交该鉴别诊断候选）",
+        "improvement": "建议把「提供高渗高血糖状态的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      },
+      {
+        "stage": "诊断",
+        "comment": "本环节得分 2/2。 已完成：诊断结论（已找到符合条件的事件证据）",
+        "improvement": "保持当前做法，并在回放中复核时间点。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      },
+      {
+        "stage": "治疗",
+        "comment": "本环节得分 1/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 已完成：确认转入监护并监测电解质（已找到符合条件的事件证据）",
+        "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "action": "ask",
+        "intent": "口渴、多饮和小便次数有变化吗",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "ask",
+        "intent": "有没有恶心呕吐、肚子痛、吃不下东西",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "ask",
+        "intent": "确诊糖尿病几年了，一直怎么用药",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 4,
+        "action": "ask",
+        "intent": "最近有什么诱因，胰岛素有没有按时使用",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "order_exam",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 6,
+        "action": "order_exam",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 7,
+        "action": "order_exam",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 8,
+        "action": "wait",
+        "intent": null,
+        "exam_results": [
+          {
+            "name": "快速血糖",
+            "result": "明显升高"
+          },
+          {
+            "name": "血酮体或尿酮体",
+            "result": "阳性（强）"
+          }
+        ],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 9,
+        "action": "wait",
+        "intent": null,
+        "exam_results": [
+          {
+            "name": "动脉血气分析",
+            "result": "代谢性酸中毒"
+          }
+        ],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 10,
+        "action": "update_notes",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 11,
+        "action": "submit_differential",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 12,
+        "action": "submit_diagnosis",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": "糖尿病酮症酸中毒",
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 13,
+        "action": "execute_treatment",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": {
+          "treatment_id": "monitoring",
+          "parameters": {},
+          "confirm_execution": true
+        },
+        "clinical_updates": []
+      },
+      {
+        "seq": 14,
+        "action": "seal",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      }
+    ]
+  },
+  "steps": [
+    {
+      "name": "登录页与合规提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师建班并导入学生，获得一次性初始密码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "布置训练任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首次登录强制改密后进入我的任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "问诊 4 轮全部得到回答",
+      "ok": true,
+      "detail": "兜底 0"
+    },
+    {
+      "name": "检查从全院目录选择，不预先给出答案",
+      "ok": true,
+      "detail": "目录 46 项"
+    },
+    {
+      "name": "本病例的检查均已回报",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "病历、鉴别与诊断提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同次封存训练的评分与五环节反馈可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "班级完成情况显示学生成绩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "从学情进入评分复核并自动载入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "病例管理可打开病例",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无前端脚本错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console_errors": []
+}
