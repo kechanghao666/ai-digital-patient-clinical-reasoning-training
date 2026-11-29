@@ -50,7 +50,10 @@ def main() -> int:
     evidence = {"mode": "simulator", "auth": "local", "public_case": args.case, "real_model_calls": 0,
                 "isolated_data": True, "temporary_data_removed": False,
                 "code_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                "dirty_worktree": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)),
+                "dirty_worktree": bool([line for line in subprocess.check_output(
+                    ["git", "status", "--porcelain"], cwd=ROOT, text=True).splitlines() if not line.startswith("?? ")]),
+                "untracked_files": [line[3:] for line in subprocess.check_output(
+                    ["git", "status", "--porcelain"], cwd=ROOT, text=True).splitlines() if line.startswith("?? ")],
                 "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in
                                   ("web/e2e/demo.py", "web/e2e/smoke.mjs", "web/e2e/o10a_stack.py",
                                    "web/dist/index.html", "web/dist/assets/main.js")},
