@@ -33,7 +33,8 @@ summarize_forms = _load("summarize_evaluation_forms")
 
 def _protected_export(name: str, *, with_secrets: bool = True, role: str = "patient") -> dict:
     # Shape mirrors a real Nexent export closely enough to catch sanitisation that breaks
-    # importability: tool parameter definitions (turn_token / max_tokens) must survive.
+    # importability: tool parameter definitions (turn_token / max_tokens) must survive, and the
+    # tenant id / callback URL are instance-specific values that BLOCK publication until mapped.
     if role == "patient":
         tools = [
             {"name": "get_turn_context", "description": "读取本轮可信上下文",
@@ -95,46 +96,75 @@ def delivery_dir(tmp_path, monkeypatch):
     return target
 
 
-def test_prepare_writes_sanitised_public_copies_and_review_artifact(delivery_dir, tmp_path):
-    patient = tmp_path / "protected-patient.json"
-    feedback = tmp_path / "protected-feedback.json"
-    patient.write_text(json.dumps(_protected_export("digital_patient_stemi"), ensure_ascii=False), encoding="utf-8")
-    feedback.write_text(json.dumps(_protected_export("feedback_reviewer", role="feedback"), ensure_ascii=False),
-                        encoding="utf-8")
-    summary_patient = prepare_exports.prepare(patient, delivery_dir / "agent.json")
-    summary_feedback = prepare_exports.prepare(feedback, delivery_dir / "feedback" / "agent.json")
+def _write_sources(tmp_path: Path, *, patient_secrets=True, feedback_secrets=True, patient=None,
+                   feedback=None) -> tuple[Path, Path]:
+    patient_path = tmp_path / "protected-patient.json"
+    feedback_path = tmp_path / "protected-feedback.json"
+    patient_path.write_text(json.dumps(patient or _protected_export(
+        "digital_patient_stemi", with_secrets=patient_secrets), ensure_ascii=False), encoding="utf-8")
+    feedback_path.write_text(json.dumps(feedback or _protected_export(
+        "feedback_reviewer", with_secrets=feedback_secrets, role="feedback"), ensure_ascii=False),
+        encoding="utf-8")
+    return patient_path, feedback_path
+
+
+def _run_prepare(tmp_path, capsys, patient, feedback, *extra):
+    argv = ["prepare_delivery_exports.py", "--patient", str(patient), "--feedback", str(feedback), *extra]
+    prepare_exports.main.__globals__["sys"].argv = argv
+    with pytest.raises(SystemExit) as exit_info:
+        prepare_exports.main()
+    return exit_info.value.code, json.loads(capsys.readouterr().out)
+
+
+def _write_map(tmp_path: Path, extra: dict | None = None) -> str:
+    mapping = {"$.agent_info.7.tenant_id": "目标实例租户（人工映射）",
+               "$.agent_info.7.knowledge_bases[0]": "目标知识库（人工映射）",
+               "$.agent_info.7.callback_url": "https://目标实例（人工映射）/hook"}
+    mapping.update(extra or {})
+    map_path = tmp_path / "map.json"
+    map_path.write_text(json.dumps(mapping, ensure_ascii=False), encoding="utf-8")
+    return str(map_path)
+
+
+def test_prepare_publishes_both_copies_and_review_artifact(delivery_dir, tmp_path, capsys):
+    patient, feedback = _write_sources(tmp_path)
+    map_file = _write_map(tmp_path)
+    code, review = _run_prepare(tmp_path, capsys, patient, feedback, "--map", map_file,
+                                "--review-out", str(tmp_path / "review.json"))
+    assert code == 0, review.get("error", review)
+    assert review["ok"] is True
 
     public_patient = json.loads((delivery_dir / "agent.json").read_text(encoding="utf-8"))
     agent = public_patient["agent_info"]["7"]
-    assert agent["prompt"].startswith("你是教学模拟患者")  # structure and prompt preserved
+    assert agent["prompt"].startswith("你是教学模拟患者")
     assert agent["api_key"] == "<redacted>"
-    assert "[REDACTED-CREDENTIAL]" not in json.dumps(public_patient)
-    kinds = {item["kind"] for item in summary_patient["redactions"]}
+    assert agent["tenant_id"] == "目标实例租户（人工映射）"  # human-mapped, not the source value
+    kinds = {item["kind"] for item in review["exports"][0]["redactions"]}
     assert "secret_key" in kinds and "credential_pattern" in kinds
-    flagged = {item["kind"] for item in summary_patient["human_review_flags"]}
-    assert "instance_specific_value" in flagged and "internal_url" in flagged
-    assert summary_feedback["structure"]["name"] == "feedback_reviewer"
+    mapped_paths = {item["path"] for item in review["exports"][0]["human_mapped"]}
+    assert mapped_paths == {"$.agent_info.7.tenant_id", "$.agent_info.7.knowledge_bases[0]",
+                            "$.agent_info.7.callback_url"}
 
-    package = verify(delivery_dir)
-    assert package["exports"] == {"agent.json": "structure_checked", "feedback/agent.json": "structure_checked"}
+    package = review["package_verification"]
+    assert package["exports"] == {"agent.json": "structure_checked",
+                                  "feedback/agent.json": "structure_checked"}
     assert package["problems"] == []
-
-    # The review artifact records provenance without storing any secret value.
-    review = {"exports": [summary_patient, summary_feedback], "package_verification": package}
-    (tmp_path / "review.json").write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+    # Review artifact carries the original identification needed for mapping, no secret values.
+    assert review["exports"][0]["structure"]["name"] == "digital_patient_stemi"
     assert "sk-synthetic" not in (tmp_path / "review.json").read_text(encoding="utf-8")
 
 
-def test_tool_definitions_survive_sanitisation(delivery_dir, tmp_path):
+def test_tool_definitions_survive_sanitisation(delivery_dir, tmp_path, capsys):
     """``max_tokens`` and the ``turn_token`` parameter are configuration, not credentials: the
     exported tool wiring must remain importable after sanitisation."""
-    source = tmp_path / "protected-patient.json"
-    source.write_text(json.dumps(_protected_export("digital_patient_stemi"), ensure_ascii=False), encoding="utf-8")
-    summary = prepare_exports.prepare(source, delivery_dir / "agent.json")
+    patient, feedback = _write_sources(tmp_path)
+    map_file = _write_map(tmp_path)
+    code, payload = _run_prepare(tmp_path, capsys, patient, feedback, "--map", map_file)
+    assert code == 0, payload.get("error", payload)
     public = json.loads((delivery_dir / "agent.json").read_text(encoding="utf-8"))
     agent = public["agent_info"]["7"]
 
-    assert agent["max_tokens"] == 512  # not redacted as a secret
+    assert agent["max_tokens"] == 512
     get_context = next(tool for tool in agent["tools"] if tool["name"] == "get_turn_context")
     assert get_context["parameters"]["properties"]["turn_token"] == {"type": "string"}
     assert get_context["parameters"]["required"] == ["turn_token"]
@@ -142,132 +172,268 @@ def test_tool_definitions_survive_sanitisation(delivery_dir, tmp_path):
     assert submit["parameters"]["required"] == ["turn_token", "fact_ids"]
     assert submit["parameters"]["properties"]["fact_ids"]["items"] == {"type": "string"}
 
-    # A credential-shaped VALUE inside the definition subtree would still be redacted; here none
-    # exists, so no tool wiring changed at all.
+
+def test_plain_items_object_is_not_treated_as_schema(delivery_dir, tmp_path, capsys):
+    """A business object that merely has an ``items`` key is still sanitised: secret-named keys
+    inside it are redacted (this is the "普通业务对象恰好含 items" case)."""
+    export = _protected_export("digital_patient_stemi", with_secrets=False)
+    export["agent_info"]["7"].pop("tenant_id")
+    export["agent_info"]["7"]["attachments"] = {"items": [{"password": "plain-secret-value"}]}
+    source = tmp_path / "protected.json"
+    source.write_text(json.dumps(export, ensure_ascii=False), encoding="utf-8")
+    record = prepare_exports._parse_source(source, delivery_dir / "agent.json", None)
+    assert any(r["kind"] == "secret_key" and r["path"].endswith("attachments.items[0].password")
+               for r in record["redactions"])
 
 
-def test_secret_named_tool_parameter_is_preserved_and_flagged(delivery_dir, tmp_path):
-    """A tool parameter literally named ``password`` must keep its definition (import wiring) and
-    be flagged for human review instead of being silently redacted into a broken schema."""
-    export = _protected_export("digital_patient_stemi")
+def test_instance_specific_values_block_publication_until_mapped(delivery_dir, tmp_path, capsys):
+    patient, feedback = _write_sources(tmp_path)
+    # No map: both copies must be refused, with exact field locations.
+    code, payload = _run_prepare(tmp_path, capsys, patient, feedback)
+    assert code == 2
+    locations = payload["error"]
+    assert "$.agent_info.7.tenant_id (instance_specific_value)" in locations
+    assert "$.agent_info.7.callback_url (instance_specific_value)" in locations
+    assert not (delivery_dir / "agent.json").exists()
+
+    # An internal URL on a non-instance key is blocked as internal_url.
+    url_export = _protected_export("digital_patient_stemi", with_secrets=False)
+    url_export["agent_info"]["7"]["health_check_url"] = "http://127.0.0.1:9000/health"
+    url_patient = tmp_path / "patient-url.json"
+    url_patient.write_text(json.dumps(url_export, ensure_ascii=False), encoding="utf-8")
+    code, payload = _run_prepare(tmp_path, capsys, url_patient, feedback)
+    assert code == 2
+    assert "$.agent_info.7.health_check_url (internal_url)" in payload["error"]
+
+    # A secret-named parameter with a literal default inside the schema is also blocking.
+    export = _protected_export("digital_patient_stemi", with_secrets=False)
+    export["agent_info"]["7"]["tools"][1]["parameters"]["properties"]["password"] = {
+        "type": "string", "default": "SYNTH-SECRET-MARKER-42"}
+    patient2 = tmp_path / "patient-literal.json"
+    patient2.write_text(json.dumps(export, ensure_ascii=False), encoding="utf-8")
+    code, payload = _run_prepare(tmp_path, capsys, patient2, feedback)
+    assert code == 2
+    assert "password.default (secret_named_parameter_with_literal)" in payload["error"]
+
+    # Mapping everything lets the same inputs publish on retry, preserving the tool wiring.
+    # patient2/feedback are secret-free variants: only the structural values need mapping.
+    feedback = tmp_path / "feedback-no-secrets.json"
+    feedback.write_text(json.dumps(_protected_export("feedback_reviewer", with_secrets=False,
+                                                     role="feedback"), ensure_ascii=False), encoding="utf-8")
+    full_map = _write_map(tmp_path, {
+        "$.agent_info.7.tools[1].parameters.properties.password.default": "由运维在目标实例设置",
+        "$.agent_info.7.health_check_url": "https://目标实例（人工映射）/health",
+    })
+    import json as _json
+    full_mapping = _json.loads(Path(full_map).read_text(encoding="utf-8-sig"))
+    full_mapping.pop("$.agent_info.7.callback_url")  # patient2 has no callback_url
+    full_mapping.pop("$.agent_info.7.health_check_url")  # nor a health_check_url
+    full_map = str(tmp_path / "full-map.json")
+    Path(full_map).write_text(_json.dumps(full_mapping, ensure_ascii=False), encoding="utf-8")
+    code, payload = _run_prepare(tmp_path, capsys, patient2, feedback, "--map", full_map)
+    assert code == 0, payload.get("error", payload)
+    public = json.loads((delivery_dir / "agent.json").read_text(encoding="utf-8"))
+    submit = next(t for t in public["agent_info"]["7"]["tools"] if t["name"] == "submit_fact_selection")
+    # The parameter definition survives; only the literal was mapped.
+    assert submit["parameters"]["properties"]["password"]["type"] == "string"
+    assert submit["parameters"]["properties"]["turn_token"] == {"type": "string"}
+    assert "SYNTH-SECRET-MARKER-42" not in json.dumps(public)
+
+
+def test_secret_named_tool_parameter_without_literal_is_flagged(delivery_dir, tmp_path, capsys):
+    export = _protected_export("digital_patient_stemi", with_secrets=False)
+    export["agent_info"]["7"].pop("tenant_id")
     export["agent_info"]["7"]["tools"][1]["parameters"]["properties"]["password"] = {
         "type": "string", "description": "合成参数定义；实际导出中如出现须人工确认"}
     source = tmp_path / "protected.json"
     source.write_text(json.dumps(export, ensure_ascii=False), encoding="utf-8")
-    summary = prepare_exports.prepare(source, delivery_dir / "agent.json")
-    public = json.loads((delivery_dir / "agent.json").read_text(encoding="utf-8"))
-    submit = next(tool for tool in public["agent_info"]["7"]["tools"] if tool["name"] == "submit_fact_selection")
-    assert submit["parameters"]["properties"]["password"]["type"] == "string"
-    assert {"path": "$.agent_info.7.tools[1].parameters.properties.password",
-            "kind": "secret_named_parameter_preserved"} in summary["human_review_flags"]
+    record = prepare_exports._parse_source(source, delivery_dir / "agent.json", None)
+    submit_schema = next(item for item in record["human_review_flags"]
+                         if item["kind"] == "secret_named_parameter_preserved")
+    assert submit_schema["path"].endswith("parameters.properties.password")
+    assert not (delivery_dir / "agent.json").exists()  # _parse_source never writes
 
 
 def test_provenance_hashes_original_bytes_and_records_bom_and_newlines(delivery_dir, tmp_path):
     source = tmp_path / "protected-bom.json"
-    export = json.dumps(_protected_export("digital_patient_stemi"), ensure_ascii=False, indent=2)
+    export = _protected_export("digital_patient_stemi", with_secrets=False)
+    export["agent_info"]["7"].pop("tenant_id")
+    export = json.dumps(export, ensure_ascii=False, indent=2)
     source.write_bytes(b"\xef\xbb\xbf" + export.replace("\n", "\r\n").encode("utf-8"))
     import hashlib
     raw_sha = hashlib.sha256(source.read_bytes()).hexdigest()
-    summary = prepare_exports.prepare(source, delivery_dir / "agent.json")
-    assert summary["source_sha256_of_original_bytes"] == raw_sha
-    assert summary["bom_present"] is True and summary["newline_style"] == "crlf"
-    # The public copy is normalised UTF-8 without BOM, parseable as-is.
-    assert not (delivery_dir / "agent.json").read_bytes().startswith(b"\xef\xbb\xbf")
+    record = prepare_exports._parse_source(source, delivery_dir / "agent.json", None)
+    assert record["source_sha256_of_original_bytes"] == raw_sha
+    assert record["bom_present"] is True and record["newline_style"] == "crlf"
+    assert not (delivery_dir / "agent.json").exists()  # _parse_source never writes
 
 
-def test_prepare_refuses_bad_structure_and_existing_targets(delivery_dir, tmp_path):
+def test_refuses_bad_structure_bad_json_and_existing_targets(delivery_dir, tmp_path):
     bad = tmp_path / "bad.json"
     bad.write_text(json.dumps({"note": "not an export"}), encoding="utf-8")
     with pytest.raises(ValueError, match="Nexent 导出结构"):
-        prepare_exports.prepare(bad, delivery_dir / "agent.json")
+        prepare_exports._parse_source(bad, delivery_dir / "agent.json", None)
     assert not (delivery_dir / "agent.json").exists()
-
-    good = tmp_path / "good.json"
-    good.write_text(json.dumps(_protected_export("digital_patient_stemi"), ensure_ascii=False), encoding="utf-8")
-    prepare_exports.prepare(good, delivery_dir / "agent.json")
-    with pytest.raises(ValueError, match="只生成一次"):
-        prepare_exports.prepare(good, delivery_dir / "agent.json")
 
     invalid = tmp_path / "invalid.json"
     invalid.write_text("{not json", encoding="utf-8")
     with pytest.raises(ValueError, match="不是有效的 JSON"):
-        prepare_exports.prepare(invalid, delivery_dir / "feedback" / "agent.json")
+        prepare_exports._parse_source(invalid, delivery_dir / "feedback" / "agent.json", None)
 
 
-def test_second_source_failure_rolls_back_the_first_copy(delivery_dir, tmp_path, monkeypatch, capsys):
-    """A corrupted second input must leave NO public copy behind — a failed run never produces a
-    half-generated package that a retry would then refuse. The rollback is the CLI transaction's
-    responsibility (single-step prepare() claims its one file by design)."""
-    good = tmp_path / "good-patient.json"
-    good.write_text(json.dumps(_protected_export("digital_patient_stemi"), ensure_ascii=False), encoding="utf-8")
-    corrupt = tmp_path / "corrupt-feedback.json"
-    corrupt.write_text("{not json", encoding="utf-8")
-    monkeypatch.setattr(sys, "argv", ["prepare_delivery_exports.py", "--patient", str(good),
-                                      "--feedback", str(corrupt)])
+def test_second_source_failure_rolls_back_and_retry_succeeds(delivery_dir, tmp_path, monkeypatch, capsys):
+    """The standing repro: first source valid, second source path does not exist. The CLI must
+    publish NOTHING, clean up, and a corrected input must succeed on the direct retry."""
+    patient = tmp_path / "protected-patient.json"
+    patient.write_text(json.dumps(_protected_export("digital_patient_stemi"), ensure_ascii=False), encoding="utf-8")
+    missing = tmp_path / "missing-feedback.json"
+    map_file = _write_map(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["prepare_delivery_exports.py", "--patient", str(patient),
+                                      "--feedback", str(missing), "--map", map_file])
     with pytest.raises(SystemExit) as exit_info:
         prepare_exports.main()
     assert exit_info.value.code == 2
     payload = json.loads(capsys.readouterr().out)
-    assert payload["rolled_back"] == [str(delivery_dir / "agent.json")]
+    assert "missing-feedback.json" in payload["error"]
+    assert payload["rolled_back"] == []
     assert not (delivery_dir / "agent.json").exists()
-    assert not (delivery_dir / "feedback" / "agent.json").exists()
 
-
-def test_review_artifact_failure_rolls_back_written_copies(delivery_dir, tmp_path, monkeypatch):
-    patient = tmp_path / "good-patient.json"
-    feedback = tmp_path / "good-feedback.json"
-    patient.write_text(json.dumps(_protected_export("digital_patient_stemi"), ensure_ascii=False), encoding="utf-8")
+    # Corrected input: same command with an existing feedback export now succeeds directly.
+    feedback = tmp_path / "protected-feedback.json"
     feedback.write_text(json.dumps(_protected_export("feedback_reviewer", role="feedback"), ensure_ascii=False),
                         encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["prepare_delivery_exports.py", "--patient", str(patient),
+                                      "--feedback", str(feedback), "--map", map_file,
+                                      "--review-out", str(tmp_path / "review.json")])
+    with pytest.raises(SystemExit) as exit_info:
+        prepare_exports.main()
+    assert exit_info.value.code == 0
+    assert (delivery_dir / "agent.json").exists()
+    assert (delivery_dir / "feedback" / "agent.json").exists()
+    assert (tmp_path / "review.json").exists()
 
-    # Simulate "review artifact cannot be written": the destination already exists.
+
+def test_review_artifact_failure_rolls_back_written_copies(delivery_dir, tmp_path, monkeypatch, capsys):
+    patient, feedback = _write_sources(tmp_path)
+    map_file = _write_map(tmp_path)
     review_out = tmp_path / "review.json"
     review_out.write_text("{}", encoding="utf-8")
-    argv = ["prepare_delivery_exports.py", "--patient", str(patient), "--feedback", str(feedback),
-            "--review-out", str(review_out)]
-    monkeypatch.setattr(sys, "argv", argv)
+    monkeypatch.setattr(sys, "argv", ["prepare_delivery_exports.py", "--patient", str(patient),
+                                      "--feedback", str(feedback), "--map", map_file,
+                                      "--review-out", str(review_out)])
     with pytest.raises(SystemExit) as exit_info:
         prepare_exports.main()
     assert exit_info.value.code == 2
+    payload = json.loads(capsys.readouterr().out)
+    assert "已存在" in payload["error"]
     assert not (delivery_dir / "agent.json").exists()
     assert not (delivery_dir / "feedback" / "agent.json").exists()
-    assert review_out.read_text(encoding="utf-8") == "{}"  # untouched
+    assert review_out.read_text(encoding="utf-8") == "{}"  # existing file untouched
 
 
 def test_package_verification_failure_rolls_back_written_copies(delivery_dir, tmp_path, monkeypatch, capsys):
-    patient = tmp_path / "good-patient.json"
-    feedback = tmp_path / "good-feedback.json"
-    patient.write_text(json.dumps(_protected_export("digital_patient_stemi"), ensure_ascii=False), encoding="utf-8")
-    feedback.write_text(json.dumps(_protected_export("feedback_reviewer", role="feedback"), ensure_ascii=False),
-                        encoding="utf-8")
+    patient, feedback = _write_sources(tmp_path)
+    map_file = _write_map(tmp_path)
     monkeypatch.setattr(prepare_exports, "verify",
                         lambda directory: {"offline_verified": False, "problems": ["simulated"],
                                            "exports": {}, "scope": "x"})
-    argv = ["prepare_delivery_exports.py", "--patient", str(patient), "--feedback", str(feedback)]
-    monkeypatch.setattr(sys, "argv", argv)
+    monkeypatch.setattr(sys, "argv", ["prepare_delivery_exports.py", "--patient", str(patient),
+                                      "--feedback", str(feedback), "--map", map_file])
     with pytest.raises(SystemExit) as exit_info:
         prepare_exports.main()
     assert exit_info.value.code == 2
-    assert not (delivery_dir / "agent.json").exists()
-    assert not (delivery_dir / "feedback" / "agent.json").exists()
     payload = json.loads(capsys.readouterr().out)
     assert payload["rolled_back"] == [str(delivery_dir / "agent.json"), str(delivery_dir / "feedback" / "agent.json")]
+    assert not (delivery_dir / "agent.json").exists()
+    assert not (delivery_dir / "feedback" / "agent.json").exists()
+
+
+def test_temp_write_failure_rolls_back_and_reports(delivery_dir, tmp_path, monkeypatch, capsys):
+    """A failing temp write/replace is recorded, the claim rolled back, and a retry succeeds."""
+    patient, feedback = _write_sources(tmp_path)
+    map_file = _write_map(tmp_path)
+    original_replace = prepare_exports.os.replace
+    calls = {"n": 0}
+
+    def flaky_replace(src, dst):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise OSError(28, "simulated disk full")
+        return original_replace(src, dst)
+
+    monkeypatch.setattr(prepare_exports.os, "replace", flaky_replace)
+    monkeypatch.setattr(sys, "argv", ["prepare_delivery_exports.py", "--patient", str(patient),
+                                      "--feedback", str(feedback), "--map", map_file])
+    with pytest.raises(SystemExit) as exit_info:
+        prepare_exports.main()
+    assert exit_info.value.code == 2
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["rolled_back"] == []  # the claim failed before entering written
+    assert not (delivery_dir / "agent.json").exists()  # the empty claim was cleaned up
+    leftovers = [p.name for p in delivery_dir.rglob(".*agent.json.*")]
+    assert leftovers == []  # the temp file was cleaned up
+
+    calls["n"] = 99  # stop the failure injection; the direct retry must now succeed
+    with pytest.raises(SystemExit) as exit_info:
+        prepare_exports.main()
+    assert exit_info.value.code == 0
+    assert (delivery_dir / "agent.json").exists()
+
+
+def test_concurrent_preparation_refuses_the_second_runner(delivery_dir, tmp_path, monkeypatch):
+    """Two processes preparing the same directory: the first claims the destination, the second
+    must refuse without touching the first one's files."""
+    patient, feedback = _write_sources(tmp_path)
+    map_file = _write_map(tmp_path)
+
+    # Simulate the first runner having claimed both destinations (empty files).
+    (delivery_dir / "agent.json").write_bytes(b"")
+    (delivery_dir / "feedback" / "agent.json").write_bytes(b"")
+
+    monkeypatch.setattr(sys, "argv", ["prepare_delivery_exports.py", "--patient", str(patient),
+                                      "--feedback", str(feedback), "--map", map_file])
+    with pytest.raises(SystemExit) as exit_info:
+        prepare_exports.main()
+    assert exit_info.value.code == 2
+    # The first runner's claims are untouched (byte-for-byte empty as it wrote them).
+    assert (delivery_dir / "agent.json").read_bytes() == b""
+    assert (delivery_dir / "feedback" / "agent.json").read_bytes() == b""
+
+
+def test_cleanup_failure_is_reported(delivery_dir, tmp_path, monkeypatch, capsys):
+    """A rollback whose unlink fails reports the cleanup failure instead of swallowing it."""
+    patient, feedback = _write_sources(tmp_path)
+    map_file = _write_map(tmp_path)
+    monkeypatch.setattr(prepare_exports, "verify",
+                        lambda directory: {"offline_verified": False, "problems": ["simulated"],
+                                           "exports": {}, "scope": "x"})
+    monkeypatch.setattr(prepare_exports, "_discard_claim",
+                        lambda path, failures: failures.append(f"{path}: simulated unlink failure"))
+    monkeypatch.setattr(sys, "argv", ["prepare_delivery_exports.py", "--patient", str(patient),
+                                      "--feedback", str(feedback), "--map", map_file])
+    with pytest.raises(SystemExit) as exit_info:
+        prepare_exports.main()
+    assert exit_info.value.code == 2
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["rolled_back"] == [str(delivery_dir / "agent.json"),
+                                      str(delivery_dir / "feedback" / "agent.json")]
+    assert payload["cleanup_failed"] == [f"{delivery_dir / 'agent.json'}: simulated unlink failure",
+                                         f"{delivery_dir / 'feedback' / 'agent.json'}: simulated unlink failure"]
 
 
 def test_prepare_survives_credentials_inside_prompt_text(delivery_dir, tmp_path):
-    export = _protected_export("digital_patient_stemi")
+    export = _protected_export("digital_patient_stemi", with_secrets=False)
+    export["agent_info"]["7"].pop("tenant_id")
     export["agent_info"]["7"]["prompt"] += "\n备用接入：http://user:secret-pw@example.internal/hook"
     source = tmp_path / "protected.json"
     source.write_text(json.dumps(export, ensure_ascii=False), encoding="utf-8")
-    summary = prepare_exports.prepare(source, delivery_dir / "agent.json")
-    public = json.loads((delivery_dir / "agent.json").read_text(encoding="utf-8"))
+    record = prepare_exports._parse_source(source, delivery_dir / "agent.json", None)
+    assert record["public_text"]
+    public = json.loads(record["public_text"])
     assert "secret-pw" not in public["agent_info"]["7"]["prompt"]
-    assert public["agent_info"]["7"]["prompt"].startswith("你是教学模拟患者")  # only the credential substring went
-    kinds = {item["kind"] for item in summary["redactions"]}
+    assert public["agent_info"]["7"]["prompt"].startswith("你是教学模拟患者")
+    kinds = {item["kind"] for item in record["redactions"]}
     assert "credential_pattern" in kinds
-
-
-# --- evaluation form summarisation ----------------------------------------------
 
 def _write_forms(directory: Path, qa_rows, student_rows, error_rows):
     directory.mkdir(parents=True, exist_ok=True)
@@ -329,15 +495,19 @@ def test_summarizer_computes_rates_without_fabricating_verdicts(tmp_path, capsys
 
     report = _run_summarizer(tmp_path, capsys)
     qa = report["summaries"]["qa_20rounds"]
-    assert qa["filled_rows"] == 6 and qa["consistent"] == 2 and qa["inconsistent"] == 1
-    assert qa["failed_or_timeout"] == 1 and qa["contradictory"] == 1
-    assert qa["invalid_marker_rows"] == 1 and qa["judgement_missing"] == 0
+    assert qa["filled_rows"] == 6 and qa["valid_rows"] == 3
+    assert qa["consistent"] == 1 and qa["inconsistent"] == 1 and qa["failed_or_timeout"] == 1
     excluding = qa["agreement_rate_excluding_failures"]
-    assert (excluding["numerator"], excluding["denominator"]) == (2, 3) and excluding["value"] == 0.6667
+    assert (excluding["numerator"], excluding["denominator"]) == (1, 2)
+    assert excluding["value"] == 0.5 and excluding["display"] == "1/2"
     as_miss = qa["agreement_rate_failures_as_miss"]
-    assert (as_miss["numerator"], as_miss["denominator"]) == (2, 6) and as_miss["value"] == 0.3333
+    assert (as_miss["numerator"], as_miss["denominator"]) == (1, 3)
+    assert round(as_miss["value"], 4) == 0.3333
     assert "评审确认前不作为正式一致率" in excluding["policy"]
-    assert qa["unfrozen_or_invalid_case_references"] == ["非冻结版本:APPY-999@9"]
+    reasons = {row["row"]: row["reason"] for row in qa["invalid_rows"]}
+    assert reasons[5] == "矛盾标记（失败或超时却判一致）"
+    assert reasons[6] == "是否一致为非法标记：可能"
+    assert reasons[7] == "非冻结版本:APPY-999@9"
 
     student = report["summaries"]["student_expert"]
     assert student["students_recorded"] == 1 and student["complete_students"] == 0
@@ -346,20 +516,23 @@ def test_summarizer_computes_rates_without_fabricating_verdicts(tmp_path, capsys
     assert "重复行（同一学生/病例/轨迹/环节）" in reasons
     assert any(r.startswith("一致性判断为空或非法") for r in reasons)
     assert "缺少专家或系统原分" in reasons and "缺少事先确认容差" in reasons
-    assert "非冻结版本:APPY-001@9" in reasons and "格式错误:APPY-001" in reasons
+    assert "非冻结版本:APPY-001@9" in reasons and "缺少病例版本:APPY-001@" in reasons
 
     error = report["summaries"]["error_evolution"]
     assert error["in_denominator"] == 3 and error["triggered"] == 2 and error["not_triggered"] == 0
     assert error["trigger_undecided"] == 1
     assert error["trigger_rate_as_recorded"]["display"] == "2/3"
     assert error["feedback_accuracy_detail"] == {"accurate": 1, "inaccurate": 1, "undecided": 0}
-    assert error["accuracy_marked_on_not_triggered_rows"] == 0
-    assert {"row": 6, "reason": "非冻结版本:APPY-999@9"} in error["invalid_rows"]
+    assert {"scenario_id": "APPY-001-2", "case_reference": "APPY-001@2", "feedback_accuracy": "是"} \
+        in error["triggered_scenarios"]
+    assert {"scenario_id": "APPY-001-3", "case_reference": "APPY-001@2", "feedback_accuracy": "否"} \
+        in error["triggered_scenarios"]
+    assert {"row": 6, "scenario": "APPY-001-5", "reason": "非冻结版本:APPY-999@9"} in error["invalid_rows"]
     assert report["verdicts_as_recorded"] is None  # no policy confirmation -> no pass/fail wording
 
 
 def test_qa_repro_nineteen_consistent_one_failed_is_19_over_19_and_19_over_20(tmp_path, capsys):
-    """The handoff repro: 19 consistent, 1 failed/timeout with judgment left blank.
+    """The standing repro: 19 consistent, 1 failed/timeout with judgment left blank.
 
     Excluding failures must read 19/19; counting the failure as a miss must read 19/20. Neither
     rate may be presented without its numerator, denominator and policy.
@@ -371,28 +544,81 @@ def test_qa_repro_nineteen_consistent_one_failed_is_19_over_19_and_19_over_20(tm
 
     report = _run_summarizer(tmp_path, capsys)
     qa = report["summaries"]["qa_20rounds"]
-    assert qa["filled_rows"] == 20 and qa["consistent"] == 19 and qa["failed_or_timeout"] == 1
+    assert qa["valid_rows"] == 20 and qa["consistent"] == 19 and qa["failed_or_timeout"] == 1
     excluding = qa["agreement_rate_excluding_failures"]
     assert (excluding["numerator"], excluding["denominator"], excluding["value"]) == (19, 19, 1.0)
     as_miss = qa["agreement_rate_failures_as_miss"]
     assert (as_miss["numerator"], as_miss["denominator"], as_miss["value"]) == (19, 20, 0.95)
 
 
-def test_policy_confirmation_cannot_bless_insufficient_material(tmp_path, capsys):
-    qa_rows = [["QA-01", "APPY-001", "2", "s1", "r1", "问", "答", "", "", "是", "否", "评审甲", "", ""]]
-    student_rows = [["待招募-1", "S-A", "APPY-001@2", "", stage, "4", "4", "±0.5", "是", "", "评审乙", ""]
-                    for stage in ("病史采集", "检查选择", "鉴别诊断", "诊断", "治疗")]
-    error_rows = [["APPY-001-1", "APPY-001", "2", "漏检查", "", "", "", "", "", "是", "恶化", "是", "是",
-                   "审核人", ""]]
-    _write_forms(tmp_path, qa_rows, student_rows, error_rows)
+def test_duplicate_request_rows_and_missing_versions_cannot_fill_the_rounds(tmp_path, capsys):
+    """Ten unique rounds plus ten re-submissions of the same request must not read as 20 rounds;
+    attempted rows without a frozen case version never enter the denominators."""
+    unique = [[f"QA-{i:02d}", "APPY-001", "2", "s1", f"r{i}", "问", "答", "", "", "是", "否", "评审甲", "", ""]
+              for i in range(1, 11)]
+    duplicated = [["QA-%02d" % (i + 10), "APPY-001", "2", "s1", "r5", "问", "答", "", "", "是", "否",
+                   "评审甲", "", ""] for i in range(1, 11)]
+    no_version = [["QA-21", "APPY-001", "", "s2", "r99", "问", "答", "", "", "是", "否", "评审甲", "", ""]]
+    _write_forms(tmp_path, unique + duplicated + no_version, [], [])
 
     report = _run_summarizer(tmp_path, capsys, "--policy-confirmed-by", "评审组长",
-                             "--failure-policy", "excluding")
+                             "--failure-policy", "as_miss")
+    qa = report["summaries"]["qa_20rounds"]
+    assert qa["filled_rows"] == 21 and qa["valid_rows"] == 10
+    duplicates = [row["reason"] for row in qa["invalid_rows"] if "重复请求填报" in row["reason"]]
+    assert len(duplicates) == 10 and qa["invalid_rows"][-1]["reason"] == "缺少病例版本:APPY-001@"
     verdict = report["verdicts_as_recorded"]
     assert verdict["verdict"] == "verdict_withheld"
-    assert any("问答已尝试轮次 1 < 20" in reason for reason in verdict["reasons"])
-    assert any("完整五环节学生 1 < 3" in reason for reason in verdict["reasons"])
-    assert verdict["scope"].startswith("as_recorded only")
+    assert any("问答有效轮次 10 < 20" in reason for reason in verdict["reasons"])
+    assert any("行被排除" in reason for reason in verdict["reasons"])
+
+
+def test_feedback_accuracy_gates_the_verdict(tmp_path, capsys):
+    """Official course-1 metric: triggered error scenarios must be explained accurately — an
+    explicit 否 fails, an undecided accuracy withholds, and a met verdict must trace back to the
+    triggered scenarios and the applied numerators/denominators."""
+    qa_rows = [[f"QA-{i:02d}", "APPY-001", "2", "s1", f"r{i}", "问", "答", "", "", "是", "否", "评审甲", "", ""]
+               for i in range(1, 21)]
+    student_rows = [[f"待招募-{n}", f"S-{n}", "APPY-001@2", "", stage, "4", "4", "±0.5", "是", "", "评审乙", ""]
+                    for n in (1, 2, 3) for stage in ("病史采集", "检查选择", "鉴别诊断", "诊断", "治疗")]
+    error_row = ["APPY-001-2", "APPY-001", "2", "漏检查", "", "", "", "", "", "是", "恶化", "是", "是",
+                 "审核人", ""]
+
+    def run():
+        return _run_summarizer(tmp_path, capsys, "--policy-confirmed-by", "评审组长",
+                               "--failure-policy", "as_miss")
+
+    _write_forms(tmp_path, qa_rows, student_rows, [error_row])
+    report = run()
+    verdict = report["verdicts_as_recorded"]
+    assert verdict["verdict"] == "meets_target_as_recorded"
+    assert verdict["error_triggered_scenarios"] == [
+        {"scenario_id": "APPY-001-2", "case_reference": "APPY-001@2", "feedback_accuracy": "是"}]
+    assert verdict["applied_rates"]["error_feedback_accuracy"]["display"] == "1/1"
+
+    error_row[12] = "否"  # feedback explicitly inaccurate
+    _write_forms(tmp_path, qa_rows, student_rows, [error_row])
+    report = run()
+    verdict = report["verdicts_as_recorded"]
+    assert verdict["verdict"] == "below_target_as_recorded"
+    assert verdict["error_triggered_scenarios"][0]["feedback_accuracy"] == "否"
+    assert verdict["applied_rates"]["error_feedback_accuracy"]["display"] == "0/1"
+
+    error_row[12] = ""  # accuracy left undecided
+    _write_forms(tmp_path, qa_rows, student_rows, [error_row])
+    report = run()
+    verdict = report["verdicts_as_recorded"]
+    assert verdict["verdict"] == "verdict_withheld"
+    assert any("触发后未判定反馈是否准确" in reason for reason in verdict["reasons"])
+    assert verdict["trace"]["error_triggered_scenarios"][0]["feedback_accuracy"] == "未填写"
+
+    # Nothing triggering in the denominator: the error metric cannot be assessed.
+    error_row[9] = "否"
+    _write_forms(tmp_path, qa_rows, student_rows, [error_row])
+    report = run()
+    verdict = report["verdicts_as_recorded"]
+    assert verdict["verdict"] == "verdict_withheld"
+    assert any("错误决策分母为 0" in reason for reason in verdict["reasons"])
 
 
 def test_policy_with_sufficient_material_and_recorded_failure_policy(tmp_path, capsys):
@@ -412,7 +638,8 @@ def test_policy_with_sufficient_material_and_recorded_failure_policy(tmp_path, c
     assert verdict["applied_rates"]["qa"]["policy"].startswith("失败或超时的轮次按未命中计入分母")
 
     # The same 20 rounds with one failure read 19/20 under as_miss and 19/19 under excluding:
-    # the recorded policy decides which rate applies, never the tool.
+    # the recorded policy decides which rate applies, never the tool. Threshold comparisons use
+    # the raw fractions (19/20 = 0.95 exactly); rounding is display-only.
     qa_rows[-1][10] = "是"
     qa_rows[-1][9] = ""
     _write_forms(tmp_path, qa_rows, student_rows, error_rows)
@@ -420,10 +647,32 @@ def test_policy_with_sufficient_material_and_recorded_failure_policy(tmp_path, c
                              "--failure-policy", "as_miss")
     applied = report["verdicts_as_recorded"]["applied_rates"]["qa"]
     assert (applied["numerator"], applied["denominator"]) == (19, 20)
+    assert applied["value"] == 0.95
     report = _run_summarizer(tmp_path, capsys, "--policy-confirmed-by", "评审组长",
                              "--failure-policy", "excluding")
     applied = report["verdicts_as_recorded"]["applied_rates"]["qa"]
     assert (applied["numerator"], applied["denominator"]) == (19, 19)
+
+
+def test_below_threshold_fails_on_the_raw_fraction_not_the_display_rounding(tmp_path, capsys):
+    """22 attempted rounds with 2 inconsistent ones leave 20 valid rows and a raw 18/20 = 0.9
+    fraction, which must read below_target regardless of display rounding."""
+    qa_rows = [[f"QA-{i:02d}", "APPY-001", "2", "s1", f"r{i}", "问", "答", "", "", "是", "否", "评审甲", "", ""]
+               for i in range(1, 23)]
+    qa_rows[0][9] = "否"
+    qa_rows[1][9] = "否"
+    student_rows = [[f"待招募-{n}", f"S-{n}", "APPY-001@2", "", stage, "4", "4", "±0.5", "是", "", "评审乙", ""]
+                    for n in (1, 2, 3) for stage in ("病史采集", "检查选择", "鉴别诊断", "诊断", "治疗")]
+    error_rows = [[f"APPY-001-{i}", "APPY-001", "2", "漏检查", "", "", "", "", "", "是", "恶化", "是", "是",
+                   "审核人", ""] for i in range(1, 11)]
+    _write_forms(tmp_path, qa_rows, student_rows, error_rows)
+    report = _run_summarizer(tmp_path, capsys, "--policy-confirmed-by", "评审组长",
+                             "--failure-policy", "excluding")
+    verdict = report["verdicts_as_recorded"]
+    applied = verdict["applied_rates"]["qa"]
+    assert (applied["numerator"], applied["denominator"]) == (20, 22)
+    assert applied["value"] == 20 / 22
+    assert verdict["verdict"] == "below_target_as_recorded"
 
 
 def test_all_failed_and_zero_denominator_show_unknown(tmp_path, capsys):

@@ -10,11 +10,16 @@ policy for each:
 - ``失败或超时`` rounds are reported separately and appear in two clearly labelled variants
   (excluded from the denominator vs counted as a miss). Which variant is *the* agreement rate is
   the reviewers' recorded policy, not this tool's choice.
-- Contradictory or unrecognised markers, duplicates, missing stages/scores/tolerances and
-  non-frozen case references are flagged and never silently enter a denominator.
+- Contradictory or unrecognised markers, duplicate request ids, missing case references, missing
+  stages/scores/tolerances and non-frozen case versions are flagged and never silently enter a
+  denominator. Rates use only rows whose case reference is a frozen version.
 - A pass/fail wording against 95%/85%/100% requires ``--policy-confirmed-by`` plus
-  ``--failure-policy`` AND sufficient material (≥20 attempted rounds; ≥3 students each with all
-  five stages and no flagged rows). Even then the verdict is explicitly "as recorded".
+  ``--failure-policy`` AND sufficient clean material (≥20 valid rounds; ≥3 students each with all
+  five stages and no flagged rows; every triggered error scenario judged for feedback accuracy).
+  The official course-1 metric "明显错误决策演进触发率 100% 且解释准确" means: a triggered
+  scenario whose feedback accuracy is explicitly 否 fails the verdict; undecided accuracy or no
+  valid triggered sample withholds it. Threshold comparisons use the raw fractions; rounding is
+  display-only.
 
 Exit code 0 when the summary was produced, 2 on structural problems (missing files, wrong headers).
 """
@@ -78,68 +83,88 @@ def _tri(row: dict[str, str], column: str) -> str:
 
 
 def _rate(numerator: int, denominator: int, policy: str) -> dict[str, Any]:
-    value = round(numerator / denominator, 4) if denominator else None
+    """Raw fraction kept for comparisons; rounding is display-only."""
+    raw = numerator / denominator if denominator else None
     return {
         "numerator": numerator,
         "denominator": denominator,
-        "value": value,
+        "value": raw,
         "display": f"{numerator}/{denominator}" if denominator else "未知（分母为 0）",
         "policy": policy,
     }
 
 
-def _case_marker(row: dict[str, str], column: str, frozen: set[tuple[str, str]]) -> str | None:
+def _case_marker(row: dict[str, str], frozen: set[tuple[str, str]], *, case_column: str,
+                 version_column: str | None = None) -> str | None:
     """None when the row's case reference is a frozen version; a reason string otherwise."""
-    raw = row.get(column, "")
-    if not raw:
-        return None
-    case, separator, version = raw.partition("@")
-    if not separator or not case or not version.isdigit():
-        return f"格式错误:{raw}"
+    if version_column is None:
+        raw = row.get(case_column, "")
+        case, separator, version = raw.partition("@")
+    else:
+        case, version = row.get(case_column, ""), row.get(version_column, "")
+        separator = "@"
+    if not case or not version:
+        return f"缺少病例版本:{case}@{version}"
     if (case, version) not in frozen:
-        return f"非冻结版本:{raw}"
+        return f"非冻结版本:{case}@{version}"
     return None
 
 
 def summarize_qa(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) -> dict[str, Any]:
-    # An attempted round has a question; blank planned slots never count. A timed-out round may
-    # legitimately have no judgment, so "failed" is a separate bucket, never silently a miss.
-    filled = [row for row in rows if row.get("提问")]
-    contradictory = [row for row in filled if _tri(row, "是否一致") == YES and _tri(row, "失败或超时") == YES]
-    failed = [row for row in filled if _tri(row, "失败或超时") == YES and row not in contradictory]
-    judged = [row for row in filled if _tri(row, "是否一致") in (YES, NO) and row not in contradictory]
+    # An attempted round has a question; blank planned slots never count. An attempted round may
+    # only enter a denominator when its case reference is a frozen version, its request identity
+    # is unique, and its markers are usable — anything else is listed and excluded.
+    invalid: list[dict[str, str]] = []
+    attempted = [row for row in rows if row.get("提问")]
+    seen_requests: dict[tuple[str, str], int] = {}
+    for index, row in enumerate(rows, start=2):
+        if not row.get("提问"):
+            continue
+        marker = _case_marker(row, frozen, case_column="病例ID", version_column="版本")
+        if marker:
+            invalid.append({"row": index, "reason": marker})
+            continue
+        request_key = (row.get("会话匿名ID", ""), row.get("请求ID", ""))
+        seen_requests[request_key] = seen_requests.get(request_key, 0) + 1
+        if seen_requests[request_key] > 1:
+            invalid.append({"row": index,
+                            "reason": f"重复请求填报（会话/请求：{request_key[1] or request_key[0]}）"})
+            continue
+        if _tri(row, "是否一致") == YES and _tri(row, "失败或超时") == YES:
+            invalid.append({"row": index, "reason": "矛盾标记（失败或超时却判一致）"})
+            continue
+        if _tri(row, "是否一致") == "非法标记":
+            invalid.append({"row": index, "reason": f"是否一致为非法标记：{row.get('是否一致')}"})
+            continue
+    invalid_indexes = {item["row"] for item in invalid}
+    valid = [row for index, row in enumerate(rows, start=2)
+             if row.get("提问") and index not in invalid_indexes]
+    contradictory = [row for row in valid if _tri(row, "是否一致") == YES and _tri(row, "失败或超时") == YES]
+    failed = [row for row in valid if _tri(row, "失败或超时") == YES and _tri(row, "是否一致") != YES]
+    judged = [row for row in valid if _tri(row, "是否一致") in (YES, NO)]
     consistent = [row for row in judged if _tri(row, "是否一致") == YES]
     inconsistent = [row for row in judged if _tri(row, "是否一致") == NO]
     nonfailed_judged = [row for row in judged if _tri(row, "失败或超时") != YES]
     consistent_nonfailed = [row for row in consistent if _tri(row, "失败或超时") != YES]
-    undecided = [row for row in filled if _tri(row, "是否一致") == "未填写" and _tri(row, "失败或超时") != YES
-                 and row not in contradictory]
-    invalid_marker = [row for row in filled if _tri(row, "是否一致") == "非法标记"]
-    # The QA form stores 病例ID and 版本 in separate columns; combine them for the frozen check.
-    def qa_case_reference(row: dict[str, str]) -> dict[str, str]:
-        combined = dict(row)
-        combined["病例ID@版本"] = f"{row.get('病例ID', '')}@{row.get('版本', '')}"
-        return combined
-
-    unfrozen = sorted({marker for row in filled if row.get("病例ID")
-                       and (marker := _case_marker(qa_case_reference(row), "病例ID@版本", frozen))})
+    undecided = [row for row in valid if _tri(row, "是否一致") == "未填写" and _tri(row, "失败或超时") != YES]
     return {
         "planned_rows": len(rows),
-        "filled_rows": len(filled),
+        "filled_rows": len(attempted),
+        "valid_rows": len(valid),
         "consistent": len(consistent),
         "inconsistent": len(inconsistent),
         "failed_or_timeout": len(failed),
-        "contradictory": len(contradictory),
-        "invalid_marker_rows": len(invalid_marker),
         "judgement_missing": len(undecided),
+        "invalid_rows": invalid,
+        "invalid_row_count": len(invalid),
         "agreement_rate_excluding_failures": _rate(
             len(consistent_nonfailed), len(nonfailed_judged),
             "失败或超时的轮次不进分母（描述性比率；评审确认前不作为正式一致率）"),
         "agreement_rate_failures_as_miss": _rate(
-            len(consistent), len(filled),
+            len(consistent), len(valid),
             "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）"),
-        "unfrozen_or_invalid_case_references": unfrozen,
-        "note": "两种口径并列展示；哪一种是正式一致率由评审记录的政策决定，工具不代选。",
+        "note": "两种口径并列展示；哪一种是正式一致率由评审记录的政策决定，工具不代选。"
+                "仅有效行（冻结版本、请求唯一、标记可用）进入分母。",
     }
 
 
@@ -152,7 +177,7 @@ def summarize_student(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) 
         if not student:
             invalid.append({"row": index, "reason": "缺少实际匿名编号"})
             continue
-        marker = _case_marker(row, "病例ID及版本", frozen)
+        marker = _case_marker(row, frozen, case_column="病例ID及版本")
         if marker:
             invalid.append({"row": index, "student": student, "reason": marker})
             continue
@@ -206,12 +231,11 @@ def summarize_student(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) 
 
 def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) -> dict[str, Any]:
     invalid: list[dict[str, str]] = []
+    triggered_scenarios: list[dict[str, str]] = []
     for index, row in enumerate(rows, start=2):
-        combined = dict(row)
-        combined["病例ID@版本"] = f"{row.get('病例ID', '')}@{row.get('版本', '')}"
-        marker = _case_marker(combined, "病例ID@版本", frozen)
+        marker = _case_marker(row, frozen, case_column="病例ID", version_column="版本")
         if marker:
-            invalid.append({"row": index, "reason": marker})
+            invalid.append({"row": index, "scenario": row.get("计划场景ID", ""), "reason": marker})
     inclusion_undecided = [row for row in rows if _tri(row, "是否纳入错误触发分母") == "未填写"]
     in_denominator = [row for row in rows if _tri(row, "是否纳入错误触发分母") == YES]
     triggered = [row for row in in_denominator if _tri(row, "是否触发") == YES]
@@ -220,7 +244,12 @@ def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) ->
     accurate = [row for row in triggered if _tri(row, "反馈是否准确") == YES]
     inaccurate = [row for row in triggered if _tri(row, "反馈是否准确") == NO]
     accuracy_undecided = [row for row in triggered if _tri(row, "反馈是否准确") == "未填写"]
-    accuracy_on_not_triggered = [row for row in not_triggered if row.get("反馈是否准确")]
+    for row in triggered:
+        triggered_scenarios.append({
+            "scenario_id": row.get("计划场景ID", ""),
+            "case_reference": f"{row.get('病例ID', '')}@{row.get('版本', '')}",
+            "feedback_accuracy": _tri(row, "反馈是否准确"),
+        })
     return {
         "planned_rows": len(rows),
         "inclusion_undecided": len(inclusion_undecided),
@@ -236,43 +265,65 @@ def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) ->
             len(accurate), len(triggered), "仅在触发行内计算（描述性比率）"),
         "feedback_accuracy_detail": {"accurate": len(accurate), "inaccurate": len(inaccurate),
                                      "undecided": len(accuracy_undecided)},
-        "accuracy_marked_on_not_triggered_rows": len(accuracy_on_not_triggered),
+        "triggered_scenarios": triggered_scenarios,
+        "accuracy_marked_on_not_triggered_rows": len(
+            [row for row in not_triggered if row.get("反馈是否准确")]),
         "invalid_rows": invalid,
         "note": "正常对照与例外由评审显式排除，不自动计入分母；未判定逐项保留，遗漏分支不得静默排除。",
     }
 
 
 def _write_verdicts(summaries: dict[str, Any], confirmed_by: str, failure_policy: str) -> dict[str, Any]:
-    """Gate pass/fail wording on sufficient material; withhold otherwise, with reasons."""
+    """Gate pass/fail wording on sufficient clean material; withhold otherwise, with reasons.
+
+    Threshold comparisons use the raw fractions; the official course-1 metric requires the
+    triggered error scenarios to be explained accurately — an explicitly inaccurate feedback
+    record fails the verdict, while undecided accuracy or no valid triggered sample withholds it.
+    """
     reasons: list[str] = []
     qa, student, error = summaries["qa_20rounds"], summaries["student_expert"], summaries["error_evolution"]
     qa_rate = (qa["agreement_rate_excluding_failures"] if failure_policy == "excluding"
                else qa["agreement_rate_failures_as_miss"])
-    if qa["filled_rows"] < MIN_QA_ROUNDS:
-        reasons.append(f"问答已尝试轮次 {qa['filled_rows']} < {MIN_QA_ROUNDS}")
-    if qa["judgement_missing"] or qa["contradictory"] or qa["invalid_marker_rows"]:
-        reasons.append("问答存在未判定、矛盾或非法标记行")
-    if qa["unfrozen_or_invalid_case_references"]:
-        reasons.append("问答引用了非冻结或格式错误的病例版本")
+    if qa["valid_rows"] < MIN_QA_ROUNDS:
+        reasons.append(f"问答有效轮次 {qa['valid_rows']} < {MIN_QA_ROUNDS}")
+    if qa["invalid_row_count"]:
+        reasons.append(f"问答有 {qa['invalid_row_count']} 行被排除（重复请求/缺版本/矛盾/非法标记），修正后再判定")
     if student["complete_students"] < MIN_STUDENTS:
         reasons.append(f"完整五环节学生 {student['complete_students']} < {MIN_STUDENTS}")
     if student["invalid_rows"]:
-        reasons.append("学生评分存在被排除的无效行")
-    if error["inclusion_undecided"] or error["trigger_undecided"] or error["invalid_rows"]:
-        reasons.append("错误决策存在未判定或无效行")
-    if reasons:
-        return {"verdict": "verdict_withheld", "reasons": reasons,
-                "note": "材料不足以按已确认政策给出判定；描述性比率仍可在 summaries 中查看。",
-                "scope": "as_recorded only; not a certification, not an official acceptance"}
+        reasons.append(f"学生评分有 {len(student['invalid_rows'])} 行被排除，修正后再判定")
+    if error["invalid_rows"]:
+        reasons.append(f"错误决策有 {len(error['invalid_rows'])} 行引用非冻结或格式错误的病例版本")
+    if error["inclusion_undecided"] or error["trigger_undecided"]:
+        reasons.append("错误决策存在未判定的纳入或触发标记")
+    if error["in_denominator"] == 0:
+        reasons.append("错误决策分母为 0：没有纳入分母的场景")
+    elif error["triggered"] == 0:
+        reasons.append("无有效触发的错误场景样本")
+    elif error["feedback_accuracy_detail"]["undecided"]:
+        reasons.append("存在触发后未判定反馈是否准确的场景")
+
     qa_ok = (qa_rate["value"] or 0) >= 0.95
     student_ok = (student["overall_complete_students_rate_as_recorded"]["value"] or 0) >= 0.85
     error_ok = error["trigger_rate_as_recorded"]["value"] == 1.0 and error["in_denominator"] > 0
+    accuracy_ok = (error["feedback_accuracy_among_triggered"]["value"] == 1.0
+                   and error["feedback_accuracy_detail"]["undecided"] == 0)
+    if reasons:
+        return {"verdict": "verdict_withheld", "reasons": reasons,
+                "trace": {"qa_rate": qa_rate,
+                          "student_overall": student["overall_complete_students_rate_as_recorded"],
+                          "error_trigger": error["trigger_rate_as_recorded"],
+                          "error_triggered_scenarios": error["triggered_scenarios"]},
+                "note": "材料不足以按已确认政策给出判定；描述性比率仍可在 summaries 中查看。",
+                "scope": "as_recorded only; not a certification, not an official acceptance"}
     return {
-        "verdict": ("meets_target_as_recorded" if qa_ok and student_ok and error_ok
+        "verdict": ("meets_target_as_recorded" if qa_ok and student_ok and error_ok and accuracy_ok
                     else "below_target_as_recorded"),
         "applied_rates": {"qa": qa_rate,
                           "student_overall": student["overall_complete_students_rate_as_recorded"],
-                          "error_trigger": error["trigger_rate_as_recorded"]},
+                          "error_trigger": error["trigger_rate_as_recorded"],
+                          "error_feedback_accuracy": error["feedback_accuracy_among_triggered"]},
+        "error_triggered_scenarios": error["triggered_scenarios"],
         "failure_policy": failure_policy,
         "confirmed_by": confirmed_by,
         "scope": "as_recorded only; not a certification, not an official acceptance",

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "round": "2026-11-29 第四轮：评测总判定、导出脱敏、stall 调查纠正、恢复演练",
+  "baseline": {"sha": "0194770ae832ce7c5f38d82c68ef600c9609c07d",
+               "verified": "Push 46180128111、PR 46180132325 均 success"},
+  "batches": {
+    "tool_tests": {"file": "tests/test_delivery_and_forms_tools.py", "passed": 23, "failed": 0,
+                   "note": "评测汇总 10 项 + 导出准备 13 项（按本轮新语义重写）"},
+    "deadline_tests": {"file": "tests/test_nexent_deadlines.py", "passed": 31, "failed": 0,
+                       "note": "含新增的反馈重试重复保存断言"},
+    "roster_and_course": {"file": "tests/test_roster*.py + tests/test_course_terms.py", "passed": 31, "failed": 0},
+    "full_pytest": {"passed": 976, "failed": 0, "seconds": 235.75,
+                    "command": ".venv/Scripts/python.exe -m pytest -q",
+                    "log": "local-only/full-pytest-20261129-four-tasks.log",
+                    "note": "本轮无偶发失败"},
+    "engineering_samples": {"samples": 12, "complete": 12, "engineering_pass": 12,
+                            "code_sha_note": "在未提交工作树运行（记录 HEAD=0194770）；最终 SHA 的 CI 将再运行",
+                            "original_database_unchanged": True},
+    "compileall": "pass",
+    "evidence": {
+      "eval_verdict_three_states": ["accuracy-yes.json", "accuracy-no.json", "accuracy-blank.json"],
+      "eval_repro_19_19_19_20": "qa-repro-19-plus-1-failure.json",
+      "eval_empty_baseline": "forms-baseline-unfilled.json",
+      "export_before_after": ["repro/before-fix-review.json", "repro/after-fix-review.json",
+                              "repro/before-fix-observations.txt", "repro/after-fix-observations.txt"],
+      "deadline_investigation": "docs/evidence/2026-11-29-deadline-stall/investigation.md（已修正 500ms 归属与三类耗时区分）",
+      "restore_drill_one_shot": "docs/evidence/2026-11-29-restore-drill-twojob/report.json（17/17）",
+      "restore_drill_two_phase": "docs/evidence/2026-11-29-restore-drill-twojob/verify-two-phase.json（16/16）"
+    }
+  },
+  "real_provider_calls": 0,
+  "business_database_touched": False,
+  "not_done": [
+    "两份正式 agent.json 仍缺（须授权平台导出）",
+    "stall 套件内触发条件未复现：只给出已排除解释与诊断改进",
+    "评测表单仍为空表；现场随机抽取待评审；CAP 4 评分差异与 10 教学歧义待裁决",
+    "异机/容器恢复未验证（本轮范围明确为同机新目录）"
+  ]
+}

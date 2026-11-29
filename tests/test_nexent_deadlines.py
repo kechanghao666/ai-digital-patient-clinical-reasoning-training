@@ -326,9 +326,18 @@ def test_deadline_cancels_submitted_turn_and_same_request_retries_once(tmp_path,
         assert len(records) == 2
         if role == "patient":
             state = env.repository.get(sid, "demo-integration")
-            assert len(state.events) == 1
+            assert len(state.events) == 1  # the retry did not duplicate-save the ask event
             trace = state.events[0].result["adapter"]["trace"]
             assert trace["platform_first_final_event_ms"] >= trace["platform_first_event_ms"]
+        else:
+            # The retry must not duplicate-save the feedback record either: exactly one stored
+            # feedback, and re-posting with the same request id replays it without a new call.
+            feedback = retry_runtime.feedback_store.get(sid, "demo-integration")
+            assert feedback is not None
+            replay = env.client.post(path, headers=env.headers, json=payload)
+            assert replay.status_code == 200
+            assert replay.json() == result.json()  # replayed content identical
+            assert len(records) == 2  # the replay made no further platform call
 
 
 @pytest.mark.parametrize("name", ["NEXENT_CONNECT_TIMEOUT_S", "NEXENT_FIRST_EVENT_TIMEOUT_S", "NEXENT_TOTAL_TIMEOUT_S", "TURN_TTL_S"])

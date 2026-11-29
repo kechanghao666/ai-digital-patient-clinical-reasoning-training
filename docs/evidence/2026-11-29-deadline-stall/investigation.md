@@ -3,7 +3,7 @@
 ## 1. 既有日志保留了什么
 
 - `local-only/full-pytest-20261129-delivery-tools.log`：**2 行**——FAILED 节点行 + 批次摘要。无断言、无 elapsed 实测值。原因：保存方式是 `pytest -q | tail`，完整失败输出未被保留（trickle 那次同理）。
-- 唯一的历史实测值来自更早一轮写进测试注释的记录：trickle 变体失败时 `elapsed_ms=500`（见 `tests/test_nexent_deadlines.py::test_first_event_deadline_rejects_comment_trickle` 的注释）。
+- 唯一的历史实测值来自更早一轮写进测试注释的记录：**`test_first_event_deadline_rejects_comment_trickle`**（首事件截止 0.2s、总时长 2s、上界 1.0s）失败时的 `elapsed_ms=500`。它属于**另一用例的另一截止时间**，不能当作本用例（total 0.3s、上界 0.45s）的实测值——只作为"套件负载下调度开销可远超 150ms 余量"的旁证。
 
 ## 2. 计时构成（`backend/app/integration/nexent_client.py`）
 
@@ -22,12 +22,14 @@
 
 | 实验 | 次数 | 条件 | 失败 | 证据 |
 | --- | --- | --- | --- | --- |
-| A 单测正常负载 | 30 | 逐次独立 pytest | 0 | `exp-normal-30.json`（wall 2.31–2.4s） |
-| B 单测 4×CPU 满载 | 20 | 4 个占满进程 | 0 | `exp-load4-20.json`（wall 2.75–2.91s） |
-| C 整文件 | 3 | 全文件 | 0 | 31 passed ×3（6.65–6.93s） |
+| A 修前单测正常负载 | 30 | 逐次独立 pytest | 0 | `exp-normal-30.json`（pytest 进程 wall 2.31–2.40s；客户端 elapsed 仅在失败断言中出现，通过时不打印） |
+| B 修前单测 4×CPU 满载 | 20 | 4 个占满进程 | 0 | `exp-load4-20.json`（wall 2.75–2.91s） |
+| C 修前整文件 | 3 | 全文件 | 0 | 31 passed ×3（6.65–6.93s） |
 | 修后单测 6×CPU 满载 | 20 | 加宽后边界 | 0 | `exp-postfix-load6-20.json`（wall 2.81–3.39s） |
 
 累计 73 次、0 次复现；失败仅出现在完整套件历史运行中（2026-11-26 起 ≥3 轮：trickle×1、stall×2）。
+
+**三类耗时的区分**：pytest 进程 wall（上表，含夹具启动/关闭）≠ 客户端 `elapsed`（`NexentClient.run` 内 `started`→返回，仅在失败断言中出现）≠ `stop_outcome`（advisory stop 的结果）。实验 A/B 的通过运行没有 elapsed 输出——这是测量缺口；修后断言消息始终携带 elapsed 与 stop_outcomes，失败即有完整数据。
 
 ## 5. 本轮处置（保留原时限契约）
 
