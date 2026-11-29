@@ -240,6 +240,7 @@ try {
     score: { status: score.status, total_score: score.total_score, max_score: score.max_score,
       items: score.items.map(i => ({ item_id: i.item_id, stage: i.stage, score: i.score, max_score: i.max_score, reason: i.reason })) },
     feedback_source: feedback.source,
+    feedback_stages: [...stages],
     feedback_items: feedback.items.map(i => ({ stage: i.stage, comment: i.comment, improvement: i.improvement || "", basis_ids: i.basis_ids })),
     events: state.events.map(e => ({ seq: e.seq, action: e.action, intent: e.intent || null,
       exam_results: (e.result.exam_results || []).map(x => ({ name: x.name, result: x.result })),
