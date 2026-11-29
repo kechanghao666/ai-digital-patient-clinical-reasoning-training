@@ -244,9 +244,23 @@ await scenario("post-failure", async (sequence) => {
   const { context, page } = await newPage();
   try {
     await openTraining(page, sid);
+    // Exercise keyboard navigation at doubled content size on the desktop browser.
+    await page.addStyleTag({ content: "html { zoom: 2; }" });
+    const input = page.getByLabel("问诊内容");
+    const send = page.getByRole("button", { name: "发送", exact: true });
+    for (let tab = 0; tab < 80 && !await input.evaluate(el => el === document.activeElement); tab++) {
+      await page.keyboard.press("Tab");
+    }
+    if (!await input.evaluate(el => el === document.activeElement)) throw new Error("Tab 未能到达问诊输入框");
+    await page.keyboard.insertText("有高血压吗");
+    await page.keyboard.press("Tab");
+    check("post-failure", "200% 内容缩放时键盘焦点可到达可见的发送按钮", await send.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return el.matches(":focus-visible") && rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight;
+    }));
     await setControl({ hang: 4 });
     const waitingPost = postResponse(page, sid);
-    await clickSend(page, "有高血压吗");
+    await page.keyboard.press("Enter");
     const response = await waitingPost;
     sequence.push(`POST returned ${response.status()}`);
     await page.locator(".msg-bar.warn").waitFor({ timeout: 30000 });
@@ -256,6 +270,18 @@ await scenario("post-failure", async (sequence) => {
     check("post-failure", "POST 失败页面无新增问答", (await patientTexts(page)).length === 0 && (await doctorTexts(page)).length === 0);
     check("post-failure", "POST 失败服务端无新增事件", response.status() >= 400 && saved.state.events.length === 0);
     await page.screenshot({ path: path.join(OUT, "03-post-failure.png"), fullPage: true });
+    await setControl({ hang: 0 });
+    for (let tab = 0; tab < 80 && !await send.evaluate(el => el === document.activeElement); tab++) {
+      await page.keyboard.press("Tab");
+    }
+    if (!await send.evaluate(el => el === document.activeElement)) throw new Error("Tab 未能到达重试按钮");
+    const retry = postResponse(page, sid);
+    await page.keyboard.press("Enter");
+    const retried = await retry;
+    await page.locator(PATIENT).first().waitFor();
+    const result = await retried.json();
+    check("post-failure", "原样键盘重试后显示唯一持久回答", retried.ok()
+      && await turnMatches(page, "有高血压吗", result.event.result.answer) && (await detail(sid)).state.events.length === 1);
   } finally {
     await setControl({ hang: 0 });
     await context.close();
@@ -365,6 +391,14 @@ evidence.local_fake_status = await controlStatus();
 evidence.passed = evidence.checks.every((row) => row.ok);
 writeFileSync(path.join(OUT, "run.json"), JSON.stringify(evidence, null, 2), "utf-8");
 await browser.close();
-stack.child.kill();
+const forceStop = setTimeout(() => stack.child.kill(), 10000);
+try {
+  const exited = new Promise(resolve => stack.child.once("exit", resolve));
+  await fetch(stack.control + "/__shutdown", { method: "POST", signal: AbortSignal.timeout(5000) });
+  if (await exited !== 0) throw new Error("本地测试服务未正常退出");
+} finally {
+  clearTimeout(forceStop);
+  if (stack.child.exitCode === null && stack.child.signalCode === null) stack.child.kill();
+}
 console.log(`${evidence.passed ? "ALL CHECKS PASSED" : "REGRESSION DETECTED"} -> ${path.join(OUT, "run.json")}`);
 process.exit(evidence.passed ? 0 : 1);
