@@ -1,10 +1,10 @@
 {
-  "base": "http://127.0.0.1:44889",
+  "base": "http://127.0.0.1:10935",
   "session": {
     "public_id": "CASE-005",
     "case_id": "DKA-001",
     "version": 2,
-    "session_id": "73e5b8a6-c25e-4f9f-9ad4-43bf6d7f6763",
+    "session_id": "73802324-2bc4-4154-b5e9-5ae444dd8065",
     "questions": [
       "口渴、多饮和小便次数有变化吗",
       "有没有恶心呕吐、肚子痛、吃不下东西",

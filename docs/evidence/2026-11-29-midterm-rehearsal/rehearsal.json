@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "purpose": "2026-12-09 中期演示彩排；不是 12 月 9 日现场抽取结果",
-  "baseline_commit": "ca8e3c4e7f84fe6a090317f69714a8bcec8f24e4",
+  "baseline_commit": "85650e59eab04bbcb66eb63da860f3915343f5f7",
   "branch": "codex/feedback-protocol-fix",
   "clean_checkout": {
     "path": "E:\\AI数字病人临床思维训练\\local-only\\rehearsal-ca27159",
     "git_status_short": "",
-    "note": "干净检出；前端重建后恢复 web/dist 再运行，isolation.dirty_worktree=false"
+    "note": "干净检出；npm 重建后恢复原追踪 web/dist，isolation.dirty_worktree=false"
   },
   "operator": {
     "selector": "彩排代理操作者（CodeArts，按用户委托独立抽取）",
@@ -32,14 +32,14 @@
       "passed": 993,
       "failed": 0,
       "seconds": 255.62,
-      "note": "ca27159 干净检出全量；ca8e3c4 仅增加 smoke.mjs 反馈阶段字段，不影响 Python 测试"
+      "note": "ca27159 干净检出全量；后续提交仅为 e2e/文档，Python 测试代码未变"
     },
-    "npm_typecheck_build": "通过；重建后的 web/dist 与源码一致（提交后恢复原追踪产物）"
+    "npm_typecheck_build": "通过"
   },
   "engineering_samples": {
-    "command": "scripts/run_engineering_samples.py local-only/midterm-rehearsal-samples-ca8e3c4 --sample SIM-02 --sample SIM-07 --sample SIM-12",
+    "command": "scripts/run_engineering_samples.py local-only/final-verify-samples-85650e5 --sample SIM-02 --sample SIM-07 --sample SIM-12",
     "summary": {
-      "code_sha": "ca8e3c4e7f84fe6a090317f69714a8bcec8f24e4",
+      "code_sha": "85650e59eab04bbcb66eb63da860f3915343f5f7",
       "selected_samples": [
         "SIM-02",
         "SIM-07",
@@ -261,19 +261,19 @@
     "field_index": "samples-field-index.json"
   },
   "browser_demo": {
-    "command": "web/e2e/demo.py --case CASE-005 local-only/midterm-rehearsal-browser-ca8e3c4",
+    "command": "web/e2e/demo.py --case CASE-005 local-only/final-verify-browser-85650e5",
     "checks": {
       "passed": 13,
       "total": 13
     },
-    "code_sha": "ca8e3c4e7f84fe6a090317f69714a8bcec8f24e4",
+    "code_sha": "85650e59eab04bbcb66eb63da860f3915343f5f7",
     "dirty_worktree": false,
     "temporary_data_removed": true,
     "session": {
       "public_id": "CASE-005",
       "case_id": "DKA-001",
       "version": 2,
-      "session_id": "73e5b8a6-c25e-4f9f-9ad4-43bf6d7f6763",
+      "session_id": "73802324-2bc4-4154-b5e9-5ae444dd8065",
       "seal_seq": 13,
       "feedback_source": "local_rules",
       "feedback_stages": [

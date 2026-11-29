@@ -5,7 +5,7 @@
     "scenario": "normal",
     "case_id": "APPY-001",
     "case_version": 2,
-    "session_id": "3142d282-6b79-4457-b2c8-9e87c9b36a11",
+    "session_id": "9fd91ead-3dcd-4b24-b425-d35342d510ac",
     "seal_seq": 14,
     "score": {
       "total_score": 17.0,
@@ -109,7 +109,7 @@
     "scenario": "delay",
     "case_id": "APPY-001",
     "case_version": 2,
-    "session_id": "38240b38-2aec-411a-91ef-08c3083bd48d",
+    "session_id": "cb813b3b-f778-4624-97c4-74c2491d71b5",
     "seal_seq": 4,
     "score": {
       "total_score": 3.0,
@@ -163,7 +163,7 @@
     "scenario": "boundary",
     "case_id": "APPY-001",
     "case_version": 2,
-    "session_id": "fefc5f42-62cc-4720-9149-d731b4ca40aa",
+    "session_id": "0a6aca24-30c3-44fb-889c-2ac1e0f3a828",
     "seal_seq": 1,
     "score": {
       "total_score": 0.0,

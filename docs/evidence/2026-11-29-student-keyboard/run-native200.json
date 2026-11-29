@@ -1,0 +1,746 @@
+{
+  "mode": "simulator",
+  "auth": "local",
+  "public_case": "CASE-004",
+  "real_model_calls": 0,
+  "zoom": {
+    "requested": "200%",
+    "method": "native browser page zoom via Edge Ctrl+Shift+= (OS SendKeys)",
+    "native_control_note": "measured before/after DPR and CSS viewport",
+    "native": {
+      "before": {
+        "dpr": 1,
+        "innerWidth": 1416,
+        "innerHeight": 808
+      },
+      "after": {
+        "dpr": 2,
+        "innerWidth": 708,
+        "innerHeight": 404,
+        "visualViewportScale": 1
+      }
+    },
+    "runtime": {
+      "dpr": 2,
+      "innerWidth": 708,
+      "innerHeight": 404,
+      "visualViewportScale": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "学生登录页加载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "登录页初始焦点在账号输入框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":null,\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "Tab 从账号进入密码框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":null,\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "Tab 从密码进入登录按钮",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"aria\":null,\"text\":\"登录\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "错误密码显示可见错误提示",
+      "ok": true,
+      "detail": "账号或密码不正确，或账号已停用"
+    },
+    {
+      "name": "错误提示后 Shift+Tab 回到密码框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":null,\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "强制改密页键盘到达修改密码按钮",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"aria\":null,\"text\":\"修改密码\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "登录、强制改密并进入我的任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "任务列表可用键盘到达开始按钮",
+      "ok": true,
+      "detail": "Tab 次数 8"
+    },
+    {
+      "name": "开始训练后显示病例版本与训练号",
+      "ok": true,
+      "detail": "主诉 发热、咳嗽3天 呼吸内科/急诊 病例 CASE-004 v2 训练号 507fc728"
+    },
+    {
+      "name": "训练页键盘可到达问诊输入框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":\"问诊内容\",\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "切换标签后问诊草稿保留",
+      "ok": true,
+      "detail": "跨标签草稿检查"
+    },
+    {
+      "name": "问诊失败显示错误提示",
+      "ok": true,
+      "detail": "未收到本次提问的结果。输入已保留，请先原样重试以确认记录。"
+    },
+    {
+      "name": "问诊失败保留草稿",
+      "ok": true,
+      "detail": "发热多少度，有没有寒战"
+    },
+    {
+      "name": "问诊失败尚未新增问答",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "键盘原样重试得到唯一回答",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "问诊全部得到回答",
+      "ok": true,
+      "detail": "回答 4/4，兜底 0"
+    },
+    {
+      "name": "键盘可到达检查检索框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":\"检索检查\",\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "检查均由键盘开单",
+      "ok": true,
+      "detail": "胸部X线、血常规、血氧饱和度"
+    },
+    {
+      "name": "等待时长键盘选择 30 分钟",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "键盘到达推进时间按钮",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"aria\":null,\"text\":\"推进时间\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "检查结果回报可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "键盘从病历文本框回到保存按钮",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"aria\":null,\"text\":\"保存\",\"visible\":true,\"focus_visible\":true,\"dpr\":2,\"inner_width\":708,\"inner_height\":404}"
+    },
+    {
+      "name": "键盘选择处置选项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "封存前键盘可到达提交并评分",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "键盘完成封存并进入评分",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "评分页键盘可到达生成反馈",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "读取五环节反馈",
+      "ok": true,
+      "detail": "反馈行 5"
+    },
+    {
+      "name": "服务端封存、封存点、评分与反馈可定位",
+      "ok": true,
+      "detail": "训练 507fc728，封存点 12，评分 12/16，HTTP {\"state\":200,\"score\":200,\"feedback\":200}"
+    },
+    {
+      "name": "无未捕获前端脚本错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "focus_log": [
+    {
+      "target": "账号",
+      "tabs": 0,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": null,
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "当前密码",
+      "tabs": 2,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": null,
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "开始",
+      "tabs": 8,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "开始",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "问诊内容",
+      "tabs": 5,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "问诊内容",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "病历与诊断",
+      "tabs": 3,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "病历与诊断",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "问诊与检查",
+      "tabs": 1,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "问诊与检查",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "问诊内容",
+      "tabs": 0,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "问诊内容",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "问诊内容",
+      "tabs": 0,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "问诊内容",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "问诊内容",
+      "tabs": 0,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "问诊内容",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "问诊内容",
+      "tabs": 0,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "问诊内容",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "检索检查",
+      "tabs": 1,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "检索检查",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "开单：胸部X线",
+      "tabs": 9,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "开单",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "检索检查",
+      "tabs": 9,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "检索检查",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "开单：血常规",
+      "tabs": 9,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "开单",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "检索检查",
+      "tabs": 9,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "检索检查",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "开单：血氧饱和度",
+      "tabs": 9,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "开单",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "检索检查",
+      "tabs": 9,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "检索检查",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "等待分钟",
+      "tabs": 9,
+      "direction": "tab",
+      "active": {
+        "tag": "SELECT",
+        "aria": "等待分钟",
+        "text": "5 分钟\n10 分钟\n15 分钟\n30 分钟\n60 分钟\n120 分钟",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "病历与诊断",
+      "tabs": 8,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "病历与诊断",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "病历记录",
+      "tabs": 4,
+      "direction": "tab",
+      "active": {
+        "tag": "TEXTAREA",
+        "aria": "病历记录",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "鉴别诊断候选",
+      "tabs": 2,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": null,
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "支持点",
+      "tabs": 1,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": null,
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "提交鉴别诊断",
+      "tabs": 3,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "提交",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "主要诊断",
+      "tabs": 13,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "主要诊断",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "提交诊断",
+      "tabs": 1,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "提交",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "处置与提交",
+      "tabs": 10,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "处置与提交",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "处置选项",
+      "tabs": 2,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "经验性抗感染治疗",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "确认执行",
+      "tabs": 1,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": null,
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "执行",
+      "tabs": 2,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "执行",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "提交并评分",
+      "tabs": 1,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "提交并评分",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    },
+    {
+      "target": "生成反馈",
+      "tabs": 3,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "生成反馈",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 2,
+        "inner_width": 708,
+        "inner_height": 404
+      }
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "session": {
+    "case_version": 2,
+    "session_id": "507fc728-8749-4f27-a670-fa2803c6719a",
+    "training_number": "507fc728",
+    "questions": [
+      "发热多少度，有没有寒战",
+      "咳嗽咳痰吗",
+      "活动后有没有气短，休息后会不会好一点",
+      "吸烟多少年，有没有慢性支气管炎和药物过敏"
+    ],
+    "answers": [
+      "最高体温39℃，有寒战。",
+      "咳黄绿色的痰，咳得厉害时右侧胸口痛。",
+      "活动后气短，休息时好一点。",
+      "吸烟30年，有慢性支气管炎，没有药物过敏。"
+    ],
+    "sealed": true,
+    "seal_seq": 12,
+    "score": {
+      "total_score": 12,
+      "max_score": 16,
+      "status": "needs_review"
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "event_actions": [
+      {
+        "seq": 1,
+        "action": "ask"
+      },
+      {
+        "seq": 2,
+        "action": "ask"
+      },
+      {
+        "seq": 3,
+        "action": "ask"
+      },
+      {
+        "seq": 4,
+        "action": "ask"
+      },
+      {
+        "seq": 5,
+        "action": "order_exam"
+      },
+      {
+        "seq": 6,
+        "action": "order_exam"
+      },
+      {
+        "seq": 7,
+        "action": "order_exam"
+      },
+      {
+        "seq": 8,
+        "action": "wait"
+      },
+      {
+        "seq": 9,
+        "action": "update_notes"
+      },
+      {
+        "seq": 10,
+        "action": "submit_differential"
+      },
+      {
+        "seq": 11,
+        "action": "submit_diagnosis"
+      },
+      {
+        "seq": 12,
+        "action": "execute_treatment"
+      },
+      {
+        "seq": 13,
+        "action": "seal"
+      }
+    ]
+  },
+  "server_responses": {
+    "state": 200,
+    "score": 200,
+    "feedback": 200
+  },
+  "passed": true
+}

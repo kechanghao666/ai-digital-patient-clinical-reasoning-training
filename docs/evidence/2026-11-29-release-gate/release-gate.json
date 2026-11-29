@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checked_at": "2026-11-29",
   "branch": "codex/feedback-protocol-fix",
-  "head": "7e9d14a759978ba1edca62a2b461f3c793ded5c5",
+  "head": "85650e59eab04bbcb66eb63da860f3915343f5f7",
   "delivery": {
     "patient_export_present": false,
     "feedback_export_present": false,

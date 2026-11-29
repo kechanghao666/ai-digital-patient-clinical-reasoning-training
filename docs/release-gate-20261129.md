@@ -1,6 +1,6 @@
 # 正式平台包与发布条件核对（2026-11-29）
 
-本页只记录核对事实与待授权动作，不代替平台导出、实例导入或官方验收。基线：`codex/feedback-protocol-fix` 的 `8a8aa0192c19523556bbdac712a8d8aaa0083947`；本轮实际运行环境为 Windows 11、Python 3.11.18、Node 24.18.0。
+本页只记录核对事实与待授权动作，不代替平台导出、实例导入或官方验收。接手基线：`codex/feedback-protocol-fix` 的 `8a8aa0192c19523556bbdac712a8d8aaa0083947`；本轮核对提交 `85650e59eab04bbcb66eb63da860f3915343f5f7`；实际运行环境为 Windows 11、Python 3.11.18、Node 24.18.0。
 
 ## 1. 当前事实
 

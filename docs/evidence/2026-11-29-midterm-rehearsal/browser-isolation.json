@@ -5,7 +5,7 @@
   "real_model_calls": 0,
   "isolated_data": true,
   "temporary_data_removed": true,
-  "code_sha": "ca8e3c4e7f84fe6a090317f69714a8bcec8f24e4",
+  "code_sha": "85650e59eab04bbcb66eb63da860f3915343f5f7",
   "dirty_worktree": false,
   "source_sha256": {
     "web/e2e/demo.py": "63934d7f4880f8079504e691ecfddbf2d2c66df4a00c578c09bb81729d1d4e7c",
@@ -19,7 +19,7 @@
     "python": "3.11.18",
     "node": "v24.18.0",
     "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-    "output": "E:\\AI数字病人临床思维训练\\local-only\\rehearsal-ca27159\\local-only\\midterm-rehearsal-browser-ca8e3c4"
+    "output": "E:\\AI数字病人临床思维训练\\local-only\\rehearsal-ca27159\\local-only\\final-verify-browser-85650e5"
   },
   "browser_exit_code": 0,
   "checks_passed": 13,
