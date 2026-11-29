@@ -529,6 +529,43 @@ def test_summarizer_computes_rates_without_fabricating_verdicts(tmp_path, capsys
         in error["triggered_scenarios"]
     assert {"row": 6, "scenario": "APPY-001-5", "reason": "非冻结版本:APPY-999@9"} in error["invalid_rows"]
     assert report["verdicts_as_recorded"] is None  # no policy confirmation -> no pass/fail wording
+    assert qa["valid_row_numbers"] == [2, 3, 4]
+    assert qa["consistent_rows"] == [2] and qa["inconsistent_rows"] == [3]
+    assert qa["failed_or_timeout_rows"] == [4]
+    assert qa["invalid_row_numbers"] == [5, 6, 7]
+    assert excluding["row_numbers"] == [2, 3]
+    assert as_miss["row_numbers"] == [2, 3, 4]
+    assert student["invalid_row_numbers"] == [3, 4, 5, 6, 7, 8]
+    assert error["in_denominator_row_numbers"] == [3, 4, 5]
+    assert error["triggered_rows"] == [3, 4]
+    assert error["trigger_rate_as_recorded"]["row_numbers"] == [3, 4, 5]
+    assert error["feedback_accuracy_among_triggered"]["row_numbers"] == [3, 4]
+    assert error["feedback_accuracy_accurate_rows"] == [3]
+    assert error["feedback_accuracy_inaccurate_rows"] == [4]
+    assert error["invalid_row_numbers"] == [6]
+
+
+def test_student_agreement_exactly_at_eighty_five_percent(tmp_path, capsys):
+    qa_rows = [[f"QA-{i:02d}", "APPY-001", "2", "s1", f"r{i}", "问", "答", "", "", "是", "否", "评审甲", "", ""]
+               for i in range(1, 21)]
+    student_rows = []
+    for number in (1, 2, 3, 4):
+        for position, stage in enumerate(("病史采集", "检查选择", "鉴别诊断", "诊断", "治疗")):
+            agreed = "否" if (number, position) in {(1, 0), (2, 1), (3, 2)} else "是"
+            student_rows.append([f"待招募-{number}", f"S-{number}", "APPY-001@2", "", stage, "4", "4",
+                                 "±0.5", agreed, "", "评审乙", ""])
+    error_rows = [[f"APPY-001-{i}", "APPY-001", "2", "漏检查", "", "", "", "", "", "是", "恶化", "是", "是",
+                   "审核人", ""] for i in range(1, 11)]
+    _write_forms(tmp_path, qa_rows, student_rows, error_rows)
+    report = _run_summarizer(tmp_path, capsys, "--policy-confirmed-by", "评审组长",
+                             "--failure-policy", "as_miss")
+    student = report["summaries"]["student_expert"]
+    rate = student["overall_complete_students_rate_as_recorded"]
+    assert (rate["numerator"], rate["denominator"], rate["value"]) == (17, 20, 0.85)
+    assert len(rate["row_numbers"]) == 20 and rate["row_numbers"] == list(range(2, 22))
+    verdict = report["verdicts_as_recorded"]
+    assert verdict["verdict"] == "meets_target_as_recorded"
+    assert verdict["applied_rates"]["student_overall"]["value"] == 0.85
 
 
 def test_qa_repro_nineteen_consistent_one_failed_is_19_over_19_and_19_over_20(tmp_path, capsys):

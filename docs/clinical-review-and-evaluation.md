@@ -33,3 +33,32 @@
 | 现场及部署（五例可用，专项随机 1 例 + 通用随机 ≥3 条） | 同上 | 版本、环境、随机用例、实际轨迹、运行结果 | 独立机器/干净环境复建与现场抽取 |
 
 **保留原分类不动**：4 个肺炎评分差异（CAP-001 v1/v2 各两种问法，当前 0/1，见[工程接手](../docs/工程接手.md)「待教学确认的计分口径」）与 10 个教学歧义场景（`o3_compound_*` 报告的 `for_teaching_review`）继续作为既有开发集单列，待教学负责人另行裁定；正式抽样若命中同类问题，须按事先确定的规则计入，不能为提高结果事后排除。医学审核是项目为教学使用设置的要求；实际医学意见、学生成绩与评审结论由相应人员填写。
+### 4 个肺炎评分差异逐项索引
+
+依据固定报告 [`o3_compound_post_c5c50ce.json`](../evaluation/reports/o3_compound_post_c5c50ce.json) 的 `runs[index]`。下表只展开既有 4 行 `deviation_rubric_asked_no_credit`，不改变分类、分母或判定。
+
+| 报告行 | 病例/版本 | 场景 | 问句与实际回答 | 量表与当前分 | 请临床/教学人员决定 |
+| --- | --- | --- | --- | --- | --- |
+| `runs[35]` | CAP-001 v1 | `S3_one_shot_dyspnea` | “有没有气短或呼吸困难？”→“活动后气短。” | `f_dyspnea`“询问气短和呼吸困难”；0/1，仅取得 `f_dyspnea#a1` | 只问一句并得到“活动后气短”，是否应满足 1/1；还是必须追问活动耐量/呼吸困难程度？ |
+| `runs[36]` | CAP-001 v1 | `S2_dyspnea_two_questions` | “有没有气短？”→“活动后气短。”；“呼吸困难吗？”→“活动后气短。” | 同上；0/1，两次回答均只指向 `f_dyspnea#a1` | 分两轮换说法是否算问齐；重复同一片段是否应视为未新增证据？ |
+| `runs[39]` | CAP-001 v2 | `S3_one_shot_dyspnea` | “有没有气短或呼吸困难？”→“活动后气短。” | 同上；0/1，仅取得 `f_dyspnea#a1` | 同 v1 单问口径；是否需要按版本分别冻结？ |
+| `runs[40]` | CAP-001 v2 | `S2_dyspnea_two_questions` | “有没有气短？”→“活动后气短。”；“呼吸困难吗？”→“活动后气短。” | 同上；0/1，两次回答均只指向 `f_dyspnea#a1` | 同 v1 分轮口径；是否允许将重复回答计为完成度？ |
+
+### 10 个教学歧义场景逐项索引
+
+依据同一固定报告 `runs[index]` 的 `for_teaching_review` 行。下表只展开既有 10 行，不改变分类或分母；`evidence_events` 为该行实际封存事件。
+
+| 报告行 | 病例/版本 | 场景 | 已记录问句与回答 | 当前判定 | 原始证据 | 请临床/教学人员决定 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `runs[37]` | CAP-001 v1 | `S1c_dyspnea_then_vague` | 气短问→“活动后气短。”；“后来呢？”→发热寒战 | 0/1 | `runs[37].turns`、`evidence_events[0]` | “后来呢”转到无关症状，是否影响气短问诊完整度？ |
+| `runs[41]` | CAP-001 v2 | `S1c_dyspnea_then_vague` | 同上；v2 追问得到起病信息 | 0/1 | `runs[41].turns`、`evidence_events[0]` | 同场景不同版本追问内容不同，是否应分别计分？ |
+| `runs[78]` | DKA-001 v1 | `S2b_generic_stop_medication` | 诱因问→“三天前感冒发烧。”；“有没有停药？”→“胰岛素自己停了两天。” | 2/2 | `runs[78].turns`、`evidence_events[0]` | 泛问“停药”得到胰岛素停药，是否足以满足“胰岛素是否中断”？ |
+| `runs[84]` | DKA-001 v2 | `S2b_generic_stop_medication` | 同上 | 2/2 | `runs[84].turns`、`evidence_events[0]` | 同 v1；是否要求明确说出“胰岛素”？ |
+| `runs[87]` | STROKE-001 v1 | `S1c_onset_time_then_vague` | 起病时间问→“上午9点半……”；“后来呢？”→肢体症状 | 2/2 | `runs[87].turns`、`evidence_events[0]` | “后来呢”是否可作为起病时间问诊的合格追问？ |
+| `runs[91]` | STROKE-001 v2 | `S1c_onset_time_then_vague` | 同上 | 2/2 | `runs[91].turns`、`evidence_events[0]` | 同 v1；是否因追问内容不同而改变？ |
+| `runs[95]` | STROKE-001 v1 | `S1c_afib_then_vague` | 房颤问→“有房颤好几年。”；“后来呢？”→高血压史 | 1/1 | `runs[95].turns`、`evidence_events[0]` | 追问转到高血压，是否影响房颤问诊计分？ |
+| `runs[99]` | STROKE-001 v2 | `S1c_afib_then_vague` | 同上 | 1/1 | `runs[99].turns`、`evidence_events[0]` | 同 v1；是否要求区分“有房颤”和“规律服药”？ |
+| `runs[105]` | STROKE-001 v1 | `S2b_surgery_without_trauma_word` | 抗凝、出血、手术三问；出血问回答含“没有外伤” | 1/1 | `runs[105].turns`、`evidence_events[0..1]` | 未明问“外伤”但回答主动提及，是否满足“手术外伤史”量表？ |
+| `runs[110]` | STROKE-001 v2 | `S2b_surgery_without_trauma_word` | 同上 | 1/1 | `runs[110].turns`、`evidence_events[0..1]` | 同 v1；主动披露是否应改变计分或仅记录为额外信息？ |
+
+上述 14 行均保留原报告判定；教学负责人需在正式抽样前确认计分口径和例外。`docs/工程接手.md`「待教学确认的计分口径」保留原始背景，本表仅提供逐项定位。

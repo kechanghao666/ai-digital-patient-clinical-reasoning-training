@@ -1,0 +1,270 @@
+{
+  "ok": true,
+  "frozen_case_versions": [
+    "APPY-001@2",
+    "CAP-001@2",
+    "DKA-001@2",
+    "STEMI-001@3",
+    "STROKE-001@2"
+  ],
+  "summaries": {
+    "qa_20rounds": {
+      "planned_rows": 20,
+      "filled_rows": 20,
+      "valid_rows": 20,
+      "valid_row_numbers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "consistent": 0,
+      "consistent_rows": [],
+      "inconsistent": 0,
+      "inconsistent_rows": [],
+      "failed_or_timeout": 20,
+      "failed_or_timeout_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "judgement_missing": 0,
+      "judgement_missing_rows": [],
+      "invalid_rows": [],
+      "invalid_row_count": 0,
+      "invalid_row_numbers": [],
+      "agreement_rate_excluding_failures": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "display": "未知（分母为 0）",
+        "policy": "失败或超时的轮次不进分母（描述性比率；评审确认前不作为正式一致率）",
+        "row_numbers": []
+      },
+      "agreement_rate_failures_as_miss": {
+        "numerator": 0,
+        "denominator": 20,
+        "value": 0.0,
+        "display": "0/20",
+        "policy": "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）",
+        "row_numbers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "note": "两种口径并列展示；哪一种是正式一致率由评审记录的政策决定，工具不代选。仅有效行（冻结版本、请求唯一、标记可用）进入分母；row_numbers 可直接回到 CSV 行。"
+    },
+    "student_expert": {
+      "students_recorded": 1,
+      "complete_students": 0,
+      "complete_student_ids": [],
+      "overall_complete_students_rate_as_recorded": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "display": "未知（分母为 0）",
+        "policy": "仅完整五环节学生的有效行（描述性比率）",
+        "row_numbers": []
+      },
+      "students": [
+        {
+          "student": "S-1",
+          "stages_present": [
+            "检查选择",
+            "病史采集",
+            "诊断",
+            "鉴别诊断"
+          ],
+          "all_five_stages": false,
+          "valid_rows": 4,
+          "valid_row_numbers": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "agreed": 4,
+          "agreement_rate_as_recorded": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "display": "4/4",
+            "policy": "按该生有效行计算（描述性比率）",
+            "row_numbers": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ],
+      "invalid_rows": [],
+      "invalid_row_numbers": [],
+      "material_gate": {
+        "min_students": 3,
+        "complete_students": 0,
+        "invalid_row_count": 0
+      },
+      "note": "重复行、缺环节、空判断、非法版本或格式、缺原分/容差的行均不进有效分母，逐行列出；每个比率带 row_numbers 供回查。"
+    },
+    "error_evolution": {
+      "planned_rows": 2,
+      "valid_rows": 2,
+      "valid_row_numbers": [
+        2,
+        3
+      ],
+      "inclusion_undecided": 0,
+      "inclusion_undecided_rows": [],
+      "in_denominator": 0,
+      "in_denominator_scenarios": [],
+      "in_denominator_row_numbers": [],
+      "excluded_from_denominator": 2,
+      "triggered": 0,
+      "triggered_rows": [],
+      "not_triggered": 0,
+      "trigger_undecided": 0,
+      "trigger_undecided_rows": [],
+      "trigger_rate_as_recorded": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "display": "未知（分母为 0）",
+        "policy": "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+        "row_numbers": []
+      },
+      "feedback_accuracy_among_triggered": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "display": "未知（分母为 0）",
+        "policy": "仅在触发行内计算（描述性比率）",
+        "row_numbers": []
+      },
+      "feedback_accuracy_detail": {
+        "accurate": 0,
+        "inaccurate": 0,
+        "undecided": 0
+      },
+      "feedback_accuracy_accurate_rows": [],
+      "feedback_accuracy_inaccurate_rows": [],
+      "feedback_accuracy_undecided_rows": [],
+      "triggered_scenarios": [],
+      "accuracy_marked_on_not_triggered_rows": 0,
+      "invalid_rows": [],
+      "invalid_row_count": 0,
+      "invalid_row_numbers": [],
+      "note": "正常对照与例外由评审显式排除，不自动计入分母；未判定逐项保留，遗漏分支不得静默排除；每个比率带 row_numbers 供回查。"
+    }
+  },
+  "verdicts_as_recorded": {
+    "verdict": "verdict_withheld",
+    "reasons": [
+      "完整五环节学生 0 < 3",
+      "错误决策分母为 0：没有纳入分母的场景"
+    ],
+    "trace": {
+      "qa_rate": {
+        "numerator": 0,
+        "denominator": 20,
+        "value": 0.0,
+        "display": "0/20",
+        "policy": "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）",
+        "row_numbers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "student_overall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "display": "未知（分母为 0）",
+        "policy": "仅完整五环节学生的有效行（描述性比率）",
+        "row_numbers": []
+      },
+      "error_trigger": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "display": "未知（分母为 0）",
+        "policy": "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+        "row_numbers": []
+      },
+      "error_triggered_scenarios": []
+    },
+    "note": "材料不足以按已确认政策给出判定；描述性比率仍可在 summaries 中查看。",
+    "scope": "as_recorded only; not a certification, not an official acceptance"
+  },
+  "scope": "Counts and rates over valid rows only; missing rows never enter a denominator."
+}

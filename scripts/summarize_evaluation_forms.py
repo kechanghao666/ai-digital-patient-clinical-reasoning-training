@@ -82,16 +82,20 @@ def _tri(row: dict[str, str], column: str) -> str:
     return "非法标记"
 
 
-def _rate(numerator: int, denominator: int, policy: str) -> dict[str, Any]:
+def _rate(numerator: int, denominator: int, policy: str,
+          rows: list[int] | None = None) -> dict[str, Any]:
     """Raw fraction kept for comparisons; rounding is display-only."""
     raw = numerator / denominator if denominator else None
-    return {
+    result = {
         "numerator": numerator,
         "denominator": denominator,
         "value": raw,
         "display": f"{numerator}/{denominator}" if denominator else "未知（分母为 0）",
         "policy": policy,
     }
+    if rows is not None:
+        result["row_numbers"] = rows
+    return result
 
 
 def _case_marker(row: dict[str, str], frozen: set[tuple[str, str]], *, case_column: str,
@@ -140,43 +144,56 @@ def summarize_qa(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) -> di
             invalid.append({"row": index, "reason": f"是否一致为非法标记：{row.get('是否一致')}"})
             continue
     invalid_indexes = {item["row"] for item in invalid}
-    valid = [row for index, row in enumerate(rows, start=2)
-             if row.get("提问") and index not in invalid_indexes]
-    failed = [row for row in valid if _tri(row, "失败或超时") == YES and _tri(row, "是否一致") != YES]
-    judged = [row for row in valid if _tri(row, "是否一致") in (YES, NO)]
-    consistent = [row for row in judged if _tri(row, "是否一致") == YES]
-    inconsistent = [row for row in judged if _tri(row, "是否一致") == NO]
-    nonfailed_judged = [row for row in judged if _tri(row, "失败或超时") != YES]
-    consistent_nonfailed = [row for row in consistent if _tri(row, "失败或超时") != YES]
+    valid_pairs = [(index, row) for index, row in enumerate(rows, start=2)
+                   if row.get("提问") and index not in invalid_indexes]
+    valid = [row for _, row in valid_pairs]
+    failed_pairs = [(index, row) for index, row in valid_pairs
+                    if _tri(row, "失败或超时") == YES and _tri(row, "是否一致") != YES]
+    judged_pairs = [(index, row) for index, row in valid_pairs if _tri(row, "是否一致") in (YES, NO)]
+    consistent_pairs = [(index, row) for index, row in judged_pairs if _tri(row, "是否一致") == YES]
+    inconsistent_pairs = [(index, row) for index, row in judged_pairs if _tri(row, "是否一致") == NO]
+    nonfailed_judged_pairs = [(index, row) for index, row in judged_pairs if _tri(row, "失败或超时") != YES]
+    consistent_nonfailed_pairs = [(index, row) for index, row in consistent_pairs
+                                  if _tri(row, "失败或超时") != YES]
     undecided = [index for index, row in enumerate(rows, start=2) if row.get("提问")
                  and index not in invalid_indexes and _tri(row, "是否一致") == "未填写"
                  and _tri(row, "失败或超时") != YES]
+    failed = [row for _, row in failed_pairs]
+    consistent = [row for _, row in consistent_pairs]
+    inconsistent = [row for _, row in inconsistent_pairs]
     return {
         "planned_rows": len(rows),
         "filled_rows": len(attempted),
         "valid_rows": len(valid),
+        "valid_row_numbers": [index for index, _ in valid_pairs],
         "consistent": len(consistent),
+        "consistent_rows": [index for index, _ in consistent_pairs],
         "inconsistent": len(inconsistent),
+        "inconsistent_rows": [index for index, _ in inconsistent_pairs],
         "failed_or_timeout": len(failed),
+        "failed_or_timeout_rows": [index for index, _ in failed_pairs],
         "judgement_missing": len(undecided),
         "judgement_missing_rows": undecided,
         "invalid_rows": invalid,
         "invalid_row_count": len(invalid),
+        "invalid_row_numbers": [item["row"] for item in invalid],
         "agreement_rate_excluding_failures": _rate(
-            len(consistent_nonfailed), len(nonfailed_judged),
-            "失败或超时的轮次不进分母（描述性比率；评审确认前不作为正式一致率）"),
+            len(consistent_nonfailed_pairs), len(nonfailed_judged_pairs),
+            "失败或超时的轮次不进分母（描述性比率；评审确认前不作为正式一致率）",
+            [index for index, _ in nonfailed_judged_pairs]),
         "agreement_rate_failures_as_miss": _rate(
-            len(consistent), len(nonfailed_judged) + len(failed),
-            "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）"),
+            len(consistent_pairs), len(nonfailed_judged_pairs) + len(failed_pairs),
+            "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）",
+            [index for index, _ in nonfailed_judged_pairs] + [index for index, _ in failed_pairs]),
         "note": "两种口径并列展示；哪一种是正式一致率由评审记录的政策决定，工具不代选。"
-                "仅有效行（冻结版本、请求唯一、标记可用）进入分母。",
+                "仅有效行（冻结版本、请求唯一、标记可用）进入分母；row_numbers 可直接回到 CSV 行。",
     }
 
 
 def summarize_student(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) -> dict[str, Any]:
     invalid: list[dict[str, str]] = []
     seen: dict[tuple[str, str, str, str], int] = {}
-    students: dict[str, dict[str, list[dict]]] = {}
+    students: dict[str, dict[str, list[tuple[int, dict]]]] = {}
     for index, row in enumerate(rows, start=2):
         student = row.get("实际匿名编号")
         if not student:
@@ -205,61 +222,78 @@ def summarize_student(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) 
         if not row.get("事先确认容差"):
             invalid.append({"row": index, "student": student, "reason": "缺少事先确认容差"})
             continue
-        students.setdefault(student, {}).setdefault(stage, []).append(row)
+        students.setdefault(student, {}).setdefault(stage, []).append((index, row))
     result = []
     for student, stages in sorted(students.items()):
-        all_rows = [row for stage_rows in stages.values() for row in stage_rows]
+        all_pairs = [pair for stage_pairs in stages.values() for pair in stage_pairs]
+        all_rows = [row for _, row in all_pairs]
         agreed = sum(1 for row in all_rows if _tri(row, "是否一致") == YES)
         result.append({
             "student": student,
             "stages_present": sorted(stages),
             "all_five_stages": len(stages) == len(STAGES),
             "valid_rows": len(all_rows),
+            "valid_row_numbers": [index for index, _ in all_pairs],
             "agreed": agreed,
-            "agreement_rate_as_recorded": _rate(agreed, len(all_rows), "按该生有效行计算（描述性比率）"),
+            "agreement_rate_as_recorded": _rate(agreed, len(all_rows), "按该生有效行计算（描述性比率）",
+                                                [index for index, _ in all_pairs]),
         })
     complete = [entry for entry in result if entry["all_five_stages"]]
     agreed_total = sum(entry["agreed"] for entry in complete)
     valid_total = sum(entry["valid_rows"] for entry in complete)
+    complete_rows = sorted(index for entry in complete for index in entry["valid_row_numbers"])
     return {
         "students_recorded": len(result),
         "complete_students": len(complete),
+        "complete_student_ids": [entry["student"] for entry in complete],
         "overall_complete_students_rate_as_recorded": _rate(
-            agreed_total, valid_total, "仅完整五环节学生的有效行（描述性比率）"),
+            agreed_total, valid_total, "仅完整五环节学生的有效行（描述性比率）", complete_rows),
         "students": result,
         "invalid_rows": invalid,
+        "invalid_row_numbers": [item["row"] for item in invalid],
         "material_gate": {"min_students": MIN_STUDENTS, "complete_students": len(complete),
                           "invalid_row_count": len(invalid)},
-        "note": "重复行、缺环节、空判断、非法版本或格式、缺原分/容差的行均不进有效分母，逐行列出。",
+        "note": "重复行、缺环节、空判断、非法版本或格式、缺原分/容差的行均不进有效分母，逐行列出；"
+                "每个比率带 row_numbers 供回查。",
     }
 
 
 def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) -> dict[str, Any]:
     invalid: list[dict[str, str]] = []
     planned_count = len(rows)
-    valid_rows = []
+    valid_pairs: list[tuple[int, dict]] = []
     triggered_scenarios: list[dict[str, str]] = []
+    seen_scenarios: dict[str, int] = {}
     for index, row in enumerate(rows, start=2):
+        scenario_id = row.get("计划场景ID", "")
+        if not scenario_id:
+            invalid.append({"row": index, "scenario": "", "reason": "缺少计划场景ID"})
+            continue
+        seen_scenarios[scenario_id] = seen_scenarios.get(scenario_id, 0) + 1
+        if seen_scenarios[scenario_id] > 1:
+            invalid.append({"row": index, "scenario": scenario_id, "reason": "重复场景填报"})
+            continue
         marker = _case_marker(row, frozen, case_column="病例ID", version_column="版本")
         if marker:
-            invalid.append({"row": index, "scenario": row.get("计划场景ID", ""), "reason": marker})
+            invalid.append({"row": index, "scenario": scenario_id, "reason": marker})
             continue
         bad_columns = [col for col in ("是否纳入错误触发分母", "是否触发", "反馈是否准确") if _tri(row, col) == "非法标记"]
         if bad_columns:
-            invalid.append({"row": index, "scenario": row.get("计划场景ID", ""),
+            invalid.append({"row": index, "scenario": scenario_id,
                             "reason": "非法标记：" + "、".join(bad_columns)})
             continue
-        valid_rows.append(row)
-    rows = valid_rows
-    inclusion_undecided = [row for row in rows if _tri(row, "是否纳入错误触发分母") == "未填写"]
-    in_denominator = [row for row in rows if _tri(row, "是否纳入错误触发分母") == YES]
-    triggered = [row for row in in_denominator if _tri(row, "是否触发") == YES]
-    not_triggered = [row for row in in_denominator if _tri(row, "是否触发") == NO]
-    trigger_undecided = [row for row in in_denominator if _tri(row, "是否触发") == "未填写"]
-    accurate = [row for row in triggered if _tri(row, "反馈是否准确") == YES]
-    inaccurate = [row for row in triggered if _tri(row, "反馈是否准确") == NO]
-    accuracy_undecided = [row for row in triggered if _tri(row, "反馈是否准确") == "未填写"]
-    for row in triggered:
+        valid_pairs.append((index, row))
+    inclusion_undecided = [(index, row) for index, row in valid_pairs
+                           if _tri(row, "是否纳入错误触发分母") == "未填写"]
+    in_denominator = [(index, row) for index, row in valid_pairs
+                      if _tri(row, "是否纳入错误触发分母") == YES]
+    triggered = [(index, row) for index, row in in_denominator if _tri(row, "是否触发") == YES]
+    not_triggered = [(index, row) for index, row in in_denominator if _tri(row, "是否触发") == NO]
+    trigger_undecided = [(index, row) for index, row in in_denominator if _tri(row, "是否触发") == "未填写"]
+    accurate = [(index, row) for index, row in triggered if _tri(row, "反馈是否准确") == YES]
+    inaccurate = [(index, row) for index, row in triggered if _tri(row, "反馈是否准确") == NO]
+    accuracy_undecided = [(index, row) for index, row in triggered if _tri(row, "反馈是否准确") == "未填写"]
+    for _, row in triggered:
         triggered_scenarios.append({
             "scenario_id": row.get("计划场景ID", ""),
             "case_reference": f"{row.get('病例ID', '')}@{row.get('版本', '')}",
@@ -267,24 +301,39 @@ def summarize_error(rows: list[dict[str, str]], frozen: set[tuple[str, str]]) ->
         })
     return {
         "planned_rows": planned_count,
+        "valid_rows": len(valid_pairs),
+        "valid_row_numbers": [index for index, _ in valid_pairs],
         "inclusion_undecided": len(inclusion_undecided),
+        "inclusion_undecided_rows": [index for index, _ in inclusion_undecided],
         "in_denominator": len(in_denominator),
-        "excluded_from_denominator": len(rows) - len(in_denominator) - len(inclusion_undecided),
+        "in_denominator_scenarios": [row.get("计划场景ID", "") for _, row in in_denominator],
+        "in_denominator_row_numbers": [index for index, _ in in_denominator],
+        "excluded_from_denominator": len(valid_pairs) - len(in_denominator) - len(inclusion_undecided),
         "triggered": len(triggered),
+        "triggered_rows": [index for index, _ in triggered],
         "not_triggered": len(not_triggered),
         "trigger_undecided": len(trigger_undecided),
+        "trigger_undecided_rows": [index for index, _ in trigger_undecided],
         "trigger_rate_as_recorded": _rate(
             len(triggered), len(in_denominator),
-            "分母以『是否纳入错误触发分母=是』为准（描述性比率）"),
+            "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+            [index for index, _ in in_denominator]),
         "feedback_accuracy_among_triggered": _rate(
-            len(accurate), len(triggered), "仅在触发行内计算（描述性比率）"),
+            len(accurate), len(triggered), "仅在触发行内计算（描述性比率）",
+            [index for index, _ in triggered]),
         "feedback_accuracy_detail": {"accurate": len(accurate), "inaccurate": len(inaccurate),
                                      "undecided": len(accuracy_undecided)},
+        "feedback_accuracy_accurate_rows": [index for index, _ in accurate],
+        "feedback_accuracy_inaccurate_rows": [index for index, _ in inaccurate],
+        "feedback_accuracy_undecided_rows": [index for index, _ in accuracy_undecided],
         "triggered_scenarios": triggered_scenarios,
         "accuracy_marked_on_not_triggered_rows": len(
-            [row for row in not_triggered if row.get("反馈是否准确")]),
+            [row for _, row in not_triggered if row.get("反馈是否准确")]),
         "invalid_rows": invalid,
-        "note": "正常对照与例外由评审显式排除，不自动计入分母；未判定逐项保留，遗漏分支不得静默排除。",
+        "invalid_row_count": len(invalid),
+        "invalid_row_numbers": [item["row"] for item in invalid],
+        "note": "正常对照与例外由评审显式排除，不自动计入分母；未判定逐项保留，遗漏分支不得静默排除；"
+                "每个比率带 row_numbers 供回查。",
     }
 
 
