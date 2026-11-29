@@ -1,6 +1,7 @@
 {
   "synthetic": true,
   "warning": "合成演练副本，不是正式评审；不得把本文件当作真人评分或官方结论",
+  "baseline_commit": "5c49b759c273d1329116e1b7ee7e1589ce93a937",
   "case": "APPY-001@2",
   "sources": {
     "synthetic": true,
@@ -61,7 +62,8 @@
         "intent": null
       },
       "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 135 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认请普外科会诊并准备手术（未找到满足时点和证据类型的事件） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）"
-    }
+    },
+    "baseline_commit": "5c49b759c273d1329116e1b7ee7e1589ce93a937"
   },
   "row_level_reconciliation": {
     "qa": {
@@ -167,7 +169,6 @@
     "qa_2_of_2_rows_2_3": true,
     "student_5_of_5_rows_2_to_6": true,
     "error_1_of_1_row_4": true,
-    "all_sources_case_version_2": true,
     "same_training_multiple_requests_distinct": true,
     "teacher_review_not_entered_as_system_original": true
   },

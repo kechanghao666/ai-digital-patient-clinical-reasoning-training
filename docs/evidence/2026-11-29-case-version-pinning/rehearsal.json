@@ -1,5 +1,5 @@
 {
-  "baseline_commit": "c26f04ad46c2d120f12f3866c8a39cf2857034c1",
+  "baseline_commit": "5c49b759c273d1329116e1b7ee7e1589ce93a937",
   "case": {
     "case_id": "TEACH-VER-001",
     "public_id": "CASE-T100",
@@ -9,7 +9,7 @@
     "B_rubric_ex_us_weight": 4
   },
   "student_a_partial_before_B": {
-    "session_id": "1ff8632f-1a5a-4fd8-aa36-acf696c1a39d",
+    "session_id": "cafc2ceb-5fbc-4195-8296-9ae2cc001958",
     "resumed_after_B": true,
     "detail_before_seal_case": {
       "public_id": "CASE-T100",
@@ -35,7 +35,7 @@
       "score": 2.0,
       "max_score": 2.0,
       "evidence_event_ids": [
-        "c7dbc51b-181b-444b-9007-8be30421c0e1"
+        "5a1a9984-09e4-48ff-a794-fcb69a8814cb"
       ],
       "reason": "已找到符合条件的事件证据",
       "improvement": ""
@@ -52,7 +52,7 @@
       "score": 4.0,
       "max_score": 4.0,
       "evidence_event_ids": [
-        "ad4ba0df-884f-4be5-91ff-a726a156ab80"
+        "e4e3ab70-b3a2-4a13-b1d2-0ea42018d85c"
       ],
       "reason": "已找到符合条件的事件证据",
       "improvement": ""
@@ -71,7 +71,7 @@
       "score": 2.0,
       "max_score": 2.0,
       "evidence_event_ids": [
-        "c7dbc51b-181b-444b-9007-8be30421c0e1"
+        "5a1a9984-09e4-48ff-a794-fcb69a8814cb"
       ],
       "reason": "已找到符合条件的事件证据",
       "improvement": ""
@@ -86,7 +86,7 @@
       "score": 2.0,
       "max_score": 2.0,
       "evidence_event_ids": [
-        "c7dbc51b-181b-444b-9007-8be30421c0e1"
+        "5a1a9984-09e4-48ff-a794-fcb69a8814cb"
       ],
       "reason": "已找到符合条件的事件证据",
       "improvement": ""
@@ -98,7 +98,7 @@
       "score": 1.0,
       "max_score": 2.0,
       "evidence_event_ids": [
-        "c7dbc51b-181b-444b-9007-8be30421c0e1"
+        "5a1a9984-09e4-48ff-a794-fcb69a8814cb"
       ],
       "reason": "合成演练：仅示例裁定超声项，其余项按 0 分记录",
       "improvement": "请结合教师裁定说明复盘本项训练。"
@@ -171,14 +171,14 @@
   "student_sessions": {
     "a": [
       [
-        "1ff8632f-1a5a-4fd8-aa36-acf696c1a39d",
+        "cafc2ceb-5fbc-4195-8296-9ae2cc001958",
         1,
         true
       ]
     ],
     "b": [
       [
-        "7ea95eeb-90e4-4a7f-a8e9-138cc44136df",
+        "67ff33e1-6647-4af5-aac9-9259ce8b6ce9",
         2,
         true
       ]

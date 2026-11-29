@@ -18,12 +18,14 @@
     "runs": 10,
     "passed": 10,
     "failed": 0,
-    "command": "pytest -q tests/test_data_backup_restore.py::test_restore_rejects_corruption_and_never_overwrites_an_existing_target"
+    "command": "pytest -q tests/test_data_backup_restore.py::test_restore_rejects_corruption_and_never_overwrites_an_existing_target",
+    "log": "local-only/backup-repeat-summary.txt（通过 10 / 失败 0；未把重试当作修复）"
   },
   "conclusion": "单次 PermissionError 无法复现；未发现项目自身在 rename 前持有数据库连接或子进程。更可能是 Windows 临时目录/杀毒或文件系统瞬时占用，原因未定。",
   "next_minimum_diagnostic": [
     "保留 original-failure.log 的完整 traceback",
     "下次失败时记录 getattr(exc, \"winerror\")、stage/backup 路径与 .db-wal/.db-shm 是否存在",
     "在失败现场检查当前进程 open_files 与杀毒扫描事件；不要用 sleep/无限重试掩盖"
-  ]
+  ],
+  "baseline_commit": "5c49b759c273d1329116e1b7ee7e1589ce93a937"
 }
