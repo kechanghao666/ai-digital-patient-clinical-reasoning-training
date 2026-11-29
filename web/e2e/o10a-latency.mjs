@@ -13,8 +13,9 @@ import { chromium } from "playwright-core";
 const ROOT = process.env.PROJECT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const mode = process.env.NEXENT_MODE || "simulator";
 const threeTurns = process.argv.includes("--three-turns");
-if (!["simulator", "nexent", "fake"].includes(mode) || (["nexent", "fake"].includes(mode) && !threeTurns)) {
-  throw new Error("Select simulator, or explicitly use NEXENT_MODE=nexent|fake with --three-turns");
+const single = process.argv.includes("--single");
+if (!["simulator", "nexent", "fake"].includes(mode) || (["nexent", "fake"].includes(mode) && !threeTurns && !single)) {
+  throw new Error("Select simulator, or explicitly use NEXENT_MODE=nexent|fake with --three-turns or --single");
 }
 const OUT = process.env.OUT || mkdtempSync(path.join(tmpdir(), "o10a-latency-"));
 const PYTHON = process.env.PYTHON || path.join(ROOT, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
@@ -216,6 +217,53 @@ async function measureAsk(page, sid, scenario, turnIndex, question) {
   return row;
 }
 
+async function measureSingle() {
+  const sid = await createSession();
+  const { context, page } = await newPage();
+  let feedbackRequests = 0;
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.endsWith("/feedback")) feedbackRequests += 1;
+  });
+  try {
+    await openTraining(page, sid);
+    const before = stack.control ? await fetch(`${stack.control}/__control`).then((response) => response.json()) : null;
+    const row = await measureAsk(page, sid, "single", 1, "有高血压吗？");
+    const after = stack.control ? await fetch(`${stack.control}/__control`).then((response) => response.json()) : null;
+    const adapterResponse = stack.control
+      ? await fetch(`${stack.control}/__trace/${sid}`).then((response) => response.json())
+      : null;
+    const adapterTrace = adapterResponse?.trace || adapterResponse;
+    row.fake_control_before = before;
+    row.fake_control_after = after;
+    row.feedback_http_requests = feedbackRequests;
+    row.adapter_trace = adapterResponse;
+    row.missing_fields = [];
+    if (!adapterTrace) row.missing_fields.push("adapter trace（当前 stack 未提供 __trace）");
+    if (!adapterTrace?.trusted_completion_ms) row.missing_fields.push("trusted_completion_ms");
+    if (!adapterTrace?.finalize_ms) row.missing_fields.push("finalize_ms");
+    if (!adapterTrace?.boundaries?.length) row.missing_fields.push("MCP submit_fact_selection boundaries");
+    row.clock_notes = {
+      browser: "performance.now() 同一浏览器时钟",
+      api: "API process time.monotonic()，request_entry 为 0",
+      adapter: "adapter trace 的 first_event/trusted_completion/total 以 client run() 为 0",
+      mcp: "turn_boundaries 为 MCP 进程 time.time() 墙钟，不能与浏览器/API monotonic 直接相减",
+    };
+    evidence.scenarios.single = [row];
+    check("single", "一次操作只启动一次病人模型运行",
+      after?.calls === 1 && after?.roles?.patient === 1 && before?.calls === 0,
+      { before, after });
+    check("single", "反馈模型运行零次", (after?.roles?.feedback || 0) === 0 && feedbackRequests === 0,
+      { feedback_roles: after?.roles?.feedback, feedback_http_requests: feedbackRequests });
+    check("single", "同一 request_id 可对上浏览器、API 和适配器 trace",
+      !!row.request_id && adapterTrace?.request_id === row.request_id && row.server_timing?.stages,
+      { request_id: row.request_id, adapter_request_id: adapterTrace?.request_id });
+    check("single", "适配器 trace 与 MCP 提交边界可取",
+      !!adapterTrace?.boundaries?.length && adapterTrace.trusted_completion_ms !== null && adapterTrace.trusted_completion_ms !== undefined,
+      { trusted_completion_ms: adapterTrace?.trusted_completion_ms, finalize_ms: adapterTrace?.finalize_ms,
+        boundaries: adapterTrace?.boundaries });
+  } finally { await context.close(); }
+}
+
 async function measureThreeTurns() {
   for (const [scenario, questions] of [
     ["first-session", ["有高血压吗？", "有糖尿病吗？"]],
@@ -346,7 +394,8 @@ async function measureSimulatorReplay() {
 }
 
 try {
-  if (threeTurns) await measureThreeTurns();
+  if (single) await measureSingle();
+  else if (threeTurns) await measureThreeTurns();
   else await measureSimulatorReplay();
 } catch (error) {
   check("setup", error.message, false);

@@ -79,6 +79,7 @@ def build_fake_nexent(mcp_url: str, script: dict, shutdown: threading.Event, rep
         script["calls"] += 1
         body = await request.json()
         role = body["metadata"]["role"]
+        script.setdefault("roles", {})[role] = script.setdefault("roles", {}).get(role, 0) + 1
         token = body["metadata"]["turn_token"]
 
         async def stream():
@@ -99,7 +100,8 @@ def build_fake_nexent(mcp_url: str, script: dict, shutdown: threading.Event, rep
     @app.get("/__control")
     async def control_status():
         return {"hang": script.get("hang"), "take": script.get("take"), "calls": script.get("calls"),
-                "pause_at": barrier["pause_at"], "paused": barrier["paused"].is_set()}
+                "roles": script.get("roles", {}), "pause_at": barrier["pause_at"],
+                "paused": barrier["paused"].is_set()}
 
     @app.post("/__control")
     async def control(request: Request):
@@ -127,9 +129,8 @@ def build_fake_nexent(mcp_url: str, script: dict, shutdown: threading.Event, rep
         # probe reads it here (isolated loopback, temporary DB only).
         if repository is None:
             return {}
-        try:
-            state = repository.get(session_id, "demo-controlled-wait")
-        except KeyError:
+        state = next((item for item in repository.list_all() if item.session_id == session_id), None)
+        if state is None:
             return {}
         for event in reversed(state.events):
             result = event.result if isinstance(event.result, dict) else {}
@@ -173,7 +174,7 @@ def main():
     mcp_app = BearerGate(build_mcp(service).http_app(path="/mcp", transport="streamable-http"), MCP_TOKEN)
     mcp_server = LiveServer(mcp_app).start()
 
-    script = {"hang": 0, "take": 1, "calls": 0}
+    script = {"hang": 0, "take": 1, "calls": 0, "roles": {"patient": 0, "feedback": 0}}
     shutdown = threading.Event()
     fake, barrier = build_fake_nexent(f"http://127.0.0.1:{mcp_server.port}/mcp", script, shutdown, repository)
     nexent_server = LiveServer(fake).start()
