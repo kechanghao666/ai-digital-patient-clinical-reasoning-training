@@ -1,0 +1,180 @@
+{
+  "synthetic": true,
+  "warning": "合成演练副本，不是正式评审；不得把本文件当作真人评分或官方结论",
+  "case": "APPY-001@2",
+  "sources": {
+    "synthetic": true,
+    "case": "APPY-001 v2",
+    "qa_source": {
+      "file": "docs/evidence/comprehensive-review-20261127/SIM-02-trace.json",
+      "session_id": "301e38dd-fadc-465e-89f4-3572d6e797ce",
+      "request_ids": [
+        "r1",
+        "r2"
+      ],
+      "questions": [
+        "哪里痛，有没有转移",
+        "什么时候开始的，有没有受伤或明显诱因"
+      ],
+      "answers": [
+        "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+        "大约24小时前开始的，没有受伤，没有明显诱因。"
+      ]
+    },
+    "student_source": {
+      "session_id": "301e38dd-fadc-465e-89f4-3572d6e797ce",
+      "seal_seq": 14,
+      "stage_scores": {
+        "病史采集": [
+          5.0,
+          5.0
+        ],
+        "检查选择": [
+          5.0,
+          5.0
+        ],
+        "鉴别诊断": [
+          2.0,
+          2.0
+        ],
+        "诊断": [
+          2.0,
+          2.0
+        ],
+        "治疗": [
+          3.0,
+          3.0
+        ]
+      }
+    },
+    "error_source": {
+      "file": "docs/evidence/2026-11-29-error-decision-audit/audit.json",
+      "session_id": "21e12522-0f5d-44fb-91c3-43440d4f5fce",
+      "trigger_event": {
+        "seq": 3,
+        "action": "wait",
+        "sim_time": 135,
+        "clinical_state": "deteriorating",
+        "clinical_updates": [
+          "患者腹痛突然加重并蔓延到全腹，体温升到39℃，腹肌紧张，需要立即重新评估。"
+        ],
+        "intent": null
+      },
+      "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 135 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认请普外科会诊并准备手术（未找到满足时点和证据类型的事件） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）"
+    }
+  },
+  "row_level_reconciliation": {
+    "qa": {
+      "rows": [
+        2,
+        3
+      ],
+      "rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "display": "2/2",
+        "policy": "失败或超时的轮次不进分母（描述性比率；评审确认前不作为正式一致率）",
+        "row_numbers": [
+          2,
+          3
+        ]
+      },
+      "map": {
+        "2": {
+          "session_id": "301e38dd-fadc-465e-89f4-3572d6e797ce",
+          "request_id": "r1",
+          "question": "哪里痛，有没有转移"
+        },
+        "3": {
+          "session_id": "301e38dd-fadc-465e-89f4-3572d6e797ce",
+          "request_id": "r2",
+          "question": "什么时候开始的，有没有受伤或明显诱因"
+        }
+      }
+    },
+    "student": {
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rate": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0,
+        "display": "5/5",
+        "policy": "仅完整五环节学生的有效行（描述性比率）",
+        "row_numbers": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "map": {
+        "2": {
+          "stage": "病史采集",
+          "system_score": 5.0
+        },
+        "3": {
+          "stage": "检查选择",
+          "system_score": 5.0
+        },
+        "4": {
+          "stage": "鉴别诊断",
+          "system_score": 2.0
+        },
+        "5": {
+          "stage": "诊断",
+          "system_score": 2.0
+        },
+        "6": {
+          "stage": "治疗",
+          "system_score": 3.0
+        }
+      }
+    },
+    "error": {
+      "rows": [
+        4
+      ],
+      "rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "display": "1/1",
+        "policy": "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+        "row_numbers": [
+          4
+        ]
+      },
+      "map": {
+        "4": {
+          "scenario_id": "APPY-001-3",
+          "session_id": "21e12522-0f5d-44fb-91c3-43440d4f5fce",
+          "event_seq": 3,
+          "event_sim_time": 135,
+          "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 135 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认请普外科会诊并准备手术（未找到满足时点和证据类型的事件） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）"
+        }
+      }
+    }
+  },
+  "checks": {
+    "qa_2_of_2_rows_2_3": true,
+    "student_5_of_5_rows_2_to_6": true,
+    "error_1_of_1_row_4": true,
+    "all_sources_case_version_2": true,
+    "same_training_multiple_requests_distinct": true,
+    "teacher_review_not_entered_as_system_original": true
+  },
+  "notes": {
+    "same_case_versions": "冻结清单仅选择 APPY-001 v2；问卷与错误决策来源均为该版本，未混入 APPY-001 v1。",
+    "multiple_requests": "QA 第2、3行来自同一训练号、不同 request_id；汇总按行号和请求 ID 可回查。",
+    "system_vs_teacher": "学生表“系统原分”来自封存时的 score_snapshot；教师复核值属于独立 revision，不写入该列，需另附教师复核记录。",
+    "formal_forms_unchanged": "正式 docs/review-forms-20261127 三张表未改动，仍为空白待填。"
+  }
+}
