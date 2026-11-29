@@ -141,7 +141,7 @@ app.include_router(build_dashboard_router(lambda: REPOSITORY, lambda: CASE_STORE
                                           lambda owner_ids, case_ids=None, date_from=None, date_to=None:
                                           read_stats(RUNTIME.settings.integration_db_path, owner_ids,
                                                      case_ids, date_from, date_to),
-                                          lambda: read_turn_budget(ACCOUNTS.path)))
+                                          lambda: read_turn_budget(ACCOUNTS.path), lambda: RUNTIME.score_reviews))
 app.include_router(build_export_router(lambda: REPOSITORY, lambda: CASE_STORE, lambda: roster_for(ACCOUNTS),
                                        current_teacher, lambda: EXPORT_AUDIT))
 app.include_router(build_roster_router(lambda: roster_for(ACCOUNTS), lambda: ACCOUNTS, lambda: REPOSITORY, lambda: CASE_STORE,

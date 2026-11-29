@@ -38,8 +38,20 @@ def render_score_review(api):
         st.write(f"原规则分数：{original['total_score']:g} / {original['max_score']:g}，状态：{status}")
         st.json({key: record[key] for key in ("original_score", "rubric", "events", "submissions", "case_notes")})
     with st.expander("历次教师裁定与内部原因（只读）"):
+        history = []
+        for revision in record["reviews"]:
+            snapshot = revision.get("snapshot", {})
+            history.append({"版本": revision.get("revision"), "教师账号": revision.get("teacher_id"),
+                            "时间": revision.get("created_at"), "总分": snapshot.get("total_score"),
+                            "满分": snapshot.get("max_score"), "原因": revision.get("reason", "")})
+        if history:
+            st.dataframe(history, hide_index=True, width="stretch")
+        else:
+            st.caption("尚无教师裁定。")
         st.json(record["reviews"])
     current = record["reviews"][-1]["snapshot"] if record["reviews"] else original
+    st.info(f"当前值：系统原分 {original['total_score']:g}/{original['max_score']:g}；"
+            f"教师裁定第 {record['current_revision']} 版 {current['total_score']:g}/{current['max_score']:g}")
     descriptions = {item["item_id"]: item["description"] for item in record["rubric"]}
     event_ids = [event["event_id"] for event in record["events"]]
     event_labels = {event["event_id"]: f"#{event['seq']} · 模拟{event['sim_time']}分钟 · {event['event_id']}" for event in record["events"]}

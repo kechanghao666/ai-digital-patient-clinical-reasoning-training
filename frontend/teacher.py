@@ -6,10 +6,29 @@ from datetime import date
 from urllib.parse import quote
 
 import streamlit as st
+from classroom import render_classroom
 from dashboard import render_dashboard
 from score_review import render_score_review
 
 STATUS = {"draft": "草稿", "validated": "结构校验通过", "under_review": "待医学审核", "published": "已发布"}
+BASIS_STAGES = ("病史采集", "检查选择", "鉴别诊断", "诊断", "治疗")
+
+
+def _basis_rows(coverage):
+    entries = coverage.get("entries", [])
+    rows = []
+    for stage in BASIS_STAGES:
+        clinical = [entry for entry in entries if entry.get("kind") == "clinical" and stage in entry.get("stages", [])]
+        if not clinical:
+            rows.append({"环节": stage, "依据ID": "—", "标题": "缺少专科依据", "类型": "缺失",
+                         "适用版本": "", "来源文件": "", "审核状态": coverage.get("status", "")})
+            continue
+        for entry in clinical:
+            versions = entry.get("applies_to_versions", {}).get(entry.get("applies_to_cases", [""])[0], [])
+            rows.append({"环节": stage, "依据ID": entry.get("basis_id", ""), "标题": entry.get("title", ""),
+                         "类型": "专科依据", "适用版本": ",".join(str(v) for v in versions),
+                         "来源文件": entry.get("file", ""), "审核状态": entry.get("review_status", "")})
+    return rows
 
 
 def _load_editor(case, *, duplicate=False):
@@ -44,10 +63,13 @@ def render_teacher(api, navigation):
         st.info("请使用有权限的教师身份。当前仅支持开发模式教师账号。")
         return
 
-    tasks = ["班级训练看板", "病例编写与发布", "训练反馈复核", "评分复核与裁定"]
+    tasks = ["班级训练看板", "班级任务与成绩册", "病例编写与发布", "训练反馈复核", "评分复核与裁定"]
     if st.session_state.get("teacher_task_next") in tasks:
         st.session_state.teacher_task = st.session_state.pop("teacher_task_next")
     task = navigation.radio("教师任务", tasks, key="teacher_task")
+    if task == "班级任务与成绩册":
+        render_classroom(api)
+        return
     if task == "班级训练看板":
         render_dashboard(api)
         return
@@ -74,6 +96,9 @@ def render_teacher(api, navigation):
                 if coverage["missing_clinical_stages"]:
                     st.warning("该病例缺少专科临床依据：" + "、".join(coverage["missing_clinical_stages"]))
                 st.caption(coverage["notice"])
+                with st.expander("25 项教学依据明细（按环节）"):
+                    st.caption("通用反馈规范只作为反馈撰写材料，不填补专科临床依据；审核状态仍是草稿/未医学审核。")
+                    st.dataframe(_basis_rows(coverage), hide_index=True, width="stretch")
             left, right = st.columns(2)
             if left.button("打开此版本", width="stretch"):
                 raw = api("GET", path)

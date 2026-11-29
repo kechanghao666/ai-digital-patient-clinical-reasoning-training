@@ -2,9 +2,11 @@
 from streamlit.testing.v1 import AppTest
 import pytest
 
+from app import main
 from app.accounts import AccountStore
 from app.history_coverage import history_coverage
 from app.models import ActionKind, Event
+from app.roster import roster_for
 from test_cases_config import ROOT, Api
 from test_frontend_smoke import _route_requests
 from teacher_scope_helpers import bind_demo_class
@@ -88,6 +90,45 @@ def test_dashboard_page_renders_and_opens_score_review(tmp_path, monkeypatch):
     assert not page.exception, page.exception
     assert page.radio(key="teacher_task").value == "评分复核与裁定"
     assert page.text_input(key="score_review_session").value == sid
+
+
+def test_classroom_page_lists_gradebook_and_offers_only_sealed_reviews(tmp_path, monkeypatch):
+    monkeypatch.setenv("APP_AUTH_MODE", "local")
+    api = Api(tmp_path, monkeypatch)
+    store = AccountStore(tmp_path / "classroom-accounts.db")
+    monkeypatch.setattr(main, "ACCOUNTS", store)
+    password = "Synthetic-Classroom-Test-2026"
+    teacher = store.create("class-teacher", password, "teacher", "班级教师")
+    student = store.create("class-student", password, "student", "班级学生")
+    klass = roster_for(store).create_class(teacher, "合成成绩册班级")
+    with store.connect() as db:
+        db.execute("INSERT INTO class_members VALUES (?,?,0)", (klass["id"], student))
+    login = api.client.post("/api/auth/login", json={"username": "class-student", "password": password})
+    headers = {"Authorization": "Bearer " + login.json()["token"]}
+    sealed = api.client.post("/api/sessions?case_id=CASE-002", headers=headers).json()["session_id"]
+    api.client.post(f"/api/sessions/{sealed}/seal", headers=headers, json={"request_id": "seal"})
+    unsealed = api.client.post("/api/sessions?case_id=CASE-001", headers=headers).json()["session_id"]
+    _route_requests(monkeypatch, api)
+    page = AppTest.from_file(str(ROOT / "frontend/app.py"), default_timeout=30).run()
+    page.text_input(key="login_username").set_value("class-teacher")
+    page.text_input(key="login_password").set_value(password)
+    next(b for b in page.button if b.label == "登录工作台").click().run()
+    page.radio(key="workspace").set_value("教师病例管理").run()
+    page.radio(key="teacher_task").set_value("班级任务与成绩册").run()
+    assert not page.exception, page.exception
+    assert page.session_state["classroom_class"] == klass["id"]
+    assert any("名学生" in block.value and "项任务" in block.value for block in page.markdown)
+    assert len(page.dataframe) >= 2
+    assert len(page.selectbox(key="classroom_review_target").options) == 1
+    assert "CASE-002" in page.selectbox(key="classroom_review_target").options[0]
+    next(b for b in page.button if b.label == "打开评分复核与裁定").click().run()
+    assert not page.exception, page.exception
+    assert page.radio(key="teacher_task").value == "评分复核与裁定"
+    assert page.text_input(key="score_review_session").value == sealed
+    gradebook = api.client.get(f"/api/teacher/classes/{klass['id']}/gradebook",
+                               headers={"Authorization": "Bearer " + page.session_state["account_login"]["token"]}).json()
+    unsealed_row = next(row for row in gradebook["rows"] if row["session_id"] == unsealed)
+    assert unsealed_row["status"] == "进行中" and unsealed_row["total_score"] is None
 
 
 def test_student_page_shows_structure_progress(tmp_path, monkeypatch):

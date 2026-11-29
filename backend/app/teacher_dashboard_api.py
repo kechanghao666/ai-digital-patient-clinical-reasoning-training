@@ -5,11 +5,15 @@ Scores are engineering rule results on unreviewed draft cases, not formal grades
 """
 from __future__ import annotations
 
+import csv
+import io
+import json
 import logging
 from collections import defaultdict
 from typing import Callable
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import PlainTextResponse
 
 from .history_coverage import history_coverage
 from .integration.turns import empty_stats
@@ -24,7 +28,7 @@ def _ratio(score: float, maximum: float) -> float | None:
     return round(score / maximum, 4) if maximum else None
 
 
-def build_dashboard(states, case_lookup, people) -> dict:
+def build_dashboard(states, case_lookup, people, get_score_reviews: Callable | None = None) -> dict:
     trainings = []
     by_case: dict[str, dict] = {}
     for state in states:
@@ -33,6 +37,8 @@ def build_dashboard(states, case_lookup, people) -> dict:
         except KeyError:
             continue
         snapshot = state.score_snapshot
+        reviews = get_score_reviews().list(state.session_id, state.owner_id) if get_score_reviews else []
+        latest_review = reviews[-1] if reviews else None
         coverage = history_coverage(state.events)
         person = people.get(state.owner_id) or {}
         stage_scores: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
@@ -55,7 +61,15 @@ def build_dashboard(states, case_lookup, people) -> dict:
             "history_domains": coverage["covered"],
             "history_domains_total": coverage["total"],
             "score_status": snapshot.status if snapshot else None,
+            "score_total": snapshot.total_score if snapshot else None,
+            "score_max": snapshot.max_score if snapshot else None,
             "score_ratio": _ratio(snapshot.total_score, snapshot.max_score) if snapshot else None,
+            "stage_scores": {stage: {"score": stage_scores[stage][0], "max_score": stage_scores[stage][1]}
+                             for stage in STAGES if stage in stage_scores},
+            "review": ({"revision": latest_review["revision"], "teacher_id": latest_review["teacher_id"],
+                        "created_at": latest_review["created_at"], "total_score": latest_review["snapshot"]["total_score"],
+                        "max_score": latest_review["snapshot"]["max_score"]}
+                       if latest_review else None),
             "stage_ratios": {stage: _ratio(*stage_scores[stage]) for stage in STAGES if stage in stage_scores},
         })
         bucket = by_case.setdefault(case.case_id, {
@@ -110,7 +124,7 @@ def build_dashboard(states, case_lookup, people) -> dict:
 
 def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Callable, current_teacher: Callable,
                  get_roster: Callable | None = None, get_turn_stats: Callable | None = None,
-                 get_turn_budget: Callable | None = None):
+                 get_turn_budget: Callable | None = None, get_score_reviews: Callable | None = None):
     router = APIRouter(prefix="/api/teacher")
 
     @router.get("/dashboard")
@@ -118,7 +132,87 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
         members = set(teacher_member_ids(get_roster, teacher_id, class_id))
         states = [state for state in get_repository().list_all() if state.owner_id in members]
         people = get_accounts().directory(state.owner_id for state in states)
-        return build_dashboard(states, get_cases().get, people)
+        return build_dashboard(states, get_cases().get, people, get_score_reviews)
+
+    @router.get("/classes/{class_id}/gradebook")
+    def gradebook(class_id: str, teacher_id: str = Depends(current_teacher)) -> dict:
+        if get_roster is None:
+            raise HTTPException(404, "班级成绩册未启用")
+        member_ids = set(teacher_member_ids(get_roster, teacher_id, class_id))
+        roster = get_roster()
+        members = roster.members(class_id)
+        people = get_accounts().directory(member_ids)
+        assignments = roster.class_assignments(class_id)
+        assignment_links = []
+        for assignment in assignments:
+            for link in roster.linked_sessions(assignment["id"]):
+                if link["account_id"] in member_ids:
+                    assignment_links.append({**link, "assignment_id": assignment["id"],
+                                             "assignment_title": assignment["title"],
+                                             "case_public_id": assignment["case_public_id"],
+                                             "group_id": assignment.get("group_id")})
+        link_by_session = {link["session_id"]: link for link in assignment_links}
+        rows = []
+        for state in get_repository().list_all():
+            if state.owner_id not in member_ids:
+                continue
+            try:
+                case = get_cases().get(state.case_id, state.case_version)
+            except KeyError:
+                continue
+            snapshot = state.score_snapshot
+            reviews = get_score_reviews().list(state.session_id, state.owner_id) if get_score_reviews else []
+            latest = reviews[-1] if reviews else None
+            link = link_by_session.get(state.session_id, {})
+            stage_scores: dict[str, dict[str, float]] = {}
+            item_scores = []
+            if snapshot:
+                for item in snapshot.items:
+                    bucket = stage_scores.setdefault(item.stage, {"score": 0.0, "max_score": 0.0})
+                    bucket["score"] += item.score
+                    bucket["max_score"] += item.max_score
+                    item_scores.append({"item_id": item.item_id, "stage": item.stage,
+                                        "score": item.score, "max_score": item.max_score, "hit": item.hit})
+            person = people.get(state.owner_id) or {}
+            rows.append({
+                "session_id": state.session_id, "summary_id": state.session_id[:8],
+                "owner_id": state.owner_id, "username": person.get("username", state.owner_id),
+                "display_name": person.get("display_name", ""),
+                "assignment_id": link.get("assignment_id"), "assignment_title": link.get("assignment_title", ""),
+                "case_public_id": case.public_id, "case_version": case.version, "title": case.title,
+                "sealed": state.sealed, "status": "已封存" if state.sealed else "进行中",
+                "score_status": snapshot.status if snapshot else None,
+                "total_score": snapshot.total_score if snapshot else None,
+                "max_score": snapshot.max_score if snapshot else None,
+                "ratio": _ratio(snapshot.total_score, snapshot.max_score) if snapshot else None,
+                "stage_scores": stage_scores, "item_scores": item_scores,
+                "review": ({"revision": latest["revision"], "teacher_id": latest["teacher_id"],
+                            "created_at": latest["created_at"], "total_score": latest["snapshot"]["total_score"],
+                            "max_score": latest["snapshot"]["max_score"]} if latest else None),
+            })
+        return {"class_id": class_id, "members": members, "assignments": assignments, "rows": rows,
+                "notice": "系统原分与教师复核分开；未封存学生不按 0 分计入平均。"}
+
+    @router.get("/classes/{class_id}/gradebook.csv", response_class=PlainTextResponse)
+    def gradebook_csv(class_id: str, teacher_id: str = Depends(current_teacher)) -> PlainTextResponse:
+        data = gradebook(class_id, teacher_id)
+        stream = io.StringIO()
+        fields = ["学生", "账号", "任务", "病例", "版本", "训练号", "状态", "系统原分", "满分", "得分率",
+                  "教师复核版本", "复核总分", "复核满分", "分项明细"]
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for row in data["rows"]:
+            review = row.get("review") or {}
+            writer.writerow({
+                "学生": row.get("display_name") or row.get("username"), "账号": row.get("username"),
+                "任务": row.get("assignment_title", ""), "病例": row.get("case_public_id"),
+                "版本": row.get("case_version"), "训练号": row.get("summary_id"), "状态": row.get("status"),
+                "系统原分": row.get("total_score"), "满分": row.get("max_score"), "得分率": row.get("ratio"),
+                "教师复核版本": review.get("revision"), "复核总分": review.get("total_score"),
+                "复核满分": review.get("max_score"),
+                "分项明细": json.dumps(row.get("item_scores", []), ensure_ascii=False, separators=(",", ":")),
+            })
+        return PlainTextResponse(stream.getvalue(), media_type="text/csv; charset=utf-8")
 
     @router.get("/observability")
     def observability(teacher_id: str = Depends(current_teacher), case_id: str | None = None,

@@ -147,7 +147,9 @@ def build_router(get_store: Callable[[], CaseStore], current_teacher: Callable[.
             case = get_store().get(case_id, version)
         except KeyError as exc:
             raise HTTPException(status_code=404, detail="病例版本不存在") from exc
-        return get_knowledge().coverage(case.case_id, case.version)
+        knowledge = get_knowledge()
+        return {**knowledge.coverage(case.case_id, case.version),
+                "entries": knowledge.coverage_details(case.case_id, case.version)}
 
     @router.get("/cases")
     def list_cases(_: str = Depends(current_teacher)) -> list[dict[str, Any]]:
