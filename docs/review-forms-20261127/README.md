@@ -15,4 +15,4 @@
 .\.venv\Scripts\python.exe scripts/summarize_evaluation_forms.py --forms-dir docs/review-forms-20261127 --report local-only/review-baseline.json
 ```
 
-第一条核对冻结病例文件/量表/知识清单哈希、三张表的表头与计划行数，并确认真实表单仍为空。第二条对空表跑出基线；每个比率的 `numerator`、`denominator`、`policy`、`row_numbers` 分别对应有效行、被排除行和评审确认政策。正式填写后仍用同一汇总器，不得另建分母或手工改百分比。汇总器的临时合成副本边界由 `docs/evidence/2026-11-29-review-handoff/synthetic-rehearsal.json` 及 `tests/test_delivery_and_forms_tools.py` 覆盖。
+第一条核对冻结病例文件/量表/知识清单哈希、三张表的表头与计划行数，并确认真实表单仍为空。第二条对空表跑出基线；每个比率的 `numerator` 和 `denominator` 分别给出分子、分母，`policy` 说明计算口径；`row_numbers` 用于回查参与该比率的 CSV 行，被排除行及原因见 `invalid_rows`。正式填写后仍用同一汇总器，不得另建分母或手工改百分比。汇总器的临时合成副本边界由 `docs/evidence/2026-11-29-review-handoff/synthetic-rehearsal.json` 及 `tests/test_delivery_and_forms_tools.py` 覆盖。
