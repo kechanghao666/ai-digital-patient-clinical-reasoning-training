@@ -251,3 +251,17 @@ def test_concurrent_same_username_creation_never_grants_the_losing_teacher_acces
     assert len(store.account_audit_log()) == 1
     losing_headers, _ = login(api, ("teacher", "other")[loser], PASSWORD)
     assert api.client.post(f"/api/teacher/students/{account_id}/reset-password", headers=losing_headers).status_code == 404
+
+
+def test_duplicate_assignment_for_same_case_is_rejected(env):
+    api, store = env
+    teacher, _ = login(api, "teacher", PASSWORD)
+    klass = api.client.post("/api/teacher/classes", headers=teacher, json={"name": "重复任务班"}).json()
+    first = api.client.post(f"/api/teacher/classes/{klass['id']}/assignments", headers=teacher,
+                            json={"case_public_id": "CASE-002", "title": "第一次", "due_date": "2026-12-31"})
+    assert first.status_code == 200, first.text
+    duplicate = api.client.post(f"/api/teacher/classes/{klass['id']}/assignments", headers=teacher,
+                               json={"case_public_id": "CASE-002", "title": "第二次", "due_date": "2026-12-31"})
+    assert duplicate.status_code == 422
+    detail = api.client.get(f"/api/teacher/classes/{klass['id']}", headers=teacher).json()
+    assert len(detail["assignments"]) == 1

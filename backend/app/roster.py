@@ -373,6 +373,9 @@ class RosterStore:
                 "SELECT 1 FROM class_groups WHERE id=? AND class_id=?", (group_id, class_id)
             ).fetchone():
                 raise ValueError("分组不存在或不属于该班级")
+            if db.execute("SELECT 1 FROM assignments WHERE class_id=? AND case_public_id=? AND archived=0",
+                          (class_id, case_public_id)).fetchone():
+                raise ValueError("该班已有此病例的进行中任务，未重复布置")
             assignment_id = self._insert_assignment(db, class_id, teacher_id, case_public_id, title,
                                                     note, due_date, group_id)
         return self.assignment(assignment_id)
