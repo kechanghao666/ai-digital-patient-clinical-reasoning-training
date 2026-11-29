@@ -622,6 +622,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
         stopped = is_training_stopped is not None and is_training_stopped(case.case_id, case.version)
         department_enabled = is_department_enabled is None or is_department_enabled(case)
         return {"title": case.title, "specialty": case.specialty, "chief_complaint": case.chief_complaint,
+                "case_version": case.version,
                 "available": not stopped and department_enabled,
                 "unavailable_reason": "stopped" if stopped else "department_disabled" if not department_enabled else None}
 

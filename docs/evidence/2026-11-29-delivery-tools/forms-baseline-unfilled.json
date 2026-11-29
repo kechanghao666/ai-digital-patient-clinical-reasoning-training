@@ -11,12 +11,13 @@
     "qa_20rounds": {
       "planned_rows": 20,
       "filled_rows": 0,
+      "valid_rows": 0,
       "consistent": 0,
       "inconsistent": 0,
       "failed_or_timeout": 0,
-      "contradictory": 0,
-      "invalid_marker_rows": 0,
       "judgement_missing": 0,
+      "invalid_rows": [],
+      "invalid_row_count": 0,
       "agreement_rate_excluding_failures": {
         "numerator": 0,
         "denominator": 0,
@@ -31,8 +32,7 @@
         "display": "未知（分母为 0）",
         "policy": "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）"
       },
-      "unfrozen_or_invalid_case_references": [],
-      "note": "两种口径并列展示；哪一种是正式一致率由评审记录的政策决定，工具不代选。"
+      "note": "两种口径并列展示；哪一种是正式一致率由评审记录的政策决定，工具不代选。仅有效行（冻结版本、请求唯一、标记可用）进入分母。"
     },
     "student_expert": {
       "students_recorded": 0,
@@ -141,6 +141,7 @@
         "inaccurate": 0,
         "undecided": 0
       },
+      "triggered_scenarios": [],
       "accuracy_marked_on_not_triggered_rows": 0,
       "invalid_rows": [],
       "note": "正常对照与例外由评审显式排除，不自动计入分母；未判定逐项保留，遗漏分支不得静默排除。"
