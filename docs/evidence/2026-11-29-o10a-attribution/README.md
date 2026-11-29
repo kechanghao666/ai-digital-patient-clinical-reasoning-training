@@ -49,3 +49,21 @@
 ```powershell
 NEXENT_MODE=nexent OUT=<new-dir> node web/e2e/o10a-latency.mjs --three-turns
 ```
+## 单问入口与假平台样例
+
+- 默认 `node web/e2e/o10a-latency.mjs` 的模拟器回放包含 5 次浏览器发送（首次 1、同会话后续 2、失败后重试 2），不是单问；`--three-turns` 为 3 次发送、2 个会话，失败只记录不自动重试。两者都不调用反馈接口。
+- 本轮新增 `--single`：单会话、单次发送、无自动重试。可直接复制的本地假平台命令：
+
+```powershell
+$env:NEXENT_MODE='fake'; $env:OUT='local-only/new-single-fake'; node web/e2e/o10a-latency.mjs --single
+```
+
+获批真实调用后使用：
+
+```powershell
+$env:NEXENT_MODE='nexent'; $env:OUT='local-only/new-single-real'; node web/e2e/o10a-latency.mjs --single
+```
+
+（真实命令必须在已注入 `NEXENT_BASE_URL`、`NEXENT_API_KEY`、`NEXENT_PATIENT_AGENT`、`MCP_SERVICE_TOKEN` 的受保护终端执行。）
+
+本次假平台样例：[`single-question-fake-run.json`](single-question-fake-run.json)，`request_id=0a87d786-9db9-480d-8f56-b3be8e2b49f3`。假平台计数 `patient=1`、`feedback=0`，反馈 HTTP 请求 0；浏览器时点、API `timing.stages`、适配器 trace（含 `trusted_completion_ms=436`、`finalize_ms=485`）和 MCP `submit_fact_selection` 边界均在同一请求下取得。样例未包含平台 runtime 步骤汇总、供应商用量/账单、物理显示测量，这些字段在真实平台采集时另行取得。

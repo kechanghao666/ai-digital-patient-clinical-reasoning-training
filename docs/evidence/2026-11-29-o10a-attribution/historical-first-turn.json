@@ -112,5 +112,96 @@
       "saved_ask_count": 1
     },
     "note": "本地假 Nexent；零真实调用；用于验证同一 request_id 的 timing.stages 输出格式"
+  },
+  "single_question_fake": {
+    "command": "NEXENT_MODE=fake OUT=<new-dir> node web/e2e/o10a-latency.mjs --single",
+    "base_commit": "fc76cb81ada2e2d9f711546f62a041422f8135a7",
+    "checks_passed": 7,
+    "checks_total": 7,
+    "request_id": "cde16a57-5349-45c3-a993-d582e60f7c95",
+    "patient_model_runs": 1,
+    "feedback_model_runs": 0,
+    "feedback_http_requests": 0,
+    "browser_timings": {
+      "clickT": 333.5,
+      "postT": 773,
+      "visibleT": 774.5,
+      "paintT": 779.3999999910593
+    },
+    "browser_durations_ms": {
+      "click_to_response_ms": 439.5,
+      "click_to_visible_ms": 441,
+      "click_to_paint_ms": 445.9,
+      "response_to_visible_ms": 1.5,
+      "response_to_paint_ms": 6.4
+    },
+    "server_timing": {
+      "replayed": false,
+      "answer_validated_ms": 437,
+      "api_ready_ms": 437,
+      "stages": {
+        "request_entry": 0,
+        "classified": 14,
+        "adapter_returned": 437,
+        "validated": 437,
+        "saved": 437
+      }
+    },
+    "adapter_trace": {
+      "source": "nexent",
+      "trace": {
+        "real_platform": true,
+        "turn_id": "fa56900db5f945d0958e37415ce4834a",
+        "request_id": "cde16a57-5349-45c3-a993-d582e60f7c95",
+        "conversation_id": null,
+        "event_types": {
+          "model_output_thinking": 1,
+          "execution_result": 1
+        },
+        "first_event_ms": 141,
+        "platform_first_event_ms": 141,
+        "platform_first_final_event_ms": null,
+        "total_ms": 391,
+        "trusted_completion": true,
+        "trusted_completion_ms": 391,
+        "tool_calls": [
+          {
+            "tool": "get_turn_context",
+            "ok": true,
+            "at": 1795967412.4856534
+          },
+          {
+            "tool": "submit_fact_selection",
+            "ok": true,
+            "at": 1795967412.6219049
+          }
+        ],
+        "boundaries": [
+          {
+            "semantic": "submit_fact_selection_before_commit",
+            "request_id": "cde16a57-5349-45c3-a993-d582e60f7c95",
+            "timing_source": "mcp_process_wall_clock",
+            "at": 1795967412.6122386,
+            "detail": ""
+          },
+          {
+            "semantic": "submit_fact_selection_committed",
+            "request_id": "cde16a57-5349-45c3-a993-d582e60f7c95",
+            "timing_source": "mcp_process_wall_clock",
+            "at": 1795967412.6148224,
+            "detail": ""
+          }
+        ],
+        "finalize_ms": 422,
+        "answer_validated_ms": 437
+      }
+    },
+    "missing_fields": [],
+    "clock_notes": {
+      "browser": "performance.now() 同一浏览器时钟",
+      "api": "API process time.monotonic()，request_entry 为 0",
+      "adapter": "adapter trace 的 first_event/trusted_completion/total 以 client run() 为 0",
+      "mcp": "turn_boundaries 为 MCP 进程 time.time() 墙钟，不能与浏览器/API monotonic 直接相减"
+    }
   }
 }
