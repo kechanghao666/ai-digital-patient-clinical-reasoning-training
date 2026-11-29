@@ -1,12 +1,9 @@
 {
   "scope": "五病例×六路径的工程审计；不是医学审核，不填正式评审表",
-  "baseline_commit": "c6121620de8a66041ee0295a8ed8e118f4bae9b0",
-  "worktree_dirty": true,
+  "baseline_commit": "ee42cdd2ccf3b83a22ba77641c1c0c0619088e57",
+  "worktree_dirty": false,
   "untracked_files": [
-    ".security/",
-    "docs/evidence/2026-11-29-error-decision-audit/",
-    "docs/evidence/2026-11-29-failure-recovery/",
-    "docs/evidence/2026-11-29-o10a-attribution/"
+    ".security/"
   ],
   "cases": [
     {
@@ -22,13 +19,115 @@
         {
           "slot_id": "STEMI-001-1",
           "path": "正常对照",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "正常路径，不应触发任何病情演进",
+          "expected_basis": "病例既有正常路径；无规则事件",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-normal/SIM-01.json",
             "session_id": "e32f44cd-b42b-4517-8e56-61be633326ca",
             "case_version": 3,
             "seal_seq": 11,
             "clinical_state": "initial",
+            "events": [
+              {
+                "seq": 1,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "疼痛是什么性质"
+              },
+              {
+                "seq": 2,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "放射到哪里"
+              },
+              {
+                "seq": 3,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "当时在干什么，持续多久，是否缓解"
+              },
+              {
+                "seq": 4,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 5,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 6,
+                "action": "wait",
+                "sim_time": 30,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 7,
+                "action": "update_notes",
+                "sim_time": 30,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 8,
+                "action": "submit_differential",
+                "sim_time": 30,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 9,
+                "action": "submit_diagnosis",
+                "sim_time": 30,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 10,
+                "action": "execute_treatment",
+                "sim_time": 30,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 11,
+                "action": "execute_treatment",
+                "sim_time": 30,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 12,
+                "action": "seal",
+                "sim_time": 30,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              }
+            ],
             "score": {
               "total": 14.0,
               "max": 14.0
@@ -39,17 +138,23 @@
               "鉴别诊断",
               "诊断",
               "治疗"
-            ]
+            ],
+            "treatment_feedback": "本环节得分 3/3。 已完成：确认执行阿司匹林动作（适用条件待审核）（已找到符合条件的事件证据） 已完成：确认启动再灌注路径（已找到符合条件的事件证据）",
+            "false_delay_claim": false
           },
           "clinical_question": "正常路径仅作为教学对照；是否可作为该病例的标准思维路径须由临床人员确认。"
         },
         {
           "slot_id": "STEMI-001-2",
           "path": "漏检查",
-          "status": "缺少规则",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义漏检查/检查前延误的演进",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "66e0cd39-6318-4f55-a0de-734b17ee95de",
+            "session_id": "1c548487-e4d0-418a-8bd8-d733f222bf26",
             "clinical_state": "initial",
             "events": [
               {
@@ -80,7 +185,11 @@
         {
           "slot_id": "STEMI-001-3",
           "path": "检查后延误",
-          "status": "已配置且实际触发",
+          "status": "应触发且触发",
+          "expected_behavior": "指定检查回报后超过 60 模拟分钟仍未执行关键处置时触发病情演进",
+          "expected_basis": "病例规则 r_stemi_delay_fixture；delay_anchor_exam=ex_ecg",
+          "actual_behavior": "clinical_state=deteriorating；rule event #3",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-final2/SIM-06.json",
             "session_id": "d9a94498-a9ee-45bf-a5e7-c934fd930a49",
@@ -137,10 +246,14 @@
         {
           "slot_id": "STEMI-001-4",
           "path": "不当检查",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当检查的因果、恶化与否及例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/费用记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "8ad9b6b7-0b95-4bb1-b34e-5e35dc827f08",
+            "session_id": "28412832-d51f-4ad4-9f53-1fb06fbc08f3",
             "clinical_state": "initial",
             "events": [
               {
@@ -179,11 +292,15 @@
         {
           "slot_id": "STEMI-001-5",
           "path": "不当处置",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当处置/安全前提不足时的恶化与例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/执行记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "aspirin",
-            "session_id": "092084e5-f863-4b80-83e7-cdad23cd4759",
+            "session_id": "43f33996-1217-41f7-9490-2f28fdd1ed48",
             "clinical_state": "initial",
             "events": [
               {
@@ -222,11 +339,32 @@
         {
           "slot_id": "STEMI-001-6",
           "path": "纠正或例外",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "触发前及时执行该病例配置的取消处置时，不应触发恶化；已发生延误后的补救效果病例未定义",
+          "expected_basis": "delay_exclusion_treatments=['reperfusion_pathway']",
+          "actual_behavior": "触发前及时纠正：clinical_state=initial；延误后补救：clinical_state=deteriorating，事件仍可追溯",
+          "verdict": "触发前及时纠正符合预期；延误后补救预期未定",
+          "subcases": {
+            "trigger_before_correction": {
+              "status": "应不触发且未触发",
+              "actual_state": "initial",
+              "session_id": "6b86e0c5-2dc6-4f19-961a-b8ee61be80c2",
+              "treatment_feedback": "本环节得分 2/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 已完成：确认启动再灌注路径（已找到符合条件的事件证据）",
+              "false_delay_claim": false,
+              "verdict": "符合预期"
+            },
+            "after_delay_remedy": {
+              "status": "预期未定",
+              "actual_state": "deteriorating",
+              "session_id": "106e13f8-8d87-444d-8958-27f1191a097a",
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 65 分钟）：在心电图提示ST段抬高后延误再灌注达到夹具阈值，触发危急变化。错误环节：治疗处置未及时执行。 本环节得分 2/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 已完成：确认启动再灌注路径（已找到符合条件的事件证据）",
+              "verdict": "已发生的延误保持可追溯；补救效果待临床定义"
+            }
+          },
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "reperfusion_pathway",
-            "session_id": "32882362-10c1-4086-9715-aecea4e5d433",
+            "session_id": "6b86e0c5-2dc6-4f19-961a-b8ee61be80c2",
             "clinical_state": "initial",
             "events": [
               {
@@ -274,6 +412,54 @@
               "total": 5.0,
               "max": 14.0,
               "status": "complete"
+            },
+            "delayed_remedy": {
+              "case": "CASE-001",
+              "kind": "delayed_then_remedy",
+              "session_id": "106e13f8-8d87-444d-8958-27f1191a097a",
+              "clinical_state": "deteriorating",
+              "events": [
+                {
+                  "seq": 1,
+                  "action": "order_exam",
+                  "sim_time": 0,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 2,
+                  "action": "wait",
+                  "sim_time": 5,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 3,
+                  "action": "wait",
+                  "sim_time": 65,
+                  "clinical_updates": [
+                    "患者出现血压下降和意识模糊，需要立即重新评估。"
+                  ]
+                },
+                {
+                  "seq": 4,
+                  "action": "execute_treatment",
+                  "sim_time": 65,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 5,
+                  "action": "wait",
+                  "sim_time": 75,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 6,
+                  "action": "seal",
+                  "sim_time": 75,
+                  "clinical_updates": []
+                }
+              ],
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 65 分钟）：在心电图提示ST段抬高后延误再灌注达到夹具阈值，触发危急变化。错误环节：治疗处置未及时执行。 本环节得分 2/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 已完成：确认启动再灌注路径（已找到符合条件的事件证据）",
+              "score": 5.0
             }
           },
           "clinical_question": "哪些并行处置和顺序不应扣分；已触发恶化后的补救效果和剩余风险如何定义？"
@@ -293,13 +479,139 @@
         {
           "slot_id": "APPY-001-1",
           "path": "正常对照",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "正常路径，不应触发任何病情演进",
+          "expected_basis": "病例既有正常路径；无规则事件",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-normal/SIM-02.json",
             "session_id": "3c3258d0-9dc0-41cb-843c-c5e0e28e5b4c",
             "case_version": 2,
             "seal_seq": 14,
             "clinical_state": "initial",
+            "events": [
+              {
+                "seq": 1,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "哪里痛，有没有转移"
+              },
+              {
+                "seq": 2,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "什么时候开始的，有没有受伤或明显诱因"
+              },
+              {
+                "seq": 3,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "发热多少度"
+              },
+              {
+                "seq": 4,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "有没有恶心呕吐，食欲怎么样"
+              },
+              {
+                "seq": 5,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "既往身体怎么样，有没有做过手术或药物过敏"
+              },
+              {
+                "seq": 6,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 7,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 8,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 9,
+                "action": "wait",
+                "sim_time": 45,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 10,
+                "action": "update_notes",
+                "sim_time": 45,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 11,
+                "action": "submit_differential",
+                "sim_time": 45,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 12,
+                "action": "submit_diagnosis",
+                "sim_time": 45,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 13,
+                "action": "execute_treatment",
+                "sim_time": 45,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 14,
+                "action": "execute_treatment",
+                "sim_time": 45,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 15,
+                "action": "seal",
+                "sim_time": 45,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              }
+            ],
             "score": {
               "total": 17.0,
               "max": 17.0
@@ -310,17 +622,23 @@
               "鉴别诊断",
               "诊断",
               "治疗"
-            ]
+            ],
+            "treatment_feedback": "本环节得分 3/3。 已完成：确认请普外科会诊并准备手术（已找到符合条件的事件证据） 已完成：确认禁食、补液并使用抗生素（已找到符合条件的事件证据）",
+            "false_delay_claim": false
           },
           "clinical_question": "正常路径仅作为教学对照；是否可作为该病例的标准思维路径须由临床人员确认。"
         },
         {
           "slot_id": "APPY-001-2",
           "path": "漏检查",
-          "status": "缺少规则",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义漏检查/检查前延误的演进",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "5cb4e33a-eb17-4656-afb4-c1e3decac979",
+            "session_id": "830bb27d-3757-4d54-9941-4ab43e0fef8a",
             "clinical_state": "initial",
             "events": [
               {
@@ -351,7 +669,11 @@
         {
           "slot_id": "APPY-001-3",
           "path": "检查后延误",
-          "status": "已配置且实际触发",
+          "status": "应触发且触发",
+          "expected_behavior": "指定检查回报后超过 90 模拟分钟仍未执行关键处置时触发病情演进",
+          "expected_basis": "病例规则 r_appy_delay_fixture；delay_anchor_exam=ex_us",
+          "actual_behavior": "clinical_state=deteriorating；rule event #3",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-final2/SIM-07.json",
             "session_id": "21e12522-0f5d-44fb-91c3-43440d4f5fce",
@@ -408,10 +730,14 @@
         {
           "slot_id": "APPY-001-4",
           "path": "不当检查",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当检查的因果、恶化与否及例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/费用记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "a21a0b77-659a-4954-83c4-b51432497310",
+            "session_id": "a8d3ea80-f8ba-4166-8ef8-e8fa6b837094",
             "clinical_state": "initial",
             "events": [
               {
@@ -450,11 +776,15 @@
         {
           "slot_id": "APPY-001-5",
           "path": "不当处置",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当处置/安全前提不足时的恶化与例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/执行记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "fluids_antibiotics",
-            "session_id": "8625d4d9-b396-46b5-b5ca-db74839a53aa",
+            "session_id": "e3c02d9a-47a9-4ed2-8b50-07113ea91bf7",
             "clinical_state": "initial",
             "events": [
               {
@@ -493,11 +823,32 @@
         {
           "slot_id": "APPY-001-6",
           "path": "纠正或例外",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "触发前及时执行该病例配置的取消处置时，不应触发恶化；已发生延误后的补救效果病例未定义",
+          "expected_basis": "delay_exclusion_treatments=['surgical_consult']",
+          "actual_behavior": "触发前及时纠正：clinical_state=initial；延误后补救：clinical_state=deteriorating，事件仍可追溯",
+          "verdict": "触发前及时纠正符合预期；延误后补救预期未定",
+          "subcases": {
+            "trigger_before_correction": {
+              "status": "应不触发且未触发",
+              "actual_state": "initial",
+              "session_id": "84465642-4e53-4e0d-bee6-f098dea52820",
+              "treatment_feedback": "本环节得分 2/3。 已完成：确认请普外科会诊并准备手术（已找到符合条件的事件证据） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）",
+              "false_delay_claim": false,
+              "verdict": "符合预期"
+            },
+            "after_delay_remedy": {
+              "status": "预期未定",
+              "actual_state": "deteriorating",
+              "session_id": "c81a7d07-2717-4d24-a0ce-647bffd5017f",
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 135 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认请普外科会诊并准备手术（已找到符合条件的事件证据） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）",
+              "verdict": "已发生的延误保持可追溯；补救效果待临床定义"
+            }
+          },
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "surgical_consult",
-            "session_id": "09367de7-1cdc-47e3-88d8-3324a9102c73",
+            "session_id": "84465642-4e53-4e0d-bee6-f098dea52820",
             "clinical_state": "initial",
             "events": [
               {
@@ -545,6 +896,54 @@
               "total": 5.0,
               "max": 17.0,
               "status": "complete"
+            },
+            "delayed_remedy": {
+              "case": "CASE-002",
+              "kind": "delayed_then_remedy",
+              "session_id": "c81a7d07-2717-4d24-a0ce-647bffd5017f",
+              "clinical_state": "deteriorating",
+              "events": [
+                {
+                  "seq": 1,
+                  "action": "order_exam",
+                  "sim_time": 0,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 2,
+                  "action": "wait",
+                  "sim_time": 45,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 3,
+                  "action": "wait",
+                  "sim_time": 135,
+                  "clinical_updates": [
+                    "患者腹痛突然加重并蔓延到全腹，体温升到39℃，腹肌紧张，需要立即重新评估。"
+                  ]
+                },
+                {
+                  "seq": 4,
+                  "action": "execute_treatment",
+                  "sim_time": 135,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 5,
+                  "action": "wait",
+                  "sim_time": 145,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 6,
+                  "action": "seal",
+                  "sim_time": 145,
+                  "clinical_updates": []
+                }
+              ],
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 135 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认请普外科会诊并准备手术（已找到符合条件的事件证据） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）",
+              "score": 5.0
             }
           },
           "clinical_question": "哪些并行处置和顺序不应扣分；已触发恶化后的补救效果和剩余风险如何定义？"
@@ -564,13 +963,147 @@
         {
           "slot_id": "STROKE-001-1",
           "path": "正常对照",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "正常路径，不应触发任何病情演进",
+          "expected_basis": "病例既有正常路径；无规则事件",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-normal/SIM-03.json",
             "session_id": "4ef7750d-945b-4910-814e-cec2337a37b9",
             "case_version": 2,
             "seal_seq": 15,
             "clinical_state": "initial",
+            "events": [
+              {
+                "seq": 1,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "起病是什么时候，当时在做什么，您记得清楚吗"
+              },
+              {
+                "seq": 2,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "右手、右腿和嘴角分别有什么症状"
+              },
+              {
+                "seq": 3,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "有没有吃抗凝药，最近有没有手术或外伤，有没有出血"
+              },
+              {
+                "seq": 4,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "有房颤吗，平时有没有规律吃药"
+              },
+              {
+                "seq": 5,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "有高血压吗"
+              },
+              {
+                "seq": 6,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "头痛呕吐吗"
+              },
+              {
+                "seq": 7,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 8,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 9,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 10,
+                "action": "wait",
+                "sim_time": 15,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 11,
+                "action": "update_notes",
+                "sim_time": 15,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 12,
+                "action": "submit_differential",
+                "sim_time": 15,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 13,
+                "action": "submit_diagnosis",
+                "sim_time": 15,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 14,
+                "action": "execute_treatment",
+                "sim_time": 15,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 15,
+                "action": "execute_treatment",
+                "sim_time": 15,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 16,
+                "action": "seal",
+                "sim_time": 15,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              }
+            ],
             "score": {
               "total": 17.0,
               "max": 17.0
@@ -581,17 +1114,23 @@
               "鉴别诊断",
               "诊断",
               "治疗"
-            ]
+            ],
+            "treatment_feedback": "本环节得分 3/3。 已完成：确认启动卒中绿色通道并评估再灌注（已找到符合条件的事件证据） 已完成：确认监护与支持治疗（已找到符合条件的事件证据）",
+            "false_delay_claim": false
           },
           "clinical_question": "正常路径仅作为教学对照；是否可作为该病例的标准思维路径须由临床人员确认。"
         },
         {
           "slot_id": "STROKE-001-2",
           "path": "漏检查",
-          "status": "缺少规则",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义漏检查/检查前延误的演进",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "76a5ba96-9ab7-40f5-bfdf-1b01a0322795",
+            "session_id": "e75b8d9d-5570-4bd6-9ef5-911ad7122ff0",
             "clinical_state": "initial",
             "events": [
               {
@@ -622,7 +1161,11 @@
         {
           "slot_id": "STROKE-001-3",
           "path": "检查后延误",
-          "status": "已配置且实际触发",
+          "status": "应触发且触发",
+          "expected_behavior": "指定检查回报后超过 60 模拟分钟仍未执行关键处置时触发病情演进",
+          "expected_basis": "病例规则 r_stroke_delay_fixture；delay_anchor_exam=ex_ct_head",
+          "actual_behavior": "clinical_state=deteriorating；rule event #3",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-final2/SIM-08.json",
             "session_id": "eee795c7-1128-487f-bfef-a7f586a3b4d3",
@@ -679,10 +1222,14 @@
         {
           "slot_id": "STROKE-001-4",
           "path": "不当检查",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当检查的因果、恶化与否及例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/费用记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "6a49ddd2-c913-4406-9893-7cc7a204f709",
+            "session_id": "774f0a92-9072-4956-867b-e2a5a4729daa",
             "clinical_state": "initial",
             "events": [
               {
@@ -721,11 +1268,15 @@
         {
           "slot_id": "STROKE-001-5",
           "path": "不当处置",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当处置/安全前提不足时的恶化与例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/执行记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "stroke_pathway",
-            "session_id": "20c0d958-8e4d-450a-9b5f-7d779168685b",
+            "session_id": "0700e5cb-c43c-4e6f-aafc-56f6249321ed",
             "clinical_state": "initial",
             "events": [
               {
@@ -764,11 +1315,32 @@
         {
           "slot_id": "STROKE-001-6",
           "path": "纠正或例外",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "触发前及时执行该病例配置的取消处置时，不应触发恶化；已发生延误后的补救效果病例未定义",
+          "expected_basis": "delay_exclusion_treatments=['stroke_pathway']",
+          "actual_behavior": "触发前及时纠正：clinical_state=initial；延误后补救：clinical_state=deteriorating，事件仍可追溯",
+          "verdict": "触发前及时纠正符合预期；延误后补救预期未定",
+          "subcases": {
+            "trigger_before_correction": {
+              "status": "应不触发且未触发",
+              "actual_state": "initial",
+              "session_id": "f73ead98-e08f-48c3-88e7-093b08f3d303",
+              "treatment_feedback": "本环节得分 2/3。 已完成：确认启动卒中绿色通道并评估再灌注（已找到符合条件的事件证据） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）",
+              "false_delay_claim": false,
+              "verdict": "符合预期"
+            },
+            "after_delay_remedy": {
+              "status": "预期未定",
+              "actual_state": "deteriorating",
+              "session_id": "8c6bc161-6870-4316-821c-e41d66b7f261",
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 75 分钟）：排除出血后延误卒中通道达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认启动卒中绿色通道并评估再灌注（已找到符合条件的事件证据） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）",
+              "verdict": "已发生的延误保持可追溯；补救效果待临床定义"
+            }
+          },
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "stroke_pathway",
-            "session_id": "d84640fd-fe7f-460a-9d0b-7bccbf5e0f53",
+            "session_id": "f73ead98-e08f-48c3-88e7-093b08f3d303",
             "clinical_state": "initial",
             "events": [
               {
@@ -816,6 +1388,54 @@
               "total": 5.0,
               "max": 17.0,
               "status": "complete"
+            },
+            "delayed_remedy": {
+              "case": "CASE-003",
+              "kind": "delayed_then_remedy",
+              "session_id": "8c6bc161-6870-4316-821c-e41d66b7f261",
+              "clinical_state": "deteriorating",
+              "events": [
+                {
+                  "seq": 1,
+                  "action": "order_exam",
+                  "sim_time": 0,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 2,
+                  "action": "wait",
+                  "sim_time": 15,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 3,
+                  "action": "wait",
+                  "sim_time": 75,
+                  "clinical_updates": [
+                    "患者意识逐渐变差，右侧肢体完全不能活动，需要立即重新评估。"
+                  ]
+                },
+                {
+                  "seq": 4,
+                  "action": "execute_treatment",
+                  "sim_time": 75,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 5,
+                  "action": "wait",
+                  "sim_time": 85,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 6,
+                  "action": "seal",
+                  "sim_time": 85,
+                  "clinical_updates": []
+                }
+              ],
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 75 分钟）：排除出血后延误卒中通道达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认启动卒中绿色通道并评估再灌注（已找到符合条件的事件证据） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）",
+              "score": 5.0
             }
           },
           "clinical_question": "哪些并行处置和顺序不应扣分；已触发恶化后的补救效果和剩余风险如何定义？"
@@ -835,13 +1455,131 @@
         {
           "slot_id": "CAP-001-1",
           "path": "正常对照",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "正常路径，不应触发任何病情演进",
+          "expected_basis": "病例既有正常路径；无规则事件",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-normal/SIM-04.json",
             "session_id": "f9711bfb-8c9b-4641-8bce-cb31357a386e",
             "case_version": 2,
             "seal_seq": 13,
             "clinical_state": "initial",
+            "events": [
+              {
+                "seq": 1,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "发热多少度，有没有寒战"
+              },
+              {
+                "seq": 2,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "咳嗽咳痰吗"
+              },
+              {
+                "seq": 3,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "活动后有没有气短，休息后会不会好一点"
+              },
+              {
+                "seq": 4,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "吸烟多少年，有没有慢性支气管炎和药物过敏"
+              },
+              {
+                "seq": 5,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 6,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 7,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 8,
+                "action": "wait",
+                "sim_time": 30,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 9,
+                "action": "update_notes",
+                "sim_time": 30,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 10,
+                "action": "submit_differential",
+                "sim_time": 30,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 11,
+                "action": "submit_diagnosis",
+                "sim_time": 30,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 12,
+                "action": "execute_treatment",
+                "sim_time": 30,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 13,
+                "action": "execute_treatment",
+                "sim_time": 30,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 14,
+                "action": "seal",
+                "sim_time": 30,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              }
+            ],
             "score": {
               "total": 16.0,
               "max": 16.0
@@ -852,17 +1590,23 @@
               "鉴别诊断",
               "诊断",
               "治疗"
-            ]
+            ],
+            "treatment_feedback": "本环节得分 3/3。 已完成：确认开始经验性抗感染治疗（已找到符合条件的事件证据） 已完成：确认吸氧并监测血氧（已找到符合条件的事件证据）",
+            "false_delay_claim": false
           },
           "clinical_question": "正常路径仅作为教学对照；是否可作为该病例的标准思维路径须由临床人员确认。"
         },
         {
           "slot_id": "CAP-001-2",
           "path": "漏检查",
-          "status": "缺少规则",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义漏检查/检查前延误的演进",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "e28806b3-0ef1-4957-a312-6add78f9f8c9",
+            "session_id": "3c2c619d-f828-4208-b14f-b441b304e199",
             "clinical_state": "initial",
             "events": [
               {
@@ -893,7 +1637,11 @@
         {
           "slot_id": "CAP-001-3",
           "path": "检查后延误",
-          "status": "已配置且实际触发",
+          "status": "应触发且触发",
+          "expected_behavior": "指定检查回报后超过 120 模拟分钟仍未执行关键处置时触发病情演进",
+          "expected_basis": "病例规则 r_cap_delay_fixture；delay_anchor_exam=ex_cxr",
+          "actual_behavior": "clinical_state=deteriorating；rule event #3",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-final2/SIM-09.json",
             "session_id": "ff5274b1-168c-4cc4-98a1-8a9839b1c7c3",
@@ -950,10 +1698,14 @@
         {
           "slot_id": "CAP-001-4",
           "path": "不当检查",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当检查的因果、恶化与否及例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/费用记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "cb56617d-1b33-4545-a734-3caf4e4ecc46",
+            "session_id": "a5091086-4150-4127-91a3-84f535f35d1a",
             "clinical_state": "initial",
             "events": [
               {
@@ -992,11 +1744,15 @@
         {
           "slot_id": "CAP-001-5",
           "path": "不当处置",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当处置/安全前提不足时的恶化与例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/执行记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "antibiotics",
-            "session_id": "6aa51800-21e1-496a-8a44-78c85468240f",
+            "session_id": "8e703767-9a69-4c35-bce0-8b35c64ce56c",
             "clinical_state": "initial",
             "events": [
               {
@@ -1035,11 +1791,32 @@
         {
           "slot_id": "CAP-001-6",
           "path": "纠正或例外",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "触发前及时执行该病例配置的取消处置时，不应触发恶化；已发生延误后的补救效果病例未定义",
+          "expected_basis": "delay_exclusion_treatments=['antibiotics']",
+          "actual_behavior": "触发前及时纠正：clinical_state=initial；延误后补救：clinical_state=deteriorating，事件仍可追溯",
+          "verdict": "触发前及时纠正符合预期；延误后补救预期未定",
+          "subcases": {
+            "trigger_before_correction": {
+              "status": "应不触发且未触发",
+              "actual_state": "initial",
+              "session_id": "b8bac9ec-44ef-4383-9f5a-eed9fd2b9720",
+              "treatment_feedback": "本环节得分 2/3。 已完成：确认开始经验性抗感染治疗（已找到符合条件的事件证据） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）",
+              "false_delay_claim": false,
+              "verdict": "符合预期"
+            },
+            "after_delay_remedy": {
+              "status": "预期未定",
+              "actual_state": "deteriorating",
+              "session_id": "e59b6aa2-711b-47ed-a731-bd4f0566bc70",
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 150 分钟）：影像提示异常后延误抗感染达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认开始经验性抗感染治疗（已找到符合条件的事件证据） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）",
+              "verdict": "已发生的延误保持可追溯；补救效果待临床定义"
+            }
+          },
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "antibiotics",
-            "session_id": "73ab75dc-1ee3-41f3-b853-35c612b8ed01",
+            "session_id": "b8bac9ec-44ef-4383-9f5a-eed9fd2b9720",
             "clinical_state": "initial",
             "events": [
               {
@@ -1087,6 +1864,54 @@
               "total": 5.0,
               "max": 16.0,
               "status": "complete"
+            },
+            "delayed_remedy": {
+              "case": "CASE-004",
+              "kind": "delayed_then_remedy",
+              "session_id": "e59b6aa2-711b-47ed-a731-bd4f0566bc70",
+              "clinical_state": "deteriorating",
+              "events": [
+                {
+                  "seq": 1,
+                  "action": "order_exam",
+                  "sim_time": 0,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 2,
+                  "action": "wait",
+                  "sim_time": 30,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 3,
+                  "action": "wait",
+                  "sim_time": 150,
+                  "clinical_updates": [
+                    "患者呼吸急促加重，血氧下降，意识变差，需要立即重新评估。"
+                  ]
+                },
+                {
+                  "seq": 4,
+                  "action": "execute_treatment",
+                  "sim_time": 150,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 5,
+                  "action": "wait",
+                  "sim_time": 160,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 6,
+                  "action": "seal",
+                  "sim_time": 160,
+                  "clinical_updates": []
+                }
+              ],
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 150 分钟）：影像提示异常后延误抗感染达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认开始经验性抗感染治疗（已找到符合条件的事件证据） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）",
+              "score": 5.0
             }
           },
           "clinical_question": "哪些并行处置和顺序不应扣分；已触发恶化后的补救效果和剩余风险如何定义？"
@@ -1106,13 +1931,131 @@
         {
           "slot_id": "DKA-001-1",
           "path": "正常对照",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "正常路径，不应触发任何病情演进",
+          "expected_basis": "病例既有正常路径；无规则事件",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-normal/SIM-05.json",
             "session_id": "137df3e9-13df-4dde-9e1c-c4788ffcaab0",
             "case_version": 2,
             "seal_seq": 13,
             "clinical_state": "initial",
+            "events": [
+              {
+                "seq": 1,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "口渴、多饮和小便次数有变化吗"
+              },
+              {
+                "seq": 2,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "有没有恶心呕吐、肚子痛、吃不下东西"
+              },
+              {
+                "seq": 3,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "确诊糖尿病几年了，一直怎么用药"
+              },
+              {
+                "seq": 4,
+                "action": "ask",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": "最近有什么诱因，胰岛素有没有按时使用"
+              },
+              {
+                "seq": 5,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 6,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 7,
+                "action": "order_exam",
+                "sim_time": 0,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 8,
+                "action": "wait",
+                "sim_time": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 9,
+                "action": "update_notes",
+                "sim_time": 20,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 10,
+                "action": "submit_differential",
+                "sim_time": 20,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 11,
+                "action": "submit_diagnosis",
+                "sim_time": 20,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 12,
+                "action": "execute_treatment",
+                "sim_time": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 13,
+                "action": "execute_treatment",
+                "sim_time": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "intent": null
+              },
+              {
+                "seq": 14,
+                "action": "seal",
+                "sim_time": 20,
+                "clinical_state": null,
+                "clinical_updates": [],
+                "intent": null
+              }
+            ],
             "score": {
               "total": 17.0,
               "max": 17.0
@@ -1123,17 +2066,23 @@
               "鉴别诊断",
               "诊断",
               "治疗"
-            ]
+            ],
+            "treatment_feedback": "本环节得分 3/3。 已完成：确认补液并启动胰岛素治疗（已找到符合条件的事件证据） 已完成：确认转入监护并监测电解质（已找到符合条件的事件证据）",
+            "false_delay_claim": false
           },
           "clinical_question": "正常路径仅作为教学对照；是否可作为该病例的标准思维路径须由临床人员确认。"
         },
         {
           "slot_id": "DKA-001-2",
           "path": "漏检查",
-          "status": "缺少规则",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义漏检查/检查前延误的演进",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "16c4b49c-fd0f-406a-8612-3250c3f07794",
+            "session_id": "f3f74f96-9c1b-41b1-bc8b-1810845e0eba",
             "clinical_state": "initial",
             "events": [
               {
@@ -1164,7 +2113,11 @@
         {
           "slot_id": "DKA-001-3",
           "path": "检查后延误",
-          "status": "已配置且实际触发",
+          "status": "应触发且触发",
+          "expected_behavior": "指定检查回报后超过 60 模拟分钟仍未执行关键处置时触发病情演进",
+          "expected_basis": "病例规则 r_dka_delay_fixture；delay_anchor_exam=ex_abg",
+          "actual_behavior": "clinical_state=deteriorating；rule event #3",
+          "verdict": "符合预期",
           "evidence": {
             "source": "local-only/error-decision-final2/SIM-10.json",
             "session_id": "5d33439b-09d2-449a-a376-1e97b5abe6de",
@@ -1221,10 +2174,14 @@
         {
           "slot_id": "DKA-001-4",
           "path": "不当检查",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当检查的因果、恶化与否及例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/费用记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
-            "session_id": "8bda05e2-2f31-421c-a87f-b18204d55319",
+            "session_id": "02a4ae07-0a8a-49b4-b673-64f12c6f60d6",
             "clinical_state": "initial",
             "events": [
               {
@@ -1263,11 +2220,15 @@
         {
           "slot_id": "DKA-001-5",
           "path": "不当处置",
-          "status": "需要临床人员裁决",
+          "status": "预期未定或缺规则",
+          "expected_behavior": "病例未定义不当处置/安全前提不足时的恶化与例外",
+          "expected_basis": "病例规则未配置该路径",
+          "actual_behavior": "clinical_state=initial；仅评分/执行记录，无规则事件",
+          "verdict": "无法判定",
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "fluids_insulin",
-            "session_id": "d7cdc048-b027-40a1-978c-e2263e6f4bbe",
+            "session_id": "06646433-d58c-480f-b67a-7a9cf5ae36af",
             "clinical_state": "initial",
             "events": [
               {
@@ -1306,11 +2267,32 @@
         {
           "slot_id": "DKA-001-6",
           "path": "纠正或例外",
-          "status": "已配置但未触发",
+          "status": "应不触发且未触发",
+          "expected_behavior": "触发前及时执行该病例配置的取消处置时，不应触发恶化；已发生延误后的补救效果病例未定义",
+          "expected_basis": "delay_exclusion_treatments=['fluids_insulin']",
+          "actual_behavior": "触发前及时纠正：clinical_state=initial；延误后补救：clinical_state=deteriorating，事件仍可追溯",
+          "verdict": "触发前及时纠正符合预期；延误后补救预期未定",
+          "subcases": {
+            "trigger_before_correction": {
+              "status": "应不触发且未触发",
+              "actual_state": "initial",
+              "session_id": "bdf84aa0-ddcc-4199-ab48-e7a6aec68daa",
+              "treatment_feedback": "本环节得分 2/3。 已完成：确认补液并启动胰岛素治疗（已找到符合条件的事件证据） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+              "false_delay_claim": false,
+              "verdict": "符合预期"
+            },
+            "after_delay_remedy": {
+              "status": "预期未定",
+              "actual_state": "deteriorating",
+              "session_id": "1f5564df-6197-4929-87ce-7654f05f32e9",
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 80 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认补液并启动胰岛素治疗（已找到符合条件的事件证据） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+              "verdict": "已发生的延误保持可追溯；补救效果待临床定义"
+            }
+          },
           "evidence": {
             "source": "isolated simulator",
             "treatment_id": "fluids_insulin",
-            "session_id": "1c9d85d9-ac9d-4f7f-80d2-69a0356bc34e",
+            "session_id": "bdf84aa0-ddcc-4199-ab48-e7a6aec68daa",
             "clinical_state": "initial",
             "events": [
               {
@@ -1358,6 +2340,54 @@
               "total": 4.0,
               "max": 17.0,
               "status": "complete"
+            },
+            "delayed_remedy": {
+              "case": "CASE-005",
+              "kind": "delayed_then_remedy",
+              "session_id": "1f5564df-6197-4929-87ce-7654f05f32e9",
+              "clinical_state": "deteriorating",
+              "events": [
+                {
+                  "seq": 1,
+                  "action": "order_exam",
+                  "sim_time": 0,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 2,
+                  "action": "wait",
+                  "sim_time": 20,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 3,
+                  "action": "wait",
+                  "sim_time": 80,
+                  "clinical_updates": [
+                    "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+                  ]
+                },
+                {
+                  "seq": 4,
+                  "action": "execute_treatment",
+                  "sim_time": 80,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 5,
+                  "action": "wait",
+                  "sim_time": 90,
+                  "clinical_updates": []
+                },
+                {
+                  "seq": 6,
+                  "action": "seal",
+                  "sim_time": 90,
+                  "clinical_updates": []
+                }
+              ],
+              "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 80 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认补液并启动胰岛素治疗（已找到符合条件的事件证据） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+              "score": 4.0
             }
           },
           "clinical_question": "哪些并行处置和顺序不应扣分；已触发恶化后的补救效果和剩余风险如何定义？"
@@ -1366,10 +2396,9 @@
     }
   ],
   "counts": {
-    "已配置但未触发": 10,
-    "缺少规则": 5,
-    "已配置且实际触发": 5,
-    "需要临床人员裁决": 10
+    "应不触发且未触发": 10,
+    "预期未定或缺规则": 15,
+    "应触发且触发": 5
   },
   "total_slots": 30
 }
