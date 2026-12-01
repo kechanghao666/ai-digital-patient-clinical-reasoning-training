@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
 import uvicorn
+from fastapi import FastAPI, HTTPException
 
 
 class LiveServer:
@@ -94,13 +95,33 @@ def serve(data: str):
 
     api_server = LiveServer(app_main.app, 0).start()
     api_port = api_server.server.servers[0].sockets[0].getsockname()[1]
-    print(f"READY http://127.0.0.1:{api_port}", flush=True)
+    # Keep diagnostic data on a separate loopback port owned by this temporary stack.
+    diagnostics = FastAPI()
+
+    @diagnostics.get("/__trace/{session_id}")
+    def latest_ask_trace(session_id: str):
+        try:
+            state = app_main.REPOSITORY.get(session_id, "demo-o10a")
+        except KeyError:
+            raise HTTPException(404, "unknown probe session") from None
+        for event in reversed(state.events):
+            if event.action == "ask":
+                trace = (event.result.get("adapter") or {}).get("trace") or {}
+                return {"trace": {key: trace[key] for key in (
+                    "request_id", "first_event_ms", "total_ms", "trusted_completion_ms",
+                    "finalize_ms", "boundaries",
+                ) if key in trace}}
+        return {}
+
+    trace_server = LiveServer(diagnostics, 0).start()
+    trace_port = trace_server.server.servers[0].sockets[0].getsockname()[1]
+    print(f"READY http://127.0.0.1:{api_port} http://127.0.0.1:{trace_port}", flush=True)
     try:
         sys.stdin.read()
     except KeyboardInterrupt:
         pass
     finally:
-        for server in (api_server, mcp_server):
+        for server in (trace_server, api_server, mcp_server):
             server.stop()
 
 

@@ -157,7 +157,7 @@ async function openTraining(page, sid) {
 }
 
 const postResponse = (page, sid) => page.waitForResponse((response) =>
-  response.request().method() === "POST" && new URL(response.url()).pathname === `/api/sessions/${sid}/ask`, { timeout: threeTurns ? 120000 : 30000 });
+  response.request().method() === "POST" && new URL(response.url()).pathname === `/api/sessions/${sid}/ask`, { timeout: threeTurns || mode === "nexent" ? 120000 : 30000 });
 const clickSend = async (page, question) => {
   await page.getByLabel("问诊内容").fill(question);
   await page.getByRole("button", { name: "发送", exact: true }).click();
@@ -226,21 +226,21 @@ async function measureSingle() {
   });
   try {
     await openTraining(page, sid);
-    const before = stack.control ? await fetch(`${stack.control}/__control`).then((response) => response.json()) : null;
+    const before = mode === "fake" ? await fetch(`${stack.control}/__control`).then((response) => response.json()) : null;
     const row = await measureAsk(page, sid, "single", 1, "有高血压吗？");
-    const after = stack.control ? await fetch(`${stack.control}/__control`).then((response) => response.json()) : null;
+    const after = mode === "fake" ? await fetch(`${stack.control}/__control`).then((response) => response.json()) : null;
     const adapterResponse = stack.control
       ? await fetch(`${stack.control}/__trace/${sid}`).then((response) => response.json())
       : null;
-    const adapterTrace = adapterResponse?.trace || adapterResponse;
+    const adapterTrace = adapterResponse?.trace ?? null;
     row.fake_control_before = before;
     row.fake_control_after = after;
     row.feedback_http_requests = feedbackRequests;
     row.adapter_trace = adapterResponse;
     row.missing_fields = [];
     if (!adapterTrace) row.missing_fields.push("adapter trace（当前 stack 未提供 __trace）");
-    if (!adapterTrace?.trusted_completion_ms) row.missing_fields.push("trusted_completion_ms");
-    if (!adapterTrace?.finalize_ms) row.missing_fields.push("finalize_ms");
+    if (adapterTrace?.trusted_completion_ms == null) row.missing_fields.push("trusted_completion_ms");
+    if (adapterTrace?.finalize_ms == null) row.missing_fields.push("finalize_ms");
     if (!adapterTrace?.boundaries?.length) row.missing_fields.push("MCP submit_fact_selection boundaries");
     row.clock_notes = {
       browser: "performance.now() 同一浏览器时钟",
@@ -249,16 +249,19 @@ async function measureSingle() {
       mcp: "turn_boundaries 为 MCP 进程 time.time() 墙钟，不能与浏览器/API monotonic 直接相减",
     };
     evidence.scenarios.single = [row];
-    check("single", "一次操作只启动一次病人模型运行",
-      after?.calls === 1 && after?.roles?.patient === 1 && before?.calls === 0,
-      { before, after });
-    check("single", "反馈模型运行零次", (after?.roles?.feedback || 0) === 0 && feedbackRequests === 0,
-      { feedback_roles: after?.roles?.feedback, feedback_http_requests: feedbackRequests });
+    row.platform_run_counts = mode === "fake" ? after.roles : null;
+    row.first_visible_within_5s = row.durations_ms.click_to_visible_ms <= 5000;
+    check("single", "页面未请求反馈接口", feedbackRequests === 0, { feedbackRequests });
+    if (mode === "fake") {
+      check("single", "一次操作只启动一次病人模型运行",
+        after.calls === 1 && after.roles.patient === 1 && before.calls === 0, { before, after });
+      check("single", "反馈模型运行零次", after.roles.feedback === 0, { roles: after.roles });
+    }
     check("single", "同一 request_id 可对上浏览器、API 和适配器 trace",
       !!row.request_id && adapterTrace?.request_id === row.request_id && row.server_timing?.stages,
       { request_id: row.request_id, adapter_request_id: adapterTrace?.request_id });
     check("single", "适配器 trace 与 MCP 提交边界可取",
-      !!adapterTrace?.boundaries?.length && adapterTrace.trusted_completion_ms !== null && adapterTrace.trusted_completion_ms !== undefined,
+      adapterTrace?.boundaries?.some((b) => b.semantic === "submit_fact_selection_committed" && b.request_id === row.request_id) && row.missing_fields.length === 0,
       { trusted_completion_ms: adapterTrace?.trusted_completion_ms, finalize_ms: adapterTrace?.finalize_ms,
         boundaries: adapterTrace?.boundaries });
   } finally { await context.close(); }
