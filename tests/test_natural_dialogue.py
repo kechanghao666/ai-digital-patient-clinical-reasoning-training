@@ -264,7 +264,9 @@ def test_o3_question_coverage_expansion_regression(tmp_path):
 
     dataset_path = ROOT / "evaluation/o3_question_coverage_20261202.json"
     dataset_bytes = dataset_path.read_bytes()
-    assert hashlib.sha256(dataset_bytes).hexdigest() == "d393db39f4b8dc560689ac47ae4e26048bfa515f0df13c1125590a954b5878ad"
+    canonical_dataset_bytes = dataset_bytes.replace(b"\r\n", b"\n")
+    dataset_sha256 = hashlib.sha256(canonical_dataset_bytes).hexdigest()
+    assert dataset_sha256 == "3b265c62b07c5d3fb93c52c9bab2bd9995702dbfb00ecd43e6b09fedfa01b111"
     dataset = json.loads(dataset_bytes)
     rounds = dataset["rounds"]
     assert len(rounds) == dataset["round_count"] == 20
@@ -283,7 +285,7 @@ def test_o3_question_coverage_expansion_regression(tmp_path):
         "--report", str(report_path),
     ], check=True, capture_output=True, timeout=180)
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    assert report["dataset_sha256"] == hashlib.sha256(dataset_bytes).hexdigest()
+    assert report["dataset_sha256"] == dataset_sha256
     assert report["counts"]["round_count"] == report["counts"]["correct"] == 20
     assert report["counts"]["omission"] == 0
     assert report["counts"]["over_answer"] == 0

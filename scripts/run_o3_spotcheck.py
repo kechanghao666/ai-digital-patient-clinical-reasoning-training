@@ -24,6 +24,10 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def dataset_sha256(data: bytes) -> str:
+    return sha256(data.replace(b"\r\n", b"\n"))
+
+
 def git_value(*args: str) -> str:
     result = subprocess.run(["git", "--no-pager", *args], cwd=ROOT, capture_output=True, text=True)
     return result.stdout.strip() if result.returncode == 0 else "unavailable"
@@ -365,7 +369,7 @@ def run(dataset_path: Path, report_path: Path) -> dict[str, Any]:
             "real_provider_calls": 0,
         },
         "dataset_file": dataset_path.resolve().relative_to(ROOT).as_posix(),
-        "dataset_sha256": sha256(dataset_bytes),
+        "dataset_sha256": dataset_sha256(dataset_bytes),
         "baseline_sha": dataset.get("baseline_sha"),
         "round_count": len(rounds),
         "student_case_entry": {
