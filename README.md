@@ -6,7 +6,7 @@
 
 活动交付清单、时间要求及证据见[官方原文与验收台账](docs/官方要求核对.md)。开发从[当前工程交接](docs/工程接手.md)开始；[11 月 22 日的工程交接](docs/2026-11-22-工程Agent交接.md)保留为历史记录。正式验收仍需独立部署、真实学生与教师评测及上游合入记录。
 
-2026-11-27最新资质绑定与任务见[审核资质与交接](docs/审核资质与交接-20261127.md)，此前全库复盘见[晚间复盘](docs/全面复盘与交接-20261127-晚间.md)；一条命令隔离演示及五科原始轨迹见[中期演示](docs/demo-20261209.md)。
+本项目按完成记录维护[当前交付状态与办理顺序](docs/status-review.md)。11 月 27 日的资质绑定记录见[审核资质与交接](docs/审核资质与交接-20261127.md)，此前全库复盘见[晚间复盘](docs/全面复盘与交接-20261127-晚间.md)；一条命令隔离演示及五科原始轨迹见[中期演示](docs/demo-20261209.md)。
 
 ## 文档
 
@@ -16,7 +16,7 @@
 | 新版前端设计与构建 | [设计规范](docs/web-redesign-spec.md)、[web/README](web/README.md) |
 | 评测集、测试报告与演示脚本 | [问诊评测](evaluation/README.md)、[测试报告](docs/test-report.md)、[演示视频脚本](docs/demo-video-script.md) |
 | 同类软件设计研究 | [设计研究与取舍](docs/software-design-study.md) |
-| 查看当前完成项、不足与下一步 | [现状复盘](docs/status-review.md)、[11-13全面复盘](docs/project-review-2026-11-13.md) |
+| 查看当前完成项、不足与下一步 | [按完成时间核对的交付状态](docs/status-review.md)、[11-13全面复盘](docs/project-review-2026-11-13.md) |
 | 理解架构与约束 | [技术方案](docs/technical-plan.md) |
 | 继续开发、处理已知问题及官方节点 | [开发计划](docs/milestones.md) |
 | 核对指标与最终交付物 | [验收计划](docs/acceptance-plan.md)、[第一阶段官方要求与证据台账](docs/官方要求核对.md) |
