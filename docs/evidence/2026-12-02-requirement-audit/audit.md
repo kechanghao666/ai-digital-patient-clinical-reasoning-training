@@ -2,7 +2,7 @@
 
 本审计对照[官方需求归档](../official-20261127/requirements.md)、[官方公告归档](../official-20261127/announcement.md)、[当前覆盖表](../../第一阶段覆盖表.md)及本仓库现存代码和证据。官方条款、项目工程目标、通行实践和可选项分开标注。工程样本、CI、模拟器与开发者自测均不视为临床审核、真人试用或官方验收。
 
-**版本边界：** 本轮开始前 GitHub 工程 PR #1 / 当前本地 `HEAD` 为 `25877309b977de553d9ff9c97bcf4b0869ab50d2`；AtomGit Fork `topic1/development` 仍为 `7070a2a52bdbc003280fd644f4b1d4423b6a5058`。当前证据含未提交的工作树改动；最终提交 SHA 与 CI 仍待推送后复核。官方 Nexent 导出、导入、发布、临床/学生评测及官方验收均未因此改变。
+**版本边界：** 本轮验证的应用源码 commit 为 `2a0c87838a927a23dca2f0052240db79af6835bc`；该 SHA 的 GitHub verification、Python tests/sample runner/compileall、frontend typecheck/build/demo、dependency audit 与 web 检查均通过。本审计更新仅改文档，PR #1 后续 head/CI 以 GitHub 实时状态为准。AtomGit Fork `topic1/development` 仍为 `7070a2a52bdbc003280fd644f4b1d4423b6a5058`：目标是源分支祖先，但非交互推送因 GCM 无法取得密码而失败，远端复核未变化。用户已授权 Nexent 目标 `http://127.0.0.1:3000`、导入/发布及无数值上限的已配置模型调用；仍需其安全登录并提供真实平台导出/tenant 映射。官方 Nexent 导出、导入、发布、临床/学生评测及官方验收均未因此改变。
 
 | 项 | 分类与要求 | 当前状态 | 未关闭项 / 责任方 | 证据与复核位置 |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@
 | O11 | **官方**：干净环境一次部署成功；现场随机至少三条 | 已有工程证据，未达标 | 仅有同机/托管环境合成部署证据；独立机器与正式现场随机尚未执行。本轮已准备[操作员 runbook 与空白记录表](o11-live-runbook-and-forms.md)，不代表实测。 | [历史干净克隆](../2026-11-25-clean-copy-deployment.json)、[部署指南](../../deployment.md)、[本轮 runbook](o11-live-runbook-and-forms.md) |
 | O12 | **官方公告**：完整可点击前端，无占位按钮 | 工程口径已实现；覆盖证据不完整 | 主流程及局部无障碍检查有合成证据；尚未逐路由完测所有错误/空态、真实课堂和完整无障碍。本轮新增[路由与验收矩阵](o12-ui-path-matrix.md)。 | [UI路径矩阵](o12-ui-path-matrix.md)、[浏览器探针](../2026-12-02-continuation-validation/browser-probe.json)、[UI工作区](../../ui-workspace.md) |
 | O13 | **官方**：仅自造/脱敏数据、醒目教学提示、来源/许可/AI披露 | 已实现但未达标 | 正式包缺两份经审查导出。授权项目目录中的 candidate 包仅通过结构/凭据模式检查；名称、空 model ID、零外部调用和未导入记录均不足以证明它来自 Nexent 正式导出，因此没有复制到公开包。传递依赖许可、临床指南条款和早期 AI 工具标识仍待核实。见本轮[公开内容审计](o13-public-content-audit.md)。 | [披露表](../../third-party-and-ai-disclosure.md)、[包验证器结果与范围](o13-public-content-audit.md)、[当前工作树验证](current-worktree-validation.md)、[导出清单](../../../deliverables/AgentsHub/行业智能体/医疗/AI数字病人临床思维训练/CHECKLIST.md) |
-| O14 | **官方公告/需求包**：源码、依赖锁、测试、部署、使用资料、报告、设计说明、3–8分钟视频及上游 PR 合入 | 已实现但未达标 | 工程材料与 219.88 秒模拟器视频存在；12/1 台账记载已在报名楼提交中期视频/过程分支，但本轮不能实时确认链接。当前本地 candidate JSON 不作为正式导出；Nexent UI 仍需登录，正式同版本包、上游 PR 合入和验收申请均未完成。 | [交付物索引与差距](o14-delivery-inventory.md)、[当前工作树验证](current-worktree-validation.md)、[视频说明/哈希](../../demo-video-script.md)、[正式导出门禁](../../release-gate-20261129.md) |
+| O14 | **官方公告/需求包**：源码、依赖锁、测试、部署、使用资料、报告、设计说明、3–8分钟视频及上游 PR 合入 | 已实现但未达标 | 工程材料与 219.88 秒模拟器视频存在；12/1 台账记载已在报名楼提交中期视频/过程分支，但本轮不能实时确认链接。GitHub PR #1 `2a0c878...` 的 CI 全绿，但它不是 AgentsHub 上游 PR。AtomGit 推送因非交互 GCM 缺少凭据失败；当前本地 candidate JSON 不作为正式导出，Nexent UI 仍需所有者登录，正式同版本包、上游 PR 合入和验收申请均未完成。 | [交付物索引与差距](o14-delivery-inventory.md)、[当前工作树验证](current-worktree-validation.md)、[视频说明/哈希](../../demo-video-script.md)、[正式导出门禁](../../release-gate-20261129.md) |
 | O15 | **可选加分**：语音问诊 | 未实现；不是必需缺陷 | 不阻塞第一阶段必需工程项；如纳入后续范围，须另验可编辑转写、错误恢复和隐私披露。 | 无语音模块；当前覆盖表 O15 行 |
 | M1 | **项目工程目标**：科室/亚专科参考目录及校方启用 | 已实现但未达标 | 34/143 来源差异、原始材料归档及真实院校清单未闭合；不得代填校方设置。 | [目录来源范围](../../科室目录来源与范围.md)、`tests/test_department_catalog.py`、[专项验证](../2026-12-02-continuation-validation/README.md) |
 | M2 | **项目工程目标**：病例副本、发布/停用/恢复、差异/回滚与审计 | 已实现但未达标 | 本轮新增教师可见内容 diff 和“从较早版本创建新草稿”的回退，保留原版本、清除审核字段、记原因/操作者/来源并支持同请求重放；未自动发布。停止后恢复/归档、防篡改审计和真实审核身份仍缺。 | `backend/app/case_store.py`、`backend/app/teacher_api.py`、`web/src/pages/teacher/CaseManager.tsx`、`tests/test_case_copy_publish_visibility.py`、`web/e2e/teacher-panel.mjs`；后端病例专项 22 项、合成教师浏览器探针 49 项通过。 |
