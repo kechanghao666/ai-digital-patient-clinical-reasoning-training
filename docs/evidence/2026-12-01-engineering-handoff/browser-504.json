@@ -1,0 +1,22 @@
+{
+  "base_commit": "8fbd74f98af91a98ac72b3753142fff8f458d598",
+  "model_policy": "dual; at most three browser submissions; no retries",
+  "case_id": "CASE-001 (synthetic teaching case)",
+  "checks": [
+    {
+      "scenario": "setup",
+      "name": "ask HTTP 504",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "scenario": "browser",
+      "name": "无未捕获前端脚本错误",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "scenarios": {},
+  "page_errors": [],
+  "passed": false
+}

@@ -1,0 +1,246 @@
+{
+  "base_commit": "8fbd74f98af91a98ac72b3753142fff8f458d598",
+  "model_policy": "local fake Nexent; zero real model calls",
+  "case_id": "CASE-001 (synthetic teaching case)",
+  "checks": [
+    {
+      "scenario": "single",
+      "name": "第 1 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "有高血压10年。",
+        "posted": "有高血压10年。"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "第 1 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "92f1a4ff-2d68-4012-8cd5-83242eed20ac"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "页面未请求反馈接口",
+      "ok": true,
+      "detail": {
+        "feedbackRequests": 0
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "一次操作只启动一次病人模型运行",
+      "ok": true,
+      "detail": {
+        "before": {
+          "hang": 0,
+          "take": 1,
+          "calls": 0,
+          "roles": {
+            "patient": 0,
+            "feedback": 0
+          },
+          "pause_at": null,
+          "paused": false
+        },
+        "after": {
+          "hang": 0,
+          "take": 1,
+          "calls": 1,
+          "roles": {
+            "patient": 1,
+            "feedback": 0
+          },
+          "pause_at": null,
+          "paused": false
+        }
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "反馈模型运行零次",
+      "ok": true,
+      "detail": {
+        "roles": {
+          "patient": 1,
+          "feedback": 0
+        }
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "同一 request_id 可对上浏览器、API 和适配器 trace",
+      "ok": true,
+      "detail": {
+        "request_id": "2fb26662-7036-4693-a69d-305139d1ad2c",
+        "adapter_request_id": "2fb26662-7036-4693-a69d-305139d1ad2c"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "适配器 trace 与 MCP 提交边界可取",
+      "ok": true,
+      "detail": {
+        "trusted_completion_ms": 1250,
+        "finalize_ms": 1311,
+        "boundaries": [
+          {
+            "semantic": "submit_fact_selection_before_commit",
+            "request_id": "2fb26662-7036-4693-a69d-305139d1ad2c",
+            "timing_source": "mcp_process_wall_clock",
+            "at": 1796140174.2786973,
+            "detail": ""
+          },
+          {
+            "semantic": "submit_fact_selection_committed",
+            "request_id": "2fb26662-7036-4693-a69d-305139d1ad2c",
+            "timing_source": "mcp_process_wall_clock",
+            "at": 1796140174.2864335,
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "browser",
+      "name": "无未捕获前端脚本错误",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "scenarios": {
+    "single": [
+      {
+        "scenario": "single",
+        "turn": 1,
+        "question": "有高血压吗？",
+        "request_id": "2fb26662-7036-4693-a69d-305139d1ad2c",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 1327,
+          "api_ready_ms": 1327,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 1327,
+            "validated": 1327,
+            "saved": 1327
+          }
+        },
+        "timings": {
+          "clickT": 361.5,
+          "postT": 1710.199999999255,
+          "visibleT": 1711.699999999255,
+          "paintT": 1719.199999999255
+        },
+        "durations_ms": {
+          "click_to_response_ms": 1348.7,
+          "click_to_visible_ms": 1350.2,
+          "click_to_paint_ms": 1357.7,
+          "response_to_visible_ms": 1.5,
+          "response_to_paint_ms": 9
+        },
+        "ui_latency_title": "应答 1.3 秒",
+        "posted_event": {
+          "event_id": "92f1a4ff-2d68-4012-8cd5-83242eed20ac",
+          "seq": 1,
+          "answer": "有高血压10年。",
+          "replayed": false
+        },
+        "visible_answer": "有高血压10年。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "92f1a4ff-2d68-4012-8cd5-83242eed20ac"
+        ],
+        "saved_ask_count": 1,
+        "fake_control_before": {
+          "hang": 0,
+          "take": 1,
+          "calls": 0,
+          "roles": {
+            "patient": 0,
+            "feedback": 0
+          },
+          "pause_at": null,
+          "paused": false
+        },
+        "fake_control_after": {
+          "hang": 0,
+          "take": 1,
+          "calls": 1,
+          "roles": {
+            "patient": 1,
+            "feedback": 0
+          },
+          "pause_at": null,
+          "paused": false
+        },
+        "feedback_http_requests": 0,
+        "adapter_trace": {
+          "source": "nexent",
+          "trace": {
+            "real_platform": true,
+            "turn_id": "2b35a639283f4e5ea82992d0df3beba9",
+            "request_id": "2fb26662-7036-4693-a69d-305139d1ad2c",
+            "conversation_id": null,
+            "event_types": {
+              "model_output_thinking": 1,
+              "execution_result": 1
+            },
+            "first_event_ms": 264,
+            "platform_first_event_ms": 264,
+            "platform_first_final_event_ms": null,
+            "total_ms": 1264,
+            "trusted_completion": true,
+            "trusted_completion_ms": 1250,
+            "tool_calls": [
+              {
+                "tool": "get_turn_context",
+                "ok": true,
+                "at": 1796140173.6974952
+              },
+              {
+                "tool": "submit_fact_selection",
+                "ok": true,
+                "at": 1796140174.3060298
+              }
+            ],
+            "boundaries": [
+              {
+                "semantic": "submit_fact_selection_before_commit",
+                "request_id": "2fb26662-7036-4693-a69d-305139d1ad2c",
+                "timing_source": "mcp_process_wall_clock",
+                "at": 1796140174.2786973,
+                "detail": ""
+              },
+              {
+                "semantic": "submit_fact_selection_committed",
+                "request_id": "2fb26662-7036-4693-a69d-305139d1ad2c",
+                "timing_source": "mcp_process_wall_clock",
+                "at": 1796140174.2864335,
+                "detail": ""
+              }
+            ],
+            "finalize_ms": 1311,
+            "answer_validated_ms": 1327
+          }
+        },
+        "missing_fields": [],
+        "clock_notes": {
+          "browser": "performance.now() 同一浏览器时钟",
+          "api": "API process time.monotonic()，request_entry 为 0",
+          "adapter": "adapter trace 的 first_event/trusted_completion/total 以 client run() 为 0",
+          "mcp": "turn_boundaries 为 MCP 进程 time.time() 墙钟，不能与浏览器/API monotonic 直接相减"
+        },
+        "platform_run_counts": {
+          "patient": 1,
+          "feedback": 0
+        },
+        "first_visible_within_5s": true
+      }
+    ]
+  },
+  "page_errors": [],
+  "passed": true
+}
