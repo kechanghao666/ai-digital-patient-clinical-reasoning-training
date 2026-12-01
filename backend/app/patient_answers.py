@@ -31,7 +31,7 @@ _TIME_CONTENT = re.compile(r"\d+(?:\.\d+)?\s*(?:点|分钟|小时|天)|凌晨|�
 _TEMPERATURE_VALUE = re.compile(r"\d+(?:\.\d+)?\s*(?:℃|度)")
 _THIRST_CONTENT = re.compile(r"口渴|喝.{0,2}水|多饮|饮水")
 _GENERAL_CONDITION_QUERY = re.compile(
-    r"(?:以前|之前|过去|既往|平时|从前)(?:都|还)?(?:有过|得过|患过|有)?(?:哪些|什么|啥)(?:疾病|病|毛病)"
+    r"既往史|(?:以前|之前|过去|既往|平时|从前)(?:都|还)?(?:有过|得过|患过|有)?(?:哪些|什么|啥)(?:疾病|病|毛病)"
     r"|(?:基础病|慢性病|老毛病)(?=$|[吗呢么？?，,。；;和、]|有哪些|是什么)"
 )
 _FAMILY_SUBJECT = re.compile(r"我(?:父母|父亲|母亲|爸爸|妈妈|爸|妈|哥哥|姐姐|弟弟|妹妹|兄弟|姐妹)|家里人|家人|家族|父母|父亲|母亲|爸爸|妈妈|爸|妈|哥哥|姐姐|弟弟|妹妹|兄弟|姐妹|亲戚")
@@ -118,7 +118,7 @@ def _family_topic_matches(question: str, fragment: FactFragment, fact: Fact) -> 
         if any(term in "".join(atom.content for atom in fact_fragments(fact))
                for term in ("类似", "相似", "相同", "一样")):
             return False
-        return bool(re.search(r"冠心病|高血压|糖尿病|中风|卒中|结核|癌|心脏病", content))
+        return bool(re.search(r"冠心病|高血压|糖尿病|中(?:过)?风|卒中|结核|癌|心脏病", content))
     if any(term in query and term in content for term in _FAMILY_TOPIC_TERMS):
         return True
     return bool(_FAMILY_BROAD_QUERY.search(question) and _FAMILY_DETAIL.search(fragment.content))
@@ -135,6 +135,14 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
     query = normalize(question)
     content = normalize(fragment.content)
     for intent, canonicals in question_canonicals.items():
+        if intent == "character" and fact.field == "背部疼痛" and not re.search(r"后背|背部", question):
+            continue
+        if intent == "radiation" and not re.search(r"放射|窜|传到|牵扯|跑到|扩散|蔓延", content):
+            continue
+        if intent == "fever" and "onset" in question_intents and not re.search(
+            r"体温|最高|多少度|几度|寒战|打寒颤|发冷|怕冷", question
+        ):
+            continue
         if intent == "surgery":
             asks_surgery = bool(_OPERATION_QUERY.search(question))
             asks_trauma = bool(_TRAUMA_QUERY.search(question))
@@ -201,8 +209,6 @@ def select_answer_fragments(
         matched = [fragment for fragment in fragments if fragment_matches_question(question, fragment, fact)]
         if matched:
             result.extend(matched)
-        elif len(fragments) == 1:
-            result.extend(fragments)
     return result
 
 

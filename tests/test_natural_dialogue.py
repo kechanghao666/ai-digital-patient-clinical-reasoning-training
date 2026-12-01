@@ -255,6 +255,53 @@ def test_frozen_atomic_semantic_spotcheck_regression(tmp_path):
     assert result["temporary_data_removed"]
 
 
+def test_o3_question_coverage_expansion_regression(tmp_path):
+    """Keep broad question classes and exact saved/replayed answers in the engineering set."""
+    import hashlib
+    import json
+    import subprocess
+    import sys
+
+    dataset_path = ROOT / "evaluation/o3_question_coverage_20261202.json"
+    dataset_bytes = dataset_path.read_bytes()
+    assert hashlib.sha256(dataset_bytes).hexdigest() == "d393db39f4b8dc560689ac47ae4e26048bfa515f0df13c1125590a954b5878ad"
+    dataset = json.loads(dataset_bytes)
+    rounds = dataset["rounds"]
+    assert len(rounds) == dataset["round_count"] == 20
+    assert {case["case_id"] for case in dataset["cases"]} == set(LATEST)
+    assert all(sum(row["case_id"] == case_id for row in rounds) == 4 for case_id in LATEST)
+    assert sum(row["intent"] == "open_chief_complaint" for row in rounds) == 5
+    assert sum(row["intent"].startswith("compound") for row in rounds) >= 5
+    assert sum(row["intent"] in {
+        "unsupported_test_result", "unsupported_diagnosis_request", "unrecorded_relative_discovery_time"
+    } for row in rounds) == 5
+
+    report_path = tmp_path / "o3-question-coverage.json"
+    subprocess.run([
+        sys.executable, str(ROOT / "scripts/run_o3_spotcheck.py"),
+        "--dataset", str(dataset_path),
+        "--report", str(report_path),
+    ], check=True, capture_output=True, timeout=180)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["dataset_sha256"] == hashlib.sha256(dataset_bytes).hexdigest()
+    assert report["counts"]["round_count"] == report["counts"]["correct"] == 20
+    assert report["counts"]["omission"] == 0
+    assert report["counts"]["over_answer"] == 0
+    assert report["counts"]["unauthorized_disclosure"] == 0
+    assert report["counts"]["inappropriate_refusal"] == 0
+    assert report["counts"]["interface_failure"] == 0
+    assert all(
+        row["exact_answer_matches"]
+        and row["persisted_answer_matches_api"]
+        and row["persisted_event_matches_api"]
+        and row["replay_answer_matches_api"]
+        and row["replay_event_matches_api"]
+        and row["single_saved_event_after_replay"]
+        for row in report["rounds"]
+    )
+    assert report["temporary_data_removed"]
+
+
 def _post_question(api, session_id: str, request_id: str, question: str):
     return api.client.post(
         f"/api/sessions/{session_id}/ask", headers=api.headers,
@@ -375,3 +422,37 @@ def test_adapter_selection_still_passes_through_shared_question_projection(tmp_p
     saved = api.repository.get(session_id, "demo-cfg").events[-1]
     assert saved.result["adapter"]["source"] == "offline-test-substitute"
     assert saved.result["answer"] == response.json()["answer"]
+
+
+def test_pain_character_and_radiation_do_not_disclose_unasked_back_pain(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    session_id = api.start("STEMI-001")
+    response = _post_question(api, session_id, "pain-quality-radiation", "胸痛像什么样，痛会传到哪里？")
+    assert response.status_code == 200
+    assert response.json()["answer"] == "胸痛像压榨一样，疼痛向左肩和左上肢放射。"
+    event = api.repository.get(session_id, "demo-cfg").events[-1]
+    assert event.result["answer_atom_ids"] == ["f_pain_character#a1", "f_pain_radiation#a1"]
+    assert event.fact_ids_revealed == ["f_pain_character", "f_pain_radiation"]
+
+
+def test_fever_onset_question_does_not_disclose_temperature_or_chills(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    session_id = api.start("CAP-001")
+    response = _post_question(api, session_id, "fever-onset", "什么时候开始发烧？")
+    assert response.status_code == 200
+    assert response.json()["answer"] == "三天前受凉后开始发烧。"
+    event = api.repository.get(session_id, "demo-cfg").events[-1]
+    assert event.result["answer_atom_ids"] == ["f_onset#a1"]
+    assert event.fact_ids_revealed == []
+    assert "39℃" not in response.json()["answer"] and "寒战" not in response.json()["answer"]
+
+
+def test_fever_severity_question_still_discloses_requested_temperature_and_chills(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    session_id = api.start("CAP-001")
+    response = _post_question(api, session_id, "fever-severity", "最高体温多少，有没有寒战？")
+    assert response.status_code == 200
+    assert response.json()["answer"] == "最高体温39℃，有寒战。"
+    event = api.repository.get(session_id, "demo-cfg").events[-1]
+    assert event.result["answer_atom_ids"] == ["f_fever_detail#a1", "f_fever_detail#a2"]
+    assert event.fact_ids_revealed == ["f_fever_detail"]
