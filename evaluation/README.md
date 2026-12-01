@@ -72,7 +72,7 @@ py -3 scripts/run_o3_spotcheck.py --dataset evaluation\o3_engineering_spotcheck_
 
 新增 `o3_question_coverage_20261202.json`，覆盖五个合成病例各四轮，包括五个开放主诉问题、复合问题及五个检查结果/诊断/未记录时间控制问题。首次修复后运行原始预期仍为 14/20，未授权披露为 0；复核后发现问答范围缺陷，也发现部分题集答案预期与问题范围或完整度不一致。因此修订了预期事实/答案，再运行得到 20/20。这个调整依赖同一开发者检查运行结果，不是独立盲测；20/20 不能据此称为独立验证。
 
-- 最终题集 SHA-256：`d393db39f4b8dc560689ac47ae4e26048bfa515f0df13c1125590a954b5878ad`；逐轮报告：`../docs/evidence/2026-12-02-o3-question-coverage/after-oracle-revision.json`。
+- 原 Windows CRLF 报告保留原始字节 SHA-256 `d393db39f4b8dc560689ac47ae4e26048bfa515f0df13c1125590a954b5878ad`。跨平台报告先将 CRLF 规范为 LF 后哈希，内容 SHA-256 为 `3b265c62b07c5d3fb93c52c9bab2bd9995702dbfb00ecd43e6b09fedfa01b111`；见 `../docs/evidence/2026-12-02-o3-question-coverage/after-oracle-revision-canonical.json`。原报告不覆盖。
 - 修复了询问胸痛性质/放射时夹带未问的背部疼痛，发热起病时间问题夹带温度/寒战，以及单一但与问句不匹配的事实片段回退；并覆盖家族史短语“中过风”。明确问发热程度时仍回答温度/寒战。
 - 最终运行 20/20 exact answer; 漏答、多答、越权披露、不当拒答、接口失败均为 0。API、持久答案/事件及重放一致，临时数据已清理。定向 pytest 回归见 `tests/test_natural_dialogue.py::test_o3_question_coverage_expansion_regression`。
 - 这些是本机规则模拟器和合成草稿病例结果，不是独立盲测、医学审核、真实 Nexent、真实学生或官方 20 轮 ≥95% 验收；O3 仍未达标。
