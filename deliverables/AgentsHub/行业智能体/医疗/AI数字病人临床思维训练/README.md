@@ -1,5 +1,7 @@
 # AI 数字病人临床思维训练
 
+开发历史可在 [AtomGit 过程分支](https://atomgit.com/kechanghao/AgentsHub/tree/topic1/development) 查看。演示视频、测试报告及更多工程材料留在过程分支；正式成果 PR 按上游目录规范提交。
+
 课题 1，医疗健康方向，报名账号 `kechanghao`。
 
 > 本目录是官方 AgentsHub 预交付入口。**`agent.json`（病人）和 `feedback/agent.json`（反馈）尚未由 Nexent 平台最终导出，因此当前不是可公开导入的最终成果。** 两个角色各自从来源实例导出。只有在目标实例完成模型、工具与知识库映射并实测后，才能确认能独立导入。
@@ -7,16 +9,16 @@
 ## 工程状态
 
 - 代码分支：`codex/feedback-protocol-fix`
-- 产品源码固定版本：`c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e`
+- 产品源码固定版本：`c875626e373dec63aeaa044f53b1afaab338defe`
 - 本批模拟器演练：五个不同专科各自完成师生浏览器流程，其中每例均通过 13 项检查
 - 真实模型/供应商调用：0（本目录准备阶段）
 - 医学审核、正式学生/专家评测、官方验收：未完成
 
 完整工程与验收状态见：
-- [`docs/官方要求核对.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e/docs/官方要求核对.md)
-- [`docs/第一阶段覆盖表.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e/docs/第一阶段覆盖表.md)
-- [`docs/工程接手.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e/docs/工程接手.md)
-- [`docs/evidence/2026-11-29-boundary-review/verification.json`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e/docs/evidence/2026-11-29-boundary-review/verification.json)
+- [`docs/官方要求核对.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c875626e373dec63aeaa044f53b1afaab338defe/docs/官方要求核对.md)
+- [`docs/第一阶段覆盖表.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c875626e373dec63aeaa044f53b1afaab338defe/docs/第一阶段覆盖表.md)
+- [`docs/工程接手.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c875626e373dec63aeaa044f53b1afaab338defe/docs/工程接手.md)
+- [`docs/evidence/2026-11-29-boundary-review/verification.json`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c875626e373dec63aeaa044f53b1afaab338defe/docs/evidence/2026-11-29-boundary-review/verification.json)
 
 ## 交付内容
 
@@ -47,7 +49,7 @@
 ```powershell
 git clone https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training.git patient-training
 cd patient-training
-git checkout --detach c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e
+git checkout --detach c875626e373dec63aeaa044f53b1afaab338defe
 ```
 
 Python 3.11，按锁文件安装依赖：
