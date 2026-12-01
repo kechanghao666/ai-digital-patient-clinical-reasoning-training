@@ -12,14 +12,6 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "backend")]
 
-from test_cases_config import Api
-from test_teacher_cases import new_case, PUBLISH
-from reviewer_helpers import activate_synthetic_qualification
-from app import main
-from app.accounts import AccountStore
-from app.integration.config import IntegrationSettings
-from app.integration.runtime import IntegrationRuntime
-
 PASSWORD = "Teacher-Pass-2026"
 STUDENT_PASSWORD = "Student-Pass-2026"
 
@@ -56,10 +48,21 @@ def run():
     with tempfile.TemporaryDirectory(prefix="teacher-batch-") as temp:
         tmp = Path(temp)
         with pytest.MonkeyPatch.context() as mp:
-            api = Api(tmp, mp, env="development")
             mp.setenv("APP_AUTH_MODE", "local")
             mp.setenv("APP_DATA_DIR", str(tmp))
             mp.setenv("INTEGRATION_DB_PATH", str(tmp / "integration.db"))
+            mp.setenv("NEXENT_MODE", "simulator")
+            mp.setenv("APP_ENV", "development")
+            # Importing the application opens its stores, so select the temporary paths first.
+            from test_cases_config import Api
+            from test_teacher_cases import new_case, PUBLISH
+            from reviewer_helpers import activate_synthetic_qualification
+            from app import main
+            from app.accounts import AccountStore
+            from app.integration.config import IntegrationSettings
+            from app.integration.runtime import IntegrationRuntime
+
+            api = Api(tmp, mp, env="development")
             store = AccountStore(tmp / "accounts.db")
             mp.setattr(main, "ACCOUNTS", store)
             store.create("teacher_batch", PASSWORD, "teacher", "批次演练教师")
@@ -199,7 +202,9 @@ def run():
                            "student_http": denied_student, "original_ex_us": item(original, "ex_us")},
                 "checks": checks,
             }
-            (ROOT / "local-only" / "teacher-batch-rehearsal.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            output = ROOT / "local-only" / "teacher-batch-rehearsal.json"
+            output.parent.mkdir(exist_ok=True)
+            output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(json.dumps(checks, ensure_ascii=False))
             assert all(checks.values()), checks
 
