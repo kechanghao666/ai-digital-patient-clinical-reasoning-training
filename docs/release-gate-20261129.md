@@ -1,5 +1,9 @@
 # 正式平台包与发布条件核对（2026-11-29）
 
+## 2026-12-02 续接核验
+
+本机 Nexent Docker 服务组仍在运行；`http://127.0.0.1:3000` 的只读 HEAD 返回 200。但交付目录内病人 `agent.json` 与反馈 `feedback/agent.json` 仍缺失，目标实例导入、知识绑定和当前发布版本未核验。当前 PowerShell 进程没有 `NEXENT_BASE_URL`、`NEXENT_API_KEY`、`MCP_SERVICE_TOKEN` 或两个 agent 名称变量；这不检查也不推断其他受保护配置。Edge 当时有用户操作，Computer Use 的两次本地 UI 导航均被中断，没有平台状态变更。未进行真实调用或消耗预算。逐项只读观测及恢复步骤见[2026-12-02平台就绪核验](evidence/2026-12-02-platform-readiness/README.md)。
+
 12 月 1 日晚间已选定两份本地复验候选，脱敏副本通过文件检查及本机容器导入格式校验。用户已授权项目使用所配置的九个模型。独立实例的导入、知识绑定和五例运行仍待完成。见[12 月 1 日晚间工程交接与复跑记录](evidence/2026-12-01-engineering-handoff/README.md)。
 
 **12 月 1 日更新。** AtomGit 与 GitHub 过程发布已经完成。受保护位置已有七份历史导出候选，待选定正式角色及实例资源映射；交付目录内仍缺两份最终公开配置。下列 11 月 29 日的 Fork 待推送记录保留为历史快照。见[当前交付状态](status-review.md)。
