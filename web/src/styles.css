@@ -263,11 +263,15 @@ pre.json { margin: 0; max-height: 340px; overflow: auto; background: var(--sunke
   .mobile-nav { display: flex; overflow-x: auto; background: var(--sunken); border-bottom: 1px solid var(--line); }
   .mobile-nav a { padding: 9px 13px; white-space: nowrap; color: var(--ink-2); text-decoration: none; font-size: 13px; }
   .mobile-nav a[aria-current="page"] { color: var(--cyan); font-weight: 600; box-shadow: inset 0 -2px 0 var(--cyan); }
+  .header { gap: 8px; padding: 0 12px; }
+  .header .product { gap: 8px; font-size: 14px; }
+  .header .user { gap: 8px; }
+  .header .user b { display: none; }
   .header .env, .header .user .role { display: none; }
   .content { padding: 12px; }
-  .monitor { grid-template-columns: 1fr; }
-  .readouts { justify-content: space-between; }
-  .readout { align-items: flex-start; }
+  .monitor { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; }
+  .readouts { min-width: 0; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+  .readout { align-items: flex-start; min-width: 56px; }
   .form-grid { grid-template-columns: 1fr; }
   .turn { grid-template-columns: 40px 1fr; }
   .sys-line { padding-left: 64px; }

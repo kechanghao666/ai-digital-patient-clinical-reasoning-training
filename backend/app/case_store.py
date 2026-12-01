@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import re
@@ -175,7 +176,7 @@ class CaseStore:
             if requested[0] == case.case_id or (requested[0], requested[1]) not in self._cases:
                 raise CaseStoreError("来源病例版本不存在或不能引用自身")
 
-    def audit_events(self, case_id: str, version: int) -> list[dict]:
+    def _case_audit_events(self, case_id: str) -> list[dict]:
         if self.teacher_dir is None:
             return []
         path = self.teacher_dir / "case-audit.jsonl"
@@ -191,11 +192,17 @@ class CaseStore:
                         event = json.loads(line)
                         if not isinstance(event, dict):
                             raise CaseStoreError("病例审计记录格式无效")
-                        if event.get("case_id") == case_id and event.get("case_version") == version:
+                        if event.get("case_id") == case_id:
                             events.append(event)
             except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
                 raise CaseStoreError("病例审计记录不可读取") from exc
             return events
+
+    def audit_events(self, case_id: str, version: int) -> list[dict]:
+        return [
+            event for event in self._case_audit_events(case_id)
+            if event.get("case_version") == version
+        ]
 
     # --------------------------------------------------------------- teacher writes
     def check_identifiers(self, case: CaseDefinition) -> None:
@@ -234,6 +241,10 @@ class CaseStore:
         review_date: str | None = None,
         reviewer_account_id: str | None = None,
         reviewer_qualification_id: str | None = None,
+        reason: str | None = None,
+        rollback_from_version: int | None = None,
+        request_id: str | None = None,
+        request_hash: str | None = None,
     ) -> None:
         if self.teacher_dir is None:
             raise CaseStoreError("teacher case storage is not configured")
@@ -259,6 +270,14 @@ class CaseStore:
             event["reviewer_account_id"] = reviewer_account_id
         if reviewer_qualification_id is not None:
             event["reviewer_qualification_id"] = reviewer_qualification_id
+        if reason is not None:
+            event["reason"] = reason
+        if rollback_from_version is not None:
+            event["rollback_from_version"] = rollback_from_version
+        if request_id is not None:
+            event["request_id"] = request_id
+        if request_hash is not None:
+            event["request_hash"] = request_hash
         path = self.teacher_dir / "case-audit.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8") as stream:
@@ -276,6 +295,10 @@ class CaseStore:
         review_date: str | None = None,
         reviewer_account_id: str | None = None,
         reviewer_qualification_id: str | None = None,
+        reason: str | None = None,
+        rollback_from_version: int | None = None,
+        request_id: str | None = None,
+        request_hash: str | None = None,
     ) -> None:
         key = (case.case_id, case.version)
         previous = self._cases.get(key)
@@ -290,7 +313,8 @@ class CaseStore:
         self._write(case)
         try:
             self._append_audit(case, action, actor_id, status_from, reviewer, review_date,
-                               reviewer_account_id, reviewer_qualification_id)
+                               reviewer_account_id, reviewer_qualification_id, reason,
+                               rollback_from_version, request_id, request_hash)
         except (OSError, UnicodeError) as exc:
             rollback_errors = []
             try:
@@ -353,6 +377,84 @@ class CaseStore:
             CaseDefinition.model_validate(stored.model_dump())
             self._write_with_audit(stored, "draft_saved", teacher_id)
             return stored
+
+    def diff_versions(self, case_id: str, from_version: int, to_version: int) -> list[dict]:
+        """Return content differences while excluding version and review-workflow metadata."""
+        with self._lock:
+            before = self.get(case_id, from_version).model_dump(mode="json")
+            after = self.get(case_id, to_version).model_dump(mode="json")
+        workflow_fields = {
+            "version", "review_status", "reviewer", "review_date",
+            "reviewer_account_id", "reviewer_qualification_id", "authored_by",
+        }
+        return [
+            {"field": field, "before": before.get(field), "after": after.get(field)}
+            for field in sorted((before.keys() | after.keys()) - workflow_fields)
+            if before.get(field) != after.get(field)
+        ]
+
+    def rollback_to_version(
+        self,
+        case_id: str,
+        source_version: int,
+        teacher_id: str,
+        reason: str,
+        request_id: str,
+    ) -> tuple[CaseDefinition, bool]:
+        """Create a new draft from an older teacher version without changing history."""
+        request_hash = hashlib.sha256(
+            json.dumps(
+                [case_id, source_version, teacher_id, reason],
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()
+        with self._lock:
+            for event in self._case_audit_events(case_id):
+                if (
+                    event.get("action") == "case_rollback_draft_created"
+                    and event.get("actor_id") == teacher_id
+                    and event.get("request_id") == request_id
+                ):
+                    if event.get("request_hash") != request_hash:
+                        raise CaseStoreError("请求编号已用于不同的病例回退内容，请刷新后重试")
+                    return self.get(case_id, int(event["case_version"])), True
+
+            existing = self.versions(case_id)
+            if not existing:
+                raise KeyError(case_id)
+            if not self.is_teacher_case(case_id, source_version):
+                raise CaseStoreError("只能从教师病例版本创建回退草稿")
+            source = self.get(case_id, source_version)
+            latest = existing[-1]
+            if source_version >= latest.version:
+                raise CaseStoreError("只能从较早版本创建回退草稿")
+
+            stored = source.model_copy(
+                update={
+                    "version": latest.version + 1,
+                    "public_id": latest.public_id,
+                    "review_status": ReviewStatus.DRAFT,
+                    "reviewer": None,
+                    "review_date": None,
+                    "reviewer_account_id": None,
+                    "reviewer_qualification_id": None,
+                    "authored_by": teacher_id,
+                    "source_case_id": latest.source_case_id,
+                    "source_version": latest.source_version,
+                }
+            )
+            CaseDefinition.model_validate(stored.model_dump())
+            self._write_with_audit(
+                stored,
+                "case_rollback_draft_created",
+                teacher_id,
+                reason=reason,
+                rollback_from_version=source_version,
+                request_id=request_id,
+                request_hash=request_hash,
+            )
+            return stored, False
 
     def transition(
         self,

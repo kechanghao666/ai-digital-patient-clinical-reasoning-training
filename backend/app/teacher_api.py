@@ -34,6 +34,12 @@ class StopTrainingRequest(BaseModel):
     request_id: str = Field(min_length=1, max_length=100)
 
 
+class RollbackRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    reason: str = Field(min_length=1, max_length=500)
+    request_id: str = Field(min_length=1, max_length=100)
+
+
 def _parse_case(raw: Any) -> CaseDefinition:
     if not isinstance(raw, dict):
         raise HTTPException(status_code=422, detail={"issues": [{"level": "error", "code": "schema", "message": "病例必须是JSON对象"}]})
@@ -177,6 +183,47 @@ def build_router(get_store: Callable[[], CaseStore], current_teacher: Callable[.
             return result
         except KeyError as exc:
             raise HTTPException(status_code=404, detail="病例版本不存在") from exc
+
+    @router.get("/cases/{case_id}/versions/{version}/diff")
+    def diff_case_versions(
+        case_id: str,
+        version: int,
+        compare_version: int,
+        _: str = Depends(current_teacher),
+    ) -> dict[str, Any]:
+        if compare_version == version:
+            raise HTTPException(status_code=422, detail="请选择不同的病例版本进行比较")
+        try:
+            changes = get_store().diff_versions(case_id, compare_version, version)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail="病例版本不存在") from exc
+        return {
+            "case_id": case_id,
+            "from_version": compare_version,
+            "to_version": version,
+            "changes": changes,
+        }
+
+    @router.post("/cases/{case_id}/versions/{version}/rollback")
+    def rollback_case_version(
+        case_id: str,
+        version: int,
+        request: RollbackRequest,
+        teacher_id: str = Depends(current_teacher),
+    ) -> dict[str, Any]:
+        try:
+            rolled_back, replayed = get_store().rollback_to_version(
+                case_id, version, teacher_id, request.reason, request.request_id
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail="病例版本不存在") from exc
+        except CaseStoreError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        return {
+            **_summary(rolled_back),
+            "rollback_from_version": version,
+            "replayed": replayed,
+        }
 
     @router.post("/cases/validate")
     def validate(raw: dict[str, Any], _: str = Depends(current_teacher)) -> dict[str, Any]:
@@ -328,7 +375,11 @@ def build_router(get_store: Callable[[], CaseStore], current_teacher: Callable[.
                 "subspecialty_code": case.subspecialty_code,
                 "reason": stop["reason"],
             })
-        return sorted(events, key=lambda event: event["occurred_at"])
+        public_events = (
+            {key: value for key, value in event.items() if key not in {"request_id", "request_hash"}}
+            for event in events
+        )
+        return sorted(public_events, key=lambda event: event["occurred_at"])
 
     @router.post("/cases/{case_id}/versions/{version}/stop")
     def stop_training(case_id: str, version: int, request: StopTrainingRequest,

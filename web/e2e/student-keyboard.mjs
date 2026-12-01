@@ -15,7 +15,14 @@ const STUDENT = process.env.STUDENT;
 const TEMP_PW = process.env.STUDENT_PW;
 const NEW_PW = randomBytes(24).toString("base64url");
 const ZOOM = process.env.ZOOM_MODE || "100";
+const VIEWPORT_MODE = process.env.VIEWPORT_MODE || "desktop";
 const publicCase = process.env.DEMO_CASE || "CASE-004";
+const VIEWPORTS = {
+  desktop: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+  mobile390: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+  mobile320: { width: 320, height: 568, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+};
+if (!VIEWPORTS[VIEWPORT_MODE]) throw new Error(`Unknown viewport mode: ${VIEWPORT_MODE}`);
 mkdirSync(OUT, { recursive: true });
 const traceFile = new URL(`../../docs/evidence/comprehensive-review-20261127/SIM-0${publicCase.at(-1)}-trace.json`, import.meta.url);
 const trace = JSON.parse(readFileSync(traceFile, "utf8"));
@@ -30,7 +37,10 @@ const evidence = {
     ? { requested: "200%", method: "native browser page zoom via Edge Ctrl+Shift+= (OS SendKeys)", native_control_note: "measured before/after DPR and CSS viewport" }
     : ZOOM === "200"
     ? { requested: "200%", method: "Chromium viewport 720x450 CSS px at DPR 2 (layout-equivalent to native 200% page zoom)", native_control_note: "emulation mode" }
-    : { requested: "100%", method: "Chromium viewport 1440x900 CSS px at DPR 1", native_control_note: "baseline" },
+    : { requested: "100%", method: VIEWPORT_MODE === "desktop" ? "Chromium desktop baseline" : "Chromium simulated mobile viewport", native_control_note: "emulation mode" },
+  viewport_mode: VIEWPORT_MODE,
+  viewport: VIEWPORTS[VIEWPORT_MODE],
+  viewport_samples: [],
   checks: [], focus_log: [], page_errors: [], console_errors: [], session: {},
 };
 const check = (name, ok, detail = "") => {
@@ -78,15 +88,28 @@ Start-Sleep -Milliseconds 500
   evidence.zoom.native = { before, after };
 } else {
   browser = await chromium.launch({ executablePath: process.env.CHROME, args: ["--no-sandbox"] });
+  const viewport = VIEWPORT_MODE === "desktop"
+    ? (ZOOM === "200"
+      ? { width: 720, height: 450, deviceScaleFactor: 2, isMobile: false, hasTouch: false }
+      : VIEWPORTS.desktop)
+    : VIEWPORTS[VIEWPORT_MODE];
   context = await browser.newContext({
-    viewport: ZOOM === "200" ? { width: 720, height: 450 } : { width: 1440, height: 900 },
-    deviceScaleFactor: ZOOM === "200" ? 2 : 1,
+    viewport: { width: viewport.width, height: viewport.height },
+    deviceScaleFactor: viewport.deviceScaleFactor,
+    isMobile: viewport.isMobile,
+    hasTouch: viewport.hasTouch,
     locale: "zh-CN",
   });
   page = await context.newPage();
   await page.goto(BASE + "/");
 }
 page.setDefaultTimeout(20000);
+evidence.viewport = await page.evaluate(() => ({
+  inner_width: innerWidth,
+  inner_height: innerHeight,
+  device_scale_factor: devicePixelRatio,
+  touch_emulated: "ontouchstart" in window,
+}));
 page.on("console", (message) => {
   if (message.type() === "error" && !/status of 404/.test(message.text())) evidence.console_errors.push(message.text());
 });
@@ -105,6 +128,36 @@ const activeInfo = () => page.evaluate(() => {
     dpr: devicePixelRatio, inner_width: innerWidth, inner_height: innerHeight,
   };
 });
+async function checkMobileViewport(stage) {
+  if (!VIEWPORT_MODE.startsWith("mobile")) return;
+  const expectedWidth = VIEWPORTS[VIEWPORT_MODE].width;
+  const actual = await page.evaluate((expected) => {
+    const overflowing = [...document.querySelectorAll("body *")]
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return {
+          tag: element.tagName.toLowerCase(),
+          class_name: typeof element.className === "string" ? element.className : "",
+          text: (element.textContent || "").trim().slice(0, 60),
+          left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width),
+          min_width: style.minWidth, overflow_x: style.overflowX,
+          scroll_width: element.scrollWidth, client_width: element.clientWidth,
+        };
+      })
+      .filter((element) => element.right > expected + 1)
+      .sort((a, b) => b.right - a.right)
+      .slice(0, 8);
+    return {
+      inner_width: innerWidth, inner_height: innerHeight, screen_width: screen.width,
+      document_width: document.documentElement.scrollWidth, overflowing,
+    };
+  }, expectedWidth);
+  evidence.viewport_samples.push({ stage, ...actual });
+  check(`${stage}保持移动端页面宽度`, Math.abs(actual.inner_width - expectedWidth) <= 1
+      && actual.document_width <= expectedWidth + 1,
+    JSON.stringify(actual));
+}
 const focused = async (locator) => {
   try { return await locator.evaluate((element) => element === document.activeElement); }
   catch { return false; }
@@ -160,6 +213,7 @@ try {
   const password = page.getByLabel("密码", { exact: true });
   const loginButton = page.getByRole("button", { name: "登录", exact: true });
   check("学生登录页加载", await page.getByText("教学模拟环境，非真实患者", { exact: false }).first().isVisible());
+  await checkMobileViewport("登录页");
   await tabTo(username, { max: 10, label: "账号" });
   await recordFocus("登录页初始焦点在账号输入框", username);
   await page.keyboard.insertText(STUDENT);
@@ -194,6 +248,7 @@ try {
   await page.keyboard.press("Enter");
   await page.getByRole("heading", { name: "我的任务" }).waitFor();
   await settle();
+  await checkMobileViewport("任务列表");
   await page.screenshot({ path: `${OUT}/01-student-tasks.png`, fullPage: true });
   check("登录、强制改密并进入我的任务", true);
 
@@ -208,6 +263,7 @@ try {
   const version = monitorText.match(/病例\s+\S+\s+v(\d+)/)?.[1];
   const training = monitorText.match(/训练号\s+(\S+)/)?.[1];
   check("开始训练后显示病例版本与训练号", !!version && !!training, `${monitorText.replace(/\n/g, " ")}`);
+  await checkMobileViewport("训练页");
   Object.assign(evidence.session, { case_version: Number(version), session_id: sessionId, training_number: training });
   const askInput = page.getByLabel("问诊内容", { exact: true });
   const sendButton = page.getByRole("button", { name: "发送", exact: true });
@@ -377,6 +433,7 @@ try {
   await settle();
   const feedbackRows = await page.locator("section.panel", { has: page.locator(".panel-head h3", { hasText: "分环节反馈" }) }).locator("tbody tr").count();
   check("读取五环节反馈", feedbackRows === 5, `反馈行 ${feedbackRows}`);
+  await checkMobileViewport("反馈页");
   await page.screenshot({ path: `${OUT}/02-student-feedback.png`, fullPage: true });
 
   const server = await sessionState(sessionId);

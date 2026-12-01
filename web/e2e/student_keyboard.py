@@ -44,7 +44,11 @@ def main() -> int:
     parser.add_argument("--case", choices=[f"CASE-{n:03d}" for n in range(1, 6)], default="CASE-004")
     parser.add_argument("--zoom", choices=["100", "200", "native200"], default="native200",
                         help="100=baseline, 200=viewport/DPR emulation, native200=real browser page zoom")
+    parser.add_argument("--viewport", choices=["desktop", "mobile390", "mobile320"], default="desktop",
+                        help="desktop or simulated mobile viewport; not a physical-device test")
     args = parser.parse_args()
+    if args.zoom == "native200" and args.viewport != "desktop":
+        parser.error("--viewport cannot be combined with native200 zoom")
     node = shutil.which("node")
     browser = next((p for p in [
         os.environ.get("CHROME", ""),
@@ -68,11 +72,12 @@ def main() -> int:
         "environment": {
             "os": platform.platform(), "python": sys.version.split()[0],
             "node": subprocess.check_output([node, "--version"], text=True).strip(),
-            "browser": browser, "output": str(out), "zoom": args.zoom,
+            "browser": browser, "output": str(out), "zoom": args.zoom, "viewport": args.viewport,
         },
         "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in
                           ("web/e2e/student_keyboard.py", "web/e2e/student-keyboard.mjs",
-                           "web/e2e/o10a_stack.py", "web/dist/index.html", "web/dist/assets/main.js")},
+                           "web/e2e/o10a_stack.py", "web/src/styles.css", "web/dist/index.html",
+                           "web/dist/assets/main.js", "web/dist/assets/main.css")},
     }
     temporary = tempfile.TemporaryDirectory(prefix="patient-keyboard-")
     data = temporary.name
@@ -109,7 +114,7 @@ def main() -> int:
             _call(base, "POST", f"/api/teacher/classes/{klass['id']}/assignments",
                   {"case_public_id": args.case, "title": "键盘全流程", "due_date": "2026-12-31"}, token)
             env = dict(os.environ, BASE=base, STUDENT=student, STUDENT_PW=result["temporary_password"],
-                       OUT=str(out), CHROME=browser, ZOOM_MODE=args.zoom)
+                       OUT=str(out), CHROME=browser, ZOOM_MODE=args.zoom, VIEWPORT_MODE=args.viewport)
             completed = subprocess.run([node, str(ROOT / "web/e2e/student-keyboard.mjs")],
                                        cwd=ROOT, env=env, timeout=600, capture_output=True, text=True,
                                        encoding="utf-8")

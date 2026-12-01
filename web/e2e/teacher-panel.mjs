@@ -222,17 +222,40 @@ try {
   ok("合成审核发布请求成功", (await published).status() === 200);
   await page.getByText(/已绑定账号与外部核验登记资质/).waitFor();
   ok("发布审计展示绑定身份", true);
-  await page.getByRole("button", { name: "复制为新草稿", exact: true }).click();
-  const savedCopy = page.waitForResponse(r => r.request().method() === "PUT" && r.url().includes("/api/teacher/cases/"));
+  await page.getByLabel("病例标题").fill("合成资质发布探针 v2");
+  const savedVersion = page.waitForResponse(r => r.request().method() === "PUT"
+    && r.url().endsWith("/api/teacher/cases/TEACH-QUAL-PROBE"));
   await page.getByRole("button", { name: "保存为新版本草稿", exact: true }).click();
-  ok("已发布病例可复制保存草稿", (await savedCopy).status() === 200);
+  ok("已发布病例可保存新版本草稿", (await savedVersion).status() === 200);
+  await page.getByLabel("与当前版本比较").selectOption("1");
+  await page.getByRole("button", { name: "比较版本", exact: true }).click();
+  await page.getByText("v1 → v2 · 1 个内容字段变化", { exact: true }).waitFor();
+  ok("教师界面显示版本内容差异", await page.locator("details").filter({ hasText: "title" }).count() === 1);
+  await page.locator("button.list-item")
+    .filter({ hasText: "合成资质发布探针" })
+    .filter({ hasText: "v1" })
+    .click();
+  await page.getByRole("button", { name: "从当前历史版本创建回退草稿", exact: true }).click();
+  await page.getByLabel("回退原因（教师可见）").fill("测试：从已发布历史版恢复为新草稿");
+  await page.getByRole("checkbox", { name: "我确认创建一个新的未审核草稿" }).check();
+  const rolledBack = page.waitForResponse(r => r.request().method() === "POST"
+    && r.url().endsWith("/versions/1/rollback"));
+  await page.getByRole("button", { name: "确认创建回退草稿", exact: true }).click();
+  const rollbackResponse = await rolledBack;
+  const rollbackBody = await rollbackResponse.json();
+  await page.locator(".panel-head h3").filter({ hasText: `${rollbackBody.public_id}　v${rollbackBody.version}` }).waitFor();
+  ok("教师界面将历史版本回退为新草稿", rollbackResponse.status() === 200
+    && rollbackBody.version === 3 && rollbackBody.review_status === "draft"
+    && await page.getByLabel("病例标题").inputValue() === "合成资质发布探针");
+  await page.getByText("从历史版本创建回退草稿", { exact: true }).waitFor();
+  ok("回退草稿审计事件可见", true);
   await page.getByRole("button", { name: "标记结构校验通过", exact: true }).click();
   await page.getByRole("button", { name: "提交医学审核", exact: true }).click();
   await publishButton.waitFor();
   await page.getByLabel("审核日期", { exact: true }).fill(await page.getByLabel("审核日期", { exact: true }).getAttribute("max"));
   await page.getByRole("checkbox", { name: "我确认该版本已由上述人员完成真实医学审核" }).check();
   await control("revoke-reviewer");
-  const denied = page.waitForResponse(r => r.url().endsWith("/versions/1/publish"));
+  const denied = page.waitForResponse(r => r.url().endsWith(`/versions/${rollbackBody.version}/publish`));
   await publishButton.click();
   ok("页面旧资质不能绕过服务端撤销", (await denied).status() === 403);
   await page.getByRole("button", { name: "刷新资质" }).click();

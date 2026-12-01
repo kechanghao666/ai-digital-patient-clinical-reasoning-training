@@ -4,7 +4,8 @@ import { REVIEW_STATUS, type DepartmentCatalog } from "../../types";
 import { Loading, Msg, Panel, useAction, useLoad } from "../../ui";
 
 interface Version { case_id: string; public_id: string; version: number; title: string; specialty: string; department_code: string | null; subspecialty_code: string | null; review_status: string; source: string; source_case_id: string | null; source_version: number | null; authored_by: string | null; reviewer: string | null; review_date: string | null; training_stopped: boolean; stopped_at: number | null; stopped_by: string | null; stop_reason: string | null; }
-interface AuditEvent { case_id: string; case_version: number; public_id: string; action: string; actor_id: string; occurred_at: string; status_from?: string | null; status_to?: string | null; reviewer_label?: string; reviewer_qualification_id?: string; review_date?: string; reason?: string; }
+interface AuditEvent { case_id: string; case_version: number; public_id: string; action: string; actor_id: string; occurred_at: string; status_from?: string | null; status_to?: string | null; reviewer_label?: string; reviewer_qualification_id?: string; review_date?: string; reason?: string; rollback_from_version?: number; }
+interface VersionDiff { from_version: number; to_version: number; changes: { field: string; before: unknown; after: unknown }[]; }
 interface Qualifications { account_linked: boolean; display_name?: string; server_today: string; records: { qualification_id: string; department_code: string; subspecialty_code: string | null; valid_from: string; valid_until: string; effective_status: string }[]; }
 const QUALIFICATION_STATUS: Record<string, string> = { pending_verification: "待外部核验", active: "有效", expired: "不在有效期", suspended: "已暂停", revoked: "已撤销" };
 interface Issue { level: string; code: string; message: string; }
@@ -14,6 +15,7 @@ const STATUS_TONE: Record<string, string> = { draft: "", validated: "blue", unde
 const AUDIT_LABEL: Record<string, string> = {
   draft_saved: "保存草稿", case_validated: "结构校验通过", case_submitted_for_review: "提交医学审核",
   case_withdrawn: "撤回为草稿", case_published: "发布版本", training_stopped: "停止新训练",
+  case_rollback_draft_created: "从历史版本创建回退草稿",
 };
 
 function newDraft(source: CaseJson, copiedFromCurrent = false): CaseJson {
@@ -45,6 +47,11 @@ export function CaseManager({ selected }: { selected?: string }) {
   const [stopOpen, setStopOpen] = useState(false);
   const [stopReason, setStopReason] = useState("");
   const [stopConfirm, setStopConfirm] = useState(false);
+  const [compareVersion, setCompareVersion] = useState<number | null>(null);
+  const [versionDiff, setVersionDiff] = useState<VersionDiff | null>(null);
+  const [rollbackOpen, setRollbackOpen] = useState(false);
+  const [rollbackReason, setRollbackReason] = useState("");
+  const [rollbackConfirm, setRollbackConfirm] = useState(false);
   const [filter, setFilter] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
   const { busy, run } = useAction();
@@ -67,6 +74,8 @@ export function CaseManager({ selected }: { selected?: string }) {
     setJsonText(Object.fromEntries(ADVANCED.map(([k]) => [k, JSON.stringify(raw[k] ?? [], null, 2)])));
     setPublish({ date: "", confirm: false });
     setStopOpen(false); setStopReason(""); setStopConfirm(false);
+    setCompareVersion(null); setVersionDiff(null);
+    setRollbackOpen(false); setRollbackReason(""); setRollbackConfirm(false);
   };
   const open = (v: Version) => run("open", async () => {
     const [raw, cov, audit] = await Promise.all([
@@ -121,6 +130,28 @@ export function CaseManager({ selected }: { selected?: string }) {
     setAuditEvents(await get<AuditEvent[]>(path(current) + "/audit"));
     setStopOpen(false); setStopReason(""); setStopConfirm(false);
   }, "已停止该版本接受新训练，已有训练与评分保留");
+  const caseVersions = current ? versions.filter((v) => v.case_id === current.case_id).sort((a, b) => a.version - b.version) : [];
+  const hasLaterVersion = current ? caseVersions.some((v) => v.version > current.version) : false;
+  const compareVersions = () => current && compareVersion !== null && run("compare", async () => {
+    setVersionDiff(await get<VersionDiff>(`${path(current)}/diff?compare_version=${compareVersion}`));
+  });
+  const rollbackVersion = () => current && run("rollback", async () => {
+    const result = await mutate<Version & { rollback_from_version: number; replayed: boolean }>(
+      `rollback-case:${current.case_id}:${current.version}`,
+      "POST",
+      `${path(current)}/rollback`,
+      { reason: rollbackReason.trim() },
+    );
+    await reload();
+    const list = await get<Version[]>("/api/teacher/cases");
+    const meta = list.find((v) => v.case_id === result.case_id && v.version === result.version) || null;
+    const [raw, cov, audit] = await Promise.all([
+      get<CaseJson>(path(result)),
+      get(path(result) + "/teaching-basis"),
+      get<AuditEvent[]>(path(result) + "/audit"),
+    ]);
+    setCoverage(cov); loadEditor(raw, meta); setAuditEvents(audit);
+  }, "已创建新的回退草稿；历史版本未改写，草稿须重新审核");
   const importFile = async (file: File) => {
     try {
       const raw = JSON.parse((await file.text()).replace(/^﻿/, ""));
@@ -313,12 +344,56 @@ export function CaseManager({ selected }: { selected?: string }) {
                 {auditEvents.map((event, index) => <div className="spread" key={`${event.action}-${event.occurred_at}-${index}`}>
                   <div><b>{AUDIT_LABEL[event.action] || event.action}</b>
                     {event.status_from && event.status_to && <span className="faint">　{REVIEW_STATUS[event.status_from] || event.status_from} → {REVIEW_STATUS[event.status_to] || event.status_to}</span>}
+                    {event.rollback_from_version && <div className="faint">回退来源：v{event.rollback_from_version}</div>}
                     {event.reviewer_label && <div className="faint">审核人：{event.reviewer_label}（{event.reviewer_qualification_id ? "已绑定账号与外部核验登记资质" : "历史声明，未绑定资质记录"}）</div>}
                     {event.reason && <div className="faint">原因：{event.reason}</div>}
                   </div>
                   <span className="faint">{fmtAuditTime(event.occurred_at)} · {event.actor_id}</span>
                 </div>)}
               </div>}
+            </Panel>}
+            {current?.source === "teacher" && <Panel title="版本比较与回退">
+              <div className="stack">
+                <p className="faint">版本比较只展示内容字段差异。回退会从所选历史版创建一个新的草稿版本，不修改历史或已发布版本，也不会自动发布；新草稿仍须完成结构校验和真实医学审核。</p>
+                <div className="row">
+                  <label className="field"><span>与当前版本比较</span>
+                    <select className="select" value={compareVersion ?? ""} onChange={(e) => {
+                      setCompareVersion(e.target.value ? Number(e.target.value) : null);
+                      setVersionDiff(null);
+                    }}>
+                      <option value="">选择历史版本</option>
+                      {caseVersions.filter((v) => v.version !== current.version).map((v) =>
+                        <option key={v.version} value={v.version}>v{v.version} · {REVIEW_STATUS[v.review_status] || v.review_status}</option>)}
+                    </select>
+                  </label>
+                  <button className="btn" disabled={compareVersion === null || busy !== null} onClick={compareVersions}>比较版本</button>
+                </div>
+                {versionDiff && <div className="stack" aria-live="polite">
+                  <b>v{versionDiff.from_version} → v{versionDiff.to_version} · {versionDiff.changes.length} 个内容字段变化</b>
+                  {versionDiff.changes.length === 0 ? <div className="empty">内容字段相同</div> : versionDiff.changes.map((change) => (
+                    <details key={change.field}>
+                      <summary className="mono">{change.field}</summary>
+                      <div className="form-grid">
+                        <div><span className="small">旧值</span><pre className="mono" style={{ maxHeight: 220, overflow: "auto", whiteSpace: "pre-wrap" }}>{JSON.stringify(change.before, null, 2)}</pre></div>
+                        <div><span className="small">新值</span><pre className="mono" style={{ maxHeight: 220, overflow: "auto", whiteSpace: "pre-wrap" }}>{JSON.stringify(change.after, null, 2)}</pre></div>
+                      </div>
+                    </details>
+                  ))}
+                </div>}
+                {hasLaterVersion && !rollbackOpen && <button className="btn" disabled={busy !== null} onClick={() => setRollbackOpen(true)}>从当前历史版本创建回退草稿</button>}
+                {rollbackOpen && hasLaterVersion && <div className="stack">
+                  <Msg tone="warn">将以当前所选 v{current.version} 的内容创建新草稿。不会覆盖其他版本；须重新校验和完成真实医学审核后才能发布。</Msg>
+                  <label className="field"><span>回退原因（教师可见）</span>
+                    <textarea className="textarea" maxLength={500} value={rollbackReason} onChange={(e) => setRollbackReason(e.target.value)} /></label>
+                  <label className="check"><input type="checkbox" checked={rollbackConfirm} onChange={(e) => setRollbackConfirm(e.target.checked)} />我确认创建一个新的未审核草稿</label>
+                  <div className="row">
+                    <button className="btn btn-primary" disabled={!rollbackReason.trim() || !rollbackConfirm || busy !== null} onClick={rollbackVersion}>
+                      {busy === "rollback" ? "创建中…" : "确认创建回退草稿"}
+                    </button>
+                    <button className="btn" disabled={busy !== null} onClick={() => { setRollbackOpen(false); setRollbackReason(""); setRollbackConfirm(false); }}>取消</button>
+                  </div>
+                </div>}
+              </div>
             </Panel>}
           </div>
         )}

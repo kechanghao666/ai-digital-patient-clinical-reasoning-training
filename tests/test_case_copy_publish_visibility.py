@@ -164,6 +164,96 @@ def test_copy_then_simulated_publish_controls_student_visibility(tmp_path, monke
     assert detail.json()["case"]["version"] == 1
     assert detail.json()["case"]["public_id"] == copy_public_id
 
+    diff = client.get(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/2/diff?compare_version=1",
+        headers=teacher,
+    )
+    assert diff.status_code == 200, diff.text
+    assert diff.json()["from_version"] == 1 and diff.json()["to_version"] == 2
+    assert diff.json()["changes"] == [{
+        "field": "title",
+        "before": source.json()["title"] + "（测试副本）",
+        "after": latest["title"],
+    }]
+    assert client.get(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/2/diff?compare_version=2",
+        headers=teacher,
+    ).status_code == 422
+    assert client.get(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/2/diff?compare_version=1",
+        headers=student,
+    ).status_code == 403
+
+    version_files = tmp_path / "teacher_cases"
+    original_v1 = (version_files / "TEACH-COPY-TEST__v1.json").read_bytes()
+    original_v2 = (version_files / "TEACH-COPY-TEST__v2.json").read_bytes()
+    rollback_payload = {
+        "reason": "恢复旧版内容后重新进行医学审核",
+        "request_id": "rollback-copy-v1",
+    }
+    rollback = client.post(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/1/rollback",
+        headers=teacher,
+        json=rollback_payload,
+    )
+    assert rollback.status_code == 200, rollback.text
+    assert rollback.json()["version"] == 3
+    assert rollback.json()["review_status"] == "draft"
+    assert rollback.json()["rollback_from_version"] == 1
+    restored = client.get(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/3",
+        headers=teacher,
+    ).json()
+    assert restored["title"] == source.json()["title"] + "（测试副本）"
+    assert restored["public_id"] == copy_public_id
+    assert restored["reviewer"] is None and restored["review_date"] is None
+    assert restored["source_case_id"] == "STEMI-001" and restored["source_version"] == 3
+    assert (version_files / "TEACH-COPY-TEST__v1.json").read_bytes() == original_v1
+    assert (version_files / "TEACH-COPY-TEST__v2.json").read_bytes() == original_v2
+    assert len(list(version_files.glob("TEACH-COPY-TEST__v*.json"))) == 3
+
+    rollback_audit = client.get(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/3/audit",
+        headers=teacher,
+    )
+    assert rollback_audit.status_code == 200
+    assert any(
+        event["action"] == "case_rollback_draft_created"
+        and event["reason"] == rollback_payload["reason"]
+        and event["rollback_from_version"] == 1
+        for event in rollback_audit.json()
+    )
+    assert all(not {"request_id", "request_hash"}.intersection(event) for event in rollback_audit.json())
+    replay = client.post(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/1/rollback",
+        headers=teacher,
+        json=rollback_payload,
+    )
+    assert replay.status_code == 200 and replay.json()["version"] == 3
+    assert replay.json()["replayed"] is True
+    assert len(list(version_files.glob("TEACH-COPY-TEST__v*.json"))) == 3
+    conflict = client.post(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/1/rollback",
+        headers=teacher,
+        json={**rollback_payload, "reason": "不同的操作内容"},
+    )
+    assert conflict.status_code == 409
+    latest_rollback = client.post(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/3/rollback",
+        headers=teacher,
+        json={"reason": "当前版本不能作为回退来源", "request_id": "rollback-latest"},
+    )
+    assert latest_rollback.status_code == 409
+    assert client.post(
+        "/api/teacher/cases/TEACH-COPY-TEST/versions/1/rollback",
+        headers=student,
+        json={"reason": "unauthorized", "request_id": "student-rollback"},
+    ).status_code == 403
+
+    # A rollback draft never replaces the published version visible to students.
+    visible_after_rollback = client.get("/api/cases", headers=student).json()
+    assert [(c["public_id"], c["version"]) for c in visible_after_rollback] == [(copy_public_id, 1)]
+
     # The built-in source stays byte-identical; the copy lives only in the teacher directory.
     assert hashlib.sha256(SOURCE_FILE.read_bytes()).hexdigest() == source_hash
-    assert len(list((tmp_path / "teacher_cases").glob("TEACH-COPY-TEST__v*.json"))) == 2
+    assert len(list(version_files.glob("TEACH-COPY-TEST__v*.json"))) == 3
