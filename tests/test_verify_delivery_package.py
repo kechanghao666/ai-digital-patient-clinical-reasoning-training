@@ -1,0 +1,81 @@
+import json
+from shutil import copyfile
+
+import pytest
+
+from scripts.verify_delivery_package import DELIVERABLES, EXPORTS, REQUIRED, verify
+
+
+@pytest.fixture
+def package(tmp_path):
+    for name in REQUIRED:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(DELIVERABLES / name, path)
+    for name in EXPORTS:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        names = (['get_turn_context', 'submit_fact_selection'] if name == 'agent.json'
+                 else ['get_sealed_review', 'search_teaching_basis', 'submit_feedback'])
+        agent = {'agent_id': 1, 'prompt': 'fixture', 'allow_chat_metadata': True,
+                 'tools': [{'name': n, 'source': 'mcp'} for n in names]}
+        path.write_text(json.dumps({'agent_id': 1, 'agent_info': {'1': agent}}), encoding='utf-8')
+    return tmp_path
+
+
+@pytest.mark.parametrize('body', [None, '{', 'null', '[]', '{}', '{"agent_id":1,"agent_info":{"2":{}}}'])
+def test_each_export_must_be_readable_and_identify_its_root(package, body):
+    assert verify(package)['offline_verified']
+    path = package / EXPORTS[1]
+    if body is None:
+        path.unlink()
+    else:
+        path.write_text(body, encoding='utf-8')
+    assert not verify(package)['offline_verified']
+
+
+def test_nested_findings_never_echo_values_or_write_reports(package):
+    marker = 'synthetic-test-value-000000'
+    path = package / 'mcps/config.json'
+    path.write_text(json.dumps({'Authorization': 'Bearer ' + marker}), encoding='utf-8')
+    result = verify(package)
+    assert not result['offline_verified'] and 'mcps/config.json' in str(result['problems'])
+    assert marker not in str(result) and not (package / 'verify-report.json').exists()
+
+
+def test_swapped_role_files_fail_even_when_both_are_valid_exports(package):
+    patient, feedback = [package / name for name in EXPORTS]
+    left, right = patient.read_bytes(), feedback.read_bytes()
+    patient.write_bytes(right)
+    feedback.write_bytes(left)
+    report = verify(package)
+    assert not report['offline_verified'] and set(report['exports'].values()) == {'invalid'}
+
+
+@pytest.mark.parametrize('role,change,ok', [
+    ('feedback/agent.json', 'knowledge', True), ('agent.json', 'knowledge', False),
+    ('agent.json', 'wrong_source', False), ('agent.json', 'duplicate', False),
+    ('feedback/agent.json', 'metadata_off', False), ('feedback/agent.json', 'missing', False),
+])
+def test_role_tool_contract(package, role, change, ok):
+    path = package / role
+    data = json.loads(path.read_text(encoding='utf-8'))
+    agent = data['agent_info']['1']
+    tools = agent['tools']
+    if change == 'knowledge':
+        tools.append({'name': 'knowledge_base_search', 'source': 'local'})
+    elif change == 'wrong_source':
+        tools[0]['source'] = 'local'
+    elif change == 'duplicate':
+        tools.append(tools[0])
+    elif change == 'missing':
+        tools.pop()
+    else:
+        agent['allow_chat_metadata'] = False
+    path.write_text(json.dumps(data), encoding='utf-8')
+    assert verify(package)['offline_verified'] is ok
+
+
+def test_mcp_example_cannot_be_empty(package):
+    (package / 'mcps/mcp-config.example.json').write_text('{}', encoding='utf-8')
+    assert not verify(package)['offline_verified']

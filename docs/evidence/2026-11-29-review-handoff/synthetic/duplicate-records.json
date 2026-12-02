@@ -1,0 +1,283 @@
+{
+  "ok": true,
+  "frozen_case_versions": [
+    "APPY-001@2",
+    "CAP-001@2",
+    "DKA-001@2",
+    "STEMI-001@3",
+    "STROKE-001@2"
+  ],
+  "summaries": {
+    "qa_20rounds": {
+      "planned_rows": 20,
+      "filled_rows": 20,
+      "valid_rows": 10,
+      "valid_row_numbers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "consistent": 10,
+      "consistent_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "inconsistent": 0,
+      "inconsistent_rows": [],
+      "failed_or_timeout": 0,
+      "failed_or_timeout_rows": [],
+      "judgement_missing": 0,
+      "judgement_missing_rows": [],
+      "invalid_rows": [
+        {
+          "row": 12,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 13,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 14,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 15,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 16,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 17,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 18,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 19,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 20,
+          "reason": "重复请求填报（会话/请求：r1）"
+        },
+        {
+          "row": 21,
+          "reason": "重复请求填报（会话/请求：r1）"
+        }
+      ],
+      "invalid_row_count": 10,
+      "invalid_row_numbers": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "agreement_rate_excluding_failures": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0,
+        "display": "10/10",
+        "policy": "失败或超时的轮次不进分母（描述性比率；评审确认前不作为正式一致率）",
+        "row_numbers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "agreement_rate_failures_as_miss": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0,
+        "display": "10/10",
+        "policy": "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）",
+        "row_numbers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "note": "两种口径并列展示；哪一种是正式一致率由评审记录的政策决定，工具不代选。仅有效行（冻结版本、请求唯一、标记可用）进入分母；row_numbers 可直接回到 CSV 行。"
+    },
+    "student_expert": {
+      "students_recorded": 1,
+      "complete_students": 0,
+      "complete_student_ids": [],
+      "overall_complete_students_rate_as_recorded": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "display": "未知（分母为 0）",
+        "policy": "仅完整五环节学生的有效行（描述性比率）",
+        "row_numbers": []
+      },
+      "students": [
+        {
+          "student": "S-1",
+          "stages_present": [
+            "病史采集"
+          ],
+          "all_five_stages": false,
+          "valid_rows": 1,
+          "valid_row_numbers": [
+            2
+          ],
+          "agreed": 1,
+          "agreement_rate_as_recorded": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "display": "1/1",
+            "policy": "按该生有效行计算（描述性比率）",
+            "row_numbers": [
+              2
+            ]
+          }
+        }
+      ],
+      "invalid_rows": [
+        {
+          "row": 3,
+          "student": "S-1",
+          "reason": "重复行（同一学生/病例/轨迹/环节）"
+        }
+      ],
+      "invalid_row_numbers": [
+        3
+      ],
+      "material_gate": {
+        "min_students": 3,
+        "complete_students": 0,
+        "invalid_row_count": 1
+      },
+      "note": "重复行、缺环节、空判断、非法版本或格式、缺原分/容差的行均不进有效分母，逐行列出；每个比率带 row_numbers 供回查。"
+    },
+    "error_evolution": {
+      "planned_rows": 3,
+      "valid_rows": 2,
+      "valid_row_numbers": [
+        2,
+        3
+      ],
+      "inclusion_undecided": 0,
+      "inclusion_undecided_rows": [],
+      "in_denominator": 2,
+      "in_denominator_scenarios": [
+        "APPY-001-1",
+        "APPY-001-2"
+      ],
+      "in_denominator_row_numbers": [
+        2,
+        3
+      ],
+      "excluded_from_denominator": 0,
+      "triggered": 2,
+      "triggered_rows": [
+        2,
+        3
+      ],
+      "not_triggered": 0,
+      "trigger_undecided": 0,
+      "trigger_undecided_rows": [],
+      "trigger_rate_as_recorded": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "display": "2/2",
+        "policy": "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+        "row_numbers": [
+          2,
+          3
+        ]
+      },
+      "feedback_accuracy_among_triggered": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "display": "2/2",
+        "policy": "仅在触发行内计算（描述性比率）",
+        "row_numbers": [
+          2,
+          3
+        ]
+      },
+      "feedback_accuracy_detail": {
+        "accurate": 2,
+        "inaccurate": 0,
+        "undecided": 0
+      },
+      "feedback_accuracy_accurate_rows": [
+        2,
+        3
+      ],
+      "feedback_accuracy_inaccurate_rows": [],
+      "feedback_accuracy_undecided_rows": [],
+      "triggered_scenarios": [
+        {
+          "scenario_id": "APPY-001-1",
+          "case_reference": "APPY-001@2",
+          "feedback_accuracy": "是"
+        },
+        {
+          "scenario_id": "APPY-001-2",
+          "case_reference": "APPY-001@2",
+          "feedback_accuracy": "是"
+        }
+      ],
+      "accuracy_marked_on_not_triggered_rows": 0,
+      "invalid_rows": [
+        {
+          "row": 4,
+          "scenario": "APPY-001-1",
+          "reason": "重复场景填报"
+        }
+      ],
+      "invalid_row_count": 1,
+      "invalid_row_numbers": [
+        4
+      ],
+      "note": "正常对照与例外由评审显式排除，不自动计入分母；未判定逐项保留，遗漏分支不得静默排除；每个比率带 row_numbers 供回查。"
+    }
+  },
+  "verdicts_as_recorded": null,
+  "scope": "Counts and rates over valid rows only; missing rows never enter a denominator."
+}

@@ -84,12 +84,14 @@ class KnowledgeStore:
         self.audience: str = manifest["audience"]
         self.notice: str = manifest["notice"]
         self.entries: dict[str, BasisEntry] = {}
+        self.files: dict[str, str] = {}
         for raw in manifest["entries"]:
             entry = BasisEntry.from_record({**raw, "kind": raw.get("kind", "clinical"),
                                            "text": (base / raw["file"]).read_text(encoding="utf-8")})
             if entry.basis_id in self.entries:
                 raise ValueError(f"duplicate basis_id {entry.basis_id}")
             self.entries[entry.basis_id] = entry
+            self.files[entry.basis_id] = raw["file"]
 
     def for_case(self, case_id: str, case_version: int) -> list[BasisEntry]:
         return [e for e in self.entries.values() if e.applies_to(case_id, case_version)]
@@ -102,6 +104,24 @@ class KnowledgeStore:
                 "missing_clinical_stages": [stage for stage, ids in covered.items() if not ids],
                 "guidance_ids": [entry.basis_id for entry in entries if entry.kind == "feedback_guidance"],
                 "notice": "通用反馈规范不属于专科临床依据；存在条目不代表来源已核对或医学审核通过。"}
+
+    def coverage_details(self, case_id: str, case_version: int) -> list[dict]:
+        return [
+            {
+                "basis_id": entry.basis_id,
+                "title": entry.title,
+                "kind": entry.kind,
+                "stages": list(entry.stages),
+                "applies_to_cases": list(entry.applies_to_cases),
+                "applies_to_versions": {key: list(value) for key, value in entry.applies_to_versions.items()},
+                "sources": list(entry.sources),
+                "revision": entry.revision,
+                "file": self.files.get(entry.basis_id, ""),
+                "content_hash": entry.content_hash,
+                "review_status": self.status,
+            }
+            for entry in self.for_case(case_id, case_version)
+        ]
 
     def search(self, query: str, case_id: str, stage: str | None = None, limit: int = 3, *, case_version: int) -> list[BasisEntry]:
         wanted = _grams(query)

@@ -1,0 +1,237 @@
+{
+  "tested_feature_commit": "aa1ea43d3cf55836ec0dc7394cdfb846633f4a0e",
+  "official_main": "97c40f7216577e1f570228fb049e069b8ff7f7de",
+  "announcement_sha256": "34f82c6d3aa6ea220e84279f3aa1aed310dba03002921dd768c0911a27d7db00",
+  "restore": {
+    "scope": "local synthetic same host",
+    "frozen_case": "DRILL-STEMI",
+    "frozen_version": 1,
+    "checks": [
+      {
+        "name": "恢复后教师可登录",
+        "ok": true
+      },
+      {
+        "name": "教师看到原班级",
+        "ok": true
+      },
+      {
+        "name": "班级名册随备份恢复",
+        "ok": true
+      },
+      {
+        "name": "原任务指向更新后的草稿版本",
+        "ok": true
+      },
+      {
+        "name": "封存训练保留源环境病例及版本",
+        "ok": true
+      },
+      {
+        "name": "恢复后学生可登录",
+        "ok": true
+      },
+      {
+        "name": "学生看到原任务",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存评分可访问",
+        "ok": true
+      },
+      {
+        "name": "封存评分逐项一致",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存反馈逐项内容一致",
+        "ok": true
+      },
+      {
+        "name": "已封存训练继续拒写",
+        "ok": true
+      },
+      {
+        "name": "恢复后可开新训练且为新会话",
+        "ok": true
+      },
+      {
+        "name": "新训练问诊正常作答",
+        "ok": true
+      },
+      {
+        "name": "清单哈希不符的备份被拒绝恢复",
+        "ok": true
+      },
+      {
+        "name": "被拒绝的目标目录保持不存在",
+        "ok": true
+      },
+      {
+        "name": "已有目标的恢复被拒绝",
+        "ok": true
+      },
+      {
+        "name": "已有目标原文件字节不变",
+        "ok": true
+      },
+      {
+        "name": "恢复后的服务进程正常退出",
+        "ok": true
+      }
+    ]
+  },
+  "browser": {
+    "scope": "desktop Chromium, CSS zoom 2, synthetic session opened by API",
+    "checks": [
+      {
+        "scenario": "refresh-gate",
+        "name": "POST 已保存且响应读取成功",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-gate",
+        "name": "GET 放行前展示与 POST event 一致的问答",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-gate",
+        "name": "即时展示不提前改变监护与问诊结构状态",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-gate",
+        "name": "刷新成功后问答不重复",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-gate",
+        "name": "服务端仅保存一个本轮事件",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-failure",
+        "name": "刷新失败前已显示服务端确认的回答",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-failure",
+        "name": "刷新返回失败",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-failure",
+        "name": "只提示重新读取且不要求重发",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-failure",
+        "name": "刷新失败后已确认回答仍保留",
+        "ok": true
+      },
+      {
+        "scenario": "refresh-failure",
+        "name": "重新读取只发 GET 且刷新后不重复",
+        "ok": true
+      },
+      {
+        "scenario": "post-failure",
+        "name": "200% 内容缩放时键盘焦点可到达可见的发送按钮",
+        "ok": true
+      },
+      {
+        "scenario": "post-failure",
+        "name": "POST 失败保留原输入",
+        "ok": true
+      },
+      {
+        "scenario": "post-failure",
+        "name": "POST 失败页面无新增问答",
+        "ok": true
+      },
+      {
+        "scenario": "post-failure",
+        "name": "POST 失败服务端无新增事件",
+        "ok": true
+      },
+      {
+        "scenario": "post-failure",
+        "name": "原样键盘重试后显示唯一持久回答",
+        "ok": true
+      },
+      {
+        "scenario": "request-replay",
+        "name": "响应丢失后保留输入且尚未展示未确认文本",
+        "ok": true
+      },
+      {
+        "scenario": "request-replay",
+        "name": "首次请求其实已在服务端保存一次",
+        "ok": true
+      },
+      {
+        "scenario": "request-replay",
+        "name": "重放响应在 GET 放行前显示既有事件",
+        "ok": true
+      },
+      {
+        "scenario": "request-replay",
+        "name": "重放复用请求编号与事件",
+        "ok": true
+      },
+      {
+        "scenario": "request-replay",
+        "name": "重放及刷新后 DOM 不重复",
+        "ok": true
+      },
+      {
+        "scenario": "request-replay",
+        "name": "重放及刷新后服务端不重复",
+        "ok": true
+      },
+      {
+        "scenario": "request-replay",
+        "name": "重放未再次调用本机病人替身",
+        "ok": true
+      },
+      {
+        "scenario": "session-switch",
+        "name": "A 的迟到回答不进入 B 页面",
+        "ok": true
+      },
+      {
+        "scenario": "session-switch",
+        "name": "A 的迟到完成不清空 B 的草稿",
+        "ok": true
+      },
+      {
+        "scenario": "session-switch",
+        "name": "A/B 服务端写入归属正确",
+        "ok": true
+      },
+      {
+        "scenario": "session-switch",
+        "name": "迟到 A 完成不再发起会覆盖 B 的 A 刷新",
+        "ok": true
+      },
+      {
+        "scenario": "browser",
+        "name": "无未捕获前端脚本错误",
+        "ok": true
+      }
+    ],
+    "passed": true,
+    "page_errors": []
+  },
+  "sample_selection": {
+    "developer_rehearsal": [
+      "SIM-11",
+      "SIM-03",
+      "SIM-08"
+    ],
+    "passed": 3,
+    "duplicate_and_invalid_rejected_before_output": true
+  },
+  "final_nexent_exports_present": false,
+  "real_provider_calls": 0
+}

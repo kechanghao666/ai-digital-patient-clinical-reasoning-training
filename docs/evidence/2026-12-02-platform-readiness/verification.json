@@ -1,0 +1,52 @@
+{
+  "observed_date": "2026-12-02",
+  "workspace_commit": "7070a2a52bdbc003280fd644f4b1d4423b6a5058",
+  "local_nexent_containers": [
+    {"name": "nexent-web", "status": "Up 2 hours", "host_mapping": "127.0.0.1:3000->3000/tcp"},
+    {"name": "nexent-runtime", "status": "Up 2 hours"},
+    {"name": "nexent-config", "status": "Up 2 hours"},
+    {"name": "nexent-mcp", "status": "Up 2 hours"},
+    {"name": "nexent-northbound", "status": "Up 2 hours", "host_mapping": "127.0.0.1:5013->5013/tcp"},
+    {"name": "nexent-data-process", "status": "Up 2 hours"}
+  ],
+  "local_web_readiness": {
+    "method": "HTTP HEAD",
+    "url": "http://127.0.0.1:3000",
+    "status_code": 200,
+    "content_type": "text/html; charset=utf-8"
+  },
+  "required_public_exports": [
+    {
+      "path": "deliverables/AgentsHub/行业智能体/医疗/AI数字病人临床思维训练/agent.json",
+      "exists": false
+    },
+    {
+      "path": "deliverables/AgentsHub/行业智能体/医疗/AI数字病人临床思维训练/feedback/agent.json",
+      "exists": false
+    }
+  ],
+  "current_shell_environment_variable_presence": {
+    "NEXENT_BASE_URL": false,
+    "NEXENT_API_KEY": false,
+    "MCP_SERVICE_TOKEN": false,
+    "NEXENT_PATIENT_AGENT": false,
+    "NEXENT_FEEDBACK_AGENT": false,
+    "note": "Presence only in this PowerShell process; protected service configuration was not inspected."
+  },
+  "ui_access": {
+    "result": "interrupted",
+    "reason": "Computer Use detected active user input in Microsoft Edge on two navigation attempts.",
+    "platform_state_changed": false,
+    "shell_ui_workaround_used": false
+  },
+  "historical_evidence_not_revalidated": {
+    "date": "2026-12-01",
+    "source": "docs/evidence/2026-12-01-engineering-handoff/package-check.json",
+    "target_instance_import_verified": false,
+    "target_knowledge_binding_verified": false,
+    "provider_latency_remeasured": false
+  },
+  "this_check_external_model_calls": 0,
+  "secrets_read": false,
+  "platform_import_or_publish_performed": false
+}

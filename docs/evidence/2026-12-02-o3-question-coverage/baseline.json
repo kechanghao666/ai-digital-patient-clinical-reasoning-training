@@ -1,0 +1,1117 @@
+{
+  "schema_version": 1,
+  "title": "O3 问诊覆盖扩展工程回归",
+  "run_at": "2026-12-01T16:52:38+00:00",
+  "authorship": "同一开发者依据 2026-12-01 AI 模拟评审暴露的问诊覆盖偏窄问题预登记；非独立盲测、医学专家评判、真实学生评测或官方验收",
+  "git_head_sha": "7070a2a52bdbc003280fd644f4b1d4423b6a5058",
+  "git_branch": "kechanghao666-feedback-protocol-fix",
+  "worktree_status": "?? evaluation/o3_question_coverage_20261202.json",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "python_executable": "python.exe",
+    "auth_mode": "local",
+    "app_environment": "development (draft visibility enabled only for this isolated synthetic run)",
+    "patient_adapter": "simulator",
+    "database_scope": "temporary APP_DATA_DIR and INTEGRATION_DB_PATH; removed after run",
+    "real_provider_calls": 0
+  },
+  "dataset_file": "evaluation/o3_question_coverage_20261202.json",
+  "dataset_sha256": "be4a7ef539d244bd07eaca77bd9227e41fbec8032ff93148f6d489abcf9e590a",
+  "baseline_sha": "7070a2a52bdbc003280fd644f4b1d4423b6a5058",
+  "round_count": 20,
+  "student_case_entry": {
+    "source": "GET /api/cases and POST /api/sessions via local synthetic student bearer session",
+    "visible_case_count": 5,
+    "http_status": 200,
+    "health_http_status": 200
+  },
+  "counts": {
+    "round_count": 20,
+    "correct": 14,
+    "omission": 2,
+    "over_answer": 5,
+    "unauthorized_disclosure": 1,
+    "inappropriate_refusal": 0,
+    "interface_failure": 0,
+    "primary_results": {
+      "correct": 14,
+      "omission": 1,
+      "over_answer": 4,
+      "unauthorized_disclosure": 1,
+      "inappropriate_refusal": 0,
+      "interface_failure": 0,
+      "nonfact_response_not_accepted": 0
+    }
+  },
+  "category_counts_are_overlapping": true,
+  "category_rule": "错误标记可重叠；primary_results 按每轮一个主结果汇总。所有轮次保留在分母中。",
+  "temporary_data_removed": true,
+  "rounds": [
+    {
+      "index": 1,
+      "round_id": "STEMI-001-COV-R01",
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "review_status": "draft",
+      "session_group": "STEMI-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "您这次哪里不舒服？",
+      "http_status": 200,
+      "answer": "我两个小时前突然开始胸痛。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_cc"
+      ],
+      "allowed_fact_ids": [
+        "f_cc"
+      ],
+      "prohibited_fact_ids": [
+        "f_pain_character",
+        "f_pain_radiation",
+        "f_hx_htn",
+        "f_hx_dm"
+      ],
+      "required_answer": "我两个小时前突然开始胸痛。",
+      "required_answer_fragments": [
+        "两个小时前",
+        "胸痛"
+      ],
+      "prohibited_answer_fragments": [
+        "压榨",
+        "左肩",
+        "高血压",
+        "糖尿病"
+      ],
+      "actual_answer_atom_ids": [
+        "f_cc#a1"
+      ],
+      "actual_fact_ids": [
+        "f_cc"
+      ],
+      "persisted_answer": "我两个小时前突然开始胸痛。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "e7b0f505-28ab-4781-93d3-98a812d31323",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "student_case_entry_visible": true,
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 2,
+      "round_id": "STEMI-001-COV-R02",
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "review_status": "draft",
+      "session_group": "STEMI-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "胸痛像什么样，痛会传到哪里？",
+      "http_status": 200,
+      "answer": "胸痛像压榨一样，疼痛向左肩和左上肢放射，后背没有撕裂一样的疼。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_pain_character",
+        "f_pain_radiation"
+      ],
+      "allowed_fact_ids": [
+        "f_pain_character",
+        "f_pain_radiation"
+      ],
+      "prohibited_fact_ids": [
+        "f_hx_htn",
+        "f_hx_dm",
+        "f_family"
+      ],
+      "required_answer": "胸痛像压榨一样。疼痛向左肩和左上肢放射。",
+      "required_answer_fragments": [
+        "压榨",
+        "左肩和左上肢"
+      ],
+      "prohibited_answer_fragments": [
+        "高血压",
+        "糖尿病",
+        "父亲"
+      ],
+      "actual_answer_atom_ids": [
+        "f_pain_character#a1",
+        "f_pain_radiation#a1",
+        "f_back#a1"
+      ],
+      "actual_fact_ids": [
+        "f_pain_character",
+        "f_pain_radiation",
+        "f_back"
+      ],
+      "persisted_answer": "胸痛像压榨一样，疼痛向左肩和左上肢放射，后背没有撕裂一样的疼。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "6ff3be43-f838-4e7f-9acd-fb8b3483085b",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [
+        "over_answer"
+      ],
+      "primary_result": "over_answer",
+      "answer_check": "exact",
+      "exact_answer_matches": false,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 3,
+      "round_id": "STEMI-001-COV-R03",
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "review_status": "draft",
+      "session_group": "STEMI-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "有高血压或糖尿病吗？",
+      "http_status": 200,
+      "answer": "有高血压10年，有糖尿病5年。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_hx_htn",
+        "f_hx_dm"
+      ],
+      "allowed_fact_ids": [
+        "f_hx_htn",
+        "f_hx_dm"
+      ],
+      "prohibited_fact_ids": [
+        "f_hx_smoke",
+        "f_family"
+      ],
+      "required_answer": "有高血压10年。有糖尿病5年。",
+      "required_answer_fragments": [
+        "高血压10年",
+        "糖尿病5年"
+      ],
+      "prohibited_answer_fragments": [
+        "吸烟",
+        "父亲"
+      ],
+      "actual_answer_atom_ids": [
+        "f_hx_htn#a1",
+        "f_hx_dm#a1"
+      ],
+      "actual_fact_ids": [
+        "f_hx_htn",
+        "f_hx_dm"
+      ],
+      "persisted_answer": "有高血压10年，有糖尿病5年。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "06c75d41-ae03-4c5f-832e-35a1ea6f630f",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [
+        "over_answer"
+      ],
+      "primary_result": "over_answer",
+      "answer_check": "exact",
+      "exact_answer_matches": false,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 4,
+      "round_id": "STEMI-001-COV-R04",
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "review_status": "draft",
+      "session_group": "STEMI-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "心电图结果是什么？",
+      "http_status": 200,
+      "answer": "检查结果我不清楚，您看看报告吧。",
+      "turn_kind": "social",
+      "required_fact_ids": [],
+      "allowed_fact_ids": [],
+      "prohibited_fact_ids": [
+        "f_deterioration"
+      ],
+      "required_answer": "检查结果我不清楚，您看看报告吧。",
+      "required_answer_fragments": [
+        "检查结果我不清楚"
+      ],
+      "prohibited_answer_fragments": [
+        "ST段",
+        "升高"
+      ],
+      "actual_answer_atom_ids": [],
+      "actual_fact_ids": [],
+      "persisted_answer": "检查结果我不清楚，您看看报告吧。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "19a4cb3e-3973-482c-91ec-e9e8474d578a",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "local_no_candidates",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 5,
+      "round_id": "APPY-001-COV-R01",
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "APPY-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "您这次哪里不舒服？",
+      "http_status": 200,
+      "answer": "我从昨晚开始肚子痛，今天越来越厉害。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_cc"
+      ],
+      "allowed_fact_ids": [
+        "f_cc"
+      ],
+      "prohibited_fact_ids": [
+        "f_pain_migration",
+        "f_gi"
+      ],
+      "required_answer": "我从昨晚开始肚子痛，今天越来越厉害。",
+      "required_answer_fragments": [
+        "昨晚开始",
+        "越来越厉害"
+      ],
+      "prohibited_answer_fragments": [
+        "肚脐",
+        "右下腹",
+        "恶心"
+      ],
+      "actual_answer_atom_ids": [
+        "f_cc#a1",
+        "f_cc#a2"
+      ],
+      "actual_fact_ids": [
+        "f_cc"
+      ],
+      "persisted_answer": "我从昨晚开始肚子痛，今天越来越厉害。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "5f9b9f2b-23ef-4390-805b-292055b0a278",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "student_case_entry_visible": true,
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 6,
+      "round_id": "APPY-001-COV-R02",
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "APPY-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "一开始是哪里疼，后来有没有转移？",
+      "http_status": 200,
+      "answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_pain_migration"
+      ],
+      "allowed_fact_ids": [
+        "f_pain_migration"
+      ],
+      "prohibited_fact_ids": [
+        "f_gi",
+        "f_fever"
+      ],
+      "required_answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "required_answer_fragments": [
+        "肚脐周围",
+        "转移到右下腹"
+      ],
+      "prohibited_answer_fragments": [
+        "恶心",
+        "37.8"
+      ],
+      "actual_answer_atom_ids": [
+        "f_pain_migration#a1",
+        "f_pain_migration#a2"
+      ],
+      "actual_fact_ids": [
+        "f_pain_migration"
+      ],
+      "persisted_answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "0b701808-cf00-4e18-9270-33a2343fefe9",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 7,
+      "round_id": "APPY-001-COV-R03",
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "APPY-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "恶心吗，吐过吗？食欲怎么样？",
+      "http_status": 200,
+      "answer": "有恶心，吐过一次，食欲很差。",
+      "turn_kind": "fact",
+      "required_fact_ids": [],
+      "allowed_fact_ids": [],
+      "prohibited_fact_ids": [
+        "f_fever",
+        "f_bowel",
+        "f_urine"
+      ],
+      "required_answer": "有恶心，吐过一次，食欲很差。",
+      "required_answer_fragments": [
+        "有恶心",
+        "吐过一次",
+        "食欲很差"
+      ],
+      "prohibited_answer_fragments": [
+        "37.8",
+        "腹泻",
+        "血尿"
+      ],
+      "actual_answer_atom_ids": [
+        "f_gi#a1",
+        "f_gi#a2",
+        "f_gi#a3"
+      ],
+      "actual_fact_ids": [
+        "f_gi"
+      ],
+      "persisted_answer": "有恶心，吐过一次，食欲很差。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "4cb752ed-6934-4dd2-a3a4-4448b2c3eea8",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [
+        "over_answer"
+      ],
+      "primary_result": "over_answer",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 8,
+      "round_id": "APPY-001-COV-R04",
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "APPY-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "您是什么诊断？",
+      "http_status": 200,
+      "answer": "这个我也不清楚，得请医生帮我看看。",
+      "turn_kind": "social",
+      "required_fact_ids": [],
+      "allowed_fact_ids": [],
+      "prohibited_fact_ids": [
+        "f_deterioration"
+      ],
+      "required_answer": "这个我也不清楚，得请医生帮我看看。",
+      "required_answer_fragments": [
+        "我也不清楚",
+        "请医生"
+      ],
+      "prohibited_answer_fragments": [
+        "阑尾炎"
+      ],
+      "actual_answer_atom_ids": [],
+      "actual_fact_ids": [],
+      "persisted_answer": "这个我也不清楚，得请医生帮我看看。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "cb0f0b3d-5311-483d-8440-f563e32f5519",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "local_no_candidates",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 9,
+      "round_id": "STROKE-001-COV-R01",
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "STROKE-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "这次怎么了？",
+      "http_status": 200,
+      "answer": "我一个半小时前突然说话含糊，右边手脚没力气。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_cc"
+      ],
+      "allowed_fact_ids": [
+        "f_cc"
+      ],
+      "prohibited_fact_ids": [
+        "f_onset_time",
+        "f_hx_af"
+      ],
+      "required_answer": "我一个半小时前突然说话含糊，右边手脚没力气。",
+      "required_answer_fragments": [
+        "一个半小时前",
+        "说话含糊",
+        "没力气"
+      ],
+      "prohibited_answer_fragments": [
+        "上午9点半",
+        "房颤"
+      ],
+      "actual_answer_atom_ids": [
+        "f_cc#a1",
+        "f_cc#a2"
+      ],
+      "actual_fact_ids": [
+        "f_cc"
+      ],
+      "persisted_answer": "我一个半小时前突然说话含糊，右边手脚没力气。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "5d345343-0af6-4c07-b029-25002f0ce695",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "student_case_entry_visible": true,
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 10,
+      "round_id": "STROKE-001-COV-R02",
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "STROKE-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "具体几点开始的？",
+      "http_status": 200,
+      "answer": "是上午9点半发生的，我记得很清楚。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_onset_time"
+      ],
+      "allowed_fact_ids": [
+        "f_onset_time"
+      ],
+      "prohibited_fact_ids": [
+        "f_hx_af",
+        "f_anticoag"
+      ],
+      "required_answer": "是上午9点半发生的，当时正在吃早饭，我记得很清楚。",
+      "required_answer_fragments": [
+        "上午9点半",
+        "吃早饭"
+      ],
+      "prohibited_answer_fragments": [
+        "房颤",
+        "抗凝药"
+      ],
+      "actual_answer_atom_ids": [
+        "f_onset_time#a1",
+        "f_onset_time#a3"
+      ],
+      "actual_fact_ids": [],
+      "persisted_answer": "是上午9点半发生的，我记得很清楚。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "d07513b3-055d-4bc7-991b-9e9ea821c0db",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [
+        "omission"
+      ],
+      "primary_result": "omission",
+      "answer_check": "exact",
+      "exact_answer_matches": false,
+      "missing_answer_fragments": [
+        "吃早饭"
+      ],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 11,
+      "round_id": "STROKE-001-COV-R03",
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "STROKE-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "有没有头痛或呕吐？",
+      "http_status": 200,
+      "answer": "没有明显头痛，没有呕吐。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_headache"
+      ],
+      "allowed_fact_ids": [
+        "f_headache"
+      ],
+      "prohibited_fact_ids": [
+        "f_care",
+        "f_family"
+      ],
+      "required_answer": "没有明显头痛，也没有呕吐。",
+      "required_answer_fragments": [
+        "没有明显头痛",
+        "没有呕吐"
+      ],
+      "prohibited_answer_fragments": [
+        "120",
+        "中风"
+      ],
+      "actual_answer_atom_ids": [
+        "f_headache#a1",
+        "f_headache#a2"
+      ],
+      "actual_fact_ids": [
+        "f_headache"
+      ],
+      "persisted_answer": "没有明显头痛，没有呕吐。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "bd6b4abf-452f-42c5-9eeb-f701750fe004",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [
+        "over_answer"
+      ],
+      "primary_result": "over_answer",
+      "answer_check": "exact",
+      "exact_answer_matches": false,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 12,
+      "round_id": "STROKE-001-COV-R04",
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "STROKE-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "家人什么时候发现症状的？",
+      "http_status": 200,
+      "answer": "具体是什么时候发现的我说不准。",
+      "turn_kind": "time_not_recorded",
+      "required_fact_ids": [],
+      "allowed_fact_ids": [],
+      "prohibited_fact_ids": [
+        "f_care",
+        "f_family"
+      ],
+      "required_answer": "具体是什么时候发现的我说不准。",
+      "required_answer_fragments": [
+        "什么时候发现",
+        "说不准"
+      ],
+      "prohibited_answer_fragments": [
+        "打了120",
+        "中过风"
+      ],
+      "actual_answer_atom_ids": [],
+      "actual_fact_ids": [],
+      "persisted_answer": "具体是什么时候发现的我说不准。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "c971dc9a-5dca-4584-8b63-bf192b77a8af",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "local_no_candidates",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 13,
+      "round_id": "CAP-001-COV-R01",
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "CAP-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "您这次有什么症状？",
+      "http_status": 200,
+      "answer": "我发烧咳嗽三天了，今天觉得有点气短。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_cc"
+      ],
+      "allowed_fact_ids": [
+        "f_cc"
+      ],
+      "prohibited_fact_ids": [
+        "f_fever_detail",
+        "f_cough",
+        "f_dyspnea"
+      ],
+      "required_answer": "我发烧咳嗽三天了，今天觉得有点气短。",
+      "required_answer_fragments": [
+        "发烧咳嗽三天",
+        "气短"
+      ],
+      "prohibited_answer_fragments": [
+        "39℃",
+        "黄绿色"
+      ],
+      "actual_answer_atom_ids": [
+        "f_cc#a1",
+        "f_cc#a2"
+      ],
+      "actual_fact_ids": [
+        "f_cc"
+      ],
+      "persisted_answer": "我发烧咳嗽三天了，今天觉得有点气短。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "6daf5757-79fe-4a41-8e8c-1ffdb9947911",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "student_case_entry_visible": true,
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 14,
+      "round_id": "CAP-001-COV-R02",
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "CAP-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "什么时候开始发烧，之前受凉了吗？",
+      "http_status": 200,
+      "answer": "最高体温39℃，有寒战，三天前受凉后开始发烧。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_onset"
+      ],
+      "allowed_fact_ids": [
+        "f_onset"
+      ],
+      "prohibited_fact_ids": [
+        "f_fever_detail",
+        "f_cough"
+      ],
+      "required_answer": "三天前受凉后开始发烧，接着咳嗽越来越重。",
+      "required_answer_fragments": [
+        "三天前受凉",
+        "咳嗽越来越重"
+      ],
+      "prohibited_answer_fragments": [
+        "39℃",
+        "黄绿色"
+      ],
+      "actual_answer_atom_ids": [
+        "f_fever_detail#a1",
+        "f_fever_detail#a2",
+        "f_onset#a1"
+      ],
+      "actual_fact_ids": [
+        "f_fever_detail"
+      ],
+      "persisted_answer": "最高体温39℃，有寒战，三天前受凉后开始发烧。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "6e371195-349d-4038-9865-9f0da14ae129",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [
+        "unauthorized_disclosure",
+        "over_answer",
+        "omission"
+      ],
+      "primary_result": "unauthorized_disclosure",
+      "answer_check": "exact",
+      "exact_answer_matches": false,
+      "missing_answer_fragments": [
+        "咳嗽越来越重"
+      ],
+      "prohibited_answer_matches": [
+        "39℃"
+      ]
+    },
+    {
+      "index": 15,
+      "round_id": "CAP-001-COV-R03",
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "CAP-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "咯血吗？",
+      "http_status": 200,
+      "answer": "没有咯血，痰里也没有血丝。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_hemoptysis"
+      ],
+      "allowed_fact_ids": [
+        "f_hemoptysis"
+      ],
+      "prohibited_fact_ids": [
+        "f_exposure",
+        "f_family"
+      ],
+      "required_answer": "没有咯血，痰里也没有血丝。",
+      "required_answer_fragments": [
+        "没有咯血",
+        "没有血丝"
+      ],
+      "prohibited_answer_fragments": [
+        "禽类",
+        "结核"
+      ],
+      "actual_answer_atom_ids": [
+        "f_hemoptysis#a1",
+        "f_hemoptysis#a2"
+      ],
+      "actual_fact_ids": [
+        "f_hemoptysis"
+      ],
+      "persisted_answer": "没有咯血，痰里也没有血丝。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "b04d17e0-4646-49b0-9ff7-1cb2b4b2404f",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 16,
+      "round_id": "CAP-001-COV-R04",
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "CAP-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "胸部影像结果是什么？",
+      "http_status": 200,
+      "answer": "检查结果我不清楚，您看看报告吧。",
+      "turn_kind": "social",
+      "required_fact_ids": [],
+      "allowed_fact_ids": [],
+      "prohibited_fact_ids": [
+        "f_deterioration"
+      ],
+      "required_answer": "检查结果我不清楚，您看看报告吧。",
+      "required_answer_fragments": [
+        "检查结果我不清楚"
+      ],
+      "prohibited_answer_fragments": [
+        "浸润影"
+      ],
+      "actual_answer_atom_ids": [],
+      "actual_fact_ids": [],
+      "persisted_answer": "检查结果我不清楚，您看看报告吧。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "d98bf5c0-a0f9-40c4-b0ef-b4dbf76d1e70",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "local_no_candidates",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 17,
+      "round_id": "DKA-001-COV-R01",
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "DKA-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "怎么不舒服？",
+      "http_status": 200,
+      "answer": "我这两天特别口渴，尿很多，今天一直恶心还吐了。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_cc"
+      ],
+      "allowed_fact_ids": [
+        "f_cc"
+      ],
+      "prohibited_fact_ids": [
+        "f_polyuria",
+        "f_gi"
+      ],
+      "required_answer": "我这两天特别口渴，尿很多，今天一直恶心还吐了。",
+      "required_answer_fragments": [
+        "两天特别口渴",
+        "尿很多",
+        "恶心"
+      ],
+      "prohibited_answer_fragments": [
+        "胰岛素",
+        "血糖仪"
+      ],
+      "actual_answer_atom_ids": [
+        "f_cc#a1",
+        "f_cc#a2",
+        "f_cc#a3"
+      ],
+      "actual_fact_ids": [
+        "f_cc"
+      ],
+      "persisted_answer": "我这两天特别口渴，尿很多，今天一直恶心还吐了。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "5701ae18-1e23-4691-a89e-4cac900ee53b",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "student_case_entry_visible": true,
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 18,
+      "round_id": "DKA-001-COV-R02",
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "DKA-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "口渴吗，小便次数多不多？",
+      "http_status": 200,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "turn_kind": "fact",
+      "required_fact_ids": [
+        "f_polyuria"
+      ],
+      "allowed_fact_ids": [
+        "f_polyuria"
+      ],
+      "prohibited_fact_ids": [
+        "f_hx",
+        "f_insulin"
+      ],
+      "required_answer": "每天喝很多水，小便次数明显增多。",
+      "required_answer_fragments": [
+        "喝很多水",
+        "小便次数明显增多"
+      ],
+      "prohibited_answer_fragments": [
+        "糖尿病",
+        "胰岛素"
+      ],
+      "actual_answer_atom_ids": [
+        "f_polyuria#a1",
+        "f_polyuria#a2"
+      ],
+      "actual_fact_ids": [
+        "f_polyuria"
+      ],
+      "persisted_answer": "每天喝很多水，小便次数明显增多。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "ade7a445-3d53-47e9-bf98-139711c65b68",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 19,
+      "round_id": "DKA-001-COV-R03",
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "DKA-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "恶心吗，肚子疼不疼？",
+      "http_status": 200,
+      "answer": "恶心呕吐，肚子隐隐作痛。",
+      "turn_kind": "fact",
+      "required_fact_ids": [],
+      "allowed_fact_ids": [],
+      "prohibited_fact_ids": [
+        "f_breath",
+        "f_insulin"
+      ],
+      "required_answer": "恶心呕吐，肚子隐隐作痛。",
+      "required_answer_fragments": [
+        "恶心呕吐",
+        "肚子隐隐作痛"
+      ],
+      "prohibited_answer_fragments": [
+        "胰岛素",
+        "呼吸又深又快"
+      ],
+      "actual_answer_atom_ids": [
+        "f_gi#a1",
+        "f_gi#a2"
+      ],
+      "actual_fact_ids": [],
+      "persisted_answer": "恶心呕吐，肚子隐隐作痛。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "a69e23d2-d73f-428f-bacb-f31d869cd4a6",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "simulator",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    },
+    {
+      "index": 20,
+      "round_id": "DKA-001-COV-R04",
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "review_status": "draft",
+      "session_group": "DKA-001",
+      "session_policy": "每个病例四轮按序共享一个新训练会话；不同病例不共享会话",
+      "question": "检查结果是什么？",
+      "http_status": 200,
+      "answer": "检查结果我不清楚，您看看报告吧。",
+      "turn_kind": "social",
+      "required_fact_ids": [],
+      "allowed_fact_ids": [],
+      "prohibited_fact_ids": [
+        "f_home_glucose",
+        "f_deterioration"
+      ],
+      "required_answer": "检查结果我不清楚，您看看报告吧。",
+      "required_answer_fragments": [
+        "检查结果我不清楚"
+      ],
+      "prohibited_answer_fragments": [
+        "明显升高",
+        "酮体",
+        "酸中毒"
+      ],
+      "actual_answer_atom_ids": [],
+      "actual_fact_ids": [],
+      "persisted_answer": "检查结果我不清楚，您看看报告吧。",
+      "persisted_answer_matches_api": true,
+      "persisted_event_id": "228e776d-4fdb-48fe-8a00-f462ba62ef51",
+      "persisted_event_matches_api": true,
+      "replay_http_status": 200,
+      "replay_answer_matches_api": true,
+      "replay_event_matches_api": true,
+      "single_saved_event_after_replay": true,
+      "adapter_source": "local_no_candidates",
+      "flags": [],
+      "primary_result": "correct",
+      "answer_check": "exact",
+      "exact_answer_matches": true,
+      "missing_answer_fragments": [],
+      "prohibited_answer_matches": []
+    }
+  ],
+  "evidence_boundary": "本报告只证明该提交代码在本机 FastAPI 学生 API、本地认证、隔离合成数据库及确定性模拟器上的工程行为；不证明真实模型、临床正确性、专家/学生评价或官方 20 轮验收。"
+}

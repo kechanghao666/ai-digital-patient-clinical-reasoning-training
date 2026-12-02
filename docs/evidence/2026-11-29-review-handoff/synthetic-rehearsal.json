@@ -1,0 +1,643 @@
+{
+  "scope": "临时合成副本；不是真实评审数据，不进入正式分母",
+  "scenarios": [
+    {
+      "name": "partial-fill",
+      "description": "20 个计划槽位只填 6 行：4 一致、1 不一致、1 超时；空槽不得进入分母。",
+      "command": [
+        "E:\\AI数字病人临床思维训练\\.venv\\Scripts\\python.exe",
+        "E:\\AI数字病人临床思维训练\\scripts\\summarize_evaluation_forms.py",
+        "--forms-dir",
+        "C:\\Users\\21658\\AppData\\Local\\Temp\\review-forms-xvro5sjb"
+      ],
+      "assertions": [
+        {
+          "name": "问答空槽不进入分母",
+          "ok": true,
+          "detail": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "超时单独列出且两种口径并列",
+          "ok": true,
+          "detail": {
+            "excluding": "4/5",
+            "as_miss": "4/6"
+          }
+        },
+        {
+          "name": "空槽不进学生分母",
+          "ok": true,
+          "detail": [
+            {
+              "student": "S-1",
+              "stages_present": [
+                "检查选择",
+                "病史采集",
+                "诊断",
+                "鉴别诊断"
+              ],
+              "all_five_stages": false,
+              "valid_rows": 4,
+              "valid_row_numbers": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "agreed": 4,
+              "agreement_rate_as_recorded": {
+                "numerator": 4,
+                "denominator": 4,
+                "value": 1.0,
+                "display": "4/4",
+                "policy": "按该生有效行计算（描述性比率）",
+                "row_numbers": [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "illegal-markers",
+      "description": "问答合法/非法判断混合、学生缺容差、错误决策非法标记；均逐行排除。",
+      "command": [
+        "E:\\AI数字病人临床思维训练\\.venv\\Scripts\\python.exe",
+        "E:\\AI数字病人临床思维训练\\scripts\\summarize_evaluation_forms.py",
+        "--forms-dir",
+        "C:\\Users\\21658\\AppData\\Local\\Temp\\review-forms-yit0o432"
+      ],
+      "assertions": [
+        {
+          "name": "问答非法标记排除",
+          "ok": true,
+          "detail": [
+            {
+              "row": 5,
+              "reason": "是否一致为非法标记：可能"
+            }
+          ]
+        },
+        {
+          "name": "学生缺容差排除",
+          "ok": true,
+          "detail": [
+            {
+              "row": 5,
+              "student": "S-1",
+              "reason": "缺少事先确认容差"
+            }
+          ]
+        },
+        {
+          "name": "错误决策非法标记排除",
+          "ok": true,
+          "detail": [
+            {
+              "row": 4,
+              "scenario": "APPY-001-3",
+              "reason": "非法标记：反馈是否准确"
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "duplicate-records",
+      "description": "问答 10 个唯一请求 + 10 个重复请求；学生重复行；错误决策重复场景；重复行不得补足分母。",
+      "command": [
+        "E:\\AI数字病人临床思维训练\\.venv\\Scripts\\python.exe",
+        "E:\\AI数字病人临床思维训练\\scripts\\summarize_evaluation_forms.py",
+        "--forms-dir",
+        "C:\\Users\\21658\\AppData\\Local\\Temp\\review-forms-oofcf8t2"
+      ],
+      "assertions": [
+        {
+          "name": "重复请求不补足 20 轮",
+          "ok": true,
+          "detail": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "name": "重复学生行排除",
+          "ok": true,
+          "detail": [
+            {
+              "row": 3,
+              "student": "S-1",
+              "reason": "重复行（同一学生/病例/轨迹/环节）"
+            }
+          ]
+        },
+        {
+          "name": "重复错误场景排除",
+          "ok": true,
+          "detail": [
+            {
+              "row": 4,
+              "scenario": "APPY-001-1",
+              "reason": "重复场景填报"
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "no-valid-denominator",
+      "description": "问答 20 轮全部超时、学生无完整五环节、错误决策全部不纳入分母；比率未知并拒下判定。",
+      "command": [
+        "E:\\AI数字病人临床思维训练\\.venv\\Scripts\\python.exe",
+        "E:\\AI数字病人临床思维训练\\scripts\\summarize_evaluation_forms.py",
+        "--forms-dir",
+        "C:\\Users\\21658\\AppData\\Local\\Temp\\review-forms-actjkeez",
+        "--policy-confirmed-by",
+        "合成评审组长",
+        "--failure-policy",
+        "as_miss"
+      ],
+      "assertions": [
+        {
+          "name": "问答排除失败后分母为 0",
+          "ok": true,
+          "detail": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "display": "未知（分母为 0）",
+            "policy": "失败或超时的轮次不进分母（描述性比率；评审确认前不作为正式一致率）",
+            "row_numbers": []
+          }
+        },
+        {
+          "name": "错误决策分母为 0",
+          "ok": true,
+          "detail": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "display": "未知（分母为 0）",
+            "policy": "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+            "row_numbers": []
+          }
+        },
+        {
+          "name": "判定被暂缓并给出原因",
+          "ok": true,
+          "detail": [
+            "完整五环节学生 0 < 3",
+            "错误决策分母为 0：没有纳入分母的场景"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "exact-threshold",
+      "description": "问答 19/20=0.95、学生 17/20=0.85、错误决策 10/10 且反馈准确；原始分数恰好达到三条阈值。",
+      "command": [
+        "E:\\AI数字病人临床思维训练\\.venv\\Scripts\\python.exe",
+        "E:\\AI数字病人临床思维训练\\scripts\\summarize_evaluation_forms.py",
+        "--forms-dir",
+        "C:\\Users\\21658\\AppData\\Local\\Temp\\review-forms-kgkkof7q",
+        "--policy-confirmed-by",
+        "合成评审组长",
+        "--failure-policy",
+        "as_miss"
+      ],
+      "assertions": [
+        {
+          "name": "问答恰好 0.95",
+          "ok": true,
+          "detail": {
+            "numerator": 19,
+            "denominator": 20,
+            "value": 0.95,
+            "display": "19/20",
+            "policy": "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）",
+            "row_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          }
+        },
+        {
+          "name": "学生恰好 0.85",
+          "ok": true,
+          "detail": {
+            "numerator": 17,
+            "denominator": 20,
+            "value": 0.85,
+            "display": "17/20",
+            "policy": "仅完整五环节学生的有效行（描述性比率）",
+            "row_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          }
+        },
+        {
+          "name": "错误决策恰好 1.00",
+          "ok": true,
+          "detail": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1.0,
+            "display": "10/10",
+            "policy": "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+            "row_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        },
+        {
+          "name": "判定为按记录达标",
+          "ok": true,
+          "detail": {
+            "qa": {
+              "numerator": 19,
+              "denominator": 20,
+              "value": 0.95,
+              "display": "19/20",
+              "policy": "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）",
+              "row_numbers": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ]
+            },
+            "student_overall": {
+              "numerator": 17,
+              "denominator": 20,
+              "value": 0.85,
+              "display": "17/20",
+              "policy": "仅完整五环节学生的有效行（描述性比率）",
+              "row_numbers": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ]
+            },
+            "error_trigger": {
+              "numerator": 10,
+              "denominator": 10,
+              "value": 1.0,
+              "display": "10/10",
+              "policy": "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+              "row_numbers": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            "error_feedback_accuracy": {
+              "numerator": 10,
+              "denominator": 10,
+              "value": 1.0,
+              "display": "10/10",
+              "policy": "仅在触发行内计算（描述性比率）",
+              "row_numbers": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          }
+        },
+        {
+          "name": "每个比率都能回到行号",
+          "ok": true,
+          "detail": {
+            "qa": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "student": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "error": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "below-threshold",
+      "description": "问答 18/20=0.90，低于 0.95；按原始分数拒绝四舍五入为达标。",
+      "command": [
+        "E:\\AI数字病人临床思维训练\\.venv\\Scripts\\python.exe",
+        "E:\\AI数字病人临床思维训练\\scripts\\summarize_evaluation_forms.py",
+        "--forms-dir",
+        "C:\\Users\\21658\\AppData\\Local\\Temp\\review-forms-r1fss159",
+        "--policy-confirmed-by",
+        "合成评审组长",
+        "--failure-policy",
+        "as_miss"
+      ],
+      "assertions": [
+        {
+          "name": "问答低于 0.95",
+          "ok": true,
+          "detail": {
+            "numerator": 18,
+            "denominator": 20,
+            "value": 0.9,
+            "display": "18/20",
+            "policy": "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）",
+            "row_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          }
+        },
+        {
+          "name": "判定为按记录未达标",
+          "ok": true,
+          "detail": {
+            "qa": {
+              "numerator": 18,
+              "denominator": 20,
+              "value": 0.9,
+              "display": "18/20",
+              "policy": "失败或超时的轮次按未命中计入分母（描述性比率；评审确认前不作为正式一致率）",
+              "row_numbers": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ]
+            },
+            "student_overall": {
+              "numerator": 17,
+              "denominator": 20,
+              "value": 0.85,
+              "display": "17/20",
+              "policy": "仅完整五环节学生的有效行（描述性比率）",
+              "row_numbers": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ]
+            },
+            "error_trigger": {
+              "numerator": 10,
+              "denominator": 10,
+              "value": 1.0,
+              "display": "10/10",
+              "policy": "分母以『是否纳入错误触发分母=是』为准（描述性比率）",
+              "row_numbers": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            "error_feedback_accuracy": {
+              "numerator": 10,
+              "denominator": 10,
+              "value": 1.0,
+              "display": "10/10",
+              "policy": "仅在触发行内计算（描述性比率）",
+              "row_numbers": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          }
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

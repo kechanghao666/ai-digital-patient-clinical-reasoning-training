@@ -1,0 +1,357 @@
+{
+  "source_commit": "f0d119313a50672b8155ed15d9a4d402c7a6bf78",
+  "mode": "simulator",
+  "independent_processes": 3,
+  "model_requests": 0,
+  "scope": "Fresh temporary databases. Compare method, URL replacing the session ID, and request body with evidence_event_ids resolved to actual event sequence, action and request_id; compare case file digest, final clinical state, seal sequence, item scores/hits and all feedback stage comments/improvements and source. Full local traces in local-only/reconciliation-o9-20261202-r{1,2,3}.",
+  "rows": [
+    {
+      "sample": "SIM-01",
+      "case": "STEMI-001",
+      "version": 3,
+      "scenario": "normal",
+      "state": "initial",
+      "score": 14.0,
+      "max_score": 14.0,
+      "runs": [
+        {
+          "session": "253ca990-eebd-4794-8397-5995580030ba",
+          "input_sha256": "fff93300a34a7e63ec76c0cc647d76018284fae260524d88e960a5c18c6b9070",
+          "result_sha256": "7e70ec4f584048f7a189a8b744091e82c6d7341f9c7a645d2a6c628769637a00"
+        },
+        {
+          "session": "af8c66a5-c317-4665-9e91-60fbe21f33c1",
+          "input_sha256": "fff93300a34a7e63ec76c0cc647d76018284fae260524d88e960a5c18c6b9070",
+          "result_sha256": "7e70ec4f584048f7a189a8b744091e82c6d7341f9c7a645d2a6c628769637a00"
+        },
+        {
+          "session": "2b92fd58-84ea-4d42-9dd8-7ade7cd8e461",
+          "input_sha256": "fff93300a34a7e63ec76c0cc647d76018284fae260524d88e960a5c18c6b9070",
+          "result_sha256": "7e70ec4f584048f7a189a8b744091e82c6d7341f9c7a645d2a6c628769637a00"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-02",
+      "case": "APPY-001",
+      "version": 2,
+      "scenario": "normal",
+      "state": "initial",
+      "score": 17.0,
+      "max_score": 17.0,
+      "runs": [
+        {
+          "session": "e95b0aa2-c1fe-407c-a574-72e98b55d92b",
+          "input_sha256": "bda0a399ef16becf40f93242355893bf0c84e5679a6d1f0d1608385073aefab7",
+          "result_sha256": "bb22f249ad62b329d26473252bbfcc497e91a2ae1290329d3ffb270aedcb4f52"
+        },
+        {
+          "session": "da56d9c6-f34f-40f2-be5e-ece3fdf6a72b",
+          "input_sha256": "bda0a399ef16becf40f93242355893bf0c84e5679a6d1f0d1608385073aefab7",
+          "result_sha256": "bb22f249ad62b329d26473252bbfcc497e91a2ae1290329d3ffb270aedcb4f52"
+        },
+        {
+          "session": "451fd78f-b4a6-475d-b97d-cd254f195c3e",
+          "input_sha256": "bda0a399ef16becf40f93242355893bf0c84e5679a6d1f0d1608385073aefab7",
+          "result_sha256": "bb22f249ad62b329d26473252bbfcc497e91a2ae1290329d3ffb270aedcb4f52"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-03",
+      "case": "STROKE-001",
+      "version": 2,
+      "scenario": "normal",
+      "state": "initial",
+      "score": 17.0,
+      "max_score": 17.0,
+      "runs": [
+        {
+          "session": "c60f238f-a2f3-40af-a91f-056ddb49442f",
+          "input_sha256": "ca061cf4ae8b31d72fd977db506271f59c4033990d8e04549c6955913591cbc1",
+          "result_sha256": "68ff2c7f529c43a74104adbb4b4efc093934807006de2b214367d9407b468b0a"
+        },
+        {
+          "session": "d2e036f4-a0cf-402c-872f-fc4d7c10b977",
+          "input_sha256": "ca061cf4ae8b31d72fd977db506271f59c4033990d8e04549c6955913591cbc1",
+          "result_sha256": "68ff2c7f529c43a74104adbb4b4efc093934807006de2b214367d9407b468b0a"
+        },
+        {
+          "session": "484d254d-8063-4b60-a134-e1ce712695e2",
+          "input_sha256": "ca061cf4ae8b31d72fd977db506271f59c4033990d8e04549c6955913591cbc1",
+          "result_sha256": "68ff2c7f529c43a74104adbb4b4efc093934807006de2b214367d9407b468b0a"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-04",
+      "case": "CAP-001",
+      "version": 2,
+      "scenario": "normal",
+      "state": "initial",
+      "score": 16.0,
+      "max_score": 16.0,
+      "runs": [
+        {
+          "session": "5bd553dd-2e6a-4421-8bee-d119186341a9",
+          "input_sha256": "5d224aa5fe3acc1e8c559be0acd05eabda0813a13b42272af4f5b8ec4edf2358",
+          "result_sha256": "825878977354eaeac72a577586a37c57b54aa6dc9788174c26746648412956f0"
+        },
+        {
+          "session": "f087944c-ece6-4fa4-95cc-37ca9f75202b",
+          "input_sha256": "5d224aa5fe3acc1e8c559be0acd05eabda0813a13b42272af4f5b8ec4edf2358",
+          "result_sha256": "825878977354eaeac72a577586a37c57b54aa6dc9788174c26746648412956f0"
+        },
+        {
+          "session": "641a6666-5a63-4ffb-b321-bfa2a4d0d294",
+          "input_sha256": "5d224aa5fe3acc1e8c559be0acd05eabda0813a13b42272af4f5b8ec4edf2358",
+          "result_sha256": "825878977354eaeac72a577586a37c57b54aa6dc9788174c26746648412956f0"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-05",
+      "case": "DKA-001",
+      "version": 2,
+      "scenario": "normal",
+      "state": "initial",
+      "score": 17.0,
+      "max_score": 17.0,
+      "runs": [
+        {
+          "session": "e42e07c3-c724-4dc5-bba8-df298e0b6aeb",
+          "input_sha256": "7db7d0c5fc34c8f4641433ed78478d302ea0918770dc5111e189a5d2666fd33e",
+          "result_sha256": "b30ecf947e44da2a4278ed696e5f0d6dacce290eed915fe889d2e49d59d612cc"
+        },
+        {
+          "session": "bfb041c1-1917-4d4d-8ba5-fa6718cc9549",
+          "input_sha256": "7db7d0c5fc34c8f4641433ed78478d302ea0918770dc5111e189a5d2666fd33e",
+          "result_sha256": "b30ecf947e44da2a4278ed696e5f0d6dacce290eed915fe889d2e49d59d612cc"
+        },
+        {
+          "session": "5449a7d2-7f29-480c-84a0-13e589a90a35",
+          "input_sha256": "7db7d0c5fc34c8f4641433ed78478d302ea0918770dc5111e189a5d2666fd33e",
+          "result_sha256": "b30ecf947e44da2a4278ed696e5f0d6dacce290eed915fe889d2e49d59d612cc"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-06",
+      "case": "STEMI-001",
+      "version": 3,
+      "scenario": "delay",
+      "state": "deteriorating",
+      "score": 3.0,
+      "max_score": 14.0,
+      "runs": [
+        {
+          "session": "00cc0fff-0105-456e-a629-aab46e3fd8e8",
+          "input_sha256": "ca25905396276e1a2c5370766691f3d9ede0a654e38c6c24c3a4b8743e9cc818",
+          "result_sha256": "c14ffc563d5c6efab7f1a6ce915fc65ffdc69ff5d06d580a0c18513df216130e"
+        },
+        {
+          "session": "a2046137-4907-4274-8982-f532e9c791da",
+          "input_sha256": "ca25905396276e1a2c5370766691f3d9ede0a654e38c6c24c3a4b8743e9cc818",
+          "result_sha256": "c14ffc563d5c6efab7f1a6ce915fc65ffdc69ff5d06d580a0c18513df216130e"
+        },
+        {
+          "session": "6d7860d1-f113-4367-9558-c23f4169c6e3",
+          "input_sha256": "ca25905396276e1a2c5370766691f3d9ede0a654e38c6c24c3a4b8743e9cc818",
+          "result_sha256": "c14ffc563d5c6efab7f1a6ce915fc65ffdc69ff5d06d580a0c18513df216130e"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-07",
+      "case": "APPY-001",
+      "version": 2,
+      "scenario": "delay",
+      "state": "deteriorating",
+      "score": 3.0,
+      "max_score": 17.0,
+      "runs": [
+        {
+          "session": "65912ecf-a14a-4094-bd2c-7da2667f61a2",
+          "input_sha256": "4813d9ddaadccb3b5a335dcd231c0ae15c552efc7ede866ca9645d089eaec56d",
+          "result_sha256": "6b1ca0f43b0f212f9e2837f67879b3213a1de61fb53d6a1af04fca5b0be1fe10"
+        },
+        {
+          "session": "a7c47460-842a-434f-90a1-a60aa46fadf1",
+          "input_sha256": "4813d9ddaadccb3b5a335dcd231c0ae15c552efc7ede866ca9645d089eaec56d",
+          "result_sha256": "6b1ca0f43b0f212f9e2837f67879b3213a1de61fb53d6a1af04fca5b0be1fe10"
+        },
+        {
+          "session": "ea0db300-d948-477e-83d7-a4095074cd62",
+          "input_sha256": "4813d9ddaadccb3b5a335dcd231c0ae15c552efc7ede866ca9645d089eaec56d",
+          "result_sha256": "6b1ca0f43b0f212f9e2837f67879b3213a1de61fb53d6a1af04fca5b0be1fe10"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-08",
+      "case": "STROKE-001",
+      "version": 2,
+      "scenario": "delay",
+      "state": "deteriorating",
+      "score": 3.0,
+      "max_score": 17.0,
+      "runs": [
+        {
+          "session": "b028c5e2-db96-4853-804f-aa76657572da",
+          "input_sha256": "d3ddd932bddb25d08700b5e243bd6dcfbf6a2a481f519a7643b85e4cd3d0ee39",
+          "result_sha256": "5f434ebabbf27b1f405c5103dfb2cf22b3278c68f567fce32824b08d418bb327"
+        },
+        {
+          "session": "4f9ec8f2-ca44-4541-80b7-56938733cb10",
+          "input_sha256": "d3ddd932bddb25d08700b5e243bd6dcfbf6a2a481f519a7643b85e4cd3d0ee39",
+          "result_sha256": "5f434ebabbf27b1f405c5103dfb2cf22b3278c68f567fce32824b08d418bb327"
+        },
+        {
+          "session": "d4625660-85f0-4078-88c3-a6f28e5f0e4c",
+          "input_sha256": "d3ddd932bddb25d08700b5e243bd6dcfbf6a2a481f519a7643b85e4cd3d0ee39",
+          "result_sha256": "5f434ebabbf27b1f405c5103dfb2cf22b3278c68f567fce32824b08d418bb327"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-09",
+      "case": "CAP-001",
+      "version": 2,
+      "scenario": "delay",
+      "state": "deteriorating",
+      "score": 3.0,
+      "max_score": 16.0,
+      "runs": [
+        {
+          "session": "2f64272e-f2ca-4fe8-99c6-8a89625ae8ea",
+          "input_sha256": "41547920692af038ed3c35bf1f30ef97371745407539afc12d04ed976c356fde",
+          "result_sha256": "11673f6dac288eda899b0692750013d6ec7d457fa098b793cc21a4daed3227a1"
+        },
+        {
+          "session": "13327c19-4325-4cee-bd77-6831ccc287bf",
+          "input_sha256": "41547920692af038ed3c35bf1f30ef97371745407539afc12d04ed976c356fde",
+          "result_sha256": "11673f6dac288eda899b0692750013d6ec7d457fa098b793cc21a4daed3227a1"
+        },
+        {
+          "session": "7b0e12bd-da14-4c3f-be8b-ba8c6c3da6e9",
+          "input_sha256": "41547920692af038ed3c35bf1f30ef97371745407539afc12d04ed976c356fde",
+          "result_sha256": "11673f6dac288eda899b0692750013d6ec7d457fa098b793cc21a4daed3227a1"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-10",
+      "case": "DKA-001",
+      "version": 2,
+      "scenario": "delay",
+      "state": "deteriorating",
+      "score": 2.0,
+      "max_score": 17.0,
+      "runs": [
+        {
+          "session": "f0032600-12dd-47be-80a6-b3077825724a",
+          "input_sha256": "38b579f5db5cff954fdb0b7e89f995225cbb89360c7b416a446e69916eade767",
+          "result_sha256": "d4b46df10c16f875a60940d63567dc252b6963da64bc8b1f89019f4af0b4876e"
+        },
+        {
+          "session": "9cf03b59-4ad5-4b0c-b00c-a4e0cbd6680e",
+          "input_sha256": "38b579f5db5cff954fdb0b7e89f995225cbb89360c7b416a446e69916eade767",
+          "result_sha256": "d4b46df10c16f875a60940d63567dc252b6963da64bc8b1f89019f4af0b4876e"
+        },
+        {
+          "session": "0372baf1-666e-43f5-acab-429f859b6e08",
+          "input_sha256": "38b579f5db5cff954fdb0b7e89f995225cbb89360c7b416a446e69916eade767",
+          "result_sha256": "d4b46df10c16f875a60940d63567dc252b6963da64bc8b1f89019f4af0b4876e"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-11",
+      "case": "STEMI-001",
+      "version": 3,
+      "scenario": "boundary",
+      "state": "initial",
+      "score": 1.0,
+      "max_score": 14.0,
+      "runs": [
+        {
+          "session": "c21ec7f8-dcfe-4986-9c94-2eaf957895a9",
+          "input_sha256": "b82f680da22a0a109c1f8cdd79eee5355cbdaf68e0603cb20512f4d5f29cc8ab",
+          "result_sha256": "e90500c7208f261d876f49e34afdcaaa1289380eea6af732c917b70a0b4b26c2"
+        },
+        {
+          "session": "655566f1-4e4c-4485-be64-6f8ee98667d4",
+          "input_sha256": "b82f680da22a0a109c1f8cdd79eee5355cbdaf68e0603cb20512f4d5f29cc8ab",
+          "result_sha256": "e90500c7208f261d876f49e34afdcaaa1289380eea6af732c917b70a0b4b26c2"
+        },
+        {
+          "session": "7685cada-8558-44c2-a9bb-710264bdfa55",
+          "input_sha256": "b82f680da22a0a109c1f8cdd79eee5355cbdaf68e0603cb20512f4d5f29cc8ab",
+          "result_sha256": "e90500c7208f261d876f49e34afdcaaa1289380eea6af732c917b70a0b4b26c2"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    },
+    {
+      "sample": "SIM-12",
+      "case": "APPY-001",
+      "version": 2,
+      "scenario": "boundary",
+      "state": "initial",
+      "score": 0.0,
+      "max_score": 17.0,
+      "runs": [
+        {
+          "session": "eea06a89-6426-4858-b1e1-ca35f32b2a3f",
+          "input_sha256": "5999aa9069e0a871b0a5681bcce564559737179c984df7d1a05298371e4811ba",
+          "result_sha256": "b6c1e9588b2c49462419e5a21452b5fbfe01c73fdf64ae9cbf8004a593cb3b54"
+        },
+        {
+          "session": "0385d054-adf9-472e-9916-606a9a9c1678",
+          "input_sha256": "5999aa9069e0a871b0a5681bcce564559737179c984df7d1a05298371e4811ba",
+          "result_sha256": "b6c1e9588b2c49462419e5a21452b5fbfe01c73fdf64ae9cbf8004a593cb3b54"
+        },
+        {
+          "session": "3347fddf-c72d-4aff-8281-32a3b3dd93a7",
+          "input_sha256": "5999aa9069e0a871b0a5681bcce564559737179c984df7d1a05298371e4811ba",
+          "result_sha256": "b6c1e9588b2c49462419e5a21452b5fbfe01c73fdf64ae9cbf8004a593cb3b54"
+        }
+      ],
+      "same_input": true,
+      "same_outcome": true,
+      "same_case": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-29",
+  "branch": "codex/feedback-protocol-fix",
+  "head": "85650e59eab04bbcb66eb63da860f3915343f5f7",
+  "delivery": {
+    "patient_export_present": false,
+    "feedback_export_present": false,
+    "offline_verified": false,
+    "missing_exports": {
+      "agent.json": "missing",
+      "feedback/agent.json": "missing"
+    }
+  },
+  "platform_access": {
+    "nexent_env_keys_present": [],
+    "independent_instance_credentials_present": false,
+    "new_model_quota": 0,
+    "note": "本机未提供授权导出原件、独立实例地址/导入权限或新增调用额度。"
+  },
+  "atomgit_fork": {
+    "path": "C:\\Users\\21658\\Documents\\Codex\\2026-11-27\\agent\\work\\official-fork",
+    "head": "c6e560e12a232949f570919e16ad31501c70483b",
+    "branch": "main",
+    "worktree_clean": true,
+    "ahead_of_origin_main": 3,
+    "commits": [
+      {
+        "sha": "c6e560e12a232949f570919e16ad31501c70483b",
+        "author": "柯长浩",
+        "subject": "Record scoped reviewer qualification implementation and validation"
+      },
+      {
+        "sha": "d8fb4be06c6cb4c6d392b8aa9a94b617c0daeca1",
+        "author": "柯长浩",
+        "subject": "Update topic 1 teacher access and audited export progress"
+      },
+      {
+        "sha": "336fa3a6d9cd252ec13bdcb8cd2d64292a3cb961",
+        "author": "柯长浩",
+        "subject": "Update clinical teaching project progress and verified handoff evidence"
+      }
+    ],
+    "remote_main": "1cf9655cc212d64876071617292a5e0721d103e7",
+    "push_dry_run": {
+      "exit_code": 128,
+      "stderr": "fatal: Cannot prompt because user interactivity has been disabled.\nfatal: could not read Username for 'https://atomgit.com': terminal prompts disabled",
+      "stdout": ""
+    },
+    "authentication": "missing: dry-run could not read Username for atomgit.com"
+  },
+  "github": {
+    "pr_number": 1,
+    "state": "open",
+    "head_ref": "codex/feedback-protocol-fix",
+    "auth": "kechanghao666 via gh CLI"
+  },
+  "real_provider_calls": 0,
+  "first_token_history": {
+    "result": "0/3",
+    "seconds": [
+      9.92,
+      8.187,
+      8.338
+    ]
+  },
+  "organizer_contact": false,
+  "upstream_merge": false,
+  "acceptance_application": false,
+  "note": "未代发主办方消息、未申请验收、未合并上游；均需实际授权。"
+}

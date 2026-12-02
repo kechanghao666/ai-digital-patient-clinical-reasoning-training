@@ -1,0 +1,402 @@
+{
+  "base": "http://127.0.0.1:42743",
+  "session": {
+    "public_id": "CASE-003",
+    "case_id": "STROKE-001",
+    "version": 2,
+    "session_id": "09160a35-4b30-440a-8f74-995c81d26a7e",
+    "questions": [
+      "起病是什么时候，当时在做什么，您记得清楚吗",
+      "右手、右腿和嘴角分别有什么症状",
+      "有没有吃抗凝药，最近有没有手术或外伤，有没有出血",
+      "有房颤吗，平时有没有规律吃药",
+      "有高血压吗",
+      "头痛呕吐吗"
+    ],
+    "exam_orders": [
+      {
+        "exam_id": "cat_002",
+        "name": "快速血糖"
+      },
+      {
+        "exam_id": "cat_018",
+        "name": "心电图"
+      },
+      {
+        "exam_id": "cat_027",
+        "name": "头颅CT平扫"
+      }
+    ],
+    "seal_seq": 14,
+    "score": {
+      "status": "complete",
+      "total_score": 14,
+      "max_score": 17,
+      "items": [
+        {
+          "item_id": "f_onset_time",
+          "stage": "病史采集",
+          "score": 2,
+          "max_score": 2,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "f_symptom_detail",
+          "stage": "病史采集",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "f_anticoag",
+          "stage": "病史采集",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "f_hx_af",
+          "stage": "病史采集",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "ex_ct_head",
+          "stage": "检查选择",
+          "score": 2,
+          "max_score": 2,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "intracerebral_hemorrhage",
+          "stage": "鉴别诊断",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合病例规则的支持/反对证据"
+        },
+        {
+          "item_id": "hypoglycemia",
+          "stage": "鉴别诊断",
+          "score": 0,
+          "max_score": 1,
+          "reason": "未提交该鉴别诊断候选"
+        },
+        {
+          "item_id": "acute_ischemic_stroke",
+          "stage": "诊断",
+          "score": 2,
+          "max_score": 2,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "stroke_pathway",
+          "stage": "治疗",
+          "score": 0,
+          "max_score": 2,
+          "reason": "未找到满足时点和证据类型的事件"
+        },
+        {
+          "item_id": "supportive_care",
+          "stage": "治疗",
+          "score": 1,
+          "max_score": 1,
+          "reason": "已找到符合条件的事件证据"
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1,
+          "max_score": 1,
+          "reason": "未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 460 元）"
+        }
+      ]
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "feedback_items": [
+      {
+        "stage": "病史采集",
+        "comment": "本环节得分 5/5。 已完成：询问起病的具体时间（已找到符合条件的事件证据） 已完成：询问具体症状表现（已找到符合条件的事件证据） 已完成：询问抗凝药、出血和手术外伤史（已找到符合条件的事件证据） 已完成：询问房颤等心脏病史（已找到符合条件的事件证据）",
+        "improvement": "保持当前做法，并在回放中复核时间点。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      },
+      {
+        "stage": "检查选择",
+        "comment": "本环节得分 5/5。 已完成：开立头颅CT平扫（已找到符合条件的事件证据） 已完成：开立快速血糖以排除低血糖（已找到符合条件的事件证据） 已完成：开立心电图评估心律（已找到符合条件的事件证据） 已完成：检查选择（未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 460 元））",
+        "improvement": "保持当前做法，并在回放中复核时间点。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      },
+      {
+        "stage": "鉴别诊断",
+        "comment": "本环节得分 1/2。 已完成：提供脑出血的支持与反对证据（已找到符合病例规则的支持/反对证据） 未完成：提供低血糖的反对证据（未提交该鉴别诊断候选）",
+        "improvement": "建议把「提供低血糖的反对证据」所指的候选纳入鉴别，并写明支持与反对证据。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      },
+      {
+        "stage": "诊断",
+        "comment": "本环节得分 2/2。 已完成：诊断结论（已找到符合条件的事件证据）",
+        "improvement": "保持当前做法，并在回放中复核时间点。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      },
+      {
+        "stage": "治疗",
+        "comment": "本环节得分 1/3。 未完成：确认启动卒中绿色通道并评估再灌注（未找到满足时点和证据类型的事件） 已完成：确认监护与支持治疗（已找到符合条件的事件证据）",
+        "improvement": "排除出血后应尽快确认启动卒中绿色通道；仅计划不计入执行。",
+        "basis_ids": [
+          "kb_feedback_principles"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "action": "ask",
+        "intent": "起病是什么时候，当时在做什么，您记得清楚吗",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "ask",
+        "intent": "右手、右腿和嘴角分别有什么症状",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "ask",
+        "intent": "有没有吃抗凝药，最近有没有手术或外伤，有没有出血",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 4,
+        "action": "ask",
+        "intent": "有房颤吗，平时有没有规律吃药",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "ask",
+        "intent": "有高血压吗",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 6,
+        "action": "ask",
+        "intent": "头痛呕吐吗",
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 7,
+        "action": "order_exam",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 8,
+        "action": "order_exam",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 9,
+        "action": "order_exam",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 10,
+        "action": "wait",
+        "intent": null,
+        "exam_results": [
+          {
+            "name": "头颅CT平扫",
+            "result": "未见出血"
+          },
+          {
+            "name": "快速血糖",
+            "result": "正常范围"
+          },
+          {
+            "name": "心电图",
+            "result": "心房颤动"
+          }
+        ],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 11,
+        "action": "update_notes",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 12,
+        "action": "submit_differential",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 13,
+        "action": "submit_diagnosis",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": "急性缺血性卒中",
+        "treatment": null,
+        "clinical_updates": []
+      },
+      {
+        "seq": 14,
+        "action": "execute_treatment",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": {
+          "treatment_id": "supportive_care",
+          "parameters": {},
+          "confirm_execution": true
+        },
+        "clinical_updates": []
+      },
+      {
+        "seq": 15,
+        "action": "seal",
+        "intent": null,
+        "exam_results": [],
+        "diagnosis": null,
+        "treatment": null,
+        "clinical_updates": []
+      }
+    ]
+  },
+  "steps": [
+    {
+      "name": "登录页与合规提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师建班并导入学生，获得一次性初始密码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "布置训练任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首次登录强制改密后进入我的任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "问诊 6 轮全部得到回答",
+      "ok": true,
+      "detail": "兜底 0"
+    },
+    {
+      "name": "检查从全院目录选择，不预先给出答案",
+      "ok": true,
+      "detail": "目录 46 项"
+    },
+    {
+      "name": "本病例的检查均已回报",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "病历、鉴别与诊断提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同次封存训练的评分与五环节反馈可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "班级完成情况显示学生成绩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "从学情进入评分复核并自动载入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "病例管理可打开病例",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无前端脚本错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console_errors": []
+}

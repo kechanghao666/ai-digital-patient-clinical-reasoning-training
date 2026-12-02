@@ -1,0 +1,27 @@
+{
+  "mode": "simulator",
+  "auth": "local",
+  "public_case": "CASE-005",
+  "real_model_calls": 0,
+  "isolated_data": true,
+  "temporary_data_removed": true,
+  "code_sha": "85650e59eab04bbcb66eb63da860f3915343f5f7",
+  "dirty_worktree": false,
+  "source_sha256": {
+    "web/e2e/demo.py": "63934d7f4880f8079504e691ecfddbf2d2c66df4a00c578c09bb81729d1d4e7c",
+    "web/e2e/smoke.mjs": "a17d106f5c3e80671bbaf3b0eeb0fab9b5baabd79a32f9444a525e861d4f04de",
+    "web/e2e/o10a_stack.py": "09f573438ba61baaf4640db8e5c651d4d8fabce59abe1037b1134b7c707c8de5",
+    "web/dist/index.html": "c8bd58f34af9ec551e8a9594d6caac26bcd844377ab386fbc4da614d607c1cc8",
+    "web/dist/assets/main.js": "7c1f263aef6fe8df8797c0c90ae1b6cd5afee7710d7a3e14b501cc0f0559dee3"
+  },
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.18",
+    "node": "v24.18.0",
+    "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "output": "E:\\AI数字病人临床思维训练\\local-only\\rehearsal-ca27159\\local-only\\final-verify-browser-85650e5"
+  },
+  "browser_exit_code": 0,
+  "checks_passed": 13,
+  "checks_total": 13
+}

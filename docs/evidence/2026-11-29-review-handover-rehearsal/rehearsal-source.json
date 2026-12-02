@@ -1,0 +1,62 @@
+{
+  "synthetic": true,
+  "case": "APPY-001 v2",
+  "qa_source": {
+    "file": "docs/evidence/comprehensive-review-20261127/SIM-02-trace.json",
+    "session_id": "301e38dd-fadc-465e-89f4-3572d6e797ce",
+    "request_ids": [
+      "r1",
+      "r2"
+    ],
+    "questions": [
+      "哪里痛，有没有转移",
+      "什么时候开始的，有没有受伤或明显诱因"
+    ],
+    "answers": [
+      "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "大约24小时前开始的，没有受伤，没有明显诱因。"
+    ]
+  },
+  "student_source": {
+    "session_id": "301e38dd-fadc-465e-89f4-3572d6e797ce",
+    "seal_seq": 14,
+    "stage_scores": {
+      "病史采集": [
+        5.0,
+        5.0
+      ],
+      "检查选择": [
+        5.0,
+        5.0
+      ],
+      "鉴别诊断": [
+        2.0,
+        2.0
+      ],
+      "诊断": [
+        2.0,
+        2.0
+      ],
+      "治疗": [
+        3.0,
+        3.0
+      ]
+    }
+  },
+  "error_source": {
+    "file": "docs/evidence/2026-11-29-error-decision-audit/audit.json",
+    "session_id": "21e12522-0f5d-44fb-91c3-43440d4f5fce",
+    "trigger_event": {
+      "seq": 3,
+      "action": "wait",
+      "sim_time": 135,
+      "clinical_state": "deteriorating",
+      "clinical_updates": [
+        "患者腹痛突然加重并蔓延到全腹，体温升到39℃，腹肌紧张，需要立即重新评估。"
+      ],
+      "intent": null
+    },
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 135 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认请普外科会诊并准备手术（未找到满足时点和证据类型的事件） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）"
+  },
+  "baseline_commit": "5c49b759c273d1329116e1b7ee7e1589ce93a937"
+}

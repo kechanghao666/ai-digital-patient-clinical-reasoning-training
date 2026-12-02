@@ -1,0 +1,12 @@
+[
+  {
+    "request_id": "2a552446-2574-4837-94a8-3717f4d52bf8",
+    "semantic": "submit_fact_selection_before_commit",
+    "at": 1796139808.9524522
+  },
+  {
+    "request_id": "2a552446-2574-4837-94a8-3717f4d52bf8",
+    "semantic": "submit_fact_selection_committed",
+    "at": 1796139808.9570668
+  }
+]

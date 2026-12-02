@@ -1,0 +1,4713 @@
+{
+  "sample_id": "SIM-10",
+  "kind": "engineering_only",
+  "public_id": "CASE-005",
+  "scenario": "delay",
+  "code_sha": "7070a2a52bdbc003280fd644f4b1d4423b6a5058",
+  "platform": "FastAPI TestClient / Nexent simulator",
+  "model": "deterministic local simulator; no LLM",
+  "python": "3.11.18",
+  "created_at": "2026-12-01T18:18:45.456340+00:00",
+  "requests": [
+    {
+      "method": "POST",
+      "url": "/api/sessions?case_id=CASE-005",
+      "input": null,
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 20.724,
+      "output": {
+        "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+        "case": {
+          "public_id": "CASE-005",
+          "version": 2,
+          "title": "口渴多尿并呕吐的年轻女性模拟患者",
+          "specialty": "内分泌科/急诊",
+          "chief_complaint": "口渴多尿、恶心呕吐2天",
+          "review_status": "draft",
+          "patient": {
+            "age": 22,
+            "sex": "女"
+          }
+        },
+        "options": {
+          "exams": [
+            {
+              "exam_id": "cat_001",
+              "name": "血氧饱和度",
+              "category": "床旁与基础检验",
+              "cost": 5,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_002",
+              "name": "快速血糖",
+              "category": "床旁与基础检验",
+              "cost": 10,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_003",
+              "name": "血常规",
+              "category": "床旁与基础检验",
+              "cost": 25,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_004",
+              "name": "尿常规",
+              "category": "床旁与基础检验",
+              "cost": 15,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_005",
+              "name": "粪便常规加潜血",
+              "category": "床旁与基础检验",
+              "cost": 20,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_006",
+              "name": "凝血功能",
+              "category": "床旁与基础检验",
+              "cost": 80,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_007",
+              "name": "血型与交叉配血",
+              "category": "床旁与基础检验",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_008",
+              "name": "C反应蛋白",
+              "category": "床旁与基础检验",
+              "cost": 40,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_009",
+              "name": "血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 10,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_010",
+              "name": "电解质",
+              "category": "生化与代谢",
+              "cost": 45,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_011",
+              "name": "肝功能",
+              "category": "生化与代谢",
+              "cost": 90,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_012",
+              "name": "肾功能",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_013",
+              "name": "血脂",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_014",
+              "name": "淀粉酶与脂肪酶",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_015",
+              "name": "血酮体或尿酮体",
+              "category": "生化与代谢",
+              "cost": 30,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_016",
+              "name": "糖化血红蛋白",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_017",
+              "name": "血乳酸",
+              "category": "生化与代谢",
+              "cost": 40,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_018",
+              "name": "心电图",
+              "category": "心血管",
+              "cost": 30,
+              "minutes": 5,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_019",
+              "name": "肌钙蛋白",
+              "category": "心血管",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_020",
+              "name": "BNP",
+              "category": "心血管",
+              "cost": 110,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_021",
+              "name": "D-二聚体",
+              "category": "心血管",
+              "cost": 100,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_022",
+              "name": "心脏超声",
+              "category": "心血管",
+              "cost": 280,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_023",
+              "name": "动态心电图",
+              "category": "心血管",
+              "cost": 220,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_024",
+              "name": "冠脉造影",
+              "category": "心血管",
+              "cost": 6500,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_025",
+              "name": "胸部X线",
+              "category": "影像",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_026",
+              "name": "胸部CT",
+              "category": "影像",
+              "cost": 480,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_027",
+              "name": "头颅CT平扫",
+              "category": "影像",
+              "cost": 420,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_028",
+              "name": "头颅MRI",
+              "category": "影像",
+              "cost": 1100,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_029",
+              "name": "腹部超声",
+              "category": "影像",
+              "cost": 160,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_030",
+              "name": "腹部CT",
+              "category": "影像",
+              "cost": 620,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_031",
+              "name": "CT肺动脉造影",
+              "category": "影像",
+              "cost": 1300,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_032",
+              "name": "主动脉CT血管成像",
+              "category": "影像",
+              "cost": 1400,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_033",
+              "name": "肺功能",
+              "category": "功能与内镜",
+              "cost": 180,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_034",
+              "name": "胃镜",
+              "category": "功能与内镜",
+              "cost": 380,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_035",
+              "name": "肠镜",
+              "category": "功能与内镜",
+              "cost": 520,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_036",
+              "name": "脑电图",
+              "category": "功能与内镜",
+              "cost": 260,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_037",
+              "name": "痰培养",
+              "category": "微生物与免疫",
+              "cost": 90,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_038",
+              "name": "血培养",
+              "category": "微生物与免疫",
+              "cost": 130,
+              "minutes": 2880,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_039",
+              "name": "尿培养",
+              "category": "微生物与免疫",
+              "cost": 80,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_040",
+              "name": "降钙素原",
+              "category": "微生物与免疫",
+              "cost": 160,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_041",
+              "name": "流感与新冠抗原",
+              "category": "微生物与免疫",
+              "cost": 60,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_042",
+              "name": "抗核抗体",
+              "category": "微生物与免疫",
+              "cost": 120,
+              "minutes": 240,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_043",
+              "name": "甲状腺功能",
+              "category": "其他",
+              "cost": 150,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_044",
+              "name": "妊娠试验",
+              "category": "其他",
+              "cost": 20,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_045",
+              "name": "腰椎穿刺脑脊液检查",
+              "category": "其他",
+              "cost": 450,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_046",
+              "name": "肿瘤标志物",
+              "category": "其他",
+              "cost": 300,
+              "minutes": 240,
+              "baseline": false
+            }
+          ],
+          "treatments": [
+            {
+              "treatment_id": "fluids_insulin",
+              "name": "补液并启动胰岛素治疗"
+            },
+            {
+              "treatment_id": "monitoring",
+              "name": "转入监护并监测电解质与血糖"
+            }
+          ],
+          "differentials": [
+            {
+              "candidate_id": "gastroenteritis",
+              "label": "急性胃肠炎"
+            },
+            {
+              "candidate_id": "hyperosmolar_state",
+              "label": "高渗高血糖状态"
+            },
+            {
+              "candidate_id": "acute_pancreatitis",
+              "label": "急性胰腺炎"
+            },
+            {
+              "candidate_id": "sepsis",
+              "label": "脓毒症"
+            }
+          ]
+        },
+        "state": {
+          "exam_cost_total": 0,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "history_taking",
+          "clinical_state": "initial",
+          "sim_time_minutes": 0,
+          "case_notes": "",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 0,
+          "clinical_updates": [],
+          "orders": [],
+          "events": [],
+          "sealed": false,
+          "seal_seq": null,
+          "seal_sim_time": null,
+          "state_version": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc/action",
+      "input": {
+        "request_id": "r1",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_abg"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 13.673,
+      "output": {
+        "response": {
+          "state": "pending"
+        },
+        "event": {
+          "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+          "request_id": "r1",
+          "seq": 1,
+          "action": "order_exam",
+          "intent": null,
+          "result": {
+            "state": "pending"
+          },
+          "sim_time": 0,
+          "state_after": {
+            "workflow": "exam_ordering",
+            "clinical_state": "initial",
+            "sim_time_minutes": 0
+          }
+        },
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "exam_ordering",
+          "clinical_state": "initial",
+          "sim_time_minutes": 0,
+          "case_notes": "",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 0,
+          "clinical_updates": [],
+          "orders": [
+            {
+              "state": "pending",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": null,
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            }
+          ],
+          "sealed": false,
+          "seal_seq": null,
+          "seal_sim_time": null,
+          "state_version": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc/action",
+      "input": {
+        "request_id": "r2",
+        "action": "wait",
+        "payload": {
+          "minutes": 20
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 13.38,
+      "output": {
+        "response": {
+          "advanced_minutes": 20,
+          "clinical_state": "initial",
+          "clinical_updates": [],
+          "exam_results": [
+            {
+              "name": "动脉血气分析",
+              "result": "代谢性酸中毒"
+            }
+          ],
+          "ready_exam_names": [
+            "动脉血气分析"
+          ]
+        },
+        "event": {
+          "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+          "request_id": "r2",
+          "seq": 2,
+          "action": "wait",
+          "intent": null,
+          "result": {
+            "advanced_minutes": 20,
+            "clinical_state": "initial",
+            "clinical_updates": [],
+            "exam_results": [
+              {
+                "name": "动脉血气分析",
+                "result": "代谢性酸中毒"
+              }
+            ]
+          },
+          "sim_time": 20,
+          "state_after": {
+            "workflow": "exam_ordering",
+            "clinical_state": "initial",
+            "sim_time_minutes": 20
+          }
+        },
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "exam_ordering",
+          "clinical_state": "initial",
+          "sim_time_minutes": 20,
+          "case_notes": "",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 0,
+          "clinical_updates": [],
+          "orders": [
+            {
+              "state": "ready",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": "代谢性酸中毒",
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            },
+            {
+              "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+              "request_id": "r2",
+              "seq": 2,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "exam_results": [
+                  {
+                    "name": "动脉血气分析",
+                    "result": "代谢性酸中毒"
+                  }
+                ]
+              },
+              "sim_time": 20,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 20
+              }
+            }
+          ],
+          "sealed": false,
+          "seal_seq": null,
+          "seal_sim_time": null,
+          "state_version": 2
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+      "input": null,
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 7.347,
+      "output": {
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "exam_ordering",
+          "clinical_state": "initial",
+          "sim_time_minutes": 20,
+          "case_notes": "",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 0,
+          "clinical_updates": [],
+          "orders": [
+            {
+              "state": "ready",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": "代谢性酸中毒",
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            },
+            {
+              "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+              "request_id": "r2",
+              "seq": 2,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "exam_results": [
+                  {
+                    "name": "动脉血气分析",
+                    "result": "代谢性酸中毒"
+                  }
+                ]
+              },
+              "sim_time": 20,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 20
+              }
+            }
+          ],
+          "sealed": false,
+          "seal_seq": null,
+          "seal_sim_time": null,
+          "state_version": 2
+        },
+        "case": {
+          "public_id": "CASE-005",
+          "version": 2,
+          "title": "口渴多尿并呕吐的年轻女性模拟患者",
+          "specialty": "内分泌科/急诊",
+          "chief_complaint": "口渴多尿、恶心呕吐2天",
+          "review_status": "draft",
+          "patient": {
+            "age": 22,
+            "sex": "女"
+          }
+        },
+        "options": {
+          "exams": [
+            {
+              "exam_id": "cat_001",
+              "name": "血氧饱和度",
+              "category": "床旁与基础检验",
+              "cost": 5,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_002",
+              "name": "快速血糖",
+              "category": "床旁与基础检验",
+              "cost": 10,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_003",
+              "name": "血常规",
+              "category": "床旁与基础检验",
+              "cost": 25,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_004",
+              "name": "尿常规",
+              "category": "床旁与基础检验",
+              "cost": 15,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_005",
+              "name": "粪便常规加潜血",
+              "category": "床旁与基础检验",
+              "cost": 20,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_006",
+              "name": "凝血功能",
+              "category": "床旁与基础检验",
+              "cost": 80,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_007",
+              "name": "血型与交叉配血",
+              "category": "床旁与基础检验",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_008",
+              "name": "C反应蛋白",
+              "category": "床旁与基础检验",
+              "cost": 40,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_009",
+              "name": "血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 10,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_010",
+              "name": "电解质",
+              "category": "生化与代谢",
+              "cost": 45,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_011",
+              "name": "肝功能",
+              "category": "生化与代谢",
+              "cost": 90,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_012",
+              "name": "肾功能",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_013",
+              "name": "血脂",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_014",
+              "name": "淀粉酶与脂肪酶",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_015",
+              "name": "血酮体或尿酮体",
+              "category": "生化与代谢",
+              "cost": 30,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_016",
+              "name": "糖化血红蛋白",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_017",
+              "name": "血乳酸",
+              "category": "生化与代谢",
+              "cost": 40,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_018",
+              "name": "心电图",
+              "category": "心血管",
+              "cost": 30,
+              "minutes": 5,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_019",
+              "name": "肌钙蛋白",
+              "category": "心血管",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_020",
+              "name": "BNP",
+              "category": "心血管",
+              "cost": 110,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_021",
+              "name": "D-二聚体",
+              "category": "心血管",
+              "cost": 100,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_022",
+              "name": "心脏超声",
+              "category": "心血管",
+              "cost": 280,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_023",
+              "name": "动态心电图",
+              "category": "心血管",
+              "cost": 220,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_024",
+              "name": "冠脉造影",
+              "category": "心血管",
+              "cost": 6500,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_025",
+              "name": "胸部X线",
+              "category": "影像",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_026",
+              "name": "胸部CT",
+              "category": "影像",
+              "cost": 480,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_027",
+              "name": "头颅CT平扫",
+              "category": "影像",
+              "cost": 420,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_028",
+              "name": "头颅MRI",
+              "category": "影像",
+              "cost": 1100,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_029",
+              "name": "腹部超声",
+              "category": "影像",
+              "cost": 160,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_030",
+              "name": "腹部CT",
+              "category": "影像",
+              "cost": 620,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_031",
+              "name": "CT肺动脉造影",
+              "category": "影像",
+              "cost": 1300,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_032",
+              "name": "主动脉CT血管成像",
+              "category": "影像",
+              "cost": 1400,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_033",
+              "name": "肺功能",
+              "category": "功能与内镜",
+              "cost": 180,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_034",
+              "name": "胃镜",
+              "category": "功能与内镜",
+              "cost": 380,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_035",
+              "name": "肠镜",
+              "category": "功能与内镜",
+              "cost": 520,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_036",
+              "name": "脑电图",
+              "category": "功能与内镜",
+              "cost": 260,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_037",
+              "name": "痰培养",
+              "category": "微生物与免疫",
+              "cost": 90,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_038",
+              "name": "血培养",
+              "category": "微生物与免疫",
+              "cost": 130,
+              "minutes": 2880,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_039",
+              "name": "尿培养",
+              "category": "微生物与免疫",
+              "cost": 80,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_040",
+              "name": "降钙素原",
+              "category": "微生物与免疫",
+              "cost": 160,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_041",
+              "name": "流感与新冠抗原",
+              "category": "微生物与免疫",
+              "cost": 60,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_042",
+              "name": "抗核抗体",
+              "category": "微生物与免疫",
+              "cost": 120,
+              "minutes": 240,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_043",
+              "name": "甲状腺功能",
+              "category": "其他",
+              "cost": 150,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_044",
+              "name": "妊娠试验",
+              "category": "其他",
+              "cost": 20,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_045",
+              "name": "腰椎穿刺脑脊液检查",
+              "category": "其他",
+              "cost": 450,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_046",
+              "name": "肿瘤标志物",
+              "category": "其他",
+              "cost": 300,
+              "minutes": 240,
+              "baseline": false
+            }
+          ],
+          "treatments": [
+            {
+              "treatment_id": "fluids_insulin",
+              "name": "补液并启动胰岛素治疗"
+            },
+            {
+              "treatment_id": "monitoring",
+              "name": "转入监护并监测电解质与血糖"
+            }
+          ],
+          "differentials": [
+            {
+              "candidate_id": "gastroenteritis",
+              "label": "急性胃肠炎"
+            },
+            {
+              "candidate_id": "hyperosmolar_state",
+              "label": "高渗高血糖状态"
+            },
+            {
+              "candidate_id": "acute_pancreatitis",
+              "label": "急性胰腺炎"
+            },
+            {
+              "candidate_id": "sepsis",
+              "label": "脓毒症"
+            }
+          ]
+        },
+        "history_coverage": {
+          "question_count": 0,
+          "covered": 0,
+          "total": 8,
+          "domains": [
+            {
+              "domain": "chief",
+              "label": "主诉",
+              "asked": false,
+              "question_count": 0,
+              "hint": "用开放式问题请患者说出这次来就诊的原因"
+            },
+            {
+              "domain": "hpi",
+              "label": "现病史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "围绕主要症状追问起病、部位、性质、放射和加重缓解"
+            },
+            {
+              "domain": "associated",
+              "label": "伴随症状与系统回顾",
+              "asked": false,
+              "question_count": 0,
+              "hint": "询问伴随症状，并简要回顾其他系统"
+            },
+            {
+              "domain": "past",
+              "label": "既往史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解基础疾病、手术外伤史和既往类似发作"
+            },
+            {
+              "domain": "drugs",
+              "label": "用药与过敏",
+              "asked": false,
+              "question_count": 0,
+              "hint": "核对长期用药、近期用药和药物过敏"
+            },
+            {
+              "domain": "social",
+              "label": "个人史与一般情况",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解年龄职业、吸烟饮酒、接触史，必要时询问月经婚育"
+            },
+            {
+              "domain": "family",
+              "label": "家族史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "询问家族中有无类似或相关疾病"
+            },
+            {
+              "domain": "course",
+              "label": "就诊经过",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解来院前的处理、用药和就诊经过"
+            }
+          ],
+          "hpi_elements": [
+            {
+              "label": "起病时间",
+              "asked": false
+            },
+            {
+              "label": "诱因",
+              "asked": false
+            },
+            {
+              "label": "部位",
+              "asked": false
+            },
+            {
+              "label": "性质与程度",
+              "asked": false
+            },
+            {
+              "label": "放射",
+              "asked": false
+            },
+            {
+              "label": "加重与缓解",
+              "asked": false
+            },
+            {
+              "label": "伴随症状",
+              "asked": false
+            }
+          ],
+          "notice": "依据你提出的问题归类，仅提示常规问诊结构，不代表病例要点或评分。"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc/action",
+      "input": {
+        "request_id": "r3",
+        "action": "wait",
+        "payload": {
+          "minutes": 60
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 10.061,
+      "output": {
+        "response": {
+          "advanced_minutes": 60,
+          "clinical_state": "deteriorating",
+          "clinical_updates": [
+            "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+          ],
+          "exam_results": [],
+          "ready_exam_names": []
+        },
+        "event": {
+          "event_id": "867971ad-888f-4ecf-a38d-e6c7b748f81b",
+          "request_id": "r3",
+          "seq": 3,
+          "action": "wait",
+          "intent": null,
+          "result": {
+            "advanced_minutes": 60,
+            "clinical_state": "deteriorating",
+            "clinical_updates": [
+              "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+            ],
+            "exam_results": []
+          },
+          "sim_time": 80,
+          "state_after": {
+            "workflow": "exam_ordering",
+            "clinical_state": "deteriorating",
+            "sim_time_minutes": 80
+          }
+        },
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "exam_ordering",
+          "clinical_state": "deteriorating",
+          "sim_time_minutes": 80,
+          "case_notes": "",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 1,
+          "clinical_updates": [
+            "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+          ],
+          "orders": [
+            {
+              "state": "ready",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": "代谢性酸中毒",
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            },
+            {
+              "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+              "request_id": "r2",
+              "seq": 2,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "exam_results": [
+                  {
+                    "name": "动脉血气分析",
+                    "result": "代谢性酸中毒"
+                  }
+                ]
+              },
+              "sim_time": 20,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 20
+              }
+            },
+            {
+              "event_id": "867971ad-888f-4ecf-a38d-e6c7b748f81b",
+              "request_id": "r3",
+              "seq": 3,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 60,
+                "clinical_state": "deteriorating",
+                "clinical_updates": [
+                  "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+                ],
+                "exam_results": []
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            }
+          ],
+          "sealed": false,
+          "seal_seq": null,
+          "seal_sim_time": null,
+          "state_version": 3
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+      "input": null,
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 7.634,
+      "output": {
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "exam_ordering",
+          "clinical_state": "deteriorating",
+          "sim_time_minutes": 80,
+          "case_notes": "",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 1,
+          "clinical_updates": [
+            "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+          ],
+          "orders": [
+            {
+              "state": "ready",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": "代谢性酸中毒",
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            },
+            {
+              "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+              "request_id": "r2",
+              "seq": 2,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "exam_results": [
+                  {
+                    "name": "动脉血气分析",
+                    "result": "代谢性酸中毒"
+                  }
+                ]
+              },
+              "sim_time": 20,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 20
+              }
+            },
+            {
+              "event_id": "867971ad-888f-4ecf-a38d-e6c7b748f81b",
+              "request_id": "r3",
+              "seq": 3,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 60,
+                "clinical_state": "deteriorating",
+                "clinical_updates": [
+                  "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+                ],
+                "exam_results": []
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            }
+          ],
+          "sealed": false,
+          "seal_seq": null,
+          "seal_sim_time": null,
+          "state_version": 3
+        },
+        "case": {
+          "public_id": "CASE-005",
+          "version": 2,
+          "title": "口渴多尿并呕吐的年轻女性模拟患者",
+          "specialty": "内分泌科/急诊",
+          "chief_complaint": "口渴多尿、恶心呕吐2天",
+          "review_status": "draft",
+          "patient": {
+            "age": 22,
+            "sex": "女"
+          }
+        },
+        "options": {
+          "exams": [
+            {
+              "exam_id": "cat_001",
+              "name": "血氧饱和度",
+              "category": "床旁与基础检验",
+              "cost": 5,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_002",
+              "name": "快速血糖",
+              "category": "床旁与基础检验",
+              "cost": 10,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_003",
+              "name": "血常规",
+              "category": "床旁与基础检验",
+              "cost": 25,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_004",
+              "name": "尿常规",
+              "category": "床旁与基础检验",
+              "cost": 15,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_005",
+              "name": "粪便常规加潜血",
+              "category": "床旁与基础检验",
+              "cost": 20,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_006",
+              "name": "凝血功能",
+              "category": "床旁与基础检验",
+              "cost": 80,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_007",
+              "name": "血型与交叉配血",
+              "category": "床旁与基础检验",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_008",
+              "name": "C反应蛋白",
+              "category": "床旁与基础检验",
+              "cost": 40,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_009",
+              "name": "血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 10,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_010",
+              "name": "电解质",
+              "category": "生化与代谢",
+              "cost": 45,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_011",
+              "name": "肝功能",
+              "category": "生化与代谢",
+              "cost": 90,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_012",
+              "name": "肾功能",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_013",
+              "name": "血脂",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_014",
+              "name": "淀粉酶与脂肪酶",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_015",
+              "name": "血酮体或尿酮体",
+              "category": "生化与代谢",
+              "cost": 30,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_016",
+              "name": "糖化血红蛋白",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_017",
+              "name": "血乳酸",
+              "category": "生化与代谢",
+              "cost": 40,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_018",
+              "name": "心电图",
+              "category": "心血管",
+              "cost": 30,
+              "minutes": 5,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_019",
+              "name": "肌钙蛋白",
+              "category": "心血管",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_020",
+              "name": "BNP",
+              "category": "心血管",
+              "cost": 110,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_021",
+              "name": "D-二聚体",
+              "category": "心血管",
+              "cost": 100,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_022",
+              "name": "心脏超声",
+              "category": "心血管",
+              "cost": 280,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_023",
+              "name": "动态心电图",
+              "category": "心血管",
+              "cost": 220,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_024",
+              "name": "冠脉造影",
+              "category": "心血管",
+              "cost": 6500,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_025",
+              "name": "胸部X线",
+              "category": "影像",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_026",
+              "name": "胸部CT",
+              "category": "影像",
+              "cost": 480,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_027",
+              "name": "头颅CT平扫",
+              "category": "影像",
+              "cost": 420,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_028",
+              "name": "头颅MRI",
+              "category": "影像",
+              "cost": 1100,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_029",
+              "name": "腹部超声",
+              "category": "影像",
+              "cost": 160,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_030",
+              "name": "腹部CT",
+              "category": "影像",
+              "cost": 620,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_031",
+              "name": "CT肺动脉造影",
+              "category": "影像",
+              "cost": 1300,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_032",
+              "name": "主动脉CT血管成像",
+              "category": "影像",
+              "cost": 1400,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_033",
+              "name": "肺功能",
+              "category": "功能与内镜",
+              "cost": 180,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_034",
+              "name": "胃镜",
+              "category": "功能与内镜",
+              "cost": 380,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_035",
+              "name": "肠镜",
+              "category": "功能与内镜",
+              "cost": 520,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_036",
+              "name": "脑电图",
+              "category": "功能与内镜",
+              "cost": 260,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_037",
+              "name": "痰培养",
+              "category": "微生物与免疫",
+              "cost": 90,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_038",
+              "name": "血培养",
+              "category": "微生物与免疫",
+              "cost": 130,
+              "minutes": 2880,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_039",
+              "name": "尿培养",
+              "category": "微生物与免疫",
+              "cost": 80,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_040",
+              "name": "降钙素原",
+              "category": "微生物与免疫",
+              "cost": 160,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_041",
+              "name": "流感与新冠抗原",
+              "category": "微生物与免疫",
+              "cost": 60,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_042",
+              "name": "抗核抗体",
+              "category": "微生物与免疫",
+              "cost": 120,
+              "minutes": 240,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_043",
+              "name": "甲状腺功能",
+              "category": "其他",
+              "cost": 150,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_044",
+              "name": "妊娠试验",
+              "category": "其他",
+              "cost": 20,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_045",
+              "name": "腰椎穿刺脑脊液检查",
+              "category": "其他",
+              "cost": 450,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_046",
+              "name": "肿瘤标志物",
+              "category": "其他",
+              "cost": 300,
+              "minutes": 240,
+              "baseline": false
+            }
+          ],
+          "treatments": [
+            {
+              "treatment_id": "fluids_insulin",
+              "name": "补液并启动胰岛素治疗"
+            },
+            {
+              "treatment_id": "monitoring",
+              "name": "转入监护并监测电解质与血糖"
+            }
+          ],
+          "differentials": [
+            {
+              "candidate_id": "gastroenteritis",
+              "label": "急性胃肠炎"
+            },
+            {
+              "candidate_id": "hyperosmolar_state",
+              "label": "高渗高血糖状态"
+            },
+            {
+              "candidate_id": "acute_pancreatitis",
+              "label": "急性胰腺炎"
+            },
+            {
+              "candidate_id": "sepsis",
+              "label": "脓毒症"
+            }
+          ]
+        },
+        "history_coverage": {
+          "question_count": 0,
+          "covered": 0,
+          "total": 8,
+          "domains": [
+            {
+              "domain": "chief",
+              "label": "主诉",
+              "asked": false,
+              "question_count": 0,
+              "hint": "用开放式问题请患者说出这次来就诊的原因"
+            },
+            {
+              "domain": "hpi",
+              "label": "现病史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "围绕主要症状追问起病、部位、性质、放射和加重缓解"
+            },
+            {
+              "domain": "associated",
+              "label": "伴随症状与系统回顾",
+              "asked": false,
+              "question_count": 0,
+              "hint": "询问伴随症状，并简要回顾其他系统"
+            },
+            {
+              "domain": "past",
+              "label": "既往史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解基础疾病、手术外伤史和既往类似发作"
+            },
+            {
+              "domain": "drugs",
+              "label": "用药与过敏",
+              "asked": false,
+              "question_count": 0,
+              "hint": "核对长期用药、近期用药和药物过敏"
+            },
+            {
+              "domain": "social",
+              "label": "个人史与一般情况",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解年龄职业、吸烟饮酒、接触史，必要时询问月经婚育"
+            },
+            {
+              "domain": "family",
+              "label": "家族史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "询问家族中有无类似或相关疾病"
+            },
+            {
+              "domain": "course",
+              "label": "就诊经过",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解来院前的处理、用药和就诊经过"
+            }
+          ],
+          "hpi_elements": [
+            {
+              "label": "起病时间",
+              "asked": false
+            },
+            {
+              "label": "诱因",
+              "asked": false
+            },
+            {
+              "label": "部位",
+              "asked": false
+            },
+            {
+              "label": "性质与程度",
+              "asked": false
+            },
+            {
+              "label": "放射",
+              "asked": false
+            },
+            {
+              "label": "加重与缓解",
+              "asked": false
+            },
+            {
+              "label": "伴随症状",
+              "asked": false
+            }
+          ],
+          "notice": "依据你提出的问题归类，仅提示常规问诊结构，不代表病例要点或评分。"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc/action",
+      "input": {
+        "request_id": "r4",
+        "action": "update_notes",
+        "payload": {
+          "notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n动脉血气分析：\"代谢性酸中毒\"\n模拟时间：80分钟。"
+        }
+      },
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 11.337,
+      "output": {
+        "response": {
+          "submitted": true
+        },
+        "event": {
+          "event_id": "ce207d08-da60-4691-9d7b-5044b75a2d18",
+          "request_id": "r4",
+          "seq": 4,
+          "action": "update_notes",
+          "intent": null,
+          "result": {
+            "submitted": true
+          },
+          "sim_time": 80,
+          "state_after": {
+            "workflow": "exam_ordering",
+            "clinical_state": "deteriorating",
+            "sim_time_minutes": 80
+          }
+        },
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "exam_ordering",
+          "clinical_state": "deteriorating",
+          "sim_time_minutes": 80,
+          "case_notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n动脉血气分析：\"代谢性酸中毒\"\n模拟时间：80分钟。",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 1,
+          "clinical_updates": [
+            "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+          ],
+          "orders": [
+            {
+              "state": "ready",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": "代谢性酸中毒",
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            },
+            {
+              "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+              "request_id": "r2",
+              "seq": 2,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "exam_results": [
+                  {
+                    "name": "动脉血气分析",
+                    "result": "代谢性酸中毒"
+                  }
+                ]
+              },
+              "sim_time": 20,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 20
+              }
+            },
+            {
+              "event_id": "867971ad-888f-4ecf-a38d-e6c7b748f81b",
+              "request_id": "r3",
+              "seq": 3,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 60,
+                "clinical_state": "deteriorating",
+                "clinical_updates": [
+                  "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+                ],
+                "exam_results": []
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            },
+            {
+              "event_id": "ce207d08-da60-4691-9d7b-5044b75a2d18",
+              "request_id": "r4",
+              "seq": 4,
+              "action": "update_notes",
+              "intent": null,
+              "result": {
+                "submitted": true
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            }
+          ],
+          "sealed": false,
+          "seal_seq": null,
+          "seal_sim_time": null,
+          "state_version": 4
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+      "input": null,
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 8.647,
+      "output": {
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "exam_ordering",
+          "clinical_state": "deteriorating",
+          "sim_time_minutes": 80,
+          "case_notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n动脉血气分析：\"代谢性酸中毒\"\n模拟时间：80分钟。",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 1,
+          "clinical_updates": [
+            "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+          ],
+          "orders": [
+            {
+              "state": "ready",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": "代谢性酸中毒",
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            },
+            {
+              "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+              "request_id": "r2",
+              "seq": 2,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "exam_results": [
+                  {
+                    "name": "动脉血气分析",
+                    "result": "代谢性酸中毒"
+                  }
+                ]
+              },
+              "sim_time": 20,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 20
+              }
+            },
+            {
+              "event_id": "867971ad-888f-4ecf-a38d-e6c7b748f81b",
+              "request_id": "r3",
+              "seq": 3,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 60,
+                "clinical_state": "deteriorating",
+                "clinical_updates": [
+                  "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+                ],
+                "exam_results": []
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            },
+            {
+              "event_id": "ce207d08-da60-4691-9d7b-5044b75a2d18",
+              "request_id": "r4",
+              "seq": 4,
+              "action": "update_notes",
+              "intent": null,
+              "result": {
+                "submitted": true
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            }
+          ],
+          "sealed": false,
+          "seal_seq": null,
+          "seal_sim_time": null,
+          "state_version": 4
+        },
+        "case": {
+          "public_id": "CASE-005",
+          "version": 2,
+          "title": "口渴多尿并呕吐的年轻女性模拟患者",
+          "specialty": "内分泌科/急诊",
+          "chief_complaint": "口渴多尿、恶心呕吐2天",
+          "review_status": "draft",
+          "patient": {
+            "age": 22,
+            "sex": "女"
+          }
+        },
+        "options": {
+          "exams": [
+            {
+              "exam_id": "cat_001",
+              "name": "血氧饱和度",
+              "category": "床旁与基础检验",
+              "cost": 5,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_002",
+              "name": "快速血糖",
+              "category": "床旁与基础检验",
+              "cost": 10,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_003",
+              "name": "血常规",
+              "category": "床旁与基础检验",
+              "cost": 25,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_004",
+              "name": "尿常规",
+              "category": "床旁与基础检验",
+              "cost": 15,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_005",
+              "name": "粪便常规加潜血",
+              "category": "床旁与基础检验",
+              "cost": 20,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_006",
+              "name": "凝血功能",
+              "category": "床旁与基础检验",
+              "cost": 80,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_007",
+              "name": "血型与交叉配血",
+              "category": "床旁与基础检验",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_008",
+              "name": "C反应蛋白",
+              "category": "床旁与基础检验",
+              "cost": 40,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_009",
+              "name": "血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 10,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_010",
+              "name": "电解质",
+              "category": "生化与代谢",
+              "cost": 45,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_011",
+              "name": "肝功能",
+              "category": "生化与代谢",
+              "cost": 90,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_012",
+              "name": "肾功能",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_013",
+              "name": "血脂",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_014",
+              "name": "淀粉酶与脂肪酶",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_015",
+              "name": "血酮体或尿酮体",
+              "category": "生化与代谢",
+              "cost": 30,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_016",
+              "name": "糖化血红蛋白",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_017",
+              "name": "血乳酸",
+              "category": "生化与代谢",
+              "cost": 40,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_018",
+              "name": "心电图",
+              "category": "心血管",
+              "cost": 30,
+              "minutes": 5,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_019",
+              "name": "肌钙蛋白",
+              "category": "心血管",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_020",
+              "name": "BNP",
+              "category": "心血管",
+              "cost": 110,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_021",
+              "name": "D-二聚体",
+              "category": "心血管",
+              "cost": 100,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_022",
+              "name": "心脏超声",
+              "category": "心血管",
+              "cost": 280,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_023",
+              "name": "动态心电图",
+              "category": "心血管",
+              "cost": 220,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_024",
+              "name": "冠脉造影",
+              "category": "心血管",
+              "cost": 6500,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_025",
+              "name": "胸部X线",
+              "category": "影像",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_026",
+              "name": "胸部CT",
+              "category": "影像",
+              "cost": 480,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_027",
+              "name": "头颅CT平扫",
+              "category": "影像",
+              "cost": 420,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_028",
+              "name": "头颅MRI",
+              "category": "影像",
+              "cost": 1100,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_029",
+              "name": "腹部超声",
+              "category": "影像",
+              "cost": 160,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_030",
+              "name": "腹部CT",
+              "category": "影像",
+              "cost": 620,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_031",
+              "name": "CT肺动脉造影",
+              "category": "影像",
+              "cost": 1300,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_032",
+              "name": "主动脉CT血管成像",
+              "category": "影像",
+              "cost": 1400,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_033",
+              "name": "肺功能",
+              "category": "功能与内镜",
+              "cost": 180,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_034",
+              "name": "胃镜",
+              "category": "功能与内镜",
+              "cost": 380,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_035",
+              "name": "肠镜",
+              "category": "功能与内镜",
+              "cost": 520,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_036",
+              "name": "脑电图",
+              "category": "功能与内镜",
+              "cost": 260,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_037",
+              "name": "痰培养",
+              "category": "微生物与免疫",
+              "cost": 90,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_038",
+              "name": "血培养",
+              "category": "微生物与免疫",
+              "cost": 130,
+              "minutes": 2880,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_039",
+              "name": "尿培养",
+              "category": "微生物与免疫",
+              "cost": 80,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_040",
+              "name": "降钙素原",
+              "category": "微生物与免疫",
+              "cost": 160,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_041",
+              "name": "流感与新冠抗原",
+              "category": "微生物与免疫",
+              "cost": 60,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_042",
+              "name": "抗核抗体",
+              "category": "微生物与免疫",
+              "cost": 120,
+              "minutes": 240,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_043",
+              "name": "甲状腺功能",
+              "category": "其他",
+              "cost": 150,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_044",
+              "name": "妊娠试验",
+              "category": "其他",
+              "cost": 20,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_045",
+              "name": "腰椎穿刺脑脊液检查",
+              "category": "其他",
+              "cost": 450,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_046",
+              "name": "肿瘤标志物",
+              "category": "其他",
+              "cost": 300,
+              "minutes": 240,
+              "baseline": false
+            }
+          ],
+          "treatments": [
+            {
+              "treatment_id": "fluids_insulin",
+              "name": "补液并启动胰岛素治疗"
+            },
+            {
+              "treatment_id": "monitoring",
+              "name": "转入监护并监测电解质与血糖"
+            }
+          ],
+          "differentials": [
+            {
+              "candidate_id": "gastroenteritis",
+              "label": "急性胃肠炎"
+            },
+            {
+              "candidate_id": "hyperosmolar_state",
+              "label": "高渗高血糖状态"
+            },
+            {
+              "candidate_id": "acute_pancreatitis",
+              "label": "急性胰腺炎"
+            },
+            {
+              "candidate_id": "sepsis",
+              "label": "脓毒症"
+            }
+          ]
+        },
+        "history_coverage": {
+          "question_count": 0,
+          "covered": 0,
+          "total": 8,
+          "domains": [
+            {
+              "domain": "chief",
+              "label": "主诉",
+              "asked": false,
+              "question_count": 0,
+              "hint": "用开放式问题请患者说出这次来就诊的原因"
+            },
+            {
+              "domain": "hpi",
+              "label": "现病史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "围绕主要症状追问起病、部位、性质、放射和加重缓解"
+            },
+            {
+              "domain": "associated",
+              "label": "伴随症状与系统回顾",
+              "asked": false,
+              "question_count": 0,
+              "hint": "询问伴随症状，并简要回顾其他系统"
+            },
+            {
+              "domain": "past",
+              "label": "既往史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解基础疾病、手术外伤史和既往类似发作"
+            },
+            {
+              "domain": "drugs",
+              "label": "用药与过敏",
+              "asked": false,
+              "question_count": 0,
+              "hint": "核对长期用药、近期用药和药物过敏"
+            },
+            {
+              "domain": "social",
+              "label": "个人史与一般情况",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解年龄职业、吸烟饮酒、接触史，必要时询问月经婚育"
+            },
+            {
+              "domain": "family",
+              "label": "家族史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "询问家族中有无类似或相关疾病"
+            },
+            {
+              "domain": "course",
+              "label": "就诊经过",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解来院前的处理、用药和就诊经过"
+            }
+          ],
+          "hpi_elements": [
+            {
+              "label": "起病时间",
+              "asked": false
+            },
+            {
+              "label": "诱因",
+              "asked": false
+            },
+            {
+              "label": "部位",
+              "asked": false
+            },
+            {
+              "label": "性质与程度",
+              "asked": false
+            },
+            {
+              "label": "放射",
+              "asked": false
+            },
+            {
+              "label": "加重与缓解",
+              "asked": false
+            },
+            {
+              "label": "伴随症状",
+              "asked": false
+            }
+          ],
+          "notice": "依据你提出的问题归类，仅提示常规问诊结构，不代表病例要点或评分。"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc/seal",
+      "input": {
+        "request_id": "r5"
+      },
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 12.555,
+      "output": {
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "submitted",
+          "clinical_state": "deteriorating",
+          "sim_time_minutes": 80,
+          "case_notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n动脉血气分析：\"代谢性酸中毒\"\n模拟时间：80分钟。",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 1,
+          "clinical_updates": [
+            "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+          ],
+          "orders": [
+            {
+              "state": "ready",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": "代谢性酸中毒",
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            },
+            {
+              "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+              "request_id": "r2",
+              "seq": 2,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "exam_results": [
+                  {
+                    "name": "动脉血气分析",
+                    "result": "代谢性酸中毒"
+                  }
+                ]
+              },
+              "sim_time": 20,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 20
+              }
+            },
+            {
+              "event_id": "867971ad-888f-4ecf-a38d-e6c7b748f81b",
+              "request_id": "r3",
+              "seq": 3,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 60,
+                "clinical_state": "deteriorating",
+                "clinical_updates": [
+                  "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+                ],
+                "exam_results": []
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            },
+            {
+              "event_id": "ce207d08-da60-4691-9d7b-5044b75a2d18",
+              "request_id": "r4",
+              "seq": 4,
+              "action": "update_notes",
+              "intent": null,
+              "result": {
+                "submitted": true
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            },
+            {
+              "event_id": "13dcb22f-3587-4e54-bbf2-5d897a7c9a19",
+              "request_id": "r5",
+              "seq": 5,
+              "action": "seal",
+              "intent": null,
+              "result": {},
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "submitted",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            }
+          ],
+          "sealed": true,
+          "seal_seq": 4,
+          "seal_sim_time": 80,
+          "state_version": 5
+        },
+        "event": {
+          "event_id": "13dcb22f-3587-4e54-bbf2-5d897a7c9a19",
+          "request_id": "r5",
+          "seq": 5,
+          "action": "seal",
+          "intent": null,
+          "result": {},
+          "sim_time": 80,
+          "state_after": {
+            "workflow": "submitted",
+            "clinical_state": "deteriorating",
+            "sim_time_minutes": 80
+          }
+        },
+        "request_id": "r5"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc/score",
+      "input": null,
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 6.574,
+      "output": {
+        "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+        "seal_seq": 4,
+        "total_score": 2.0,
+        "max_score": 17.0,
+        "status": "complete",
+        "items": [
+          {
+            "item_id": "f_polyuria",
+            "stage": "病史采集",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [],
+            "reason": "未找到满足时点和证据类型的事件",
+            "improvement": "建议询问：询问多饮多尿"
+          },
+          {
+            "item_id": "f_gi",
+            "stage": "病史采集",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [],
+            "reason": "未找到满足时点和证据类型的事件",
+            "improvement": "建议询问：询问恶心呕吐和腹痛"
+          },
+          {
+            "item_id": "f_hx",
+            "stage": "病史采集",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [],
+            "reason": "未找到满足时点和证据类型的事件",
+            "improvement": "建议询问：询问糖尿病史和用药"
+          },
+          {
+            "item_id": "f_insulin",
+            "stage": "病史采集",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 2.0,
+            "evidence_event_ids": [],
+            "reason": "未找到满足时点和证据类型的事件",
+            "improvement": "糖尿病患者出现症状时必须询问胰岛素使用情况和近期感染等诱因。"
+          },
+          {
+            "item_id": "ex_glucose",
+            "stage": "检查选择",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [],
+            "reason": "未找到满足时点和证据类型的事件",
+            "improvement": "建议开立：开立快速血糖"
+          },
+          {
+            "item_id": "ex_ketone",
+            "stage": "检查选择",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 2.0,
+            "evidence_event_ids": [],
+            "reason": "未找到满足时点和证据类型的事件",
+            "improvement": "糖尿病患者出现呕吐、多尿应尽快检查酮体。"
+          },
+          {
+            "item_id": "ex_abg",
+            "stage": "检查选择",
+            "hit": true,
+            "score": 1.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [
+              "363b8a58-471d-4d4b-ab10-5ce4a359b112"
+            ],
+            "reason": "已找到符合条件的事件证据",
+            "improvement": ""
+          },
+          {
+            "item_id": "gastroenteritis",
+            "stage": "鉴别诊断",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [],
+            "reason": "未提交该鉴别诊断候选",
+            "improvement": "建议把「提供急性胃肠炎的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。"
+          },
+          {
+            "item_id": "hyperosmolar_state",
+            "stage": "鉴别诊断",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [],
+            "reason": "未提交该鉴别诊断候选",
+            "improvement": "建议把「提供高渗高血糖状态的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。"
+          },
+          {
+            "item_id": "diabetic_ketoacidosis",
+            "stage": "诊断",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 2.0,
+            "evidence_event_ids": [],
+            "reason": "未提交诊断",
+            "improvement": "请直接写出明确诊断，并避免否定或不确定的表述。"
+          },
+          {
+            "item_id": "fluids_insulin",
+            "stage": "治疗",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 2.0,
+            "evidence_event_ids": [],
+            "reason": "未找到满足时点和证据类型的事件",
+            "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。"
+          },
+          {
+            "item_id": "monitoring",
+            "stage": "治疗",
+            "hit": false,
+            "score": 0.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [],
+            "reason": "未找到满足时点和证据类型的事件",
+            "improvement": "需在确认后实际执行：确认转入监护并监测电解质（仅计划不计入执行）"
+          },
+          {
+            "item_id": "exam_stewardship",
+            "stage": "检查选择",
+            "hit": true,
+            "score": 1.0,
+            "max_score": 1.0,
+            "evidence_event_ids": [],
+            "reason": "未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 70 元）",
+            "improvement": ""
+          }
+        ],
+        "generated_at": "2026-12-01T18:18:45.581773Z"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc/feedback",
+      "input": {
+        "request_id": "r6"
+      },
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 79.985,
+      "output": {
+        "source": "local_rules",
+        "review_status": "local_rules",
+        "basis_status": "draft_unreviewed",
+        "items": [
+          {
+            "stage": "病史采集",
+            "comment": "本环节得分 0/5。 未完成：询问多饮多尿（未找到满足时点和证据类型的事件） 未完成：询问恶心呕吐和腹痛（未找到满足时点和证据类型的事件） 未完成：询问糖尿病史和用药（未找到满足时点和证据类型的事件） 未完成：询问诱因和胰岛素是否中断（未找到满足时点和证据类型的事件）",
+            "improvement": "建议询问：询问多饮多尿；建议询问：询问恶心呕吐和腹痛；建议询问：询问糖尿病史和用药；糖尿病患者出现症状时必须询问胰岛素使用情况和近期感染等诱因。",
+            "evidence_event_ids": [],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          },
+          {
+            "stage": "检查选择",
+            "comment": "本环节得分 2/5。 未完成：开立快速血糖（未找到满足时点和证据类型的事件） 未完成：开立血酮体或尿酮体（未找到满足时点和证据类型的事件） 已完成：开立动脉血气分析评估酸碱状态（已找到符合条件的事件证据） 已完成：检查选择（未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 70 元））",
+            "improvement": "建议开立：开立快速血糖；糖尿病患者出现呕吐、多尿应尽快检查酮体。",
+            "evidence_event_ids": [
+              "363b8a58-471d-4d4b-ab10-5ce4a359b112"
+            ],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          },
+          {
+            "stage": "鉴别诊断",
+            "comment": "本环节得分 0/2。 未完成：提供急性胃肠炎的支持与反对证据（未提交该鉴别诊断候选） 未完成：提供高渗高血糖状态的支持与反对证据（未提交该鉴别诊断候选）",
+            "improvement": "建议把「提供急性胃肠炎的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。；建议把「提供高渗高血糖状态的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。",
+            "evidence_event_ids": [],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          },
+          {
+            "stage": "诊断",
+            "comment": "本环节得分 0/2。 未完成：诊断结论（未提交诊断）",
+            "improvement": "请直接写出明确诊断，并避免否定或不确定的表述。",
+            "evidence_event_ids": [],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          },
+          {
+            "stage": "治疗",
+            "comment": "训练记录显示已触发病情演进：事件 #3（模拟 80 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+            "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。；需在确认后实际执行：确认转入监护并监测电解质（仅计划不计入执行）",
+            "evidence_event_ids": [
+              "867971ad-888f-4ecf-a38d-e6c7b748f81b"
+            ],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          }
+        ],
+        "teaching_basis": [
+          {
+            "basis_id": "kb_feedback_principles",
+            "title": "训练反馈的撰写原则",
+            "sources": [
+              "项目自拟的反馈撰写规范"
+            ],
+            "restricted": false,
+            "revision": 1,
+            "content_hash": "3c999eb08540601a870c0758bfbe437d0fc67a1b0751fd2d1e6b75c36508fd8c"
+          }
+        ],
+        "basis_provenance": "snapshot",
+        "review_revision": 0,
+        "basis_coverage": {
+          "status": "draft_unreviewed",
+          "missing_clinical_stages": [
+            "病史采集",
+            "检查选择",
+            "鉴别诊断",
+            "诊断",
+            "治疗"
+          ],
+          "notice": "通用反馈规范不属于专科临床依据；存在条目不代表来源已核对或医学审核通过。"
+        },
+        "notice": "反馈基于原封存规则评分，教师评分裁定独立展示；反馈与教学依据均为未经医学审核的教学草稿。"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc/feedback",
+      "input": null,
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 21.678,
+      "output": {
+        "source": "local_rules",
+        "review_status": "local_rules",
+        "basis_status": "draft_unreviewed",
+        "items": [
+          {
+            "stage": "病史采集",
+            "comment": "本环节得分 0/5。 未完成：询问多饮多尿（未找到满足时点和证据类型的事件） 未完成：询问恶心呕吐和腹痛（未找到满足时点和证据类型的事件） 未完成：询问糖尿病史和用药（未找到满足时点和证据类型的事件） 未完成：询问诱因和胰岛素是否中断（未找到满足时点和证据类型的事件）",
+            "improvement": "建议询问：询问多饮多尿；建议询问：询问恶心呕吐和腹痛；建议询问：询问糖尿病史和用药；糖尿病患者出现症状时必须询问胰岛素使用情况和近期感染等诱因。",
+            "evidence_event_ids": [],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          },
+          {
+            "stage": "检查选择",
+            "comment": "本环节得分 2/5。 未完成：开立快速血糖（未找到满足时点和证据类型的事件） 未完成：开立血酮体或尿酮体（未找到满足时点和证据类型的事件） 已完成：开立动脉血气分析评估酸碱状态（已找到符合条件的事件证据） 已完成：检查选择（未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 70 元））",
+            "improvement": "建议开立：开立快速血糖；糖尿病患者出现呕吐、多尿应尽快检查酮体。",
+            "evidence_event_ids": [
+              "363b8a58-471d-4d4b-ab10-5ce4a359b112"
+            ],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          },
+          {
+            "stage": "鉴别诊断",
+            "comment": "本环节得分 0/2。 未完成：提供急性胃肠炎的支持与反对证据（未提交该鉴别诊断候选） 未完成：提供高渗高血糖状态的支持与反对证据（未提交该鉴别诊断候选）",
+            "improvement": "建议把「提供急性胃肠炎的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。；建议把「提供高渗高血糖状态的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。",
+            "evidence_event_ids": [],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          },
+          {
+            "stage": "诊断",
+            "comment": "本环节得分 0/2。 未完成：诊断结论（未提交诊断）",
+            "improvement": "请直接写出明确诊断，并避免否定或不确定的表述。",
+            "evidence_event_ids": [],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          },
+          {
+            "stage": "治疗",
+            "comment": "训练记录显示已触发病情演进：事件 #3（模拟 80 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+            "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。；需在确认后实际执行：确认转入监护并监测电解质（仅计划不计入执行）",
+            "evidence_event_ids": [
+              "867971ad-888f-4ecf-a38d-e6c7b748f81b"
+            ],
+            "basis_ids": [
+              "kb_feedback_principles"
+            ]
+          }
+        ],
+        "teaching_basis": [
+          {
+            "basis_id": "kb_feedback_principles",
+            "title": "训练反馈的撰写原则",
+            "sources": [
+              "项目自拟的反馈撰写规范"
+            ],
+            "restricted": false,
+            "revision": 1,
+            "content_hash": "3c999eb08540601a870c0758bfbe437d0fc67a1b0751fd2d1e6b75c36508fd8c"
+          }
+        ],
+        "basis_provenance": "snapshot",
+        "review_revision": 0,
+        "basis_coverage": {
+          "status": "draft_unreviewed",
+          "missing_clinical_stages": [
+            "病史采集",
+            "检查选择",
+            "鉴别诊断",
+            "诊断",
+            "治疗"
+          ],
+          "notice": "通用反馈规范不属于专科临床依据；存在条目不代表来源已核对或医学审核通过。"
+        },
+        "notice": "反馈基于原封存规则评分，教师评分裁定独立展示；反馈与教学依据均为未经医学审核的教学草稿。"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/api/sessions/d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+      "input": null,
+      "expected_status": 200,
+      "status": 200,
+      "elapsed_ms": 9.16,
+      "output": {
+        "state": {
+          "exam_cost_total": 70,
+          "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+          "workflow": "submitted",
+          "clinical_state": "deteriorating",
+          "sim_time_minutes": 80,
+          "case_notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n动脉血气分析：\"代谢性酸中毒\"\n模拟时间：80分钟。",
+          "submissions": {
+            "diagnosis": null,
+            "differential": [],
+            "treatment": null
+          },
+          "disclosed_fact_count": 1,
+          "clinical_updates": [
+            "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+          ],
+          "orders": [
+            {
+              "state": "ready",
+              "exam_name": "动脉血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "catalog_id": "cat_009",
+              "ordered_sim_time": 0,
+              "sample_sim_time": 0,
+              "return_sim_time": 20,
+              "result": "代谢性酸中毒",
+              "viewed": false
+            }
+          ],
+          "events": [
+            {
+              "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+              "request_id": "r1",
+              "seq": 1,
+              "action": "order_exam",
+              "intent": null,
+              "result": {
+                "state": "pending"
+              },
+              "sim_time": 0,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 0
+              }
+            },
+            {
+              "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+              "request_id": "r2",
+              "seq": 2,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 20,
+                "clinical_state": "initial",
+                "clinical_updates": [],
+                "exam_results": [
+                  {
+                    "name": "动脉血气分析",
+                    "result": "代谢性酸中毒"
+                  }
+                ]
+              },
+              "sim_time": 20,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "initial",
+                "sim_time_minutes": 20
+              }
+            },
+            {
+              "event_id": "867971ad-888f-4ecf-a38d-e6c7b748f81b",
+              "request_id": "r3",
+              "seq": 3,
+              "action": "wait",
+              "intent": null,
+              "result": {
+                "advanced_minutes": 60,
+                "clinical_state": "deteriorating",
+                "clinical_updates": [
+                  "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+                ],
+                "exam_results": []
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            },
+            {
+              "event_id": "ce207d08-da60-4691-9d7b-5044b75a2d18",
+              "request_id": "r4",
+              "seq": 4,
+              "action": "update_notes",
+              "intent": null,
+              "result": {
+                "submitted": true
+              },
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "exam_ordering",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            },
+            {
+              "event_id": "13dcb22f-3587-4e54-bbf2-5d897a7c9a19",
+              "request_id": "r5",
+              "seq": 5,
+              "action": "seal",
+              "intent": null,
+              "result": {},
+              "sim_time": 80,
+              "state_after": {
+                "workflow": "submitted",
+                "clinical_state": "deteriorating",
+                "sim_time_minutes": 80
+              }
+            }
+          ],
+          "sealed": true,
+          "seal_seq": 4,
+          "seal_sim_time": 80,
+          "state_version": 5
+        },
+        "case": {
+          "public_id": "CASE-005",
+          "version": 2,
+          "title": "口渴多尿并呕吐的年轻女性模拟患者",
+          "specialty": "内分泌科/急诊",
+          "chief_complaint": "口渴多尿、恶心呕吐2天",
+          "review_status": "draft",
+          "patient": {
+            "age": 22,
+            "sex": "女"
+          }
+        },
+        "options": {
+          "exams": [
+            {
+              "exam_id": "cat_001",
+              "name": "血氧饱和度",
+              "category": "床旁与基础检验",
+              "cost": 5,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_002",
+              "name": "快速血糖",
+              "category": "床旁与基础检验",
+              "cost": 10,
+              "minutes": 0,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_003",
+              "name": "血常规",
+              "category": "床旁与基础检验",
+              "cost": 25,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_004",
+              "name": "尿常规",
+              "category": "床旁与基础检验",
+              "cost": 15,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_005",
+              "name": "粪便常规加潜血",
+              "category": "床旁与基础检验",
+              "cost": 20,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_006",
+              "name": "凝血功能",
+              "category": "床旁与基础检验",
+              "cost": 80,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_007",
+              "name": "血型与交叉配血",
+              "category": "床旁与基础检验",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_008",
+              "name": "C反应蛋白",
+              "category": "床旁与基础检验",
+              "cost": 40,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_009",
+              "name": "血气分析",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 10,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_010",
+              "name": "电解质",
+              "category": "生化与代谢",
+              "cost": 45,
+              "minutes": 30,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_011",
+              "name": "肝功能",
+              "category": "生化与代谢",
+              "cost": 90,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_012",
+              "name": "肾功能",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": true
+            },
+            {
+              "exam_id": "cat_013",
+              "name": "血脂",
+              "category": "生化与代谢",
+              "cost": 70,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_014",
+              "name": "淀粉酶与脂肪酶",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_015",
+              "name": "血酮体或尿酮体",
+              "category": "生化与代谢",
+              "cost": 30,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_016",
+              "name": "糖化血红蛋白",
+              "category": "生化与代谢",
+              "cost": 60,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_017",
+              "name": "血乳酸",
+              "category": "生化与代谢",
+              "cost": 40,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_018",
+              "name": "心电图",
+              "category": "心血管",
+              "cost": 30,
+              "minutes": 5,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_019",
+              "name": "肌钙蛋白",
+              "category": "心血管",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_020",
+              "name": "BNP",
+              "category": "心血管",
+              "cost": 110,
+              "minutes": 45,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_021",
+              "name": "D-二聚体",
+              "category": "心血管",
+              "cost": 100,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_022",
+              "name": "心脏超声",
+              "category": "心血管",
+              "cost": 280,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_023",
+              "name": "动态心电图",
+              "category": "心血管",
+              "cost": 220,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_024",
+              "name": "冠脉造影",
+              "category": "心血管",
+              "cost": 6500,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_025",
+              "name": "胸部X线",
+              "category": "影像",
+              "cost": 90,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_026",
+              "name": "胸部CT",
+              "category": "影像",
+              "cost": 480,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_027",
+              "name": "头颅CT平扫",
+              "category": "影像",
+              "cost": 420,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_028",
+              "name": "头颅MRI",
+              "category": "影像",
+              "cost": 1100,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_029",
+              "name": "腹部超声",
+              "category": "影像",
+              "cost": 160,
+              "minutes": 30,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_030",
+              "name": "腹部CT",
+              "category": "影像",
+              "cost": 620,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_031",
+              "name": "CT肺动脉造影",
+              "category": "影像",
+              "cost": 1300,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_032",
+              "name": "主动脉CT血管成像",
+              "category": "影像",
+              "cost": 1400,
+              "minutes": 75,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_033",
+              "name": "肺功能",
+              "category": "功能与内镜",
+              "cost": 180,
+              "minutes": 40,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_034",
+              "name": "胃镜",
+              "category": "功能与内镜",
+              "cost": 380,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_035",
+              "name": "肠镜",
+              "category": "功能与内镜",
+              "cost": 520,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_036",
+              "name": "脑电图",
+              "category": "功能与内镜",
+              "cost": 260,
+              "minutes": 90,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_037",
+              "name": "痰培养",
+              "category": "微生物与免疫",
+              "cost": 90,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_038",
+              "name": "血培养",
+              "category": "微生物与免疫",
+              "cost": 130,
+              "minutes": 2880,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_039",
+              "name": "尿培养",
+              "category": "微生物与免疫",
+              "cost": 80,
+              "minutes": 1440,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_040",
+              "name": "降钙素原",
+              "category": "微生物与免疫",
+              "cost": 160,
+              "minutes": 60,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_041",
+              "name": "流感与新冠抗原",
+              "category": "微生物与免疫",
+              "cost": 60,
+              "minutes": 20,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_042",
+              "name": "抗核抗体",
+              "category": "微生物与免疫",
+              "cost": 120,
+              "minutes": 240,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_043",
+              "name": "甲状腺功能",
+              "category": "其他",
+              "cost": 150,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_044",
+              "name": "妊娠试验",
+              "category": "其他",
+              "cost": 20,
+              "minutes": 15,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_045",
+              "name": "腰椎穿刺脑脊液检查",
+              "category": "其他",
+              "cost": 450,
+              "minutes": 120,
+              "baseline": false
+            },
+            {
+              "exam_id": "cat_046",
+              "name": "肿瘤标志物",
+              "category": "其他",
+              "cost": 300,
+              "minutes": 240,
+              "baseline": false
+            }
+          ],
+          "treatments": [
+            {
+              "treatment_id": "fluids_insulin",
+              "name": "补液并启动胰岛素治疗"
+            },
+            {
+              "treatment_id": "monitoring",
+              "name": "转入监护并监测电解质与血糖"
+            }
+          ],
+          "differentials": [
+            {
+              "candidate_id": "gastroenteritis",
+              "label": "急性胃肠炎"
+            },
+            {
+              "candidate_id": "hyperosmolar_state",
+              "label": "高渗高血糖状态"
+            },
+            {
+              "candidate_id": "acute_pancreatitis",
+              "label": "急性胰腺炎"
+            },
+            {
+              "candidate_id": "sepsis",
+              "label": "脓毒症"
+            }
+          ]
+        },
+        "history_coverage": {
+          "question_count": 0,
+          "covered": 0,
+          "total": 8,
+          "domains": [
+            {
+              "domain": "chief",
+              "label": "主诉",
+              "asked": false,
+              "question_count": 0,
+              "hint": "用开放式问题请患者说出这次来就诊的原因"
+            },
+            {
+              "domain": "hpi",
+              "label": "现病史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "围绕主要症状追问起病、部位、性质、放射和加重缓解"
+            },
+            {
+              "domain": "associated",
+              "label": "伴随症状与系统回顾",
+              "asked": false,
+              "question_count": 0,
+              "hint": "询问伴随症状，并简要回顾其他系统"
+            },
+            {
+              "domain": "past",
+              "label": "既往史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解基础疾病、手术外伤史和既往类似发作"
+            },
+            {
+              "domain": "drugs",
+              "label": "用药与过敏",
+              "asked": false,
+              "question_count": 0,
+              "hint": "核对长期用药、近期用药和药物过敏"
+            },
+            {
+              "domain": "social",
+              "label": "个人史与一般情况",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解年龄职业、吸烟饮酒、接触史，必要时询问月经婚育"
+            },
+            {
+              "domain": "family",
+              "label": "家族史",
+              "asked": false,
+              "question_count": 0,
+              "hint": "询问家族中有无类似或相关疾病"
+            },
+            {
+              "domain": "course",
+              "label": "就诊经过",
+              "asked": false,
+              "question_count": 0,
+              "hint": "了解来院前的处理、用药和就诊经过"
+            }
+          ],
+          "hpi_elements": [
+            {
+              "label": "起病时间",
+              "asked": false
+            },
+            {
+              "label": "诱因",
+              "asked": false
+            },
+            {
+              "label": "部位",
+              "asked": false
+            },
+            {
+              "label": "性质与程度",
+              "asked": false
+            },
+            {
+              "label": "放射",
+              "asked": false
+            },
+            {
+              "label": "加重与缓解",
+              "asked": false
+            },
+            {
+              "label": "伴随症状",
+              "asked": false
+            }
+          ],
+          "notice": "依据你提出的问题归类，仅提示常规问诊结构，不代表病例要点或评分。"
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "检查回报后尚未超过延误阈值",
+      "expected": "initial",
+      "actual": "initial",
+      "passed": true
+    },
+    {
+      "name": "现有回报后延误规则触发",
+      "expected": "deteriorating",
+      "actual": "deteriorating",
+      "passed": true
+    },
+    {
+      "name": "演进说明向学生可见",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "病历保存并重新读取一致",
+      "expected": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n动脉血气分析：\"代谢性酸中毒\"\n模拟时间：80分钟。",
+      "actual": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n动脉血气分析：\"代谢性酸中毒\"\n模拟时间：80分钟。",
+      "passed": true
+    },
+    {
+      "name": "遗漏处置项零分",
+      "expected": 0,
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "遗漏处置有改进建议",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "反馈生成后可重新读取",
+      "expected": [
+        {
+          "stage": "病史采集",
+          "comment": "本环节得分 0/5。 未完成：询问多饮多尿（未找到满足时点和证据类型的事件） 未完成：询问恶心呕吐和腹痛（未找到满足时点和证据类型的事件） 未完成：询问糖尿病史和用药（未找到满足时点和证据类型的事件） 未完成：询问诱因和胰岛素是否中断（未找到满足时点和证据类型的事件）",
+          "improvement": "建议询问：询问多饮多尿；建议询问：询问恶心呕吐和腹痛；建议询问：询问糖尿病史和用药；糖尿病患者出现症状时必须询问胰岛素使用情况和近期感染等诱因。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "检查选择",
+          "comment": "本环节得分 2/5。 未完成：开立快速血糖（未找到满足时点和证据类型的事件） 未完成：开立血酮体或尿酮体（未找到满足时点和证据类型的事件） 已完成：开立动脉血气分析评估酸碱状态（已找到符合条件的事件证据） 已完成：检查选择（未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 70 元））",
+          "improvement": "建议开立：开立快速血糖；糖尿病患者出现呕吐、多尿应尽快检查酮体。",
+          "evidence_event_ids": [
+            "363b8a58-471d-4d4b-ab10-5ce4a359b112"
+          ],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "鉴别诊断",
+          "comment": "本环节得分 0/2。 未完成：提供急性胃肠炎的支持与反对证据（未提交该鉴别诊断候选） 未完成：提供高渗高血糖状态的支持与反对证据（未提交该鉴别诊断候选）",
+          "improvement": "建议把「提供急性胃肠炎的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。；建议把「提供高渗高血糖状态的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "诊断",
+          "comment": "本环节得分 0/2。 未完成：诊断结论（未提交诊断）",
+          "improvement": "请直接写出明确诊断，并避免否定或不确定的表述。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "治疗",
+          "comment": "训练记录显示已触发病情演进：事件 #3（模拟 80 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+          "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。；需在确认后实际执行：确认转入监护并监测电解质（仅计划不计入执行）",
+          "evidence_event_ids": [
+            "867971ad-888f-4ecf-a38d-e6c7b748f81b"
+          ],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "stage": "病史采集",
+          "comment": "本环节得分 0/5。 未完成：询问多饮多尿（未找到满足时点和证据类型的事件） 未完成：询问恶心呕吐和腹痛（未找到满足时点和证据类型的事件） 未完成：询问糖尿病史和用药（未找到满足时点和证据类型的事件） 未完成：询问诱因和胰岛素是否中断（未找到满足时点和证据类型的事件）",
+          "improvement": "建议询问：询问多饮多尿；建议询问：询问恶心呕吐和腹痛；建议询问：询问糖尿病史和用药；糖尿病患者出现症状时必须询问胰岛素使用情况和近期感染等诱因。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "检查选择",
+          "comment": "本环节得分 2/5。 未完成：开立快速血糖（未找到满足时点和证据类型的事件） 未完成：开立血酮体或尿酮体（未找到满足时点和证据类型的事件） 已完成：开立动脉血气分析评估酸碱状态（已找到符合条件的事件证据） 已完成：检查选择（未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 70 元））",
+          "improvement": "建议开立：开立快速血糖；糖尿病患者出现呕吐、多尿应尽快检查酮体。",
+          "evidence_event_ids": [
+            "363b8a58-471d-4d4b-ab10-5ce4a359b112"
+          ],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "鉴别诊断",
+          "comment": "本环节得分 0/2。 未完成：提供急性胃肠炎的支持与反对证据（未提交该鉴别诊断候选） 未完成：提供高渗高血糖状态的支持与反对证据（未提交该鉴别诊断候选）",
+          "improvement": "建议把「提供急性胃肠炎的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。；建议把「提供高渗高血糖状态的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "诊断",
+          "comment": "本环节得分 0/2。 未完成：诊断结论（未提交诊断）",
+          "improvement": "请直接写出明确诊断，并避免否定或不确定的表述。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "治疗",
+          "comment": "训练记录显示已触发病情演进：事件 #3（模拟 80 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+          "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。；需在确认后实际执行：确认转入监护并监测电解质（仅计划不计入执行）",
+          "evidence_event_ids": [
+            "867971ad-888f-4ecf-a38d-e6c7b748f81b"
+          ],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "反馈为本地模拟规则而非真实模型",
+      "expected": "local_rules",
+      "actual": "local_rules",
+      "passed": true
+    },
+    {
+      "name": "五环节反馈完整",
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "name": "封存后仍可读取回放事件",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "回放事件按序排列",
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "passed": true
+    }
+  ],
+  "expected_source": "docs/acceptance-plan.md 十二组样本执行清单 and tests/test_five_specialties.py SPECIALTY_RUNS",
+  "complete": true,
+  "engineering_pass": true,
+  "formal_acceptance": false,
+  "versions": {
+    "case_id": "DKA-001",
+    "case_version": 2,
+    "case_hash": "84c5e41c0a7c4979d030a6cc22718c2e4ad1e06e5fc6b04a3a98e8a4f9637038",
+    "case_review": "draft",
+    "rubric": [
+      {
+        "item_id": "f_polyuria",
+        "stage": "病史采集",
+        "description": "询问多饮多尿",
+        "evidence_type": "ask_event",
+        "weight": 1.0,
+        "critical": false,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": ""
+      },
+      {
+        "item_id": "f_gi",
+        "stage": "病史采集",
+        "description": "询问恶心呕吐和腹痛",
+        "evidence_type": "ask_event",
+        "weight": 1.0,
+        "critical": false,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [
+          "f_gi#a1",
+          "f_gi#a2"
+        ],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": ""
+      },
+      {
+        "item_id": "f_hx",
+        "stage": "病史采集",
+        "description": "询问糖尿病史和用药",
+        "evidence_type": "ask_event",
+        "weight": 1.0,
+        "critical": false,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": ""
+      },
+      {
+        "item_id": "f_insulin",
+        "stage": "病史采集",
+        "description": "询问诱因和胰岛素是否中断",
+        "evidence_type": "ask_event",
+        "weight": 2.0,
+        "critical": true,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": "糖尿病患者出现症状时必须询问胰岛素使用情况和近期感染等诱因。"
+      },
+      {
+        "item_id": "ex_glucose",
+        "stage": "检查选择",
+        "description": "开立快速血糖",
+        "evidence_type": "exam_order",
+        "weight": 1.0,
+        "critical": false,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": ""
+      },
+      {
+        "item_id": "ex_ketone",
+        "stage": "检查选择",
+        "description": "开立血酮体或尿酮体",
+        "evidence_type": "exam_order",
+        "weight": 2.0,
+        "critical": true,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": "糖尿病患者出现呕吐、多尿应尽快检查酮体。"
+      },
+      {
+        "item_id": "ex_abg",
+        "stage": "检查选择",
+        "description": "开立动脉血气分析评估酸碱状态",
+        "evidence_type": "exam_order",
+        "weight": 1.0,
+        "critical": false,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": ""
+      },
+      {
+        "item_id": "gastroenteritis",
+        "stage": "鉴别诊断",
+        "description": "提供急性胃肠炎的支持与反对证据",
+        "evidence_type": "ddx_evidence",
+        "weight": 1.0,
+        "critical": false,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": {
+          "supporting_keys": [
+            "f_gi"
+          ],
+          "opposing_keys": [
+            "ex_glucose",
+            "ex_ketone"
+          ],
+          "min_supporting": 1,
+          "min_opposing": 1,
+          "medically_reviewed": false
+        },
+        "improvement": ""
+      },
+      {
+        "item_id": "hyperosmolar_state",
+        "stage": "鉴别诊断",
+        "description": "提供高渗高血糖状态的支持与反对证据",
+        "evidence_type": "ddx_evidence",
+        "weight": 1.0,
+        "critical": false,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": {
+          "supporting_keys": [
+            "ex_glucose"
+          ],
+          "opposing_keys": [
+            "ex_ketone",
+            "ex_abg"
+          ],
+          "min_supporting": 1,
+          "min_opposing": 1,
+          "medically_reviewed": false
+        },
+        "improvement": ""
+      },
+      {
+        "item_id": "diabetic_ketoacidosis",
+        "stage": "诊断",
+        "description": "提交糖尿病酮症酸中毒",
+        "evidence_type": "diagnosis",
+        "weight": 2.0,
+        "critical": true,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": {
+          "names": [
+            "糖尿病酮症酸中毒",
+            "酮症酸中毒",
+            "dka"
+          ],
+          "extra_positive": [
+            "{name}，立即补液"
+          ],
+          "leak_terms": []
+        },
+        "differential": null,
+        "improvement": "请直接写出明确诊断，并避免否定或不确定的表述。"
+      },
+      {
+        "item_id": "fluids_insulin",
+        "stage": "治疗",
+        "description": "确认补液并启动胰岛素治疗",
+        "evidence_type": "treatment_execution",
+        "weight": 2.0,
+        "critical": true,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。"
+      },
+      {
+        "item_id": "monitoring",
+        "stage": "治疗",
+        "description": "确认转入监护并监测电解质",
+        "evidence_type": "treatment_execution",
+        "weight": 1.0,
+        "critical": false,
+        "latest_workflow": null,
+        "ordering_constraint": "any",
+        "required_prior_exam_ids": [],
+        "required_atom_ids": [],
+        "diagnosis": null,
+        "differential": null,
+        "improvement": ""
+      }
+    ],
+    "knowledge_manifest_sha256": "e54a60672059175a65a44186b98f1ac343f3188e9e5a83b797cb13b4dda60b47",
+    "knowledge_status": "draft_unreviewed",
+    "basis_hashes": {
+      "kb_chest_pain_history": "63f477dbbe8f22236a85ae9c86097e6d6fc23e174470792832e9209a538d0814",
+      "kb_ecg_first": "3e31bc725357ba491745eb35a0feea66284a10b5cd970963f895601f7412efd2",
+      "kb_troponin_role": "66a87f0e102cceed74620dcda9d2bc38ed54f003991b0a9e456a7c3a936c9898",
+      "kb_stemi_ecg_criteria": "06cb0cf71b45937732b5ccf758b7e352f99c45af9b9f0bd8d5bde5549d9964bd",
+      "kb_ddx_aortic_dissection": "4d2a57cc2b645c4bc0eb4088082f5ccbc11e3d624af15d88ff199426c413765a",
+      "kb_ddx_pulmonary_embolism": "91adfefa83e4674180ad49cf58a07ed64231572a6629c967a36980ea81f55e77",
+      "kb_reperfusion_timing": "37eb98c13be2a12597812a19497db21430390cc2e1f39b81f3e6be7c75f9f593",
+      "kb_aspirin_consideration": "9ef8ada26e1ae626d6000b81597666d1f8f18898600ebf55b7bca9b0732aa932",
+      "kb_feedback_principles": "3c999eb08540601a870c0758bfbe437d0fc67a1b0751fd2d1e6b75c36508fd8c"
+    }
+  },
+  "clinical_limitations": [
+    "病例、量表与依据未经医学审核；不是正式学生或真实平台样本。",
+    "缺适用专科临床依据：病史采集、检查选择、鉴别诊断、诊断、治疗",
+    "合并补液/胰岛素动作未充分判断安全证据与适用性。",
+    "仅覆盖现有回报后延误工程阈值，不能据此声明错误分支100%或临床可安全等待时间。"
+  ],
+  "result": {
+    "score": {
+      "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+      "seal_seq": 4,
+      "total_score": 2.0,
+      "max_score": 17.0,
+      "status": "complete",
+      "items": [
+        {
+          "item_id": "f_polyuria",
+          "stage": "病史采集",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [],
+          "reason": "未找到满足时点和证据类型的事件",
+          "improvement": "建议询问：询问多饮多尿"
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [],
+          "reason": "未找到满足时点和证据类型的事件",
+          "improvement": "建议询问：询问恶心呕吐和腹痛"
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [],
+          "reason": "未找到满足时点和证据类型的事件",
+          "improvement": "建议询问：询问糖尿病史和用药"
+        },
+        {
+          "item_id": "f_insulin",
+          "stage": "病史采集",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 2.0,
+          "evidence_event_ids": [],
+          "reason": "未找到满足时点和证据类型的事件",
+          "improvement": "糖尿病患者出现症状时必须询问胰岛素使用情况和近期感染等诱因。"
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [],
+          "reason": "未找到满足时点和证据类型的事件",
+          "improvement": "建议开立：开立快速血糖"
+        },
+        {
+          "item_id": "ex_ketone",
+          "stage": "检查选择",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 2.0,
+          "evidence_event_ids": [],
+          "reason": "未找到满足时点和证据类型的事件",
+          "improvement": "糖尿病患者出现呕吐、多尿应尽快检查酮体。"
+        },
+        {
+          "item_id": "ex_abg",
+          "stage": "检查选择",
+          "hit": true,
+          "score": 1.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [
+            "363b8a58-471d-4d4b-ab10-5ce4a359b112"
+          ],
+          "reason": "已找到符合条件的事件证据",
+          "improvement": ""
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [],
+          "reason": "未提交该鉴别诊断候选",
+          "improvement": "建议把「提供急性胃肠炎的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。"
+        },
+        {
+          "item_id": "hyperosmolar_state",
+          "stage": "鉴别诊断",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [],
+          "reason": "未提交该鉴别诊断候选",
+          "improvement": "建议把「提供高渗高血糖状态的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。"
+        },
+        {
+          "item_id": "diabetic_ketoacidosis",
+          "stage": "诊断",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 2.0,
+          "evidence_event_ids": [],
+          "reason": "未提交诊断",
+          "improvement": "请直接写出明确诊断，并避免否定或不确定的表述。"
+        },
+        {
+          "item_id": "fluids_insulin",
+          "stage": "治疗",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 2.0,
+          "evidence_event_ids": [],
+          "reason": "未找到满足时点和证据类型的事件",
+          "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。"
+        },
+        {
+          "item_id": "monitoring",
+          "stage": "治疗",
+          "hit": false,
+          "score": 0.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [],
+          "reason": "未找到满足时点和证据类型的事件",
+          "improvement": "需在确认后实际执行：确认转入监护并监测电解质（仅计划不计入执行）"
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "hit": true,
+          "score": 1.0,
+          "max_score": 1.0,
+          "evidence_event_ids": [],
+          "reason": "未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 70 元）",
+          "improvement": ""
+        }
+      ],
+      "generated_at": "2026-12-01T18:18:45.581773Z"
+    },
+    "feedback": {
+      "source": "local_rules",
+      "review_status": "local_rules",
+      "basis_status": "draft_unreviewed",
+      "items": [
+        {
+          "stage": "病史采集",
+          "comment": "本环节得分 0/5。 未完成：询问多饮多尿（未找到满足时点和证据类型的事件） 未完成：询问恶心呕吐和腹痛（未找到满足时点和证据类型的事件） 未完成：询问糖尿病史和用药（未找到满足时点和证据类型的事件） 未完成：询问诱因和胰岛素是否中断（未找到满足时点和证据类型的事件）",
+          "improvement": "建议询问：询问多饮多尿；建议询问：询问恶心呕吐和腹痛；建议询问：询问糖尿病史和用药；糖尿病患者出现症状时必须询问胰岛素使用情况和近期感染等诱因。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "检查选择",
+          "comment": "本环节得分 2/5。 未完成：开立快速血糖（未找到满足时点和证据类型的事件） 未完成：开立血酮体或尿酮体（未找到满足时点和证据类型的事件） 已完成：开立动脉血气分析评估酸碱状态（已找到符合条件的事件证据） 已完成：检查选择（未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 70 元））",
+          "improvement": "建议开立：开立快速血糖；糖尿病患者出现呕吐、多尿应尽快检查酮体。",
+          "evidence_event_ids": [
+            "363b8a58-471d-4d4b-ab10-5ce4a359b112"
+          ],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "鉴别诊断",
+          "comment": "本环节得分 0/2。 未完成：提供急性胃肠炎的支持与反对证据（未提交该鉴别诊断候选） 未完成：提供高渗高血糖状态的支持与反对证据（未提交该鉴别诊断候选）",
+          "improvement": "建议把「提供急性胃肠炎的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。；建议把「提供高渗高血糖状态的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "诊断",
+          "comment": "本环节得分 0/2。 未完成：诊断结论（未提交诊断）",
+          "improvement": "请直接写出明确诊断，并避免否定或不确定的表述。",
+          "evidence_event_ids": [],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        },
+        {
+          "stage": "治疗",
+          "comment": "训练记录显示已触发病情演进：事件 #3（模拟 80 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+          "improvement": "诊断明确后应尽快确认补液和胰岛素；仅计划不计入执行。；需在确认后实际执行：确认转入监护并监测电解质（仅计划不计入执行）",
+          "evidence_event_ids": [
+            "867971ad-888f-4ecf-a38d-e6c7b748f81b"
+          ],
+          "basis_ids": [
+            "kb_feedback_principles"
+          ]
+        }
+      ],
+      "teaching_basis": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "restricted": false,
+          "revision": 1,
+          "content_hash": "3c999eb08540601a870c0758bfbe437d0fc67a1b0751fd2d1e6b75c36508fd8c"
+        }
+      ],
+      "basis_provenance": "snapshot",
+      "review_revision": 0,
+      "basis_coverage": {
+        "status": "draft_unreviewed",
+        "missing_clinical_stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "notice": "通用反馈规范不属于专科临床依据；存在条目不代表来源已核对或医学审核通过。"
+      },
+      "notice": "反馈基于原封存规则评分，教师评分裁定独立展示；反馈与教学依据均为未经医学审核的教学草稿。"
+    },
+    "replay_event_count": 5,
+    "state": {
+      "exam_cost_total": 70,
+      "session_id": "d9ffdac2-37db-4ce3-9fd8-04219094d2fc",
+      "workflow": "submitted",
+      "clinical_state": "deteriorating",
+      "sim_time_minutes": 80,
+      "case_notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n动脉血气分析：\"代谢性酸中毒\"\n模拟时间：80分钟。",
+      "submissions": {
+        "diagnosis": null,
+        "differential": [],
+        "treatment": null
+      },
+      "disclosed_fact_count": 1,
+      "clinical_updates": [
+        "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+      ],
+      "orders": [
+        {
+          "state": "ready",
+          "exam_name": "动脉血气分析",
+          "category": "生化与代谢",
+          "cost": 70,
+          "catalog_id": "cat_009",
+          "ordered_sim_time": 0,
+          "sample_sim_time": 0,
+          "return_sim_time": 20,
+          "result": "代谢性酸中毒",
+          "viewed": false
+        }
+      ],
+      "events": [
+        {
+          "event_id": "363b8a58-471d-4d4b-ab10-5ce4a359b112",
+          "request_id": "r1",
+          "seq": 1,
+          "action": "order_exam",
+          "intent": null,
+          "result": {
+            "state": "pending"
+          },
+          "sim_time": 0,
+          "state_after": {
+            "workflow": "exam_ordering",
+            "clinical_state": "initial",
+            "sim_time_minutes": 0
+          }
+        },
+        {
+          "event_id": "a1160842-64b2-4b6c-9494-c542dc2ac07d",
+          "request_id": "r2",
+          "seq": 2,
+          "action": "wait",
+          "intent": null,
+          "result": {
+            "advanced_minutes": 20,
+            "clinical_state": "initial",
+            "clinical_updates": [],
+            "exam_results": [
+              {
+                "name": "动脉血气分析",
+                "result": "代谢性酸中毒"
+              }
+            ]
+          },
+          "sim_time": 20,
+          "state_after": {
+            "workflow": "exam_ordering",
+            "clinical_state": "initial",
+            "sim_time_minutes": 20
+          }
+        },
+        {
+          "event_id": "867971ad-888f-4ecf-a38d-e6c7b748f81b",
+          "request_id": "r3",
+          "seq": 3,
+          "action": "wait",
+          "intent": null,
+          "result": {
+            "advanced_minutes": 60,
+            "clinical_state": "deteriorating",
+            "clinical_updates": [
+              "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+            ],
+            "exam_results": []
+          },
+          "sim_time": 80,
+          "state_after": {
+            "workflow": "exam_ordering",
+            "clinical_state": "deteriorating",
+            "sim_time_minutes": 80
+          }
+        },
+        {
+          "event_id": "ce207d08-da60-4691-9d7b-5044b75a2d18",
+          "request_id": "r4",
+          "seq": 4,
+          "action": "update_notes",
+          "intent": null,
+          "result": {
+            "submitted": true
+          },
+          "sim_time": 80,
+          "state_after": {
+            "workflow": "exam_ordering",
+            "clinical_state": "deteriorating",
+            "sim_time_minutes": 80
+          }
+        },
+        {
+          "event_id": "13dcb22f-3587-4e54-bbf2-5d897a7c9a19",
+          "request_id": "r5",
+          "seq": 5,
+          "action": "seal",
+          "intent": null,
+          "result": {},
+          "sim_time": 80,
+          "state_after": {
+            "workflow": "submitted",
+            "clinical_state": "deteriorating",
+            "sim_time_minutes": 80
+          }
+        }
+      ],
+      "sealed": true,
+      "seal_seq": 4,
+      "seal_sim_time": 80,
+      "state_version": 5
+    }
+  },
+  "elapsed_s": 0.255
+}

@@ -1,0 +1,442 @@
+[
+  {
+    "case": "CASE-001",
+    "kind": "timely_exception",
+    "session_id": "604edc49-ee3e-49da-a9a7-77eceb411ec5",
+    "clinical_state": "initial",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 5,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "execute_treatment",
+        "sim_time": 5,
+        "clinical_updates": []
+      },
+      {
+        "seq": 4,
+        "action": "wait",
+        "sim_time": 165,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "seal",
+        "sim_time": 165,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "本环节得分 2/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 已完成：确认启动再灌注路径（已找到符合条件的事件证据）",
+    "score": 5.0
+  },
+  {
+    "case": "CASE-001",
+    "kind": "delayed_then_remedy",
+    "session_id": "106e13f8-8d87-444d-8958-27f1191a097a",
+    "clinical_state": "deteriorating",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 5,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "wait",
+        "sim_time": 65,
+        "clinical_updates": [
+          "患者出现血压下降和意识模糊，需要立即重新评估。"
+        ]
+      },
+      {
+        "seq": 4,
+        "action": "execute_treatment",
+        "sim_time": 65,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "wait",
+        "sim_time": 75,
+        "clinical_updates": []
+      },
+      {
+        "seq": 6,
+        "action": "seal",
+        "sim_time": 75,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 65 分钟）：在心电图提示ST段抬高后延误再灌注达到夹具阈值，触发危急变化。错误环节：治疗处置未及时执行。 本环节得分 2/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 已完成：确认启动再灌注路径（已找到符合条件的事件证据）",
+    "score": 5.0
+  },
+  {
+    "case": "CASE-002",
+    "kind": "timely_exception",
+    "session_id": "8a85a39f-5eee-4976-b094-5f191f3d310e",
+    "clinical_state": "initial",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 45,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "execute_treatment",
+        "sim_time": 45,
+        "clinical_updates": []
+      },
+      {
+        "seq": 4,
+        "action": "wait",
+        "sim_time": 235,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "seal",
+        "sim_time": 235,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "本环节得分 2/3。 已完成：确认请普外科会诊并准备手术（已找到符合条件的事件证据） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）",
+    "score": 5.0
+  },
+  {
+    "case": "CASE-002",
+    "kind": "delayed_then_remedy",
+    "session_id": "c81a7d07-2717-4d24-a0ce-647bffd5017f",
+    "clinical_state": "deteriorating",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 45,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "wait",
+        "sim_time": 135,
+        "clinical_updates": [
+          "患者腹痛突然加重并蔓延到全腹，体温升到39℃，腹肌紧张，需要立即重新评估。"
+        ]
+      },
+      {
+        "seq": 4,
+        "action": "execute_treatment",
+        "sim_time": 135,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "wait",
+        "sim_time": 145,
+        "clinical_updates": []
+      },
+      {
+        "seq": 6,
+        "action": "seal",
+        "sim_time": 145,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 135 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认请普外科会诊并准备手术（已找到符合条件的事件证据） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）",
+    "score": 5.0
+  },
+  {
+    "case": "CASE-003",
+    "kind": "timely_exception",
+    "session_id": "4f9686c4-22d5-435a-9ced-3b7179abc941",
+    "clinical_state": "initial",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 15,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "execute_treatment",
+        "sim_time": 15,
+        "clinical_updates": []
+      },
+      {
+        "seq": 4,
+        "action": "wait",
+        "sim_time": 175,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "seal",
+        "sim_time": 175,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "本环节得分 2/3。 已完成：确认启动卒中绿色通道并评估再灌注（已找到符合条件的事件证据） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）",
+    "score": 5.0
+  },
+  {
+    "case": "CASE-003",
+    "kind": "delayed_then_remedy",
+    "session_id": "8c6bc161-6870-4316-821c-e41d66b7f261",
+    "clinical_state": "deteriorating",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 15,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "wait",
+        "sim_time": 75,
+        "clinical_updates": [
+          "患者意识逐渐变差，右侧肢体完全不能活动，需要立即重新评估。"
+        ]
+      },
+      {
+        "seq": 4,
+        "action": "execute_treatment",
+        "sim_time": 75,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "wait",
+        "sim_time": 85,
+        "clinical_updates": []
+      },
+      {
+        "seq": 6,
+        "action": "seal",
+        "sim_time": 85,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 75 分钟）：排除出血后延误卒中通道达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认启动卒中绿色通道并评估再灌注（已找到符合条件的事件证据） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）",
+    "score": 5.0
+  },
+  {
+    "case": "CASE-004",
+    "kind": "timely_exception",
+    "session_id": "45642a8e-2511-4815-adcf-a7675dfa0883",
+    "clinical_state": "initial",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 30,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "execute_treatment",
+        "sim_time": 30,
+        "clinical_updates": []
+      },
+      {
+        "seq": 4,
+        "action": "wait",
+        "sim_time": 250,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "seal",
+        "sim_time": 250,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "本环节得分 2/3。 已完成：确认开始经验性抗感染治疗（已找到符合条件的事件证据） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）",
+    "score": 5.0
+  },
+  {
+    "case": "CASE-004",
+    "kind": "delayed_then_remedy",
+    "session_id": "e59b6aa2-711b-47ed-a731-bd4f0566bc70",
+    "clinical_state": "deteriorating",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 30,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "wait",
+        "sim_time": 150,
+        "clinical_updates": [
+          "患者呼吸急促加重，血氧下降，意识变差，需要立即重新评估。"
+        ]
+      },
+      {
+        "seq": 4,
+        "action": "execute_treatment",
+        "sim_time": 150,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "wait",
+        "sim_time": 160,
+        "clinical_updates": []
+      },
+      {
+        "seq": 6,
+        "action": "seal",
+        "sim_time": 160,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 150 分钟）：影像提示异常后延误抗感染达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认开始经验性抗感染治疗（已找到符合条件的事件证据） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）",
+    "score": 5.0
+  },
+  {
+    "case": "CASE-005",
+    "kind": "timely_exception",
+    "session_id": "090a013e-e750-4345-91bf-8d92144f5d9a",
+    "clinical_state": "initial",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 20,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "execute_treatment",
+        "sim_time": 20,
+        "clinical_updates": []
+      },
+      {
+        "seq": 4,
+        "action": "wait",
+        "sim_time": 180,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "seal",
+        "sim_time": 180,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "本环节得分 2/3。 已完成：确认补液并启动胰岛素治疗（已找到符合条件的事件证据） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+    "score": 4.0
+  },
+  {
+    "case": "CASE-005",
+    "kind": "delayed_then_remedy",
+    "session_id": "1f5564df-6197-4929-87ce-7654f05f32e9",
+    "clinical_state": "deteriorating",
+    "events": [
+      {
+        "seq": 1,
+        "action": "order_exam",
+        "sim_time": 0,
+        "clinical_updates": []
+      },
+      {
+        "seq": 2,
+        "action": "wait",
+        "sim_time": 20,
+        "clinical_updates": []
+      },
+      {
+        "seq": 3,
+        "action": "wait",
+        "sim_time": 80,
+        "clinical_updates": [
+          "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+        ]
+      },
+      {
+        "seq": 4,
+        "action": "execute_treatment",
+        "sim_time": 80,
+        "clinical_updates": []
+      },
+      {
+        "seq": 5,
+        "action": "wait",
+        "sim_time": 90,
+        "clinical_updates": []
+      },
+      {
+        "seq": 6,
+        "action": "seal",
+        "sim_time": 90,
+        "clinical_updates": []
+      }
+    ],
+    "treatment_feedback": "训练记录显示已触发病情演进：事件 #3（模拟 80 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 2/3。 已完成：确认补液并启动胰岛素治疗（已找到符合条件的事件证据） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）",
+    "score": 4.0
+  }
+]

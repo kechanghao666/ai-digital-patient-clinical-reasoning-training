@@ -1,0 +1,198 @@
+[
+  {
+    "sample_id": "SIM-04",
+    "public_id": "CASE-004",
+    "scenario": "normal",
+    "case_id": "CAP-001",
+    "case_version": 2,
+    "session_id": "4999417b-413e-4f3e-9cc7-83750aa22d78",
+    "seal_seq": 13,
+    "score": {
+      "total": 16.0,
+      "max": 16.0,
+      "status": "complete"
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "actual_inputs": [
+      {
+        "request_id": "r1",
+        "question": "发热多少度，有没有寒战"
+      },
+      {
+        "request_id": "r2",
+        "question": "咳嗽咳痰吗"
+      },
+      {
+        "request_id": "r3",
+        "question": "活动后有没有气短，休息后会不会好一点"
+      },
+      {
+        "request_id": "r4",
+        "question": "吸烟多少年，有没有慢性支气管炎和药物过敏"
+      },
+      {
+        "request_id": "r5",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_cxr"
+        }
+      },
+      {
+        "request_id": "r6",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_cbc"
+        }
+      },
+      {
+        "request_id": "r7",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_spo2"
+        }
+      },
+      {
+        "request_id": "r8",
+        "action": "wait",
+        "payload": {
+          "minutes": 30
+        }
+      },
+      {
+        "request_id": "r9",
+        "action": "update_notes",
+        "payload": {
+          "notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n问：发热多少度，有没有寒战\n答：最高体温39℃，有寒战。\n问：咳嗽咳痰吗\n答：咳黄绿色的痰，咳得厉害时右侧胸口痛。\n问：活动后有没有气短，休息后会不会好一点\n答：活动后气短，休息时好一点。\n问：吸烟多少年，有没有慢性支气管炎和药物过敏\n答：吸烟30年，有慢性支气管炎，没有药物过敏。\n已回报检查：\n胸部X线：\"右下肺斑片状浸润影\"\n血常规：\"白细胞及中性粒细胞升高\"\n血氧饱和度：\"92%（偏低）\"\n模拟时间：30分钟。"
+        }
+      },
+      {
+        "request_id": "r11",
+        "action": "submit_diagnosis",
+        "payload": {
+          "diagnosis": "社区获得性肺炎"
+        }
+      },
+      {
+        "request_id": "r12",
+        "action": "execute_treatment",
+        "payload": {
+          "treatment_id": "antibiotics",
+          "confirm_execution": true
+        }
+      },
+      {
+        "request_id": "r13",
+        "action": "execute_treatment",
+        "payload": {
+          "treatment_id": "oxygen_support",
+          "confirm_execution": true
+        }
+      }
+    ],
+    "event_count": 14
+  },
+  {
+    "sample_id": "SIM-09",
+    "public_id": "CASE-004",
+    "scenario": "delay",
+    "case_id": "CAP-001",
+    "case_version": 2,
+    "session_id": "a1ef29d4-1a3d-4b58-8b90-09a779eebbb7",
+    "seal_seq": 4,
+    "score": {
+      "total": 3.0,
+      "max": 16.0,
+      "status": "complete"
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "actual_inputs": [
+      {
+        "request_id": "r1",
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_cxr"
+        }
+      },
+      {
+        "request_id": "r2",
+        "action": "wait",
+        "payload": {
+          "minutes": 30
+        }
+      },
+      {
+        "request_id": "r3",
+        "action": "wait",
+        "payload": {
+          "minutes": 120
+        }
+      },
+      {
+        "request_id": "r4",
+        "action": "update_notes",
+        "payload": {
+          "notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n本场景尚未完成问诊，不补造病史。\n已回报检查：\n胸部X线：\"右下肺斑片状浸润影\"\n模拟时间：150分钟。"
+        }
+      }
+    ],
+    "event_count": 5
+  },
+  {
+    "sample_id": "SIM-11",
+    "public_id": "CASE-001",
+    "scenario": "boundary",
+    "case_id": "STEMI-001",
+    "case_version": 3,
+    "session_id": "fac83fdf-54d2-43d5-944d-0b0f087b7837",
+    "seal_seq": 2,
+    "score": {
+      "total": 1.0,
+      "max": 14.0,
+      "status": "complete"
+    },
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "actual_inputs": [
+      {
+        "request_id": "same-request",
+        "question": "疼痛是什么性质"
+      },
+      {
+        "request_id": "same-request",
+        "question": "疼痛是什么性质"
+      },
+      {
+        "request_id": "same-request",
+        "question": "换一个问题"
+      },
+      {
+        "request_id": "r1",
+        "action": "update_notes",
+        "payload": {
+          "notes": "工程自测病历，非真实患者，未经医学审核。\n病史记录：\n问：疼痛是什么性质\n答：胸痛像压榨一样。\n问：疼痛是什么性质\n答：胸痛像压榨一样。\n已回报检查：\n暂无已回报检查。\n模拟时间：0分钟。"
+        }
+      }
+    ],
+    "event_count": 3
+  }
+]

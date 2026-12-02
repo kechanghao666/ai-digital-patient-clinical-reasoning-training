@@ -1,0 +1,227 @@
+{
+  "mode": "simulator",
+  "auth": "local",
+  "public_case": "CASE-004",
+  "real_model_calls": 0,
+  "zoom": {
+    "requested": "100%",
+    "method": "Chromium viewport 1440x900 CSS px at DPR 1",
+    "native_control_note": "baseline",
+    "runtime": {
+      "dpr": 1,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "visualViewportScale": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "学生登录页加载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "登录页初始焦点在账号输入框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":null,\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":1,\"inner_width\":1440,\"inner_height\":900}"
+    },
+    {
+      "name": "Tab 从账号进入密码框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":null,\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":1,\"inner_width\":1440,\"inner_height\":900}"
+    },
+    {
+      "name": "Tab 从密码进入登录按钮",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"aria\":null,\"text\":\"登录\",\"visible\":true,\"focus_visible\":true,\"dpr\":1,\"inner_width\":1440,\"inner_height\":900}"
+    },
+    {
+      "name": "错误密码显示可见错误提示",
+      "ok": true,
+      "detail": "账号或密码不正确，或账号已停用"
+    },
+    {
+      "name": "错误提示后 Shift+Tab 回到密码框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":null,\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":1,\"inner_width\":1440,\"inner_height\":900}"
+    },
+    {
+      "name": "强制改密页键盘到达修改密码按钮",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"aria\":null,\"text\":\"修改密码\",\"visible\":true,\"focus_visible\":true,\"dpr\":1,\"inner_width\":1440,\"inner_height\":900}"
+    },
+    {
+      "name": "登录、强制改密并进入我的任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "任务列表可用键盘到达开始按钮",
+      "ok": true,
+      "detail": "Tab 次数 8"
+    },
+    {
+      "name": "开始训练后显示病例版本与训练号",
+      "ok": true,
+      "detail": "主诉 发热、咳嗽3天 呼吸内科/急诊 病例 CASE-004 v2 训练号 c40e0adb"
+    },
+    {
+      "name": "训练页键盘可到达问诊输入框",
+      "ok": true,
+      "detail": "{\"tag\":\"INPUT\",\"aria\":\"问诊内容\",\"text\":\"\",\"visible\":true,\"focus_visible\":true,\"dpr\":1,\"inner_width\":1440,\"inner_height\":900}"
+    },
+    {
+      "name": "切换标签后问诊草稿保留",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "问诊失败显示错误提示",
+      "ok": true,
+      "detail": "未收到本次提问的结果。输入已保留，请先原样重试以确认记录。"
+    },
+    {
+      "name": "问诊失败保留草稿",
+      "ok": true,
+      "detail": "发热多少度，有没有寒战"
+    },
+    {
+      "name": "问诊失败尚未新增问答",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "键盘原样重试得到唯一回答",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "流程中断",
+      "ok": false,
+      "detail": "TimeoutError: page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "name": "无未捕获前端脚本错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "focus_log": [
+    {
+      "target": "账号",
+      "tabs": 0,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": null,
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 1,
+        "inner_width": 1440,
+        "inner_height": 900
+      }
+    },
+    {
+      "target": "当前密码",
+      "tabs": 2,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": null,
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 1,
+        "inner_width": 1440,
+        "inner_height": 900
+      }
+    },
+    {
+      "target": "开始",
+      "tabs": 8,
+      "direction": "tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "开始",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 1,
+        "inner_width": 1440,
+        "inner_height": 900
+      }
+    },
+    {
+      "target": "问诊内容",
+      "tabs": 5,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "问诊内容",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 1,
+        "inner_width": 1440,
+        "inner_height": 900
+      }
+    },
+    {
+      "target": "病历与诊断",
+      "tabs": 3,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "病历与诊断",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 1,
+        "inner_width": 1440,
+        "inner_height": 900
+      }
+    },
+    {
+      "target": "问诊与检查",
+      "tabs": 1,
+      "direction": "shift-tab",
+      "active": {
+        "tag": "BUTTON",
+        "aria": null,
+        "text": "问诊与检查",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 1,
+        "inner_width": 1440,
+        "inner_height": 900
+      }
+    },
+    {
+      "target": "问诊内容",
+      "tabs": 0,
+      "direction": "tab",
+      "active": {
+        "tag": "INPUT",
+        "aria": "问诊内容",
+        "text": "",
+        "visible": true,
+        "focus_visible": true,
+        "dpr": 1,
+        "inner_width": 1440,
+        "inner_height": 900
+      }
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "session": {
+    "case_version": 2,
+    "session_id": "c40e0adb-2ce1-491e-b9ba-81448e637898",
+    "training_number": "c40e0adb"
+  },
+  "passed": false
+}

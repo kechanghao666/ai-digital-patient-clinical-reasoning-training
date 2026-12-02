@@ -1,0 +1,20 @@
+{
+  "code_sha": "7070a2a52bdbc003280fd644f4b1d4423b6a5058",
+  "selected_samples": [
+    "SIM-01",
+    "SIM-02",
+    "SIM-03",
+    "SIM-04",
+    "SIM-05",
+    "SIM-06",
+    "SIM-07",
+    "SIM-08",
+    "SIM-09",
+    "SIM-10",
+    "SIM-11",
+    "SIM-12"
+  ],
+  "started_at": "2026-12-01T17:22:46.274862+00:00",
+  "output": "C:\\Users\\21658\\.copilot\\repos\\copilot-worktrees\\ai-digital-patient-clinical-reasoning-training\\kechanghao666-legendary-memory\\docs\\evidence\\2026-12-02-engineering-samples-12",
+  "note": "中断时保留本目录；重试请使用新的输出目录，不要覆盖失败批次"
+}

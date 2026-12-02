@@ -1,0 +1,513 @@
+{
+  "baseline_commit": "e8810a5b61634a781c946c4300debda8dd7f77a1",
+  "case": {
+    "case_id": "TEACH-BATCH-001",
+    "public_id": "CASE-T100",
+    "A_version": 1,
+    "B_version": 2,
+    "A_ex_us": {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 2.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "7f4a5031-8a13-4c0c-92ac-098c1c831a40"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": ""
+    },
+    "B_ex_us": {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 4.0,
+      "max_score": 4.0,
+      "evidence_event_ids": [
+        "fa598d62-7b96-4000-89d7-0e079aa7efb1"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": ""
+    }
+  },
+  "students": {
+    "class_a": [
+      "student_a",
+      "student_b",
+      "student_c"
+    ],
+    "class_b": [
+      "student_d",
+      "student_e"
+    ]
+  },
+  "assignment": {
+    "class_a": {
+      "id": "task-7b894d25a5c3",
+      "class_id": "class-ccba155d6315",
+      "case_public_id": "CASE-T100",
+      "title": "批次主任务",
+      "note": "",
+      "due_date": "2026-12-31",
+      "created_by": "account-66107948-9771-43d0-bf05-dc4981479f70",
+      "created_at": 1795971901.1808538,
+      "archived": false,
+      "group_id": null
+    },
+    "class_b_group": {
+      "id": "task-71d1d719cffc",
+      "class_id": "class-4d527ba3f178",
+      "case_public_id": "CASE-T100",
+      "title": "B组任务",
+      "note": "",
+      "due_date": "2026-12-31",
+      "created_by": "account-66107948-9771-43d0-bf05-dc4981479f70",
+      "created_at": 1795971901.2033596,
+      "archived": false,
+      "group_id": "group-7c06db30217a"
+    },
+    "group_id": "group-7c06db30217a",
+    "duplicate_status": 422
+  },
+  "gradebook_a": {
+    "members": [
+      {
+        "id": "account-04f39ced-aa12-4cca-9892-4ec7c2c6c298",
+        "username": "student_a",
+        "display_name": "student_a",
+        "disabled": false,
+        "must_change_password": false
+      },
+      {
+        "id": "account-d412dcab-3b39-49ae-a21d-fbaa4ccaeb17",
+        "username": "student_b",
+        "display_name": "student_b",
+        "disabled": false,
+        "must_change_password": false
+      },
+      {
+        "id": "account-78392a83-f605-4629-bd6b-b9b3e2b35e98",
+        "username": "student_c",
+        "display_name": "student_c",
+        "disabled": false,
+        "must_change_password": false
+      }
+    ],
+    "rows": [
+      {
+        "session_id": "a6e11760-4694-4969-bb2c-7fe905644f09",
+        "summary_id": "a6e11760",
+        "owner_id": "account-d412dcab-3b39-49ae-a21d-fbaa4ccaeb17",
+        "username": "student_b",
+        "display_name": "student_b",
+        "assignment_id": "task-7b894d25a5c3",
+        "assignment_title": "批次主任务",
+        "case_public_id": "CASE-T100",
+        "case_version": 2,
+        "title": "批次演练 B（超声 4 分）",
+        "sealed": true,
+        "status": "已封存",
+        "score_status": "complete",
+        "total_score": 5.0,
+        "max_score": 19.0,
+        "ratio": 0.2632,
+        "stage_scores": {
+          "病史采集": {
+            "score": 0.0,
+            "max_score": 5.0
+          },
+          "检查选择": {
+            "score": 5.0,
+            "max_score": 7.0
+          },
+          "鉴别诊断": {
+            "score": 0.0,
+            "max_score": 2.0
+          },
+          "诊断": {
+            "score": 0.0,
+            "max_score": 2.0
+          },
+          "治疗": {
+            "score": 0.0,
+            "max_score": 3.0
+          }
+        },
+        "item_scores": [
+          {
+            "item_id": "f_pain_migration",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "f_onset",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "f_fever",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "f_gi",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "f_hx",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "ex_us",
+            "stage": "检查选择",
+            "score": 4.0,
+            "max_score": 4.0,
+            "hit": true
+          },
+          {
+            "item_id": "ex_cbc",
+            "stage": "检查选择",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "ex_urine",
+            "stage": "检查选择",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "ureteral_stone",
+            "stage": "鉴别诊断",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "gastroenteritis",
+            "stage": "鉴别诊断",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "acute_appendicitis",
+            "stage": "诊断",
+            "score": 0.0,
+            "max_score": 2.0,
+            "hit": false
+          },
+          {
+            "item_id": "surgical_consult",
+            "stage": "治疗",
+            "score": 0.0,
+            "max_score": 2.0,
+            "hit": false
+          },
+          {
+            "item_id": "fluids_antibiotics",
+            "stage": "治疗",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "exam_stewardship",
+            "stage": "检查选择",
+            "score": 1.0,
+            "max_score": 1.0,
+            "hit": true
+          }
+        ],
+        "review": null
+      },
+      {
+        "session_id": "b83b26df-846c-4697-90cd-7f5a34b6ea7e",
+        "summary_id": "b83b26df",
+        "owner_id": "account-78392a83-f605-4629-bd6b-b9b3e2b35e98",
+        "username": "student_c",
+        "display_name": "student_c",
+        "assignment_id": "task-7b894d25a5c3",
+        "assignment_title": "批次主任务",
+        "case_public_id": "CASE-T100",
+        "case_version": 1,
+        "title": "批次演练 A（超声 2 分）",
+        "sealed": false,
+        "status": "进行中",
+        "score_status": null,
+        "total_score": null,
+        "max_score": null,
+        "ratio": null,
+        "stage_scores": {},
+        "item_scores": [],
+        "review": null
+      },
+      {
+        "session_id": "0cc46661-dd81-4158-a2ca-3bda9ff33aa7",
+        "summary_id": "0cc46661",
+        "owner_id": "account-04f39ced-aa12-4cca-9892-4ec7c2c6c298",
+        "username": "student_a",
+        "display_name": "student_a",
+        "assignment_id": "task-7b894d25a5c3",
+        "assignment_title": "批次主任务",
+        "case_public_id": "CASE-T100",
+        "case_version": 1,
+        "title": "批次演练 A（超声 2 分）",
+        "sealed": true,
+        "status": "已封存",
+        "score_status": "complete",
+        "total_score": 3.0,
+        "max_score": 17.0,
+        "ratio": 0.1765,
+        "stage_scores": {
+          "病史采集": {
+            "score": 0.0,
+            "max_score": 5.0
+          },
+          "检查选择": {
+            "score": 3.0,
+            "max_score": 5.0
+          },
+          "鉴别诊断": {
+            "score": 0.0,
+            "max_score": 2.0
+          },
+          "诊断": {
+            "score": 0.0,
+            "max_score": 2.0
+          },
+          "治疗": {
+            "score": 0.0,
+            "max_score": 3.0
+          }
+        },
+        "item_scores": [
+          {
+            "item_id": "f_pain_migration",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "f_onset",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "f_fever",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "f_gi",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "f_hx",
+            "stage": "病史采集",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "ex_us",
+            "stage": "检查选择",
+            "score": 2.0,
+            "max_score": 2.0,
+            "hit": true
+          },
+          {
+            "item_id": "ex_cbc",
+            "stage": "检查选择",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "ex_urine",
+            "stage": "检查选择",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "ureteral_stone",
+            "stage": "鉴别诊断",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "gastroenteritis",
+            "stage": "鉴别诊断",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "acute_appendicitis",
+            "stage": "诊断",
+            "score": 0.0,
+            "max_score": 2.0,
+            "hit": false
+          },
+          {
+            "item_id": "surgical_consult",
+            "stage": "治疗",
+            "score": 0.0,
+            "max_score": 2.0,
+            "hit": false
+          },
+          {
+            "item_id": "fluids_antibiotics",
+            "stage": "治疗",
+            "score": 0.0,
+            "max_score": 1.0,
+            "hit": false
+          },
+          {
+            "item_id": "exam_stewardship",
+            "stage": "检查选择",
+            "score": 1.0,
+            "max_score": 1.0,
+            "hit": true
+          }
+        ],
+        "review": {
+          "revision": 2,
+          "teacher_id": "account-66107948-9771-43d0-bf05-dc4981479f70",
+          "created_at": 1795971901.4781458,
+          "total_score": 0.0,
+          "max_score": 17.0
+        }
+      }
+    ],
+    "manual_average_of_sealed": 0.2198
+  },
+  "gradebook_b": {
+    "members": [
+      {
+        "id": "account-e0c7ee8a-28e3-4089-83ec-220938282672",
+        "username": "student_d",
+        "display_name": "student_d",
+        "disabled": false,
+        "must_change_password": false
+      },
+      {
+        "id": "account-1e412cd6-8b8a-4dcf-a389-1c27de059cc2",
+        "username": "student_e",
+        "display_name": "student_e",
+        "disabled": false,
+        "must_change_password": false
+      }
+    ],
+    "rows": [
+      {
+        "session_id": "79c16261-f6e5-46f2-9421-c90800ef360b",
+        "summary_id": "79c16261",
+        "owner_id": "account-e0c7ee8a-28e3-4089-83ec-220938282672",
+        "username": "student_d",
+        "display_name": "student_d",
+        "assignment_id": "task-71d1d719cffc",
+        "assignment_title": "B组任务",
+        "case_public_id": "CASE-T100",
+        "case_version": 2,
+        "title": "批次演练 B（超声 4 分）",
+        "sealed": false,
+        "status": "进行中",
+        "score_status": null,
+        "total_score": null,
+        "max_score": null,
+        "ratio": null,
+        "stage_scores": {},
+        "item_scores": [],
+        "review": null
+      }
+    ]
+  },
+  "export": {
+    "class_a_records": 3,
+    "class_b_records": 1,
+    "class_a_versions": [
+      1,
+      2
+    ],
+    "class_b_versions": [
+      2
+    ]
+  },
+  "csv": {
+    "status": 200,
+    "header": "学生,账号,任务,病例,版本,训练号,状态,系统原分,满分,得分率,教师复核版本,复核总分,复核满分,分项明细",
+    "line_count": 4
+  },
+  "review": {
+    "first_revision": 1,
+    "stale_status": 409,
+    "retry_revision": 1,
+    "second_revision": 2,
+    "history": [
+      {
+        "revision": 1,
+        "teacher_id": "account-66107948-9771-43d0-bf05-dc4981479f70",
+        "created_at": 1795971901.4401846
+      },
+      {
+        "revision": 2,
+        "teacher_id": "account-66107948-9771-43d0-bf05-dc4981479f70",
+        "created_at": 1795971901.4781458
+      }
+    ],
+    "other_teacher_http": 404,
+    "student_http": 403,
+    "original_ex_us": {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 2.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "7f4a5031-8a13-4c0c-92ac-098c1c831a40"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": ""
+    }
+  },
+  "checks": {
+    "duplicate_assignment_rejected": true,
+    "resume_A_stays_v1": true,
+    "B_new_session_v2": true,
+    "C_unsealed_no_zero": true,
+    "A_ex_us_2_B_ex_us_4": true,
+    "manual_average_per_ratio": true,
+    "gradebook_versions": true,
+    "review_revision_two": true,
+    "stale_review_conflict": true,
+    "exact_retry_same_revision": true,
+    "group_outsider_blocked": true,
+    "cross_class_export_isolated": true,
+    "csv_has_versions": true
+  }
+}
