@@ -1,5 +1,7 @@
 # 第三方资源与AI工具披露
 
+2026-12-02 逐项比对 Windows 项目环境和两个锁文件。94 个 Python 版本条目中有 91 个适用于此环境，版本全部匹配，90 个在安装清单中找到许可或声明文件。其余三个版本条目受平台或 Python 版本条件限制。35 个 npm 条目中安装了 10 个，9 个在包根目录找到相应文件，25 个未安装条目均为可选。接续复核 fastmcp-slim 及 Windows 的 esbuild 二进制包随附声明、目标部署平台依赖和拟实际分发的文件。[包名、版本、文件路径和指纹](evidence/2026-12-02-requirement-audit/dependency-notice-inventory.json)
+
 2026-11-28 核对浏览器生产包。构建会把 React、React DOM、Scheduler 三个实际打包的运行时依赖所附 LICENSE 全文写入 [third-party-licenses.txt](../web/dist/assets/third-party-licenses.txt)，与构建工具生成的版权注释一起分发。此项仅覆盖这三个前端包；Python 传递依赖、模型与知识资产仍按各自来源核对。
 
 2026-11-27晚间补核：[依赖元数据清单](evidence/2026-11-27-evening-audit/inventory.json)含94个Python锁定依赖和35个npm锁条目（含不同平台可选包）。React/React DOM 19.2.0为MIT，TypeScript 5.9.3为Apache-2.0，esbuild 0.28.2为MIT，playwright-core 1.65.1为Apache-2.0，按随包元数据记录。部分Python许可元数据未知或未安装，清单不是完整许可兼容性/NOTICE审核。

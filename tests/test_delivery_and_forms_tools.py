@@ -56,6 +56,8 @@ def _protected_export(name: str, *, with_secrets: bool = True, role: str = "pati
              "properties": {"review_token": {"type": "string"}, "items": {"type": "array"}},
              "required": ["review_token", "items"]}},
         ]
+    for tool in tools:
+        tool["source"] = "mcp"
     agent = {
         "agent_id": 7,
         "name": name,
@@ -152,6 +154,14 @@ def test_prepare_publishes_both_copies_and_review_artifact(delivery_dir, tmp_pat
     # Review artifact carries the original identification needed for mapping, no secret values.
     assert review["exports"][0]["structure"]["name"] == "digital_patient_stemi"
     assert "sk-synthetic" not in (tmp_path / "review.json").read_text(encoding="utf-8")
+
+
+def test_review_artifact_cannot_be_published_inside_delivery(delivery_dir, tmp_path, capsys):
+    patient, feedback = _write_sources(tmp_path)
+    code, review = _run_prepare(tmp_path, capsys, patient, feedback, "--map", _write_map(tmp_path),
+                                "--review-out", str(delivery_dir / "review.json"))
+    assert code == 2 and "公开交付目录之外" in review["error"]
+    assert not any((delivery_dir / f).exists() for f in ("agent.json", "feedback/agent.json", "review.json"))
 
 
 def test_tool_definitions_survive_sanitisation(delivery_dir, tmp_path, capsys):

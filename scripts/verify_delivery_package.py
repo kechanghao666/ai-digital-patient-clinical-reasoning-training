@@ -13,6 +13,26 @@ CREDENTIAL = re.compile(
     r'''(?:api[_-]?key|mcp_service_token|access_token|password)["']?\s*[:=]\s*["']?[a-z0-9_./+=-]{8,}''', re.I)
 
 
+PATIENT_TOOLS = {('get_turn_context', 'mcp'), ('submit_fact_selection', 'mcp')}
+FEEDBACK_TOOLS = {('get_sealed_review', 'mcp'), ('search_teaching_basis', 'mcp'), ('submit_feedback', 'mcp')}
+
+
+def role_tools_match(agent: dict, filename: str) -> bool:
+    tools = agent.get('tools')
+    if agent.get('allow_chat_metadata') is not True or not isinstance(tools, list):
+        return False
+    bindings = set()
+    for tool in tools:
+        if not isinstance(tool, dict) or not all(isinstance(tool.get(k), str) for k in ('name', 'source')):
+            return False
+        bindings.add((tool['name'], tool['source']))
+    if len(bindings) != len(tools):
+        return False
+    if filename == 'agent.json':
+        return bindings == PATIENT_TOOLS
+    return bindings == FEEDBACK_TOOLS or bindings == FEEDBACK_TOOLS | {('knowledge_base_search', 'local')}
+
+
 def verify(directory: Path) -> dict:
     problems = []
     exports = {}
@@ -35,8 +55,7 @@ def verify(directory: Path) -> dict:
             data = json.loads(text)
             if name == 'mcps/mcp-config.example.json':
                 tools = data.get('tools') if isinstance(data, dict) else None
-                expected = {'get_turn_context', 'submit_fact_selection', 'get_sealed_review',
-                            'search_teaching_basis', 'submit_feedback'}
+                expected = {tool for tool, _ in PATIENT_TOOLS | FEEDBACK_TOOLS}
                 if (not isinstance(tools, list) or len(tools) != len(expected) or
                         {item.get('name') for item in tools if isinstance(item, dict) and isinstance(item.get('name'), str)} != expected or
                         data.get('transport') != 'streamable-http' or
@@ -53,13 +72,16 @@ def verify(directory: Path) -> dict:
                 exports[name] = 'structure_checked' if valid else 'invalid'
                 if not valid:
                     problems.append(f'invalid Nexent agent structure: {name}')
+                elif not role_tools_match(agent, name):
+                    exports[name] = 'invalid'
+                    problems.append(f'role tool bindings or chat metadata do not match: {name}')
         except (ValueError, OSError):
             problems.append(f'unreadable or invalid content: {name}')
     for name in EXPORTS:
         exports.setdefault(name, 'invalid' if (directory / name).exists() else 'missing')
     return {'problems': problems, 'exports': exports,
             'offline_verified': not problems and all(v == 'structure_checked' for v in exports.values()),
-            'scope': 'File checks only. Export provenance, role bindings, disclosure and target import require separate review.'}
+            'scope': 'File checks cover root-role tool names, sources and chat metadata. Export provenance, live bindings, knowledge scope and target import require separate review.'}
 
 
 if __name__ == '__main__':

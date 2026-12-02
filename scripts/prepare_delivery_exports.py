@@ -312,6 +312,8 @@ def main() -> None:
         # Phase 1: read, parse, structure-check and sanitise BOTH sources entirely in memory.
         # Nothing is written until both sides are ready, so a missing/corrupt second source can
         # never leave the first copy behind and a retry directly succeeds.
+        if args.review_out and Path(args.review_out).resolve().is_relative_to(DELIVERABLES.resolve()):
+            raise ValueError("审查工件须写到公开交付目录之外")
         records = [_parse_source(source, destination, mapping) for source, destination in targets]
         for _, destination in targets:
             if destination.exists():
