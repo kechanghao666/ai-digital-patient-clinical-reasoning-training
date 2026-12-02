@@ -1,5 +1,7 @@
 # Current worktree validation (2026-12-02)
 
+同日后续复核见[接续记录](../../第一阶段接续-20261202.md)。AtomGit 快进同步成功，第 71 楼可读取，全量复跑 1005 项通过。以下保留此前批次及其访问条件。
+
 ## Engineering checks
 
 - Application-source commit verified: `2a0c87838a927a23dca2f0052240db79af6835bc` (the worktree was clean during that check). This ledger refresh is documentation-only. The sample runner described below ran earlier on a dirty worktree based at `25877309b977de553d9ff9c97bcf4b0869ab50d2` and records source SHA-256 values for its input tree.

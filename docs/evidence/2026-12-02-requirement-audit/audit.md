@@ -1,5 +1,7 @@
 # 第一阶段 O/M 逐项审计（2026-12-02）
 
+同日后续复核见[接续记录](../../第一阶段接续-20261202.md)。AtomGit 快进同步成功，第 71 楼可读取，全量复跑 1005 项通过。以下保留此前批次及其访问条件。
+
 本审计对照[官方需求归档](../official-20261127/requirements.md)、[官方公告归档](../official-20261127/announcement.md)、[当前覆盖表](../../第一阶段覆盖表.md)及本仓库现存代码和证据。官方条款、项目工程目标、通行实践和可选项分开标注。工程样本、CI、模拟器与开发者自测均不视为临床审核、真人试用或官方验收。
 
 **版本边界：** 本轮验证的应用源码 commit 为 `2a0c87838a927a23dca2f0052240db79af6835bc`；该 SHA 的 GitHub verification、Python tests/sample runner/compileall、frontend typecheck/build/demo、dependency audit 与 web 检查均通过。本审计更新仅改文档，PR #1 后续 head/CI 以 GitHub 实时状态为准。AtomGit Fork `topic1/development` 仍为 `7070a2a52bdbc003280fd644f4b1d4423b6a5058`：目标是源分支祖先，但非交互推送因 GCM 无法取得密码而失败，远端复核未变化。用户已授权 Nexent 目标 `http://127.0.0.1:3000`、导入/发布及无数值上限的已配置模型调用；仍需其安全登录并提供真实平台导出/tenant 映射。官方 Nexent 导出、导入、发布、临床/学生评测及官方验收均未因此改变。
@@ -14,7 +16,7 @@
 | O6 | **官方交付建议/课题场景**：学生自主选检并覆盖不当检查 | 已实现但未达标 | 自主开单、无关检查中性结果及费用评分已有工程实现；“不当检查导致演进”的适用条件和例外须由临床人员定义，不能自行补医学因果。 | `backend/app/main.py`、`web/src/Training.tsx`、`tests/test_cases_config.py`、[临床决策审阅](../../clinical-decision-review.md) |
 | O7 | **官方**：明显错误决策触发率 100%，反馈指出错误环节 | 已实现但未达标 | 现有规则仅覆盖有限延误分支，不能证明所有明显错误都触发；须经临床人员确定行为、条件、时限、后果、例外并逐例审核。 | `tests/test_cases_config.py`、[错误决策审计](../2026-11-29-error-decision-audit/README.md)、[最终工程样本](../2026-12-02-engineering-samples-12-final/summary.json) |
 | O8 | **官方**：至少十组正常、异常或边界样本 | 证据不足 | 工程夹具 12/12 通过，不代表 10 组正式临床/教学样本；正式预期须经专业人员确认并冻结。 | [12组逐例输入输出及限制](../2026-12-02-engineering-samples-12-final/summary.json)、`scripts/run_engineering_samples.py` |
-| O9 | **官方**：相同输入独立运行三次，结论方向一致 | 证据不足 | 既有反馈重试不是三次独立生成；须以同一病例版本、相同输入开展三次独立训练并纳入失败/超时。 | [历史反馈完成记录](../2026-11-12-trusted-feedback-completion.json)、[续接验证边界](../2026-12-02-continuation-validation/README.md) |
+| O9 | **官方**：相同输入独立运行三次，结论方向一致 | 证据不足 | 12 个相同输入各独立运行三次，36 个模拟会话逐项结果一致，[对应训练与指纹](o9-three-runs.json)。正式 Nexent 三次独立运行仍待实测。 | [历史反馈完成记录](../2026-11-12-trusted-feedback-completion.json)、[续接验证边界](../2026-12-02-continuation-validation/README.md) |
 | O10a | **官方**：单次交互首个有效正文 ≤5 秒 | 未达标 | 最近真实单问 7.6735 秒；历史候选三问 9.920/8.187/8.338 秒。无新真实延测。 | [真实单问时点](../2026-12-01-engineering-handoff/browser-real.json)、[候选三问](../2026-11-27-o10a-candidate-real-three-turns.json)、[阻塞](../2026-12-02-platform-readiness/README.md) |
 | O10b | **官方**：单次交互完整回答可见且持久化 ≤60 秒 | 证据不足 | 最近真实样本仅 n=1；页面正文与保存事件匹配，但不足以证明稳定性。历史候选 3/3 不能替代当前版本测量。 | 同 O10a 记录；后续按[平台复验步骤](../2026-12-02-platform-readiness/README.md)记录请求关联、失败和超时 |
 | O11 | **官方**：干净环境一次部署成功；现场随机至少三条 | 已有工程证据，未达标 | 仅有同机/托管环境合成部署证据；独立机器与正式现场随机尚未执行。本轮已准备[操作员 runbook 与空白记录表](o11-live-runbook-and-forms.md)，不代表实测。 | [历史干净克隆](../2026-11-25-clean-copy-deployment.json)、[部署指南](../../deployment.md)、[本轮 runbook](o11-live-runbook-and-forms.md) |
