@@ -14,7 +14,7 @@
 | IMPORT.md | ✅ | 平台导入步骤 |
 | CHECKLIST.md | ✅ | 本文件 |
 | mcps/mcp-config.example.json | ✅ | 自定义 MCP 注册示例（无凭据） |
-| `agent.json`、`feedback/agent.json` | ❌ | **须从 Nexent 平台实际导出；当前缺失** |
+| `agent.json`、`feedback/agent.json` | ✅ | 12 月 8 日从来源工作台导出，两个公开副本通过平台导入格式校验 |
 | skills/ | N/A | 未使用平台 Skill |
 | mcps/ | ✅ | 代码在 `backend/app/mcp_server.py`，示例配置已提供 |
 
@@ -43,16 +43,16 @@
 | 提交边界记录 | ✅ | `turn_boundaries` 表记录 committed/rejected/not_open/failed |
 | 平台连通性 | ⚠️ | 需在目标实例注册并测试 |
 
-## 4. 智能体配置（待平台导出后逐项核对）
+## 4. 智能体配置（来源实例与目标实例分别核对）
 
 | 项 | 状态 | 要求 |
 |---|---|---|
-| 病人智能体名称/版本 | ❌ | 由 两份平台导出分别提供；仅启用 `get_turn_context`、`submit_fact_selection` |
-| 反馈智能体名称/版本 | ❌ | 由 两份平台导出分别提供；按协议启用反馈工具 |
+| 病人智能体名称/版本 | ✅ | 来源 digital_patient_stemi（ID 2），平台 v2.8.4；仅启用 `get_turn_context`、`submit_fact_selection` |
+| 反馈智能体名称/版本 | ✅ | 来源 clinical_feedback_stemi（ID 3），平台 v2.8.4；三个反馈 MCP 工具及内置知识库检索 |
 | 模型 | ⚠️ | 目标实例须实际可用并授权 |
 | 知识库挂载 | ⚠️ | 仅反馈智能体挂载教学依据库 |
 | `allow_chat_metadata` | ⚠️ | 两智能体均须为 `true` |
-| 导出脱敏 | ❌ | 平台导出后运行 `scripts/prepare_delivery_exports.py` 生成公开副本并产出脱敏审查工件；工具本身已就绪并用合成导出测试覆盖 |
+| 导出脱敏 | ✅ | 已生成两份公开副本，租户、MCP 地址和反馈知识库索引已替换，原件及审查记录保存在受保护目录 |
 
 ## 5. 五病例完整闭环
 
@@ -85,7 +85,7 @@
 
 ## 8. 已知缺失与开放项
 
-- `agent.json`（病人）和 `feedback/agent.json`（反馈） 尚未从 Nexent 平台最终导出。
-- 真实模型授权、额度与实例导入未执行。
+- 两份公开导出仍待在独立目标实例完成导入、重绑、发布和五例复测。
+- 已获模型调用授权。本批次仅做导出与格式校验，未发起模型调用。
 - 医学审核、临床分支、教学歧义（CAP 4 评分差异 + 10 待审场景）待裁决。
 - 学生/专家真实评测、演示视频官方发布、上游 PR 合入与验收申请由负责人处理。

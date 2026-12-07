@@ -78,7 +78,7 @@
 
 ## 步骤 5：在干净实例导入并验证
 
-1. 在新实例注册同一 MCP（步骤 1）。
+1. 在新实例注册同一 MCP（步骤 1）。在两个公开文件的工作副本中，将 `target-tenant` 和 `https://nexent.test/mcp` 分别改为目标租户与已注册的 MCP 地址。反馈角色另需把 `target-teaching-basis-index` 换成步骤 3 建成的教学依据库索引。确认目标模型名称和 ID，再执行导入。
 2. 导入脱敏后的 `agent.json`（病人）和 `feedback/agent.json`（反馈）。
 3. 逐项核对映射：模型 ID、工具列表、知识库挂载、`allow_chat_metadata`。
 4. 重新发布两个智能体。

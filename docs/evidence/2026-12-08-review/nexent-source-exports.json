@@ -1,0 +1,35 @@
+{
+  "source": "Nexent v2.8.4, authenticated local workbench export",
+  "exported_at_utc": "2026-12-07T16:57:29.053022+00:00",
+  "exports": [
+    {
+      "public_file": "agent.json",
+      "source_agent_id": 2,
+      "name": "digital_patient_stemi",
+      "platform_response_sha256": "b214f9fa494fb611f41a7b015aa4905095e3cbccca598eae159ac10754b58275",
+      "source_data_sha256": "8cc2ff7aa39b34b505a07e547ef3327c8a1109198886b4969bd60cd9dbcfc738",
+      "public_sha256": "aea33bede68462294407cc8a5f3c6964ca8823cdc93d84c233317a2c420cfdca",
+      "platform_import_request_schema_accepted": true
+    },
+    {
+      "public_file": "feedback/agent.json",
+      "source_agent_id": 3,
+      "name": "clinical_feedback_stemi",
+      "platform_response_sha256": "9ffb920af158b65befb34ad3f35cc415fac80575bbf355359199c7819d1909ee",
+      "source_data_sha256": "6f630fe1fc3437625fb532382f15c8584fdeeb06e3c54d73a624a27051b7481f",
+      "public_sha256": "82bb18a3c939dba3930477c92a323eb24b286b5b9f90a3d5a33b275434d60612",
+      "platform_import_request_schema_accepted": true
+    }
+  ],
+  "package_check": {
+    "problems": [],
+    "exports": {
+      "agent.json": "structure_checked",
+      "feedback/agent.json": "structure_checked"
+    },
+    "offline_verified": true,
+    "scope": "File checks cover root-role tool names, sources and chat metadata. Export provenance, live bindings, knowledge scope and target import require separate review."
+  },
+  "independent_target_import_tested": false,
+  "new_model_calls": 0
+}
