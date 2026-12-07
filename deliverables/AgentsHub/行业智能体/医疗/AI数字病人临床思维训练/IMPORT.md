@@ -1,6 +1,6 @@
 # AI 数字病人临床思维训练 — Nexent 导入说明
 
-> 本说明供在独立 Nexent 实例复现使用。`agent.json`（病人）和 `feedback/agent.json`（反馈） 必须由来源平台分别实际导出，不能手写替代。
+本包已包含从来源平台导出的两个角色。部署者完成步骤 1–3 后，直接按步骤 5 导入本包内的工作副本。步骤 4 供发布者在角色配置变更后重新制作公开包时使用。
 
 ## 前置条件
 
@@ -43,7 +43,7 @@
 - 启用工具：仅 `get_turn_context`、`submit_fact_selection`。
 - 不挂载教学知识库。
 - 必须设置 `allow_chat_metadata=true`。
-- 提示词要点：见 [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/nexent-integration.md)。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/48b9805f9836912271bae508bb44af93161aa73a/docs/nexent-integration.md)。
 
 ### 反馈智能体
 
@@ -55,7 +55,7 @@
 2. 关闭跨学生共享记忆。只向反馈智能体挂载该库；病人智能体不得挂载。
 3. 记录实际知识库名称/ID，填入 `CHECKLIST.md`。
 
-## 步骤 4：导出并脱敏
+## 步骤 4（仅发布者）：导出并脱敏
 
 1. 在平台导出病人与反馈智能体，将两个平台原件保存在受保护目录，再分别准备病人与反馈的公开副本。
 2. 检查导出内容，移除或替换以下敏感字段后再用于公开导入：
@@ -76,6 +76,6 @@
 
 ## 参考文档
 
-- [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/nexent-integration.md)
-- [`docs/agent-config-draft.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/agent-config-draft.md)
-- [`docs/deployment.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/deployment.md)
+- [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/48b9805f9836912271bae508bb44af93161aa73a/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/48b9805f9836912271bae508bb44af93161aa73a/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/48b9805f9836912271bae508bb44af93161aa73a/docs/deployment.md)

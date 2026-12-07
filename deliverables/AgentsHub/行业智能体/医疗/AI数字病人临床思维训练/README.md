@@ -14,12 +14,12 @@
 
 Nexent v2.8.4。两个角色使用讯飞星火 Spark X2.6-4B，无自定义 Skill。病人启用两个可信 MCP 工具，不挂载教学知识库。反馈角色具备三个反馈 MCP 工具和平台知识库检索能力，运行时使用 compact 协议；本次验证仅向反馈角色绑定本项目教学依据库。
 
-1. 从[配套开源工程](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training)检出 `2a38e32729eefb5626041fc03ea6c967a94dda6d`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
+1. 从[配套开源工程](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training)检出 `48b9805f9836912271bae508bb44af93161aa73a`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
 2. 按 [IMPORT.md](IMPORT.md) 配置真实模式、鉴权 MCP、模型与知识库。分别导入、核对并发布两个角色。产品后端设置 `NEXENT_PATIENT_PROTOCOL=dual`、`NEXENT_FEEDBACK_PROTOCOL=compact`，角色名填写目标平台实际发布的内部名称。
 3. 从产品根目录启动 `python -m backend.app.mcp_server` 和 `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`。两进程共用本次训练的数据目录和可信回合库。教师建班布置任务，学生完成并封存训练，教师在反馈复核页面可查看模型草稿。模型超时或提交不合规时，页面保留失败状态。
 
 ## 证据与披露
 
-[使用手册](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/user-guide.md) · [部署与账号](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/deployment.md) · [3 分 40 秒模拟器演示](https://raw.githubusercontent.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/evidence/2026-11-29-delivery-review/simulator-workflow.mp4) · [AtomGit 工程记录](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development)
+[使用手册](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/48b9805f9836912271bae508bb44af93161aa73a/docs/user-guide.md) · [部署与账号](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/48b9805f9836912271bae508bb44af93161aa73a/docs/deployment.md) · [3 分 40 秒模拟器演示](https://raw.githubusercontent.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/48b9805f9836912271bae508bb44af93161aa73a/docs/evidence/2026-11-29-delivery-review/simulator-workflow.mp4) · [AtomGit 工程记录](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development)
 
-病例和教学轨迹均为合成数据。病例与依据为教学草稿，专业评审及真人学生抽检仍待进行。项目采用 MIT 许可；模型由服务方提供，仓库不分发模型权重。Codex 用于工程实现、模拟测试与文档整理。依赖、模型与内容来源详见[第三方资源及 AI 使用披露](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/third-party-and-ai-disclosure.md)。
+病例和教学轨迹均为合成数据。病例与依据为教学草稿，专业评审及真人学生抽检仍待进行。项目采用 MIT 许可；模型由服务方提供，仓库不分发模型权重。Codex 用于工程实现、模拟测试与文档整理。依赖、模型与内容来源详见[第三方资源及 AI 使用披露](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/48b9805f9836912271bae508bb44af93161aa73a/docs/third-party-and-ai-disclosure.md)。
