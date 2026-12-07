@@ -2,6 +2,8 @@
 
 **同日后续进展**：Docker 恢复后，已用原项目租户管理员登录 Nexent v2.8.4，分别导出病人和反馈角色。两份公开副本均通过交付包核验和 Nexent 容器导入格式校验。接下来是独立实例导入、绑定和五例实跑。[来源与校验指纹](nexent-source-exports.json)。以下为此前复盘。
 
+**提交版本复验**：重新导入公开包后，五例首次 2/5，三个失败病例另开训练复验 3/3。教师端可读五环节反馈。真实学生入口单问 9.1661 秒，超过 5 秒。两轮均在同一 Nexent 实例，完整记录见[提交版本的来源、失败与成功批次](official-pr-validation.json)。
+
 ## 报名、交付与日期
 
 12 月 1 日 22:46，报名人已在第 71 楼提交中期视频与 AtomGit 过程分支。12 月 7 日 14:53:43，主办方账号 atomgit_01 在该楼回复“您好！请提供提交的PR链接。”12 月 8 日逐页核查官方 AgentsHub 的公开 PR 共 253 条，未找到报名账号 kechanghao 提交的成果 PR。同题 !226（Alan_wu）与 !192（gcw_wkjJV71x）均属他人。个人 Fork 开发分支及 GitHub 工程 PR #1 可查看进度。正式成果应从个人 Fork 向 ModelEngine/AgentsHub 的 main 发起 PR。[主办方回复](https://gitcode.com/org/ModelEngine/discussions/26#discussion-reply-6a1280c4c4c94fa1bb9ab09a8792edb1) · [官方 PR 列表](https://gitcode.com/ModelEngine/AgentsHub/merge_requests) · [GitHub 工程 PR](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/pull/1)

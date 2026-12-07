@@ -35,30 +35,19 @@
    - 自定义请求头：`Authorization: Bearer <MCP_SERVICE_TOKEN>`
 5. 执行连通性测试，确认平台可扫描工具列表。
 
-## 步骤 2：创建/导入智能体
+## 步骤 2：核对待导入角色配置
 
 ### 病人智能体
 
-- 内部名称示例：`digital_patient_stemi`（按目标实例命名）。
+- 内部名称示例：`clinical_reasoning_release_patient`（按目标实例命名）。
 - 启用工具：仅 `get_turn_context`、`submit_fact_selection`。
 - 不挂载教学知识库。
 - 必须设置 `allow_chat_metadata=true`。
-- 提示词要点：见 [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e/docs/nexent-integration.md)。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/nexent-integration.md)。
 
-### 反馈智能体（二选一）
+### 反馈智能体
 
-#### review_tool 协议
-- 启用工具：`get_sealed_review`、`search_teaching_basis`、`submit_feedback`。
-- 挂载教学依据知识库（`knowledge/teaching_basis/`）。
-- 设置 `allow_chat_metadata=true`。
-- 后端环境：`NEXENT_FEEDBACK_PROTOCOL=review_tool`（默认）。
-
-#### compact 协议
-- 启用工具：仅 `submit_feedback`。
-- 挂载教学依据知识库。
-- 设置 `allow_chat_metadata=true`。
-- 后端环境：`NEXENT_FEEDBACK_PROTOCOL=compact`。
-- 提示词要点：模型只提交 stage/comment/improvement，由服务端绑定依据与证据。
+导入 `feedback/agent.json`，内部名称为 `clinical_reasoning_release_feedback`。启用元数据传递，核对三个 MCP 工具 `get_sealed_review`、`search_teaching_basis`、`submit_feedback` 及内置知识库检索，确认能访问步骤 3 的教学依据库。配套后端设置 `NEXENT_FEEDBACK_PROTOCOL=compact`。系统从封存快照构造本轮输入；智能体通过 `submit_feedback` 提交五项草稿，服务端绑定本案依据和事件。学生待复核页面与教师草稿的可见范围不同。
 
 ## 步骤 3：上传知识库
 
@@ -87,6 +76,6 @@
 
 ## 参考文档
 
-- [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e/docs/nexent-integration.md)
-- [`docs/agent-config-draft.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e/docs/agent-config-draft.md)
-- [`docs/deployment.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/c7460cd83ce2c09d627a35ee7d324bf8ef0ad32e/docs/deployment.md)
+- [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2a38e32729eefb5626041fc03ea6c967a94dda6d/docs/deployment.md)
