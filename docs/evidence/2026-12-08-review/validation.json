@@ -1,0 +1,72 @@
+{
+  "date_beijing": "2026-12-08",
+  "tested_source": "bc9aa561efb56fb2f7dc3cd8fc2bca8c77f1979a",
+  "samples": {
+    "selected_samples": [
+      "SIM-01",
+      "SIM-02",
+      "SIM-03",
+      "SIM-04",
+      "SIM-05",
+      "SIM-06",
+      "SIM-07",
+      "SIM-08",
+      "SIM-09",
+      "SIM-10",
+      "SIM-11",
+      "SIM-12"
+    ],
+    "samples": 12,
+    "complete": 12,
+    "engineering_pass": 12,
+    "formal_acceptance": false,
+    "original_database_unchanged": true
+  },
+  "browser": {
+    "mode": "simulator",
+    "public_case": "CASE-004",
+    "real_model_calls": 0,
+    "temporary_data_removed": true,
+    "browser_exit_code": 0,
+    "checks_passed": 13,
+    "checks_total": 13
+  },
+  "session": {
+    "case_id": "CAP-001",
+    "version": 2,
+    "session_id": "10c4a65c-84f7-4e0f-967b-3704e272f636",
+    "seal_seq": 12,
+    "feedback_source": "local_rules",
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ]
+  },
+  "score": {
+    "total_score": 13,
+    "max_score": 16
+  },
+  "formal_forms_filled_rows": {
+    "qa_20rounds": 0,
+    "student_expert": 0,
+    "error_evolution": 0
+  },
+  "archived_video_bytes": 3915140,
+  "archived_video_sha256": "a8f9ab0ea49416535380e339c890b11cf1144da23fd4d57954f1a3efde069c05",
+  "raw_local_sha256": {
+    "local-only/review-20261208-case004/run.json": "6c0ca3f550d5d01cb7e2bda2de389283df8ad63cb70dfab7043eed6e1bc9d91c",
+    "local-only/review-20261208-case004/isolation.json": "b5fbc2308130e359a61841887ed3c1ddc9b5df0f5466606dbaa01827f97c80eb",
+    "local-only/review-20261208-samples/summary.json": "dc71f37beab53cf65608af13b15626739c580a9d7b639b8c29feff08ba22f029",
+    "local-only/review-20261208-forms.json": "b1d179a79bf763ef8c0034eaf6a004151770ae0253163eb3769863d50556de5c",
+    "local-only/full-review-20261208.log": "79bef0b0d5c8fd3ad993693296466ee8b53f36ed7d84413f924eb7c76b33b2c0"
+  },
+  "full_pytest": {
+    "passed": 1013,
+    "failed": 0,
+    "elapsed_seconds": 246.53,
+    "exit_code": 0
+  }
+}
