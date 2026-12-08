@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import defaultdict
 from datetime import date, datetime, timezone
 import sqlite3
 from typing import Any, Callable
@@ -16,6 +17,7 @@ from .department_config import (
     config_path_for_case_store,
     load_department_config,
 )
+from .department_coverage import build_department_coverage
 from .integration.case_training import CaseTrainingStore
 from .integration.knowledge import KnowledgeStore
 from .models import CaseDefinition, ReviewStatus
@@ -134,18 +136,54 @@ def build_router(get_store: Callable[[], CaseStore], current_teacher: Callable[.
 
     @router.get("/department-catalog")
     def department_catalog(_: str = Depends(current_teacher)) -> dict[str, Any]:
-        """返回部署管理员已启用的参考目录项；教师账号只能读取。"""
+        """返回部署管理员已启用的参考目录项；教师账号只能读取。
+
+        Each enabled item carries the current case counts so an enabled but empty
+        department is visibly empty rather than looking like teaching content.
+        """
         try:
             config = load_department_config(config_path_for_case_store(get_store()))
         except DepartmentConfigError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
-        return {
-            **catalog_for_teacher(
-                enabled_departments=set(config.enabled_departments),
-                enabled_subspecialties=set(config.enabled_subspecialties),
-            ),
-            "configured": config.configured,
-        }
+        catalog = catalog_for_teacher(
+            enabled_departments=set(config.enabled_departments),
+            enabled_subspecialties=set(config.enabled_subspecialties),
+        )
+        department_cases: dict[str, set[str]] = defaultdict(set)
+        department_versions: dict[str, int] = defaultdict(int)
+        subspecialty_cases: dict[str, set[str]] = defaultdict(set)
+        subspecialty_versions: dict[str, int] = defaultdict(int)
+        for item in get_store().list_all():
+            department_code = item.get("department_code")
+            subspecialty_code = item.get("subspecialty_code")
+            if department_code:
+                department_cases[department_code].add(item["case_id"])
+                department_versions[department_code] += 1
+            if subspecialty_code:
+                subspecialty_cases[subspecialty_code].add(item["case_id"])
+                subspecialty_versions[subspecialty_code] += 1
+        for department in catalog["departments"]:
+            code = department["code"]
+            department["case_count"] = len(department_cases[code])
+            department["version_count"] = department_versions[code]
+            department["has_cases"] = department["case_count"] > 0
+            for child in department["subspecialties"]:
+                child_code = child["code"]
+                child["case_count"] = len(subspecialty_cases[child_code])
+                child["version_count"] = subspecialty_versions[child_code]
+                child["has_cases"] = child["case_count"] > 0
+        return {**catalog, "configured": config.configured}
+
+    @router.get("/department-coverage")
+    def department_coverage(_: str = Depends(current_teacher)) -> dict[str, Any]:
+        """返回只读的科室—病例覆盖清单，逐项区分目录、启用、病例、训练和审核。"""
+        try:
+            config = load_department_config(config_path_for_case_store(get_store()))
+        except DepartmentConfigError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        return build_department_coverage(
+            get_store(), config, get_knowledge(), get_training().all()
+        )
 
     @router.get("/cases/{case_id}/versions/{version}/teaching-basis")
     def basis_coverage(case_id: str, version: int, _: str = Depends(current_teacher)) -> dict[str, Any]:

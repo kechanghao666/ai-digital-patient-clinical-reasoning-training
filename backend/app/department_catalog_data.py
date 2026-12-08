@@ -298,3 +298,126 @@ EXCLUDED_LEVEL_3_ITEMS = {
     "04.05.01": "肺脏移植项目",
     "04.06.01": "心脏移植项目",
 }
+# 国家参考口径 34/143 与教学可选口径 34/120 的逐项对账。
+# 138 个编码已核对（120 个可选命名 L2 + 17 个“其他/其它”兜底 L2 + 1 个 99.01 管理类）；
+# 另 5 个候选项的统计归属待核：07.07（1994 原始目录有、合并文本无）
+# 以及 4 个医疗美容二级名称（法规确认名称与层级，未取得目录编码）。
+# 138 + 5 = 143 只是与公开总数的算术相等，不等于官方逐项确认，
+# 也不把候选项加入可选目录。
+REFERENCE_COUNT_RECONCILIATION = {
+    "public_reported_level_1": 34,
+    "public_reported_level_2": 143,
+    "selectable_level_1": 34,
+    "selectable_level_2": 120,
+    "reference_only_level_2": 18,
+    "reference_only_breakdown": {
+        "placeholder_other": 17,
+        "administrative_infection_management": 1,
+    },
+    "coded_rows_verified": 138,
+    "unresolved_level_2": 5,
+    "unresolved_breakdown": {
+        "version_conflict": 1,
+        "uncoded_medical_cosmetology": 4,
+    },
+    "arithmetic": "138 个编码已核对 + 5 个候选项的统计归属待核 = 143",
+    "arithmetic_matches_public_total": True,
+    "official_item_confirmation": False,
+    "official_item_confirmation_note": (
+        "公开答复只给出 34/143 总数，未提供可逐项核对的明细；这里的 138 + 5 = 143 "
+        "只是算术相符，不等于官方逐项确认，也不是完整国家目录。"
+    ),
+    "basis": {
+        "public_total": "cq-2024-catalog-count",
+        "coded_rows": "consolidated-20120318（合并文本中 138 个按代码形态识别的 L2 行）",
+        "placeholder_and_admin": "consolidated-20120318（17 个其他项 + 99.01）",
+        "version_conflict": "moh-1994-27 列有 07.07；consolidated-20120318 未见",
+        "medical_cosmetology": "moh-2002-19 第2条确认四个二级名称；未提供目录编码",
+    },
+    "conclusion": (
+        "138 个编码已核对，另 5 个候选项的统计归属待核。"
+        "本轮不把兜底项、管理项、版本冲突项或未编码名称加入教学可选目录；"
+        "教学可选计数保持 34/120，算术相等与官方逐项确认分开记录。"
+    ),
+}
+
+# 仍待核项逐项明细。UNRESOLVED_SOURCE_ITEMS 保留原有汇总键以兼容既有调用；
+# 本表给出四个医疗美容名称的逐项出处，避免把“14.*”当成一个可创建编码。
+UNRESOLVED_SOURCE_DETAILS = (
+    {
+        "item_key": "07.07",
+        "name": "小儿血液病专业",
+        "parent_code": "07",
+        "level": 2,
+        "status": "version_conflict",
+        "reason": (
+            "1994 年《医疗机构诊疗科目名录》原始目录列有 07.07；"
+            "采用的 2012-03-18 合并文本未见此项；未找到明确删除、改码或废止文件，"
+            "当前适用版本不能确认。"
+        ),
+        "sources": ["moh-1994-27", "consolidated-20120318"],
+        "disposition": "不加入可选目录，待取得正式修订依据后处理",
+    },
+    {
+        "item_key": "14.*-1",
+        "name": "美容外科",
+        "parent_code": "14",
+        "level": 2,
+        "status": "uncoded",
+        "reason": (
+            "《医疗美容服务管理办法》第2条确认其为医疗美容科二级科目；"
+            "可取得的目录文本未给对应编码。"
+        ),
+        "sources": ["moh-2002-19", "consolidated-20120318"],
+        "disposition": "不猜编码，列为待核",
+    },
+    {
+        "item_key": "14.*-2",
+        "name": "美容牙科",
+        "parent_code": "14",
+        "level": 2,
+        "status": "uncoded",
+        "reason": (
+            "《医疗美容服务管理办法》第2条确认其为医疗美容科二级科目；"
+            "可取得的目录文本未给对应编码。"
+        ),
+        "sources": ["moh-2002-19", "consolidated-20120318"],
+        "disposition": "不猜编码，列为待核",
+    },
+    {
+        "item_key": "14.*-3",
+        "name": "美容皮肤科",
+        "parent_code": "14",
+        "level": 2,
+        "status": "uncoded",
+        "reason": (
+            "《医疗美容服务管理办法》第2条确认其为医疗美容科二级科目；"
+            "可取得的目录文本未给对应编码。"
+        ),
+        "sources": ["moh-2002-19", "consolidated-20120318"],
+        "disposition": "不猜编码，列为待核",
+    },
+    {
+        "item_key": "14.*-4",
+        "name": "美容中医科",
+        "parent_code": "14",
+        "level": 2,
+        "status": "uncoded",
+        "reason": (
+            "《医疗美容服务管理办法》第2条确认其为医疗美容科二级科目；"
+            "可取得的目录文本未给对应编码。"
+        ),
+        "sources": ["moh-2002-19", "consolidated-20120318"],
+        "disposition": "不猜编码，列为待核",
+    },
+)
+
+# 18 个“国家参考但非教学可选”的 L2 均有明确来源；单独标注来源和类别，
+# 以便覆盖清单区分“目录中不存在”与“存在但按教学口径排除”。
+EXCLUDED_LEVEL_2_SOURCE_IDS = {
+    code: ("consolidated-20120318") for code in EXCLUDED_LEVEL_2_ITEMS
+}
+EXCLUDED_LEVEL_2_KINDS = {
+    code: ("administrative" if code == "99.01" else "placeholder")
+    for code in EXCLUDED_LEVEL_2_ITEMS
+}

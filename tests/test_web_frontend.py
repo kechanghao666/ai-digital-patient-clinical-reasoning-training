@@ -106,3 +106,22 @@ def test_teacher_review_save_receipt_survives_refresh_and_names_its_training():
         assert "页面刷新失败" in src  # saved-but-refresh-failed is stated, not hidden by the refresh
         assert flat.count("activeSession.current!==session)return") >= 3  # reject / success / post-refresh
         assert "refreshed===false" in flat
+
+def test_teacher_case_entry_shows_department_coverage_and_empty_departments():
+    # The teacher case list used to show only free-text specialty. This guard keeps the minimal
+    # repair visible: a department filter, mapped department names, a unique-case count, explicit
+    # zero-case wording and a version label in the assignment picker. No JS runtime is configured.
+    case_manager = (ROOT / "web/src/pages/teacher/CaseManager.tsx").read_text(encoding="utf-8")
+    classes = (ROOT / "web/src/pages/teacher/Classes.tsx").read_text(encoding="utf-8")
+    assert "科室—病例覆盖清单" in case_manager
+    assert "按科室筛选" in case_manager
+    assert "0 病例不计入统计" in case_manager
+    assert "departmentCoverage.totals.cases_unique" in case_manager
+    assert "versionPath(v)" in case_manager
+    assert "reloadCoverage" in case_manager
+    assert "await reloadCoverage()" in case_manager
+    assert "filter.trim()" in case_manager
+    assert "reviewLabel(v)" in case_manager
+    assert "item.latest.review_status_label" in case_manager
+    assert "departmentPath(c)" in classes
+    assert "v{c.version}" in classes

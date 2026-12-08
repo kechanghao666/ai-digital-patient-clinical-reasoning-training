@@ -1,9 +1,17 @@
 import { useMemo, useRef, useState } from "react";
 import { ApiError, enc, get, mutate, request } from "../../api";
-import { REVIEW_STATUS, type DepartmentCatalog } from "../../types";
+import { REVIEW_STATUS, type DepartmentCatalog, type DepartmentCoverage } from "../../types";
 import { Loading, Msg, Panel, useAction, useLoad } from "../../ui";
 
-interface Version { case_id: string; public_id: string; version: number; title: string; specialty: string; department_code: string | null; subspecialty_code: string | null; review_status: string; source: string; source_case_id: string | null; source_version: number | null; authored_by: string | null; reviewer: string | null; review_date: string | null; training_stopped: boolean; stopped_at: number | null; stopped_by: string | null; stop_reason: string | null; }
+interface Version {
+  case_id: string; public_id: string; version: number; title: string; specialty: string;
+  department_code: string | null; subspecialty_code: string | null; review_status: string;
+  source: string; source_case_id: string | null; source_version: number | null;
+  authored_by: string | null; reviewer: string | null; review_date: string | null;
+  reviewer_account_id: string | null; reviewer_qualification_id: string | null;
+  training_stopped: boolean; stopped_at: number | null; stopped_by: string | null;
+  stop_reason: string | null;
+}
 interface AuditEvent { case_id: string; case_version: number; public_id: string; action: string; actor_id: string; occurred_at: string; status_from?: string | null; status_to?: string | null; reviewer_label?: string; reviewer_qualification_id?: string; review_date?: string; reason?: string; rollback_from_version?: number; }
 interface VersionDiff { from_version: number; to_version: number; changes: { field: string; before: unknown; after: unknown }[]; }
 interface Qualifications { account_linked: boolean; display_name?: string; server_today: string; records: { qualification_id: string; department_code: string; subspecialty_code: string | null; valid_from: string; valid_until: string; effective_status: string }[]; }
@@ -35,6 +43,8 @@ const fmtAuditTime = (value: string) => new Date(value).toLocaleString("zh-CN");
 export function CaseManager({ selected }: { selected?: string }) {
   const { data: versions, error, reload } = useLoad(() => get<Version[]>("/api/teacher/cases"), []);
   const { data: deptCatalog, error: deptCatalogError } = useLoad(() => get<DepartmentCatalog>("/api/teacher/department-catalog"), []);
+  const { data: departmentCoverage, reload: reloadCoverage } = useLoad(
+    () => get<DepartmentCoverage>("/api/teacher/department-coverage"), []);
   const { data: qualifications, error: qualificationError, reload: reloadQualifications } = useLoad(() => get<Qualifications>("/api/teacher/reviewer-qualifications"), []);
   const [current, setCurrent] = useState<Version | null>(null);
   const [draft, setDraft] = useState<CaseJson | null>(null);
@@ -53,6 +63,7 @@ export function CaseManager({ selected }: { selected?: string }) {
   const [rollbackReason, setRollbackReason] = useState("");
   const [rollbackConfirm, setRollbackConfirm] = useState(false);
   const [filter, setFilter] = useState("");
+  const [deptFilter, setDeptFilter] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
   const { busy, run } = useAction();
   void selected;
@@ -63,9 +74,34 @@ export function CaseManager({ selected }: { selected?: string }) {
     [deptCatalog, draft?.department_code]);
   const departmentListed = Boolean(deptCatalog?.departments.some(d => d.code === draft?.department_code));
   const subspecialtyListed = Boolean(currentDept?.subspecialties.some(s => s.code === draft?.subspecialty_code));
+  const deptName = (code?: string | null) => deptCatalog?.departments.find(d => d.code === code)?.name || code || "";
+  const subName = (dept?: string | null, sub?: string | null) => {
+    const department = deptCatalog?.departments.find(d => d.code === dept);
+    return department?.subspecialties.find(s => s.code === sub)?.name || sub || "";
+  };
+  const versionPath = (v: Version) => {
+    if (!v.department_code) return "未映射（待教师确认）";
+    const child = v.subspecialty_code ? `/${subName(v.department_code, v.subspecialty_code)}` : "";
+    const codes = v.subspecialty_code ? `${v.department_code}/${v.subspecialty_code}` : v.department_code;
+    return `${deptName(v.department_code)}${child}（${codes}）`;
+  };
+  const reviewLabel = (v: Version) => {
+    if (v.review_status === "published") {
+      const credentialed = Boolean(v.reviewer && v.review_date && v.reviewer_account_id && v.reviewer_qualification_id);
+      return credentialed ? "已发布，医学审核凭证齐备" : "已发布，审核凭证待核";
+    }
+    return REVIEW_STATUS[v.review_status] || v.review_status;
+  };
 
-  const grouped = useMemo(() => (versions || []).filter((v) => `${v.title} ${v.case_id} ${v.public_id} ${v.specialty}`.toLowerCase().includes(filter.toLowerCase()))
-    .sort((a, b) => a.public_id.localeCompare(b.public_id) || b.version - a.version), [versions, filter]);
+  const grouped = useMemo(() => (versions || []).filter((v) => {
+    if (deptFilter && v.department_code !== deptFilter) return false;
+    const searchable = [
+      v.title, v.case_id, v.public_id, v.specialty,
+      deptName(v.department_code), subName(v.department_code, v.subspecialty_code),
+    ].join(" ");
+    return searchable.toLowerCase().includes(filter.toLowerCase());
+  }).sort((a, b) => a.public_id.localeCompare(b.public_id) || b.version - a.version),
+  [versions, filter, deptFilter, deptCatalog]);
   if (!versions) return <Loading error={error} onRetry={reload} />;
 
   const path = (v: { case_id: string; version: number }) => `/api/teacher/cases/${enc(v.case_id)}/versions/${v.version}`;
@@ -109,6 +145,7 @@ export function CaseManager({ selected }: { selected?: string }) {
       loadEditor(await get<CaseJson>(path(result)), meta);
       setAuditEvents(await get<AuditEvent[]>(path(result) + "/audit"));
       setIssues({ issues: result.issues });
+      await reloadCoverage();
     } catch (e) {
       if (e instanceof ApiError && (e.detail as any)?.issues) setIssues({ valid: false, issues: (e.detail as any).issues });
       throw e;
@@ -120,6 +157,7 @@ export function CaseManager({ selected }: { selected?: string }) {
     const list = await get<Version[]>("/api/teacher/cases");
     setCurrent(list.find((v) => v.case_id === current.case_id && v.version === current.version) || null);
     setAuditEvents(await get<AuditEvent[]>(path(current) + "/audit"));
+    await reloadCoverage();
   }, "状态已更新");
   const stopVersion = () => current && run("stop", async () => {
     await mutate(`stop-case:${current.case_id}:${current.version}`, "POST",
@@ -129,6 +167,7 @@ export function CaseManager({ selected }: { selected?: string }) {
     setCurrent(list.find((v) => v.case_id === current.case_id && v.version === current.version) || null);
     setAuditEvents(await get<AuditEvent[]>(path(current) + "/audit"));
     setStopOpen(false); setStopReason(""); setStopConfirm(false);
+    await reloadCoverage();
   }, "已停止该版本接受新训练，已有训练与评分保留");
   const caseVersions = current ? versions.filter((v) => v.case_id === current.case_id).sort((a, b) => a.version - b.version) : [];
   const hasLaterVersion = current ? caseVersions.some((v) => v.version > current.version) : false;
@@ -151,6 +190,7 @@ export function CaseManager({ selected }: { selected?: string }) {
       get<AuditEvent[]>(path(result) + "/audit"),
     ]);
     setCoverage(cov); loadEditor(raw, meta); setAuditEvents(audit);
+    await reloadCoverage();
   }, "已创建新的回退草稿；历史版本未改写，草稿须重新审核");
   const importFile = async (file: File) => {
     try {
@@ -178,12 +218,66 @@ export function CaseManager({ selected }: { selected?: string }) {
           <button className="btn" onClick={() => fileInput.current?.click()}>导入 JSON</button>
         </div>
       </div>
-      <div className="row" style={{ gap: 28 }}>
+      <div className="row" style={{ gap: 28, flexWrap: "wrap" }}>
+        <span className="small"><span className="faint">唯一病例</span> <b>{new Set(versions.map((v) => v.case_id)).size}</b></span>
         <span className="small"><span className="faint">病例版本</span> <b>{versions.length}</b></span>
-        <span className="small"><span className="faint">教师草稿</span> <b>{versions.filter((v) => v.source === "teacher").length}</b></span>
+        <span className="small"><span className="faint">教师病例</span> <b>{versions.filter((v) => v.source === "teacher").length}</b></span>
+        <span className="small"><span className="faint">草稿</span> <b>{versions.filter((v) => v.review_status === "draft").length}</b></span>
+        <span className="small"><span className="faint">结构校验通过</span> <b>{versions.filter((v) => v.review_status === "validated").length}</b></span>
         <span className="small"><span className="faint">待医学审核</span> <b>{versions.filter((v) => v.review_status === "under_review").length}</b></span>
         <span className="small"><span className="faint">已发布</span> <b>{versions.filter((v) => v.review_status === "published").length}</b></span>
+        <span className="small"><span className="faint">有完整训练证据（任意版本）</span> <b>{departmentCoverage?.totals.cases_with_full_training_evidence ?? "—"}</b></span>
+        <span className="small"><span className="faint">最新版本有完整证据</span> <b>{departmentCoverage?.totals.cases_with_latest_full_training_evidence ?? "—"}</b></span>
+        <span className="small"><span className="faint">已医学审核</span> <b>{departmentCoverage?.totals.cases_with_medical_review ?? "—"}</b></span>
       </div>
+      {departmentCoverage && <Panel
+        title="科室—病例覆盖清单"
+        actions={<span className="faint">只读 · 依据当前院校配置与仓内证据</span>}
+      >
+        <div className="stack">
+          {!departmentCoverage.institution.configured && <Msg tone="warn">
+            院校科室启用清单尚未配置：{departmentCoverage.institution.status}。
+            参考目录项不代表已启用，也不能据此认定医院实际开设科室。
+          </Msg>}
+          <div className="row" style={{ gap: 22, flexWrap: "wrap" }}>
+            <span className="small"><span className="faint">参考目录</span> <b>{departmentCoverage.totals.level_1_selectable} 个一级 / {departmentCoverage.totals.level_2_selectable} 个可选二级</b></span>
+            <span className="small"><span className="faint">公开口径</span> <b>34/{departmentCoverage.totals.level_2_public_reported}</b></span>
+            <span className="small"><span className="faint">病例去重</span> <b>{departmentCoverage.totals.cases_unique} 例 / {departmentCoverage.totals.case_versions} 版</b></span>
+            <span className="small"><span className="faint">有病例科室</span> <b>{departmentCoverage.totals.departments_with_cases} 个一级 / {departmentCoverage.totals.subspecialty_paths_with_cases} 条二级路径</b></span>
+          </div>
+          <div className="table-wrap"><table className="table">
+            <thead><tr><th>病例</th><th>版本</th><th>医院科室路径</th><th>主诉</th><th>完整训练（最新版本）</th><th>发布/审核状态</th></tr></thead>
+            <tbody>{departmentCoverage.cases.map((item) => (
+              <tr key={item.case_id}>
+                <td><b>{item.public_id}</b><div className="faint mono">{item.case_id}</div></td>
+                <td>v{item.latest_version}<div className="faint">共 {item.version_count} 版</div></td>
+                <td>{item.department_path}</td>
+                <td>{item.chief_complaint}</td>
+                <td>
+                  {item.latest_full_training_evidence
+                    ? "最新版本有完整证据"
+                    : item.historical_full_training_evidence ? "历史版本有记录" : "待补"}
+                  <div className="faint">不等于医学审核</div>
+                </td>
+                <td>{item.latest.review_status_label}</td>
+              </tr>))}</tbody>
+          </table></div>
+          <details>
+            <summary className="faint">
+              无病例科室：{departmentCoverage.totals.selectable_level_1_without_cases} 个一级
+              / {departmentCoverage.totals.selectable_level_2_without_cases} 个二级（0 病例，不计入统计）
+            </summary>
+            <div className="row" style={{ flexWrap: "wrap", gap: 8, paddingTop: 8 }}>
+              {departmentCoverage.departments.filter((department) => department.case_count === 0).map((department) => (
+                <span className="tag" key={department.code}>{department.code} {department.name}（0）</span>
+              ))}
+            </div>
+          </details>
+          <div className="faint">
+            {departmentCoverage.totals.coded_rows_verified} 个编码已核对，另 {departmentCoverage.totals.candidate_unresolved} 个候选项的统计归属待核；算术合计 {departmentCoverage.totals.arithmetic_total}，官方逐项确认未完成。详见 docs/科室病例覆盖清单.md。
+          </div>
+        </div>
+      </Panel>}
       <Panel title="当前账号的审核资质" actions={<button className="btn" onClick={() => { setPublish(p => ({ ...p, confirm: false })); void reloadQualifications(); }}>刷新资质</button>}>
         {qualificationError ? <Msg tone="bad">资质读取失败，暂不能发布。{qualificationError}</Msg> : !qualifications ? <Loading /> : <div className="stack">
           <p>绑定审核人：{qualifications.account_linked ? qualifications.display_name : "未绑定有效教师账号"}。资质由获授权本机操作人员登记，外部人工核验由其负责；系统不自动核验执业资格。</p>
@@ -193,16 +287,31 @@ export function CaseManager({ selected }: { selected?: string }) {
       </Panel>
       <div className="split">
         <section className="panel" aria-label="病例版本列表">
-          <div className="panel-head"><input className="input" placeholder="搜索病例或编号" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="搜索病例" /></div>
+          <div className="panel-head" style={{ gap: 8, flexWrap: "wrap" }}>
+            <input className="input" placeholder="搜索病例、编号或科室" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="搜索病例" />
+            <select className="select" value={deptFilter} onChange={(e) => setDeptFilter(e.target.value)} aria-label="按科室筛选">
+              <option value="">全部科室</option>
+              {(departmentCoverage?.departments || []).map((department) => (
+                <option key={department.code} value={department.code}>{department.code} {department.name}（{department.case_count} 病例）</option>
+              ))}
+            </select>
+          </div>
           <div className="" style={{ maxHeight: "70vh", overflowY: "auto" }}>
+            {grouped.length === 0 && <div className="empty">
+              {filter.trim()
+                ? "没有匹配的病例版本。"
+                : deptFilter
+                  ? "所选科室已建档但没有病例；0 病例不计入统计，也不代表已有教学内容。"
+                  : "没有匹配的病例版本。"}
+            </div>}
             {grouped.map((v) => (
               <button key={`${v.case_id}-${v.version}`} className="list-item" aria-current={current?.case_id === v.case_id && current.version === v.version}
                 onClick={() => open(v)}>
                 <div className="spread"><b style={{ fontWeight: 500 }}>{v.public_id}　v{v.version}</b>
                   <span className="row">{v.training_stopped && <span className="tag">已停止新训练</span>}
-                    <span className="tag">{REVIEW_STATUS[v.review_status] || v.review_status}</span></span></div>
+                    <span className="tag">{reviewLabel(v)}</span></span></div>
                 <span className="small">{v.title}</span>
-                <span className="faint">{v.specialty}　{v.source === "teacher" ? "教师病例" : "内置病例"}{v.source_case_id && `　来源 ${v.source_case_id} v${v.source_version}`}</span>
+                <span className="faint">{versionPath(v)}　{v.specialty}　{v.source === "teacher" ? "教师病例" : "内置病例"}{v.source_case_id && `　来源 ${v.source_case_id} v${v.source_version}`}</span>
               </button>
             ))}
           </div>
@@ -212,7 +321,7 @@ export function CaseManager({ selected }: { selected?: string }) {
             {deptCatalogError && <Msg tone="bad">科室目录读取失败：{String(deptCatalogError)}</Msg>}
             {deptCatalog && !deptCatalog.configured && <Msg tone="warn">部署尚未配置院校启用目录。教师无权修改此设置；请部署管理员运行 scripts/configure_department_catalog.py。</Msg>}
             {coverage?.missing_clinical_stages?.length && current ? <Msg tone="warn">该病例缺少专科临床依据：{coverage.missing_clinical_stages.join("、")}。</Msg> : null}
-            <Panel title={current ? `${current.public_id}　v${current.version}　${REVIEW_STATUS[current.review_status]}` : "新草稿（未保存）"} actions={<>
+            <Panel title={current ? `${current.public_id}　v${current.version}　${reviewLabel(current)}` : "新草稿（未保存）"} actions={<>
               {current && <button className="btn " onClick={() => loadEditor(newDraft(draft, true), null)}>复制为新草稿</button>}
               <button className="btn " onClick={download}>下载 JSON</button></>}>
               <div className="stack">

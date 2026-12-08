@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { enc, get, request } from "../../api";
 import { navigate } from "../../App";
-import type { CaseSummary } from "../../types";
+import type { CaseSummary, DepartmentCatalog } from "../../types";
 import { downloadCsv, Loading, Msg, Panel, pct, useAction, useLoad } from "../../ui";
 
 interface ClassRow { id: string; name: string; students: number; assignments: number; archived: boolean; created_at: number;
@@ -166,6 +166,7 @@ function summarize(rows: BatchRow[]): string {
 function ClassDetail({ classId }: { classId: string }) {
   const { data, error, reload } = useLoad(() => get<Detail>(`/api/teacher/classes/${enc(classId)}`), [classId]);
   const { data: cases } = useLoad(() => get<CaseSummary[]>("/api/cases"), []);
+  const { data: deptCatalog } = useLoad(() => get<DepartmentCatalog>("/api/teacher/department-catalog"), []);
   const { data: allClasses } = useLoad(() => get<ClassRow[]>("/api/teacher/classes"), []);
   const { data: courses, reload: reloadCourses } = useLoad(() => get<CourseRow[]>("/api/teacher/courses"), []);
   const { data: templates, reload: reloadTemplates } = useLoad(() => get<TemplateRow[]>("/api/teacher/task-templates"), []);
@@ -237,6 +238,18 @@ function ClassDetail({ classId }: { classId: string }) {
   }, courseId ? "已关联课程" : "已解除课程关联");
   const archiveTask = (t: Task) => window.confirm(`撤回任务“${t.title}”？已完成的训练记录保留。`) && run("archive", async () => { await request("DELETE", `/api/teacher/assignments/${enc(t.id)}`); await reload(); });
   const otherClasses = (allClasses || []).filter((c) => c.id !== classId && !c.archived);
+  const departmentPath = (item: CaseSummary) => {
+    const department = deptCatalog?.departments.find((d) => d.code === item.department_code);
+    if (!department) return item.department_code || "未映射";
+    const child = item.subspecialty_code
+      ? department.subspecialties.find((s) => s.code === item.subspecialty_code)
+      : undefined;
+    const names = `${department.name}${child ? `/${child.name}` : ""}`;
+    const codes = item.subspecialty_code
+      ? `${item.department_code}/${item.subspecialty_code}`
+      : item.department_code;
+    return `${names}（${codes}）`;
+  };
   const exportProgress = () => downloadCsv(`${data.name}-任务完成情况.csv`, [
     ["账号", "姓名", "当前分组", ...data.assignments.map((t) => `${t.title}(${t.case_public_id})${t.group ? `[${t.group}]` : ""}`)],
     ...data.members.map((m) => [m.username, m.display_name, groupOfMember.get(m.id) || "未分组", ...data.assignments.map((t) => {
@@ -282,7 +295,11 @@ function ClassDetail({ classId }: { classId: string }) {
             <label className="field" style={{ width: 300 }}><span>病例</span>
               <select className="select" value={task.case_public_id} onChange={(e) => setTask({ ...task, case_public_id: e.target.value })} required>
                 <option value="">选择病例</option>
-                {(cases || []).sort((a, b) => a.public_id.localeCompare(b.public_id)).map((c) => <option key={c.public_id} value={c.public_id}>{c.public_id} {c.chief_complaint}（{c.specialty}）</option>)}
+                {(cases || []).sort((a, b) => a.public_id.localeCompare(b.public_id)).map((c) => (
+                  <option key={c.public_id} value={c.public_id}>
+                    {c.public_id} {c.chief_complaint}（{departmentPath(c)} · v{c.version}）
+                  </option>
+                ))}
               </select></label>
             {data.groups.length > 0 && <label className="field"><span>分组</span>
               <select className="select" value={task.group_id} onChange={(e) => setTask({ ...task, group_id: e.target.value })} aria-label="任务分组">
@@ -293,6 +310,10 @@ function ClassDetail({ classId }: { classId: string }) {
             <button className="btn" type="button" disabled={!task.case_public_id || busy !== null} onClick={saveTemplate}>保存为模板</button>
             <button className="btn btn-primary" disabled={!task.case_public_id || busy !== null}>布置</button>
           </form>
+          <p className="faint">
+            布置按公开病例 ID 选择；开训时使用该病例当前最新可训版本（上方显示 v 版本）。
+            这里只列出已启用且有可训版本的病例，空科室不会出现在下拉中。
+          </p>
         </Panel>
         <Panel title="任务模板（可布置到多个班级）" flush>
           {(templates || []).length === 0 ? <div className="empty">暂无模板。在上方布置表单中选择病例后“保存为模板”。</div> : (

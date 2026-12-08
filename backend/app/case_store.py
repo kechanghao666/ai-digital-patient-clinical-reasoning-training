@@ -155,6 +155,8 @@ class CaseStore:
                 "authored_by": case.authored_by,
                 "reviewer": case.reviewer,
                 "review_date": case.review_date,
+                "reviewer_account_id": case.reviewer_account_id,
+                "reviewer_qualification_id": case.reviewer_qualification_id,
                 "source_case_id": case.source_case_id,
                 "source_version": case.source_version,
             }

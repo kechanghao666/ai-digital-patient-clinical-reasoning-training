@@ -77,6 +77,119 @@ export interface DepartmentCatalog {
   scope?: string;
   departments: {
     code: string; name: string; enabled?: boolean;
-    subspecialties: { code: string; name: string; enabled?: boolean }[];
+    case_count?: number; version_count?: number; has_cases?: boolean;
+    subspecialties: {
+      code: string; name: string; enabled?: boolean;
+      case_count?: number; version_count?: number; has_cases?: boolean;
+    }[];
   }[];
+}
+
+export interface DepartmentCoverageCaseVersion {
+  version: number;
+  department_code: string | null;
+  subspecialty_code: string | null;
+  department_path: string;
+  classification_source: string;
+  review_status: string;
+  review_status_short_label: string;
+  review_status_label: string;
+  medical_review_status_label: string;
+  published: boolean;
+  reviewer: string | null;
+  review_date: string | null;
+  reviewer_account_id: string | null;
+  reviewer_qualification_id: string | null;
+  medical_review_credential_complete: boolean;
+  medical_review_completed: boolean;
+  training_stopped: boolean;
+  stop_reason: string | null;
+  training_evidence: {
+    kind: string; complete: boolean; exists: boolean; evidence_path: string;
+    scope: string; limitations: string;
+  }[];
+  full_training_evidence: boolean;
+  clinical_basis: {
+    library_status: string;
+    clinical_entry_count: number;
+    covered_stages: string[];
+    missing_clinical_stages: string[];
+    basis_ids: string[];
+  };
+}
+
+export interface DepartmentCoverageCase {
+  public_id: string;
+  case_id: string;
+  specialty: string;
+  department_code: string | null;
+  subspecialty_code: string | null;
+  department_path: string;
+  classification_source: string;
+  chief_complaint: string;
+  learning_goals: string[];
+  difficulty: string | null;
+  difficulty_status: string;
+  latest_version: number;
+  versions: number[];
+  version_count: number;
+  latest: DepartmentCoverageCaseVersion;
+  versions_detail: DepartmentCoverageCaseVersion[];
+  has_full_training_evidence: boolean;
+  latest_full_training_evidence: boolean;
+  historical_full_training_evidence: boolean;
+  has_medical_review: boolean;
+  latest_medical_review_completed: boolean;
+  historical_medical_review: boolean;
+}
+
+export interface DepartmentCoverage {
+  catalog_version: string;
+  scope: string;
+  institution: {
+    configured: boolean;
+    status: string;
+    enabled_departments: string[];
+    enabled_subspecialties: string[];
+    updated_by: string | null;
+    updated_at: string | null;
+  };
+  totals: {
+    level_1_selectable: number;
+    level_2_selectable: number;
+    level_2_reference_only: number;
+    level_2_unresolved: number;
+    level_2_public_reported: number;
+    coded_rows_verified: number;
+    candidate_unresolved: number;
+    arithmetic_total: number;
+    arithmetic_matches_public_total: boolean;
+    official_item_confirmation: boolean;
+    cases_unique: number;
+    case_versions: number;
+    departments_with_cases: number;
+    subspecialty_paths_with_cases: number;
+    cases_with_full_training_evidence: number;
+    cases_with_latest_full_training_evidence: number;
+    cases_with_medical_review: number;
+    versions_with_full_training_evidence: number;
+    versions_with_medical_review: number;
+    selectable_level_1_without_cases: number;
+    selectable_level_2_without_cases: number;
+  };
+  departments: {
+    code: string; name: string; level: number; catalog_status: string;
+    enabled: boolean; enabled_state: string;
+    case_ids: string[]; case_count: number; version_count: number;
+    has_cases: boolean; has_full_training_evidence: boolean; has_medical_review: boolean;
+    subspecialties: {
+      code: string; name: string; level: number; catalog_status: string;
+      enabled: boolean; enabled_state: string;
+      case_ids: string[]; case_count: number; version_count: number;
+      has_cases: boolean; has_full_training_evidence: boolean; has_medical_review: boolean;
+    }[];
+  }[];
+  reference_only: { code: string; name: string; kind: string; disposition: string }[];
+  unresolved: { item_key: string; name: string; status: string; disposition: string }[];
+  cases: DepartmentCoverageCase[];
 }
