@@ -34,7 +34,7 @@
    - 跨主机 URL：`https://<mcp-host>/mcp`。在反向代理终止 TLS，再转发到 MCP 服务。本机调试可使用回环地址 `http://127.0.0.1:8765/mcp`。
    - 传输：`streamable-http`
    - 自定义请求头：`Authorization: Bearer <MCP_SERVICE_TOKEN>`
-5. 在平台扫描工具，核对 `tools/list` 返回的五个工具及其 `inputSchema`。病人角色只绑定 `submit_fact_selection`，反馈角色绑定步骤 2 列出的三个 MCP 工具。注册示例中的工具列表供核对，参数以服务实际扫描结果为准。
+5. 在平台启用此 MCP 服务，然后在工具目录执行扫描。2.8.4 的配置 API 可用 `POST /mcp/enable` 启用、`GET /tool/scan_tool` 同步目录，随后核对 `tools/list` 返回的五个工具及其 `inputSchema`。病人角色只绑定 `submit_fact_selection`，反馈角色绑定步骤 2 列出的三个 MCP 工具。注册示例中的工具列表供核对，参数以服务实际扫描结果为准。
 
 ## 步骤 2：核对待导入角色配置
 
@@ -53,7 +53,7 @@
 
 ## 步骤 3：上传知识库
 
-1. 将 `knowledge/teaching_basis/` 下的 9 份教学草稿上传为 Nexent 知识库。
+1. 创建目标索引并绑定嵌入模型，将 `knowledge/teaching_basis/` 下的 9 份 Markdown 教学草稿上传并提交处理。核对 9 个文件处理完成，查回索引分块与各文件名。
 2. 关闭跨学生共享记忆。只向反馈智能体挂载该库；病人智能体不得挂载。
 3. 记录实际知识库名称/ID，填入 `CHECKLIST.md`。
 

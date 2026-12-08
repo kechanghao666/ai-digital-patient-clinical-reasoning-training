@@ -55,8 +55,7 @@ def test_five_latest_cases_have_item_level_scoring_basis():
         assert data["summary"]["item_count"] == EXPECTED_ITEMS[case_id]
         assert data["summary"]["items_missing"] == 0
         assert data["summary"]["items_with_clinical_source"] == EXPECTED_ITEMS[case_id]
-        if case_id == "DKA-001":
-            # ex_ketone + ex_glucose traced to the 2024 ADA consensus full text.
+        if case_id in {"DKA-001", "CAP-001"}:
             assert data["summary"]["items_with_specific_location"] == 2
             assert data["summary"]["items_with_candidate_literature"] == 10
             assert data["summary"]["items_existing_draft"] == 0
@@ -78,6 +77,8 @@ def test_five_latest_cases_have_item_level_scoring_basis():
 
 
 @pytest.mark.parametrize("case,located,basis_id,siblings,locator,located_count,candidate_count", [
+    ("CAP-001", "ex_cxr", "sb_cap_cxr", ("ex_cbc",), "第 9 条", 2, 10),
+    ("CAP-001", "ex_spo2", "sb_cap_spo2", ("ex_cbc",), "pulse oximetry", 2, 10),
     ("DKA-001", "ex_ketone", "sb_dka_ketone", ("ex_abg",), "Clinical Presentation", 2, 10),
     ("DKA-001", "ex_glucose", "sb_dka_glucose", ("ex_abg",), "initial samples", 2, 10),
 ])
@@ -164,7 +165,7 @@ def test_stroke_sources_match_scoring_actions_and_keep_composite_pending():
     assert composite["status"] == "candidate_literature"
     assert all(word in composite["basis"][0]["support"] for word in ("抗凝", "出血", "手术", "外伤"))
     assert all(not s["located_reference"] for s in composite["basis"][0]["sources"])
-    assert "runs[110]" in composite["basis"][0]["teaching_setting"]
+    assert "报告编号 110" in composite["basis"][0]["teaching_setting"]
 
     dka = _basis("DKA-001", 2)
     glucose = next(i for s in dka["stages"] for i in s["items"] if i["item_id"] == "ex_glucose")
@@ -188,6 +189,65 @@ def test_candidate_items_stay_candidate_without_direct_textual_support():
         assert record["source_quality"] == "candidate_literature"
         assert reason in record["support"]
         assert record["teaching_setting"]
+
+
+def test_cap_review_links_match_frozen_scores():
+    report = json.loads((ROOT / "evaluation/reports/o3_compound_post_c5c50ce.json").read_text("utf-8"))
+    cases = [row for row in report["runs"] if row["fact_id"] == "f_dyspnea" and row["case_id"] == "CAP-001"]
+    grouped = {}
+    for row in cases:
+        grouped.setdefault(row["verdict"], []).append((row["index"], row["score_item"]["score"]))
+    assert grouped["deviation_rubric_asked_no_credit"] == [(35, 0), (36, 0), (39, 0), (40, 0)]
+    assert grouped["for_teaching_review"] == [(37, 0), (41, 0)]
+    assert (38, 1) in grouped["as_rubric_text"] and (42, 1) in grouped["as_rubric_text"]
+    data = _basis("CAP-001", 2)
+    items = {item["item_id"]: item for stage in data["stages"] for item in stage["items"]}
+    for name in ("f_dyspnea", "ex_cbc"):
+        assert items[name]["status"] == "candidate_literature"
+        assert {s["source_id"] for s in items[name]["basis"][0]["sources"]} == {
+            "src_cap_ats_2025", "src_cap_ats_idsa_2019"
+        }
+    text = items["f_dyspnea"]["basis"][0]["teaching_setting"]
+    for verdict in ("deviation_rubric_asked_no_credit", "for_teaching_review"):
+        assert "、".join(str(index) for index, _ in grouped[verdict]) in text
+
+
+def test_cap_v1_does_not_borrow_v2_verification_notes():
+    old = _basis("CAP-001", 1)
+    assert all(stage["status"] == "version_not_covered" for stage in old["stages"])
+    for item_id in ("f_dyspnea", "ex_cxr", "ex_cbc", "ex_spo2"):
+        item = next(
+            item for stage in old["stages"] for item in stage["items"]
+            if item["item_id"] == item_id
+        )
+        assert item["status"] == "version_not_covered"
+        assert not item["basis"]
+
+
+def test_cap_exam_item_does_not_borrow_foreign_located_entry(tmp_path):
+    """把其他病例的 located 条目换绑到 CAP ex_cxr 须判不适用，不得借为已定位。"""
+
+    def bind_foreign(manifest):
+        manifest["case_versions"]["CAP-001"]["stages"]["检查选择"]["items"]["ex_cxr"] = [
+            "sb_stroke_ct_head"
+        ]
+
+    data = build_score_basis(
+        CaseStore(ROOT / "cases").get("CAP-001", 2),
+        _manifest_copy(tmp_path, bind_foreign),
+    )
+    item = next(
+        item for stage in data["stages"] for item in stage["items"]
+        if item["item_id"] == "ex_cxr"
+    )
+    assert item["status"] == "missing"
+    assert item["missing_reason"] == "依据条目声明不适用于当前病例"
+    assert not item["basis"]
+    siblings = {item["item_id"]: item["status"] for stage in data["stages"] for item in stage["items"]}
+    assert siblings["ex_cbc"] == "candidate_literature"
+    assert siblings["ex_spo2"] == "source_located"
+    assert data["summary"]["items_with_specific_location"] == 1
+
 
 
 def test_mixed_basis_item_and_missing_siblings_keep_partial_stage(tmp_path):

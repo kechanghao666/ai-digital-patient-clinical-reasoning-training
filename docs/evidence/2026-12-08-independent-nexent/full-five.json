@@ -1,0 +1,423 @@
+[
+  {
+    "case": "CASE-001",
+    "steps": [
+      [
+        "start",
+        200
+      ],
+      [
+        "ask",
+        200
+      ],
+      [
+        "ex_ecg",
+        200
+      ],
+      [
+        "ex_troponin",
+        200
+      ],
+      [
+        "wait",
+        200
+      ],
+      [
+        "results",
+        200
+      ],
+      [
+        "note",
+        200
+      ],
+      [
+        "aspirin",
+        200
+      ],
+      [
+        "reperfusion_pathway",
+        200
+      ],
+      [
+        "diagnosis",
+        200
+      ],
+      [
+        "seal",
+        200
+      ],
+      [
+        "score",
+        200
+      ],
+      [
+        "feedback",
+        200
+      ],
+      [
+        "saved_feedback",
+        200
+      ]
+    ],
+    "session_id": "71f38114-028a-4a0c-8aac-7c16d786c304",
+    "version": 3,
+    "ask_full_ms": 6037,
+    "answer_saved": true,
+    "returned_exams": 2,
+    "score": [
+      10.0,
+      14.0
+    ],
+    "feedback_source": "nexent",
+    "feedback_items": 5,
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "student_feedback_status": "pending_teacher_review",
+    "ok": true
+  },
+  {
+    "case": "CASE-002",
+    "steps": [
+      [
+        "start",
+        200
+      ],
+      [
+        "ask",
+        200
+      ],
+      [
+        "ex_us",
+        200
+      ],
+      [
+        "ex_cbc",
+        200
+      ],
+      [
+        "ex_urine",
+        200
+      ],
+      [
+        "wait",
+        200
+      ],
+      [
+        "results",
+        200
+      ],
+      [
+        "note",
+        200
+      ],
+      [
+        "surgical_consult",
+        200
+      ],
+      [
+        "fluids_antibiotics",
+        200
+      ],
+      [
+        "diagnosis",
+        200
+      ],
+      [
+        "seal",
+        200
+      ],
+      [
+        "score",
+        200
+      ],
+      [
+        "feedback",
+        200
+      ],
+      [
+        "saved_feedback",
+        200
+      ]
+    ],
+    "session_id": "22d9ed83-508c-47f2-8fec-9a05b2294b95",
+    "version": 2,
+    "ask_full_ms": 4385,
+    "answer_saved": true,
+    "returned_exams": 3,
+    "score": [
+      11.0,
+      17.0
+    ],
+    "feedback_source": "nexent",
+    "feedback_items": 5,
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "student_feedback_status": "pending_teacher_review",
+    "ok": true
+  },
+  {
+    "case": "CASE-003",
+    "steps": [
+      [
+        "start",
+        200
+      ],
+      [
+        "ask",
+        200
+      ],
+      [
+        "ex_ct_head",
+        200
+      ],
+      [
+        "ex_glucose",
+        200
+      ],
+      [
+        "ex_ecg",
+        200
+      ],
+      [
+        "wait",
+        200
+      ],
+      [
+        "results",
+        200
+      ],
+      [
+        "note",
+        200
+      ],
+      [
+        "stroke_pathway",
+        200
+      ],
+      [
+        "supportive_care",
+        200
+      ],
+      [
+        "diagnosis",
+        200
+      ],
+      [
+        "seal",
+        200
+      ],
+      [
+        "score",
+        200
+      ],
+      [
+        "feedback",
+        200
+      ],
+      [
+        "saved_feedback",
+        200
+      ]
+    ],
+    "session_id": "a3a754ae-1520-4692-9297-55ad41781985",
+    "version": 2,
+    "ask_full_ms": 2304,
+    "answer_saved": true,
+    "returned_exams": 3,
+    "score": [
+      12.0,
+      17.0
+    ],
+    "feedback_source": "nexent",
+    "feedback_items": 5,
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "student_feedback_status": "pending_teacher_review",
+    "ok": true
+  },
+  {
+    "case": "CASE-004",
+    "steps": [
+      [
+        "start",
+        200
+      ],
+      [
+        "ask",
+        200
+      ],
+      [
+        "ex_cxr",
+        200
+      ],
+      [
+        "ex_cbc",
+        200
+      ],
+      [
+        "ex_spo2",
+        200
+      ],
+      [
+        "wait",
+        200
+      ],
+      [
+        "results",
+        200
+      ],
+      [
+        "note",
+        200
+      ],
+      [
+        "antibiotics",
+        200
+      ],
+      [
+        "oxygen_support",
+        200
+      ],
+      [
+        "diagnosis",
+        200
+      ],
+      [
+        "seal",
+        200
+      ],
+      [
+        "score",
+        200
+      ],
+      [
+        "feedback",
+        200
+      ],
+      [
+        "saved_feedback",
+        200
+      ]
+    ],
+    "session_id": "009e8b54-dbfe-4caa-9077-19764649013a",
+    "version": 2,
+    "ask_full_ms": 2922,
+    "answer_saved": true,
+    "returned_exams": 3,
+    "score": [
+      11.0,
+      16.0
+    ],
+    "feedback_source": "nexent",
+    "feedback_items": 5,
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "student_feedback_status": "pending_teacher_review",
+    "ok": true
+  },
+  {
+    "case": "CASE-005",
+    "steps": [
+      [
+        "start",
+        200
+      ],
+      [
+        "ask",
+        200
+      ],
+      [
+        "ex_glucose",
+        200
+      ],
+      [
+        "ex_ketone",
+        200
+      ],
+      [
+        "ex_abg",
+        200
+      ],
+      [
+        "wait",
+        200
+      ],
+      [
+        "results",
+        200
+      ],
+      [
+        "note",
+        200
+      ],
+      [
+        "fluids_insulin",
+        200
+      ],
+      [
+        "monitoring",
+        200
+      ],
+      [
+        "diagnosis",
+        200
+      ],
+      [
+        "seal",
+        200
+      ],
+      [
+        "score",
+        200
+      ],
+      [
+        "feedback",
+        200
+      ],
+      [
+        "saved_feedback",
+        200
+      ]
+    ],
+    "session_id": "2354c21b-8aa3-452f-8594-d7a850af69be",
+    "version": 2,
+    "ask_full_ms": 5982,
+    "answer_saved": true,
+    "returned_exams": 3,
+    "score": [
+      10.0,
+      17.0
+    ],
+    "feedback_source": "nexent",
+    "feedback_items": 5,
+    "feedback_stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "student_feedback_status": "pending_teacher_review",
+    "ok": true
+  }
+]

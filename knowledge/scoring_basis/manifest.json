@@ -94,6 +94,20 @@
       "version_or_date": "2022，第七版",
       "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-medical-services-management-of-acute-stroke-patients",
       "locator": "第 3.2 节 Paramedic On-Scene Management"
+    },
+    {
+      "source_id": "src_cap_ats_idsa_2019",
+      "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia（2019 ATS/IDSA 官方临床实践指南）",
+      "version_or_date": "2019（Am J Respir Crit Care Med 200(7):e45–e67，DOI 10.1164/rccm.201908-1581ST）",
+      "locator": "全文公开（PMC6812437）；本轮已核读 Overview、Introduction、Table 1、Q1–Q2、Q6–Q7、Q15–Q16 相关段落",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/"
+    },
+    {
+      "source_id": "src_cap_idsa_ats_2007",
+      "title": "IDSA/ATS Consensus Guidelines on the Management of Community-Acquired Pneumonia in Adults",
+      "version_or_date": "2007，Clin Infect Dis 44 Suppl 2，DOI 10.1086/511159",
+      "url": "https://www.thoracic.org/statements/resources/mtpi/idsaats-cap.pdf",
+      "locator": "Diagnostic Testing，第 9 条及其后两段。历史版本，2019、2025 更新范围另列。"
     }
   ],
   "existing_basis_sources": {
@@ -397,9 +411,10 @@
       "basis_id": "sb_cap_history",
       "title": "CAP-001 病史采集评分依据（候选）",
       "source_ids": [
-        "src_cap_ats_2025"
+        "src_cap_ats_2025",
+        "src_cap_ats_idsa_2019"
       ],
-      "support": "ATS 2025 CAP 诊断与管理问题支持采集发热寒战、咳嗽咳痰胸痛、气短呼吸困难和吸烟/基础病/过敏史；本项不设定严重度阈值。",
+      "support": "2019 ATS/IDSA 的 16 个推荐问题与 2025 ATS 的四个问题未直接规定本病例各病史问句和计分条件。",
       "conditions": "仅适用于 CAP-001 v2；气短问题的一次问法、分轮问法和重复回答计分口径待教学确认。",
       "exceptions": "免疫抑制、儿童和特殊病原体人群未在本病例定义。",
       "review_status": "draft_unreviewed",
@@ -428,9 +443,10 @@
       "basis_id": "sb_cap_exam",
       "title": "CAP-001 检查选择评分依据（候选）",
       "source_ids": [
-        "src_cap_ats_2025"
+        "src_cap_ats_2025",
+        "src_cap_ats_idsa_2019"
       ],
-      "support": "ATS 2025 CAP 诊断与管理问题支持胸部影像、血常规和血氧评估；来源支持检查方向，不证明本项目 2/1/1 分值。",
+      "support": "2019 ATS/IDSA Table 1 将白细胞、血小板减少列入重症分层。其问题 1、2 讨论痰与血培养。本病例血常规用于评估感染，开单适用条件待核。",
       "conditions": "仅适用于 CAP-001 v2；影像时机、严重度和氧合阈值待临床确认。",
       "exceptions": "资源受限、妊娠和特殊人群的替代检查未在本病例定义。",
       "review_status": "draft_unreviewed",
@@ -918,6 +934,70 @@
           "病史采集"
         ]
       }
+    },
+    {
+      "basis_id": "sb_cap_cxr",
+      "title": "CAP-001 胸部 X 线",
+      "source_ids": [
+        "src_cap_idsa_ats_2007"
+      ],
+      "support": "2007 年 IDSA/ATS 对临床疑似肺炎者的常规评估明确提出胸部 X 线用于确诊和鉴别。本病例为成人疑似 CAP 初评。",
+      "conditions": "成人疑似社区获得性肺炎初评。记载科室为呼吸内科/急诊，未记录最终收治地点。",
+      "exceptions": "具体检查例外及该历史版本对当前院校教学的适用性待临床核定。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "该版本的适用范围与教学权重是否合适？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "CAP-001"
+        ],
+        "versions": {
+          "CAP-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ]
+      },
+      "located_references": {
+        "src_cap_idsa_ats_2007": "Diagnostic Testing，第 9 条解释中 A chest radiograph is required 起句。"
+      }
+    },
+    {
+      "basis_id": "sb_cap_spo2",
+      "title": "CAP-001 脉搏血氧测量",
+      "source_ids": [
+        "src_cap_idsa_ats_2007"
+      ],
+      "support": "2007 年 IDSA/ATS 在诊断评估段明确提出脉搏血氧筛查，用于发现低氧，支持本病例初评时测量血氧饱和度。",
+      "conditions": "成人疑似社区获得性肺炎初评。记载科室为呼吸内科/急诊，未记录最终收治地点。",
+      "exceptions": "具体检查例外及该历史版本对当前院校教学的适用性待临床核定。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "该版本的适用范围与教学权重是否合适？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "CAP-001"
+        ],
+        "versions": {
+          "CAP-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ]
+      },
+      "located_references": {
+        "src_cap_idsa_ats_2007": "Diagnostic Testing，第 9 条解释中 All patients should be screened by pulse oximetry 一句。"
+      }
     }
   ],
   "case_versions": {
@@ -1185,17 +1265,19 @@
         },
         "检查选择": {
           "basis_ids": [
-            "sb_cap_exam"
+            "sb_cap_exam",
+            "sb_cap_cxr",
+            "sb_cap_spo2"
           ],
           "items": {
             "ex_cxr": [
-              "sb_cap_exam"
+              "sb_cap_cxr"
             ],
             "ex_cbc": [
               "sb_cap_exam"
             ],
             "ex_spo2": [
-              "sb_cap_exam"
+              "sb_cap_spo2"
             ]
           }
         },
@@ -1330,8 +1412,20 @@
     "CAP-001": {
       "2": {
         "f_dyspnea": {
-          "support": "ATS 指南的正式推荐覆盖肺部超声、病毒检测阳性时的经验性抗菌治疗、疗程和糖皮质激素。四个问题均未对本评分项要求的气短病史询问作出直接推荐。",
-          "teaching_setting": "项目把 f_dyspnea 设为 1 分，并保留 CAP 4 项评分差异（runs 35/36/39/40）和 2 项教学歧义（runs 37/41）；这些均为项目教学设定，待教学负责人裁定。"
+          "support": "2019 ATS/IDSA 的 16 个推荐问题和 2025 ATS 的四个问题均未直接要求同时询问活动后气短与休息缓解。",
+          "teaching_setting": "项目量表的两项信息合计 1 分。报告 index 为 35、36、39、40 的评分差异及 37、41 的教学歧义均为 0/1，仅记录到活动后气短。38、42 是明确追问休息缓解后得到两项信息的 1/1 对照。"
+        },
+        "ex_cxr": {
+          "teaching_setting": "2 分、critical 和模拟 30 分钟回报均由项目设定。",
+          "support": "2007 年 IDSA/ATS 对临床疑似肺炎者的常规评估明确提出胸部 X 线用于确诊和鉴别。本病例为成人疑似 CAP 初评。"
+        },
+        "ex_cbc": {
+          "support": "2019 ATS/IDSA Table 1 将白细胞、血小板减少列入重症分层。其问题 1、2 讨论痰与血培养。本病例血常规用于评估感染，开单适用条件待核。",
+          "teaching_setting": "血常规开单 1 分。培养与血常规是不同检查；现有条文没有解决本例感染评估的给分条件。"
+        },
+        "ex_spo2": {
+          "teaching_setting": "1 分和模拟回报 92% 为项目设定。临床处置阈值、PaO2/FiO2 与该读数之间的换算未作验证。",
+          "support": "2007 年 IDSA/ATS 在诊断评估段明确提出脉搏血氧筛查，用于发现低氧，支持本病例初评时测量血氧饱和度。"
         }
       }
     },
@@ -1347,10 +1441,10 @@
           "teaching_setting": "匹配开单事件得 1 分；5 分钟是病例设定。"
         },
         "f_onset_time": {
-          "teaching_setting": "本版按 f_onset_time#a1 问答证据计 2 分；runs[87]、runs[91] 的教学歧义待审。"
+          "teaching_setting": "本版按 f_onset_time#a1 问答证据计 2 分；报告编号 87、报告编号 91 的教学歧义待审。"
         },
         "f_anticoag": {
-          "teaching_setting": "当前按 ASK 事件命中复合事实 f_anticoag 计 1 分；没有四个独立计分条件。runs[105]、runs[110] 保留待审。"
+          "teaching_setting": "当前按 ASK 事件命中复合事实 f_anticoag 计 1 分；没有四个独立计分条件。报告编号 105、报告编号 110 保留待审。"
         }
       }
     },
