@@ -79,6 +79,15 @@ def test_role_tool_contract(package, role, change, ok):
     assert verify(package)['offline_verified'] is ok
 
 
+def test_public_registration_name_matches_exported_bindings():
+    example = json.loads((DELIVERABLES / 'mcps/mcp-config.example.json').read_text(encoding='utf-8-sig'))
+    for filename in EXPORTS:
+        data = json.loads((DELIVERABLES / filename).read_text(encoding='utf-8-sig'))
+        assert {m['mcp_server_name'] for m in data['mcp_info']} == {example['name']}
+        tools = data['agent_info'][str(data['agent_id'])]['tools']
+        assert {tool['usage'] for tool in tools if tool['source'] == 'mcp'} == {example['name']}
+
+
 def test_mcp_example_cannot_be_empty(package):
     (package / 'mcps/mcp-config.example.json').write_text('{}', encoding='utf-8')
     assert not verify(package)['offline_verified']

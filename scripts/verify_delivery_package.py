@@ -59,7 +59,8 @@ def verify(directory: Path) -> dict:
                 if (not isinstance(tools, list) or len(tools) != len(expected) or
                         {item.get('name') for item in tools if isinstance(item, dict) and isinstance(item.get('name'), str)} != expected or
                         data.get('transport') != 'streamable-http' or
-                        data.get('url') != 'http://<mcp-host>:8765/mcp' or
+                        data.get('name') != 'digital_patient_trusted' or
+                        data.get('url') != 'https://<mcp-host>/mcp' or
                         data.get('headers') != {'Authorization': 'Bearer <MCP_SERVICE_TOKEN>'}):
                     problems.append(f'invalid MCP registration example: {name}')
             if name in EXPORTS:

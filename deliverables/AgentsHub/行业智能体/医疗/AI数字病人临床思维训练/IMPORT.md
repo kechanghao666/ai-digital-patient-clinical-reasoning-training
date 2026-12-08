@@ -30,10 +30,11 @@
    ```
    默认绑定回环地址；跨容器时按受控网络设置 `MCP_HOST`。默认端口 `8765`，streamable-http 路径 `/mcp`。
 4. 在 Nexent 平台“MCP 仓库 → 我的 MCP → 远程 URL”添加 MCP：
-   - URL：`http://<mcp-host>:8765/mcp`
+   - 注册名：`digital_patient_trusted`，与两个导出的 `mcp_info[].mcp_server_name` 和 MCP 工具的 `usage` 保持一致。
+   - 跨主机 URL：`https://<mcp-host>/mcp`。在反向代理终止 TLS，再转发到 MCP 服务。本机调试可使用回环地址 `http://127.0.0.1:8765/mcp`。
    - 传输：`streamable-http`
    - 自定义请求头：`Authorization: Bearer <MCP_SERVICE_TOKEN>`
-5. 执行连通性测试，确认平台可扫描工具列表。
+5. 在平台扫描工具，核对 `tools/list` 返回的五个工具及其 `inputSchema`。病人角色只绑定 `submit_fact_selection`，反馈角色绑定步骤 2 列出的三个 MCP 工具。注册示例中的工具列表供核对，参数以服务实际扫描结果为准。
 
 ## 步骤 2：核对待导入角色配置
 
@@ -68,9 +69,9 @@
 
 ## 步骤 5：在干净实例导入并验证
 
-1. 在新实例注册同一 MCP（步骤 1）。在两个公开文件的工作副本中，将 `target-tenant` 和 `https://nexent.test/mcp` 分别改为目标租户与已注册的 MCP 地址。反馈角色另需把 `target-teaching-basis-index` 换成步骤 3 建成的教学依据库索引。确认目标模型名称和 ID，再执行导入。
+1. 在新实例注册同一 MCP（步骤 1）。在两个公开文件的工作副本中，将 `target-tenant` 和 `https://nexent.test/mcp` 分别改为目标租户与已注册的 MCP 地址。反馈角色另需把 `target-teaching-basis-index` 换成步骤 3 建成的教学依据库索引。核对根 `agent_id` 与 `agent_info` 的对应关系，保持工作副本内部引用一致。导入后记录平台分配的两个角色 ID，按目标模型重选 `model_ids`，同时核对 `model_params_override` 的键指向目标模型 ID。
 2. 导入脱敏后的 `agent.json`（病人）和 `feedback/agent.json`（反馈）。
-3. 逐项核对映射：模型 ID、工具列表、知识库挂载、`allow_chat_metadata`。
+3. 逐项核对模型 ID、工具归属、知识库挂载和 `allow_chat_metadata`。对照扫描到的 `search_teaching_basis` 签名验证 `stage`：需要按环节检索时传字符串，没有环节时省略此参数。来源平台导出的参数摘要同时含 `anyOf` 和 `type: string`，不要依赖显式传 `null`。
 4. 重新发布两个智能体。
 5. 配置后端环境变量指向新实例智能体名称，启动 API。
 6. 运行五病例完整闭环（见 `CHECKLIST.md`）。

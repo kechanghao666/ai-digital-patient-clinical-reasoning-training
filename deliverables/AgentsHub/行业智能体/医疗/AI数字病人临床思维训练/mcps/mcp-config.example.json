@@ -1,8 +1,8 @@
 {
   "_comment": "本文件为自定义 MCP 注册示例，不含凭据。目标实例导入时须替换为实际值。",
-  "name": "ai-digital-patient-trusted-tools",
+  "name": "digital_patient_trusted",
   "transport": "streamable-http",
-  "url": "http://<mcp-host>:8765/mcp",
+  "url": "https://<mcp-host>/mcp",
   "headers": {
     "Authorization": "Bearer <MCP_SERVICE_TOKEN>"
   },
@@ -13,7 +13,7 @@
     },
     {
       "name": "submit_fact_selection",
-      "description": "提交本回合用于回答学生的事实ID列表（只能来自 get_turn_context 的 candidates，可为空）。"
+      "description": "提交本回合用于回答学生的事实ID列表（只能来自服务端授权的本轮候选，可为空）。"
     },
     {
       "name": "get_sealed_review",

@@ -93,7 +93,7 @@ def delivery_dir(tmp_path, monkeypatch):
     (target / "mcps" / "mcp-config.example.json").write_text(json.dumps({
         "tools": [{"name": name} for name in sorted({"get_turn_context", "submit_fact_selection",
                                                      "get_sealed_review", "search_teaching_basis", "submit_feedback"})],
-        "transport": "streamable-http", "url": "http://<mcp-host>:8765/mcp",
+        "name": "digital_patient_trusted", "transport": "streamable-http", "url": "https://<mcp-host>/mcp",
         "headers": {"Authorization": "Bearer <MCP_SERVICE_TOKEN>"}}), encoding="utf-8")
     return target
 
