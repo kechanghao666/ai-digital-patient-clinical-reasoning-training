@@ -173,7 +173,7 @@ try {
     await step("本病例的检查均已回报");
   } else {
     const neutral = await page.locator(".order", { hasText: "腹部CT" }).locator(".result").innerText();
-    await step("开单、推进时间、结果回报；无关检查只返回中性结果", neutral.includes("未见明显异常"));
+    await step("开单、推进时间、结果回报；未配置检查显示病例未提供结果", neutral === "本病例未提供此项检查结果");
   }
 
   await page.getByRole("tab", { name: "病历与诊断" }).click();
@@ -280,7 +280,8 @@ try {
   await page.locator(".ddx").first().waitFor();
   await shot("12-teacher-score-review");
   if (RECORD) await page.locator(".ddx").first().scrollIntoViewIfNeeded();
-  await step("从学情进入评分复核并自动载入");
+  const proposed = await page.getByText("裁定合计", { exact: false }).locator("b").innerText();
+  await step("从学情进入评分复核；初始裁定合计与原分一致", Number(proposed) === score.total_score);
   if (RECORD) {
     await page.getByRole("button", { name: /定位证据/ }).first().click();
     await present("教师定位评分依据，查看封存前事件；不改写原分", 8000);

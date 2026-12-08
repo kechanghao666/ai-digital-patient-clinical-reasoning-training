@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, enc, get, mutate } from "../../api";
 import { navigate } from "../../App";
 import type { ScoreSnapshot } from "../../types";
-import { Pick, JsonView, Msg, Panel, useAction } from "../../ui";
+import { Pick, JsonView, Msg, Panel, fmt, useAction } from "../../ui";
 
 export interface Digest { event_id: string; seq: number; action: string; sim_time: number; question?: string; answer?: string; exam?: string; [k: string]: unknown; }
 interface TreatmentEvidence {
@@ -130,9 +130,9 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
           <Panel title={`${record.case.public_id}　${record.case.title}　v${record.case.version}`}
             actions={<span className="tag">已有 {record.current_revision} 版裁定</span>}>
             <div className="stack">
-              <div className="spread"><span>原规则分 <b className="num">{record.original_score.total_score} / {record.original_score.max_score}</b>
+              <div className="spread"><span>原规则分 <b className="num">{fmt(record.original_score.total_score)} / {fmt(record.original_score.max_score)}</b>
                 <span className={`status ${record.original_score.status === "needs_review" ? "warn" : "ok"}`} style={{ marginLeft: 8 }}>{record.original_score.status === "needs_review" ? "待人工复核" : "已完成自动评分"}</span></span>
-                <span>裁定合计 <b className="num">{total.toFixed(1)}</b></span></div>
+                <span>裁定合计 <b className="num">{fmt(total)}</b></span></div>
               {decisions.map((d, i) => {
                 const original = record.original_score.items.find((x) => x.item_id === d.item_id)!;
                 const idx = locatedIndex(d);

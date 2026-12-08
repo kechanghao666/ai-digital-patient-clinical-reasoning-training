@@ -8,7 +8,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-GENERIC_RESULT = '未见明显异常（本模拟病例未设置该项异常发现）'
+LEGACY_GENERIC_RESULT = '未见明显异常（本模拟病例未设置该项异常发现）'
+GENERIC_RESULT = '本病例未提供此项检查结果'
 CATEGORIES = ('床旁与基础检验', '生化与代谢', '心血管', '影像', '功能与内镜', '微生物与免疫', '其他')
 
 

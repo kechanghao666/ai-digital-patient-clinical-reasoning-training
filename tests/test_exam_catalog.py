@@ -46,7 +46,12 @@ def test_unrelated_order_returns_a_neutral_result_and_leaks_nothing(tmp_path, mo
     api.act(sid, "order_exam", {"exam_id": _id("肠镜")})
     api.wait(sid, 120)
     state = api.state(sid)
-    assert state["orders"][0]["result"] == exam_catalog.GENERIC_RESULT
+    assert state["orders"][0]["result"] == "本病例未提供此项检查结果"
+    legacy = api.repository.get(sid, api.headers["X-Owner-Id"])
+    legacy.orders[0].result = exam_catalog.LEGACY_GENERIC_RESULT
+    api.repository.save(legacy, expected_version=legacy.state_version)
+    assert api.state(sid)["orders"][0]["result"] == "本病例未提供此项检查结果"
+    assert api.repository.get(sid, legacy.owner_id).orders[0].result == exam_catalog.LEGACY_GENERIC_RESULT
     text = json.dumps(state, ensure_ascii=False)
     assert "心肌梗死" not in text and "心梗" not in text
 

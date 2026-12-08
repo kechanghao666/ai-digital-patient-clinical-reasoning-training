@@ -337,7 +337,8 @@ def safe_state(state: SessionState) -> dict[str, Any]:
                 "ordered_sim_time": order.ordered_sim_time,
                 "sample_sim_time": order.sample_sim_time,
                 "return_sim_time": order.return_sim_time,
-                "result": order.result,
+                "result": (exam_catalog.GENERIC_RESULT if order.result == exam_catalog.LEGACY_GENERIC_RESULT
+                           and exam_catalog.find(order.exam_id) else order.result),
                 "viewed": order.viewed,
             }
             for order, meta in zip(state.orders, metas)
