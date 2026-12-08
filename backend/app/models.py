@@ -433,6 +433,17 @@ class SealRequest(BaseModel):
     request_id: str = Field(min_length=1)
 
 
+class AppealRequest(BaseModel):
+    """A student's challenge of one or more lost score items on a sealed training."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    request_id: str = Field(min_length=1, max_length=100)
+    item_ids: list[str] = Field(min_length=1, max_length=100)
+    message: str = Field(min_length=1, max_length=1000)
+    # Optional references to this training's own events; the teacher sees them in context.
+    evidence_event_ids: list[str] = Field(default_factory=list, max_length=100)
+
+
 class DifferentialCandidate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     candidate_id: str

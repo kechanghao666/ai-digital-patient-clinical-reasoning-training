@@ -36,9 +36,10 @@ class ScoreReviewStore:
                  "snapshot": json.loads(row["snapshot_json"]), "created_at": row["created_at"]} for row in rows]
 
     def append(self, session_id: str, owner_id: str, teacher_id: str, request_id: str,
-               expected_revision: int, reason: str, snapshot: dict[str, Any]) -> int:
+               expected_revision: int, reason: str, snapshot: dict[str, Any], appeal_id: int | None = None) -> int:
         payload_hash = SessionRepository.hash_payload({"teacher_id": teacher_id, "reason": reason,
-                                                       "expected_revision": expected_revision, "snapshot": snapshot})
+                                                       "expected_revision": expected_revision, "snapshot": snapshot,
+                                                       **({"appeal_id": appeal_id} if appeal_id is not None else {})})
         with closing(self._connect()) as connection:
             connection.execute("BEGIN IMMEDIATE")
             try:
@@ -64,6 +65,14 @@ class ScoreReviewStore:
                     session_id, owner_id, revision, teacher_id, request_id, payload_hash, reason,
                     json.dumps(snapshot, ensure_ascii=False, allow_nan=False), time.time(),
                 ))
+                if appeal_id is not None:
+                    changed = connection.execute(
+                        """UPDATE score_appeals SET status='resolved', resolved_by=?, resolved_revision=?, resolved_at=?
+                           WHERE session_id=? AND owner_id=? AND appeal_id=? AND status='pending'""",
+                        (teacher_id, revision, time.time(), session_id, owner_id, appeal_id),
+                    ).rowcount
+                    if changed != 1:
+                        raise ConcurrentUpdateError("该异议已变化，请重新载入后裁定")
                 connection.commit()
                 return revision
             except Exception:

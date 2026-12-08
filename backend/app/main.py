@@ -37,10 +37,12 @@ from .turn_budget import read_budget as read_turn_budget
 from .models import (
     ActionKind,
     ActionRequest,
+    AppealRequest,
     AskRequest,
     CaseDefinition,
     DifferentialRequest,
     DiagnosisRequest,
+    ExamState,
     SealRequest,
     ScoreSnapshot,
     SessionState,
@@ -48,6 +50,7 @@ from .models import (
 )
 from .scoring import score_session, student_score_snapshot
 from .teacher_api import build_router as build_teacher_router
+from .teacher_todo_api import build_router as build_todo_router
 from .teacher_feedback_api import build_router as build_feedback_review_router
 from .teacher_score_api import build_router as build_score_review_router
 from .teacher_dashboard_api import build_router as build_dashboard_router
@@ -136,6 +139,9 @@ app.include_router(build_feedback_review_router(lambda: REPOSITORY, lambda: CASE
                                                lambda: roster_for(ACCOUNTS)))
 app.include_router(build_score_review_router(lambda: REPOSITORY, lambda: CASE_STORE, lambda: RUNTIME, current_teacher,
                                             lambda: roster_for(ACCOUNTS)))
+app.include_router(build_todo_router(lambda: REPOSITORY, lambda: CASE_STORE, lambda: ACCOUNTS, current_teacher,
+                                     lambda: roster_for(ACCOUNTS),
+                                     lambda: RUNTIME.feedback_store, lambda: RUNTIME.appeals, lambda: RUNTIME.score_reviews))
 app.include_router(build_dashboard_router(lambda: REPOSITORY, lambda: CASE_STORE, lambda: ACCOUNTS, current_teacher,
                                           lambda: roster_for(ACCOUNTS),
                                           lambda owner_ids, case_ids=None, date_from=None, date_to=None:
@@ -314,6 +320,21 @@ def safe_action_response(response: dict[str, Any], case: CaseDefinition) -> dict
     return result
 
 
+def _order_classification(case: CaseDefinition, order) -> str | None:
+    if order.state == ExamState.NOT_CONFIGURED:
+        return "not_provided"
+    if order.state != ExamState.READY:
+        return None
+    if not any(exam.exam_id == order.exam_id for exam in case.exams):
+        return "not_provided"
+    result = (order.result or "").strip()
+    if result in {"正常", "正常范围", "未见明显异常"}:
+        return "normal"
+    if result in {"明显升高", "明显降低"} or result.endswith(("（偏低）", "（偏高）")):
+        return "abnormal"
+    return "undeterminable"
+
+
 def safe_state(state: SessionState) -> dict[str, Any]:
     case = CASE_STORE.get(state.case_id, state.case_version)
     metas = [_exam_meta(case, order.exam_id) for order in state.orders]
@@ -339,6 +360,7 @@ def safe_state(state: SessionState) -> dict[str, Any]:
                 "return_sim_time": order.return_sim_time,
                 "result": (exam_catalog.GENERIC_RESULT if order.result == exam_catalog.LEGACY_GENERIC_RESULT
                            and exam_catalog.find(order.exam_id) else order.result),
+                "classification": _order_classification(case, order),
                 "viewed": order.viewed,
             }
             for order, meta in zip(state.orders, metas)
@@ -436,6 +458,13 @@ def list_sessions(owner_id: str = Depends(current_owner)) -> list[dict]:
     result = []
     for state in REPOSITORY.list_for_owner(owner_id):
         case = CASE_STORE.get(state.case_id, state.case_version)
+        feedback = RUNTIME.feedback_store.effective(state.session_id, owner_id) if state.sealed else None
+        feedback_status = (
+            "none" if feedback is None
+            else "pending_teacher_review" if feedback.get("source") == "nexent"
+            else "teacher_reviewed" if feedback.get("source") == "teacher_review"
+            else "local_rules"
+        )
         result.append(
             {
                 "session_id": state.session_id,
@@ -445,6 +474,7 @@ def list_sessions(owner_id: str = Depends(current_owner)) -> list[dict]:
                 "event_count": len(state.events),
                 "summary_id": state.session_id[:8],
                 "score_status": state.score_snapshot.status if state.score_snapshot else None,
+                "feedback_status": feedback_status,
             }
         )
     return result
@@ -728,7 +758,15 @@ def score(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
         raise HTTPException(status_code=409, detail="提交训练后才能评分")
     case = CASE_STORE.get(state.case_id, state.case_version)
     snapshot = state.score_snapshot or score_session(state, case)
-    return student_score_snapshot(snapshot, case).model_dump(mode="json")
+    payload = student_score_snapshot(snapshot, case).model_dump(mode="json")
+    # Attach the rubric wording for display (practice targets, appeal picks); stored snapshots
+    # keep their original shape and are not rewritten.
+    protected = diagnosis_leak_terms(case)
+    descriptions = {item.item_id: item.description for item in case.rubric
+                    if not any(term in "".join(item.description.casefold().split()) for term in protected)}
+    for item in payload["items"]:
+        item["description"] = descriptions.get(item["item_id"], item["stage"])
+    return payload
 
 
 @app.get("/api/sessions/{session_id}/score-review")
@@ -745,6 +783,59 @@ def score_review(session_id: str, owner_id: str = Depends(current_owner)) -> dic
     return {"revision": latest["revision"], "created_at": latest["created_at"],
             "reviewed_score": student_score_snapshot(snapshot, case).model_dump(mode="json"),
             "notice": "教师裁定为独立的教学复核结果；原规则评分与反馈保留，不属于医学审核或正式评测。"}
+
+
+@app.post("/api/sessions/{session_id}/appeal")
+def submit_appeal(session_id: str, request: AppealRequest, owner_id: str = Depends(current_owner)) -> dict:
+    """A student challenges lost score items on their own sealed training.
+
+    The appeal is append-only: it never edits the sealed score, and a teacher resolves it by
+    saving an independent score-review revision. Only lost items may be appealed and the
+    referenced evidence must come from this training's own events.
+    """
+    state = get_state(session_id, owner_id)
+    if not state.sealed:
+        raise HTTPException(status_code=409, detail="提交训练后才能对评分提出异议")
+    case = CASE_STORE.get(state.case_id, state.case_version)
+    snapshot = state.score_snapshot or score_session(state, case)
+    by_item = {item.item_id: item for item in snapshot.items}
+    unknown = [item_id for item_id in request.item_ids if item_id not in by_item]
+    if unknown:
+        raise HTTPException(status_code=422, detail=f"评分项不存在：{'、'.join(unknown)}")
+    not_lost = [item_id for item_id in request.item_ids if by_item[item_id].score >= by_item[item_id].max_score]
+    if not_lost:
+        raise HTTPException(status_code=422, detail=f"只能对失分项提出异议：{'、'.join(not_lost)} 已得满分")
+    sealed_event_ids = {event.event_id for event in state.events[:state.seal_seq]}
+    invalid_events = [event_id for event_id in request.evidence_event_ids if event_id not in sealed_event_ids]
+    if invalid_events:
+        raise HTTPException(status_code=422, detail="证据事件不属于本次训练")
+    try:
+        appeal = RUNTIME.appeals.submit(
+            session_id, owner_id, request.request_id,
+            list(dict.fromkeys(request.item_ids)), request.message.strip(),
+            list(dict.fromkeys(request.evidence_event_ids)),
+        )
+    except ConcurrentUpdateError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return {"appeal": appeal,
+            "notice": "异议已提交给教师。原封存评分保持不变，教师裁定后在本页显示结论。"}
+
+
+@app.get("/api/sessions/{session_id}/appeals")
+def list_appeals(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
+    """The student's own appeals on this training, with their resolution status."""
+    state = get_state(session_id, owner_id)
+    appeals = RUNTIME.appeals.list_for_session(session_id, owner_id)
+    resolved = [appeal for appeal in appeals if appeal["resolved_revision"] is not None]
+    if resolved:
+        case = CASE_STORE.get(state.case_id, state.case_version)
+        reviews = {r["revision"]: r for r in RUNTIME.score_reviews.list(session_id, owner_id)}
+        for appeal in resolved:
+            review = reviews[appeal["resolved_revision"]]
+            snapshot = student_score_snapshot(ScoreSnapshot.model_validate(review["snapshot"]), case)
+            appeal["decisions"] = [item.model_dump(include={"item_id", "score", "max_score", "reason"})
+                                   for item in snapshot.items if item.item_id in appeal["item_ids"]]
+    return {"appeals": appeals}
 
 
 # The React front end (web/dist) is served from the same origin; registered last so every

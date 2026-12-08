@@ -1,9 +1,24 @@
 import re
 
 from .adapters import diagnosis_leak_terms
-from .models import ActionKind, DiagnosisSpec, ScoreItem, ScoreSnapshot, SessionState
+from .models import ActionKind, DiagnosisSpec, Fact, ScoreItem, ScoreSnapshot, SessionState
 
 _PUNCTUATION = str.maketrans({",": "，", ":": "：", ";": "；", "?": "？", "(": "（", ")": "）"})
+
+
+def _atom_gap_detail(case, rubric_item_id: str, covered: set[str], required: set[str]) -> str:
+    from .patient_answers import fact_fragments
+    fact = next((f for f in case.facts if f.fact_id == rubric_item_id), None)
+    if not fact:
+        return ""
+    obtained = [f.content for f in fact_fragments(fact) if f.atom_id in covered & required]
+    missing = required - covered
+    if not obtained or not missing:
+        return ""
+    # Name the follow-up question without disclosing the unelicited patient answer.
+    gap = ("休息时气短是否缓解" if case.case_id == "CAP-001" and case.version in (1, 2)
+           and missing == {"f_dyspnea#a2"} else f"{len(missing)} 项待追问信息")
+    return f"（已取得：{'、'.join(obtained)}；仍缺：{gap}）"
 
 
 def _normalize(text: str) -> str:
@@ -273,7 +288,7 @@ def _exam_stewardship(events, case) -> ScoreItem:
     else:
         reason, improvement = "未开立与本病例无关的检查（常规基础检查不扣分）", ""
     return ScoreItem(item_id=STEWARDSHIP_ITEM, stage="检查选择", hit=not extra and bool(orders), score=score,
-                     max_score=1.0, evidence_event_ids=[e.event_id for e in extra],
+                     max_score=1.0, evidence_event_ids=[e.event_id for e in (extra or orders)],
                      reason=f"{reason}（目录价合计约 {cost} 元）", improvement=improvement)
 
 
@@ -307,7 +322,8 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                         covered |= gained
                 hit = required <= covered
                 if not hit and covered:
-                    reason = f"已取得 {len(covered)}/{len(required)} 项量表要求的问答，尚未问齐"
+                    detail = _atom_gap_detail(case, rubric.item_id, covered, required)
+                    reason = f"已取得 {len(covered)}/{len(required)} 项量表要求的问答，尚未问齐{detail}"
             else:
                 evidence = [
                     event.event_id

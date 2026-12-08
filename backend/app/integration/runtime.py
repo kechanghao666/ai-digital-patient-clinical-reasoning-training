@@ -5,6 +5,7 @@ from functools import cached_property
 import httpx
 
 from ..adapters import PatientAdapter, SimulatorPatientAdapter
+from .appeals import AppealStore
 from .case_training import CaseTrainingStore
 from .config import IntegrationSettings
 from .embedding import BasisSemanticSearch, EmbeddingClient
@@ -51,6 +52,12 @@ class IntegrationRuntime:
     @cached_property
     def score_reviews(self) -> ScoreReviewStore:
         return ScoreReviewStore(self.settings.integration_db_path)
+
+    @cached_property
+    def appeals(self) -> AppealStore:
+        # Student score appeals live beside score reviews in the same integration
+        # database: one store, one backup/restore surface, append-only on both sides.
+        return AppealStore(self.settings.integration_db_path)
 
     @cached_property
     def basis_search(self) -> BasisSemanticSearch:

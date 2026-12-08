@@ -91,6 +91,7 @@ def body(state, original, **changes):
 def test_score_review_keeps_original_and_exposes_separate_student_projection(tmp_path, monkeypatch):
     env, sid, state = needs_review_env(tmp_path, monkeypatch)
     record = read(env, sid, state).json()
+    assert env.client.get("/api/teacher/todo", headers=TEACHER).json()["counts"]["needs_review"] == 1
     original = copy.deepcopy(record["original_score"])
     before = state.model_dump_json()
     response = env.client.post(f"/api/teacher/scores/{sid}", headers=TEACHER,
@@ -98,6 +99,7 @@ def test_score_review_keeps_original_and_exposes_separate_student_projection(tmp
     assert response.status_code == 200, response.text
     assert response.json()["revision"] == 1
     persisted = env.repository.get(sid, state.owner_id)
+    assert env.client.get("/api/teacher/todo", headers=TEACHER).json()["counts"]["needs_review"] == 0
     assert persisted.score_snapshot.model_dump(mode="json") == original
     assert persisted.model_dump_json() == before
     student = env.client.get(f"/api/sessions/{sid}/score-review", headers=env.headers)

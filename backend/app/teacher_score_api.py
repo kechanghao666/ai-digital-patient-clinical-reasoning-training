@@ -38,6 +38,7 @@ class ScoreReviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     owner_id: str = Field(min_length=1, max_length=200)
     request_id: str = Field(min_length=1, max_length=100)
+    appeal_id: int | None = Field(default=None, ge=1, strict=True)
     expected_revision: int = Field(ge=0, strict=True)
     reason: str = Field(min_length=1, max_length=1000)
     confirmed: bool = Field(strict=True)
@@ -92,6 +93,7 @@ def build_router(get_repository: Callable[[], SessionRepository], get_cases: Cal
                 "case": {"title": case.title, "public_id": case.public_id, "version": case.version},
                 "original_score": state.score_snapshot.model_dump(mode="json"), "reviews": reviews,
                 "current_revision": reviews[-1]["revision"] if reviews else 0,
+                "appeals": get_runtime().appeals.list_for_session(session_id, owner_id),
                 "events": [_event_digest(event, case) for event in state.events[:state.seal_seq]],
                 "rubric": [item.model_dump(mode="json") for item in case.rubric]
                 + [{"item_id": "exam_stewardship", "description": "检查合理性（避免无关检查）", "stage": "检查选择"}],
@@ -115,9 +117,13 @@ def build_router(get_repository: Callable[[], SessionRepository], get_cases: Cal
             raise HTTPException(status_code=422, detail="分项裁定说明含参考答案或受保护内容，请改写为可公开的判断依据")
         try:
             revision = get_runtime().score_reviews.append(session_id, request.owner_id, teacher_id, request.request_id,
-                request.expected_revision, request.reason, snapshot.model_dump(mode="json"))
+                request.expected_revision, request.reason, snapshot.model_dump(mode="json"), request.appeal_id)
         except ConcurrentUpdateError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
-        return {"revision": revision, "notice": "裁定已独立保存；原始规则评分、反馈和训练轨迹保留。"}
+        resolved = int(request.appeal_id is not None)
+        notice = "裁定已独立保存；原始规则评分、反馈和训练轨迹保留。"
+        if resolved:
+            notice += f"学生的 {resolved} 条异议已标记由本版裁定处理，学生可在复盘页看到结论。"
+        return {"revision": revision, "resolved_appeals": resolved, "notice": notice}
 
     return router

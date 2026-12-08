@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiError, enc, get, getIdentity, request } from "../../api";
 import { navigate } from "../../App";
+import type { TodoEntry } from "../../types";
 import { STAGES } from "../../types";
 import { Bar, Loading, Msg, Panel, pct, toneFor, useLoad } from "../../ui";
 
@@ -35,10 +36,17 @@ interface ExportResult {
 const STATUS: Record<string, [string, string]> = { complete: ["已评分", "ok"], needs_review: ["待复核", "warn"], failed: ["评分失败", "bad"] };
 const heat = (r: number | null | undefined) => r == null ? {} : { background: r >= 0.8 ? "var(--ok-soft)" : r >= 0.5 ? "var(--warn-soft)" : "var(--bad-soft)", color: r >= 0.8 ? "var(--ok)" : r >= 0.5 ? "var(--warn)" : "var(--bad)" };
 
+const KIND_ORDER: TodoEntry["kind"][] = ["appeal", "needs_review", "feedback_pending"];
+const KIND_TAG: Record<TodoEntry["kind"], string> = {
+  appeal: "学生异议", needs_review: "系统无法判定", feedback_pending: "反馈待发布",
+};
+
 export function Dashboard({ params }: { params: URLSearchParams }) {
   const classId = params.get("class_id") || "";
   const local = getIdentity()?.mode === "local";
   const { data: classes } = useLoad(() => local ? get<{ id: string; name: string }[]>("/api/teacher/classes") : Promise.resolve([]), [local]);
+  const { data: todo, error: todoError, reload: reloadTodo } = useLoad(
+    () => get<{ entries: TodoEntry[]; counts: Record<string, number>; notice: string }>("/api/teacher/todo"), []);
   const { data: loaded, error, reload } = useLoad(async () => ({ classId,
     value: await get<Data>(`/api/teacher/dashboard${classId ? `?class_id=${enc(classId)}` : ""}`) }), [classId]);
   const data = loaded?.classId === classId ? loaded.value : null;
@@ -97,6 +105,30 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
           <button className="btn" onClick={() => { reload(); reloadObs(); }}>刷新</button>
         </div>
       </div>
+      <Panel title="待办" actions={<>
+        <span className="faint">{KIND_ORDER.map((k) => `${KIND_TAG[k]} ${todo?.counts?.[k] ?? 0}`).join("　")}</span>
+        <button className="btn" onClick={() => reloadTodo()}>刷新待办</button></>}>
+        {todoError ? <div className="empty">待办暂不可用　<button className="btn-link btn" onClick={() => reloadTodo()}>重试</button></div>
+          : !todo ? <div className="empty">待办加载中…</div>
+          : todo.entries.length === 0 ? <div className="empty">暂无待办：无学生异议、无待复核评分、无待发布反馈。</div> : (
+            <div className="table-wrap"><table className="table">
+              <thead><tr><th>类型</th><th>学生</th><th>班级</th><th>病例</th><th>事项</th><th /></tr></thead>
+              <tbody>{todo.entries.map((e) => (
+                <tr key={e.kind + e.session_id}>
+                  <td><span className={`tag ${e.kind === "appeal" ? "warn" : e.kind === "feedback_pending" ? "info" : ""}`}>{e.kind_label}</span></td>
+                  <td>{e.display_name}<div className="faint mono">{e.username}</div></td>
+                  <td>{e.class_name}</td>
+                  <td>{e.public_id} <span className="faint">v{e.case_version}</span><div className="faint">{e.case_title}</div></td>
+                  <td className="small" style={{ maxWidth: 420 }}>{e.detail}</td>
+                  <td className="num" style={{ whiteSpace: "nowrap" }}>
+                    {e.kind === "feedback_pending"
+                      ? <button className="btn" onClick={() => navigate(`/teacher/feedback?owner=${enc(e.owner_id)}&session=${enc(e.session_id)}`)}>反馈复核</button>
+                      : <button className="btn" onClick={() => navigate(`/teacher/scores?owner=${enc(e.owner_id)}&session=${enc(e.session_id)}`)}>评分复核</button>}
+                  </td>
+                </tr>))}
+            </tbody></table></div>)}
+        <p className="faint" style={{ margin: "8px 0 0" }}>{todo?.notice}</p>
+      </Panel>
       <section className="panel"><div className="panel-body" style={{ display: "flex", gap: 36, flexWrap: "wrap" }}>
         {([["训练次数", o.trainings], ["学生", o.students], ["已提交", o.sealed], ["待复核", o.needs_review], ["平均得分率", pct(o.average_ratio)]] as const).map(([k, v]) =>
           <div key={k}><div className="faint">{k}</div><div style={{ fontSize: 20, fontWeight: 600 }} className="num">{v}</div></div>)}

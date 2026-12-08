@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, enc, get, mutate } from "../../api";
 import { navigate } from "../../App";
-import type { ScoreSnapshot } from "../../types";
+import type { Appeal, ScoreSnapshot } from "../../types";
 import { Pick, JsonView, Msg, Panel, fmt, useAction } from "../../ui";
 
 export interface Digest { event_id: string; seq: number; action: string; sim_time: number; question?: string; answer?: string; exam?: string; [k: string]: unknown; }
@@ -14,7 +14,8 @@ interface TreatmentEvidence {
 interface Record_ {
   session_id: string; owner_id: string; case: { title: string; public_id: string; version: number };
   original_score: ScoreSnapshot; reviews: { revision: number; snapshot: ScoreSnapshot; reason: string; teacher_id: string; created_at: string }[];
-  current_revision: number; events: Digest[]; rubric: { item_id: string; description: string; stage: string }[];
+  current_revision: number; appeals: Appeal[];
+  events: Digest[]; rubric: { item_id: string; description: string; stage: string }[];
   submissions: Record<string, unknown>; case_notes: string; basis_coverage: { missing_clinical_stages: string[] };
   treatment_evidence: Record<string, TreatmentEvidence>; model_comments: Record<string, string>;
 }
@@ -105,7 +106,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
     let result: { revision: number; notice: string };
     try {
       result = await mutate<{ revision: number; notice: string }>(`score-review:${session}`, "POST", `/api/teacher/scores/${enc(session)}`, {
-        owner_id: record.owner_id, expected_revision: record.current_revision, reason, confirmed, items: decisions.map((d) => ({ ...d, score: Number(d.score) })),
+        owner_id: record.owner_id, appeal_id: record.appeals.find((a) => a.status === "pending")?.appeal_id, expected_revision: record.current_revision, reason, confirmed, items: decisions.map((d) => ({ ...d, score: Number(d.score) })),
       });
     } catch (e) {
       if (activeSession.current !== session) return;  // teacher moved to another training: A's rejection must not surface here
@@ -125,6 +126,31 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
       {error && <Msg tone="bad">{error}</Msg>}
       {saved && <Msg tone={saved.stale ? "warn" : "ok"}>{saved.text}</Msg>}
       {record && <>
+        {record.appeals.length > 0 && (
+          <Panel title="学生异议" actions={<>
+            {record.appeals.some((a) => a.status === "pending")
+              ? <span className="status warn">待处理</span>
+              : <span className="status ok">已全部处理</span>}</>}>
+            <div className="table-wrap"><table className="table">
+              <thead><tr><th className="num">#</th><th>涉及评分项</th><th>学生说明</th><th>证据</th><th>状态</th></tr></thead>
+              <tbody>{record.appeals.map((a) => (
+                <tr key={a.appeal_id}>
+                  <td className="num">{a.appeal_id}</td>
+                  <td className="mono">{a.item_ids.join("、")}</td>
+                  <td>{a.message}</td>
+                  <td className="num">{a.evidence_event_ids.length > 0
+                    ? a.evidence_event_ids.map((id, index) => (
+                        <button type="button" className="btn" key={id} onClick={() => locateEvidence(a.item_ids[0], a.evidence_event_ids, index)}>
+                          定位证据 {index + 1}</button>))
+                    : "—"}</td>
+                  <td>{a.status === "resolved"
+                    ? <span className="status ok">已由第 {a.resolved_revision} 版裁定处理</span>
+                    : <span className="status warn">待本页裁定处理</span>}</td>
+                </tr>))}
+            </tbody></table></div>
+            <p className="faint" style={{ margin: "8px 0 0" }}>保存独立评分裁定后，待处理异议自动标记为已处理，学生可在复盘页看到结论；原封存评分保持不变。</p>
+          </Panel>
+        )}
         <Msg tone="warn">裁定另存为独立版本，原规则评分保留。分项说明对学生可见，请勿写出参考诊断。</Msg>
         <div className="work">
           <Panel title={`${record.case.public_id}　${record.case.title}　v${record.case.version}`}

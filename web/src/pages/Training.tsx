@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiError, enc, get, mutate, type Identity } from "../api";
 import { navigate, setUnsavedGuard } from "../App";
-import type { DifferentialDraft, SessionDetail, TrainingEvent } from "../types";
+import type { DifferentialDraft, Order, SessionDetail, TrainingEvent } from "../types";
 import { CLINICAL_STATE, ORDER_STATE, patientLine, type CatalogExam } from "../types";
 import { Loading, Msg, Panel, Pick, Tabs, useAction, useLoad } from "../ui";
 import { Replay, Review } from "./Review";
@@ -37,6 +37,9 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
   const [diagnosis, setDiagnosis] = useState("");
   const [ddx, setDdx] = useState<Record<string, DdxDraft>>({});
   const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const [introSeen, setIntroSeen] = useState(() => {
+    try { return sessionStorage.getItem("clinic.introSeen") === "1"; } catch { return false; }
+  });
   const { busy, run } = useAction();
   const activeSession = useRef(sessionId);
   activeSession.current = sessionId;
@@ -91,6 +94,13 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
     <div className="stack">
       <Monitor data={data} sealed={sealed} />
       {state.clinical_updates.map((u, i) => <div key={i} className="alert-line" role="alert">病情变化：{u}</div>)}
+      {!sealed && !introSeen && <Msg tone="info" >
+        本训练分四步：问诊与检查 → 病历与诊断 → 处置 → 提交评分。每一问、每一单、每次保存都会立即记录到本次训练；
+        中途退出后，可从「我的任务」或「训练记录」回到这同一训练继续；「提交并评分」后训练锁定，不能再修改，
+        教师复核与反馈会在评分页出现。
+        <button type="button" className="btn-link btn" style={{ marginLeft: 8 }}
+          onClick={() => { setIntroSeen(true); try { sessionStorage.setItem("clinic.introSeen", "1"); } catch { /* ignore */ } }}>知道了</button>
+      </Msg>}
 
       <section className="panel">
         <Tabs<Tab> value={tab || "intake"} onChange={setTab} items={[
@@ -198,6 +208,22 @@ function Monitor({ data, sealed }: { data: SessionDetail; sealed: boolean }) {
 }
 
 const lead = (m: number) => m === 0 ? "即时" : m < 60 ? `${m}分钟` : m < 1440 ? `${+(m / 60).toFixed(1)}小时` : `${Math.round(m / 1440)}天`;
+
+// Server classification of a reported order, phrased for the student. A neutral medical tone:
+// "正常" reflects the case's own explicit negative value, never a medical verdict on the patient.
+const CLASSIFICATION: Record<string, { label: string; tone: string }> = {
+  normal: { label: "已回报·病例定义的正常值", tone: "ok" },
+  abnormal: { label: "已回报·偏离病例正常值", tone: "bad" },
+  undeterminable: { label: "已回报·无法自动判定正常或异常", tone: "warn" },
+  not_provided: { label: "病例未提供", tone: "warn" },
+};
+
+function nextArrival(orders: Order[]): { name: string; at: number } | null {
+  const pending = orders.filter((o) => o.state === "pending");
+  if (!pending.length) return null;
+  const next = pending.reduce((a, b) => (a.return_sim_time <= b.return_sim_time ? a : b));
+  return { name: next.exam_name, at: next.return_sim_time };
+}
 
 function ExamCatalog({ exams, active, disabled, onOrder }: {
   exams: CatalogExam[]; active: Set<string>; disabled: boolean; onOrder: (exam: CatalogExam) => void;
@@ -328,13 +354,36 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           </div>
         </Panel>
         <Panel title={`检查结果（${state.orders.length}）`} flush>
-          {state.orders.length === 0 ? <div className="empty">还没有开立检查。根据问诊结果，从上方目录选择</div> : state.orders.map((o, i) => (
-            <div key={i} className={`order ${o.state}`}>
-              <div className="spread"><b style={{ fontWeight: 600 }}>{o.exam_name}</b>
-                <span className={`status ${o.state === "ready" ? "ok" : o.state === "pending" ? "warn" : "bad"}`}>{ORDER_STATE[o.state] || o.state}</span></div>
-              <div className="meta">开单 {o.ordered_sim_time} 分　回报 {o.return_sim_time} 分　¥{o.cost ?? "—"}</div>
-              {o.result && <div className="result">{o.result}</div>}
-            </div>))}
+          {state.orders.length === 0 ? <div className="empty">还没有开立检查。根据问诊结果，从上方目录选择</div> : <>
+            {(() => {
+              const next = nextArrival(state.orders);
+              const advance = next ? Math.min(240, next.at - state.sim_time_minutes) : 0;
+              return (
+                <div className="wait-bar" role="status">
+                  {next
+                    ? <span className="small muted">下一份回报：{next.name}，模拟时间 {next.at} 分到达（当前 {state.sim_time_minutes} 分，还需推进 {Math.max(0, next.at - state.sim_time_minutes)} 分；同时到达的回报会一起显示）</span>
+                    : <span className="small muted">已开检查均已回报，无等待项目；可继续问诊、写病历或安排处置。</span>}
+                  {advance > 0 && <button className="btn" disabled={sealed || busy !== null}
+                    onClick={() => act("wait", "wait", { minutes: advance }, `时间推进 ${advance} 分钟`)}>
+                    {advance < next!.at - state.sim_time_minutes ? "先推进 240 分钟" : "推进到下一份回报"}</button>}
+                </div>
+              );
+            })()}
+            {state.orders.map((o, i) => {
+              const verdict = o.classification ? CLASSIFICATION[o.classification] : null;
+              return (
+                <div key={i} className={`order ${o.state}`}>
+                  <div className="spread"><b style={{ fontWeight: 600 }}>{o.exam_name}</b>
+                    <span className={`status ${o.state === "ready" ? (verdict ? verdict.tone : "ok") : o.state === "pending" ? "warn" : "bad"}`}>
+                      {o.state === "ready" ? (verdict ? verdict.label : ORDER_STATE.ready) : (ORDER_STATE[o.state] || o.state)}
+                    </span></div>
+                  <div className="meta">开单 {o.ordered_sim_time} 分　回报 {o.return_sim_time} 分　¥{o.cost ?? "—"}</div>
+                  {o.result && <div className="result">{o.result}</div>}
+                  {o.classification === "undeterminable" && <div className="meta">判定缺口：回报未明确标注整体正常或异常，请结合临床判断已有结果。</div>}
+                </div>
+              );
+            })}
+          </>}
         </Panel>
       </div>
     </div>

@@ -9,6 +9,22 @@ export interface CaseSummary {
 export interface SessionSummary {
   session_id: string; case: CaseSummary; sealed: boolean; sim_time_minutes: number; event_count: number;
   summary_id: string; score_status: string | null;
+  // Feedback publication state for the student: none | pending_teacher_review | teacher_reviewed | local_rules.
+  feedback_status?: string;
+}
+export interface Appeal {
+  session_id: string; owner_id: string; appeal_id: number;
+  item_ids: string[]; message: string; evidence_event_ids: string[]; created_at: number;
+  status: "pending" | "resolved";
+  decisions?: Pick<ScoreItem, "item_id" | "score" | "max_score" | "reason">[];
+  resolved_by: string | null; resolved_revision: number | null; resolved_at: number | null;
+}
+export interface TodoEntry {
+  kind: "appeal" | "needs_review" | "feedback_pending";
+  kind_label: string; session_id: string; owner_id: string;
+  username: string; display_name: string; class_name: string;
+  public_id: string; case_version: number; case_title: string; score_status: string | null;
+  detail: string; created_at: number | null;
 }
 export interface TrainingEvent {
   event_id: string; request_id: string; seq: number; action: string; intent: string | null; sim_time: number;
@@ -21,6 +37,10 @@ export interface TrainingEvent {
 export interface Order {
   state: string; exam_name: string; category?: string; cost?: number; catalog_id?: string | null; ordered_sim_time: number; sample_sim_time: number; return_sim_time: number;
   result: string | null; viewed: boolean;
+  // Server verdict for a *ready* order: normal/abnormal by the case's explicit negative value,
+  // "not_provided" for catalogue items the case never authored, "undeterminable" when the case
+  // gives no explicit normal value. Null while pending/failed.
+  classification?: "normal" | "abnormal" | "not_provided" | "undeterminable" | null;
 }
 export interface DifferentialDraft {
   candidate_id: string; supporting_evidence: string[]; opposing_evidence: string[]; evidence_event_ids: string[];
@@ -51,6 +71,8 @@ export interface CatalogExam { exam_id: string; name: string; category: string; 
 export interface ScoreItem {
   item_id: string; stage: string; hit: boolean; score: number; max_score: number;
   evidence_event_ids: string[]; reason: string; improvement: string;
+  // Rubric wording attached by the score endpoint for display only.
+  description?: string;
 }
 export interface ScoreSnapshot { session_id: string; total_score: number; max_score: number; status: string; items: ScoreItem[]; }
 
