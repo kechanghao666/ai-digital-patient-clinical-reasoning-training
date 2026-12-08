@@ -22,8 +22,8 @@
       "source_id": "src_stroke_aha_2026",
       "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
       "version_or_date": "2026",
-      "locator": "第 3.2 节，IVT evaluation 推荐 1。其他评分项仍待逐项核对。",
-      "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+      "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+      "url": "https://www.guidelinecentral.com/guideline/7091/"
     },
     {
       "source_id": "src_cap_ats_2025",
@@ -80,6 +80,20 @@
       "version_or_date": "2019",
       "locator": "PMID 31648459，题名已核对，逐项条款待核对",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31648459/"
+    },
+    {
+      "source_id": "src_can_stroke_ed_2022",
+      "title": "加拿大卒中最佳实践：急诊初评与管理",
+      "version_or_date": "2022，第七版",
+      "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
+      "locator": "第 4.1、4.4 节"
+    },
+    {
+      "source_id": "src_can_stroke_ems_2022",
+      "title": "加拿大卒中最佳实践：院前卒中评估",
+      "version_or_date": "2022，第七版",
+      "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-medical-services-management-of-acute-stroke-patients",
+      "locator": "第 3.2 节 Paramedic On-Scene Management"
     }
   ],
   "existing_basis_sources": {
@@ -267,7 +281,7 @@
       "source_ids": [
         "src_stroke_aha_2026"
       ],
-      "support": "AHA/ASA 2026 急诊评估章节支持记录起病/最后正常时间、症状细节、抗凝出血史和房颤等心脏病史；本项不自行推算时间窗。",
+      "support": "其余病史评分项的完整依据仍待逐项核对。",
       "conditions": "仅适用于 STROKE-001 v2；起病明确/不明、目击者和最后正常时间的计分口径待临床确认。",
       "exceptions": "睡眠中起病、时间不明和转运前信息缺失的路径未在本病例完整定义。",
       "review_status": "draft_unreviewed",
@@ -288,36 +302,6 @@
         },
         "stages": [
           "病史采集"
-        ]
-      }
-    },
-    {
-      "basis_id": "sb_stroke_exam",
-      "title": "STROKE-001 检查选择评分依据（候选）",
-      "source_ids": [
-        "src_stroke_aha_2026"
-      ],
-      "support": "快速血糖与心电图的逐项原文仍待核对。",
-      "conditions": "仅适用于 STROKE-001 v2；影像时机、血糖回报与溶栓前安全条件待临床确认。",
-      "exceptions": "影像不可用、转运和特殊卒中类型未在本病例定义。",
-      "review_status": "draft_unreviewed",
-      "clinical_review_status": "pending",
-      "pending_questions": [
-        "头颅 CT、血糖、心电图是否均必须？",
-        "检查未回报时如何计分？"
-      ],
-      "source_quality": "candidate_literature",
-      "applies_to": {
-        "cases": [
-          "STROKE-001"
-        ],
-        "versions": {
-          "STROKE-001": [
-            2
-          ]
-        },
-        "stages": [
-          "检查选择"
         ]
       }
     },
@@ -802,6 +786,138 @@
           "检查选择"
         ]
       }
+    },
+    {
+      "basis_id": "sb_stroke_glucose",
+      "title": "初始血糖与低血糖模拟卒中",
+      "source_ids": [
+        "src_stroke_aha_2026",
+        "src_can_stroke_ed_2022"
+      ],
+      "support": "加拿大指南在到院初评中列出床旁血糖；AHA/ASA 要求在静脉溶栓前取得血糖，以识别可模拟卒中的严重血糖异常。",
+      "conditions": "对应本例为排查低血糖而开立快速血糖。",
+      "exceptions": "病例未指定标本。初评、溶栓前取得结果和治疗期间监测是不同情境。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "教学计分及其适用范围待临床与教学负责人审核。"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "STROKE-001"
+        ],
+        "versions": {
+          "STROKE-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ]
+      },
+      "located_references": {
+        "src_stroke_aha_2026": "第 4.6.1 节 General Principles，推荐 5（COR 1，B-NR）。",
+        "src_can_stroke_ed_2022": "第 4.1 节初始评估，含 point-of-care glucose 的推荐。"
+      }
+    },
+    {
+      "basis_id": "sb_stroke_ecg",
+      "title": "基线心电图评估心律",
+      "source_ids": [
+        "src_stroke_aha_2026",
+        "src_can_stroke_ed_2022"
+      ],
+      "support": "AHA/ASA 推荐基线心电评估，并明确不应因此延误静脉溶栓或血管内治疗。加拿大指南明确用十二导联心电图评估心律并识别房颤。",
+      "conditions": "病例开立心电图，回报房颤；检查名称未指定导联数。",
+      "exceptions": "申请检查和等待回报是两个动作。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "教学计分及其适用范围待临床与教学负责人审核。"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "STROKE-001"
+        ],
+        "versions": {
+          "STROKE-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ]
+      },
+      "located_references": {
+        "src_stroke_aha_2026": "第 3.3 节 Other Diagnostic Tests，推荐 1（COR 1，C-LD）。",
+        "src_can_stroke_ed_2022": "第 4.4 节 Cardiovascular Investigations，十二导联心电图及其时机。"
+      }
+    },
+    {
+      "basis_id": "sb_stroke_onset",
+      "title": "询问起病时间",
+      "source_ids": [
+        "src_can_stroke_ems_2022",
+        "src_can_stroke_ed_2022"
+      ],
+      "support": "加拿大指南要求院前向患者、家属或目击者取得起病或首次发现症状的时间及最后正常时间；到院初评也应核实起病时间。",
+      "conditions": "患者自述上午 9:30 出现症状。",
+      "exceptions": "病例未独立记录最后正常时间或首次被他人发现的时间。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "教学计分及其适用范围待临床与教学负责人审核。"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "STROKE-001"
+        ],
+        "versions": {
+          "STROKE-001": [
+            2
+          ]
+        },
+        "stages": [
+          "病史采集"
+        ]
+      },
+      "located_references": {
+        "src_can_stroke_ems_2022": "第 3.2 节，向患者、家属或目击者取得时间信息的推荐。",
+        "src_can_stroke_ed_2022": "第 4.1 节，初始评估考虑症状起始时间的推荐。"
+      }
+    },
+    {
+      "basis_id": "sb_stroke_anticoag",
+      "title": "抗凝、出血、手术与外伤复合问诊（候选）",
+      "source_ids": [
+        "src_can_stroke_ed_2022",
+        "src_stroke_aha_2026"
+      ],
+      "support": "加拿大第 4.1 节直接要求询问并记录抗凝药及末次剂量。AHA/ASA 溶栓风险条目分别涉及出血部位和时间、重大手术、重大外伤；这些条件提示需要核实的信息，未直接验证本量表的四类病史合并计分。",
+      "conditions": "适用于此版本的复合病史项。",
+      "exceptions": "资格评估取决于具体病史，单次泛问不能证明四类信息均被询问。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "应按哪几类独立问答证据计分？"
+      ],
+      "source_quality": "candidate_literature",
+      "applies_to": {
+        "cases": [
+          "STROKE-001"
+        ],
+        "versions": {
+          "STROKE-001": [
+            2
+          ]
+        },
+        "stages": [
+          "病史采集"
+        ]
+      }
     }
   ],
   "case_versions": {
@@ -968,17 +1084,19 @@
       "stages": {
         "病史采集": {
           "basis_ids": [
-            "sb_stroke_history"
+            "sb_stroke_onset",
+            "sb_stroke_history",
+            "sb_stroke_anticoag"
           ],
           "items": {
             "f_onset_time": [
-              "sb_stroke_history"
+              "sb_stroke_onset"
             ],
             "f_symptom_detail": [
               "sb_stroke_history"
             ],
             "f_anticoag": [
-              "sb_stroke_history"
+              "sb_stroke_anticoag"
             ],
             "f_hx_af": [
               "sb_stroke_history"
@@ -987,18 +1105,19 @@
         },
         "检查选择": {
           "basis_ids": [
-            "sb_stroke_exam",
-            "sb_stroke_ct_head"
+            "sb_stroke_ct_head",
+            "sb_stroke_glucose",
+            "sb_stroke_ecg"
           ],
           "items": {
             "ex_ct_head": [
               "sb_stroke_ct_head"
             ],
             "ex_glucose": [
-              "sb_stroke_exam"
+              "sb_stroke_glucose"
             ],
             "ex_ecg": [
-              "sb_stroke_exam"
+              "sb_stroke_ecg"
             ]
           }
         },
@@ -1220,6 +1339,18 @@
       "2": {
         "ex_ct_head": {
           "teaching_setting": "本病例把开立 CT 平扫设为 2 分。MRI 也是指南列出的选项，替代路径的教学计分待审。"
+        },
+        "ex_glucose": {
+          "teaching_setting": "开单得 1 分；5 分钟是模拟回报时间，本版预设结果为“正常范围”。"
+        },
+        "ex_ecg": {
+          "teaching_setting": "匹配开单事件得 1 分；5 分钟是病例设定。"
+        },
+        "f_onset_time": {
+          "teaching_setting": "本版按 f_onset_time#a1 问答证据计 2 分；runs[87]、runs[91] 的教学歧义待审。"
+        },
+        "f_anticoag": {
+          "teaching_setting": "当前按 ASK 事件命中复合事实 f_anticoag 计 1 分；没有四个独立计分条件。runs[105]、runs[110] 保留待审。"
         }
       }
     },

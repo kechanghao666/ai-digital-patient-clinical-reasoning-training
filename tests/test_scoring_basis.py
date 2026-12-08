@@ -61,8 +61,8 @@ def test_five_latest_cases_have_item_level_scoring_basis():
             assert data["summary"]["items_with_candidate_literature"] == 10
             assert data["summary"]["items_existing_draft"] == 0
         elif case_id == "STROKE-001":
-            assert data["summary"]["items_with_specific_location"] == 1
-            assert data["summary"]["items_with_candidate_literature"] == 11
+            assert data["summary"]["items_with_specific_location"] == 4
+            assert data["summary"]["items_with_candidate_literature"] == 8
             assert data["summary"]["items_existing_draft"] == 0
         elif case_id == "STEMI-001":
             assert data["summary"]["items_with_specific_location"] == 0
@@ -80,7 +80,6 @@ def test_five_latest_cases_have_item_level_scoring_basis():
 @pytest.mark.parametrize("case,located,basis_id,siblings,locator,located_count,candidate_count", [
     ("DKA-001", "ex_ketone", "sb_dka_ketone", ("ex_abg",), "Clinical Presentation", 2, 10),
     ("DKA-001", "ex_glucose", "sb_dka_glucose", ("ex_abg",), "initial samples", 2, 10),
-    ("STROKE-001", "ex_ct_head", "sb_stroke_ct_head", ("ex_glucose", "ex_ecg"), "IVT evaluation 第 1 条", 1, 11),
 ])
 def test_located_exam_does_not_upgrade_siblings_or_stage(
     case, located, basis_id, siblings, locator, located_count, candidate_count
@@ -140,6 +139,37 @@ def test_dka_v1_does_not_borrow_v2_located_entries():
     for item in old_exam["items"]:
         assert item["status"] == "version_not_covered"
         assert not item["basis"]
+
+
+def test_stroke_sources_match_scoring_actions_and_keep_composite_pending():
+    data = _basis("STROKE-001", 2)
+    stages = {stage["stage"]: stage for stage in data["stages"]}
+    assert stages["检查选择"]["status"] == "source_located"
+    assert stages["病史采集"]["status"] == "partial"
+    items = {item["item_id"]: item for stage in stages.values() for item in stage["items"]}
+    for key, basis_id, locator in [
+        ("ex_ct_head", "sb_stroke_ct_head", "IVT evaluation"),
+        ("ex_glucose", "sb_stroke_glucose", "4.6.1"),
+        ("ex_ecg", "sb_stroke_ecg", "3.3"),
+        ("f_onset_time", "sb_stroke_onset", "3.2"),
+    ]:
+        assert items[key]["status"] == "source_located"
+        record = items[key]["basis"][0]
+        assert record["basis_id"] == basis_id
+        assert locator in record["sources"][0]["located_reference"]
+        assert all(source["located_reference"] for source in record["sources"])
+        assert record["clinical_review_status"] == "pending"
+
+    composite = items["f_anticoag"]
+    assert composite["status"] == "candidate_literature"
+    assert all(word in composite["basis"][0]["support"] for word in ("抗凝", "出血", "手术", "外伤"))
+    assert all(not s["located_reference"] for s in composite["basis"][0]["sources"])
+    assert "runs[110]" in composite["basis"][0]["teaching_setting"]
+
+    dka = _basis("DKA-001", 2)
+    glucose = next(i for s in dka["stages"] for i in s["items"] if i["item_id"] == "ex_glucose")
+    assert {s["source_id"] for s in glucose["basis"][0]["sources"]} == {"src_dka_2024"}
+    assert "src_dka_2024" not in {s["source_id"] for s in items["ex_glucose"]["basis"][0]["sources"]}
 
 
 def test_candidate_items_stay_candidate_without_direct_textual_support():
