@@ -54,6 +54,7 @@ def test_swapped_role_files_fail_even_when_both_are_valid_exports(package):
 
 @pytest.mark.parametrize('role,change,ok', [
     ('feedback/agent.json', 'knowledge', True), ('agent.json', 'knowledge', False),
+    ('agent.json', 'single_submit', True), ('agent.json', 'missing', False),
     ('agent.json', 'wrong_source', False), ('agent.json', 'duplicate', False),
     ('feedback/agent.json', 'metadata_off', False), ('feedback/agent.json', 'missing', False),
 ])
@@ -68,6 +69,8 @@ def test_role_tool_contract(package, role, change, ok):
         tools[0]['source'] = 'local'
     elif change == 'duplicate':
         tools.append(tools[0])
+    elif change == 'single_submit':
+        tools.pop(0)
     elif change == 'missing':
         tools.pop()
     else:

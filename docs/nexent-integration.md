@@ -1,5 +1,9 @@
 # Nexent集成：接口契约、环境核实与验证状态
 
+## 当前交付病人角色（2026-12-08）
+
+病人采用星火 `spark-x2.5-1.7b`，每道有候选事实的问题通过 Nexent 真实调用模型。设置 `NEXENT_PATIENT_PROTOCOL=single`，并在 `NEXENT_PATIENT_AGENT` 填写发布后的内部角色名；已有单工具覆盖变量 `NEXENT_PATIENT_AGENT_SINGLE` 如已设置，应指向同一角色。模型只收到本轮问题和已授权的候选事实，一次调用 `submit_fact_selection` 后，服务端检查绑定、渲染对应事实、保存本轮训练事件。五个病例的真实浏览器复测及比较配置见[耗时记录](evidence/2026-12-08-patient-latency/README.md)。旧双工具角色仍使用 dual。
+
 ## 患者链可信完成
 
 患者回答由服务端按获准事实渲染，模型结束语从不作为患者内容。收到execution_logs/execution_result后，患者适配器现在复用本地可信SUBMITTED检查结束读取；finalize仍校验有效期，API保存仍校验并发版本，授权与出站过滤保持。执行事件只唤醒检查，不能伪造事实选择。停止通知沿用0.25秒上限及原总预算，不证明远端worker已经退出。

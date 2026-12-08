@@ -1,7 +1,7 @@
 // O10a browser measurement: from clicking "发送" to the first visible answer for THIS question.
 //
 // Default: isolated simulator including the failure/replay scenario. --three-turns runs the
-// fixed two-session measurement. A real stack requires both NEXENT_MODE=nexent and --three-turns.
+// fixed two-session measurement. --acceptance checks eight answers across five cases on real Nexent.
 // DOM insertion records the complete answer; the second animation frame is a paint estimate.
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -12,10 +12,12 @@ import { chromium } from "playwright-core";
 
 const ROOT = process.env.PROJECT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const mode = process.env.NEXENT_MODE || "simulator";
+const acceptance = process.argv.includes("--acceptance");
+if (acceptance && mode !== "nexent") throw new Error("Acceptance requires a real Nexent instance");
 const threeTurns = process.argv.includes("--three-turns");
 const single = process.argv.includes("--single");
-if (!["simulator", "nexent", "fake"].includes(mode) || (["nexent", "fake"].includes(mode) && !threeTurns && !single)) {
-  throw new Error("Select simulator, or explicitly use NEXENT_MODE=nexent|fake with --three-turns or --single");
+if (!["simulator", "nexent", "fake"].includes(mode) || (["nexent", "fake"].includes(mode) && !acceptance && !threeTurns && !single)) {
+  throw new Error("Select simulator, or explicitly use NEXENT_MODE=nexent|fake with --three-turns or --single or --acceptance");
 }
 const OUT = process.env.OUT || mkdtempSync(path.join(tmpdir(), "o10a-latency-"));
 const PYTHON = process.env.PYTHON || path.join(ROOT, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
@@ -30,8 +32,8 @@ if (process.env.OUT) mkdirSync(OUT); // Require a fresh output directory; never 
 
 const evidence = {
   base_commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(),
-  model_policy: mode === "nexent" ? "dual; at most three browser submissions; no retries" : mode === "fake" ? "local fake Nexent; zero real model calls" : "rule simulator; zero real model calls",
-  case_id: "CASE-001 (synthetic teaching case)",
+  model_policy: mode === "nexent" ? `${process.env.NEXENT_PATIENT_PROTOCOL || "dual"}; no automatic retries` : mode === "fake" ? "local fake Nexent; zero real model calls" : "rule simulator; zero real model calls",
+  case_id: acceptance ? "CASE-001 through CASE-005" : "CASE-001 (synthetic teaching case)",
   checks: [], scenarios: {}, page_errors: [],
 };
 const check = (scenario, name, ok, detail = "") => {
@@ -88,8 +90,8 @@ async function api(method, route, body) {
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
   return { status: response.status, data };
 }
-const createSession = async () => {
-  const result = await api("POST", "/api/sessions?case_id=CASE-001");
+const createSession = async (caseId = "CASE-001") => {
+  const result = await api("POST", `/api/sessions?case_id=${caseId}`);
   if (result.status !== 200 && result.status !== 201) throw new Error(`create session failed: ${JSON.stringify(result)}`);
   return result.data.session_id;
 };
@@ -301,6 +303,51 @@ async function measureThreeTurns() {
   }
 }
 
+// Frozen synthetic case facts. Each first attempt must independently meet the five-second target.
+async function measureAcceptance() {
+  const cases = [
+    ["CASE-001", [
+      ["有高血压吗？", "有高血压10年。"],
+      ["有糖尿病吗？", "有糖尿病5年。"],
+      ["以前做过手术吗？", "没做过手术。"],
+      ["当时在干什么？", "休息时突然发作。"],
+    ]],
+    ["CASE-002", [["有没有腹泻？", "排便基本正常，没有腹泻。"]]],
+    ["CASE-003", [["有房颤吗？", "有房颤好几年。"]]],
+    ["CASE-004", [["发热多少度，有没有寒战？", "最高体温39℃，有寒战。"]]],
+    ["CASE-005", [["既往有糖尿病吗？", "确诊糖尿病3年。"]]],
+  ];
+  for (const [caseId, questions] of cases) {
+    const sid = await createSession(caseId);
+    const { context, page } = await newPage();
+    const rows = evidence.scenarios[caseId] = [];
+    try {
+      await openTraining(page, sid);
+      for (const [question, expected] of questions) {
+        try {
+          const row = await measureAsk(page, sid, caseId, rows.length + 1, question);
+          rows.push(row);
+          const { trace } = await fetch(`${stack.control}/__trace/${sid}`).then(r => r.json());
+          row.adapter_trace = trace;
+          row.expected = expected;
+          check(caseId, question + " 病例答案", row.visible_answer === expected, row.visible_answer);
+          check(caseId, question + " 五秒内可见", row.durations_ms.click_to_visible_ms <= 5000, row.durations_ms);
+          const committed = trace?.boundaries?.some(b => b.request_id === row.request_id && b.semantic === "submit_fact_selection_committed");
+          check(caseId, question + " 本轮提交", committed && trace.request_id === row.request_id && !row.posted_event.replayed);
+          const replay = await api("POST", `/api/sessions/${sid}/ask`, { question, request_id: row.request_id });
+          const events = (await detail(sid)).state.events.filter(e => e.request_id === row.request_id);
+          check(caseId, question + " 重放及唯一持久答案", replay.data?.timing?.replayed === true &&
+            replay.data.event.event_id === row.posted_event.event_id && events.length === 1 &&
+            events[0].result.answer === expected);
+        } catch (err) {
+          if (rows.at(-1)?.question !== question) rows.push({ question, error: err.message });
+          check(caseId, question + " 首次请求", false, err.message);
+        }
+      }
+    } finally { await context.close(); }
+  }
+}
+
 async function measureSimulatorReplay() {
   // --- scenario 1: first ask -------------------------------------------------------
   const firstSid = await createSession();
@@ -397,7 +444,8 @@ async function measureSimulatorReplay() {
 }
 
 try {
-  if (single) await measureSingle();
+  if (acceptance) await measureAcceptance();
+  else if (single) await measureSingle();
   else if (threeTurns) await measureThreeTurns();
   else await measureSimulatorReplay();
 } catch (error) {

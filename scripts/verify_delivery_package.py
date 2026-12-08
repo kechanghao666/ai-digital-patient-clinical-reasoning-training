@@ -29,7 +29,7 @@ def role_tools_match(agent: dict, filename: str) -> bool:
     if len(bindings) != len(tools):
         return False
     if filename == 'agent.json':
-        return bindings == PATIENT_TOOLS
+        return bindings == PATIENT_TOOLS or bindings == {('submit_fact_selection', 'mcp')}
     return bindings == FEEDBACK_TOOLS or bindings == FEEDBACK_TOOLS | {('knowledge_base_search', 'local')}
 
 

@@ -72,7 +72,7 @@ def main():
 def serve(data: str):
     os.environ["APP_DATA_DIR"] = data
     os.environ["INTEGRATION_DB_PATH"] = str(Path(data) / "integration.db")
-    os.environ["NEXENT_PATIENT_PROTOCOL"] = "dual"
+    os.environ.setdefault("NEXENT_PATIENT_PROTOCOL", "dual")
 
     from app import main as app_main
     from app.department_config import save_department_config
@@ -109,7 +109,7 @@ def serve(data: str):
                 trace = (event.result.get("adapter") or {}).get("trace") or {}
                 return {"trace": {key: trace[key] for key in (
                     "request_id", "first_event_ms", "total_ms", "trusted_completion_ms",
-                    "finalize_ms", "boundaries",
+                    "finalize_ms", "boundaries", "tool_calls",
                 ) if key in trace}}
         return {}
 

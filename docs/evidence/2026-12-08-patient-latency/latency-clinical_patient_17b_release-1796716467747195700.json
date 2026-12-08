@@ -1,0 +1,1009 @@
+{
+  "base_commit": "2c85652ebd9e82e75f62e88d3ecd4ad99584a508",
+  "model_policy": "single; no automatic retries",
+  "case_id": "CASE-001 through CASE-005",
+  "checks": [
+    {
+      "scenario": "CASE-001",
+      "name": "第 1 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "有高血压10年。",
+        "posted": "有高血压10年。"
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "第 1 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "61c3e3f6-c3c8-45e7-9667-928f495c289d"
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "有高血压吗？ 病例答案",
+      "ok": true,
+      "detail": "有高血压10年。"
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "有高血压吗？ 五秒内可见",
+      "ok": true,
+      "detail": {
+        "click_to_response_ms": 2741.6,
+        "click_to_visible_ms": 2743.2,
+        "click_to_paint_ms": 2752.1,
+        "response_to_visible_ms": 1.6,
+        "response_to_paint_ms": 10.5
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "有高血压吗？ 本轮提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "有高血压吗？ 重放及唯一持久答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "第 2 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "有糖尿病5年。",
+        "posted": "有糖尿病5年。"
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "第 2 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "e6860d98-c70a-4852-b2b6-f9e4fff72001"
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "有糖尿病吗？ 病例答案",
+      "ok": true,
+      "detail": "有糖尿病5年。"
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "有糖尿病吗？ 五秒内可见",
+      "ok": true,
+      "detail": {
+        "click_to_response_ms": 2827.1,
+        "click_to_visible_ms": 2828.2,
+        "click_to_paint_ms": 2835.9,
+        "response_to_visible_ms": 1.1,
+        "response_to_paint_ms": 8.8
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "有糖尿病吗？ 本轮提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "有糖尿病吗？ 重放及唯一持久答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "第 3 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "没做过手术。",
+        "posted": "没做过手术。"
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "第 3 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "723d0478-13ea-43c9-8654-553314ada3ad"
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "以前做过手术吗？ 病例答案",
+      "ok": true,
+      "detail": "没做过手术。"
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "以前做过手术吗？ 五秒内可见",
+      "ok": true,
+      "detail": {
+        "click_to_response_ms": 4028,
+        "click_to_visible_ms": 4029.2,
+        "click_to_paint_ms": 4038.8,
+        "response_to_visible_ms": 1.2,
+        "response_to_paint_ms": 10.8
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "以前做过手术吗？ 本轮提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "以前做过手术吗？ 重放及唯一持久答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "第 4 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "休息时突然发作。",
+        "posted": "休息时突然发作。"
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "第 4 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "2a6023b7-2ba9-41f2-8e24-8e7fd9cf5b61"
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "当时在干什么？ 病例答案",
+      "ok": true,
+      "detail": "休息时突然发作。"
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "当时在干什么？ 五秒内可见",
+      "ok": true,
+      "detail": {
+        "click_to_response_ms": 1919.3,
+        "click_to_visible_ms": 1920.2,
+        "click_to_paint_ms": 1927.8,
+        "response_to_visible_ms": 0.9,
+        "response_to_paint_ms": 8.5
+      }
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "当时在干什么？ 本轮提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-001",
+      "name": "当时在干什么？ 重放及唯一持久答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-002",
+      "name": "第 1 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "排便基本正常，没有腹泻。",
+        "posted": "排便基本正常，没有腹泻。"
+      }
+    },
+    {
+      "scenario": "CASE-002",
+      "name": "第 1 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "7ca47ce1-970d-4c53-8483-862b81e8ad8c"
+      }
+    },
+    {
+      "scenario": "CASE-002",
+      "name": "有没有腹泻？ 病例答案",
+      "ok": true,
+      "detail": "排便基本正常，没有腹泻。"
+    },
+    {
+      "scenario": "CASE-002",
+      "name": "有没有腹泻？ 五秒内可见",
+      "ok": true,
+      "detail": {
+        "click_to_response_ms": 1967,
+        "click_to_visible_ms": 1968.7,
+        "click_to_paint_ms": 1982.4,
+        "response_to_visible_ms": 1.7,
+        "response_to_paint_ms": 15.4
+      }
+    },
+    {
+      "scenario": "CASE-002",
+      "name": "有没有腹泻？ 本轮提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-002",
+      "name": "有没有腹泻？ 重放及唯一持久答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-003",
+      "name": "第 1 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "有房颤好几年。",
+        "posted": "有房颤好几年。"
+      }
+    },
+    {
+      "scenario": "CASE-003",
+      "name": "第 1 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "86787bc0-f72f-4516-9957-fb09f91cc16d"
+      }
+    },
+    {
+      "scenario": "CASE-003",
+      "name": "有房颤吗？ 病例答案",
+      "ok": true,
+      "detail": "有房颤好几年。"
+    },
+    {
+      "scenario": "CASE-003",
+      "name": "有房颤吗？ 五秒内可见",
+      "ok": true,
+      "detail": {
+        "click_to_response_ms": 1724.8,
+        "click_to_visible_ms": 1726.8,
+        "click_to_paint_ms": 1739.5,
+        "response_to_visible_ms": 2,
+        "response_to_paint_ms": 14.7
+      }
+    },
+    {
+      "scenario": "CASE-003",
+      "name": "有房颤吗？ 本轮提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-003",
+      "name": "有房颤吗？ 重放及唯一持久答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-004",
+      "name": "第 1 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "最高体温39℃，有寒战。",
+        "posted": "最高体温39℃，有寒战。"
+      }
+    },
+    {
+      "scenario": "CASE-004",
+      "name": "第 1 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "e677b9c9-8fd1-498b-ab09-a0a3b78c9b8d"
+      }
+    },
+    {
+      "scenario": "CASE-004",
+      "name": "发热多少度，有没有寒战？ 病例答案",
+      "ok": true,
+      "detail": "最高体温39℃，有寒战。"
+    },
+    {
+      "scenario": "CASE-004",
+      "name": "发热多少度，有没有寒战？ 五秒内可见",
+      "ok": true,
+      "detail": {
+        "click_to_response_ms": 1949.6,
+        "click_to_visible_ms": 1951.3,
+        "click_to_paint_ms": 1962.3,
+        "response_to_visible_ms": 1.7,
+        "response_to_paint_ms": 12.7
+      }
+    },
+    {
+      "scenario": "CASE-004",
+      "name": "发热多少度，有没有寒战？ 本轮提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-004",
+      "name": "发热多少度，有没有寒战？ 重放及唯一持久答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-005",
+      "name": "第 1 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "确诊糖尿病3年。",
+        "posted": "确诊糖尿病3年。"
+      }
+    },
+    {
+      "scenario": "CASE-005",
+      "name": "第 1 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "f39b25b7-1870-4bdc-b395-adcb526d7835"
+      }
+    },
+    {
+      "scenario": "CASE-005",
+      "name": "既往有糖尿病吗？ 病例答案",
+      "ok": true,
+      "detail": "确诊糖尿病3年。"
+    },
+    {
+      "scenario": "CASE-005",
+      "name": "既往有糖尿病吗？ 五秒内可见",
+      "ok": true,
+      "detail": {
+        "click_to_response_ms": 2046.1,
+        "click_to_visible_ms": 2047.6,
+        "click_to_paint_ms": 2058,
+        "response_to_visible_ms": 1.5,
+        "response_to_paint_ms": 11.9
+      }
+    },
+    {
+      "scenario": "CASE-005",
+      "name": "既往有糖尿病吗？ 本轮提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "CASE-005",
+      "name": "既往有糖尿病吗？ 重放及唯一持久答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "browser",
+      "name": "无未捕获前端脚本错误",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "scenarios": {
+    "CASE-001": [
+      {
+        "scenario": "CASE-001",
+        "turn": 1,
+        "question": "有高血压吗？",
+        "request_id": "d599a94c-d903-4bf3-ba8e-77aa5479bb6b",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 2735,
+          "api_ready_ms": 2735,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 2735,
+            "validated": 2735,
+            "saved": 2735
+          }
+        },
+        "timings": {
+          "clickT": 381.09999999962747,
+          "postT": 3122.699999999255,
+          "visibleT": 3124.2999999988824,
+          "paintT": 3133.199999999255
+        },
+        "durations_ms": {
+          "click_to_response_ms": 2741.6,
+          "click_to_visible_ms": 2743.2,
+          "click_to_paint_ms": 2752.1,
+          "response_to_visible_ms": 1.6,
+          "response_to_paint_ms": 10.5
+        },
+        "ui_latency_title": "应答 2.7 秒",
+        "posted_event": {
+          "event_id": "61c3e3f6-c3c8-45e7-9667-928f495c289d",
+          "seq": 1,
+          "answer": "有高血压10年。",
+          "replayed": false
+        },
+        "visible_answer": "有高血压10年。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "61c3e3f6-c3c8-45e7-9667-928f495c289d"
+        ],
+        "saved_ask_count": 1,
+        "adapter_trace": {
+          "request_id": "d599a94c-d903-4bf3-ba8e-77aa5479bb6b",
+          "first_event_ms": 250,
+          "total_ms": 2702,
+          "trusted_completion_ms": 2672,
+          "finalize_ms": 2719,
+          "boundaries": [
+            {
+              "semantic": "submit_fact_selection_before_commit",
+              "request_id": "d599a94c-d903-4bf3-ba8e-77aa5479bb6b",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716473.7140582,
+              "detail": ""
+            },
+            {
+              "semantic": "submit_fact_selection_committed",
+              "request_id": "d599a94c-d903-4bf3-ba8e-77aa5479bb6b",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716473.7172225,
+              "detail": ""
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool": "submit_fact_selection",
+              "ok": true,
+              "at": 1796716473.7257419
+            }
+          ]
+        },
+        "expected": "有高血压10年。"
+      },
+      {
+        "scenario": "CASE-001",
+        "turn": 2,
+        "question": "有糖尿病吗？",
+        "request_id": "756f219f-30ce-44eb-8a97-c328b2aa94b5",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 2811,
+          "api_ready_ms": 2811,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 2811,
+            "validated": 2811,
+            "saved": 2811
+          }
+        },
+        "timings": {
+          "clickT": 3200,
+          "postT": 6027.0999999996275,
+          "visibleT": 6028.199999999255,
+          "paintT": 6035.9000000003725
+        },
+        "durations_ms": {
+          "click_to_response_ms": 2827.1,
+          "click_to_visible_ms": 2828.2,
+          "click_to_paint_ms": 2835.9,
+          "response_to_visible_ms": 1.1,
+          "response_to_paint_ms": 8.8
+        },
+        "ui_latency_title": "应答 2.8 秒",
+        "posted_event": {
+          "event_id": "e6860d98-c70a-4852-b2b6-f9e4fff72001",
+          "seq": 2,
+          "answer": "有糖尿病5年。",
+          "replayed": false
+        },
+        "visible_answer": "有糖尿病5年。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "61c3e3f6-c3c8-45e7-9667-928f495c289d",
+          "e6860d98-c70a-4852-b2b6-f9e4fff72001"
+        ],
+        "saved_ask_count": 2,
+        "adapter_trace": {
+          "request_id": "756f219f-30ce-44eb-8a97-c328b2aa94b5",
+          "first_event_ms": 139,
+          "total_ms": 2796,
+          "trusted_completion_ms": 2781,
+          "finalize_ms": 2811,
+          "boundaries": [
+            {
+              "semantic": "submit_fact_selection_before_commit",
+              "request_id": "756f219f-30ce-44eb-8a97-c328b2aa94b5",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716476.787494,
+              "detail": ""
+            },
+            {
+              "semantic": "submit_fact_selection_committed",
+              "request_id": "756f219f-30ce-44eb-8a97-c328b2aa94b5",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716476.790498,
+              "detail": ""
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool": "submit_fact_selection",
+              "ok": true,
+              "at": 1796716476.7970061
+            }
+          ]
+        },
+        "expected": "有糖尿病5年。"
+      },
+      {
+        "scenario": "CASE-001",
+        "turn": 3,
+        "question": "以前做过手术吗？",
+        "request_id": "15b6f6c4-d43f-4a67-940b-e01e75a4e638",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 4015,
+          "api_ready_ms": 4031,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 4015,
+            "validated": 4015,
+            "saved": 4031
+          }
+        },
+        "timings": {
+          "clickT": 6129.299999998882,
+          "postT": 10157.299999998882,
+          "visibleT": 10158.5,
+          "paintT": 10168.099999999627
+        },
+        "durations_ms": {
+          "click_to_response_ms": 4028,
+          "click_to_visible_ms": 4029.2,
+          "click_to_paint_ms": 4038.8,
+          "response_to_visible_ms": 1.2,
+          "response_to_paint_ms": 10.8
+        },
+        "ui_latency_title": "应答 4.0 秒",
+        "posted_event": {
+          "event_id": "723d0478-13ea-43c9-8654-553314ada3ad",
+          "seq": 3,
+          "answer": "没做过手术。",
+          "replayed": false
+        },
+        "visible_answer": "没做过手术。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "61c3e3f6-c3c8-45e7-9667-928f495c289d",
+          "e6860d98-c70a-4852-b2b6-f9e4fff72001",
+          "723d0478-13ea-43c9-8654-553314ada3ad"
+        ],
+        "saved_ask_count": 3,
+        "adapter_trace": {
+          "request_id": "15b6f6c4-d43f-4a67-940b-e01e75a4e638",
+          "first_event_ms": 156,
+          "total_ms": 4000,
+          "trusted_completion_ms": 3968,
+          "finalize_ms": 4015,
+          "boundaries": [
+            {
+              "semantic": "submit_fact_selection_before_commit",
+              "request_id": "15b6f6c4-d43f-4a67-940b-e01e75a4e638",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716480.8053138,
+              "detail": ""
+            },
+            {
+              "semantic": "submit_fact_selection_committed",
+              "request_id": "15b6f6c4-d43f-4a67-940b-e01e75a4e638",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716480.8094926,
+              "detail": ""
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool": "submit_fact_selection",
+              "ok": true,
+              "at": 1796716480.8168495
+            }
+          ]
+        },
+        "expected": "没做过手术。"
+      },
+      {
+        "scenario": "CASE-001",
+        "turn": 4,
+        "question": "当时在干什么？",
+        "request_id": "b46cbbb0-c8ac-4211-8e72-668b37529753",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 1921,
+          "api_ready_ms": 1921,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 1921,
+            "validated": 1921,
+            "saved": 1921
+          }
+        },
+        "timings": {
+          "clickT": 10212.199999999255,
+          "postT": 12131.5,
+          "visibleT": 12132.400000000373,
+          "paintT": 12140
+        },
+        "durations_ms": {
+          "click_to_response_ms": 1919.3,
+          "click_to_visible_ms": 1920.2,
+          "click_to_paint_ms": 1927.8,
+          "response_to_visible_ms": 0.9,
+          "response_to_paint_ms": 8.5
+        },
+        "ui_latency_title": "应答 1.9 秒",
+        "posted_event": {
+          "event_id": "2a6023b7-2ba9-41f2-8e24-8e7fd9cf5b61",
+          "seq": 4,
+          "answer": "休息时突然发作。",
+          "replayed": false
+        },
+        "visible_answer": "休息时突然发作。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "61c3e3f6-c3c8-45e7-9667-928f495c289d",
+          "e6860d98-c70a-4852-b2b6-f9e4fff72001",
+          "723d0478-13ea-43c9-8654-553314ada3ad",
+          "2a6023b7-2ba9-41f2-8e24-8e7fd9cf5b61"
+        ],
+        "saved_ask_count": 4,
+        "adapter_trace": {
+          "request_id": "b46cbbb0-c8ac-4211-8e72-668b37529753",
+          "first_event_ms": 156,
+          "total_ms": 1891,
+          "trusted_completion_ms": 1860,
+          "finalize_ms": 1921,
+          "boundaries": [
+            {
+              "semantic": "submit_fact_selection_before_commit",
+              "request_id": "b46cbbb0-c8ac-4211-8e72-668b37529753",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716482.8058944,
+              "detail": ""
+            },
+            {
+              "semantic": "submit_fact_selection_committed",
+              "request_id": "b46cbbb0-c8ac-4211-8e72-668b37529753",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716482.8095844,
+              "detail": ""
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool": "submit_fact_selection",
+              "ok": true,
+              "at": 1796716482.8166773
+            }
+          ]
+        },
+        "expected": "休息时突然发作。"
+      }
+    ],
+    "CASE-002": [
+      {
+        "scenario": "CASE-002",
+        "turn": 1,
+        "question": "有没有腹泻？",
+        "request_id": "0cf2f22c-a873-4840-badd-3e3235b5d142",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 1968,
+          "api_ready_ms": 1968,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 1968,
+            "validated": 1968,
+            "saved": 1968
+          }
+        },
+        "timings": {
+          "clickT": 163.2000000011176,
+          "postT": 2130.2000000011176,
+          "visibleT": 2131.9000000003725,
+          "paintT": 2145.60000000149
+        },
+        "durations_ms": {
+          "click_to_response_ms": 1967,
+          "click_to_visible_ms": 1968.7,
+          "click_to_paint_ms": 1982.4,
+          "response_to_visible_ms": 1.7,
+          "response_to_paint_ms": 15.4
+        },
+        "ui_latency_title": "应答 2.0 秒",
+        "posted_event": {
+          "event_id": "7ca47ce1-970d-4c53-8483-862b81e8ad8c",
+          "seq": 1,
+          "answer": "排便基本正常，没有腹泻。",
+          "replayed": false
+        },
+        "visible_answer": "排便基本正常，没有腹泻。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "7ca47ce1-970d-4c53-8483-862b81e8ad8c"
+        ],
+        "saved_ask_count": 1,
+        "adapter_trace": {
+          "request_id": "0cf2f22c-a873-4840-badd-3e3235b5d142",
+          "first_event_ms": 141,
+          "total_ms": 1938,
+          "trusted_completion_ms": 1906,
+          "finalize_ms": 1968,
+          "boundaries": [
+            {
+              "semantic": "submit_fact_selection_before_commit",
+              "request_id": "0cf2f22c-a873-4840-badd-3e3235b5d142",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716485.0481274,
+              "detail": ""
+            },
+            {
+              "semantic": "submit_fact_selection_committed",
+              "request_id": "0cf2f22c-a873-4840-badd-3e3235b5d142",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716485.0506344,
+              "detail": ""
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool": "submit_fact_selection",
+              "ok": true,
+              "at": 1796716485.0566385
+            }
+          ]
+        },
+        "expected": "排便基本正常，没有腹泻。"
+      }
+    ],
+    "CASE-003": [
+      {
+        "scenario": "CASE-003",
+        "turn": 1,
+        "question": "有房颤吗？",
+        "request_id": "d51fad3d-9463-437b-b181-9b8c92ede23c",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 1718,
+          "api_ready_ms": 1718,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 1718,
+            "validated": 1718,
+            "saved": 1718
+          }
+        },
+        "timings": {
+          "clickT": 153.40000000037253,
+          "postT": 1878.2000000011176,
+          "visibleT": 1880.2000000011176,
+          "paintT": 1892.9000000003725
+        },
+        "durations_ms": {
+          "click_to_response_ms": 1724.8,
+          "click_to_visible_ms": 1726.8,
+          "click_to_paint_ms": 1739.5,
+          "response_to_visible_ms": 2,
+          "response_to_paint_ms": 14.7
+        },
+        "ui_latency_title": "应答 1.7 秒",
+        "posted_event": {
+          "event_id": "86787bc0-f72f-4516-9957-fb09f91cc16d",
+          "seq": 1,
+          "answer": "有房颤好几年。",
+          "replayed": false
+        },
+        "visible_answer": "有房颤好几年。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "86787bc0-f72f-4516-9957-fb09f91cc16d"
+        ],
+        "saved_ask_count": 1,
+        "adapter_trace": {
+          "request_id": "d51fad3d-9463-437b-b181-9b8c92ede23c",
+          "first_event_ms": 140,
+          "total_ms": 1703,
+          "trusted_completion_ms": 1672,
+          "finalize_ms": 1718,
+          "boundaries": [
+            {
+              "semantic": "submit_fact_selection_before_commit",
+              "request_id": "d51fad3d-9463-437b-b181-9b8c92ede23c",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716487.2398002,
+              "detail": ""
+            },
+            {
+              "semantic": "submit_fact_selection_committed",
+              "request_id": "d51fad3d-9463-437b-b181-9b8c92ede23c",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716487.2428882,
+              "detail": ""
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool": "submit_fact_selection",
+              "ok": true,
+              "at": 1796716487.2621672
+            }
+          ]
+        },
+        "expected": "有房颤好几年。"
+      }
+    ],
+    "CASE-004": [
+      {
+        "scenario": "CASE-004",
+        "turn": 1,
+        "question": "发热多少度，有没有寒战？",
+        "request_id": "3e78f921-d345-4411-8a57-f997a262a922",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 1953,
+          "api_ready_ms": 1953,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 1953,
+            "validated": 1953,
+            "saved": 1953
+          }
+        },
+        "timings": {
+          "clickT": 153.5,
+          "postT": 2103.10000000149,
+          "visibleT": 2104.800000000745,
+          "paintT": 2115.800000000745
+        },
+        "durations_ms": {
+          "click_to_response_ms": 1949.6,
+          "click_to_visible_ms": 1951.3,
+          "click_to_paint_ms": 1962.3,
+          "response_to_visible_ms": 1.7,
+          "response_to_paint_ms": 12.7
+        },
+        "ui_latency_title": "应答 1.9 秒",
+        "posted_event": {
+          "event_id": "e677b9c9-8fd1-498b-ab09-a0a3b78c9b8d",
+          "seq": 1,
+          "answer": "最高体温39℃，有寒战。",
+          "replayed": false
+        },
+        "visible_answer": "最高体温39℃，有寒战。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "e677b9c9-8fd1-498b-ab09-a0a3b78c9b8d"
+        ],
+        "saved_ask_count": 1,
+        "adapter_trace": {
+          "request_id": "3e78f921-d345-4411-8a57-f997a262a922",
+          "first_event_ms": 139,
+          "total_ms": 1921,
+          "trusted_completion_ms": 1889,
+          "finalize_ms": 1953,
+          "boundaries": [
+            {
+              "semantic": "submit_fact_selection_before_commit",
+              "request_id": "3e78f921-d345-4411-8a57-f997a262a922",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716489.5646164,
+              "detail": ""
+            },
+            {
+              "semantic": "submit_fact_selection_committed",
+              "request_id": "3e78f921-d345-4411-8a57-f997a262a922",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716489.5676167,
+              "detail": ""
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool": "submit_fact_selection",
+              "ok": true,
+              "at": 1796716489.5761256
+            }
+          ]
+        },
+        "expected": "最高体温39℃，有寒战。"
+      }
+    ],
+    "CASE-005": [
+      {
+        "scenario": "CASE-005",
+        "turn": 1,
+        "question": "既往有糖尿病吗？",
+        "request_id": "37530dff-b9ff-47c3-9c64-a5cfe588cd74",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 2031,
+          "api_ready_ms": 2031,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 2031,
+            "validated": 2031,
+            "saved": 2031
+          }
+        },
+        "timings": {
+          "clickT": 161.2999999988824,
+          "postT": 2207.4000000003725,
+          "visibleT": 2208.9000000003725,
+          "paintT": 2219.2999999988824
+        },
+        "durations_ms": {
+          "click_to_response_ms": 2046.1,
+          "click_to_visible_ms": 2047.6,
+          "click_to_paint_ms": 2058,
+          "response_to_visible_ms": 1.5,
+          "response_to_paint_ms": 11.9
+        },
+        "ui_latency_title": "应答 2.0 秒",
+        "posted_event": {
+          "event_id": "f39b25b7-1870-4bdc-b395-adcb526d7835",
+          "seq": 1,
+          "answer": "确诊糖尿病3年。",
+          "replayed": false
+        },
+        "visible_answer": "确诊糖尿病3年。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "f39b25b7-1870-4bdc-b395-adcb526d7835"
+        ],
+        "saved_ask_count": 1,
+        "adapter_trace": {
+          "request_id": "37530dff-b9ff-47c3-9c64-a5cfe588cd74",
+          "first_event_ms": 156,
+          "total_ms": 2015,
+          "trusted_completion_ms": 1985,
+          "finalize_ms": 2031,
+          "boundaries": [
+            {
+              "semantic": "submit_fact_selection_before_commit",
+              "request_id": "37530dff-b9ff-47c3-9c64-a5cfe588cd74",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716491.8813796,
+              "detail": ""
+            },
+            {
+              "semantic": "submit_fact_selection_committed",
+              "request_id": "37530dff-b9ff-47c3-9c64-a5cfe588cd74",
+              "timing_source": "mcp_process_wall_clock",
+              "at": 1796716491.8851168,
+              "detail": ""
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool": "submit_fact_selection",
+              "ok": true,
+              "at": 1796716491.8920617
+            }
+          ]
+        },
+        "expected": "确诊糖尿病3年。"
+      }
+    ]
+  },
+  "page_errors": [],
+  "passed": true
+}
