@@ -55,7 +55,12 @@ def test_five_latest_cases_have_item_level_scoring_basis():
         assert data["summary"]["item_count"] == EXPECTED_ITEMS[case_id]
         assert data["summary"]["items_missing"] == 0
         assert data["summary"]["items_with_clinical_source"] == EXPECTED_ITEMS[case_id]
-        if case_id in {"DKA-001", "STROKE-001"}:
+        if case_id == "DKA-001":
+            # ex_ketone + ex_glucose traced to the 2024 ADA consensus full text.
+            assert data["summary"]["items_with_specific_location"] == 2
+            assert data["summary"]["items_with_candidate_literature"] == 10
+            assert data["summary"]["items_existing_draft"] == 0
+        elif case_id == "STROKE-001":
             assert data["summary"]["items_with_specific_location"] == 1
             assert data["summary"]["items_with_candidate_literature"] == 11
             assert data["summary"]["items_existing_draft"] == 0
@@ -72,11 +77,14 @@ def test_five_latest_cases_have_item_level_scoring_basis():
         assert all(item["basis"] for stage in data["stages"] for item in stage["items"])
 
 
-@pytest.mark.parametrize("case,located,basis_id,siblings,locator", [
-    ("DKA-001", "ex_ketone", "sb_dka_ketone", ("ex_glucose", "ex_abg"), "Clinical Presentation"),
-    ("STROKE-001", "ex_ct_head", "sb_stroke_ct_head", ("ex_glucose", "ex_ecg"), "IVT evaluation 第 1 条"),
+@pytest.mark.parametrize("case,located,basis_id,siblings,locator,located_count,candidate_count", [
+    ("DKA-001", "ex_ketone", "sb_dka_ketone", ("ex_abg",), "Clinical Presentation", 2, 10),
+    ("DKA-001", "ex_glucose", "sb_dka_glucose", ("ex_abg",), "initial samples", 2, 10),
+    ("STROKE-001", "ex_ct_head", "sb_stroke_ct_head", ("ex_glucose", "ex_ecg"), "IVT evaluation 第 1 条", 1, 11),
 ])
-def test_located_exam_does_not_upgrade_siblings_or_stage(case, located, basis_id, siblings, locator):
+def test_located_exam_does_not_upgrade_siblings_or_stage(
+    case, located, basis_id, siblings, locator, located_count, candidate_count
+):
     data = _basis(case, 2)
     exam = next(stage for stage in data["stages"] if stage["stage"] == "检查选择")
     located_item = next(item for item in exam["items"] if item["item_id"] == located)
@@ -95,8 +103,43 @@ def test_located_exam_does_not_upgrade_siblings_or_stage(case, located, basis_id
         assert sibling["status"] == "candidate_literature"
         assert not sibling["basis"][0]["sources"][0].get("located_reference")
     assert exam["status"] == "partial"
-    assert data["summary"]["items_with_specific_location"] == 1
-    assert data["summary"]["items_with_candidate_literature"] == 11
+    assert data["summary"]["items_with_specific_location"] == located_count
+    assert data["summary"]["items_with_candidate_literature"] == candidate_count
+
+
+def test_dka_abg_specimen_gap_stays_candidate_and_is_visible_to_teachers():
+    """病例要求动脉血气；共识原文只支持静脉血气。标本差异写给教师，保持候选。"""
+    data = _basis("DKA-001", 2)
+    exam = next(stage for stage in data["stages"] if stage["stage"] == "检查选择")
+    abg = next(item for item in exam["items"] if item["item_id"] == "ex_abg")
+    assert abg["status"] == "candidate_literature"
+    assert abg["missing_reason"] is None
+    record = abg["basis"][0]
+    assert record["basis_id"] == "sb_dka_exam"
+    assert record["source_quality"] == "candidate_literature"
+    assert not record["sources"][0].get("located_reference")
+    # The specimen gap itself (case: arterial vs consensus: venous) is teacher-visible.
+    assert "回报“代谢性酸中毒”未注明标本" in record["support"]
+    assert "静脉血气" in record["support"]
+    assert "动脉" in record["support"]
+    assert "动脉" in record["teaching_setting"]
+    # The gap must not drag the two located siblings back down, nor borrow from them.
+    for item_id, basis_id in (("ex_ketone", "sb_dka_ketone"), ("ex_glucose", "sb_dka_glucose")):
+        sibling = next(item for item in exam["items"] if item["item_id"] == item_id)
+        assert sibling["status"] == "source_located"
+        assert sibling["basis"][0]["basis_id"] == basis_id
+    glucose = next(item for item in exam["items"] if item["item_id"] == "ex_glucose")
+    assert "未注明标本或检测方法" in glucose["basis"][0]["conditions"]
+    assert exam["status"] == "partial"
+
+
+def test_dka_v1_does_not_borrow_v2_located_entries():
+    old = _basis("DKA-001", 1)
+    assert all(stage["status"] == "version_not_covered" for stage in old["stages"])
+    old_exam = next(stage for stage in old["stages"] if stage["stage"] == "检查选择")
+    for item in old_exam["items"]:
+        assert item["status"] == "version_not_covered"
+        assert not item["basis"]
 
 
 def test_candidate_items_stay_candidate_without_direct_textual_support():

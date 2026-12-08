@@ -595,7 +595,7 @@
       "source_ids": [
         "src_dka_2024"
       ],
-      "support": "2024 高血糖危象共识（候选文献）支持血糖、血气评估方向；酮体单项已另立 sb_dka_ketone 定位条目，本条目不再作为 ex_ketone 的定位依据。",
+      "support": "2024 高血糖危象共识（候选文献）：仅作为 ex_abg 的候选依据。原文初始采样句与治疗监测段对血气的表述均为静脉标本（venous blood gases / venous pH）；病例要求动脉血气分析，标本差异见 ex_abg 项说明。glucose 与 ketone 已另立 sb_dka_glucose/sb_dka_ketone 定位条目。",
       "conditions": "仅适用于 DKA-001 v2；血钾、血气回报与胰岛素安全条件待临床确认。",
       "exceptions": "无血钾结果、结果未回报和儿童/妊娠场景未在本病例完整定义。",
       "review_status": "draft_unreviewed",
@@ -769,6 +769,38 @@
       },
       "located_references": {
         "src_stroke_aha_2026": "第 3.2 节 Initial, Vascular, and Multimodal Imaging Approaches，IVT evaluation 第 1 条（COR 1、LOE A）。"
+      }
+    },
+    {
+      "basis_id": "sb_dka_glucose",
+      "title": "DKA-001 初始血糖检测（2024 ADA 共识原文定位）",
+      "source_ids": [
+        "src_dka_2024"
+      ],
+      "source_quality": "located",
+      "located_references": {
+        "src_dka_2024": "第 3 节 Clinical Presentation，含 initial samples 的段落，疑诊 DKA/HHS 时初始采样清单中的 glucose。"
+      },
+      "support": "原文 Clinical Presentation 节初始采样句将 glucose 列入疑诊 DKA/HHS 的初始检测清单，直接支持“开立血糖检测”这一初始动作；第 3 节诊断标准将高血糖列为 DKA 诊断三要素之一（血糖≥200 mg/dL 或既往糖尿病史），但属诊断阈值内容，不等于开单动作。",
+      "conditions": "病例写明“快速血糖”，未注明标本或检测方法。共识支持疑诊时初始测定血糖。治疗期间的毛细血管血糖监测另见第 4 节。",
+      "exceptions": "模拟回报为定性结果“明显升高”，无法据此确定具体浓度、标本或测定方式。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "教学是否要求特定标本、设备或出结果时间？"
+      ],
+      "applies_to": {
+        "cases": [
+          "DKA-001"
+        ],
+        "versions": {
+          "DKA-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ]
       }
     }
   ],
@@ -1112,12 +1144,13 @@
         },
         "检查选择": {
           "basis_ids": [
-            "sb_dka_exam",
-            "sb_dka_ketone"
+            "sb_dka_glucose",
+            "sb_dka_ketone",
+            "sb_dka_exam"
           ],
           "items": {
             "ex_glucose": [
-              "sb_dka_exam"
+              "sb_dka_glucose"
             ],
             "ex_ketone": [
               "sb_dka_ketone"
@@ -1194,6 +1227,13 @@
       "2": {
         "ex_ketone": {
           "teaching_setting": "项目把 ex_ketone 设为 2 分，是教学量表设定；原文支持检测本身及其诊断用途，不能由该条反推分值。病例回报“阳性（强）”为教学简化，与原文 β-羟基丁酸 3.0–6.0/>6.0 mmol/L 分级未建立数值对应。"
+        },
+        "ex_abg": {
+          "support": "病例的检查名称和量表明确要求动脉血气。回报“代谢性酸中毒”未注明标本。共识的初始采样清单列出静脉血气，第 4 节治疗监测列出静脉 pH。该条款未直接支持本例指定动脉采样；是否需要动脉标本待临床与教学负责人裁定。",
+          "teaching_setting": "项目把 ex_abg 设为 1 分，是教学量表设定；原文支持初始酸碱评估（静脉血气），不支持“动脉”标本与分值。"
+        },
+        "ex_glucose": {
+          "teaching_setting": "项目把 ex_glucose 设为 1 分，是教学量表设定；原文支持初始血糖检测，不能由该条反推分值。病例回报“明显升高”为教学简化；诊断阈值与治疗期复测属另两件事，不与开单动作混同。"
         }
       }
     }
