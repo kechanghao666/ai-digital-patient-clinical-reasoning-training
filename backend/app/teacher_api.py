@@ -20,6 +20,7 @@ from .department_config import (
 from .department_coverage import build_department_coverage
 from .integration.case_training import CaseTrainingStore
 from .integration.knowledge import KnowledgeStore
+from .integration.scoring_basis import build_score_basis
 from .models import CaseDefinition, ReviewStatus
 from .storage import ConcurrentUpdateError
 
@@ -193,7 +194,8 @@ def build_router(get_store: Callable[[], CaseStore], current_teacher: Callable[.
             raise HTTPException(status_code=404, detail="病例版本不存在") from exc
         knowledge = get_knowledge()
         return {**knowledge.coverage(case.case_id, case.version),
-                "entries": knowledge.coverage_details(case.case_id, case.version)}
+                "entries": knowledge.coverage_details(case.case_id, case.version),
+                "score_basis": build_score_basis(case, knowledge)}
 
     @router.get("/cases")
     def list_cases(_: str = Depends(current_teacher)) -> list[dict[str, Any]]:

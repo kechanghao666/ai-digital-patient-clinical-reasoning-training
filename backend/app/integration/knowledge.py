@@ -75,7 +75,8 @@ class KnowledgeStore:
     """Read-only teaching-basis library used only by the post-seal feedback chain."""
 
     def __init__(self, directory: str | Path):
-        base = Path(directory) / "teaching_basis"
+        self.directory = Path(directory)
+        base = self.directory / "teaching_basis"
         manifest = json.loads((base / "manifest.json").read_text(encoding="utf-8"))
         self.version = manifest["version"]
         if type(self.version) is not int or self.version < 1:

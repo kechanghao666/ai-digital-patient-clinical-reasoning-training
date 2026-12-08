@@ -193,3 +193,67 @@ export interface DepartmentCoverage {
   unresolved: { item_key: string; name: string; status: string; disposition: string }[];
   cases: DepartmentCoverageCase[];
 }
+export interface ScoreBasisSource {
+  source_id: string;
+  title: string;
+  version_or_date: string;
+  locator: string;
+  located_reference?: string;
+  url: string;
+  relation?: string;
+}
+
+export interface ScoreBasisRecord {
+  basis_id: string;
+  title: string;
+  kind: string;
+  support: string;
+  conditions: string;
+  exceptions: string;
+  sources: ScoreBasisSource[];
+  source_quality: string;
+  source_resolved: boolean;
+  teaching_setting?: string;
+  review_status: string;
+  clinical_review_status: string;
+  pending_questions: string[];
+  revision: number;
+  file: string;
+}
+
+export interface ScoreBasisItem {
+  item_id: string;
+  description: string;
+  weight: number;
+  status: string;
+  source_quality: string[];
+  missing_reason: string | null;
+  basis: ScoreBasisRecord[];
+  pending_questions: string[];
+}
+
+export interface ScoreBasisStage {
+  stage: string;
+  status: string;
+  items: ScoreBasisItem[];
+  pending_questions: string[];
+}
+
+export interface ScoreBasis {
+  status: string;
+  version?: number;
+  notice: string;
+  summary: {
+    stage_count: number;
+    item_count: number;
+    items_with_clinical_source: number;
+    items_with_specific_location: number;
+    items_with_candidate_literature: number;
+    items_existing_draft: number;
+    items_missing: number;
+    stages_with_specific_basis: number;
+    stages_pending_clinical_review: number;
+  };
+  stages: ScoreBasisStage[];
+  sources: ScoreBasisSource[];
+}

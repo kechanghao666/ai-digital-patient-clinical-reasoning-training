@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { ApiError, enc, get, mutate, request } from "../../api";
-import { REVIEW_STATUS, type DepartmentCatalog, type DepartmentCoverage } from "../../types";
+import { REVIEW_STATUS, type DepartmentCatalog, type DepartmentCoverage, type ScoreBasis } from "../../types";
 import { Loading, Msg, Panel, useAction, useLoad } from "../../ui";
 
 interface Version {
@@ -51,7 +51,21 @@ export function CaseManager({ selected }: { selected?: string }) {
   const [advanced, setAdvanced] = useState(false);
   const [jsonText, setJsonText] = useState<Record<string, string>>({});
   const [issues, setIssues] = useState<{ valid?: boolean; issues: Issue[] } | null>(null);
-  const [coverage, setCoverage] = useState<{ missing_clinical_stages: string[]; notice: string } | null>(null);
+  const [coverage, setCoverage] = useState<{
+    missing_clinical_stages: string[];
+    notice: string;
+    score_basis?: ScoreBasis;
+  } | null>(null);
+  const SCORE_BASIS_STATUS: Record<string, string> = {
+    source_located: "已定位原文位置（待临床审核）",
+    candidate_literature: "仅有候选文献（待核对原文）",
+    existing_draft: "既有依据（未审核）",
+    partial: "部分补齐",
+    generic_only: "仅通用反馈规范",
+    missing: "无当前版本依据",
+    version_not_covered: "当前版本无专属依据（不借用新版）",
+    unavailable: "依据清单不可用",
+  };
   const [auditEvents, setAuditEvents] = useState<AuditEvent[]>([]);
   const [publish, setPublish] = useState({ date: "", confirm: false });
   const [stopOpen, setStopOpen] = useState(false);
@@ -107,6 +121,7 @@ export function CaseManager({ selected }: { selected?: string }) {
   const path = (v: { case_id: string; version: number }) => `/api/teacher/cases/${enc(v.case_id)}/versions/${v.version}`;
   const loadEditor = (raw: CaseJson, meta: Version | null) => {
     setDraft(raw); setCurrent(meta); setIssues(null); setAdvanced(false); setAuditEvents([]);
+    setCoverage(null);
     setJsonText(Object.fromEntries(ADVANCED.map(([k]) => [k, JSON.stringify(raw[k] ?? [], null, 2)])));
     setPublish({ date: "", confirm: false });
     setStopOpen(false); setStopReason(""); setStopConfirm(false);
@@ -117,7 +132,7 @@ export function CaseManager({ selected }: { selected?: string }) {
     const [raw, cov, audit] = await Promise.all([
       get<CaseJson>(path(v)), get(path(v) + "/teaching-basis"), get<AuditEvent[]>(path(v) + "/audit"),
     ]);
-    setCoverage(cov); loadEditor(raw, v); setAuditEvents(audit);
+    loadEditor(raw, v); setCoverage(cov); setAuditEvents(audit);
   });
   const set = (key: string, value: unknown) => setDraft((d) => ({ ...d!, [key]: value }));
   const compose = (): CaseJson => {
@@ -143,6 +158,7 @@ export function CaseManager({ selected }: { selected?: string }) {
       const list = await get<Version[]>("/api/teacher/cases");
       const meta = list.find((v) => v.case_id === result.case_id && v.version === result.version) || null;
       loadEditor(await get<CaseJson>(path(result)), meta);
+      setCoverage(await get(path(result) + "/teaching-basis"));
       setAuditEvents(await get<AuditEvent[]>(path(result) + "/audit"));
       setIssues({ issues: result.issues });
       await reloadCoverage();
@@ -189,7 +205,7 @@ export function CaseManager({ selected }: { selected?: string }) {
       get(path(result) + "/teaching-basis"),
       get<AuditEvent[]>(path(result) + "/audit"),
     ]);
-    setCoverage(cov); loadEditor(raw, meta); setAuditEvents(audit);
+    loadEditor(raw, meta); setCoverage(cov); setAuditEvents(audit);
     await reloadCoverage();
   }, "已创建新的回退草稿；历史版本未改写，草稿须重新审核");
   const importFile = async (file: File) => {
@@ -320,7 +336,69 @@ export function CaseManager({ selected }: { selected?: string }) {
           <div className="stack">
             {deptCatalogError && <Msg tone="bad">科室目录读取失败：{String(deptCatalogError)}</Msg>}
             {deptCatalog && !deptCatalog.configured && <Msg tone="warn">部署尚未配置院校启用目录。教师无权修改此设置；请部署管理员运行 scripts/configure_department_catalog.py。</Msg>}
-            {coverage?.missing_clinical_stages?.length && current ? <Msg tone="warn">该病例缺少专科临床依据：{coverage.missing_clinical_stages.join("、")}。</Msg> : null}
+            {coverage?.missing_clinical_stages?.length && current ? <Msg tone="warn">反馈链仍缺少专科临床依据：{coverage.missing_clinical_stages.join("、")}；评分依据候选见下方展开表，候选不等于已审核。</Msg> : null}
+            {coverage && coverage.score_basis && coverage.score_basis.stages.length > 0 && (
+              <Panel
+                title="评分环节依据（按评分项展开）"
+                actions={<span className="faint">
+                  已定位 {coverage.score_basis.summary.items_with_specific_location} / 候选 {coverage.score_basis.summary.items_with_candidate_literature} / 既有 {coverage.score_basis.summary.items_existing_draft} / 缺失 {coverage.score_basis.summary.items_missing}；
+                  待临床审核环节 {coverage.score_basis.summary.stages_pending_clinical_review}
+                </span>}
+              >
+                <div className="stack">
+                  <div className="faint">{coverage.score_basis.notice}</div>
+                  {coverage.score_basis.stages.map((stage) => (
+                    <details key={stage.stage} open>
+                      <summary>
+                        <b>{stage.stage}</b>　<span className="tag">{SCORE_BASIS_STATUS[stage.status] || stage.status}</span>
+                      </summary>
+                      <div className="table-wrap">
+                        <table className="table">
+                          <thead><tr><th>评分项</th><th className="num">分值</th><th>状态</th><th>依据、适用条件与待核问题</th></tr></thead>
+                          <tbody>
+                            {stage.items.map((item) => (
+                              <tr key={item.item_id}>
+                                <td>{item.description}<div className="faint mono">{item.item_id}</div></td>
+                                <td className="num">{item.weight}</td>
+                                <td>{SCORE_BASIS_STATUS[item.status] || item.status}</td>
+                                <td>
+                                  {item.basis.length === 0
+                                    ? <span className="faint">{item.missing_reason || "无当前版本依据"}；不借用其他版本。</span>
+                                    : item.basis.map((basis) => (
+                                      <div key={basis.basis_id} style={{ marginBottom: 8 }}>
+                                        <b>{basis.title}</b>
+                                        <div className="faint">
+                                          {basis.sources.map((source) => (
+                                            <span key={source.source_id} style={{ marginRight: 10 }}>
+                                              {source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a> : source.title}
+                                              {` · ${source.version_or_date} · ${source.locator}`}
+                                              {source.located_reference ? ` · 具体位置：${source.located_reference}` : ""}
+                                              {source.relation === "candidate" ? "（新增候选，待审核）" : ""}
+                                            </span>
+                                          ))}
+                                        </div>
+                                        <div className="faint">来源质量：{basis.source_quality}　来源已解析：{basis.source_resolved ? "是" : "否"}</div>
+                                        <div className="small">{basis.support}</div>
+                                        <div className="faint">适用：{basis.conditions}　例外：{basis.exceptions}</div>
+                                        {basis.teaching_setting && <div className="faint">项目教学设定：{basis.teaching_setting}</div>}
+                                        <div className="faint">审核状态：{basis.review_status} / {basis.clinical_review_status}</div>
+                                        {basis.pending_questions.length > 0 && <div className="small">待临床回答：{basis.pending_questions.join("；")}</div>}
+                                      </div>
+                                    ))}
+                                  {item.pending_questions.length > 0 && item.basis.length === 0 &&
+                                    <div className="small">待临床回答：{item.pending_questions.join("；")}</div>}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      {stage.pending_questions.length > 0 && <div className="faint">本环节待临床问题：{stage.pending_questions.join("；")}</div>}
+                    </details>
+                  ))}
+                </div>
+              </Panel>
+            )}
             <Panel title={current ? `${current.public_id}　v${current.version}　${reviewLabel(current)}` : "新草稿（未保存）"} actions={<>
               {current && <button className="btn " onClick={() => loadEditor(newDraft(draft, true), null)}>复制为新草稿</button>}
               <button className="btn " onClick={download}>下载 JSON</button></>}>

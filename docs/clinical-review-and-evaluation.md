@@ -1,6 +1,6 @@
 # 五专科医学审核与验收记录
 
-本表供专业人员审核模拟病例和量表，审核人与结论由实际审阅者填写。病例链接、当前缺口与已有候选规则见[五专科决策审查](clinical-decision-review.md)。正式抽检指标见[官方需求包](https://atomgit.com/ModelEngine/AgentsHub/blob/main/需求包详情与交付要求.md#topic-01)。
+本表供专业人员审核模拟病例和量表，审核人与结论由实际审阅者填写。病例链接、当前缺口与已有候选规则见[五专科决策审查](clinical-decision-review.md)；本批 25 环节、59 个评分项的来源、状态和待临床问题见[评分依据清单](评分依据清单.md)。正式抽检指标见[官方需求包](https://atomgit.com/ModelEngine/AgentsHub/blob/main/需求包详情与交付要求.md#topic-01)。
 
 | 病例 | 优先审核项 | 供审阅者定位的一手来源 | 审核人、日期、结论 |
 | --- | --- | --- | --- |

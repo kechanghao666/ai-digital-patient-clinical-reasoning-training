@@ -123,5 +123,18 @@ def test_teacher_case_entry_shows_department_coverage_and_empty_departments():
     assert "filter.trim()" in case_manager
     assert "reviewLabel(v)" in case_manager
     assert "item.latest.review_status_label" in case_manager
+    assert "评分环节依据（按评分项展开）" in case_manager
+    assert "score_basis" in case_manager
+    assert "setCoverage(null)" in case_manager
+    # Header, stage and item rows must share one quality ladder; a candidate-only item
+    # must never be labelled as "located" and located rows require concrete references.
+    assert "source_located" in case_manager
+    assert "candidate_literature" in case_manager
+    assert "仅有候选文献（待核对原文）" in case_manager
+    assert "已定位原文位置（待临床审核）" in case_manager
+    assert "source_located_draft" not in case_manager
+    assert "items_with_specific_location" in case_manager
+    assert "located_reference" in case_manager
+    assert "新增候选，待审核" in case_manager
     assert "departmentPath(c)" in classes
     assert "v{c.version}" in classes
