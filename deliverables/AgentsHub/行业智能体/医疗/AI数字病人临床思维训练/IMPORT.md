@@ -44,7 +44,7 @@
 - 模型选 `spark-x2.5-1.7b`，病人角色输出预算 256 token。模型自定义请求参数为 `{"thinking":{"type":"disabled"}}`，迁移到不同编号的模型时应重绑该模型对应的覆盖项。
 - 不挂载教学知识库。
 - 必须设置 `allow_chat_metadata=true`。
-- 提示词要点：见 [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/4cacb5d9a718d5f32fa44a7c92c4b8a6a2e2f2df/docs/nexent-integration.md)。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/80e21d196810d34abb6104e71d47b4e555e026b1/docs/nexent-integration.md)。
 
 ### 反馈智能体
 
@@ -77,6 +77,6 @@
 
 ## 参考文档
 
-- [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/4cacb5d9a718d5f32fa44a7c92c4b8a6a2e2f2df/docs/nexent-integration.md)
-- [`docs/agent-config-draft.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/4cacb5d9a718d5f32fa44a7c92c4b8a6a2e2f2df/docs/agent-config-draft.md)
-- [`docs/deployment.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/4cacb5d9a718d5f32fa44a7c92c4b8a6a2e2f2df/docs/deployment.md)
+- [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/80e21d196810d34abb6104e71d47b4e555e026b1/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/80e21d196810d34abb6104e71d47b4e555e026b1/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/80e21d196810d34abb6104e71d47b4e555e026b1/docs/deployment.md)
