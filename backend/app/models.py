@@ -373,6 +373,8 @@ class SessionState(BaseModel):
     owner_id: str
     case_id: str
     case_version: int
+    practice_origin: str | None = None
+    practice_item: str | None = None
     workflow: Workflow = Workflow.HISTORY
     clinical_state: ClinicalState = ClinicalState.INITIAL
     sim_time_minutes: int = 0

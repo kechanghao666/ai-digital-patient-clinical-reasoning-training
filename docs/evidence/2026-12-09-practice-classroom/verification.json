@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-09",
+  "mode": "simulator",
+  "browser": {
+    "browser_exit_code": 0,
+    "checks_passed": 8,
+    "checks_total": 8,
+    "temporary_data_removed": true,
+    "source_sha256": {
+      "web/e2e/demo.py": "d7178c0349feaeb41009c314dc2cd44584a85ce4918951b9cff71b0abf60b2fb",
+      "web/e2e/practice-pair.mjs": "90ce9e308b0b900bd873c6446f03eb26b1bbe4b08e96be327d5f37ee134a0194",
+      "web/e2e/o10a_stack.py": "e6fbfd23cbce554787cc3f90e478b79349c56b4c58468dd96dfc02eec05ca448",
+      "web/dist/index.html": "24d8f4ea079a090ba15b04b53be0eca4adb7102a45c3f17d940ca68d6ecd5773",
+      "web/dist/assets/main.js": "6fc1a9b2e5be989a5324830ba30d60ea2e6c38bf9798bf2046bccedf987d198a",
+      "web/e2e/pair-case.json": "f71604236d95b266cdde1a4b1b3a82f7948c0a9cdcd0cf536462310b3ea8c09a"
+    },
+    "steps": [
+      {
+        "name": "隔离环境发布合成配对病例",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "学生开始第一次训练（偏题问诊）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "第一次训练封存并生成评分",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "练习目标带配对病例与同能力依据",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "配对训练封存",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "对照显示可比与不可比项（可比含起病时间问诊）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "同教师空班无该异议，原班处理后返回并清空",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "无前端脚本错误",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "console_errors": []
+  },
+  "first_browser_attempt": {
+    "exit_code": 1,
+    "issue": "Switching to the practice session kept the review tab of the sealed training; the intake control was unavailable.",
+    "temporary_data_removed": true
+  },
+  "classroom_runs": [
+    {
+      "basis_commit": "a27838e9a957ad58eb7ce304eef797aacc79e412",
+      "runner_sha256": "b240ed3340989881d6090307514cb1e112a43f5d0b2025258a3b4c99049d007f",
+      "dirty_worktree": true,
+      "class_size": 30,
+      "workers": 8,
+      "denominator": 30,
+      "login_first_success": 30,
+      "ask_first_success": 30,
+      "resumed_count": 30,
+      "sealed_count": 30,
+      "duplicate_seal_rejected_or_idempotent": 30,
+      "duplicate_saved": 0,
+      "seal_elapsed_p50_s": 0.0238,
+      "seal_elapsed_p95_s": 0.0617,
+      "restore_check": {
+        "expected": 30,
+        "matched": 30,
+        "mismatch_count": 0,
+        "mismatches": []
+      },
+      "restore_seconds": 0.032,
+      "wall_seconds": 3.945,
+      "real_model_calls": 0,
+      "failures": {}
+    },
+    {
+      "basis_commit": "a27838e9a957ad58eb7ce304eef797aacc79e412",
+      "runner_sha256": "e034a60428d37b978df5fb785ba448a446213fcb0d306b6b09507b0f79e00470",
+      "dirty_worktree": true,
+      "class_size": 30,
+      "workers": 30,
+      "denominator": 30,
+      "login_first_success": 30,
+      "ask_first_success": 30,
+      "resumed_count": 30,
+      "sealed_count": 30,
+      "duplicate_seal_rejected_or_idempotent": 30,
+      "duplicate_saved": 0,
+      "seal_elapsed_p50_s": 0.0327,
+      "seal_elapsed_p95_s": 0.1071,
+      "restore_check": {
+        "expected": 30,
+        "matched": 30,
+        "mismatch_count": 0,
+        "mismatches": []
+      },
+      "restore_seconds": 0.054,
+      "wall_seconds": 4.143,
+      "real_model_calls": 0,
+      "failures": {}
+    }
+  ],
+  "restore_failure_control": {
+    "exit_code": 1,
+    "error": "OSError: synthetic restore failure",
+    "matched": null
+  },
+  "commands": [
+    "python web/e2e/demo.py <new-dir> --practice-pair",
+    "python scripts/classroom_rehearsal.py <new-dir> --students 30 --workers 30"
+  ],
+  "limits": [
+    "In-process HTTP clients and a local simulator",
+    "Reconnect is a new client, login and task resume",
+    "P50/P95 measure first seal request; restore seconds measure file restoration",
+    "Synthetic reviewer and case only; no clinical approval"
+  ]
+}

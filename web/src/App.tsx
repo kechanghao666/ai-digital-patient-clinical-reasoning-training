@@ -93,7 +93,7 @@ export function App() {
   const current = "/" + route.path.join("/");
   const teacher = identity.user.role === "teacher";
   let page: ReactNode = null;
-  if (section === "training" && sub && canTrain(identity)) page = <Training sessionId={sub} identity={identity} />;
+  if (section === "training" && sub && canTrain(identity)) page = <Training key={sub} sessionId={sub} identity={identity} />;
   else if (section === "tasks" && identity.mode === "local") page = <Tasks />;
   else if (section === "library" && canTrain(identity)) page = <Library />;
   else if (section === "trainings" && canTrain(identity)) page = <MyTrainings />;

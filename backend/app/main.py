@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import os
+import sqlite3
+from uuid import NAMESPACE_URL, uuid5
 import re
 import time
 from pathlib import Path
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from .adapters import (
@@ -43,11 +45,13 @@ from .models import (
     DifferentialRequest,
     DiagnosisRequest,
     ExamState,
+    ReviewStatus,
     SealRequest,
     ScoreSnapshot,
     SessionState,
     TreatmentRequest,
 )
+from .practice_pairing import comparison_rows, find_practice_pair
 from .scoring import score_session, student_score_snapshot
 from .teacher_api import build_router as build_teacher_router
 from .teacher_todo_api import build_router as build_todo_router
@@ -473,6 +477,7 @@ def list_sessions(owner_id: str = Depends(current_owner)) -> list[dict]:
                 "sim_time_minutes": state.sim_time_minutes,
                 "event_count": len(state.events),
                 "summary_id": state.session_id[:8],
+                "practice_origin": state.practice_origin, "practice_item": state.practice_item,
                 "score_status": state.score_snapshot.status if state.score_snapshot else None,
                 "feedback_status": feedback_status,
             }
@@ -486,6 +491,117 @@ def session_detail(session_id: str, owner_id: str = Depends(current_owner)) -> d
     case = CASE_STORE.get(state.case_id, state.case_version)
     return {"state": safe_state(state), "case": safe_case(case), "options": safe_options(case),
             "history_coverage": history_coverage(state.events)}
+
+
+@app.get("/api/sessions/{session_id}/practice-targets")
+def practice_targets(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
+    """Targeted re-practice targets for the student's own sealed training.
+
+    For each lost item, a *different* published, available case that trains the same capability is
+    offered only with explicit matching evidence (identical rubric wording, or same history fact
+    field plus a shared learning goal). Same-subspecialty is a candidate filter, never the reason.
+    Items without a pair report a gap instead of a same-case re-run.
+    """
+    state = get_state(session_id, owner_id)
+    if not state.sealed:
+        raise HTTPException(status_code=409, detail="提交训练后才能查看练习目标")
+    case = CASE_STORE.get(state.case_id, state.case_version)
+    snapshot = state.score_snapshot or score_session(state, case)
+    config = _department_config()
+
+    def _available(other: CaseDefinition) -> bool:
+        return (other.review_status == ReviewStatus.PUBLISHED
+                and not RUNTIME.case_training.is_stopped(other.case_id, other.version)
+                and _department_enabled(other, config))
+
+    candidates = [CASE_STORE.resolve_for_student(c["public_id"], include_unpublished=False)
+                  for c in CASE_STORE.list_public(include_unpublished=False, available=_available)]
+    snapshot = student_score_snapshot(snapshot, case)
+    protected = diagnosis_leak_terms(case)
+    lost = [item for item in snapshot.items if item.score < item.max_score]
+    lost.sort(key=lambda i: (i.max_score - i.score), reverse=True)
+    targets = []
+    for item in lost:  # the three biggest lost items keep the target list actionable
+        description = next(
+            (r.description for r in case.rubric if r.item_id == item.item_id), item.stage)
+        if any(term in "".join(description.casefold().split()) for term in protected):
+            description = item.stage
+        pair = find_practice_pair(case, item.item_id, candidates)
+        targets.append({
+            "item_id": item.item_id, "stage": item.stage, "description": description,
+            "lost_points": item.max_score - item.score, "reason": item.reason,
+            "pair": pair,
+        })
+    targets.sort(key=lambda target: target["pair"] is None)
+    return {"targets": targets[:3],
+            "notice": "配对病例必须有可核对的同能力依据（同名评分项或同病史域加共同学习目标）；"
+                      "仅同科室不同病例不足以构成配对。无配对时显示缺口，不用同一病例重练冒充。"}
+
+
+@app.post("/api/sessions/{session_id}/practice")
+def start_practice(session_id: str, item_id: str, public_id: str, version: int, request: SealRequest,
+                   owner_id: str = Depends(current_owner)) -> dict:
+    # A lost response or a concurrent retry must return the same child training.
+    child_id = str(uuid5(NAMESPACE_URL, SessionRepository.hash_payload(
+        [owner_id, session_id, item_id, public_id, version, request.request_id])))
+    try:
+        return {"session_id": REPOSITORY.get(child_id, owner_id).session_id}
+    except KeyError:
+        pass
+    targets = practice_targets(session_id, owner_id)["targets"]
+    pair = next((t["pair"] for t in targets if t["item_id"] == item_id), None)
+    if not pair or (pair["public_id"], pair["version"]) != (public_id, version):
+        raise HTTPException(409, "配对目标或发布版本已改变，请刷新")
+    case = CASE_STORE.resolve_for_student(public_id, include_unpublished=False)
+    if case.version != version:
+        raise HTTPException(409, "配对病例已有新版本，请刷新")
+    state = SessionState(session_id=child_id, owner_id=owner_id, case_id=case.case_id, case_version=version,
+                         practice_origin=session_id, practice_item=item_id)
+    try:
+        REPOSITORY.create(state)
+    except sqlite3.IntegrityError:
+        if REPOSITORY.get(child_id, owner_id).practice_origin != session_id:
+            raise
+    return {"session_id": state.session_id}
+
+
+@app.get("/api/sessions/{session_id}/practice-comparison")
+def practice_comparison(session_id: str, other: str = Query(min_length=8),
+                         owner_id: str = Depends(current_owner)) -> dict:
+    """Line up this sealed training with the follow-up practice training of the same student.
+
+    Only identically-worded rubric items are compared; differing rubrics are listed as not
+    comparable. Both trainings must belong to the requesting student and be sealed.
+    """
+    state = get_state(session_id, owner_id)
+    other_state = get_state(other, owner_id)
+    if not state.sealed or not other_state.sealed:
+        raise HTTPException(status_code=409, detail="两次训练都已提交后才能对照")
+    if state.session_id == other_state.session_id:
+        raise HTTPException(status_code=422, detail="对照需要两次不同的训练")
+    case = CASE_STORE.get(state.case_id, state.case_version)
+    other_case = CASE_STORE.get(other_state.case_id, other_state.case_version)
+    if case.case_id == other_case.case_id:
+        raise HTTPException(status_code=422, detail="同一病例的两次重练不构成配对对照，请选择不同病例的训练")
+    if other_state.practice_origin != session_id:
+        raise HTTPException(422, "请选择从本次失分目标开启的配对训练")
+    snapshot = state.score_snapshot or score_session(state, case)
+    other_snapshot = other_state.score_snapshot or score_session(other_state, other_case)
+    reviews = RUNTIME.score_reviews.list(session_id, owner_id)
+    other_reviews = RUNTIME.score_reviews.list(other, owner_id)
+    result = comparison_rows(case, snapshot, other_case, other_snapshot)
+    result["current"]["adjudication_revision"] = reviews[-1]["revision"] if reviews else 0
+    result["other"]["adjudication_revision"] = other_reviews[-1]["revision"] if other_reviews else 0
+    for key, state_, history in (("current", state, reviews), ("other", other_state, other_reviews)):
+        result[key]["reviewed_total"] = history[-1]["snapshot"]["total_score"] if history else None
+        scores = {r["item_id"]: r["score"] for r in history[-1]["snapshot"]["items"]} if history else {}
+        events = {e.event_id: {"seq": e.seq, "action": e.action.value, "question": e.intent if e.action == ActionKind.ASK else None}
+                  for e in state_.events[:state_.seal_seq]}
+        for row in result["comparable_items"]:
+            row[key + "_reviewed"] = scores.get(row["item_id" if key == "current" else "other_item_id"])
+            row[key + "_evidence"] = [events[i] for i in row[key + "_evidence"] if i in events]
+    result["notice"] += " 教师裁定版本分列；原始封存评分与证据不受对照影响。"
+    return result
 
 
 @app.post("/api/sessions/{session_id}/ask")

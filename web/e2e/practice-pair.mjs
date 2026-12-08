@@ -1,0 +1,149 @@
+import { chromium } from "playwright-core";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
+for (const key of ["BASE", "TEACHER", "TEACHER_PW", "CHROME", "OUT"]) {
+  if (!process.env[key]) throw new Error(`Missing ${key}; run inside an isolated demo stack`);
+}
+if (!existsSync(process.env.CHROME)) throw new Error("CHROME must identify an installed browser");
+const BASE = process.env.BASE;
+if (process.env.PAIR_FIXTURE !== "isolated-simulator" || new URL(BASE).hostname !== "127.0.0.1") {
+  throw new Error("Run python web/e2e/demo.py --practice-pair in an isolated simulator");
+}
+const OUT = process.env.OUT || "shots";
+mkdirSync(OUT, { recursive: true });
+
+const log = [];
+const errors = [];
+const step = (name, ok = true, detail = "") => {
+  log.push({ name, ok, detail });
+  console.log(ok ? "✓" : "✗", name, detail);
+  if (!ok) throw new Error(name);
+};
+
+async function apiLogin(username, password) {
+  const response = await fetch(`${BASE}/api/auth/login`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  if (!response.ok) throw new Error(`login failed for ${username}`);
+  return { Authorization: `Bearer ${(await response.json()).token}` };
+}
+
+const teacherHeaders = await apiLogin(process.env.TEACHER, process.env.TEACHER_PW);
+const api = (path, options = {}) => fetch(`${BASE}${path}`, {
+  ...options, headers: { ...teacherHeaders, "Content-Type": "application/json" },
+});
+
+// 发布配对病例：STEMI v3 内容副本，03/03.04 科室，走完整发布状态机。
+async function checked(response) {
+  if (!response.ok) throw new Error(`${response.status} ${new URL(response.url).pathname}`);
+  return response.json();
+}
+const pairPayload = JSON.parse(readFileSync(new URL("./pair-case.json", import.meta.url), "utf8"));
+await checked(await api("/api/teacher/cases/TEACH-PAIR-001", { method:"PUT", body:JSON.stringify(pairPayload) }));
+for (const action of ["validate","submit-review","publish"]) {
+  await checked(await api(`/api/teacher/cases/TEACH-PAIR-001/versions/1/${action}`, {method:"POST",
+    ...(action === "publish" ? {body:JSON.stringify({review_date:new Date().toISOString().slice(0,10), confirm_medical_review:true})} : {})}));
+}
+step("隔离环境发布合成配对病例");
+const klass = await checked(await api("/api/teacher/classes", {method:"POST", body:JSON.stringify({name:"配对演练班"})}));
+const empty = await checked(await api("/api/teacher/classes", {method:"POST", body:JSON.stringify({name:"同教师空班"})}));
+const issued = await checked(await api(`/api/teacher/classes/${klass.id}/students`, {method:"POST",
+  body:JSON.stringify({students:[{username:"pair_student",display_name:"配对合成学生"}]})}));
+const temporary = issued.results[0].temporary_password;
+const password = process.env.TEACHER_PW;
+const firstHeaders = await apiLogin("pair_student", temporary);
+await checked(await fetch(BASE+"/api/auth/password", {method:"POST",headers:{...firstHeaders,"Content-Type":"application/json"},
+  body:JSON.stringify({current_password:temporary,new_password:password})}));
+const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ["--no-sandbox"] });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "zh-CN" });
+const page = await context.newPage();
+page.on("console", (m) => { if (m.type() === "error" && !/status of 404/.test(m.text())) errors.push(m.text()); });
+page.on("pageerror", (e) => errors.push(String(e)));
+page.on("dialog", (d) => d.accept());
+const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });
+const panel = (title) => page.locator(".panel", { hasText: title });
+
+try {
+  await page.goto(BASE + "/#/login");
+  await page.getByLabel("账号").fill("pair_student");
+  await page.getByLabel("密码").fill(password);
+  await page.getByRole("button", { name: "登录" }).click();
+  await page.getByRole("heading", { name: "我的任务" }).waitFor();
+
+  // 第一次训练：偏题问诊 → 失分。会话经学生 API 令牌创建，页面继续训练。
+  const studentHeaders = await apiLogin("pair_student", password);
+  const first = await fetch(`${BASE}/api/sessions?case_id=CASE-002`, { method: "POST", headers: studentHeaders });
+  step("学生开始第一次训练（偏题问诊）", first.ok);
+  const firstSid = (await first.json()).session_id;
+
+  await page.goto(`${BASE}/#/training/${firstSid}`);
+  await page.getByLabel("问诊内容").fill("今天天气怎么样？");
+  await page.getByRole("button", { name: "发送" }).click();
+  await page.locator(".turn.patient .text").first().waitFor();
+  await page.getByRole("tab", { name: "处置与提交" }).click();
+  await page.getByRole("button", { name: "提交并评分" }).click();
+  await page.getByRole("heading", { name: "临床思维评分" }).waitFor();
+  step("第一次训练封存并生成评分");
+
+  // 复盘页：优先练习目标显示配对病例与同能力依据。
+  await panel("优先练习目标").waitFor();
+  const targetText = await panel("优先练习目标").innerText();
+  step("练习目标带配对病例与同能力依据",
+    /PAIR-001/.test(targetText) && /同能力依据|同环节同名评分项/.test(targetText));
+  await shot("practice-target");
+
+  // 开配对训练（页面按钮）并封存。
+  await panel("优先练习目标").getByRole("button", { name: "开始配对训练" }).first().click();
+  await page.getByLabel("问诊内容").waitFor();
+  await page.getByLabel("问诊内容").fill("胸痛是什么时候开始的？");
+  await page.getByRole("button", { name: "发送" }).click();
+  await page.locator(".turn.patient .text").first().waitFor();
+  await page.getByRole("tab", { name: "处置与提交" }).click();
+  await page.getByRole("button", { name: "提交并评分" }).click();
+  await page.getByRole("heading", { name: "临床思维评分" }).waitFor();
+  step("配对训练封存");
+
+  // 回第一次复盘页，点「对照两次表现」。
+  await page.getByRole("button", {name:"返回原训练并对照"}).click();
+  await page.getByRole("heading", { name: "临床思维评分" }).waitFor();
+  await panel("优先练习目标").waitFor();
+  await panel("优先练习目标").getByRole("button", { name: "对照两次表现" }).click();
+  await page.getByText(/不可比/).first().waitFor();
+  const comparisonText = await panel("优先练习目标").innerText();
+  step("对照显示可比与不可比项（可比含起病时间问诊）",
+    /询问起病时间和诱因/.test(comparisonText) && /不可比/.test(comparisonText));
+  await shot("practice-comparison");
+  await page.getByRole("button",{name:"提异议"}).first().click();
+  await page.getByLabel("异议说明（教师复核时可见）").fill("请核对起病时间");
+  await page.getByRole("button",{name:"提交异议"}).click();
+  await page.getByText("待教师处理",{exact:true}).waitFor();
+  await page.getByRole("button",{name:"退出"}).click();
+  await page.getByLabel("账号").fill(process.env.TEACHER);
+  await page.getByLabel("密码").fill(password);
+  await page.getByRole("button",{name:"登录",exact:true}).click();
+  await page.getByRole("heading",{name:"班级与任务"}).waitFor();
+  await page.goto(BASE+"/#/teacher/dashboard?class_id="+empty.id);
+  await page.getByText(/暂无待办/).waitFor();
+  await page.getByLabel("班级",{exact:true}).selectOption(klass.id);
+  await page.locator("tr",{hasText:"请核对起病时间"}).getByRole("button",{name:"评分复核"}).click();
+  await panel("学生异议").getByText("请核对起病时间",{exact:true}).waitFor();
+  await page.getByLabel("整体裁定原因（仅教师可见）").fill("已核对训练记录");
+  await page.getByLabel("我已逐项核对分数、封存前事件和适用量表").check();
+  await page.getByRole("button",{name:"保存独立评分裁定"}).click();
+  await page.getByText("已由第 1 版裁定处理",{exact:true}).waitFor();
+  await page.getByRole("button",{name:"返回待办（保留班级）"}).click();
+  await page.getByText(/暂无待办/).waitFor();
+  step("同教师空班无该异议，原班处理后返回并清空", await page.getByLabel("班级",{exact:true}).inputValue() === klass.id);
+} catch (e) {
+  process.exitCode = 1;
+  log.push({ name: "流程中断", ok: false, detail: String(e).split("\n")[0] });
+  console.log("✗ 流程中断", String(e).split("\n")[0]);
+  await shot("zz-failure").catch(() => {});
+} finally {
+  log.push({ name: "无前端脚本错误", ok: errors.length === 0, detail: errors.slice(0, 3).join(" | ") });
+  if (errors.length) process.exitCode = 1;
+  writeFileSync(`${OUT}/run.json`, JSON.stringify({ steps: log, console_errors: errors }, null, 2));
+  await context.close();
+  await browser.close();
+}

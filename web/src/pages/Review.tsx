@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { enc, get, request, getOptional, mutate, type Identity } from "../api";
+import { enc, get, getOptional, mutate, type Identity } from "../api";
 import { navigate } from "../App";
-import type { Appeal, CaseSummary, ScoreSnapshot, SessionDetail, TrainingEvent } from "../types";
+import type { Appeal, CaseSummary, ScoreSnapshot, SessionDetail, SessionSummary, TrainingEvent } from "../types";
 import { STAGES } from "../types";
 import { Bar, fmt, Loading, Msg, Panel, Pick, toneFor, useAction, useLoad } from "../ui";
 
@@ -12,6 +12,33 @@ interface Feedback {
   basis_provenance?: string; basis_coverage?: { missing_clinical_stages?: string[] };
 }
 interface Adjudication { revision: number; reviewed_score: ScoreSnapshot; notice: string; }
+
+// 失分 → 再练：后端按能力依据（同名量表项/同病史域+共同学习目标）给出的配对或缺口。
+interface PracticePair {
+  public_id: string; version: number; title: string; chief_complaint: string; review_status: string;
+  matched_item: { item_id: string; stage: string; description: string; max_score: number };
+  match_reason: string; match_evidence: string;
+}
+interface PracticeTarget {
+  item_id: string; stage: string; description: string; lost_points: number;
+  reason: string; pair: PracticePair | null;
+}
+interface PracticeTargets { targets: PracticeTarget[]; notice: string; }
+
+// 两次训练对照：可比项与不可比项分列，教师裁定版本各自标注。
+interface ComparisonRow {
+  item_id: string; other_item_id?: string; stage: string; description: string;
+  current_score: number; current_max: number; other_score?: number; other_max?: number;
+  side?: "other"; current_reviewed?: number; other_reviewed?: number;
+  current_evidence?: {seq: number; action: string; question?: string}[];
+  other_evidence?: {seq: number; action: string; question?: string}[];
+  reason?: string;
+}
+interface PracticeComparison {
+  current: { case: CaseSummary; session_id: string; total: number; max: number; adjudication_revision: number };
+  other: { case: CaseSummary; session_id: string; total: number; max: number; adjudication_revision: number };
+  comparable_items: ComparisonRow[]; not_comparable_items: ComparisonRow[]; notice: string;
+}
 
 // 反馈发布状态：学生对“已封存 / 反馈待复核 / 教师已发布”的区分。
 const FEEDBACK_STATUS: Record<string, [string, string]> = {
@@ -33,7 +60,15 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
   }, [sid]);
   const { data: appealsData, error: appealError, reload: reloadAppeals } = useLoad(
     () => get<{ appeals: Appeal[] }>(`${base}/appeals`), [sid]);
-  const { data: catalog } = useLoad(() => get<CaseSummary[]>("/api/cases"), []);
+
+  const { data: trainings, error: historyError, reload: reloadHistory } = useLoad(() => get<SessionSummary[]>("/api/sessions"), [sid]);
+  const { data: practice, error: targetError, reload: reloadTargets } = useLoad(
+    () => get<PracticeTargets>(`${base}/practice-targets`), [sid]);
+  const [comparison, setComparison] = useState<PracticeComparison | null>(null);
+  const [selected, setSelected] = useState("");
+  const origin = trainings?.find((s) => s.session_id === sid)?.practice_origin;
+  const children = trainings?.filter((s) => s.practice_origin === sid && s.sealed) || [];
+  const candidateOther = children.find((s) => s.session_id === selected) || children[0];
   const { busy, run } = useAction();
   const [generated, setGenerated] = useState<Feedback | null>(null);
   const [appealFor, setAppealFor] = useState<string | null>(null);
@@ -63,19 +98,7 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
         : `#${e.seq} ${e.action === "order_exam" ? "开单" : (e.result.exam_results || []).length ? "回报" : "记录"}`,
     }));
   const lost = score.items.filter((i) => i.score < i.max_score);
-  // 优先练习目标：比率最低且仍有失分的环节，取其中失分最多的一项作为目标。
-  const worstStage = stages.filter((s) => s.max > 0 && s.got < s.max)
-    .sort((a, b) => (a.ratio ?? 1) - (b.ratio ?? 1))[0] || null;
-  const targetItem = worstStage
-    ? lost.filter((i) => i.stage === worstStage.stage)
-      .sort((a, b) => (b.max_score - b.score) - (a.max_score - a.score))[0]
-    : null;
-  const pairedCase = targetItem && data.case.subspecialty_code && catalog
-    ? catalog.find((c) =>
-      c.subspecialty_code === data.case.subspecialty_code
-      && c.public_id !== data.case.public_id
-      && c.review_status === "published") || null
-    : null;
+  // 优先练习目标：改由后端 practice-targets 按能力依据给出配对或缺口（见下方面板）。
   const submitAppeal = () => appealFor && run("appeal", async () => {
     await mutate(`${sid}:appeal`, "POST", `${base}/appeal`, {
       item_ids: [appealFor], message: appealText.trim(), evidence_event_ids: appealEvents,
@@ -166,26 +189,53 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
             <div className="mono small">账号：{identity.user.username}<br />账号编号：{identity.user.id}<br />训练编号：{sid}</div></details>
         </Panel>
       </div>
-      {targetItem && worstStage && (
-        <Panel title="优先练习目标" actions={<span className="faint">依据本次训练的失分证据</span>}>
-          <div className="stack small">
-            <div>本环节 <b style={{ fontWeight: 600 }}>{worstStage.stage}</b> 得分率最低（{fmt(worstStage.got)}/{fmt(worstStage.max)}）。
-              优先目标：<b style={{ fontWeight: 600 }}>{targetItem.description}</b>（失分 {fmt(targetItem.max_score - targetItem.score)} 分）。
-              {targetItem.reason && <span className="muted">　判定说明：{targetItem.reason}</span>}</div>
-            {!catalog ? <div>病例目录尚未取得，暂无法核对配对病例。</div> : pairedCase
-              ? <div>同亚专科其他已发布病例：<b>{pairedCase.public_id} {pairedCase.title}</b>（主诉：{pairedCase.chief_complaint}）。
-                <button type="button" className="btn-link btn" disabled={busy !== null} onClick={() => run("practice", async () => {
-                  const created = await request<{ session_id: string }>("POST", `/api/sessions?case_id=${enc(pairedCase.public_id)}`);
-                  navigate(`/training/${created.session_id}`);
-                })}>开始该病例</button>，
-                完成后可在「训练记录」对照两次表现。</div>
-              : <div className="muted">配对缺口：目录中暂无与本病历同亚专科（{data.case.subspecialty_code || data.case.specialty}）的其他已审核病例，
-                暂不能做「主诉相似、关键线索不同」的配对再练；可到
-                <button type="button" className="btn-link btn" onClick={() => navigate("/library")}>病例库</button>
-                选择其他病例自主练习，或在「我的任务」重练本病例（同一病例重练不能替代配对新病例）。</div>}
-          </div>
-        </Panel>
-      )}
+      {(() => {
+        // 优先练习目标改由后端按能力依据给出配对或缺口；旧的纯亚专科匹配已废弃。
+        if (!practice) return <Loading error={targetError} onRetry={reloadTargets} />;
+        return (
+          <Panel title="优先练习目标" actions={<span className="faint">依据本次训练的失分证据</span>}>
+            <div className="stack small">
+              {origin && <button type="button" className="btn" onClick={() => navigate(`/training/${origin}`)}>返回原训练并对照</button>}
+              {historyError && <Loading error={historyError} onRetry={reloadHistory}/>}
+              {!lost.length && <div>本次训练无失分项。</div>}
+              {practice.targets.map((t) => (
+                <div key={t.item_id}>
+                  <b style={{ fontWeight: 600 }}>{t.stage}　{t.description}</b>（失分 {fmt(t.lost_points)} 分）
+                  {t.reason && <span className="muted">　判定说明：{t.reason}</span>}
+                  {t.pair ? (
+                    <div>
+                      建议配对再练：<b>{t.pair.public_id} {t.pair.title}</b>（主诉：{t.pair.chief_complaint}）。
+                      <span className="muted">同能力依据：{t.pair.match_evidence}</span>
+                      <button type="button" className="btn-link btn" disabled={busy !== null} onClick={() => run("practice", async () => {
+                        const created = await mutate<{ session_id: string }>(`${sid}:practice:${t.item_id}:${t.pair!.public_id}:${t.pair!.version}`, "POST", `${base}/practice?item_id=${enc(t.item_id)}&public_id=${enc(t.pair!.public_id)}&version=${t.pair!.version}`, {});
+                        navigate(`/training/${created.session_id}`);
+                      })}>开始配对训练</button>，
+                      完成后回到本页点「对照两次表现」。
+                    </div>
+                  ) : (
+                    <div className="muted">配对缺口：当前目录没有与「{t.description}」有可核对同能力依据的其他已发布病例；
+                      仅同科室不构成配对，也不以同一病例重练冒充。可到
+                      <button type="button" className="btn-link btn" onClick={() => navigate("/library")}>病例库</button>
+                      自主选择其他病例练习。</div>
+                  )}
+                </div>
+              ))}
+              <p className="faint" style={{ margin: 0 }}>{practice.notice}</p>
+              <div>
+                {children.length > 1 && <select aria-label="选择再练记录" value={candidateOther?.session_id || ""} onChange={e => { setSelected(e.target.value); setComparison(null); }}>
+                  {children.map(s => <option key={s.session_id} value={s.session_id}>{s.case.public_id} v{s.case.version} · {s.summary_id}</option>)}</select>}
+                <button type="button" className="btn" disabled={busy !== null || !candidateOther}
+                  onClick={() => run("cmp", async () => {
+                    setComparison(await get<PracticeComparison>(`${base}/practice-comparison?other=${enc(candidateOther!.session_id)}`));
+                  })}>{comparison ? "重新对照" : "对照两次表现"}</button>
+                {comparison && <button type="button" className="btn" onClick={() => setComparison(null)}>收起对照</button>}
+                {candidateOther && <span className="faint">　候选：{candidateOther.case.public_id} v{candidateOther.case.version}（{candidateOther.case.title}）</span>}
+              </div>
+              {comparison?.current.session_id === sid && comparison.other.session_id === candidateOther?.session_id && <ComparisonView comparison={comparison} currentSession={sid} />}
+            </div>
+          </Panel>
+        );
+      })()}
       <Panel title="分环节反馈" actions={<>
         <button className="btn" disabled={busy !== null} onClick={() => { setGenerated(null); reload(); }}>刷新</button>
         <button className="btn btn-primary" disabled={busy !== null || (!!feedback && feedback.source !== "nexent")}
@@ -196,6 +246,45 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
         {feedback && feedback.source !== "nexent" && <FeedbackView feedback={feedback} />}
       </Panel>
       <Panel title="操作回放"><Replay data={data} /></Panel>
+    </div>
+  );
+}
+
+// 两次训练逐项对照：可比项并排显示，不可比项单独列出且注明原因，不给出暗示性总分排名。
+function ComparisonView({ comparison, currentSession }: { comparison: PracticeComparison; currentSession: string }) {
+  const side = (label: string, info: PracticeComparison["current"]) => (
+    <div><b>{info.case.public_id} v{info.case.version}</b>（{info.case.title}）
+      <div className="muted">{label}　{fmt(info.total)}/{fmt(info.max)} 分　
+        裁定版本 {info.adjudication_revision || "无"}　
+        <span className="mono small">训练号 {info.session_id === currentSession ? "本页" : info.session_id.slice(0, 8)}</span></div></div>
+  );
+  return (
+    <div className="stack small" style={{ borderTop: "1px solid var(--line-2)", paddingTop: 8 }}>
+      <div className="row" style={{ gap: 24, flexWrap: "wrap" }}>
+        {side("本次失分训练", comparison.current)}{side("配对再练训练", comparison.other)}
+      </div>
+      {comparison.comparable_items.length > 0 ? (
+        <div className="table-wrap"><table className="table">
+          <thead><tr><th>可比评分项</th><th className="num">本次</th><th className="num">再练</th></tr></thead>
+          <tbody>{comparison.comparable_items.map((row) => (
+            <tr key={row.item_id}>
+              <td>{row.description}<div className="faint mono">{row.item_id} ↔ {row.other_item_id}</div></td>
+              <td className="num"><span className={`status ${row.current_score >= row.current_max ? "ok" : row.current_score > 0 ? "warn" : "bad"}`}>{fmt(row.current_score)}/{fmt(row.current_max)}</span>{row.current_reviewed != null && <div>教师裁定 {fmt(row.current_reviewed)}</div>}
+                {row.current_evidence?.map(e => <div key={e.seq} className="faint">#{e.seq} {e.question || ACTION[e.action] || e.action}</div>)}</td>
+              <td className="num"><span className={`status ${row.other_score! >= row.other_max! ? "ok" : row.other_score! > 0 ? "warn" : "bad"}`}>{fmt(row.other_score!)}/{fmt(row.other_max!)}</span>{row.other_reviewed != null && <div>教师裁定 {fmt(row.other_reviewed)}</div>}
+                {row.other_evidence?.map(e => <div key={e.seq} className="faint">#{e.seq} {e.question || ACTION[e.action] || e.action}</div>)}</td>
+            </tr>))}
+          </tbody></table></div>
+      ) : <div className="muted">两病例量表没有同名评分项，无可比项。</div>}
+      {comparison.not_comparable_items.length > 0 && (
+        <details className="fold"><summary>不可比项 {comparison.not_comparable_items.length} 条（量表不同，只列不计分）</summary>
+          <ul className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
+            {comparison.not_comparable_items.map((row) => (
+              <li key={`${row.side || "current"}:${row.item_id}`}>{row.stage}　{row.description}：{row.side === "other" ? `再练 ${fmt(row.other_score!)}/${fmt(row.other_max!)}` : `本次 ${fmt(row.current_score)}/${fmt(row.current_max)}`}——{row.reason}</li>))}
+          </ul>
+        </details>
+      )}
+      <p className="faint" style={{ margin: 0 }}>{comparison.notice}</p>
     </div>
   );
 }

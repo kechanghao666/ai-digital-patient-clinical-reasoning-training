@@ -45,8 +45,10 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
   const classId = params.get("class_id") || "";
   const local = getIdentity()?.mode === "local";
   const { data: classes } = useLoad(() => local ? get<{ id: string; name: string }[]>("/api/teacher/classes") : Promise.resolve([]), [local]);
-  const { data: todo, error: todoError, reload: reloadTodo } = useLoad(
-    () => get<{ entries: TodoEntry[]; counts: Record<string, number>; notice: string }>("/api/teacher/todo"), []);
+  const { data: todoResult, error: todoError, reload: reloadTodo } = useLoad(
+    async () => ({ classId, value: await get<{ entries: TodoEntry[]; counts: Record<string, number>; notice: string }>(
+      `/api/teacher/todo${classId ? `?class_id=${enc(classId)}` : ""}`) }), [classId]);
+  const todo = todoResult?.classId === classId ? todoResult.value : null;
   const { data: loaded, error, reload } = useLoad(async () => ({ classId,
     value: await get<Data>(`/api/teacher/dashboard${classId ? `?class_id=${enc(classId)}` : ""}`) }), [classId]);
   const data = loaded?.classId === classId ? loaded.value : null;
@@ -102,7 +104,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
           {local && <select className="select" style={{ width: 200 }} value={classId} aria-label="班级"
             onChange={(e) => navigate(`/teacher/dashboard${e.target.value ? `?class_id=${enc(e.target.value)}` : ""}`)}>
             <option value="">全部自有班级</option>{(classes || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>}
-          <button className="btn" onClick={() => { reload(); reloadObs(); }}>刷新</button>
+          <button className="btn" onClick={() => { reload(); reloadObs(); reloadTodo(); }}>刷新</button>
         </div>
       </div>
       <Panel title="待办" actions={<>
@@ -122,8 +124,8 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
                   <td className="small" style={{ maxWidth: 420 }}>{e.detail}</td>
                   <td className="num" style={{ whiteSpace: "nowrap" }}>
                     {e.kind === "feedback_pending"
-                      ? <button className="btn" onClick={() => navigate(`/teacher/feedback?owner=${enc(e.owner_id)}&session=${enc(e.session_id)}`)}>反馈复核</button>
-                      : <button className="btn" onClick={() => navigate(`/teacher/scores?owner=${enc(e.owner_id)}&session=${enc(e.session_id)}`)}>评分复核</button>}
+                      ? <button className="btn" onClick={() => navigate(`/teacher/feedback?owner=${enc(e.owner_id)}&session=${enc(e.session_id)}&from=todo&class_id=${enc(classId)}`)}>反馈复核</button>
+                      : <button className="btn" onClick={() => navigate(`/teacher/scores?owner=${enc(e.owner_id)}&session=${enc(e.session_id)}&from=todo&class_id=${enc(classId)}`)}>评分复核</button>}
                   </td>
                 </tr>))}
             </tbody></table></div>)}

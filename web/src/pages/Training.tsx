@@ -43,6 +43,7 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
   const { busy, run } = useAction();
   const activeSession = useRef(sessionId);
   activeSession.current = sessionId;
+  useEffect(() => { activeSession.current = sessionId; return () => { activeSession.current = ""; }; }, [sessionId]);
   const isActive = (askedSession: string) => activeSession.current === askedSession;
   const onSavedAsk = (askedSession: string, event: TrainingEvent) => {
     if (!isActive(askedSession)) return false;

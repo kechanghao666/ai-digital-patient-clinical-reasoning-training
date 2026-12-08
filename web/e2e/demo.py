@@ -28,7 +28,13 @@ def main() -> int:
     parser.add_argument("--record", action="store_true", help="Record a 3–8 minute simulator demo using installed ffmpeg")
     parser.add_argument('--case', choices=[f'CASE-{n:03d}' for n in range(1, 6)], default='CASE-001',
                         help='Frozen teaching case for the isolated browser rehearsal')
+    parser.add_argument("--practice-pair", action="store_true", help="Run the isolated APPY follow-up and teacher inbox rehearsal")
     args = parser.parse_args()
+    if args.practice_pair:
+        args.case = "CASE-002"
+        if args.record:
+            parser.error("practice-pair does not record video")
+    probe = "web/e2e/practice-pair.mjs" if args.practice_pair else "web/e2e/smoke.mjs"
     node = shutil.which("node")
     browser = next((p for p in [
         os.environ.get("CHROME", ""),
@@ -55,7 +61,7 @@ def main() -> int:
                 "untracked_files": [line[3:] for line in subprocess.check_output(
                     ["git", "status", "--porcelain"], cwd=ROOT, text=True).splitlines() if line.startswith("?? ")],
                 "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in
-                                  ("web/e2e/demo.py", "web/e2e/smoke.mjs", "web/e2e/o10a_stack.py",
+                                  ("web/e2e/demo.py", probe, "web/e2e/o10a_stack.py",
                                    "web/dist/index.html", "web/dist/assets/main.js")},
                 "environment": {
                     "os": platform.platform(),
@@ -64,6 +70,9 @@ def main() -> int:
                     "browser": browser,
                     "output": str(out),
                 }}
+    if args.practice_pair:
+        fixture = "web/e2e/pair-case.json"
+        evidence["source_sha256"][fixture] = hashlib.sha256((ROOT / fixture).read_bytes()).hexdigest()
     (out / "start.json").write_text(json.dumps({
         "command": sys.argv, "public_case": args.case, "code_sha": evidence["code_sha"],
         "started_at": datetime.now(timezone.utc).isoformat(),
@@ -103,7 +112,13 @@ def main() -> int:
             env = dict(os.environ, BASE=f"http://127.0.0.1:{server.port}", OUT=str(out),
                        TEACHER="demo_teacher", TEACHER_PW=password, CHROME=browser,
                        DEMO_CASE=args.case, RECORD_DEMO="1" if args.record else "0")
-            result = subprocess.run([node, str(ROOT / "web/e2e/smoke.mjs")], cwd=ROOT, env=env,
+            if args.practice_pair:
+                qualification = app_main.ACCOUNTS.create_reviewer_qualification(
+                    "demo_teacher", "03", "03.04", "2020-01-01", "2099-12-31")
+                app_main.ACCOUNTS.set_reviewer_qualification_status(
+                    qualification, "active", confirmed_external_verification=True)
+                env["PAIR_FIXTURE"] = "isolated-simulator"
+            result = subprocess.run([node, str(ROOT / probe)], cwd=ROOT, env=env,
                                     timeout=480, capture_output=True, text=True, encoding="utf-8")
             (out / "browser.log").write_text(result.stdout + result.stderr, encoding="utf-8")
             print(result.stdout, end="")

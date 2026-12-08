@@ -8,6 +8,7 @@ export interface CaseSummary {
 }
 export interface SessionSummary {
   session_id: string; case: CaseSummary; sealed: boolean; sim_time_minutes: number; event_count: number;
+  practice_origin?: string | null; practice_item?: string | null;
   summary_id: string; score_status: string | null;
   // Feedback publication state for the student: none | pending_teacher_review | teacher_reviewed | local_rules.
   feedback_status?: string;

@@ -50,13 +50,15 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
         }
 
     @router.get("/todo")
-    def todo(teacher_id: str = Depends(current_teacher)) -> dict:
-        members = set(teacher_member_ids(get_roster, teacher_id, None))
+    def todo(class_id: str | None = None, teacher_id: str = Depends(current_teacher)) -> dict:
+        members = set(teacher_member_ids(get_roster, teacher_id, class_id))
         # Class names per member, for the inbox line; a student in several classes lists them all.
         class_names: dict[str, list[str]] = {}
         if get_roster is not None:
             roster = get_roster()
             for klass in roster.classes(teacher_id):
+                if class_id and klass["id"] != class_id:
+                    continue
                 for member_id in roster.member_ids(klass["id"]):
                     class_names.setdefault(member_id, []).append(klass["name"])
 
