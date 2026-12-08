@@ -188,21 +188,13 @@ def _stage_status(item_statuses: list[str]) -> str:
     if not item_statuses:
         return "missing"
     statuses = set(item_statuses)
-    if statuses == {"version_not_covered"}:
-        return "version_not_covered"
     if len(statuses) == 1:
         return next(iter(statuses))
-    supported = {"source_located", "candidate_literature", "existing_draft"}
-    if statuses <= supported:
-        if "candidate_literature" in statuses:
-            return "candidate_literature"
-        if "existing_draft" in statuses:
-            return "existing_draft"
-        return "partial"
+    supported = {"source_located", "candidate_literature", "existing_draft", "partial"}
+    # A mix of quality levels is "partially covered": locating one item must not
+    # label its sibling items or the whole stage with the stronger status.
     if statuses & supported:
         return "partial"
-    if statuses == {"generic_only"}:
-        return "generic_only"
     return "missing"
 
 
@@ -305,7 +297,9 @@ def build_score_basis(case: CaseDefinition, knowledge: KnowledgeStore) -> dict[s
                 "pending_questions": pending,
             })
         stage_status = _stage_status([item["status"] for item in stage_items])
-        if stage_status in {"source_located", "candidate_literature", "existing_draft"}:
+        # Partially covered stages still have case-specific evidence; the mix is
+        # reported through the stage status itself, not by dropping the count.
+        if stage_status in {"source_located", "candidate_literature", "existing_draft", "partial"}:
             stages_with_specific_basis += 1
         stages.append({
             "stage": stage,

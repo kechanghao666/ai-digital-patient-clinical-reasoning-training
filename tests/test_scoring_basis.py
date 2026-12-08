@@ -55,16 +55,78 @@ def test_five_latest_cases_have_item_level_scoring_basis():
         assert data["summary"]["item_count"] == EXPECTED_ITEMS[case_id]
         assert data["summary"]["items_missing"] == 0
         assert data["summary"]["items_with_clinical_source"] == EXPECTED_ITEMS[case_id]
-        assert data["summary"]["items_with_specific_location"] == 0
-        assert data["summary"]["items_with_candidate_literature"] == (
-            0 if case_id == "STEMI-001" else EXPECTED_ITEMS[case_id]
-        )
-        assert data["summary"]["items_existing_draft"] == (
-            EXPECTED_ITEMS[case_id] if case_id == "STEMI-001" else 0
-        )
+        if case_id in {"DKA-001", "STROKE-001"}:
+            assert data["summary"]["items_with_specific_location"] == 1
+            assert data["summary"]["items_with_candidate_literature"] == 11
+            assert data["summary"]["items_existing_draft"] == 0
+        elif case_id == "STEMI-001":
+            assert data["summary"]["items_with_specific_location"] == 0
+            assert data["summary"]["items_with_candidate_literature"] == 0
+            assert data["summary"]["items_existing_draft"] == EXPECTED_ITEMS[case_id]
+        else:
+            assert data["summary"]["items_with_specific_location"] == 0
+            assert data["summary"]["items_with_candidate_literature"] == EXPECTED_ITEMS[case_id]
+            assert data["summary"]["items_existing_draft"] == 0
         assert data["summary"]["stages_with_specific_basis"] == 5
         assert all(stage["items"] for stage in data["stages"])
         assert all(item["basis"] for stage in data["stages"] for item in stage["items"])
+
+
+@pytest.mark.parametrize("case,located,basis_id,siblings,locator", [
+    ("DKA-001", "ex_ketone", "sb_dka_ketone", ("ex_glucose", "ex_abg"), "Clinical Presentation"),
+    ("STROKE-001", "ex_ct_head", "sb_stroke_ct_head", ("ex_glucose", "ex_ecg"), "IVT evaluation 第 1 条"),
+])
+def test_located_exam_does_not_upgrade_siblings_or_stage(case, located, basis_id, siblings, locator):
+    data = _basis(case, 2)
+    exam = next(stage for stage in data["stages"] if stage["stage"] == "检查选择")
+    located_item = next(item for item in exam["items"] if item["item_id"] == located)
+    assert located_item["status"] == "source_located"
+    assert located_item["missing_reason"] is None
+    record = located_item["basis"][0]
+    assert record["basis_id"] == basis_id
+    assert record["source_quality"] == "located"
+    reference = record["sources"][0]["located_reference"]
+    assert locator in reference
+    assert record["clinical_review_status"] == "pending"
+    assert record["teaching_setting"]
+    # Locating one item must not upgrade its siblings or the whole stage.
+    for item_id in siblings:
+        sibling = next(item for item in exam["items"] if item["item_id"] == item_id)
+        assert sibling["status"] == "candidate_literature"
+        assert not sibling["basis"][0]["sources"][0].get("located_reference")
+    assert exam["status"] == "partial"
+    assert data["summary"]["items_with_specific_location"] == 1
+    assert data["summary"]["items_with_candidate_literature"] == 11
+
+
+def test_candidate_items_stay_candidate_without_direct_textual_support():
+    for case_id, item_id, reason in (
+        ("APPY-001", "ex_us", "推荐 3.1"),
+        ("CAP-001", "f_dyspnea", "四个问题"),
+    ):
+        data = _basis(case_id, 2)
+        item = next(
+            item for stage in data["stages"] for item in stage["items"]
+            if item["item_id"] == item_id
+        )
+        assert item["status"] == "candidate_literature"
+        assert item["missing_reason"] is None
+        record = item["basis"][0]
+        assert record["source_quality"] == "candidate_literature"
+        assert reason in record["support"]
+        assert record["teaching_setting"]
+
+
+def test_mixed_basis_item_and_missing_siblings_keep_partial_stage(tmp_path):
+    def edit(manifest):
+        items = manifest["case_versions"]["DKA-001"]["stages"]["检查选择"]["items"]
+        items["ex_ketone"].append("sb_dka_exam")
+        del items["ex_abg"], items["ex_glucose"]
+
+    data = build_score_basis(CaseStore(ROOT / "cases").get("DKA-001", 2), _manifest_copy(tmp_path, edit))
+    exam = next(stage for stage in data["stages"] if stage["stage"] == "检查选择")
+    assert exam["status"] == "partial"
+    assert data["summary"]["stages_with_specific_basis"] == 5
 
 
 def test_old_version_does_not_borrow_newer_scoring_basis():

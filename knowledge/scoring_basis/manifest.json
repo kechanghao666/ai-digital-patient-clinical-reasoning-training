@@ -15,28 +15,28 @@
       "source_id": "src_appy_wses_2025",
       "title": "WSES 2025 版指南，诊断与处置章节",
       "version_or_date": "2025",
-      "locator": "题名与摘要已取得；逐项章节、表图待核对",
+      "locator": "JAMA Surgery 补充材料 eAppendix 3，KQ3 推荐 3.1（成人影像）。其他评分项尚待逐项核对。",
       "url": "https://doi.org/10.1001/jamasurg.2025.6218"
     },
     {
       "source_id": "src_stroke_aha_2026",
       "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
       "version_or_date": "2026",
-      "locator": "题名与摘要已取得；逐项章节、表图待核对",
+      "locator": "第 3.2 节，IVT evaluation 推荐 1。其他评分项仍待逐项核对。",
       "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
     },
     {
       "source_id": "src_cap_ats_2025",
       "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
       "version_or_date": "2025",
-      "locator": "题名与摘要已取得；逐项章节、表图待核对",
-      "url": "https://doi.org/10.1164/rccm.202507-1692ST"
+      "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+      "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770"
     },
     {
       "source_id": "src_dka_2024",
-      "title": "2024 成人高血糖危象共识，Potassium 与治疗监测",
+      "title": "2024 成人糖尿病高血糖危象共识报告",
       "version_or_date": "2024",
-      "locator": "题名与章节线索已登记；逐项条款待核对",
+      "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/"
     },
     {
@@ -297,7 +297,7 @@
       "source_ids": [
         "src_stroke_aha_2026"
       ],
-      "support": "AHA/ASA 2026 急诊评估和影像章节支持头颅 CT 平扫、快速血糖与心电图评估；来源支持检查方向，不证明本项目分值和先后顺序。",
+      "support": "快速血糖与心电图的逐项原文仍待核对。",
       "conditions": "仅适用于 STROKE-001 v2；影像时机、血糖回报与溶栓前安全条件待临床确认。",
       "exceptions": "影像不可用、转运和特殊卒中类型未在本病例定义。",
       "review_status": "draft_unreviewed",
@@ -595,7 +595,7 @@
       "source_ids": [
         "src_dka_2024"
       ],
-      "support": "2024 高血糖危象共识的 Potassium 与治疗监测部分支持血糖、酮体和血气评估；来源未给出本项目的检查权重和阈值。",
+      "support": "2024 高血糖危象共识（候选文献）支持血糖、血气评估方向；酮体单项已另立 sb_dka_ketone 定位条目，本条目不再作为 ex_ketone 的定位依据。",
       "conditions": "仅适用于 DKA-001 v2；血钾、血气回报与胰岛素安全条件待临床确认。",
       "exceptions": "无血钾结果、结果未回报和儿童/妊娠场景未在本病例完整定义。",
       "review_status": "draft_unreviewed",
@@ -705,6 +705,70 @@
         "stages": [
           "治疗"
         ]
+      }
+    },
+    {
+      "basis_id": "sb_dka_ketone",
+      "title": "DKA-001 血/尿酮体检测（2024 ADA 共识原文定位）",
+      "source_ids": [
+        "src_dka_2024"
+      ],
+      "source_quality": "located",
+      "located_references": {
+        "src_dka_2024": "第3节 Diagnostic Criteria for DKA（“The key diagnostic feature in DKA…”段）＋ Fig. 2 ＋ Table 2“K: ketonemia”行；另见 Clinical Presentation 节“initial samples…blood or urine ketone levels”句"
+      },
+      "support": "原文指出酮体升高是DKA的关键诊断特征：可经尿或血清硝普盐反应（测乙酰乙酸）半定量测定，或经血β-羟基丁酸（毛细血管POCT或实验室）定量测定；怀疑DKA/HHS时初始采样应包含“blood or urine ketone levels”；并推荐直接测定静脉或毛细血管β-羟基丁酸（DKA主要酮酸），血β-羟基丁酸≥3.0 mmol/L诊断DKA的敏感度和特异度>90%。",
+      "conditions": "仅适用于 DKA-001 v2 的 ex_ketone（开立血酮体或尿酮体）。原文以“血或尿酮体”作为疑似DKA初始检测之一，与病例检查名“血酮体或尿酮体”对应；定位依据为PMC公开全文，第3节与Table 2可直接核对。",
+      "exceptions": "原文更推荐血β-羟基丁酸；尿酮体（硝普盐法测乙酰乙酸）在病程早期可低估、后期可高估酮血症，且部分药物可致假阳性。病例未写明具体方法（血/尿、β-羟基丁酸/硝普盐）与标本，保持未知，不由本条代填。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "原文优先推荐血β-羟基丁酸；病例“血酮体或尿酮体”的写法是否需临床审核改为指定方法？"
+      ],
+      "applies_to": {
+        "cases": [
+          "DKA-001"
+        ],
+        "versions": {
+          "DKA-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ]
+      }
+    },
+    {
+      "basis_id": "sb_stroke_ct_head",
+      "title": "STROKE-001 头颅 CT 平扫的原文依据",
+      "source_ids": [
+        "src_stroke_aha_2026"
+      ],
+      "support": "AHA/ASA 指南推荐对疑似急性缺血性卒中患者在初始评估中紧急行头颅 CT 平扫或 MRI，以评估缺血范围并在再灌注干预前排除颅内出血。",
+      "conditions": "对应 STROKE-001 v2 突发神经功能缺损患者的初始评估，病例记录平扫未见出血。",
+      "exceptions": "指南也列出 MRI。单次平扫结果不足以判定再灌注资格。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "教学评分是否接受等效影像路径？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "STROKE-001"
+        ],
+        "versions": {
+          "STROKE-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ]
+      },
+      "located_references": {
+        "src_stroke_aha_2026": "第 3.2 节 Initial, Vascular, and Multimodal Imaging Approaches，IVT evaluation 第 1 条（COR 1、LOE A）。"
       }
     }
   ],
@@ -891,11 +955,12 @@
         },
         "检查选择": {
           "basis_ids": [
-            "sb_stroke_exam"
+            "sb_stroke_exam",
+            "sb_stroke_ct_head"
           ],
           "items": {
             "ex_ct_head": [
-              "sb_stroke_exam"
+              "sb_stroke_ct_head"
             ],
             "ex_glucose": [
               "sb_stroke_exam"
@@ -1047,14 +1112,15 @@
         },
         "检查选择": {
           "basis_ids": [
-            "sb_dka_exam"
+            "sb_dka_exam",
+            "sb_dka_ketone"
           ],
           "items": {
             "ex_glucose": [
               "sb_dka_exam"
             ],
             "ex_ketone": [
-              "sb_dka_exam"
+              "sb_dka_ketone"
             ],
             "ex_abg": [
               "sb_dka_exam"
@@ -1104,16 +1170,30 @@
     "APPY-001": {
       "2": {
         "ex_us": {
-          "support": "WSES 2025 指南题名和摘要说明其覆盖急性阑尾炎诊断与治疗，摘要提到影像提高诊断准确度并减少阴性阑尾切除；未取得针对腹部超声的推荐条目、表图编号或分值。",
-          "teaching_setting": "项目把腹部超声设为 2 分，是教学量表设定；不能由该候选文献反推分值。"
+          "support": "WSES 指南补充材料 eAppendix 3 推荐 3.1 建议，成人疑似阑尾炎在 CT 不易取得或优先减少辐射时，可联合 AIR 或 AAS 风险评分和超声。低剂量 CT 可用时优先考虑。",
+          "teaching_setting": "病例未记录 AIR/AAS 评分、CT 可及性或优先减少辐射的理由。成人超声的适用条件待核，2 分为项目教学设定。"
         }
       }
     },
     "CAP-001": {
       "2": {
         "f_dyspnea": {
-          "support": "ATS CAP 指南题名和摘要覆盖成人 CAP 诊断与治疗问题，但未取得针对“询问气短和呼吸困难”的逐条原文、表图或推荐编号。",
-          "teaching_setting": "项目把 f_dyspnea 设为 1 分，并保留 CAP 4 项评分差异和 2 项教学歧义；这些是项目教学设定，需教学负责人确认。"
+          "support": "ATS 指南的正式推荐覆盖肺部超声、病毒检测阳性时的经验性抗菌治疗、疗程和糖皮质激素。四个问题均未对本评分项要求的气短病史询问作出直接推荐。",
+          "teaching_setting": "项目把 f_dyspnea 设为 1 分，并保留 CAP 4 项评分差异（runs 35/36/39/40）和 2 项教学歧义（runs 37/41）；这些均为项目教学设定，待教学负责人裁定。"
+        }
+      }
+    },
+    "STROKE-001": {
+      "2": {
+        "ex_ct_head": {
+          "teaching_setting": "本病例把开立 CT 平扫设为 2 分。MRI 也是指南列出的选项，替代路径的教学计分待审。"
+        }
+      }
+    },
+    "DKA-001": {
+      "2": {
+        "ex_ketone": {
+          "teaching_setting": "项目把 ex_ketone 设为 2 分，是教学量表设定；原文支持检测本身及其诊断用途，不能由该条反推分值。病例回报“阳性（强）”为教学简化，与原文 β-羟基丁酸 3.0–6.0/>6.0 mmol/L 分级未建立数值对应。"
         }
       }
     }
