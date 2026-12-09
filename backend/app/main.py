@@ -18,6 +18,11 @@ from .adapters import (
     diagnosis_leak_terms,
     render_selected_answer,
 )
+from .assessment_conditions import (
+    conditions_for_new_session,
+    model_descriptor_from_settings,
+    project_conditions,
+)
 from . import exam_catalog
 from .case_store import CaseStore
 from .department_catalog import map_legacy_specialty
@@ -136,6 +141,47 @@ def current_teacher(x_owner_id: str | None = Header(default=None), authorization
     raise HTTPException(status_code=403, detail="需要教师角色；自填教师身份仅在本地演示模式可用")
 
 
+def _hint_policy_of_task(task: dict | None) -> str:
+    """Server-side hint policy for a training: formal exam ⇒ denied, always.
+
+    The check lives here (not only in the UI) so a direct API call cannot bypass it; the
+    frozen per-session record keeps the policy the training actually opened with.
+    """
+    mode = (task or {}).get("assessment_mode") or "practice"
+    if mode == "exam":
+        return "denied"
+    return (task or {}).get("hint_policy") or "allowed"
+
+
+def _freeze_assessment_conditions(state: SessionState, case: CaseDefinition | None,
+                                  task: dict | None) -> dict:
+    """Record the exam conditions once at first start; resumed trainings reuse the same row.
+
+    Idempotent by session: an existing row is returned untouched, so a retry after a lost
+    response cannot rewrite the recorded case/rubric/model.
+    """
+    existing = RUNTIME.assessment_conditions.get(state.session_id)
+    if existing is not None:
+        return existing
+    if case is None:
+        raise HTTPException(status_code=409, detail="训练引用的病例版本不可用，无法补记考核条件")
+    conditions = conditions_for_new_session(
+        state, case, task,
+        hint_policy=_hint_policy_of_task(task),
+        model_descriptor=model_descriptor_from_settings(RUNTIME.settings),
+    )
+    try:
+        RUNTIME.assessment_conditions.save(state.session_id, state.owner_id, conditions)
+    except ValueError:
+        raise HTTPException(status_code=409, detail="该训练已按不同考核条件开训，请联系教师") from None
+    return conditions
+
+
+def _find_frozen_session(assignment_id: str, owner_id: str) -> tuple[str, dict] | None:
+    """A start whose conditions committed but whose task link did not, for relinking."""
+    return RUNTIME.assessment_conditions.find_session(assignment_id, owner_id)
+
+
 app.include_router(build_auth_router(lambda: ACCOUNTS))
 app.include_router(build_teacher_router(lambda: CASE_STORE, current_teacher, lambda: RUNTIME.knowledge,
                                         lambda: RUNTIME.case_training, lambda: ACCOUNTS))
@@ -157,7 +203,29 @@ app.include_router(build_export_router(lambda: REPOSITORY, lambda: CASE_STORE, l
 app.include_router(build_roster_router(lambda: roster_for(ACCOUNTS), lambda: ACCOUNTS, lambda: REPOSITORY, lambda: CASE_STORE,
                                        current_teacher, current_owner, _development,
                                        lambda case_id, version: RUNTIME.case_training.is_stopped(case_id, version),
-                                       lambda case: _department_enabled(case, _department_config())))
+                                       lambda case: _department_enabled(case, _department_config()),
+                                       _freeze_assessment_conditions,
+                                       _find_frozen_session))
+
+
+def _assignment_of_session(state: SessionState) -> dict | None:
+    """The assignment a training belongs to, via the existing link table (read-only).
+
+    Demo or legacy setups may not have created roster tables; that is not an error and must
+    not block session_detail. Only an existing link is evidence of an exam task.
+    """
+    try:
+        with ACCOUNTS.connect() as db:
+            row = db.execute(
+                "SELECT a.* FROM assignments a JOIN assignment_sessions s ON s.assignment_id=a.id "
+                "WHERE s.session_id=? AND s.account_id=?",
+                (state.session_id, state.owner_id),
+            ).fetchone()
+    except sqlite3.OperationalError as exc:
+        if str(exc) in {"no such table: assignments", "no such table: assignment_sessions"}:
+            return None
+        raise
+    return dict(row) if row else None
 
 
 def get_state(session_id: str, owner_id: str) -> SessionState:
@@ -485,12 +553,48 @@ def list_sessions(owner_id: str = Depends(current_owner)) -> list[dict]:
     return result
 
 
+def _session_hint_policy(state: SessionState) -> str:
+    """The hint policy this training opened with, from the frozen record.
+
+    A training without a frozen record (library or legacy sessions) reads as allowed: practice
+    is the repository's default mode, and inventing an exam policy for old data would be the
+    reverse fabrication. If the record is missing but the training is linked to a formal-exam
+    task, the task still governs: an interrupted conditions write must never open hints.
+    """
+    conditions = RUNTIME.assessment_conditions.get(state.session_id)
+    if conditions is not None and (conditions.get("hint_policy") or "allowed") == "denied":
+        return "denied"
+    # The task governs otherwise: a formal exam is denied even if a partial/legacy conditions
+    # row says allowed, and a practice task keeps its own allowed/denied choice.
+    return _hint_policy_of_task(_assignment_of_session(state))
+
+
+def _coverage_for_session(state: SessionState, hint_policy: str | None = None) -> dict[str, Any]:
+    """History-structure coverage with hints stripped when the training denies hints.
+
+    Withhold the checklist during the exam and expose it in the sealed review.
+    """
+    coverage = history_coverage(state.events)
+    if state.sealed or (hint_policy or _session_hint_policy(state)) != "denied":
+        return coverage
+    coverage = dict(coverage)
+    coverage["domains"] = []
+    coverage["hpi_elements"] = []
+    coverage["hint_denied"] = True
+    coverage["notice"] = "正式考核口径：问诊结构提示已按开训条件在服务端关闭。"
+    return coverage
+
+
 @app.get("/api/sessions/{session_id}")
 def session_detail(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
     state = get_state(session_id, owner_id)
     case = CASE_STORE.get(state.case_id, state.case_version)
+    policy = _session_hint_policy(state)
     return {"state": safe_state(state), "case": safe_case(case), "options": safe_options(case),
-            "history_coverage": history_coverage(state.events)}
+            "history_coverage": _coverage_for_session(state, policy),
+            "assessment": project_conditions(RUNTIME.assessment_conditions.get(state.session_id),
+                                             audience="student", sealed=state.sealed,
+                                             hint_denied=policy == "denied")}
 
 
 @app.get("/api/sessions/{session_id}/practice-targets")

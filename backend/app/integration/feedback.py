@@ -467,12 +467,19 @@ class FeedbackService:
                 entry: dict[str, Any] = {"得分": item.score, "满分": item.max_score}
                 if item.score < item.max_score:
                     entry["缺口"] = teaching_gap(item, rubric.get(item.item_id), case)
+                    # Directional follow-up from the sealed score (e.g. "起病时间已取得，
+                    # 仍需追问起病诱因"). The model must follow this split instead of
+                    # re-advising the already-obtained dimension.
+                    if item.improvement and "已取得，仍需" in item.improvement:
+                        entry["已取得与待追问"] = item.improvement
                 entries.append(entry)
             stage_summary[stage] = entries
         return (
             "训练已封存。以下各环节依次列出分项得分与满分；未满分项附注一条封存评分能够证明的教学动作缺口，"
             "格式为「教学动作：状态」。缺口只说明记录缺失、部分完成或待教师判断，"
-            "不得把「未找到记录」理解为患者没有该症状。仅作为反馈数据。"
+            "不得把「未找到记录」理解为患者没有该症状。"
+            "未满分项若附「已取得与待追问」，说明该分项已部分完成：改进建议必须沿用该拆分，"
+            "只建议待追问的维度，不得再建议已经取得的维度，也不得写出患者未披露的答案。"
             "另附与治疗环节直接相关的封存记录（含模拟时间）：「治疗依据」逐项给出处置的执行状态"
             "（已执行的时间或未见执行记录）及该处置直接相关的已回报检查；"
             "仅引用列出的记录，不要推断未列出项的状态或相关性；执行状态以列表为准，"

@@ -21,6 +21,39 @@ def _atom_gap_detail(case, rubric_item_id: str, covered: set[str], required: set
     return f"（已取得：{'、'.join(obtained)}；仍缺：{gap}）"
 
 
+# Directional follow-up wording for partially-covered ask items, keyed by
+# (case_id, case_version, item_id). Version-scoped so a historical case version keeps its own
+# wording; key = the STILL-MISSING atom. The wording names what was obtained and which
+# dimension to ask next — never the patient's unelicited answer, which stays in the case file.
+_ATOM_FOLLOW_UPS: dict[tuple[str, int, str], dict[str, str]] = {
+    ("APPY-001", 2, "f_onset"): {
+        # a1 = 起病时间（"大约24小时前开始的"）, a3 = 诱因（"没有明显诱因"）
+        "f_onset#a1": "起病诱因已取得，仍需追问起病时间（如什么时候开始、持续多久）",
+        "f_onset#a3": "起病时间已取得，仍需追问起病诱因（如受伤、受凉或饮食等诱因方向）",
+    },
+}
+
+
+def _atom_follow_up(case, rubric_item_id: str, covered: set[str], required: set[str]) -> str | None:
+    """A directional follow-up suggestion for one partially covered ask item.
+
+    Returns wording like「起病时间已取得，仍需追问起病诱因」 — it says what was obtained
+    and which dimension to ask next, never the patient's still-hidden answer. Cases without
+    an explicit mapping fall back to the atom-gap detail in the reason (no invented wording).
+    """
+    mapping = _ATOM_FOLLOW_UPS.get((case.case_id, case.version, rubric_item_id))
+    if not mapping:
+        return None
+    missing = required - covered
+    obtained = required & covered
+    if not missing or not obtained:
+        return None
+    for atom_id, wording in mapping.items():
+        if atom_id in missing:
+            return wording
+    return None
+
+
 def _normalize(text: str) -> str:
     return "".join(text.casefold().split())
 
@@ -324,6 +357,11 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                 if not hit and covered:
                     detail = _atom_gap_detail(case, rubric.item_id, covered, required)
                     reason = f"已取得 {len(covered)}/{len(required)} 项量表要求的问答，尚未问齐{detail}"
+                    # Partial coverage gets a directional follow-up: what was obtained and
+                    # which dimension to ask next — never the patient's unelicited answer.
+                    follow_up = _atom_follow_up(case, rubric.item_id, covered, required)
+                    if follow_up:
+                        improvement = follow_up
             else:
                 evidence = [
                     event.event_id

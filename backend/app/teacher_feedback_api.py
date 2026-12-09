@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Any, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -12,7 +13,7 @@ from .integration.ocr import OcrError, validate_image_data_url
 from .integration.rerank import RerankError
 from .integration.runtime import IntegrationRuntime
 from .integration.tools import _event_digest, validate_feedback_items, validate_feedback_record
-from .models import CaseDefinition, SessionState
+from .models import ActionKind, CaseDefinition, SessionState
 from .storage import ConcurrentUpdateError, SessionRepository
 from .teacher_scope import require_teacher_student
 
@@ -59,6 +60,73 @@ class ChecklistOcrRequest(BaseModel):
     # Rough wire limit: a 2 MiB decoded image is ~2.7 MiB of base64 text. The strict decoded-size
     # and format checks live in validate_image_data_url; this only keeps oversized payloads out.
     image_data_url: str = Field(min_length=1, max_length=2_800_000)
+
+
+_REASK_CUES = ("再问", "再次询问", "重新询问", "重新问", "补充询问", "补充问",
+               "继续询问", "继续追问", "追问")
+_NO_REASK = ("不需要再问", "无需再问", "不必再问", "不用再问")
+_CLAUSE_SPLIT = re.compile(r"[，。；;,.!?！？\n]+")
+_OBTAINED = re.compile(r"([^，。；;\s]{2,12})已(?:问得|取得)")
+
+
+def _feedback_conflicts(items: list[dict[str, Any]], state: SessionState) -> list[dict[str, Any]]:
+    """Feedback advice that contradicts the sealed answers, with the event that proves it.
+
+    Scope is deliberately narrow and auditable: for an ask item whose sealed score already
+    obtained part of the required information (the score's own directional follow-up names
+    it as「X已取得」), a feedback clause that tells the student to ask for X again is a
+    contradiction. The supporting ask events are returned so the teacher can locate the
+    saved question and answer before editing. Free text is only keyword-checked; this is a
+    review aid, not a semantic grader.
+    """
+    snapshot = state.score_snapshot
+    if snapshot is None:
+        return []
+    seal_seq = state.seal_seq if state.seal_seq is not None else len(state.events)
+    events = state.events[:seal_seq]
+    conflicts: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for item in items:
+        stage = item.get("stage")
+        text = "\n".join([item.get("comment") or "", item.get("improvement") or ""])
+        clauses = [clause for clause in _CLAUSE_SPLIT.split(text) if clause.strip()]
+        for score in snapshot.items:
+            if score.stage != stage or not score.improvement:
+                continue
+            match = _OBTAINED.search(score.improvement)
+            if match is None:
+                continue
+            obtained = match.group(1)
+            for clause in clauses:
+                if obtained not in clause:
+                    continue
+                if any(negative in clause for negative in _NO_REASK):
+                    continue
+                if not any(cue in clause for cue in _REASK_CUES):
+                    continue
+                key = (str(stage), score.item_id)
+                if key in seen:
+                    break
+                evidence = [
+                    {"event_id": event.event_id, "seq": event.seq,
+                     "question": str(event.payload.get("question", "")),
+                     "answer": str(event.result.get("answer", ""))}
+                    for event in events
+                    if event.event_id in score.evidence_event_ids
+                    and event.action == ActionKind.ASK
+                ]
+                seen.add(key)
+                locations = "、".join(f"#{entry['seq']}" for entry in evidence) or "封存评分分项"
+                conflicts.append({
+                    "stage": stage,
+                    "rubric_item_id": score.item_id,
+                    "obtained": obtained,
+                    "feedback_text": clause.strip(),
+                    "message": f"反馈建议再次询问「{obtained}」，但封存评分与事件 {locations} 已记录该信息。",
+                    "evidence": evidence,
+                })
+                break
+    return conflicts
 
 
 def _entry_summary(entry) -> dict[str, Any]:
@@ -112,6 +180,10 @@ def build_router(
             "validation_error": checked if isinstance(checked, str) else None,
             "original_validation_error": original_check if isinstance(original_check, str) else None,
             "editable_items": effective["items"] if effective else [],
+            # Contradictions are shown against the text the teacher is about to publish and,
+            # separately, against the untouched model draft so the original stays traceable.
+            "evidence_conflicts": _feedback_conflicts(effective["items"], state) if effective else [],
+            "original_evidence_conflicts": _feedback_conflicts(original["items"], state) if original else [],
             "basis_provenance": ("snapshot" if effective.get("basis_snapshot") is not None else "legacy_unversioned") if effective else None,
             "teaching_basis": [{"basis_id": e.basis_id, "title": e.title, "stages": e.stages,
                                 "applies_to_cases": list(e.applies_to_cases), "kind": e.kind,

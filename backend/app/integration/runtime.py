@@ -5,6 +5,7 @@ from functools import cached_property
 import httpx
 
 from ..adapters import PatientAdapter, SimulatorPatientAdapter
+from ..assessment_conditions import AssessmentConditionsStore
 from .appeals import AppealStore
 from .case_training import CaseTrainingStore
 from .config import IntegrationSettings
@@ -58,6 +59,12 @@ class IntegrationRuntime:
         # Student score appeals live beside score reviews in the same integration
         # database: one store, one backup/restore surface, append-only on both sides.
         return AppealStore(self.settings.integration_db_path)
+
+    @cached_property
+    def assessment_conditions(self) -> AssessmentConditionsStore:
+        # Frozen exam conditions (one row per training, never rewritten) share the same
+        # integration database so one backup/restore covers them too.
+        return AssessmentConditionsStore(self.settings.integration_db_path)
 
     @cached_property
     def basis_search(self) -> BasisSemanticSearch:

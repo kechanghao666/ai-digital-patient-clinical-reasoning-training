@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { enc, get, getOptional, mutate, type Identity } from "../api";
 import { navigate } from "../App";
-import type { Appeal, CaseSummary, ScoreSnapshot, SessionDetail, SessionSummary, TrainingEvent } from "../types";
+import type { Appeal, CaseSummary, Coverage, ScoreSnapshot, SessionDetail, SessionSummary, TrainingEvent } from "../types";
 import { STAGES } from "../types";
 import { Bar, fmt, Loading, Msg, Panel, Pick, toneFor, useAction, useLoad } from "../ui";
 
@@ -175,6 +175,10 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
           <div className="stack small">
             <div>{coverage.domains.map((d) => <span key={d.domain} style={{ marginRight: 12, color: d.asked ? "var(--ok)" : "var(--ink-3)" }}>{d.asked ? "✓" : "○"} {d.label}</span>)}</div>
             <div className="muted">现病史：{coverage.hpi_elements.map((e) => `${e.asked ? "✓" : "○"}${e.label}`).join("  ")}</div>
+            {(coverage as Coverage & { hint_denied?: boolean; notice?: string }).hint_denied && (
+              <div className="faint">正式考核口径：本训练开训时已关闭问诊结构提示（服务端执行）。</div>
+            )}
+            {!coverage.domains.some(d => !d.asked) && <div className="faint">各问诊结构域均已覆盖。</div>}
             {coverage.domains.filter((d) => !d.asked).map((d) => <div key={d.domain}><b style={{ fontWeight: 600 }}>{d.label}</b>：<span className="muted">{d.hint}</span></div>)}
           </div>
         </Panel>
@@ -189,6 +193,26 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
             <div className="mono small">账号：{identity.user.username}<br />账号编号：{identity.user.id}<br />训练编号：{sid}</div></details>
         </Panel>
       </div>
+      {data.assessment && data.assessment.recorded && (
+        <Panel title="本次考核条件（开训时冻结）" actions={<span className="faint">{data.assessment.hint_policy_label}</span>}>
+          <div className="stack small">
+            <div>病例：<b>{data.assessment.case.public_id} v{data.assessment.case.version}</b>（{data.assessment.case.title}）
+              {data.assessment.assignment.id && <span className="faint">　任务：{data.assessment.assignment.title}</span>}</div>
+            <div className="faint">量表指纹 {data.assessment.rubric_fingerprint}</div>
+            <div className="faint">
+              模型（开训选定）：{data.assessment.model.mode}
+              {data.assessment.model.patient_agent_name ? ` · ${data.assessment.model.patient_agent_name}` : ""}
+              {data.assessment.model.feedback_agent_name ? ` · ${data.assessment.model.feedback_agent_name}` : ""}
+            </div>
+          </div>
+        </Panel>
+      )}
+      {data.assessment && !data.assessment.recorded && (
+        <Panel title="考核条件" actions={<span className="status warn">当时未记录</span>}>
+          <p className="small muted">本训练开早于考核条件记录：任务、量表指纹与当时模型均显示「当时未记录」；
+            不会用今天的默认配置补写历史。原分与封存事件保持原样。</p>
+        </Panel>
+      )}
       {(() => {
         // 优先练习目标改由后端按能力依据给出配对或缺口；旧的纯亚专科匹配已废弃。
         if (!practice) return <Loading error={targetError} onRetry={reloadTargets} />;

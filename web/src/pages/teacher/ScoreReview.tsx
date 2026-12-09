@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, enc, get, mutate } from "../../api";
 import { navigate } from "../../App";
-import type { Appeal, ScoreSnapshot } from "../../types";
+import type { Appeal, AssessmentConditions, EffectiveConfig, ScoreSnapshot } from "../../types";
 import { Pick, JsonView, Msg, Panel, fmt, useAction } from "../../ui";
 
 export interface Digest { event_id: string; seq: number; action: string; sim_time: number; question?: string; answer?: string; exam?: string; [k: string]: unknown; }
@@ -15,6 +15,7 @@ interface Record_ {
   session_id: string; owner_id: string; case: { title: string; public_id: string; version: number };
   original_score: ScoreSnapshot; reviews: { revision: number; snapshot: ScoreSnapshot; reason: string; teacher_id: string; created_at: string }[];
   current_revision: number; appeals: Appeal[];
+  assessment_conditions?: AssessmentConditions; effective_config?: EffectiveConfig;
   events: Digest[]; rubric: { item_id: string; description: string; stage: string }[];
   submissions: Record<string, unknown>; case_notes: string; basis_coverage: { missing_clinical_stages: string[] };
   treatment_evidence: Record<string, TreatmentEvidence>; model_comments: Record<string, string>;
@@ -156,6 +157,61 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
                 </tr>))}
             </tbody></table></div>
             <p className="faint" style={{ margin: "8px 0 0" }}>保存独立评分裁定后，待处理异议自动标记为已处理，学生可在复盘页看到结论；原封存评分保持不变。</p>
+          </Panel>
+        )}
+        {record.assessment_conditions && (
+          <Panel title="考核条件（开训时冻结）"
+            actions={<span className={`tag ${record.assessment_conditions.hint_policy === "denied" ? "warn" : ""}`}>
+              {record.assessment_conditions.hint_policy_label}
+            </span>}>
+            <div className="stack small">
+              {record.assessment_conditions.recorded ? (
+                <>
+                  <div>病例 <b>{record.assessment_conditions.case.public_id} v{record.assessment_conditions.case.version}</b>
+                    （{record.assessment_conditions.case.title}）
+                    {record.assessment_conditions.assignment.id && <span className="faint">　任务「{record.assessment_conditions.assignment.title}」</span>}
+                  </div>
+                  <div className="faint mono">量表指纹 {record.assessment_conditions.rubric_fingerprint}</div>
+                </>
+              ) : (
+                <p className="small muted">本训练早于考核条件记录：任务、量表指纹、提示策略与当时模型均显示「当时未记录」。
+                  读取不会用今天的默认配置补写，也不会触发重评。</p>
+              )}
+              {record.effective_config && (
+                <div className="stack" style={{ gap: 4, marginTop: 6 }}>
+                  <div><b style={{ fontWeight: 600 }}>开训选定设置</b>
+                    <span className="faint">（服务器当时记录；角色名不是模型型号，选定配置不等于供应商回执）</span></div>
+                  <div className="faint">
+                    {record.effective_config.selected.recorded
+                      ? `模式 ${record.effective_config.selected.mode}　病人角色 ${record.effective_config.selected.patient_agent_name}`
+                        + `　反馈角色 ${record.effective_config.selected.feedback_agent_name}`
+                        + `　协议 ${record.effective_config.selected.patient_protocol}/${record.effective_config.selected.feedback_protocol}`
+                      : "开训时未记录所选模式与角色。"}
+                  </div>
+                  <div className="faint">{record.effective_config.selected.note}</div>
+                  <div><b style={{ fontWeight: 600 }}>问诊实际生效</b>
+                    <span className="faint">（{record.effective_config.patient.request_count} 次请求，逐条来自封存事件）</span></div>
+                  {record.effective_config.patient.requests.map((r) => (
+                    <div key={r.event_id} className="faint">
+                      #{r.seq} 来源 {r.source}
+                      {r.real_platform == null ? "（平台回执未记录）" : r.real_platform ? "（真实平台）" : "（本地）"}
+                      {r.tool_calls.length ? `　工具 ${r.tool_calls.join("、")}` : ""}
+                    </div>
+                  ))}
+                  {!record.effective_config.patient.requests.length && <div className="faint">无问诊请求记录。</div>}
+                  <div className="faint">{record.effective_config.patient.notice}</div>
+                  <div><b style={{ fontWeight: 600 }}>反馈实际生效</b></div>
+                  <div className="faint">
+                    {record.effective_config.feedback.generated
+                      ? `来源 ${record.effective_config.feedback.source}；平台回执 ${record.effective_config.feedback.real_platform == null ? "未记录" : record.effective_config.feedback.real_platform ? "真实平台" : "本地"}`
+                        + (record.effective_config.feedback.tool_calls.length
+                          ? `　工具 ${record.effective_config.feedback.tool_calls.join("、")}` : "")
+                      : "本训练尚未生成反馈。"}
+                    {"　"}{record.effective_config.feedback.notice}
+                  </div>
+                </div>
+              )}
+            </div>
           </Panel>
         )}
         <Msg tone="warn">裁定另存为独立版本，原规则评分保留。分项说明对学生可见，请勿写出参考诊断。</Msg>

@@ -8,12 +8,19 @@ import { digestLabel, Lookup, type Digest } from "./ScoreReview";
 
 interface Basis { basis_id: string; title: string; stages: string[]; applies_to_cases: string[]; kind: string; text: string; sources: string[]; revision: number; content_hash: string; }
 interface FbItem { stage: string; comment: string; improvement: string; evidence_event_ids: string[]; basis_ids: string[]; }
+interface EvidenceConflict {
+  stage: string; rubric_item_id: string; obtained: string; feedback_text: string; message: string;
+  evidence: { event_id: string; seq: number; question: string; answer: string }[];
+}
 interface FbRecord {
   session_id: string; owner_id: string; case: { title: string; public_id: string; version: number };
   score_snapshot: ScoreSnapshot; events: Digest[]; submissions: Record<string, unknown>; case_notes: string;
   original: unknown; reviews: unknown[]; current_revision: number; validation_error: string | null; original_validation_error: string | null;
   editable_items: Partial<FbItem>[]; basis_provenance: string | null; teaching_basis: Basis[]; notice: string;
   basis_coverage: BasisCoverage;
+  // 与封存评分/事件矛盾的反馈建议：当前待发布版本与原始模型草稿分别返回。
+  evidence_conflicts?: EvidenceConflict[];
+  original_evidence_conflicts?: EvidenceConflict[];
 }
 
 // Per-stage clinical coverage and the general (non-clinical) guidance ids, as returned by the API.
@@ -59,6 +66,8 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
   const [ocrDraft, setOcrDraft] = useState<string | null>(null);
   const [ocrMsg, setOcrMsg] = useState<string | null>(null);
   const [ocrBusy, setOcrBusy] = useState(false);
+  // 点击矛盾提示后定位到对应封存事件，便于教师在修订前核对问句与答复。
+  const [focusEvent, setFocusEvent] = useState<string | null>(null);
   const [basisStage, setBasisStage] = useState<string>(BASIS_ALL);
   const { busy, run } = useAction();
   // Monotonic id for basis searches. Switching case or stage (or starting a newer search) bumps it,
@@ -97,7 +106,7 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
     setRecord(null);
     setBasisResults(null); setBasisMsg(null); setBasisNotice(null); setBasisQuery(""); setBasisStage(BASIS_ALL);
     setRerankResults(null); setRerankMsg(null); setRerankNotice(null); setReranking(false);
-    setOcrDraft(null); setOcrMsg(null); setOcrBusy(false);
+    setOcrDraft(null); setOcrMsg(null); setOcrBusy(false); setFocusEvent(null);
     searchSeq.current += 1; rerankSeq.current += 1; ocrSeq.current += 1; setSearching(false);
     try {
       const r = await get<FbRecord>(`/api/teacher/feedback/${enc(session)}?owner_id=${enc(owner)}`);
@@ -294,6 +303,43 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
       {saved && <Msg tone={saved.stale ? "warn" : "ok"}>{saved.text}</Msg>}
       {record && <>
         <Msg tone="warn">只修订评语与引用，不改变评分。保存后学生看到最新复核版本。</Msg>
+        {record.evidence_conflicts && record.evidence_conflicts.length > 0 && (
+          <Panel title="待发布反馈与封存证据矛盾"
+            actions={<span className="status warn">{record.evidence_conflicts.length} 项</span>}>
+            <div className="stack small">
+              <p className="muted" style={{ margin: 0 }}>
+                下列建议与已保存的问诊答复不一致。请先定位对应事件核对，再修订改进建议；修订并保存后学生才会读到。
+              </p>
+              {record.evidence_conflicts.map((conflict) => (
+                <div key={`${conflict.stage}-${conflict.rubric_item_id}`}>
+                  <b style={{ fontWeight: 600 }}>{conflict.stage}</b>：{conflict.message}
+                  {conflict.evidence.map((event) => (
+                    <button key={event.event_id} className="btn" style={{ marginLeft: 8 }}
+                      onClick={() => {
+                        setFocusEvent(event.event_id);
+                        document.getElementById(`sealed-event-${event.event_id}`)
+                          ?.scrollIntoView({ block: "center" });
+                      }}>
+                      定位事件 #{event.seq}
+                    </button>
+                  ))}
+                  <div className="faint">当前建议：{conflict.feedback_text}</div>
+                  {conflict.evidence.map((event) => (
+                    <div key={`${event.event_id}-detail`} className="faint">
+                      #{event.seq} 问：{event.question || "（未记录问句）"}　答：{event.answer || "（未记录答复）"}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </Panel>
+        )}
+        {record.original_evidence_conflicts && record.original_evidence_conflicts.length > 0 && (
+          <Msg tone="warn">
+            原始模型草稿也含 {record.original_evidence_conflicts.length} 项同类矛盾，已按只读原件保留；
+            保存复核修订后，学生读到的将是最新复核版本。
+          </Msg>
+        )}
         {record.validation_error && <Msg tone="bad">当前反馈未通过学生展示校验：{record.validation_error}</Msg>}
         {record.basis_coverage?.missing_clinical_stages?.length ? <Msg tone="warn">缺少专科临床依据：{record.basis_coverage.missing_clinical_stages.join("、")}。通用反馈规范不能替代。</Msg> : null}
         <div className="work">
@@ -325,7 +371,13 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
             </Panel>
             <Panel title={`封存前事件（${record.events.length}）`}>
               <div className="stack" style={{ gap: 6, maxHeight: 360, overflowY: "auto" }}>
-                {record.events.map((e) => <div key={e.event_id} className="small"><b className="num" style={{ fontWeight: 500 }}>{digestLabel(e)}</b>{e.answer && <div className="muted">答：{e.answer}</div>}</div>)}
+                {record.events.map((e) => (
+                  <div key={e.event_id} id={`sealed-event-${e.event_id}`} className="small"
+                    style={focusEvent === e.event_id ? { outline: "2px solid var(--warn)", outlineOffset: 3 } : undefined}>
+                    <b className="num" style={{ fontWeight: 500 }}>{digestLabel(e)}</b>
+                    {e.answer && <div className="muted">答：{e.answer}</div>}
+                  </div>
+                ))}
               </div>
             </Panel>
             <Panel title="教学依据语义检索（未医学审核）">

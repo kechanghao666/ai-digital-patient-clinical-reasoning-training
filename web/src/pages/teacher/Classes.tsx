@@ -173,7 +173,7 @@ function ClassDetail({ classId }: { classId: string }) {
   const [tab, setTab] = useState<"tasks" | "students">("tasks");
   const [roster, setRoster] = useState("");
   const [issued, setIssued] = useState<Issued[] | null>(null);
-  const [task, setTask] = useState({ case_public_id: "", due_date: "", note: "", group_id: "" });
+  const [task, setTask] = useState({ case_public_id: "", due_date: "", note: "", group_id: "", assessment_mode: "practice" });
   const [newGroup, setNewGroup] = useState("");
   const [batch, setBatch] = useState<{ templateId: string; targets: string[]; due: string }>({ templateId: "", targets: [], due: "" });
   const [copy, setCopy] = useState<{ targets: string[]; due: string }>({ targets: [], due: "" });
@@ -198,15 +198,16 @@ function ClassDetail({ classId }: { classId: string }) {
     e.preventDefault();
     run("assign", async () => {
       await request("POST", `/api/teacher/classes/${enc(classId)}/assignments`,
-        { case_public_id: task.case_public_id, due_date: task.due_date || null, note: task.note, group_id: task.group_id || null });
-      setTask({ case_public_id: "", due_date: "", note: "", group_id: "" }); await reload();
+        { case_public_id: task.case_public_id, due_date: task.due_date || null, note: task.note,
+          group_id: task.group_id || null, assessment_mode: task.assessment_mode });
+      setTask({ case_public_id: "", due_date: "", note: "", group_id: "", assessment_mode: "practice" }); await reload();
     }, "任务已布置");
   };
   const saveTemplate = () => {
     const name = window.prompt("模板名称", task.case_public_id ? `${task.case_public_id} 标准任务` : "");
     if (!name || !task.case_public_id) return;
     run("saveTemplate", async () => {
-      await request("POST", "/api/teacher/task-templates", { name, case_public_id: task.case_public_id, note: task.note });
+      await request("POST", "/api/teacher/task-templates", { name, case_public_id: task.case_public_id, note: task.note, assessment_mode: task.assessment_mode });
       reloadTemplates();
     }, "模板已保存，可在任务模板中布置到多个班级");
   };
@@ -305,6 +306,11 @@ function ClassDetail({ classId }: { classId: string }) {
               <select className="select" value={task.group_id} onChange={(e) => setTask({ ...task, group_id: e.target.value })} aria-label="任务分组">
                 <option value="">全班</option>{data.groups.map((g) => <option key={g.id} value={g.id}>{g.name}（{g.member_ids.length}人）</option>)}
               </select></label>}
+            <label className="field"><span>模式</span>
+              <select className="select" value={task.assessment_mode} onChange={(e) => setTask({ ...task, assessment_mode: e.target.value })} aria-label="考核模式">
+                <option value="practice">练习（允许提示）</option>
+                <option value="exam">正式考核（服务端禁止提示）</option>
+              </select></label>
             <label className="field"><span>截止日期</span><input className="input" type="date" value={task.due_date} onChange={(e) => setTask({ ...task, due_date: e.target.value })} /></label>
             <label className="field grow"><span>要求（选填）</span><input className="input" maxLength={500} value={task.note} onChange={(e) => setTask({ ...task, note: e.target.value })} placeholder="如：重点完成鉴别诊断" /></label>
             <button className="btn" type="button" disabled={!task.case_public_id || busy !== null} onClick={saveTemplate}>保存为模板</button>
@@ -313,6 +319,8 @@ function ClassDetail({ classId }: { classId: string }) {
           <p className="faint">
             布置按公开病例 ID 选择；开训时使用该病例当前最新可训版本（上方显示 v 版本）。
             这里只列出已启用且有可训版本的病例，空科室不会出现在下拉中。
+            正式考核在首次开训时冻结条件（任务、病例版本、量表指纹、提示策略与当时模型），
+            续训沿用；练习任务保持原有行为。
           </p>
         </Panel>
         <Panel title="任务模板（可布置到多个班级）" flush>

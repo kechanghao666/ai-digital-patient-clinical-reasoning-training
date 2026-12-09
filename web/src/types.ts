@@ -13,6 +13,41 @@ export interface SessionSummary {
   // Feedback publication state for the student: none | pending_teacher_review | teacher_reviewed | local_rules.
   feedback_status?: string;
 }
+
+// 考核条件（开训时冻结）：缺记录时各字段为「当时未记录」，由后端投影保证。
+export interface AssessmentConditions {
+  recorded: boolean; recorded_at?: number | null;
+  assignment: { id: string | null; title: string };
+  case: { public_id: string | null; title: string; version: number | null };
+  rubric_fingerprint: string;
+  rubric_digest: { item_id: string; stage: string; description: string; weight: number }[];
+  // 正式考核进行中，服务端不返回逐项摘要。
+  rubric_digest_withheld?: boolean;
+  rubric_digest_notice?: string | null;
+  hint_policy: string | null;
+  hint_policy_label: string;
+  model: Record<string, string>;
+  model_effective_notice?: string | null;
+}
+
+// 教师复核页的“开训选定 vs 本次实际生效”配置摘要。
+// 选定值只是服务器记录的模式/角色名，不是供应商型号；实际值按事件与回执逐条列出。
+export interface EffectiveConfig {
+  selected: {
+    recorded: boolean;
+    mode: string; patient_agent_name: string; feedback_agent_name: string;
+    patient_protocol: string; feedback_protocol: string; note: string;
+  };
+  patient: {
+    request_count: number;
+    requests: { seq: number; event_id: string; source: string; real_platform: boolean | null; tool_calls: string[] }[];
+    sources: string[];
+    notice: string;
+  };
+  feedback: {
+    generated: boolean; source: string; real_platform: boolean | null; tool_calls: string[]; notice: string;
+  };
+}
 export interface Appeal {
   session_id: string; owner_id: string; appeal_id: number;
   item_ids: string[]; message: string; evidence_event_ids: string[]; created_at: number;
@@ -59,6 +94,8 @@ export interface Coverage {
   question_count: number; covered: number; total: number; notice: string;
   domains: { domain: string; label: string; asked: boolean; question_count: number; hint: string }[];
   hpi_elements: { label: string; asked: boolean }[];
+  // Formal exam: the server removed the per-domain hints; the structure itself stays visible.
+  hint_denied?: boolean;
 }
 export interface SessionDetail {
   state: TrainingState; case: CaseSummary; history_coverage: Coverage;
@@ -67,6 +104,8 @@ export interface SessionDetail {
     treatments: { treatment_id: string; name: string }[];
     differentials: { candidate_id: string; label: string }[];
   };
+  // Frozen assessment conditions projected by the server; absent on old responses.
+  assessment?: AssessmentConditions;
 }
 export interface CatalogExam { exam_id: string; name: string; category: string; cost: number; minutes: number; baseline?: boolean; }
 export interface ScoreItem {

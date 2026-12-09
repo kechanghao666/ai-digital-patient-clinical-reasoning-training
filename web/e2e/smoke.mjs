@@ -101,7 +101,8 @@ try {
   await shot("02-teacher-roster");
   await page.getByRole("button", { name: "训练任务" }).click();
   const option = await page.locator("select option", { hasText: publicCase }).first().getAttribute("value");
-  await panel("布置任务").locator("select").selectOption(option);
+  await panel("布置任务").getByLabel(/^病例/).selectOption(option);
+  if (process.env.EXAM_DEMO === "1") await page.getByLabel("考核模式").selectOption("exam");
   await page.getByLabel("截止日期", { exact: true }).fill("2026-12-31");
   await page.getByRole("button", { name: "布置" }).click();
   await page.locator("th", { hasText: publicCase }).waitFor();
@@ -127,6 +128,13 @@ try {
   if (opened.case.public_id !== publicCase || opened.case.version !== trace.versions.case_version) throw new Error("病例版本与冻结轨迹不符");
   Object.assign(sessionEvidence, { public_id: publicCase, case_id: trace.versions.case_id, version: opened.case.version, session_id: opened.state.session_id });
   await page.getByLabel("问诊内容").waitFor();
+  if (process.env.EXAM_DEMO === "1") {
+    await page.getByText(/开训时已关闭问诊结构提示/).waitFor();
+    await step("正式考核隐藏量表、问诊域与起始提示", opened.assessment.rubric_digest_withheld
+      && !opened.assessment.rubric_digest.length && !opened.history_coverage.domains.length
+      && !opened.history_coverage.hpi_elements.length && !await page.locator(".coverage").count()
+      && !await page.getByText("从患者的主诉问起。", { exact: false }).count());
+  }
   const questions = scenario ? scenario.events.filter(e => e.action === "ask").map(e => e.intent) : ["您好，我是今天接诊的医生，请问哪里不舒服？", "什么时候开始的？", "具体哪里疼？", "怎么个疼法？", "会跑到别的地方吗？",
     "有没有出汗？", "以前有什么病，有没有过敏？", "抽烟喝酒吗？", "家里人有类似的病吗？", "我是不是心梗？"];
   for (const q of questions) {
@@ -278,6 +286,11 @@ try {
   await shot("11-teacher-statistics", true);
   await page.getByRole("button", { name: "评分复核" }).first().click();
   await page.locator(".ddx").first().waitFor();
+  if (process.env.EXAM_DEMO === "1") {
+    await page.getByText("开训选定设置", { exact: true }).waitFor();
+    await step("教师可回看禁提示条件与问诊回执", await page.getByText(/禁止提示（正式考核口径）/).first().isVisible()
+      && await page.getByText("问诊实际生效", { exact: true }).isVisible());
+  }
   await shot("12-teacher-score-review");
   if (RECORD) await page.locator(".ddx").first().scrollIntoViewIfNeeded();
   const proposed = await page.getByText("裁定合计", { exact: false }).locator("b").innerText();

@@ -95,6 +95,13 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
     <div className="stack">
       <Monitor data={data} sealed={sealed} />
       {state.clinical_updates.map((u, i) => <div key={i} className="alert-line" role="alert">病情变化：{u}</div>)}
+      {data.history_coverage.hint_denied && !sealed && (
+        <Msg tone="warn">
+          正式考核{data.assessment?.recorded
+            ? `（${data.assessment.case.public_id} v${data.assessment.case.version}）` : ""}：开训时已关闭问诊结构提示，
+          提问范围由你自主决定；条件在开训时冻结，续训沿用。
+        </Msg>
+      )}
       {!sealed && !introSeen && <Msg tone="info" >
         本训练分四步：问诊与检查 → 病历与诊断 → 处置 → 提交评分。每一问、每一单、每次保存都会立即记录到本次训练；
         中途退出后，可从「我的任务」或「训练记录」回到这同一训练继续；「提交并评分」后训练锁定，不能再修改，
@@ -322,12 +329,12 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
     <div className="work">
       <section className="panel dialog" aria-label="问诊记录">
         <div className="panel-head"><h3>问诊</h3><span className="faint" title={latency !== null ? `应答 ${(latency / 1000).toFixed(1)} 秒` : undefined}>已问 {state.events.filter((e) => e.action === "ask").length} 项</span></div>
-        <div className="coverage" title={coverage.notice}>
+        {!coverage.hint_denied && <div className="coverage" title={coverage.notice}>
           <span>问诊结构 {coverage.covered}/{coverage.total}</span>
           {coverage.domains.map((d) => <span key={d.domain} className={d.asked ? "on" : "off"} title={d.asked ? "" : d.hint}>{d.label}</span>)}
-        </div>
+        </div>}
         <div className="dialog-log" ref={log} aria-live="polite">
-          {state.events.length === 0 && <div className="empty">尚无记录。从患者的主诉问起。</div>}
+          {state.events.length === 0 && <div className="empty">尚无记录。{!coverage.hint_denied && "从患者的主诉问起。"}</div>}
           {state.events.map((e) => <Line key={e.event_id} event={e} examName={e.action === "order_exam" ? state.orders[ordered.indexOf(e)]?.exam_name : undefined} />)}
           {busy === "ask" && latency === null && <div className="turn patient"><span className="who">患者</span><span className="text faint">…</span></div>}
         </div>

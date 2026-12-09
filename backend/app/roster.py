@@ -11,7 +11,7 @@ import secrets
 import time
 import uuid
 from datetime import date
-from typing import Callable
+from typing import Callable, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -87,6 +87,17 @@ class RosterStore:
                 # no foreign key: deleting a group must not be blocked by archived history, and a
                 # stale group id on an archived task only loses its display label.
                 db.execute("ALTER TABLE assignments ADD COLUMN group_id TEXT")
+            if "assessment_mode" not in columns:
+                # Assessment vs practice is optional; legacy rows default to practice (hints
+                # allowed). A formal-exam row must be written explicitly.
+                db.execute("ALTER TABLE assignments ADD COLUMN assessment_mode TEXT NOT NULL DEFAULT 'practice'")
+            if "hint_policy" not in columns:
+                # Hint policy is server-enforced; legacy rows keep NULL and behave as allowed
+                # for practice tasks (exam rows read as denied regardless of this column).
+                db.execute("ALTER TABLE assignments ADD COLUMN hint_policy TEXT")
+            template_columns = {row["name"] for row in db.execute("PRAGMA table_info(task_templates)")}
+            if "assessment_mode" not in template_columns:
+                db.execute("ALTER TABLE task_templates ADD COLUMN assessment_mode TEXT NOT NULL DEFAULT 'practice'")
             class_columns = {row["name"] for row in db.execute("PRAGMA table_info(classes)")}
             if "course_id" not in class_columns:
                 # Course association is optional; legacy classes stay whole as-is. No foreign key:
@@ -337,11 +348,13 @@ class RosterStore:
                 db.execute("DELETE FROM class_group_members WHERE group_id=? AND account_id=?", (group_id, account_id))
 
     # ------------------------------------------------------------ templates
-    def create_template(self, teacher_id: str, name: str, case_public_id: str, title: str, note: str) -> dict:
+    def create_template(self, teacher_id: str, name: str, case_public_id: str, title: str, note: str,
+                        assessment_mode: str = "practice") -> dict:
         template_id = "tpl-" + uuid.uuid4().hex[:12]
         with self.accounts.connect() as db:
-            db.execute("INSERT INTO task_templates VALUES (?,?,?,?,?,?,?,0)",
-                       (template_id, teacher_id, name.strip(), case_public_id, title.strip(), note.strip(), time.time()))
+            db.execute("""INSERT INTO task_templates
+                (id,teacher_id,name,case_public_id,title,note,created_at,assessment_mode) VALUES (?,?,?,?,?,?,?,?)""",
+                       (template_id, teacher_id, name.strip(), case_public_id, title.strip(), note.strip(), time.time(), assessment_mode))
         return self.template(template_id, teacher_id)
 
     def template(self, template_id: str, teacher_id: str) -> dict:
@@ -365,7 +378,8 @@ class RosterStore:
 
     # -------------------------------------------------------- assignments
     def create_assignment(self, class_id: str, teacher_id: str, case_public_id: str, title: str,
-                          note: str, due_date: str | None, group_id: str | None = None) -> dict:
+                          note: str, due_date: str | None, group_id: str | None = None,
+                          assessment_mode: str = "practice", hint_policy: str | None = None) -> dict:
         self.owned_class(class_id, teacher_id)
         with self.accounts.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -377,17 +391,23 @@ class RosterStore:
                           (class_id, case_public_id)).fetchone():
                 raise ValueError("该班已有此病例的进行中任务，未重复布置")
             assignment_id = self._insert_assignment(db, class_id, teacher_id, case_public_id, title,
-                                                    note, due_date, group_id)
+                                                     note, due_date, group_id,
+                                                     assessment_mode, hint_policy)
         return self.assignment(assignment_id)
 
     @staticmethod
-    def _insert_assignment(db, class_id, teacher_id, case_public_id, title, note, due_date, group_id=None):
+    def _insert_assignment(db, class_id, teacher_id, case_public_id, title, note, due_date,
+                           group_id=None, assessment_mode="practice", hint_policy=None):
         assignment_id = "task-" + uuid.uuid4().hex[:12]
+        # Formal exams always run hint-denied; the column keeps what the teacher chose for
+        # practice tasks only, and legacy NULL rows keep legacy behaviour.
+        effective_hint = "denied" if assessment_mode == "exam" else (hint_policy or "allowed")
         db.execute("""INSERT INTO assignments
-            (id,class_id,case_public_id,title,note,due_date,created_by,created_at,archived,group_id)
-            VALUES (?,?,?,?,?,?,?,?,0,?)""",
+            (id,class_id,case_public_id,title,note,due_date,created_by,created_at,archived,group_id,
+             assessment_mode,hint_policy)
+            VALUES (?,?,?,?,?,?,?,?,0,?,?,?)""",
             (assignment_id, class_id, case_public_id, title.strip(), note.strip(), due_date,
-             teacher_id, time.time(), group_id))
+             teacher_id, time.time(), group_id, assessment_mode, effective_hint))
         return assignment_id
 
     def distribute(self, teacher_id: str, class_ids: list[str], due_date: str | None,
@@ -411,7 +431,7 @@ class RosterStore:
                 names[class_id] = row["name"]
             if template_id is not None:
                 task = db.execute("""SELECT case_public_id, COALESCE(NULLIF(title,''),name) AS title,
-                    note, NULL AS due_date, NULL AS group_id FROM task_templates
+                    note, assessment_mode, NULL AS hint_policy, NULL AS due_date, NULL AS group_id FROM task_templates
                     WHERE id=? AND teacher_id=? AND archived=0""", (template_id, teacher_id)).fetchone()
                 if task is None:
                     raise KeyError(template_id)
@@ -441,8 +461,10 @@ class RosterStore:
                                   (class_id, case)).fetchone():
                         result.update(status="exists", message="该班已有此病例的进行中任务，未重复布置")
                     else:
-                        task_id = self._insert_assignment(db, class_id, teacher_id, case, task["title"],
-                                                          task["note"], due_date or task["due_date"])
+                        task_id = self._insert_assignment(
+                            db, class_id, teacher_id, case, task["title"], task["note"],
+                            due_date or task["due_date"], None,
+                            task["assessment_mode"], task["hint_policy"])
                         result.update(status="created", assignment_id=task_id)
                     results.append(result)
             if skipped:
@@ -536,6 +558,10 @@ class AssignmentBody(BaseModel):
     note: str = Field(default="", max_length=500)
     due_date: str | None = Field(default=None, max_length=10)
     group_id: str | None = Field(default=None, max_length=64)
+    # 练习（默认，允许提示）或正式考核（服务端禁止提示）。旧任务不迁移，仍为练习。
+    assessment_mode: Literal["practice", "exam"] = "practice"
+    # 练习任务可显式禁止提示；考核任务固定禁止，提交值被忽略。
+    hint_policy: Literal["allowed", "denied"] | None = None
 
 
 class GroupBody(BaseModel):
@@ -544,6 +570,7 @@ class GroupBody(BaseModel):
 
 
 class TemplateBody(BaseModel):
+    assessment_mode: Literal["practice", "exam"] = "practice"
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     name: str = Field(min_length=1, max_length=60)
     case_public_id: str = Field(min_length=1, max_length=40)
@@ -593,7 +620,9 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                  get_repository: Callable, get_cases: Callable, current_teacher: Callable, current_owner: Callable,
                  development: Callable[[], bool],
                  is_training_stopped: Callable[[str, int], bool] | None = None,
-                 is_department_enabled: Callable[[Any], bool] | None = None) -> APIRouter:
+                 is_department_enabled: Callable[[Any], bool] | None = None,
+                 freeze_assessment_conditions: Callable[[SessionState, CaseDefinition | None, dict | None], dict] | None = None,
+                 find_assessment_session: Callable[[str, str], tuple[str, dict] | None] | None = None) -> APIRouter:
     router = APIRouter(prefix="/api")
 
     def roster() -> RosterStore:
@@ -763,7 +792,9 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
         due_date = validated_due_date(body.due_date)
         try:
             return roster().create_assignment(class_id, teacher_id, body.case_public_id,
-                                              body.title or case["title"], body.note, due_date, body.group_id or None)
+                                              body.title or case["title"], body.note, due_date,
+                                              body.group_id or None, body.assessment_mode,
+                                              body.hint_policy)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
@@ -824,7 +855,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
     def create_template(body: TemplateBody, teacher_id: str = Depends(current_teacher)) -> dict:
         case = require_case(body.case_public_id)
         return {**roster().create_template(teacher_id, body.name, body.case_public_id,
-                                           body.title or case["title"], body.note),
+                                           body.title or case["title"], body.note, body.assessment_mode),
                 "case": case}
 
     @router.delete("/teacher/task-templates/{template_id}")
@@ -934,28 +965,95 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                            **_progress(states_for(task["id"], owner_id))})
         return result
 
+    def _hint_policy_for(task: dict | None) -> str:
+        # Server-enforced hint policy from the assignment row; legacy rows default to allowed
+        # only in practice mode — a formal exam task must state its policy explicitly.
+        mode = (task or {}).get("assessment_mode") or "practice"
+        if mode == "exam":
+            return "denied"
+        return (task or {}).get("hint_policy") or "allowed"
+
+    def _start_result(state: SessionState, resumed: bool) -> dict:
+        # Kept to the historical two-field shape; the mode/policy are read from the frozen
+        # conditions in session_detail, so old clients and exact-shape tests stay valid.
+        return {"session_id": state.session_id, "resumed": resumed}
+
     @router.post("/assignments/{assignment_id}/start")
     def start_assignment(assignment_id: str, owner_id: str = Depends(current_owner)) -> dict:
         store = roster()
         task = next((t for t in store.student_assignments(owner_id) if t["id"] == assignment_id), None)
         if task is None:
             raise HTTPException(404, "任务不存在或你不在该班级")
-        progress = _progress(states_for(assignment_id, owner_id))
-        if progress["open_session_id"]:
-            return {"session_id": progress["open_session_id"], "resumed": True}
-        try:
-            case = get_cases().resolve_for_student(task["case_public_id"], include_unpublished=development())
-        except KeyError as exc:
-            raise HTTPException(404, "病例当前不可用于训练") from exc
-        if is_training_stopped is not None and is_training_stopped(case.case_id, case.version):
-            # The assignment follows the newest published version; never fall back to an older
-            # published version when that newest one has been stopped.
-            raise HTTPException(409, "该病例版本已停止接受新训练，请联系教师重新选版")
-        if is_department_enabled is not None and not is_department_enabled(case):
-            raise HTTPException(409, "该病例所属科室或亚专科未启用，暂不可开始新训练")
-        state = SessionState(owner_id=owner_id, case_id=case.case_id, case_version=case.version)
-        get_repository().create(state)
-        store.link(assignment_id, owner_id, state.session_id)
-        return {"session_id": state.session_id, "resumed": False}
+        # Serialise starts per account+assignment in one IMMEDIATE transaction. Two simultaneous
+        # requests therefore cannot each create an open training; the second sees the first link.
+        with store.accounts.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            links = db.execute(
+                "SELECT session_id FROM assignment_sessions WHERE assignment_id=? AND account_id=? "
+                "ORDER BY started_at, rowid", (assignment_id, owner_id),
+            ).fetchall()
+            states: list[SessionState] = []
+            for link in links:
+                try:
+                    states.append(get_repository().get(link["session_id"], owner_id))
+                except KeyError:
+                    continue
+            open_state = next((state for state in reversed(states) if not state.sealed), None)
+            if open_state is not None:
+                db.commit()
+                return _start_result(open_state, True)
+
+            # Recovery window: conditions committed, but the task link did not. Re-link that same
+            # frozen session instead of creating a second, differently configured training.
+            if find_assessment_session is not None:
+                frozen = find_assessment_session(assignment_id, owner_id)
+                if frozen and frozen[0] not in {link["session_id"] for link in links}:
+                    candidate_id, conditions = frozen
+                    try:
+                        recovered = get_repository().get(candidate_id, owner_id)
+                    except KeyError:
+                        # The snapshot committed before the session write. Restore its original version.
+                        recovered = SessionState(session_id=candidate_id, owner_id=owner_id,
+                                                 case_id=conditions["case_id"], case_version=conditions["case_version"])
+                        get_repository().create(recovered)
+                    db.execute("INSERT INTO assignment_sessions VALUES (?,?,?,?)",
+                               (assignment_id, owner_id, recovered.session_id, time.time()))
+                    if not recovered.sealed:
+                        db.commit()
+                        return _start_result(recovered, True)
+
+            try:
+                case = get_cases().resolve_for_student(task["case_public_id"], include_unpublished=development())
+            except KeyError as exc:
+                raise HTTPException(404, "病例当前不可用于训练") from exc
+            if is_training_stopped is not None and is_training_stopped(case.case_id, case.version):
+                # The assignment follows the newest published version; never fall back to an older
+                # published version when that newest one has been stopped.
+                raise HTTPException(409, "该病例版本已停止接受新训练，请联系教师重新选版")
+            if is_department_enabled is not None and not is_department_enabled(case):
+                raise HTTPException(409, "该病例所属科室或亚专科未启用，暂不可开始新训练")
+            state = SessionState(owner_id=owner_id, case_id=case.case_id, case_version=case.version)
+            if freeze_assessment_conditions is not None:
+                freeze_assessment_conditions(state, case, task)
+            get_repository().create(state)
+            db.execute("INSERT INTO assignment_sessions VALUES (?,?,?,?)",
+                       (assignment_id, owner_id, state.session_id, time.time()))
+            db.commit()
+            return _start_result(state, False)
+
+    @router.get("/assignments/{assignment_id}/conditions")
+    def assignment_conditions(assignment_id: str, owner_id: str = Depends(current_owner)) -> dict:
+        """The conditions this assignment's trainings run under, for the student's own view."""
+        store = roster()
+        task = next((t for t in store.student_assignments(owner_id) if t["id"] == assignment_id), None)
+        if task is None:
+            raise HTTPException(404, "任务不存在或你不在该班级")
+        mode = task.get("assessment_mode") or "practice"
+        return {
+            "assignment_id": assignment_id,
+            "assessment_mode": mode,
+            "assessment_mode_label": "正式考核" if mode == "exam" else "练习",
+            "hint_policy": _hint_policy_for(task),
+        }
 
     return router

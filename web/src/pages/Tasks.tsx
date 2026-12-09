@@ -8,6 +8,8 @@ interface Task {
   case: { title: string; specialty: string; chief_complaint?: string; available: boolean; unavailable_reason?: string | null };
   status: "not_started" | "in_progress" | "completed"; attempts: number; best_ratio: number | null;
   open_session_id: string | null; latest_sealed_session_id: string | null; needs_review: boolean;
+  // practice（默认）或 exam（正式考核，服务端禁止提示）。
+  assessment_mode?: "practice" | "exam";
 }
 const STATUS = { not_started: ["未开始", ""], in_progress: ["进行中", "info"], completed: ["已完成", "ok"] } as const;
 
@@ -48,7 +50,9 @@ export function Tasks() {
               const [label, tone] = STATUS[t.status];
               return (
                 <tr key={t.id}>
-                  <td><div style={{ fontWeight: 600 }}>{t.title}</div>{t.note && <div className="faint">{t.note}</div>}</td>
+                  <td><div style={{ fontWeight: 600 }}>{t.title}</div>
+                    {t.assessment_mode === "exam" && <div className="faint">正式考核：开训冻结条件，提示已关闭</div>}
+                    {t.note && <div className="faint">{t.note}</div>}</td>
                   <td>{t.case_public_id}<div className="faint">{t.case.specialty}</div></td>
                   <td>{t.class_name}</td>
                   <td><span className={due.tone ? `status ${due.tone}` : ""}>{due.text}</span></td>
