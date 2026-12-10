@@ -52,7 +52,7 @@ if (process.env.OUT) {
 
 const evidence = {
   base_commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(),
-  model_policy: mode === "nexent" ? `${process.env.NEXENT_PATIENT_PROTOCOL || "dual"}; no automatic retries` : mode === "fake" ? "local fake Nexent; zero real model calls" : "rule simulator; zero real model calls",
+  model_policy: mode === "nexent" ? `${process.env.NEXENT_PATIENT_PROTOCOL || "single"}; no automatic retries` : mode === "fake" ? "local fake Nexent; zero real model calls" : "rule simulator; zero real model calls",
   model_id: O10_UNRECORDED,
   reasoning_effort: O10_UNRECORDED,
   case_id: acceptance ? "CASE-001 through CASE-005" : "CASE-001 (synthetic teaching case)",
@@ -554,6 +554,7 @@ async function measureO10Batch() {
         await openTraining(page, sid);
         for (let index = 0; index < caseQuestions.length; index += 1) {
           const frozen = caseQuestions[index];
+          activeRequestId = null;
           try {
             const row = await measureAsk(page, sid, `o10:${o10Batch}:${repetition}`, index + 1,
               frozen.question, {
@@ -596,6 +597,15 @@ async function measureO10Batch() {
             const failedEvents = failedDetail?.state?.events?.filter((event) => event.action === "ask") || [];
             const savedEvent = activeRequestId
               ? failedEvents.find((event) => event.request_id === activeRequestId) : null;
+            let failedTrace = null;
+            if (stack.control && activeRequestId) {
+              try {
+                failedTrace = await fetch(`${stack.control}/__turn_trace/${encodeURIComponent(activeRequestId)}`)
+                  .then((response) => response.json());
+              } catch {
+                failedTrace = null;
+              }
+            }
             rows.push({
               case: caseId, session_id: sid, question: frozen.question, expected: frozen.expected,
               request_id: activeRequestId, event_id: savedEvent?.event_id || null,
@@ -606,6 +616,7 @@ async function measureO10Batch() {
               saved_event_count: activeRequestId
                 ? failedEvents.filter((event) => event.request_id === activeRequestId).length : 0,
               waiting_texts: timing.waitingTexts || [], replayed: false,
+              adapter_trace: failedTrace,
             });
             check(`o10:${caseId}`, `${frozen.question} 首次请求失败`, false, err.message);
           }

@@ -79,3 +79,97 @@ def test_trusted_completion_stop_wait_is_bounded(tmp_path):
     result = client.run(agent_name="feedback", query="q", trusted_completion=lambda: True)
     assert time.monotonic() - started < 0.75
     assert result.trusted_completion and result.first_final_event_ms is None
+
+
+def test_compact_query_forbids_read_search_tools_and_extra_fields(tmp_path, monkeypatch):
+    from app.adapters import diagnosis_leak_terms
+    from app.integration.feedback import FeedbackService
+    from test_cases_config import Api
+
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start("CASE-001")
+    api.ask(sid, "疼痛是什么性质")
+    api.seal_and_score(sid)
+    state = api.repository.get(sid, "demo-cfg")
+    case = api.store.get(state.case_id, state.case_version)
+    query = FeedbackService(None, None, None, None)._compact_query(state, case)
+    assert "请勿调用 get_sealed_review、search_teaching_basis" in query
+    assert "下游可信工具提供的教学依据" not in query
+    assert "use_stage_basis=True" in query
+    assert "切勿附加 basis_ids、evidence_event_ids 或 score" in query
+    lowered = "".join(query.casefold().split())
+    assert all(term not in lowered for term in diagnosis_leak_terms(case))
+
+
+def test_feedback_committed_before_post_tool_error_event_is_preserved(tmp_path, monkeypatch):
+    env = Env(tmp_path, monkeypatch, select("f_pain_character"), feedback_protocol="compact")
+    sid = _play_and_seal(env)
+    original = env.repository.get(sid, "demo-integration").model_dump_json()
+
+    def agent(_, body, service):
+        token = token_of(body)
+        items = [{"stage": s, "comment": "请复核本环节得分。", "improvement": "按条目补齐记录。"} for s in FEEDBACK_STAGES]
+        assert service.submit_feedback(token, items, True)["ok"]
+        return httpx.Response(
+            200,
+            headers={"conversation_id": "74"},
+            content=sse({"type": "error", "error_code": "model_output_protocol_exhausted"}),
+        )
+
+    env.agent = agent
+    endpoint = f"/api/sessions/{sid}/feedback"
+    r = env.client.post(endpoint, headers=env.headers, json={"request_id": "post-commit-error"})
+    assert r.status_code == 200, r.text
+    assert r.json()["source"] == "nexent"
+    assert r.json()["review_status"] == "pending_teacher_review" and r.json()["items"] == []
+    assert env.repository.get(sid, "demo-integration").model_dump_json() == original
+    stored = env.runtime.feedback_store.get(sid, "demo-integration")
+    assert stored is not None and len(stored["items"]) == 5
+    # Idempotent replay returns the same stored response without re-invoking Nexent.
+    assert env.client.post(endpoint, headers=env.headers, json={"request_id": "post-commit-error"}).json() == r.json()
+
+
+def test_feedback_error_after_read_without_submit_still_fails_502(tmp_path, monkeypatch):
+    env = Env(tmp_path, monkeypatch, select("f_pain_character"), feedback_protocol="compact")
+    sid = _play_and_seal(env)
+
+    def agent(_, body, service):
+        token = token_of(body)
+        assert service.get_sealed_review(token)["ok"]
+        assert service.search_teaching_basis(token, "病史采集")["ok"]
+        return httpx.Response(
+            200,
+            headers={"conversation_id": "75"},
+            content=sse({"type": "error", "error_code": "model_output_protocol_exhausted"}),
+        )
+
+    env.agent = agent
+    r = env.client.post(f"/api/sessions/{sid}/feedback", headers=env.headers, json={"request_id": "no-submit-502"})
+    assert r.status_code == 502
+    assert env.runtime.feedback_store.get(sid, "demo-integration") is None
+
+
+def test_trusted_completion_preserved_on_post_commit_timeout(tmp_path):
+    from app.integration.nexent_client import NexentClient, NexentError
+    from test_integration import settings_for
+
+    class HangingStream(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            await asyncio.sleep(5)
+            yield b""
+
+    async def handler(request):
+        if request.method == "GET":
+            return httpx.Response(200)
+        return httpx.Response(200, headers={"conversation_id": "76"}, stream=HangingStream())
+
+    settings = replace(settings_for(tmp_path), first_event_timeout_s=0.15, total_timeout_s=0.25)
+    client = NexentClient(settings, httpx.MockTransport(handler))
+    result = client.run(agent_name="feedback", query="q", trusted_completion=lambda: True,
+                        preserve_submission_on_stream_failure=True)
+    assert result.trusted_completion is True
+
+    with pytest.raises(NexentError) as exc_info:
+        client.run(agent_name="feedback", query="q", trusted_completion=lambda: False,
+                   preserve_submission_on_stream_failure=True)
+    assert exc_info.value.kind == "timeout"

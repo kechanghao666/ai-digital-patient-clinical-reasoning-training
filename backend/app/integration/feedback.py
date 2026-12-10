@@ -488,9 +488,13 @@ class FeedbackService:
             "没有相关已回报检查时只说明执行状态。"
             + json.dumps({"环节": stage_summary, "封存记录": treatment_evidence(state, case)},
                          ensure_ascii=False, separators=(",", ":"))
-            + "请根据封存训练与下游可信工具提供的教学依据，每个环节写一句评语和一句改进建议，"
-            "评语须准确指出该环节的实际缺口。一次调用 submit_feedback，items 每项只含 stage、comment、improvement，"
-            "设置 use_stage_basis=True。只评价得分与完成程度，不凭分数判断诊疗合理性。"
+            + "以上 JSON 已包含本轮所需的全部封存评分、缺口与治疗记录。"
+            "请勿调用 get_sealed_review、search_teaching_basis 或知识库检索，也不要输出解释或 Markdown 围栏；"
+            "直接在一个 <code>...</code> 块中一次调用 submit_feedback(turn_token=..., items=..., use_stage_basis=True)。"
+            "items 必须恰好包含病史采集、检查选择、鉴别诊断、诊断、治疗 5 项，每项只能包含 stage、comment、improvement 三个字段，"
+            "切勿附加 basis_ids、evidence_event_ids 或 score（系统会在 use_stage_basis=True 时自动绑定教学依据与封存评分证据）。"
+            "每个环节写一句评语和一句改进建议，评语须准确指出该环节的实际缺口。"
+            "只评价得分与完成程度，不凭分数判断诊疗合理性。"
             "不得推断或披露隐藏诊断，不得改分或编造观察结果。"
         )
 
@@ -519,6 +523,7 @@ class FeedbackService:
                 metadata={"turn_token": token, "role": "feedback"},
                 audit_metadata={"turn_id": turn.turn_id, "request_id": request_id},
                 idempotency_key=turn.turn_id,
+                preserve_submission_on_stream_failure=self.settings.feedback_protocol == "compact",
                 trusted_completion=(
                     lambda: self.turns.get(turn.turn_id).status == turn_states.SUBMITTED
                 ) if self.settings.feedback_protocol == "compact" else None,

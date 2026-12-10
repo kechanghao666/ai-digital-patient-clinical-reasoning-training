@@ -451,3 +451,34 @@ def test_o10_late_save_fails_end_to_end_deadline():
     assert summary["o10a_pass"]
     assert not summary["o10b_pass"]
     assert "complete_or_saved_over_deadline" in summary["failures"][0]["invalid_reasons"]
+
+
+def test_o9_preflight_enforces_required_delivery_protocols():
+    plan = json.loads(O9_PLAN.read_text(encoding="utf-8"))
+
+    class _ProtoApi(_FakeApi):
+        def __init__(self, patient_protocol: str, feedback_protocol: str):
+            super().__init__(mode="nexent")
+            self.patient_protocol = patient_protocol
+            self.feedback_protocol = feedback_protocol
+
+        def call(self, method, path, *, body=None, expected=200, stage="api", label=None):
+            if path == "/health":
+                return {
+                    "status": "ok",
+                    "patient_adapter": self.mode,
+                    "patient_protocol": self.patient_protocol,
+                    "feedback_protocol": self.feedback_protocol,
+                }
+            return super().call(method, path, body=body, expected=expected, stage=stage, label=label)
+
+    with pytest.raises(StageFailure, match="NEXENT_PATIENT_PROTOCOL=single"):
+        _preflight(_ProtoApi("dual", "compact"), plan, False,
+                   require_patient_protocol="single", require_feedback_protocol="compact")
+    with pytest.raises(StageFailure, match="NEXENT_FEEDBACK_PROTOCOL=compact"):
+        _preflight(_ProtoApi("single", "review_tool"), plan, False,
+                   require_patient_protocol="single", require_feedback_protocol="compact")
+    ok = _preflight(_ProtoApi("single", "compact"), plan, False,
+                    require_patient_protocol="single", require_feedback_protocol="compact")
+    assert ok["health"]["patient_protocol"] == "single"
+    assert ok["health"]["feedback_protocol"] == "compact"

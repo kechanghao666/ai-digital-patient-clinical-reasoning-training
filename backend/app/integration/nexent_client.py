@@ -77,11 +77,13 @@ class NexentClient:
         audit_metadata: dict[str, Any] | None = None, idempotency_key: str | None = None,
         conversation_id: int | None = None,
         trusted_completion: Callable[[], bool] | None = None,
+        preserve_submission_on_stream_failure: bool = False,
     ) -> NexentRun:
         return asyncio.run(self._run(
             agent_name=agent_name, query=query, metadata=metadata, audit_metadata=audit_metadata,
             idempotency_key=idempotency_key, conversation_id=conversation_id, started=time.monotonic(),
             trusted_completion=trusted_completion,
+            preserve_submission_on_stream_failure=preserve_submission_on_stream_failure,
         ))
 
     async def _run(
@@ -89,6 +91,7 @@ class NexentClient:
         audit_metadata: dict[str, Any] | None, idempotency_key: str | None,
         conversation_id: int | None, started: float,
         trusted_completion: Callable[[], bool] | None,
+        preserve_submission_on_stream_failure: bool,
     ) -> NexentRun:
         if not agent_name:
             raise NexentError("unavailable", "Nexent agent name is not configured")
@@ -160,6 +163,14 @@ class NexentClient:
                                     first_event_ms = int((time.monotonic() - started) * 1000)
                                     first_timer.reschedule(None)
                                 if event_type in {"error", "run_error", "failed"}:
+                                    # If the trusted MCP tool already committed before a post-tool
+                                    # stream/protocol error (e.g. closing prose formatting failure),
+                                    # preserve the committed submission instead of discarding it.
+                                    if preserve_submission_on_stream_failure and trusted_completion and trusted_completion():
+                                        completed_by_tool = True
+                                        final_text = ""
+                                        trusted_completion_ms = int((time.monotonic() - started) * 1000)
+                                        break
                                     failure_event = event_type
                                     failure_detail = _event_error_detail(event)
                                     raise NexentError("rejected", "Nexent reported a run error", failure_detail)
@@ -181,6 +192,11 @@ class NexentClient:
                                         final_text = text if text else "".join(final_parts)
                                     else:
                                         final_text = text
+                if (preserve_submission_on_stream_failure and not completed_by_tool
+                        and final_text is None and trusted_completion and trusted_completion()):
+                    completed_by_tool = True
+                    final_text = ""
+                    trusted_completion_ms = int((time.monotonic() - started) * 1000)
                 if completed_by_tool:
                     stop_outcome = await self._best_effort_stop(client, conv_id, min(deadline, time.monotonic() + 0.25))
                     logger.info("nexent_trusted_submission_received stop_outcome=%s", stop_outcome)
@@ -195,18 +211,25 @@ class NexentClient:
                 )
                 raise
             except (TimeoutError, httpx.TimeoutException) as exc:
+                if preserve_submission_on_stream_failure and trusted_completion and trusted_completion():
+                    completed_by_tool = True
+                    final_text = ""
+                    trusted_completion_ms = int((time.monotonic() - started) * 1000)
                 stop_outcome = await self._best_effort_stop(client, conv_id, deadline)
-                logger.warning("nexent_run_failed kind=timeout elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
-                               int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
-                               first_final_event_ms, sum(types.values()), stop_outcome)
-                raise NexentError("timeout", "Nexent did not complete within the time limit") from exc
+                if completed_by_tool:
+                    logger.info("nexent_trusted_submission_received_on_timeout stop_outcome=%s", stop_outcome)
+                else:
+                    logger.warning("nexent_run_failed kind=timeout elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
+                                   int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
+                                   first_final_event_ms, sum(types.values()), stop_outcome)
+                    raise NexentError("timeout", "Nexent did not complete within the time limit") from exc
             except httpx.TransportError as exc:
                 stop_outcome = await self._best_effort_stop(client, conv_id, deadline)
                 logger.warning("nexent_run_failed kind=unavailable elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
                                int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
                                first_final_event_ms, sum(types.values()), stop_outcome)
                 raise NexentError("unavailable", "Connection to Nexent was lost") from exc
-        if time.monotonic() >= work_deadline:
+        if not completed_by_tool and time.monotonic() >= work_deadline:
             raise NexentError("timeout", "Nexent did not complete within the time limit")
         if final_text is None and final_parts:
             final_text = "".join(final_parts)

@@ -12,7 +12,7 @@ Required environment (from the protected service config, never from source):
   NEXENT_BASE_URL, NEXENT_API_KEY, NEXENT_PATIENT_AGENT, MCP_SERVICE_TOKEN
 Optional:
   MCP_PORT (default 8765; must match the address the Nexent platform uses to reach this MCP server),
-  NEXENT_PATIENT_PROTOCOL (default dual), NEXENT_TOTAL_TIMEOUT_S.
+  NEXENT_PATIENT_PROTOCOL (default single), NEXENT_TOTAL_TIMEOUT_S.
 """
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ def main():
 def serve(data: str):
     os.environ["APP_DATA_DIR"] = data
     os.environ["INTEGRATION_DB_PATH"] = str(Path(data) / "integration.db")
-    os.environ.setdefault("NEXENT_PATIENT_PROTOCOL", "dual")
+    os.environ.setdefault("NEXENT_PATIENT_PROTOCOL", "single")
 
     from app import main as app_main
     from app.department_config import save_department_config
@@ -107,11 +107,54 @@ def serve(data: str):
         for event in reversed(state.events):
             if event.action == "ask":
                 trace = (event.result.get("adapter") or {}).get("trace") or {}
-                return {"trace": {key: trace[key] for key in (
-                    "request_id", "first_event_ms", "total_ms", "trusted_completion_ms",
+                out = {key: trace[key] for key in (
+                    "request_id", "conversation_id", "event_types",
+                    "first_event_ms", "platform_first_final_event_ms",
+                    "total_ms", "trusted_completion", "trusted_completion_ms",
                     "finalize_ms", "boundaries", "tool_calls",
-                ) if key in trace}}
+                ) if key in trace}
+                out["patient_protocol"] = app_main.RUNTIME.settings.patient_protocol
+                return {"trace": out}
         return {}
+
+    @diagnostics.get("/__turn_trace/{request_id}")
+    def turn_trace(request_id: str):
+        turns = app_main.RUNTIME.turns
+        with turns._connect() as connection:
+            row = connection.execute(
+                "SELECT turn_id, kind, mode, status, cancel_reason, created_at, finalized_at "
+                "FROM turns WHERE request_id=? ORDER BY created_at DESC LIMIT 1",
+                (request_id,),
+            ).fetchone()
+        if row is None:
+            return {}
+        turn_id = row["turn_id"]
+        calls = turns.calls(turn_id)
+        boundaries = turns.boundaries(turn_id)
+        return {
+            "turn_trace": {
+                "turn_id": turn_id,
+                "request_id": request_id,
+                "kind": row["kind"],
+                "mode": row["mode"],
+                "patient_protocol": app_main.RUNTIME.settings.patient_protocol,
+                "status": row["status"],
+                "cancel_reason": row["cancel_reason"],
+                "tool_calls": [
+                    {"tool": c["tool"], "ok": c["ok"], "at": c["at"]}
+                    for c in calls
+                ],
+                "boundaries": [
+                    {
+                        "semantic": b["semantic"],
+                        "request_id": b["request_id"],
+                        "timing_source": b["timing_source"],
+                        "at": b["at"],
+                    }
+                    for b in boundaries
+                ],
+            }
+        }
 
     trace_server = LiveServer(diagnostics, 0).start()
     trace_port = trace_server.server.servers[0].sockets[0].getsockname()[1]

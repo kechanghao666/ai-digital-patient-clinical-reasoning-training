@@ -457,7 +457,12 @@ def _nexent_http_error(exc: NexentError) -> HTTPException:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "patient_adapter": RUNTIME.settings.mode}
+    return {
+        "status": "ok",
+        "patient_adapter": RUNTIME.settings.mode,
+        "patient_protocol": RUNTIME.settings.patient_protocol,
+        "feedback_protocol": RUNTIME.settings.feedback_protocol,
+    }
 
 
 @app.get("/api/cases")

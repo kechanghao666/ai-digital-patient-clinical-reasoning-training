@@ -362,7 +362,9 @@ def _run_case(api: Api, teacher_api: Api | None, student_owner_id: str,
     return result
 
 
-def _preflight(api: Api, plan: dict[str, Any], allow_simulator: bool) -> dict[str, Any]:
+def _preflight(api: Api, plan: dict[str, Any], allow_simulator: bool,
+               require_patient_protocol: str | None = None,
+               require_feedback_protocol: str | None = None) -> dict[str, Any]:
     health = api.call("GET", "/health", stage="preflight")
     mode = health.get("patient_adapter")
     required = plan.get("required_server_mode")
@@ -371,6 +373,20 @@ def _preflight(api: Api, plan: dict[str, Any], allow_simulator: bool) -> dict[st
             "preflight",
             f"服务端模式是 {mode}，冻结计划要求 {required}；未自动切换模拟器。"
             "若只做工程演练，请显式加 --allow-simulator。",
+        )
+    patient_protocol = health.get("patient_protocol")
+    if require_patient_protocol and patient_protocol != require_patient_protocol:
+        raise StageFailure(
+            "preflight",
+            f"服务端问诊协议是 {patient_protocol}，要求 {require_patient_protocol}；"
+            f"请按交付配置设置 NEXENT_PATIENT_PROTOCOL={require_patient_protocol}。",
+        )
+    feedback_protocol = health.get("feedback_protocol")
+    if require_feedback_protocol and feedback_protocol != require_feedback_protocol:
+        raise StageFailure(
+            "preflight",
+            f"服务端反馈协议是 {feedback_protocol}，要求 {require_feedback_protocol}；"
+            f"请按交付配置设置 NEXENT_FEEDBACK_PROTOCOL={require_feedback_protocol}。",
         )
     cases = api.call("GET", "/api/cases", stage="preflight")
     versions = {row.get("public_id"): row.get("version") for row in cases}
@@ -441,6 +457,10 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=90.0, help="单请求读超时秒")
     parser.add_argument("--allow-simulator", action="store_true",
                         help="仅工程演练：允许 simulator，报告不会标为真实 O9")
+    parser.add_argument("--require-patient-protocol", choices=["single", "dual"], default=None,
+                        help="可选：预检强制要求服务端 /health.patient_protocol 与交付配置一致（如 single）")
+    parser.add_argument("--require-feedback-protocol", choices=["compact", "review_tool"], default=None,
+                        help="可选：预检强制要求服务端 /health.feedback_protocol 与交付配置一致（如 compact）")
     parser.add_argument("--preflight-only", action="store_true",
                         help="只检查 /health、病例版本和认证，不创建训练")
     parser.add_argument("--summarize", nargs="*", type=Path,
@@ -481,6 +501,8 @@ def main() -> int:
             "teacher_auth_mode": teacher_auth_mode,
             "timeout_s": args.timeout,
             "server_mode": None,
+            "patient_protocol": None,
+            "feedback_protocol": None,
             "model_id": UNRECORDED_MODEL,
             "reasoning_effort": UNRECORDED_MODEL,
             "note": "型号/推理档未出现在供应商回执中，按未记录输出。",
@@ -492,8 +514,15 @@ def main() -> int:
     teacher_api = Api(args.base_url, teacher_headers, args.timeout) if teacher_headers else None
     try:
         try:
-            report["preflight"] = _preflight(api, plan, args.allow_simulator)
-            report["config"]["server_mode"] = report["preflight"]["health"].get("patient_adapter")
+            report["preflight"] = _preflight(
+                api, plan, args.allow_simulator,
+                require_patient_protocol=args.require_patient_protocol,
+                require_feedback_protocol=args.require_feedback_protocol,
+            )
+            health = report["preflight"]["health"]
+            report["config"]["server_mode"] = health.get("patient_adapter")
+            report["config"]["patient_protocol"] = health.get("patient_protocol")
+            report["config"]["feedback_protocol"] = health.get("feedback_protocol")
             if auth_mode == "bearer":
                 me = api.call("GET", "/api/auth/me", stage="preflight")
                 student_owner_id = me.get("id") if isinstance(me, dict) else None
@@ -512,6 +541,8 @@ def main() -> int:
         _write(out / "run-plan.json", report)
         if args.preflight_only:
             print(json.dumps({"preflight": "ok", "server_mode": report["config"]["server_mode"],
+                              "patient_protocol": report["config"]["patient_protocol"],
+                              "feedback_protocol": report["config"]["feedback_protocol"],
                               "case_versions": report["preflight"]["case_versions"]},
                              ensure_ascii=False))
             return 0
