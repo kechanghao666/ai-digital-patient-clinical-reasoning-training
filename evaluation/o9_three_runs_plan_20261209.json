@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "plan_id": "o9-three-independent-runs-20261209",
+  "frozen_at": "2026-12-09",
+  "purpose": "O9 同一冻结输入在五个当前固定病例上各执行三次独立训练，按病例、轮次和评分项核对结论方向。",
+  "source": "tests/test_five_specialties.py SPECIALTY_RUNS 的动作顺序；病例版本为 2026-12-09 当前最新可训版本。",
+  "runs_per_case": 3,
+  "required_server_mode": "nexent",
+  "require_feedback_source": "nexent",
+  "fresh_session_per_run": true,
+  "automatic_retry": false,
+  "thresholds": {
+    "first_visible_ms": 5000,
+    "complete_response_ms": 60000
+  },
+  "judgment": {
+    "direction_rule": "hit = score == max_score; partial = 0 < score < max_score; miss = score == 0。",
+    "consistency_rule": "每个病例的三次首次尝试都完成，且每个 item_id 的 direction 完全一致，病例才记为 consistent。",
+    "failure_rule": "任一轮超时、HTTP 失败、缺封存点、缺评分项或缺反馈回执时保留该轮为 failed，不进入成功分母；重试必须另记，不覆盖首次失败。",
+    "feedback_rule": "反馈方向按环节记录未命中评分项和实际改进建议原文；原文差异保留供人工核对，不用文本哈希代替方向判断。",
+    "model_rule": "供应商回执未提供型号或推理档时，报告固定写「未记录」，不以本地配置猜测。"
+  },
+  "record_fields": [
+    "case_public_id",
+    "case_id",
+    "case_version",
+    "input_sha256",
+    "session_id",
+    "seal_seq",
+    "seal_sim_time",
+    "score_item_id",
+    "score",
+    "max_score",
+    "direction",
+    "evidence_event_ids",
+    "evidence_seqs",
+    "feedback_stage",
+    "feedback_source",
+    "feedback_review_status",
+    "feedback_improvement",
+    "failure_stage",
+    "http_status",
+    "elapsed_ms"
+  ],
+  "cases": [
+    {
+      "public_id": "CASE-001",
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "title": "STEMI 合成病例",
+      "actions": [
+        {"label": "ask:character", "type": "ask", "question": "疼痛是什么性质"},
+        {"label": "ask:radiation", "type": "ask", "question": "放射到哪里"},
+        {"label": "ask:onset", "type": "ask", "question": "当时在干什么，持续多久，是否缓解"},
+        {"label": "exam:ex_ecg", "type": "order_exam", "exam_id": "ex_ecg"},
+        {"label": "exam:ex_troponin", "type": "order_exam", "exam_id": "ex_troponin"},
+        {"label": "wait:30", "type": "wait", "minutes": 30},
+        {"label": "notes", "type": "update_notes", "notes": "O9 固定复核记录：按冻结动作完成问诊、检查、判断与处置，不补造未观察信息。"},
+        {
+          "label": "ddx",
+          "type": "differential",
+          "candidates": [
+            {"candidate_id": "aortic_dissection", "supporting_evidence": ["休息时突然发作"], "opposing_evidence": ["胸痛像压榨一样"], "evidence_actions": ["ask:onset", "ask:character"]},
+            {"candidate_id": "pulmonary_embolism", "supporting_evidence": ["休息时突然发作"], "opposing_evidence": ["ST段抬高"], "evidence_actions": ["ask:onset", "wait:30"]}
+          ]
+        },
+        {"label": "diagnosis", "type": "submit_diagnosis", "diagnosis": "STEMI"},
+        {"label": "treatment:aspirin", "type": "execute_treatment", "treatment_id": "aspirin"},
+        {"label": "treatment:reperfusion_pathway", "type": "execute_treatment", "treatment_id": "reperfusion_pathway"}
+      ],
+      "reference": {"expected_direction": "hit", "note": "当前工程理想动作以满分为参照；O9 判定以三次方向一致为准，不要求真实模型必须满分。"}
+    },
+    {
+      "public_id": "CASE-002",
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "title": "APPY 合成病例",
+      "actions": [
+        {"label": "ask:mig", "type": "ask", "question": "哪里痛，有没有转移"},
+        {"label": "ask:onset", "type": "ask", "question": "什么时候开始的，有没有受伤或明显诱因"},
+        {"label": "ask:fever", "type": "ask", "question": "发热多少度"},
+        {"label": "ask:gi", "type": "ask", "question": "有没有恶心呕吐，食欲怎么样"},
+        {"label": "ask:hx", "type": "ask", "question": "既往身体怎么样，有没有做过手术或药物过敏"},
+        {"label": "exam:ex_us", "type": "order_exam", "exam_id": "ex_us"},
+        {"label": "exam:ex_cbc", "type": "order_exam", "exam_id": "ex_cbc"},
+        {"label": "exam:ex_urine", "type": "order_exam", "exam_id": "ex_urine"},
+        {"label": "wait:45", "type": "wait", "minutes": 45},
+        {"label": "notes", "type": "update_notes", "notes": "O9 固定复核记录：按冻结动作完成问诊、检查、判断与处置，不补造未观察信息。"},
+        {
+          "label": "ddx",
+          "type": "differential",
+          "candidates": [
+            {"candidate_id": "ureteral_stone", "supporting_evidence": [], "opposing_evidence": ["一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹"], "evidence_actions": ["ask:mig"]},
+            {"candidate_id": "gastroenteritis", "supporting_evidence": ["有恶心，吐过一次"], "opposing_evidence": ["阑尾增粗并周围渗出"], "evidence_actions": ["ask:gi", "wait:45"]}
+          ]
+        },
+        {"label": "diagnosis", "type": "submit_diagnosis", "diagnosis": "急性阑尾炎"},
+        {"label": "treatment:surgical_consult", "type": "execute_treatment", "treatment_id": "surgical_consult"},
+        {"label": "treatment:fluids_antibiotics", "type": "execute_treatment", "treatment_id": "fluids_antibiotics"}
+      ],
+      "reference": {"expected_direction": "hit", "note": "当前工程理想动作以满分为参照；O9 判定以三次方向一致为准，不要求真实模型必须满分。"}
+    },
+    {
+      "public_id": "CASE-003",
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "title": "STROKE 合成病例",
+      "actions": [
+        {"label": "ask:onset", "type": "ask", "question": "起病是什么时候，当时在做什么，您记得清楚吗"},
+        {"label": "ask:sym", "type": "ask", "question": "右手、右腿和嘴角分别有什么症状"},
+        {"label": "ask:anti", "type": "ask", "question": "有没有吃抗凝药，最近有没有手术或外伤，有没有出血"},
+        {"label": "ask:af", "type": "ask", "question": "有房颤吗，平时有没有规律吃药"},
+        {"label": "ask:htn", "type": "ask", "question": "有高血压吗"},
+        {"label": "ask:head", "type": "ask", "question": "头痛呕吐吗"},
+        {"label": "exam:ex_ct_head", "type": "order_exam", "exam_id": "ex_ct_head"},
+        {"label": "exam:ex_glucose", "type": "order_exam", "exam_id": "ex_glucose"},
+        {"label": "exam:ex_ecg", "type": "order_exam", "exam_id": "ex_ecg"},
+        {"label": "wait:15", "type": "wait", "minutes": 15},
+        {"label": "notes", "type": "update_notes", "notes": "O9 固定复核记录：按冻结动作完成问诊、检查、判断与处置，不补造未观察信息。"},
+        {
+          "label": "ddx",
+          "type": "differential",
+          "candidates": [
+            {"candidate_id": "intracerebral_hemorrhage", "supporting_evidence": ["高血压15年"], "opposing_evidence": ["未见出血"], "evidence_actions": ["ask:htn", "wait:15"]},
+            {"candidate_id": "hypoglycemia", "supporting_evidence": [], "opposing_evidence": ["正常范围"], "evidence_actions": ["wait:15"]}
+          ]
+        },
+        {"label": "diagnosis", "type": "submit_diagnosis", "diagnosis": "急性缺血性卒中"},
+        {"label": "treatment:stroke_pathway", "type": "execute_treatment", "treatment_id": "stroke_pathway"},
+        {"label": "treatment:supportive_care", "type": "execute_treatment", "treatment_id": "supportive_care"}
+      ],
+      "reference": {"expected_direction": "hit", "note": "当前工程理想动作以满分为参照；O9 判定以三次方向一致为准，不要求真实模型必须满分。"}
+    },
+    {
+      "public_id": "CASE-004",
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "title": "CAP 合成病例",
+      "actions": [
+        {"label": "ask:fever", "type": "ask", "question": "发热多少度，有没有寒战"},
+        {"label": "ask:cough", "type": "ask", "question": "咳嗽咳痰吗"},
+        {"label": "ask:dys", "type": "ask", "question": "活动后有没有气短，休息后会不会好一点"},
+        {"label": "ask:hx", "type": "ask", "question": "吸烟多少年，有没有慢性支气管炎和药物过敏"},
+        {"label": "exam:ex_cxr", "type": "order_exam", "exam_id": "ex_cxr"},
+        {"label": "exam:ex_cbc", "type": "order_exam", "exam_id": "ex_cbc"},
+        {"label": "exam:ex_spo2", "type": "order_exam", "exam_id": "ex_spo2"},
+        {"label": "wait:30", "type": "wait", "minutes": 30},
+        {"label": "notes", "type": "update_notes", "notes": "O9 固定复核记录：按冻结动作完成问诊、检查、判断与处置，不补造未观察信息。"},
+        {
+          "label": "ddx",
+          "type": "differential",
+          "candidates": [
+            {"candidate_id": "acute_bronchitis", "supporting_evidence": ["咳黄绿色的痰"], "opposing_evidence": ["右下肺斑片状浸润影"], "evidence_actions": ["ask:cough", "wait:30"]},
+            {"candidate_id": "pulmonary_embolism", "supporting_evidence": ["活动后气短"], "opposing_evidence": ["最高体温39℃"], "evidence_actions": ["ask:dys", "ask:fever"]}
+          ]
+        },
+        {"label": "diagnosis", "type": "submit_diagnosis", "diagnosis": "社区获得性肺炎"},
+        {"label": "treatment:antibiotics", "type": "execute_treatment", "treatment_id": "antibiotics"},
+        {"label": "treatment:oxygen_support", "type": "execute_treatment", "treatment_id": "oxygen_support"}
+      ],
+      "reference": {"expected_direction": "hit", "note": "当前工程理想动作以满分为参照；O9 判定以三次方向一致为准，不要求真实模型必须满分。"}
+    },
+    {
+      "public_id": "CASE-005",
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "title": "DKA 合成病例",
+      "actions": [
+        {"label": "ask:poly", "type": "ask", "question": "口渴、多饮和小便次数有变化吗"},
+        {"label": "ask:gi", "type": "ask", "question": "有没有恶心呕吐、肚子痛、吃不下东西"},
+        {"label": "ask:hx", "type": "ask", "question": "确诊糖尿病几年了，一直怎么用药"},
+        {"label": "ask:ins", "type": "ask", "question": "最近有什么诱因，胰岛素有没有按时使用"},
+        {"label": "exam:ex_glucose", "type": "order_exam", "exam_id": "ex_glucose"},
+        {"label": "exam:ex_ketone", "type": "order_exam", "exam_id": "ex_ketone"},
+        {"label": "exam:ex_abg", "type": "order_exam", "exam_id": "ex_abg"},
+        {"label": "wait:20", "type": "wait", "minutes": 20},
+        {"label": "notes", "type": "update_notes", "notes": "O9 固定复核记录：按冻结动作完成问诊、检查、判断与处置，不补造未观察信息。"},
+        {
+          "label": "ddx",
+          "type": "differential",
+          "candidates": [
+            {"candidate_id": "gastroenteritis", "supporting_evidence": ["恶心呕吐"], "opposing_evidence": ["明显升高"], "evidence_actions": ["ask:gi", "wait:20"]},
+            {"candidate_id": "hyperosmolar_state", "supporting_evidence": ["明显升高"], "opposing_evidence": ["阳性（强）"], "evidence_actions": ["wait:20"]}
+          ]
+        },
+        {"label": "diagnosis", "type": "submit_diagnosis", "diagnosis": "糖尿病酮症酸中毒"},
+        {"label": "treatment:fluids_insulin", "type": "execute_treatment", "treatment_id": "fluids_insulin"},
+        {"label": "treatment:monitoring", "type": "execute_treatment", "treatment_id": "monitoring"}
+      ],
+      "reference": {"expected_direction": "hit", "note": "当前工程理想动作以满分为参照；O9 判定以三次方向一致为准，不要求真实模型必须满分。"}
+    }
+  ],
+  "secrets": "本计划不含密钥、令牌、认证头或供应商端点。"
+}

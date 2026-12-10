@@ -1,0 +1,127 @@
+{
+  "base_commit": "8fbd74f98af91a98ac72b3753142fff8f458d598",
+  "model_policy": "dual; at most three browser submissions; no retries",
+  "case_id": "CASE-001 (synthetic teaching case)",
+  "checks": [
+    {
+      "scenario": "single",
+      "name": "第 1 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "有高血压10年。",
+        "posted": "有高血压10年。"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "第 1 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "8258c5ee-3125-4fe0-8de6-3f541d9a00c5"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "一次操作只启动一次病人模型运行",
+      "ok": false,
+      "detail": {
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "反馈模型运行零次",
+      "ok": true,
+      "detail": {
+        "feedback_http_requests": 0
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "同一 request_id 可对上浏览器、API 和适配器 trace",
+      "ok": false,
+      "detail": {
+        "request_id": "2a552446-2574-4837-94a8-3717f4d52bf8"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "适配器 trace 与 MCP 提交边界可取",
+      "ok": false,
+      "detail": {}
+    },
+    {
+      "scenario": "browser",
+      "name": "无未捕获前端脚本错误",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "scenarios": {
+    "single": [
+      {
+        "scenario": "single",
+        "turn": 1,
+        "question": "有高血压吗？",
+        "request_id": "2a552446-2574-4837-94a8-3717f4d52bf8",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 19875,
+          "api_ready_ms": 19890,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 19875,
+            "validated": 19875,
+            "saved": 19890
+          }
+        },
+        "timings": {
+          "clickT": 571,
+          "postT": 20468.599999997765,
+          "visibleT": 20470.300000000745,
+          "paintT": 20480.599999997765
+        },
+        "durations_ms": {
+          "click_to_response_ms": 19897.6,
+          "click_to_visible_ms": 19899.3,
+          "click_to_paint_ms": 19909.6,
+          "response_to_visible_ms": 1.7,
+          "response_to_paint_ms": 12
+        },
+        "ui_latency_title": "应答 19.9 秒",
+        "posted_event": {
+          "event_id": "8258c5ee-3125-4fe0-8de6-3f541d9a00c5",
+          "seq": 1,
+          "answer": "有高血压10年。",
+          "replayed": false
+        },
+        "visible_answer": "有高血压10年。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "8258c5ee-3125-4fe0-8de6-3f541d9a00c5"
+        ],
+        "saved_ask_count": 1,
+        "fake_control_before": null,
+        "fake_control_after": null,
+        "feedback_http_requests": 0,
+        "adapter_trace": null,
+        "missing_fields": [
+          "adapter trace（当前 stack 未提供 __trace）",
+          "trusted_completion_ms",
+          "finalize_ms",
+          "MCP submit_fact_selection boundaries"
+        ],
+        "clock_notes": {
+          "browser": "performance.now() 同一浏览器时钟",
+          "api": "API process time.monotonic()，request_entry 为 0",
+          "adapter": "adapter trace 的 first_event/trusted_completion/total 以 client run() 为 0",
+          "mcp": "turn_boundaries 为 MCP 进程 time.time() 墙钟，不能与浏览器/API monotonic 直接相减"
+        }
+      }
+    ]
+  },
+  "page_errors": [],
+  "passed": false
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "scope": "同一台机器、同机新目录恢复；非容器迁移或异机恢复",
+  "backup": "E:\\AI数字病人临床思维训练\\local-only\\restore-drill-20261129c\\backup",
+  "restored_data": "E:\\AI数字病人临床思维训练\\local-only\\restore-drill-20261129c\\restored-data",
+  "session_id": "dbbae513-6f60-49fc-a0fd-73f271571635",
+  "case_public_id": "CASE-001",
+  "case_id": "STEMI-001",
+  "case_version": 3,
+  "timings_seconds": {
+    "backup_s": 0.03,
+    "restore_s": 0.03
+  },
+  "http_checks": [
+    {
+      "name": "恢复后教师可登录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师看到原班级",
+      "ok": true,
+      "detail": "[{'id': 'class-43365cd39e2b', 'name': '恢复演练班', 'teacher_id': 'account-1a54a0b8-ca53-41d0-b1b5-ef1ef013c7ad', 'created_at"
+    },
+    {
+      "name": "班级名册随备份恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师看到原任务且病例版本一致",
+      "ok": true,
+      "detail": "case=CASE-001@3"
+    },
+    {
+      "name": "恢复后学生可登录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学生看到原任务",
+      "ok": true,
+      "detail": "[{'id': 'task-8cfd1ec0f6bb', 'class_id': 'class-43365cd39e2b', 'case_public_id': 'CASE-001', 'title': '突发胸痛的成人模拟患者', 'no"
+    },
+    {
+      "name": "恢复后封存评分可访问",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "封存评分逐项一致",
+      "ok": true,
+      "detail": "5.0/14.0"
+    },
+    {
+      "name": "恢复后封存反馈可访问且环节一致",
+      "ok": true,
+      "detail": "stages=['病史采集', '检查选择', '鉴别诊断', '诊断', '治疗']"
+    },
+    {
+      "name": "已封存训练继续拒写",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "name": "恢复后可开新训练且为新会话",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新训练问诊正常作答",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "清单哈希不符的备份被拒绝恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "被拒绝的目标目录保持不存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已有目标的恢复被拒绝",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已有目标原文件字节不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后的服务进程正常退出",
+      "ok": true,
+      "detail": "exit_code=0"
+    }
+  ],
+  "passed": true,
+  "real_model_calls": 0,
+  "cleanup": "演练目录由调用方决定保留或删除；本脚本不删除任何数据"
+}

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "E:\\AI数字病人临床思维训练\\.venv\\Scripts\\python.exe",
+    "web/e2e/demo.py",
+    "--case",
+    "CASE-003",
+    "E:\\AI数字病人临床思维训练\\local-only\\failure-recovery-interrupted-case003"
+  ],
+  "start_json_observed": true,
+  "start_json": {
+    "command": [
+      "web/e2e/demo.py",
+      "--case",
+      "CASE-003",
+      "E:\\AI数字病人临床思维训练\\local-only\\failure-recovery-interrupted-case003"
+    ],
+    "public_case": "CASE-003",
+    "code_sha": "c6121620de8a66041ee0295a8ed8e118f4bae9b0",
+    "started_at": "2026-11-29T15:02:37.279022+00:00",
+    "note": "中断时保留本目录；重试请使用新的输出目录，不要覆盖失败批次"
+  },
+  "process_exit_code": 3221225786,
+  "files_after_interrupt": [
+    "start.json"
+  ],
+  "run_json_present": false,
+  "isolation_json_present": false,
+  "stdout_tail": "",
+  "classification": "interrupted; output directory retained as failed batch"
+}

@@ -1,0 +1,39 @@
+{
+  "source_sha256": "d018c0b061a85084d2d6b3fb1686958b5b50379f1d1e421f85f4cfa0c6eb88b7",
+  "request_id": "6f9b227f-1b4f-478c-98de-5c5800f3c7be",
+  "measurements": 1,
+  "browser_durations_ms": {
+    "click_to_response_ms": 9164.1,
+    "click_to_visible_ms": 9166.1,
+    "click_to_paint_ms": 9176.2,
+    "response_to_visible_ms": 2,
+    "response_to_paint_ms": 12.1
+  },
+  "api_stages_ms_since_request_entry": {
+    "request_entry": 0,
+    "classified": 0,
+    "adapter_returned": 9155,
+    "validated": 9155,
+    "saved": 9155
+  },
+  "client_ms_since_run_entry": {
+    "first_event_ms": 280,
+    "trusted_completion_ms": 9077,
+    "total_ms": 9125
+  },
+  "adapter_ms_since_select_facts_entry": {
+    "finalize_ms": 9155
+  },
+  "mcp_boundaries": [
+    {
+      "semantic": "submit_fact_selection_before_commit",
+      "timing_source": "mcp_process_wall_clock",
+      "at": 1796664653.8289824
+    },
+    {
+      "semantic": "submit_fact_selection_committed",
+      "timing_source": "mcp_process_wall_clock",
+      "at": 1796664653.8325784
+    }
+  ]
+}

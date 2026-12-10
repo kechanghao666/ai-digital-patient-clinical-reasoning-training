@@ -1,0 +1,159 @@
+{
+  "base_commit": "8fbd74f98af91a98ac72b3753142fff8f458d598",
+  "model_policy": "dual; at most three browser submissions; no retries",
+  "case_id": "CASE-001 (synthetic teaching case)",
+  "checks": [
+    {
+      "scenario": "single",
+      "name": "第 1 轮显示回答与 POST 事件一致",
+      "ok": true,
+      "detail": {
+        "visible": "有高血压10年。",
+        "posted": "有高血压10年。"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "第 1 轮 POST 事件已在服务端保存",
+      "ok": true,
+      "detail": {
+        "event_id": "6c3acaca-7705-4ed2-9e56-bd1e5ff9f847"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "页面未请求反馈接口",
+      "ok": true,
+      "detail": {
+        "feedbackRequests": 0
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "同一 request_id 可对上浏览器、API 和适配器 trace",
+      "ok": true,
+      "detail": {
+        "request_id": "59e7976d-d7ad-4a72-915c-328cd59623f3",
+        "adapter_request_id": "59e7976d-d7ad-4a72-915c-328cd59623f3"
+      }
+    },
+    {
+      "scenario": "single",
+      "name": "适配器 trace 与 MCP 提交边界可取",
+      "ok": true,
+      "detail": {
+        "trusted_completion_ms": 7500,
+        "finalize_ms": 7640,
+        "boundaries": [
+          {
+            "semantic": "submit_fact_selection_before_commit",
+            "request_id": "59e7976d-d7ad-4a72-915c-328cd59623f3",
+            "timing_source": "mcp_process_wall_clock",
+            "at": 1796140177.9358952,
+            "detail": ""
+          },
+          {
+            "semantic": "submit_fact_selection_committed",
+            "request_id": "59e7976d-d7ad-4a72-915c-328cd59623f3",
+            "timing_source": "mcp_process_wall_clock",
+            "at": 1796140177.9435139,
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "browser",
+      "name": "无未捕获前端脚本错误",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "scenarios": {
+    "single": [
+      {
+        "scenario": "single",
+        "turn": 1,
+        "question": "有高血压吗？",
+        "request_id": "59e7976d-d7ad-4a72-915c-328cd59623f3",
+        "server_timing": {
+          "replayed": false,
+          "answer_validated_ms": 7655,
+          "api_ready_ms": 7655,
+          "stages": {
+            "request_entry": 0,
+            "classified": 0,
+            "adapter_returned": 7655,
+            "validated": 7655,
+            "saved": 7655
+          }
+        },
+        "timings": {
+          "clickT": 367.5,
+          "postT": 8038.400000002235,
+          "visibleT": 8041,
+          "paintT": 8044.699999999255
+        },
+        "durations_ms": {
+          "click_to_response_ms": 7670.9,
+          "click_to_visible_ms": 7673.5,
+          "click_to_paint_ms": 7677.2,
+          "response_to_visible_ms": 2.6,
+          "response_to_paint_ms": 6.3
+        },
+        "ui_latency_title": "应答 7.7 秒",
+        "posted_event": {
+          "event_id": "6c3acaca-7705-4ed2-9e56-bd1e5ff9f847",
+          "seq": 1,
+          "answer": "有高血压10年。",
+          "replayed": false
+        },
+        "visible_answer": "有高血压10年。",
+        "answer_matches_posted": true,
+        "saved_event_ids": [
+          "6c3acaca-7705-4ed2-9e56-bd1e5ff9f847"
+        ],
+        "saved_ask_count": 1,
+        "fake_control_before": null,
+        "fake_control_after": null,
+        "feedback_http_requests": 0,
+        "adapter_trace": {
+          "trace": {
+            "request_id": "59e7976d-d7ad-4a72-915c-328cd59623f3",
+            "first_event_ms": 436,
+            "total_ms": 7578,
+            "trusted_completion_ms": 7500,
+            "finalize_ms": 7640,
+            "boundaries": [
+              {
+                "semantic": "submit_fact_selection_before_commit",
+                "request_id": "59e7976d-d7ad-4a72-915c-328cd59623f3",
+                "timing_source": "mcp_process_wall_clock",
+                "at": 1796140177.9358952,
+                "detail": ""
+              },
+              {
+                "semantic": "submit_fact_selection_committed",
+                "request_id": "59e7976d-d7ad-4a72-915c-328cd59623f3",
+                "timing_source": "mcp_process_wall_clock",
+                "at": 1796140177.9435139,
+                "detail": ""
+              }
+            ]
+          }
+        },
+        "missing_fields": [],
+        "clock_notes": {
+          "browser": "performance.now() 同一浏览器时钟",
+          "api": "API process time.monotonic()，request_entry 为 0",
+          "adapter": "adapter trace 的 first_event/trusted_completion/total 以 client run() 为 0",
+          "mcp": "turn_boundaries 为 MCP 进程 time.time() 墙钟，不能与浏览器/API monotonic 直接相减"
+        },
+        "platform_run_counts": null,
+        "first_visible_within_5s": false
+      }
+    ]
+  },
+  "page_errors": [],
+  "passed": true
+}

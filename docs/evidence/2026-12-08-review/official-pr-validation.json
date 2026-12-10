@@ -1,0 +1,1377 @@
+{
+  "date_beijing": "2026-12-08",
+  "source_tree": "2a38e32729eefb5626041fc03ea6c967a94dda6d",
+  "platform": "Nexent v2.8.4",
+  "scope": "Re-imported audited public JSON into new roles on the same platform instance; isolated app databases; real provider; synthetic accounts and cases",
+  "source_exports": [
+    {
+      "role": "patient",
+      "source_id": 10,
+      "public_path": "agent.json",
+      "display_name": "AI数字病人临床思维训练",
+      "model": [
+        "讯飞星火 Spark X2.6-4B"
+      ],
+      "source_export_sha256": "c5f654927094ac30ed927f1bc6865085379a7229eebf20a4616190ebdf434f70",
+      "response_sha256": "a680d4af8be8f18d4a2b80df34c862620003552567061f7a7d37ec43ff6228c5",
+      "public_sha256": "e86cff82a0e7f4683b1fab466d3e3feeeeaa3880b2ca45ee5f12d6fd011a334c",
+      "mapped_paths": [
+        "$.agent_info.10.tenant_id",
+        "$.mcp_info[0].mcp_url"
+      ]
+    },
+    {
+      "role": "feedback",
+      "source_id": 11,
+      "public_path": "feedback/agent.json",
+      "display_name": "AI数字病人临床思维训练-教学反馈",
+      "model": [
+        "讯飞星火 Spark X2.6-4B"
+      ],
+      "source_export_sha256": "859cbecfc5b610f02f02d8313f22660f7a13d3641dd57dd8334c1380e1f9cd1c",
+      "response_sha256": "ef164ac103afa908b5fcee110f009a054dcd06bd972fed1172ae4588cfae1102",
+      "public_sha256": "696b898ec62cc24f8fbb9e77ed0f0d00d71c322a40b5cbbf77f02c6cf8f7bbd5",
+      "mapped_paths": [
+        "$.agent_info.11.tenant_id",
+        "$.mcp_info[0].mcp_url",
+        "$.agent_info.11.tools[3].params.index_names[0]"
+      ]
+    }
+  ],
+  "reimport": {
+    "patient": {
+      "name": "verify_delivery_patient_20261208",
+      "id": 12,
+      "publish": 200,
+      "import": 200
+    },
+    "feedback": {
+      "name": "verify_delivery_feedback_20261208",
+      "id": 13,
+      "publish": 200,
+      "import": 200
+    }
+  },
+  "protocols": {
+    "patient": "dual",
+    "feedback": "compact"
+  },
+  "first_pass": [
+    {
+      "case": "CASE-001",
+      "steps": [
+        [
+          "start",
+          200
+        ],
+        [
+          "ask",
+          200
+        ],
+        [
+          "ex_ecg",
+          200
+        ],
+        [
+          "ex_troponin",
+          200
+        ],
+        [
+          "wait",
+          200
+        ],
+        [
+          "results",
+          200
+        ],
+        [
+          "note",
+          200
+        ],
+        [
+          "aspirin",
+          200
+        ],
+        [
+          "reperfusion_pathway",
+          200
+        ],
+        [
+          "diagnosis",
+          200
+        ],
+        [
+          "seal",
+          200
+        ],
+        [
+          "score",
+          200
+        ],
+        [
+          "feedback",
+          502
+        ]
+      ],
+      "session_id": "a80c84aa-6d16-46a0-b214-9eee245b45ab",
+      "version": 3,
+      "ask_full_ms": 7433,
+      "answer_saved": true,
+      "returned_exams": 2,
+      "score": [
+        10.0,
+        14.0
+      ],
+      "ok": false,
+      "failed": "feedback: HTTP 502"
+    },
+    {
+      "case": "CASE-002",
+      "steps": [
+        [
+          "start",
+          200
+        ],
+        [
+          "ask",
+          502
+        ]
+      ],
+      "session_id": "2abd39ca-5869-40bc-98b2-90535ab0957f",
+      "version": 2,
+      "ok": false,
+      "failed": "ask: HTTP 502"
+    },
+    {
+      "case": "CASE-003",
+      "steps": [
+        [
+          "start",
+          200
+        ],
+        [
+          "ask",
+          200
+        ],
+        [
+          "ex_ct_head",
+          200
+        ],
+        [
+          "ex_glucose",
+          200
+        ],
+        [
+          "ex_ecg",
+          200
+        ],
+        [
+          "wait",
+          200
+        ],
+        [
+          "results",
+          200
+        ],
+        [
+          "note",
+          200
+        ],
+        [
+          "stroke_pathway",
+          200
+        ],
+        [
+          "supportive_care",
+          200
+        ],
+        [
+          "diagnosis",
+          200
+        ],
+        [
+          "seal",
+          200
+        ],
+        [
+          "score",
+          200
+        ],
+        [
+          "feedback",
+          200
+        ],
+        [
+          "saved_feedback",
+          200
+        ]
+      ],
+      "session_id": "71f9642c-6e61-4037-8bb5-041bad23db8f",
+      "version": 2,
+      "ask_full_ms": 5555,
+      "answer_saved": true,
+      "returned_exams": 3,
+      "score": [
+        12.0,
+        17.0
+      ],
+      "feedback_source": "nexent",
+      "feedback_items": 5,
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "student_feedback_status": "pending_teacher_review",
+      "ok": true
+    },
+    {
+      "case": "CASE-004",
+      "steps": [
+        [
+          "start",
+          200
+        ],
+        [
+          "ask",
+          200
+        ],
+        [
+          "ex_cxr",
+          200
+        ],
+        [
+          "ex_cbc",
+          200
+        ],
+        [
+          "ex_spo2",
+          200
+        ],
+        [
+          "wait",
+          200
+        ],
+        [
+          "results",
+          200
+        ],
+        [
+          "note",
+          200
+        ],
+        [
+          "antibiotics",
+          200
+        ],
+        [
+          "oxygen_support",
+          200
+        ],
+        [
+          "diagnosis",
+          200
+        ],
+        [
+          "seal",
+          200
+        ],
+        [
+          "score",
+          200
+        ],
+        [
+          "feedback",
+          502
+        ]
+      ],
+      "session_id": "95f5fd08-99d8-48f1-9dcc-4b19f0dfe07c",
+      "version": 2,
+      "ask_full_ms": 4896,
+      "answer_saved": true,
+      "returned_exams": 3,
+      "score": [
+        11.0,
+        16.0
+      ],
+      "ok": false,
+      "failed": "feedback: HTTP 502"
+    },
+    {
+      "case": "CASE-005",
+      "steps": [
+        [
+          "start",
+          200
+        ],
+        [
+          "ask",
+          200
+        ],
+        [
+          "ex_glucose",
+          200
+        ],
+        [
+          "ex_ketone",
+          200
+        ],
+        [
+          "ex_abg",
+          200
+        ],
+        [
+          "wait",
+          200
+        ],
+        [
+          "results",
+          200
+        ],
+        [
+          "note",
+          200
+        ],
+        [
+          "fluids_insulin",
+          200
+        ],
+        [
+          "monitoring",
+          200
+        ],
+        [
+          "diagnosis",
+          200
+        ],
+        [
+          "seal",
+          200
+        ],
+        [
+          "score",
+          200
+        ],
+        [
+          "feedback",
+          200
+        ],
+        [
+          "saved_feedback",
+          200
+        ]
+      ],
+      "session_id": "aa6c11ef-ea52-422f-81ff-29fb8931605c",
+      "version": 2,
+      "ask_full_ms": 5499,
+      "answer_saved": true,
+      "returned_exams": 3,
+      "score": [
+        10.0,
+        17.0
+      ],
+      "feedback_source": "nexent",
+      "feedback_items": 5,
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "student_feedback_status": "pending_teacher_review",
+      "ok": true
+    }
+  ],
+  "fresh_session_rechecks": [
+    {
+      "case": "CASE-001",
+      "steps": [
+        [
+          "start",
+          200
+        ],
+        [
+          "ask",
+          200
+        ],
+        [
+          "ex_ecg",
+          200
+        ],
+        [
+          "ex_troponin",
+          200
+        ],
+        [
+          "wait",
+          200
+        ],
+        [
+          "results",
+          200
+        ],
+        [
+          "note",
+          200
+        ],
+        [
+          "aspirin",
+          200
+        ],
+        [
+          "reperfusion_pathway",
+          200
+        ],
+        [
+          "diagnosis",
+          200
+        ],
+        [
+          "seal",
+          200
+        ],
+        [
+          "score",
+          200
+        ],
+        [
+          "feedback",
+          200
+        ],
+        [
+          "saved_feedback",
+          200
+        ]
+      ],
+      "session_id": "bd253e6f-bd34-42d3-9042-d610d10b7ba1",
+      "version": 3,
+      "ask_full_ms": 5855,
+      "answer_saved": true,
+      "returned_exams": 2,
+      "score": [
+        10.0,
+        14.0
+      ],
+      "feedback_source": "nexent",
+      "feedback_items": 5,
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "student_feedback_status": "pending_teacher_review",
+      "ok": true
+    },
+    {
+      "case": "CASE-002",
+      "steps": [
+        [
+          "start",
+          200
+        ],
+        [
+          "ask",
+          200
+        ],
+        [
+          "ex_us",
+          200
+        ],
+        [
+          "ex_cbc",
+          200
+        ],
+        [
+          "ex_urine",
+          200
+        ],
+        [
+          "wait",
+          200
+        ],
+        [
+          "results",
+          200
+        ],
+        [
+          "note",
+          200
+        ],
+        [
+          "surgical_consult",
+          200
+        ],
+        [
+          "fluids_antibiotics",
+          200
+        ],
+        [
+          "diagnosis",
+          200
+        ],
+        [
+          "seal",
+          200
+        ],
+        [
+          "score",
+          200
+        ],
+        [
+          "feedback",
+          200
+        ],
+        [
+          "saved_feedback",
+          200
+        ]
+      ],
+      "session_id": "c973161b-d719-4697-9284-6275b30e5e01",
+      "version": 2,
+      "ask_full_ms": 5077,
+      "answer_saved": true,
+      "returned_exams": 3,
+      "score": [
+        11.0,
+        17.0
+      ],
+      "feedback_source": "nexent",
+      "feedback_items": 5,
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "student_feedback_status": "pending_teacher_review",
+      "ok": true
+    },
+    {
+      "case": "CASE-004",
+      "steps": [
+        [
+          "start",
+          200
+        ],
+        [
+          "ask",
+          200
+        ],
+        [
+          "ex_cxr",
+          200
+        ],
+        [
+          "ex_cbc",
+          200
+        ],
+        [
+          "ex_spo2",
+          200
+        ],
+        [
+          "wait",
+          200
+        ],
+        [
+          "results",
+          200
+        ],
+        [
+          "note",
+          200
+        ],
+        [
+          "antibiotics",
+          200
+        ],
+        [
+          "oxygen_support",
+          200
+        ],
+        [
+          "diagnosis",
+          200
+        ],
+        [
+          "seal",
+          200
+        ],
+        [
+          "score",
+          200
+        ],
+        [
+          "feedback",
+          200
+        ],
+        [
+          "saved_feedback",
+          200
+        ]
+      ],
+      "session_id": "b1a09733-fac6-47ad-8a70-d70d69c5d239",
+      "version": 2,
+      "ask_full_ms": 4409,
+      "answer_saved": true,
+      "returned_exams": 3,
+      "score": [
+        11.0,
+        16.0
+      ],
+      "feedback_source": "nexent",
+      "feedback_items": 5,
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "student_feedback_status": "pending_teacher_review",
+      "ok": true
+    }
+  ],
+  "browser": {
+    "real_mode": true,
+    "click_to_headers_ms": 9164.1,
+    "click_to_visible_ms": 9166.1,
+    "within_5s": false,
+    "checks_passed": true,
+    "missing_timing_fields": [],
+    "raw_sha256": "d018c0b061a85084d2d6b3fb1686958b5b50379f1d1e421f85f4cfa0c6eb88b7"
+  },
+  "earlier_attempts": {
+    "initial_spark_review_tool": [
+      {
+        "case": "CASE-001",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_ecg",
+            200
+          ],
+          [
+            "ex_troponin",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "aspirin",
+            200
+          ],
+          [
+            "reperfusion_pathway",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            504
+          ]
+        ],
+        "session_id": "608c106c-8521-4da6-a28c-acf8d99e61f9",
+        "version": 3,
+        "ask_full_ms": 8470,
+        "answer_saved": true,
+        "score": [
+          10.0,
+          14.0
+        ],
+        "ok": false,
+        "failed": "feedback: HTTP 504"
+      },
+      {
+        "case": "CASE-002",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            502
+          ]
+        ],
+        "session_id": "04df6b19-00da-4153-9d7f-e56ae232cad2",
+        "version": 2,
+        "ok": false,
+        "failed": "ask: HTTP 502"
+      },
+      {
+        "case": "CASE-003",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_ct_head",
+            200
+          ],
+          [
+            "ex_glucose",
+            200
+          ],
+          [
+            "ex_ecg",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "stroke_pathway",
+            200
+          ],
+          [
+            "supportive_care",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            504
+          ]
+        ],
+        "session_id": "9d22289d-094f-461f-954d-73e2e741b8bc",
+        "version": 2,
+        "ask_full_ms": 6012,
+        "answer_saved": true,
+        "score": [
+          12.0,
+          17.0
+        ],
+        "ok": false,
+        "failed": "feedback: HTTP 504"
+      },
+      {
+        "case": "CASE-004",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_cxr",
+            200
+          ],
+          [
+            "ex_cbc",
+            200
+          ],
+          [
+            "ex_spo2",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "antibiotics",
+            200
+          ],
+          [
+            "oxygen_support",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            504
+          ]
+        ],
+        "session_id": "455275b8-ba99-4083-9022-77dd5a3b32e8",
+        "version": 2,
+        "ask_full_ms": 4966,
+        "answer_saved": true,
+        "score": [
+          11.0,
+          16.0
+        ],
+        "ok": false,
+        "failed": "feedback: HTTP 504"
+      },
+      {
+        "case": "CASE-005",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_glucose",
+            200
+          ],
+          [
+            "ex_ketone",
+            200
+          ],
+          [
+            "ex_abg",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "fluids_insulin",
+            200
+          ],
+          [
+            "monitoring",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            504
+          ]
+        ],
+        "session_id": "69868385-611e-4953-a676-778cb6712651",
+        "version": 2,
+        "ask_full_ms": 5788,
+        "answer_saved": true,
+        "score": [
+          10.0,
+          17.0
+        ],
+        "ok": false,
+        "failed": "feedback: HTTP 504"
+      }
+    ],
+    "qwen_candidate": [
+      {
+        "case": "CASE-001",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            502
+          ]
+        ],
+        "session_id": "1b832f04-7cdd-4a95-bab1-dffbac004455",
+        "version": 3,
+        "ok": false,
+        "failed": "ask: HTTP 502"
+      },
+      {
+        "case": "CASE-002",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            502
+          ]
+        ],
+        "session_id": "e2fe39cd-5f22-455d-9d57-f7515ec78aec",
+        "version": 2,
+        "ok": false,
+        "failed": "ask: HTTP 502"
+      },
+      {
+        "case": "CASE-003",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            502
+          ]
+        ],
+        "session_id": "5dd5a4d5-2f4c-41a3-9b95-d355f0566bcf",
+        "version": 2,
+        "ok": false,
+        "failed": "ask: HTTP 502"
+      },
+      {
+        "case": "CASE-004",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            502
+          ]
+        ],
+        "session_id": "34c637ae-355a-4f8b-9e12-9d54d4c63474",
+        "version": 2,
+        "ok": false,
+        "failed": "ask: HTTP 502"
+      },
+      {
+        "case": "CASE-005",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            502
+          ]
+        ],
+        "session_id": "cc629068-07d5-438c-a36d-89b01270fc85",
+        "version": 2,
+        "ok": false,
+        "failed": "ask: HTTP 502"
+      }
+    ],
+    "spark_compact_before_final_export": [
+      {
+        "case": "CASE-001",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_ecg",
+            200
+          ],
+          [
+            "ex_troponin",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "aspirin",
+            200
+          ],
+          [
+            "reperfusion_pathway",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            200
+          ],
+          [
+            "saved_feedback",
+            200
+          ]
+        ],
+        "session_id": "9079b776-595e-46c3-9304-d8969cc3d09a",
+        "version": 3,
+        "ask_full_ms": 5557,
+        "answer_saved": true,
+        "score": [
+          10.0,
+          14.0
+        ],
+        "feedback_source": "nexent",
+        "feedback_status": "pending_teacher_review",
+        "ok": true
+      },
+      {
+        "case": "CASE-002",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_us",
+            200
+          ],
+          [
+            "ex_cbc",
+            200
+          ],
+          [
+            "ex_urine",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "surgical_consult",
+            200
+          ],
+          [
+            "fluids_antibiotics",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            200
+          ],
+          [
+            "saved_feedback",
+            200
+          ]
+        ],
+        "session_id": "3d60df46-6d1a-43e8-bbed-69a14c995bf7",
+        "version": 2,
+        "ask_full_ms": 4965,
+        "answer_saved": true,
+        "score": [
+          11.0,
+          17.0
+        ],
+        "feedback_source": "nexent",
+        "feedback_status": "pending_teacher_review",
+        "ok": true
+      },
+      {
+        "case": "CASE-003",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_ct_head",
+            200
+          ],
+          [
+            "ex_glucose",
+            200
+          ],
+          [
+            "ex_ecg",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "stroke_pathway",
+            200
+          ],
+          [
+            "supportive_care",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            200
+          ],
+          [
+            "saved_feedback",
+            200
+          ]
+        ],
+        "session_id": "3ca087a4-2238-40ff-b62a-b5056c16e5b9",
+        "version": 2,
+        "ask_full_ms": 4238,
+        "answer_saved": true,
+        "score": [
+          12.0,
+          17.0
+        ],
+        "feedback_source": "nexent",
+        "feedback_status": "pending_teacher_review",
+        "ok": true
+      },
+      {
+        "case": "CASE-004",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_cxr",
+            200
+          ],
+          [
+            "ex_cbc",
+            200
+          ],
+          [
+            "ex_spo2",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "antibiotics",
+            200
+          ],
+          [
+            "oxygen_support",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            502
+          ]
+        ],
+        "session_id": "b7452ce0-16b2-4468-8d80-46d34f906eda",
+        "version": 2,
+        "ask_full_ms": 6373,
+        "answer_saved": true,
+        "score": [
+          11.0,
+          16.0
+        ],
+        "ok": false,
+        "failed": "feedback: HTTP 502"
+      },
+      {
+        "case": "CASE-005",
+        "steps": [
+          [
+            "start",
+            200
+          ],
+          [
+            "ask",
+            200
+          ],
+          [
+            "ex_glucose",
+            200
+          ],
+          [
+            "ex_ketone",
+            200
+          ],
+          [
+            "ex_abg",
+            200
+          ],
+          [
+            "wait",
+            200
+          ],
+          [
+            "note",
+            200
+          ],
+          [
+            "fluids_insulin",
+            200
+          ],
+          [
+            "monitoring",
+            200
+          ],
+          [
+            "diagnosis",
+            200
+          ],
+          [
+            "seal",
+            200
+          ],
+          [
+            "score",
+            200
+          ],
+          [
+            "feedback",
+            200
+          ],
+          [
+            "saved_feedback",
+            200
+          ]
+        ],
+        "session_id": "74683acd-41f2-4c67-be93-7c158675c79b",
+        "version": 2,
+        "ask_full_ms": 8229,
+        "answer_saved": true,
+        "score": [
+          10.0,
+          17.0
+        ],
+        "feedback_source": "nexent",
+        "feedback_status": "pending_teacher_review",
+        "ok": true
+      }
+    ]
+  },
+  "independent_clean_nexent_instance": false,
+  "human_acceptance": false
+}

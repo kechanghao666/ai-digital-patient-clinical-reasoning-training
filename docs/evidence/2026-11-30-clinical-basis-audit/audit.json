@@ -1,0 +1,923 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "e8810a5b61634a781c946c4300debda8dd7f77a1",
+  "knowledge_library": {
+    "version": 2,
+    "status": "draft_unreviewed",
+    "audience": "feedback_chain_only",
+    "notice": "教学依据为项目自行概括的要点，不含指南逐字摘录；未经医学审核，不得作为诊疗依据。引用条目仅给出公开文献题名，页码与条款待审核者对照原文。禁止挂载到学生问诊智能体或其检索库。"
+  },
+  "items": [
+    {
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "stage": "病史采集",
+      "specialty_basis": [
+        {
+          "basis_id": "kb_chest_pain_history",
+          "title": "缺血性胸痛的病史采集要点",
+          "file": "kb_chest_pain_history.md",
+          "sources": [
+            "2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        },
+        {
+          "basis_id": "kb_aspirin_consideration",
+          "title": "阿司匹林使用的教学考虑",
+          "file": "kb_aspirin_consideration.md",
+          "sources": [
+            "2023 ESC Guidelines for the management of acute coronary syndromes（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "专科依据",
+      "clinical_missing": false
+    },
+    {
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "stage": "检查选择",
+      "specialty_basis": [
+        {
+          "basis_id": "kb_ecg_first",
+          "title": "疑似急性冠脉综合征应尽早完成心电图",
+          "file": "kb_ecg_first.md",
+          "sources": [
+            "2023 ESC Guidelines for the management of acute coronary syndromes（题名，条款待核对）",
+            "2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        },
+        {
+          "basis_id": "kb_troponin_role",
+          "title": "肌钙蛋白的作用与不应等待的情形",
+          "file": "kb_troponin_role.md",
+          "sources": [
+            "2023 ESC Guidelines for the management of acute coronary syndromes（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "专科依据",
+      "clinical_missing": false
+    },
+    {
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "stage": "鉴别诊断",
+      "specialty_basis": [
+        {
+          "basis_id": "kb_ddx_aortic_dissection",
+          "title": "胸痛鉴别：主动脉夹层",
+          "file": "kb_ddx_aortic_dissection.md",
+          "sources": [
+            "2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        },
+        {
+          "basis_id": "kb_ddx_pulmonary_embolism",
+          "title": "胸痛鉴别：急性肺栓塞",
+          "file": "kb_ddx_pulmonary_embolism.md",
+          "sources": [
+            "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "专科依据",
+      "clinical_missing": false
+    },
+    {
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "stage": "诊断",
+      "specialty_basis": [
+        {
+          "basis_id": "kb_troponin_role",
+          "title": "肌钙蛋白的作用与不应等待的情形",
+          "file": "kb_troponin_role.md",
+          "sources": [
+            "2023 ESC Guidelines for the management of acute coronary syndromes（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        },
+        {
+          "basis_id": "kb_stemi_ecg_criteria",
+          "title": "STEMI的心电图诊断思路",
+          "file": "kb_stemi_ecg_criteria.md",
+          "sources": [
+            "Fourth Universal Definition of Myocardial Infarction (2018)（题名，条款待核对）",
+            "急性ST段抬高型心肌梗死诊断和治疗指南（2019，中华医学会心血管病学分会）（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "专科依据",
+      "clinical_missing": false
+    },
+    {
+      "case_id": "STEMI-001",
+      "case_version": 3,
+      "stage": "治疗",
+      "specialty_basis": [
+        {
+          "basis_id": "kb_reperfusion_timing",
+          "title": "STEMI再灌注的时间目标",
+          "file": "kb_reperfusion_timing.md",
+          "sources": [
+            "2023 ESC Guidelines for the management of acute coronary syndromes（题名，条款待核对）",
+            "急性ST段抬高型心肌梗死诊断和治疗指南（2019，中华医学会心血管病学分会）（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        },
+        {
+          "basis_id": "kb_aspirin_consideration",
+          "title": "阿司匹林使用的教学考虑",
+          "file": "kb_aspirin_consideration.md",
+          "sources": [
+            "2023 ESC Guidelines for the management of acute coronary syndromes（题名，条款待核对）"
+          ],
+          "revision": 1,
+          "applies_to_versions": {
+            "STEMI-001": [
+              1,
+              2,
+              3
+            ]
+          },
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "专科依据",
+      "clinical_missing": false
+    },
+    {
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "stage": "病史采集",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "stage": "检查选择",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "stage": "鉴别诊断",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "stage": "诊断",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "stage": "治疗",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "stage": "病史采集",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "stage": "检查选择",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "stage": "鉴别诊断",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "stage": "诊断",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "stage": "治疗",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "stage": "病史采集",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "stage": "检查选择",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "stage": "鉴别诊断",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "stage": "诊断",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "stage": "治疗",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "stage": "病史采集",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "stage": "检查选择",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "stage": "鉴别诊断",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "stage": "诊断",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    },
+    {
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "stage": "治疗",
+      "specialty_basis": [],
+      "general_teaching_material": [
+        {
+          "basis_id": "kb_feedback_principles",
+          "title": "训练反馈的撰写原则",
+          "file": "kb_feedback_principles.md",
+          "sources": [
+            "项目自拟的反馈撰写规范"
+          ],
+          "revision": 1,
+          "review_status": "draft_unreviewed"
+        }
+      ],
+      "specialty_status": "仅通用教学材料",
+      "clinical_missing": true
+    }
+  ],
+  "summary": {
+    "total": 25,
+    "specialty_covered": 5,
+    "general_only": 20,
+    "missing_specialty": 20,
+    "review_status": "draft_unreviewed（全部条目未医学审核）"
+  },
+  "linked_issues": {
+    "unresolved_error_slots": [
+      {
+        "slot_id": "STEMI-001-2",
+        "case_id": "STEMI-001",
+        "case_version": 3,
+        "path": "漏检查",
+        "question": "漏检查/检查前延误是否应触发恶化、从何时起算、阈值和例外是什么？"
+      },
+      {
+        "slot_id": "STEMI-001-4",
+        "case_id": "STEMI-001",
+        "case_version": 3,
+        "path": "不当检查",
+        "question": "哪些检查属于不当检查；仅扣分、进入复核还是经明确因果触发恶化；例外是什么？"
+      },
+      {
+        "slot_id": "STEMI-001-5",
+        "case_id": "STEMI-001",
+        "case_version": 3,
+        "path": "不当处置",
+        "question": "哪些处置在哪些安全证据缺失时属于不当；是否触发恶化及时间锚点；评分与反馈如何呈现？"
+      },
+      {
+        "slot_id": "APPY-001-2",
+        "case_id": "APPY-001",
+        "case_version": 2,
+        "path": "漏检查",
+        "question": "漏检查/检查前延误是否应触发恶化、从何时起算、阈值和例外是什么？"
+      },
+      {
+        "slot_id": "APPY-001-4",
+        "case_id": "APPY-001",
+        "case_version": 2,
+        "path": "不当检查",
+        "question": "哪些检查属于不当检查；仅扣分、进入复核还是经明确因果触发恶化；例外是什么？"
+      },
+      {
+        "slot_id": "APPY-001-5",
+        "case_id": "APPY-001",
+        "case_version": 2,
+        "path": "不当处置",
+        "question": "哪些处置在哪些安全证据缺失时属于不当；是否触发恶化及时间锚点；评分与反馈如何呈现？"
+      },
+      {
+        "slot_id": "STROKE-001-2",
+        "case_id": "STROKE-001",
+        "case_version": 2,
+        "path": "漏检查",
+        "question": "漏检查/检查前延误是否应触发恶化、从何时起算、阈值和例外是什么？"
+      },
+      {
+        "slot_id": "STROKE-001-4",
+        "case_id": "STROKE-001",
+        "case_version": 2,
+        "path": "不当检查",
+        "question": "哪些检查属于不当检查；仅扣分、进入复核还是经明确因果触发恶化；例外是什么？"
+      },
+      {
+        "slot_id": "STROKE-001-5",
+        "case_id": "STROKE-001",
+        "case_version": 2,
+        "path": "不当处置",
+        "question": "哪些处置在哪些安全证据缺失时属于不当；是否触发恶化及时间锚点；评分与反馈如何呈现？"
+      },
+      {
+        "slot_id": "CAP-001-2",
+        "case_id": "CAP-001",
+        "case_version": 2,
+        "path": "漏检查",
+        "question": "漏检查/检查前延误是否应触发恶化、从何时起算、阈值和例外是什么？"
+      },
+      {
+        "slot_id": "CAP-001-4",
+        "case_id": "CAP-001",
+        "case_version": 2,
+        "path": "不当检查",
+        "question": "哪些检查属于不当检查；仅扣分、进入复核还是经明确因果触发恶化；例外是什么？"
+      },
+      {
+        "slot_id": "CAP-001-5",
+        "case_id": "CAP-001",
+        "case_version": 2,
+        "path": "不当处置",
+        "question": "哪些处置在哪些安全证据缺失时属于不当；是否触发恶化及时间锚点；评分与反馈如何呈现？"
+      },
+      {
+        "slot_id": "DKA-001-2",
+        "case_id": "DKA-001",
+        "case_version": 2,
+        "path": "漏检查",
+        "question": "漏检查/检查前延误是否应触发恶化、从何时起算、阈值和例外是什么？"
+      },
+      {
+        "slot_id": "DKA-001-4",
+        "case_id": "DKA-001",
+        "case_version": 2,
+        "path": "不当检查",
+        "question": "哪些检查属于不当检查；仅扣分、进入复核还是经明确因果触发恶化；例外是什么？"
+      },
+      {
+        "slot_id": "DKA-001-5",
+        "case_id": "DKA-001",
+        "case_version": 2,
+        "path": "不当处置",
+        "question": "哪些处置在哪些安全证据缺失时属于不当；是否触发恶化及时间锚点；评分与反馈如何呈现？"
+      }
+    ],
+    "cap_4_scoring_differences": [
+      {
+        "run_index": 35,
+        "case_id": "CAP-001",
+        "case_version": 1,
+        "scenario_id": "S3_one_shot_dyspnea",
+        "stage": "病史采集",
+        "rubric": "询问气短和呼吸困难"
+      },
+      {
+        "run_index": 36,
+        "case_id": "CAP-001",
+        "case_version": 1,
+        "scenario_id": "S2_dyspnea_two_questions",
+        "stage": "病史采集",
+        "rubric": "询问气短和呼吸困难"
+      },
+      {
+        "run_index": 39,
+        "case_id": "CAP-001",
+        "case_version": 2,
+        "scenario_id": "S3_one_shot_dyspnea",
+        "stage": "病史采集",
+        "rubric": "询问气短和呼吸困难"
+      },
+      {
+        "run_index": 40,
+        "case_id": "CAP-001",
+        "case_version": 2,
+        "scenario_id": "S2_dyspnea_two_questions",
+        "stage": "病史采集",
+        "rubric": "询问气短和呼吸困难"
+      }
+    ],
+    "teaching_ambiguities_10": [
+      {
+        "run_index": 37,
+        "case_id": "CAP-001",
+        "case_version": 1,
+        "scenario_id": "S1c_dyspnea_then_vague",
+        "stage": "病史采集",
+        "rubric": "询问气短和呼吸困难"
+      },
+      {
+        "run_index": 41,
+        "case_id": "CAP-001",
+        "case_version": 2,
+        "scenario_id": "S1c_dyspnea_then_vague",
+        "stage": "病史采集",
+        "rubric": "询问气短和呼吸困难"
+      },
+      {
+        "run_index": 78,
+        "case_id": "DKA-001",
+        "case_version": 1,
+        "scenario_id": "S2b_generic_stop_medication",
+        "stage": "病史采集",
+        "rubric": "询问诱因和胰岛素是否中断"
+      },
+      {
+        "run_index": 84,
+        "case_id": "DKA-001",
+        "case_version": 2,
+        "scenario_id": "S2b_generic_stop_medication",
+        "stage": "病史采集",
+        "rubric": "询问诱因和胰岛素是否中断"
+      },
+      {
+        "run_index": 87,
+        "case_id": "STROKE-001",
+        "case_version": 1,
+        "scenario_id": "S1c_onset_time_then_vague",
+        "stage": "病史采集",
+        "rubric": "询问起病的具体时间"
+      },
+      {
+        "run_index": 91,
+        "case_id": "STROKE-001",
+        "case_version": 2,
+        "scenario_id": "S1c_onset_time_then_vague",
+        "stage": "病史采集",
+        "rubric": "询问起病的具体时间"
+      },
+      {
+        "run_index": 95,
+        "case_id": "STROKE-001",
+        "case_version": 1,
+        "scenario_id": "S1c_afib_then_vague",
+        "stage": "病史采集",
+        "rubric": "询问房颤等心脏病史"
+      },
+      {
+        "run_index": 99,
+        "case_id": "STROKE-001",
+        "case_version": 2,
+        "scenario_id": "S1c_afib_then_vague",
+        "stage": "病史采集",
+        "rubric": "询问房颤等心脏病史"
+      },
+      {
+        "run_index": 105,
+        "case_id": "STROKE-001",
+        "case_version": 1,
+        "scenario_id": "S2b_surgery_without_trauma_word",
+        "stage": "病史采集",
+        "rubric": "询问抗凝药、出血和手术外伤史"
+      },
+      {
+        "run_index": 110,
+        "case_id": "STROKE-001",
+        "case_version": 2,
+        "scenario_id": "S2b_surgery_without_trauma_word",
+        "stage": "病史采集",
+        "rubric": "询问抗凝药、出血和手术外伤史"
+      }
+    ]
+  },
+  "note": "25 个环节 = 5 个冻结病例版本 × 5 个评分环节；通用反馈规范覆盖全部环节，但不是专科临床依据。医学结论和审核状态由临床人员填写。"
+}

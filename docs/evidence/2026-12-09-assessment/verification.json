@@ -1,0 +1,115 @@
+{
+  "base": "b277de0a54983889fd5945e51358dd432652e86b",
+  "scope": "工程复核，独立临时库和合成账号",
+  "pytest": "1113 passed in 220.90s (0:03:40)",
+  "frontend": {
+    "typecheck": true,
+    "build": true
+  },
+  "browser": {
+    "public_case": "CASE-002",
+    "source_sha256": {
+      "web/e2e/demo.py": "d7178c0349feaeb41009c314dc2cd44584a85ce4918951b9cff71b0abf60b2fb",
+      "web/e2e/smoke.mjs": "57a38668fb692d5bb4a393016f541cadf5ec4789467d42407bc65750cac6a73c",
+      "web/e2e/o10a_stack.py": "e6fbfd23cbce554787cc3f90e478b79349c56b4c58468dd96dfc02eec05ca448",
+      "web/dist/index.html": "24d8f4ea079a090ba15b04b53be0eca4adb7102a45c3f17d940ca68d6ecd5773",
+      "web/dist/assets/main.js": "df2e89e0a0ece783a2888533a4243afe106d30386669b25bbdb26776b838f603"
+    },
+    "temporary_data_removed": true,
+    "checks_passed": 15,
+    "checks_total": 15
+  },
+  "steps": [
+    {
+      "name": "登录页与合规提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师建班并导入学生，获得一次性初始密码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "布置训练任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首次登录强制改密后进入我的任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "正式考核隐藏量表、问诊域与起始提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "问诊 5 轮全部得到回答",
+      "ok": true,
+      "detail": "兜底 0"
+    },
+    {
+      "name": "检查从全院目录选择，不预先给出答案",
+      "ok": true,
+      "detail": "目录 46 项"
+    },
+    {
+      "name": "本病例的检查均已回报",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "病历、鉴别与诊断提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同次封存训练的评分与五环节反馈可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "班级完成情况显示学生成绩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师可回看禁提示条件与问诊回执",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "从学情进入评分复核；初始裁定合计与原分一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "病例管理可打开病例",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无前端脚本错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "feedback_browser": {
+    "transport": "httpx.MockTransport",
+    "teacher_located_event_seq": 2,
+    "revision": 1,
+    "student_read_revision": true,
+    "original_draft_retained": true,
+    "correction": "起病时间已取得，请补问起病诱因。",
+    "probe_retries": "先后修正浏览器探针的输入框定位、学生可见文本前缀，随后两账户重跑通过。"
+  },
+  "real_provider_calls": 0,
+  "forms": {
+    "valid_qa": 0,
+    "complete_students": 0,
+    "valid_error_decisions": 0,
+    "verdict": null
+  }
+}

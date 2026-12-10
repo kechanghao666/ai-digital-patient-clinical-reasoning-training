@@ -1,0 +1,322 @@
+{
+  "passed": false,
+  "check_count": 49,
+  "failed_checks": [
+    {
+      "scenario": "CASE-001",
+      "name": "当时在干什么？ 五秒内可见",
+      "ok": false,
+      "detail": {
+        "click_to_response_ms": 5028.9,
+        "click_to_visible_ms": 5029.9,
+        "click_to_paint_ms": 5037.1,
+        "response_to_visible_ms": 1,
+        "response_to_paint_ms": 8.2
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "CASE-001",
+      "turn": 1,
+      "question": "有高血压吗？",
+      "request_id": "5a2ce627-1f20-4f44-afe8-39ceb2970632",
+      "expected": "有高血压10年。",
+      "visible": "有高血压10年。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "7c064e9c-61a5-4054-9a32-65a5fbae6584"
+      ],
+      "durations_ms": {
+        "click_to_response_ms": 3829,
+        "click_to_visible_ms": 3830.5,
+        "click_to_paint_ms": 3836.7,
+        "response_to_visible_ms": 1.5,
+        "response_to_paint_ms": 7.7
+      },
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 3812,
+        "api_ready_ms": 3812,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 3812,
+          "validated": 3812,
+          "saved": 3812
+        }
+      },
+      "adapter_ms": {
+        "first_event_ms": 203,
+        "total_ms": 3781,
+        "trusted_completion_ms": 3766,
+        "finalize_ms": 3812
+      }
+    },
+    {
+      "case": "CASE-001",
+      "turn": 2,
+      "question": "有糖尿病吗？",
+      "request_id": "cdce20a8-1eb0-47c8-8be7-25f4adb83d10",
+      "expected": "有糖尿病5年。",
+      "visible": "有糖尿病5年。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "7c064e9c-61a5-4054-9a32-65a5fbae6584",
+        "92af723c-b094-49ed-b388-e5ca39aad438"
+      ],
+      "durations_ms": {
+        "click_to_response_ms": 3282.6,
+        "click_to_visible_ms": 3283.7,
+        "click_to_paint_ms": 3290.7,
+        "response_to_visible_ms": 1.1,
+        "response_to_paint_ms": 8.1
+      },
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 3280,
+        "api_ready_ms": 3280,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 3280,
+          "validated": 3280,
+          "saved": 3280
+        }
+      },
+      "adapter_ms": {
+        "first_event_ms": 93,
+        "total_ms": 3250,
+        "trusted_completion_ms": 3218,
+        "finalize_ms": 3280
+      }
+    },
+    {
+      "case": "CASE-001",
+      "turn": 3,
+      "question": "以前做过手术吗？",
+      "request_id": "cd17b6b1-287e-47fb-bc3b-6f18d9bcd609",
+      "expected": "没做过手术。",
+      "visible": "没做过手术。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "7c064e9c-61a5-4054-9a32-65a5fbae6584",
+        "92af723c-b094-49ed-b388-e5ca39aad438",
+        "f1732a04-a628-4d10-bd1e-5d3620c2e546"
+      ],
+      "durations_ms": {
+        "click_to_response_ms": 3030.5,
+        "click_to_visible_ms": 3031.5,
+        "click_to_paint_ms": 3037.7,
+        "response_to_visible_ms": 1,
+        "response_to_paint_ms": 7.2
+      },
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 3031,
+        "api_ready_ms": 3031,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 3031,
+          "validated": 3031,
+          "saved": 3031
+        }
+      },
+      "adapter_ms": {
+        "first_event_ms": 108,
+        "total_ms": 3000,
+        "trusted_completion_ms": 2968,
+        "finalize_ms": 3031
+      }
+    },
+    {
+      "case": "CASE-001",
+      "turn": 4,
+      "question": "当时在干什么？",
+      "request_id": "f32d6b38-6251-45af-afaa-b21dadafc4db",
+      "expected": "休息时突然发作。",
+      "visible": "休息时突然发作。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "7c064e9c-61a5-4054-9a32-65a5fbae6584",
+        "92af723c-b094-49ed-b388-e5ca39aad438",
+        "f1732a04-a628-4d10-bd1e-5d3620c2e546",
+        "eeccf9e5-8fc1-475a-a44e-99ebce24fa3c"
+      ],
+      "durations_ms": {
+        "click_to_response_ms": 5028.9,
+        "click_to_visible_ms": 5029.9,
+        "click_to_paint_ms": 5037.1,
+        "response_to_visible_ms": 1,
+        "response_to_paint_ms": 8.2
+      },
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 5015,
+        "api_ready_ms": 5015,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 5015,
+          "validated": 5015,
+          "saved": 5015
+        }
+      },
+      "adapter_ms": {
+        "first_event_ms": 110,
+        "total_ms": 5000,
+        "trusted_completion_ms": 4985,
+        "finalize_ms": 5015
+      }
+    },
+    {
+      "case": "CASE-002",
+      "turn": 1,
+      "question": "有没有腹泻？",
+      "request_id": "e79be541-4079-4605-a712-f90fc8f98d64",
+      "expected": "排便基本正常，没有腹泻。",
+      "visible": "排便基本正常，没有腹泻。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "2e1048c4-9334-45cd-89c1-c5920d28ce94"
+      ],
+      "durations_ms": {
+        "click_to_response_ms": 3523.5,
+        "click_to_visible_ms": 3525,
+        "click_to_paint_ms": 3532.9,
+        "response_to_visible_ms": 1.5,
+        "response_to_paint_ms": 9.4
+      },
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 3516,
+        "api_ready_ms": 3516,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 3516,
+          "validated": 3516,
+          "saved": 3516
+        }
+      },
+      "adapter_ms": {
+        "first_event_ms": 125,
+        "total_ms": 3500,
+        "trusted_completion_ms": 3469,
+        "finalize_ms": 3516
+      }
+    },
+    {
+      "case": "CASE-003",
+      "turn": 1,
+      "question": "有房颤吗？",
+      "request_id": "967f98fd-33b7-4229-9063-1a9aee6853fb",
+      "expected": "有房颤好几年。",
+      "visible": "有房颤好几年。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "4a5060e4-7270-4c6a-87eb-85c99b7d3fa2"
+      ],
+      "durations_ms": {
+        "click_to_response_ms": 2621.9,
+        "click_to_visible_ms": 2624.1,
+        "click_to_paint_ms": 2633.5,
+        "response_to_visible_ms": 2.2,
+        "response_to_paint_ms": 11.6
+      },
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 2609,
+        "api_ready_ms": 2609,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 2609,
+          "validated": 2609,
+          "saved": 2609
+        }
+      },
+      "adapter_ms": {
+        "first_event_ms": 109,
+        "total_ms": 2578,
+        "trusted_completion_ms": 2562,
+        "finalize_ms": 2609
+      }
+    },
+    {
+      "case": "CASE-004",
+      "turn": 1,
+      "question": "发热多少度，有没有寒战？",
+      "request_id": "9d925020-b69c-4c79-aed7-4a3756b35754",
+      "expected": "最高体温39℃，有寒战。",
+      "visible": "最高体温39℃，有寒战。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "d735e3fa-6e25-4a18-9d02-55df26b86a55"
+      ],
+      "durations_ms": {
+        "click_to_response_ms": 4967.4,
+        "click_to_visible_ms": 4969.1,
+        "click_to_paint_ms": 4978.1,
+        "response_to_visible_ms": 1.7,
+        "response_to_paint_ms": 10.7
+      },
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 4969,
+        "api_ready_ms": 4969,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 4969,
+          "validated": 4969,
+          "saved": 4969
+        }
+      },
+      "adapter_ms": {
+        "first_event_ms": 93,
+        "total_ms": 4936,
+        "trusted_completion_ms": 4905,
+        "finalize_ms": 4969
+      }
+    },
+    {
+      "case": "CASE-005",
+      "turn": 1,
+      "question": "既往有糖尿病吗？",
+      "request_id": "5a8cdf86-2cd3-496f-9e83-a6bfda5d43a3",
+      "expected": "确诊糖尿病3年。",
+      "visible": "确诊糖尿病3年。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "f8d2efbc-fc96-4da2-8022-0d7786783ac4"
+      ],
+      "durations_ms": {
+        "click_to_response_ms": 3476.5,
+        "click_to_visible_ms": 3478.3,
+        "click_to_paint_ms": 3487.4,
+        "response_to_visible_ms": 1.8,
+        "response_to_paint_ms": 10.9
+      },
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 3469,
+        "api_ready_ms": 3469,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 3469,
+          "validated": 3469,
+          "saved": 3469
+        }
+      },
+      "adapter_ms": {
+        "first_event_ms": 93,
+        "total_ms": 3436,
+        "trusted_completion_ms": 3421,
+        "finalize_ms": 3469
+      }
+    }
+  ]
+}

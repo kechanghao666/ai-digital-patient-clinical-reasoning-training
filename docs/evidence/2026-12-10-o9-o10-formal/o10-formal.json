@@ -1,0 +1,514 @@
+{
+  "kind": "o10-release-24-curated-evidence",
+  "run_date": "2026-12-10",
+  "base_commit": "5511eac3e7d1ec05f535458c7ee2092aef873d2f",
+  "plan_id": "o10-latency-batches-20261209",
+  "plan_sha256": "97a0b72402d2668bd1607cacc1f221db794516a8633e4d98a02599e927fa6d27",
+  "thresholds": {
+    "first_visible_ms": 5000,
+    "complete_response_ms": 60000
+  },
+  "model_id": "未记录（当前回执不含型号或推理档字段）",
+  "reasoning_effort": "未记录（当前回执不含型号或推理档字段）",
+  "raw_source": "local-only\\o10-formal-followup-1796902688320746700\\o10-rows.json",
+  "raw_source_sha256": "28c4e941824106574bdcf41860c38256d2a23f3db7b52d2992ece29293a7ea4c",
+  "summary_source": "local-only/o10-formal-followup-1796902688320746700/summary.json",
+  "first_attempts": 24,
+  "first_visible_within_5s": 9,
+  "correct_and_saved": 24,
+  "complete_and_saved_within_60s": 24,
+  "first_visible_p50_ms": 5511.8,
+  "first_visible_p95_ms": 10786.6,
+  "model_attempt_totals": {
+    "begin": 27,
+    "rollback": 3,
+    "commit": 24
+  },
+  "rollback_rows": [
+    {
+      "case": "CASE-001",
+      "turn": 1,
+      "question": "有高血压吗？",
+      "request_id": "9947a194-7fca-4f8a-90a0-763449040709",
+      "first_visible_ms": 15111.4,
+      "controls": [
+        {
+          "index": 1,
+          "phase": "begin",
+          "attempt_id": "cfaaf1589e634d22819080c3009bfdfe",
+          "step": 4,
+          "at_ms": 1046
+        },
+        {
+          "index": 2,
+          "phase": "rollback",
+          "attempt_id": "cfaaf1589e634d22819080c3009bfdfe",
+          "step": 5,
+          "at_ms": 6968
+        },
+        {
+          "index": 3,
+          "phase": "begin",
+          "attempt_id": "2a26c2ec98ee4963b7758169422456c1",
+          "step": 5,
+          "at_ms": 6968
+        },
+        {
+          "index": 4,
+          "phase": "commit",
+          "attempt_id": "2a26c2ec98ee4963b7758169422456c1",
+          "step": 6,
+          "at_ms": 15030
+        }
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "turn": 1,
+      "question": "发热多少度，有没有寒战？",
+      "request_id": "4d374935-15b6-4b40-85b6-6fe22470f2f3",
+      "first_visible_ms": 10786.6,
+      "controls": [
+        {
+          "index": 1,
+          "phase": "begin",
+          "attempt_id": "8d5ab2c7772c4e0c8e0be587339f8ef9",
+          "step": 4,
+          "at_ms": 452
+        },
+        {
+          "index": 2,
+          "phase": "rollback",
+          "attempt_id": "8d5ab2c7772c4e0c8e0be587339f8ef9",
+          "step": 5,
+          "at_ms": 5609
+        },
+        {
+          "index": 3,
+          "phase": "begin",
+          "attempt_id": "7efb327c67d04c0ba7f865e690d2c3d6",
+          "step": 5,
+          "at_ms": 5625
+        },
+        {
+          "index": 4,
+          "phase": "commit",
+          "attempt_id": "7efb327c67d04c0ba7f865e690d2c3d6",
+          "step": 6,
+          "at_ms": 10609
+        }
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "turn": 1,
+      "question": "既往有糖尿病吗？",
+      "request_id": "5296c972-dd85-49fb-9ca0-1c79e759a1a4",
+      "first_visible_ms": 8316.9,
+      "controls": [
+        {
+          "index": 1,
+          "phase": "begin",
+          "attempt_id": "af241d2404f44007b1893df8790ce4be",
+          "step": 4,
+          "at_ms": 438
+        },
+        {
+          "index": 2,
+          "phase": "rollback",
+          "attempt_id": "af241d2404f44007b1893df8790ce4be",
+          "step": 5,
+          "at_ms": 4343
+        },
+        {
+          "index": 3,
+          "phase": "begin",
+          "attempt_id": "47373241ec8b4cdbb636e461fe38c24c",
+          "step": 5,
+          "at_ms": 4406
+        },
+        {
+          "index": 4,
+          "phase": "commit",
+          "attempt_id": "47373241ec8b4cdbb636e461fe38c24c",
+          "step": 6,
+          "at_ms": 8235
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case": "CASE-001",
+      "repetition": 1,
+      "turn": 1,
+      "question": "有高血压吗？",
+      "request_id": "9947a194-7fca-4f8a-90a0-763449040709",
+      "first_visible_ms": 15111.4,
+      "saved_verified_ms": 15134.8,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "rollback",
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 1,
+      "turn": 2,
+      "question": "有糖尿病吗？",
+      "request_id": "43f82c41-d0dc-4524-a8b7-62deadab19e1",
+      "first_visible_ms": 6671.8,
+      "saved_verified_ms": 6697.1,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 1,
+      "turn": 3,
+      "question": "以前做过手术吗？",
+      "request_id": "a8ff9b1c-2194-44e3-8569-a645a191063e",
+      "first_visible_ms": 5786.6,
+      "saved_verified_ms": 5807.2,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 1,
+      "turn": 4,
+      "question": "当时在干什么？",
+      "request_id": "3b9ef076-97a5-4a29-a48e-406e46374121",
+      "first_visible_ms": 5281.5,
+      "saved_verified_ms": 5304.8,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "repetition": 1,
+      "turn": 1,
+      "question": "有没有腹泻？",
+      "request_id": "6836053b-9f6e-4849-9a7f-ee331db40d7c",
+      "first_visible_ms": 4313.7,
+      "saved_verified_ms": 4351.9,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "repetition": 1,
+      "turn": 1,
+      "question": "有房颤吗？",
+      "request_id": "00d5d2f6-386d-46b2-817c-5e63764ef001",
+      "first_visible_ms": 5602.1,
+      "saved_verified_ms": 5624.4,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "repetition": 1,
+      "turn": 1,
+      "question": "发热多少度，有没有寒战？",
+      "request_id": "17822f0b-331c-424d-b448-bb84f87a01c8",
+      "first_visible_ms": 5272,
+      "saved_verified_ms": 5296,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "repetition": 1,
+      "turn": 1,
+      "question": "既往有糖尿病吗？",
+      "request_id": "0aa36f71-b060-46e4-89e4-6fa495528810",
+      "first_visible_ms": 5511.8,
+      "saved_verified_ms": 5531.3,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 2,
+      "turn": 1,
+      "question": "有高血压吗？",
+      "request_id": "fc815e46-3ecf-4ca4-afc8-832a6a555ccc",
+      "first_visible_ms": 3911.8,
+      "saved_verified_ms": 3930.6,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 2,
+      "turn": 2,
+      "question": "有糖尿病吗？",
+      "request_id": "89062786-b794-4fea-a363-683075fe9bd8",
+      "first_visible_ms": 4163.8,
+      "saved_verified_ms": 4185.2,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 2,
+      "turn": 3,
+      "question": "以前做过手术吗？",
+      "request_id": "4c634f9c-da1b-4ddb-96b7-e5ab089963d1",
+      "first_visible_ms": 5784.4,
+      "saved_verified_ms": 5804.9,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 2,
+      "turn": 4,
+      "question": "当时在干什么？",
+      "request_id": "1a0a7e55-6a55-4a2b-b93f-fd524b9b8a6a",
+      "first_visible_ms": 4544,
+      "saved_verified_ms": 4565,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "repetition": 2,
+      "turn": 1,
+      "question": "有没有腹泻？",
+      "request_id": "ab3afc65-b96b-44b2-8c53-2b234bd27432",
+      "first_visible_ms": 6598.4,
+      "saved_verified_ms": 6620.9,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "repetition": 2,
+      "turn": 1,
+      "question": "有房颤吗？",
+      "request_id": "2b791708-97e6-4ca1-8f23-d4ee05ed3c27",
+      "first_visible_ms": 7654.7,
+      "saved_verified_ms": 7675.5,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "repetition": 2,
+      "turn": 1,
+      "question": "发热多少度，有没有寒战？",
+      "request_id": "4d374935-15b6-4b40-85b6-6fe22470f2f3",
+      "first_visible_ms": 10786.6,
+      "saved_verified_ms": 10821.8,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "rollback",
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "repetition": 2,
+      "turn": 1,
+      "question": "既往有糖尿病吗？",
+      "request_id": "b9084675-2557-42fc-8550-2512b3e1165a",
+      "first_visible_ms": 6635.6,
+      "saved_verified_ms": 6655.5,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 3,
+      "turn": 1,
+      "question": "有高血压吗？",
+      "request_id": "4987598a-bc34-4b77-b1b1-ec3d18d91a08",
+      "first_visible_ms": 4813.3,
+      "saved_verified_ms": 4835.8,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 3,
+      "turn": 2,
+      "question": "有糖尿病吗？",
+      "request_id": "9ae87433-58ac-46de-8aef-b55017c7df97",
+      "first_visible_ms": 4766.2,
+      "saved_verified_ms": 4785.4,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 3,
+      "turn": 3,
+      "question": "以前做过手术吗？",
+      "request_id": "584d7143-f8b8-44c9-bf25-fa5bc862c15b",
+      "first_visible_ms": 4362.7,
+      "saved_verified_ms": 4384.9,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 3,
+      "turn": 4,
+      "question": "当时在干什么？",
+      "request_id": "f972f101-a97c-48ab-9e71-f9c285ecc224",
+      "first_visible_ms": 3801.3,
+      "saved_verified_ms": 3825.5,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "repetition": 3,
+      "turn": 1,
+      "question": "有没有腹泻？",
+      "request_id": "68dbac76-6bfe-495a-87ba-30c75bbd7eab",
+      "first_visible_ms": 4313.1,
+      "saved_verified_ms": 4333.7,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "repetition": 3,
+      "turn": 1,
+      "question": "有房颤吗？",
+      "request_id": "1238ac4f-36d6-4a94-a450-bf68036abeb6",
+      "first_visible_ms": 7846.3,
+      "saved_verified_ms": 7869.1,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "repetition": 3,
+      "turn": 1,
+      "question": "发热多少度，有没有寒战？",
+      "request_id": "ec0a4939-875a-4efe-98c6-38830a24ddbd",
+      "first_visible_ms": 6859.5,
+      "saved_verified_ms": 6880.9,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "commit"
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "repetition": 3,
+      "turn": 1,
+      "question": "既往有糖尿病吗？",
+      "request_id": "5296c972-dd85-49fb-9ca0-1c79e759a1a4",
+      "first_visible_ms": 8316.9,
+      "saved_verified_ms": 8338.9,
+      "correct": true,
+      "saved_matches_visible": true,
+      "attempt_phases": [
+        "begin",
+        "rollback",
+        "begin",
+        "commit"
+      ]
+    }
+  ],
+  "pass": false,
+  "limits": [
+    "Model identifier and reasoning effort absent from receipt.",
+    "Rollback/re-generation is correlated with three slow rows but does not explain all >5s turns.",
+    "This browser batch cannot validate subsequent prompt or token changes."
+  ]
+}

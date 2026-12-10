@@ -1,0 +1,47 @@
+{
+  "localhost_nexent_web_final_http_status": 200,
+  "new_external_model_requests": 0,
+  "role_candidates": {
+    "patient": {
+      "schema_accepted_in_nexent_container": true,
+      "allow_chat_metadata": true,
+      "tools": [
+        [
+          "get_turn_context",
+          "mcp"
+        ],
+        [
+          "submit_fact_selection",
+          "mcp"
+        ]
+      ]
+    },
+    "feedback": {
+      "schema_accepted_in_nexent_container": true,
+      "allow_chat_metadata": true,
+      "tools": [
+        [
+          "submit_feedback",
+          "mcp"
+        ],
+        [
+          "get_sealed_review",
+          "mcp"
+        ],
+        [
+          "search_teaching_basis",
+          "mcp"
+        ],
+        [
+          "knowledge_base_search",
+          "local"
+        ]
+      ]
+    }
+  },
+  "package_offline_verified": true,
+  "new_target_instance_import_verified": false,
+  "target_knowledge_binding_verified": false,
+  "provider_latency_remeasured": false,
+  "official_review_forms_modified": false
+}

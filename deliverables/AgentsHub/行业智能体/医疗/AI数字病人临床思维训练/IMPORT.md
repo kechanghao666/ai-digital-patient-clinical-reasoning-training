@@ -1,0 +1,83 @@
+# AI 数字病人临床思维训练 — Nexent 导入说明
+
+本包已包含从来源平台导出的两个角色。部署者完成步骤 1–3 后，直接按步骤 5 导入本包内的工作副本。步骤 4 供发布者在角色配置变更后重新制作公开包时使用。
+
+## 前置条件
+
+1. 可访问的目标 Nexent 实例及版本号（记录于 `CHECKLIST.md`）。
+2. 在目标实例验证获授权的模型并记录实际映射。本包使用 `spark-x2.5-1.7b`（病人）、`spark-x2.6-4b`（反馈）、`qwen3.7-text-embedding`（知识库，如使用）。
+3. 实例网络可访问本项目自定义 MCP 服务。
+4. 已准备环境变量（仅保存在受保护的服务配置，不进入源码）：
+   - `NEXENT_MODE=nexent`（运行真实实例时）
+   - `APP_DATA_DIR`、`INTEGRATION_DB_PATH`（API、MCP 共用的演练数据绝对路径）
+   - `NEXENT_BASE_URL`
+   - `NEXENT_API_KEY`
+   - `NEXENT_PATIENT_PROTOCOL=single`、`NEXENT_PATIENT_AGENT`（已发布的内部名；若环境设置了 `NEXENT_PATIENT_AGENT_SINGLE`，同步指向该角色）
+   - `NEXENT_FEEDBACK_AGENT`
+   - `MCP_SERVICE_TOKEN`
+
+## 步骤 1：部署并注册自定义 MCP
+
+1. 按本目录 README 取得固定版本产品源码，在产品仓库根目录安装锁定依赖：
+   ```bash
+   python3.11 -m venv .venv
+   .venv/bin/python -m pip install --require-hashes -r requirements.lock
+   ```
+2. 设置 `MCP_SERVICE_TOKEN`（≥16 字符）。
+3. 启动 MCP 服务：
+   ```bash
+   .venv/bin/python -m backend.app.mcp_server
+   ```
+   默认绑定回环地址；跨容器时按受控网络设置 `MCP_HOST`。默认端口 `8765`，streamable-http 路径 `/mcp`。
+4. 在 Nexent 平台“MCP 仓库 → 我的 MCP → 远程 URL”添加 MCP：
+   - 注册名：`digital_patient_trusted`，与两个导出的 `mcp_info[].mcp_server_name` 和 MCP 工具的 `usage` 保持一致。
+   - 跨主机 URL：`https://<mcp-host>/mcp`。在反向代理终止 TLS，再转发到 MCP 服务。本机调试可使用回环地址 `http://127.0.0.1:8765/mcp`。
+   - 传输：`streamable-http`
+   - 自定义请求头：`Authorization: Bearer <MCP_SERVICE_TOKEN>`
+5. 在平台启用此 MCP 服务，然后在工具目录执行扫描。2.8.4 的配置 API 可用 `POST /mcp/enable` 启用、`GET /tool/scan_tool` 同步目录，随后核对 `tools/list` 返回的五个工具及其 `inputSchema`。病人角色只绑定 `submit_fact_selection`，反馈角色绑定步骤 2 列出的三个 MCP 工具。注册示例中的工具列表供核对，参数以服务实际扫描结果为准。
+
+## 步骤 2：核对待导入角色配置
+
+### 病人智能体
+
+- 内部名称示例：`clinical_patient_17b_lowlatency`（按目标实例命名）。
+- 启用工具：仅 `submit_fact_selection`。后端随本轮问题传入已授权候选。
+- 模型选 `spark-x2.5-1.7b`，病人角色输出预算 256 token。模型自定义请求参数为 `{"thinking":{"type":"disabled"}}`，迁移到不同编号的模型时应重绑该模型对应的覆盖项。
+- 不挂载教学知识库。
+- 必须设置 `allow_chat_metadata=true`。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/nexent-integration.md)。
+
+### 反馈智能体
+
+导入 `feedback/agent.json`，内部名称为 `clinical_reasoning_release_feedback`。启用元数据传递，核对三个 MCP 工具 `get_sealed_review`、`search_teaching_basis`、`submit_feedback` 及内置知识库检索，确认能访问步骤 3 的教学依据库。配套后端设置 `NEXENT_FEEDBACK_PROTOCOL=compact`。系统从封存快照构造本轮输入；智能体通过 `submit_feedback` 提交五项草稿，服务端绑定本案依据和事件。学生待复核页面与教师草稿的可见范围不同。
+
+## 步骤 3：上传知识库
+
+1. 创建目标索引并绑定嵌入模型，将 `knowledge/teaching_basis/` 下的 9 份 Markdown 教学草稿上传并提交处理。核对 9 个文件处理完成，查回索引分块与各文件名。
+2. 关闭跨学生共享记忆。只向反馈智能体挂载该库；病人智能体不得挂载。
+3. 记录实际知识库名称/ID，填入 `CHECKLIST.md`。
+
+## 步骤 4（仅发布者）：导出并脱敏
+
+1. 在平台导出病人与反馈智能体，将两个平台原件保存在受保护目录，再分别准备病人与反馈的公开副本。
+2. 检查导出内容，移除或替换以下敏感字段后再用于公开导入：
+   - API Key、MCP 令牌、模型密钥
+   - 带访问凭证的 URL
+   - 学生记录、个人字段
+   - 对内部地址与实例专属资源逐项映射；保留导出内用于关联根智能体、工具与子项的结构。
+3. 将检查过的两个文件分别放入本目录的 `agent.json` 和 `feedback/agent.json`，保留各自导出结构。只有实际完成目标实例导入，才更新导入状态。
+
+## 步骤 5：在干净实例导入并验证
+
+1. 在新实例注册同一 MCP（步骤 1）。在两个公开文件的工作副本中，将 `target-tenant` 和 `https://nexent.test/mcp` 分别改为目标租户与已注册的 MCP 地址。反馈角色另需把 `target-teaching-basis-index` 换成步骤 3 建成的教学依据库索引。核对根 `agent_id` 与 `agent_info` 的对应关系，保持工作副本内部引用一致。导入后记录平台分配的两个角色 ID，按目标模型重选 `model_ids`，同时核对 `model_params_override` 的键指向目标模型 ID。
+2. 导入脱敏后的 `agent.json`（病人）和 `feedback/agent.json`（反馈）。
+3. 逐项核对模型 ID、工具归属、知识库挂载和 `allow_chat_metadata`。对照扫描到的 `search_teaching_basis` 签名验证 `stage`：需要按环节检索时传字符串，没有环节时省略此参数。来源平台导出的参数摘要同时含 `anyOf` 和 `type: string`，不要依赖显式传 `null`。
+4. 重新发布两个智能体。
+5. 配置后端环境变量指向新实例智能体名称，启动 API。
+6. 运行五病例完整闭环（见 `CHECKLIST.md`）。
+
+## 参考文档
+
+- [`docs/nexent-integration.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/deployment.md)

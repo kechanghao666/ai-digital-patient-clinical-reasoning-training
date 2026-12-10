@@ -1,0 +1,186 @@
+{
+  "basis_commit": "18f083f6e13baafa401e7b69475fef32cdf56017",
+  "case": "CASE-004 v2",
+  "data": "synthetic",
+  "mode": "simulator",
+  "real_model_calls": 0,
+  "initial_targeted_pytest": {
+    "passed": 127,
+    "failed": 1,
+    "failure": "Full-credit appeal fixture had no full-credit item."
+  },
+  "final_targeted_pytest": {
+    "passed": 64,
+    "failed": 0,
+    "files": [
+      "test_appeals_todo.py",
+      "test_exam_catalog.py",
+      "test_score_reviews.py",
+      "test_web_frontend.py"
+    ]
+  },
+  "web_typecheck": "passed",
+  "web_build": "passed",
+  "browser_attempts": [
+    {
+      "attempt": 1,
+      "checks_passed": 7,
+      "checks_total": 9,
+      "browser_exit_code": 1,
+      "temporary_data_removed": true,
+      "steps": [
+        {
+          "name": "登录页与合规提示",
+          "ok": true
+        },
+        {
+          "name": "教师建班并导入学生，获得一次性初始密码",
+          "ok": true
+        },
+        {
+          "name": "布置训练任务",
+          "ok": true
+        },
+        {
+          "name": "首次登录强制改密后进入我的任务",
+          "ok": true
+        },
+        {
+          "name": "开训说明、两问、血氧和胸片回报、一键推进",
+          "ok": true
+        },
+        {
+          "name": "学生提交 CAP 失分异议并引用两条本次问诊",
+          "ok": true
+        },
+        {
+          "name": "其他教师没有看到该异议",
+          "ok": true
+        },
+        {
+          "name": "流程中断",
+          "ok": false
+        },
+        {
+          "name": "无前端脚本错误",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "checks_passed": 8,
+      "checks_total": 10,
+      "browser_exit_code": 1,
+      "temporary_data_removed": true,
+      "steps": [
+        {
+          "name": "登录页与合规提示",
+          "ok": true
+        },
+        {
+          "name": "教师建班并导入学生，获得一次性初始密码",
+          "ok": true
+        },
+        {
+          "name": "布置训练任务",
+          "ok": true
+        },
+        {
+          "name": "首次登录强制改密后进入我的任务",
+          "ok": true
+        },
+        {
+          "name": "开训说明、两问、血氧和胸片回报、一键推进",
+          "ok": true
+        },
+        {
+          "name": "学生提交 CAP 失分异议并引用两条本次问诊",
+          "ok": true
+        },
+        {
+          "name": "其他教师没有看到该异议",
+          "ok": true
+        },
+        {
+          "name": "教师从班级待办找到学生异议并定位两条证据",
+          "ok": true
+        },
+        {
+          "name": "流程中断",
+          "ok": false
+        },
+        {
+          "name": "无前端脚本错误",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "checks_passed": 11,
+      "checks_total": 11,
+      "browser_exit_code": 0,
+      "temporary_data_removed": true,
+      "steps": [
+        {
+          "name": "登录页与合规提示",
+          "ok": true
+        },
+        {
+          "name": "教师建班并导入学生，获得一次性初始密码",
+          "ok": true
+        },
+        {
+          "name": "布置训练任务",
+          "ok": true
+        },
+        {
+          "name": "首次登录强制改密后进入我的任务",
+          "ok": true
+        },
+        {
+          "name": "开训说明、两问、血氧和胸片回报、一键推进",
+          "ok": true
+        },
+        {
+          "name": "学生提交 CAP 失分异议并引用两条本次问诊",
+          "ok": true
+        },
+        {
+          "name": "其他教师没有看到该异议",
+          "ok": true
+        },
+        {
+          "name": "教师从班级待办找到学生异议并定位两条证据",
+          "ok": true
+        },
+        {
+          "name": "教师从待办直达，定位两条原证据并保存裁定",
+          "ok": true
+        },
+        {
+          "name": "学生从训练记录读回裁定版本，页面显示配对缺口",
+          "ok": true
+        },
+        {
+          "name": "无前端脚本错误",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "failure_diagnosis": "Teacher score save rejected a positive exam stewardship decision with no cited order. Newly sealed scores cite the actual orders; historical snapshots are preserved.",
+  "limits": [
+    "Synthetic class on one host",
+    "No new clinical review or official acceptance",
+    "No equivalence or learning-transfer evidence for paired cases"
+  ],
+  "standard_browser_rehearsal": {
+    "command": "python web/e2e/demo.py <fresh-directory> --case CASE-004",
+    "checks_passed": 13,
+    "checks_total": 13,
+    "browser_exit_code": 0,
+    "temporary_data_removed": true
+  }
+}

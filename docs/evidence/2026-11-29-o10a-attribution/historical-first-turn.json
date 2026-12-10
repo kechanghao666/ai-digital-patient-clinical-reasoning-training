@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "purpose": "历史真实三问中的第一问逐段归因；不发起真实调用",
+  "source": "docs/evidence/comprehensive-review-20261127/candidate-timings.json（原始浏览器记录 local-only/o10a-candidate/run.json）",
+  "selected_question": "有高血压吗？",
+  "request_id": "9e080615-96ce-4fc5-8009-58f1a53d0f0b",
+  "history": {
+    "candidate_prompt_sha256": "cb1de45e02980e5d0002f84cae66909b1b714ba49bc1f40413396ed6983873c3",
+    "saved_event_ids": [
+      "4d928e8b-ddae-4bfa-b70c-9a5888c9abdf"
+    ],
+    "browser_same_clock_ms": {
+      "click_to_response": 9917.7,
+      "response_to_visible": 1.8,
+      "response_to_paint": 6.6,
+      "click_to_visible": 9919.5,
+      "click_to_paint": 9924.3
+    },
+    "server_same_clock_ms": {
+      "api_request_entry_to_answer_validated": 9905,
+      "api_request_entry_to_ready": 9905,
+      "validated_to_ready": 0
+    },
+    "platform_runtime_summary_ms": {
+      "step1": 3210.0,
+      "step2": 4090.0,
+      "sum": 7300.0,
+      "sum_note": "runtime 汇总时长，非同一 API 进程单调时钟；不能与 server/browser 直接相减",
+      "server_total_minus_step_sum": 2605.0,
+      "server_total_minus_step_sum_note": "跨来源量级差，仅用于提示剩余等待；不是同钟区间，不能当作模型外等待的精确值"
+    },
+    "missing_fields": [
+      "server_stage_ms（request_entry/classified/adapter_returned/validated/saved）",
+      "adapter trace 的 trusted_completion_ms（首次观察到提交）",
+      "adapter trace 的 finalize_ms",
+      "MCP turn_boundaries 的 submit_fact_selection_committed/rejected/not_open/failed",
+      "first_event_ms 与平台事件/流关闭时点"
+    ],
+    "what_can_be_concluded": [
+      "浏览器响应头到正文插入仅约 1.8ms，正文展示不是 9.9 秒的主要段。",
+      "历史记录只给出服务端从请求进入到 answer_validated/api_ready 的 9905ms；缺 server_stage_ms，无法在同一时钟内拆到 classified/adapter_returned/validated/saved。",
+      "平台步骤 1+2 合计约 7.3s 是 runtime 汇总，不能与 API 时钟直接相减；据此只能提出约 2.6s 的跨来源剩余量级，不能归因到模型外等待。"
+    ],
+    "still_unresolved": "9.9 秒中模型/平台事件唤醒/适配器 finalize/API 校验保存各占多少；提交落库到正文可见的单向网络与渲染等待仍未定位。"
+  },
+  "next_collection": {
+    "command": "NEXENT_MODE=nexent OUT=<new-dir> node web/e2e/o10a-latency.mjs --three-turns",
+    "local_fake_validation": "NEXENT_MODE=fake OUT=<new-dir> node web/e2e/o10a-latency.mjs --three-turns",
+    "fields_expected_per_turn": [
+      "request_id",
+      "server_timing.stages.request_entry",
+      "classified",
+      "adapter_returned",
+      "validated",
+      "saved",
+      "answer_validated_ms",
+      "api_ready_ms",
+      "browser click/post/visible/paint"
+    ],
+    "can_answer_with_one_real_call": "API 进程内 classified→adapter_returned→validated→saved 哪一段占主要时延；是否只是模型适配器返回前的等待，还是校验/保存也有显著耗时。",
+    "cannot_answer_with_one_real_call": "模型内部推理、平台事件唤醒、MCP 提交落库到 API 可见的单向网络，以及绘制物理时点；这些仍需 adapter trace、MCP turn_boundaries 或平台账单/日志。"
+  },
+  "real_model_calls": 0,
+  "first_token_status": "0/3；候选首问 9.920 秒，仍不达标",
+  "fake_command_validation": {
+    "base_commit": "c6121620de8a66041ee0295a8ed8e118f4bae9b0",
+    "model_policy": "local fake Nexent; zero real model calls",
+    "checks_passed": 10,
+    "passed": true,
+    "first_turn": {
+      "scenario": "first-session",
+      "turn": 1,
+      "question": "有高血压吗？",
+      "request_id": "20e3a5e6-9cf3-4df6-ad4f-ec91e8898b60",
+      "server_timing": {
+        "replayed": false,
+        "answer_validated_ms": 485,
+        "api_ready_ms": 500,
+        "stages": {
+          "request_entry": 0,
+          "classified": 16,
+          "adapter_returned": 485,
+          "validated": 485,
+          "saved": 500
+        }
+      },
+      "timings": {
+        "clickT": 240.59999999403954,
+        "postT": 737.4000000059605,
+        "visibleT": 739,
+        "paintT": 749.9000000059605
+      },
+      "durations_ms": {
+        "click_to_response_ms": 496.8,
+        "click_to_visible_ms": 498.4,
+        "click_to_paint_ms": 509.3,
+        "response_to_visible_ms": 1.6,
+        "response_to_paint_ms": 12.5
+      },
+      "ui_latency_title": "应答 0.5 秒",
+      "posted_event": {
+        "event_id": "d74f9454-ceb1-4ecc-859a-8ab4769ee3fb",
+        "seq": 1,
+        "answer": "有高血压10年。",
+        "replayed": false
+      },
+      "visible_answer": "有高血压10年。",
+      "answer_matches_posted": true,
+      "saved_event_ids": [
+        "d74f9454-ceb1-4ecc-859a-8ab4769ee3fb"
+      ],
+      "saved_ask_count": 1
+    },
+    "note": "本地假 Nexent；零真实调用；用于验证同一 request_id 的 timing.stages 输出格式"
+  },
+  "single_question_fake": {
+    "command": "NEXENT_MODE=fake OUT=<new-dir> node web/e2e/o10a-latency.mjs --single",
+    "base_commit": "fc76cb81ada2e2d9f711546f62a041422f8135a7",
+    "checks_passed": 7,
+    "checks_total": 7,
+    "request_id": "cde16a57-5349-45c3-a993-d582e60f7c95",
+    "patient_model_runs": 1,
+    "feedback_model_runs": 0,
+    "feedback_http_requests": 0,
+    "browser_timings": {
+      "clickT": 333.5,
+      "postT": 773,
+      "visibleT": 774.5,
+      "paintT": 779.3999999910593
+    },
+    "browser_durations_ms": {
+      "click_to_response_ms": 439.5,
+      "click_to_visible_ms": 441,
+      "click_to_paint_ms": 445.9,
+      "response_to_visible_ms": 1.5,
+      "response_to_paint_ms": 6.4
+    },
+    "server_timing": {
+      "replayed": false,
+      "answer_validated_ms": 437,
+      "api_ready_ms": 437,
+      "stages": {
+        "request_entry": 0,
+        "classified": 14,
+        "adapter_returned": 437,
+        "validated": 437,
+        "saved": 437
+      }
+    },
+    "adapter_trace": {
+      "source": "nexent",
+      "trace": {
+        "real_platform": true,
+        "turn_id": "fa56900db5f945d0958e37415ce4834a",
+        "request_id": "cde16a57-5349-45c3-a993-d582e60f7c95",
+        "conversation_id": null,
+        "event_types": {
+          "model_output_thinking": 1,
+          "execution_result": 1
+        },
+        "first_event_ms": 141,
+        "platform_first_event_ms": 141,
+        "platform_first_final_event_ms": null,
+        "total_ms": 391,
+        "trusted_completion": true,
+        "trusted_completion_ms": 391,
+        "tool_calls": [
+          {
+            "tool": "get_turn_context",
+            "ok": true,
+            "at": 1795967412.4856534
+          },
+          {
+            "tool": "submit_fact_selection",
+            "ok": true,
+            "at": 1795967412.6219049
+          }
+        ],
+        "boundaries": [
+          {
+            "semantic": "submit_fact_selection_before_commit",
+            "request_id": "cde16a57-5349-45c3-a993-d582e60f7c95",
+            "timing_source": "mcp_process_wall_clock",
+            "at": 1795967412.6122386,
+            "detail": ""
+          },
+          {
+            "semantic": "submit_fact_selection_committed",
+            "request_id": "cde16a57-5349-45c3-a993-d582e60f7c95",
+            "timing_source": "mcp_process_wall_clock",
+            "at": 1795967412.6148224,
+            "detail": ""
+          }
+        ],
+        "finalize_ms": 422,
+        "answer_validated_ms": 437
+      }
+    },
+    "missing_fields": [],
+    "clock_notes": {
+      "browser": "performance.now() 同一浏览器时钟",
+      "api": "API process time.monotonic()，request_entry 为 0",
+      "adapter": "adapter trace 的 first_event/trusted_completion/total 以 client run() 为 0",
+      "mcp": "turn_boundaries 为 MCP 进程 time.time() 墙钟，不能与浏览器/API monotonic 直接相减"
+    }
+  }
+}

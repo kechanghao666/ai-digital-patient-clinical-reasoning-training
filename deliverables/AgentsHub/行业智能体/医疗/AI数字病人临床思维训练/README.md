@@ -1,15 +1,29 @@
 # AI数字病人临床思维训练
 
-活动：魔擎开发者激励1期-基于Nexent的智能体开发。课题1，医疗健康方向，AtomGit账号kechanghao。此目录为开发阶段骨架，尚非可导入智能体成果。
+课题 1。学生针对合成病例进行问诊、开检查、读回报、写病历和提交诊疗推理。训练封存后系统按病例版本和量表评分，反馈智能体生成五环节教学草稿，由所属班级教师复核。教学模拟环境，非真实患者，不用于真实诊疗。
 
-过程仓库：https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training 。2026-11-09已收到公开报名成功回复；[11月10日启动反馈](https://gitcode.com/org/ModelEngine/discussions/26#discussion-reply-fe588053eddc46e0b4e1d71c4e8fb863)已核实；已向atomgit_01发维护者邀请（负责人陈述），接受、角色认可及过程登记/CI认可仍待确认。
+## 导入与运行
 
-- agent.json：两个智能体已由平台导出预检草稿；待独立导入并验证可运行后再整理最终交付文件。
-- README.md：最终补全平台、模型、工具、知识库、安装、导入、使用及复现。
-- skills/与mcps/：仅在有相应自定义依赖时提供，并保证可安装。
+| 文件 | 用途 |
+| --- | --- |
+| `agent.json` | 数字病人。从当轮病例候选中选择事实；服务端校验后保存并显示回答。 |
+| `feedback/agent.json` | 封存反馈。按病史采集、检查选择、鉴别诊断、诊断、治疗生成评语；事件和教学依据由服务端校验。 |
+| `mcps/mcp-config.example.json` | 项目鉴权 MCP 注册示例。密钥在目标环境中配置。 |
+| [IMPORT.md](IMPORT.md) | 模型、MCP、知识库映射和操作步骤。 |
+| [CHECKLIST.md](CHECKLIST.md) | 复现实测、指标与评审待办。 |
 
-启动字段清单位于[配置草案](../../../../../docs/agent-config-draft.md)，源码、运行说明及正式方案从[项目README](../../../../../README.md)进入。5份启动材料已上传[官方Fork main](https://gitcode.com/kechanghao/AgentsHub)；本目录保留为最终交付入口，最终成果尚未合入官方源。
+Nexent v2.8.4。病人使用讯飞星火 Spark X2.5-1.7B，显式关闭深度思考，单次调用可信提交工具。反馈使用 Spark X2.6-4B。两个角色均无自定义 Skill。病人只接收服务端授权的本轮候选，不挂载教学知识库。反馈角色具备三个反馈 MCP 工具和平台知识库检索能力，运行时使用 compact 协议；本次验证仅向反馈角色绑定本项目教学依据库。
 
-当前已有五专科draft病例、学生与教师页面及平台接入代码。11月10日补充处置评分事前检查证据约束与18项回归，旧病例和历史原分保留；DKA临床恰当性、卒中时轴和错误分支覆盖仍待完善。星火 spark-x2.6-4b 已分别完成真实问诊（病人v9，39.34秒）和另一条已封存训练的五环节反馈（反馈v15，51.53秒）。同一STEMI训练已实际走到封存评分与10条事件回放；两次反馈均约54.84秒返回504，可信工具只完成封存读取，回合取消，未写入反馈。封存后写入400，其他身份读反馈404。单例完整闭环仍未稳定跑通，首字≤5秒未达标。 [同一训练复测](../../../../../docs/evidence/2026-11-11-stemi-same-session.json)。正式身份、医学审核、正式评测与完整浏览器人工复验待完成，知识库仍为教学依据草稿。
+1. 从[配套开源工程](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training)检出 `2af2b710ddc59fd58bcc432e959a67f9f09e38b6`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
+2. 按 [IMPORT.md](IMPORT.md) 配置真实模式、鉴权 MCP、模型与知识库。分别导入、核对并发布两个角色。产品后端设置 `NEXENT_PATIENT_PROTOCOL=single`、`NEXENT_FEEDBACK_PROTOCOL=compact`，角色名填写目标平台实际发布的内部名称。
+3. 从产品根目录启动 `python -m backend.app.mcp_server` 和 `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`。两进程共用本次训练的数据目录和可信回合库。教师建班布置任务，学生完成并封存训练，教师在反馈复核页面可查看模型草稿。模型超时或提交不合规时，页面保留失败状态。
 
-教学模拟环境，非真实患者，不用于真实诊疗。
+## 证据与披露
+
+[使用手册](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/user-guide.md) · [部署与账号](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/deployment.md) · [3 分 40 秒模拟器演示](https://raw.githubusercontent.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-11-29-delivery-review/simulator-workflow.mp4) · [AtomGit 工程记录](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development)
+
+病例和教学轨迹均为合成数据。病例与依据为教学草稿，专业评审及真人学生抽检仍待进行。项目采用 MIT 许可；模型由服务方提供，仓库不分发模型权重。Codex 用于工程实现、模拟测试与文档整理。依赖、模型与内容来源详见[第三方资源及 AI 使用披露](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/third-party-and-ai-disclosure.md)。
+
+五个合成病例连续三批共 24 次从学生点击到有效正文为 1.73–4.43 秒。题集、逐问答案、可信提交、请求重放及失败对照见[问诊实测记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-12-08-patient-latency/README.md)。
+
+同机新建的独立 Nexent 实例完成了五例训练。浏览器八问的回答与保存记录全部一致，7/8 在 5 秒内显示，最慢 5.0299 秒。异机复建、正式教学评测与现场抽样仍待完成。[独立实例逐例记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-12-08-independent-nexent/README.md)

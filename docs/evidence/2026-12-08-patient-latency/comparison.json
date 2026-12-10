@@ -1,0 +1,1088 @@
+{
+  "scope": "Local Docker Nexent v2.8.4, real remote Spark, Edge student training page, synthetic demo identity and isolated sessions. Three batches, same eight questions. Click to insertion of the complete saved answer, no automatic retries. No production concurrency test.",
+  "previous_dual_hypertension_ms": 9166.1,
+  "final_settings": {
+    "model": "spark-x2.5-1.7b",
+    "protocol": "single",
+    "requested_output_tokens": 256,
+    "provider_thinking": {
+      "type": "disabled"
+    }
+  },
+  "final_results": {
+    "n": 24,
+    "within_5000_ms_correct": 24,
+    "min_ms": 1726.8,
+    "median_ms": 2047.0,
+    "max_ms": 4425.9
+  },
+  "public_export_sha256": "224fbc8fb9bb860b4b190b02a7a6377c21a32c26edd4fc2f176f870322eed4b5",
+  "source_response_sha256": "05b1996d1b0113602cccd1a847cbd50ed4a62142ef6a0b6c4a6614027ee1e27b",
+  "source_data_sha256": "7554d8a494096209b9dc18d76d40702e47d61bfd6357f67ac6c54ff3e1900405",
+  "direct_provider_toggle_control": {
+    "scope": "same nonclinical single-letter synthetic question; outside student timings",
+    "disabled": {
+      "http": 200,
+      "completion_tokens": 2,
+      "reasoning_content_present": false
+    },
+    "enabled": {
+      "http": 200,
+      "completion_tokens": 57,
+      "reasoning_tokens": 54,
+      "reasoning_content_present": true
+    }
+  },
+  "batches": [
+    {
+      "role": "patient_select_qwen_20261208",
+      "batch": "latency-patient_select_qwen_20261208-1796715578764566500",
+      "checks_passed": false,
+      "failed_checks": [
+        "第 1 轮失败",
+        "第 2 轮失败",
+        "第 1 轮失败"
+      ],
+      "rows": [
+        {
+          "case": "first-session",
+          "question": "有高血压吗？",
+          "request_id": "b977a936-d0e2-4e97-98bb-9a8b37437e0d",
+          "error": "ask HTTP 502",
+          "tools": [],
+          "verified_commit": false
+        },
+        {
+          "case": "first-session",
+          "question": "有糖尿病吗？",
+          "request_id": "ff33432b-f701-4e83-8ee7-ec5c4392f781",
+          "error": "ask HTTP 502",
+          "tools": [],
+          "verified_commit": false
+        },
+        {
+          "case": "second-session",
+          "question": "以前做过手术吗？",
+          "request_id": "3446c7bc-6085-4928-8f66-6261521bf8e4",
+          "error": "ask HTTP 502",
+          "tools": [],
+          "verified_commit": false
+        }
+      ]
+    },
+    {
+      "role": "patient_select_spark_20261208",
+      "batch": "latency-patient_select_spark_20261208-1796715597355157400",
+      "checks_passed": true,
+      "failed_checks": [],
+      "rows": [
+        {
+          "case": "first-session",
+          "question": "有高血压吗？",
+          "request_id": "38ae1e74-7f3a-46e5-837c-535ee69310a7",
+          "answer": "有高血压10年。",
+          "click_to_visible_ms": 2636.6,
+          "tools": [],
+          "verified_commit": false
+        },
+        {
+          "case": "first-session",
+          "question": "有糖尿病吗？",
+          "request_id": "e69193fb-97db-4571-a4f1-fde221cd2878",
+          "answer": "有糖尿病5年。",
+          "click_to_visible_ms": 1987.4,
+          "tools": [],
+          "verified_commit": false
+        },
+        {
+          "case": "second-session",
+          "question": "以前做过手术吗？",
+          "request_id": "60373bce-2143-4ff0-9019-04252a89b6dd",
+          "answer": "我不太确定您的问题，能否换一种方式询问？",
+          "click_to_visible_ms": 1954,
+          "tools": [],
+          "verified_commit": false
+        }
+      ]
+    },
+    {
+      "role": "patient_select_spark_20261208",
+      "batch": "latency-patient_select_spark_20261208-1796715676394871300",
+      "checks_passed": true,
+      "failed_checks": [],
+      "rows": [
+        {
+          "case": "first-session",
+          "question": "有高血压吗？",
+          "request_id": "6326b387-b167-488f-8ccf-fd9d970cbd77",
+          "answer": "有高血压10年。",
+          "click_to_visible_ms": 2527.7,
+          "tools": [],
+          "verified_commit": false
+        },
+        {
+          "case": "first-session",
+          "question": "有糖尿病吗？",
+          "request_id": "f85032ff-9c06-416d-9be7-d4d3412cf228",
+          "answer": "有糖尿病5年。",
+          "click_to_visible_ms": 2168.1,
+          "tools": [],
+          "verified_commit": false
+        },
+        {
+          "case": "second-session",
+          "question": "以前做过手术吗？",
+          "request_id": "02e7c601-e553-4d1d-aefb-261a09028788",
+          "answer": "没做过手术。",
+          "click_to_visible_ms": 2547.1,
+          "tools": [],
+          "verified_commit": false
+        }
+      ]
+    },
+    {
+      "role": "patient_select_spark_fast",
+      "batch": "latency-patient_select_spark_fast-1796715775716314000",
+      "checks_passed": false,
+      "failed_checks": [
+        "有高血压吗？ 五秒内可见",
+        "有没有腹泻？ 病例答案",
+        "有没有腹泻？ 重放及唯一持久答案",
+        "发热多少度，有没有寒战？ 病例答案",
+        "发热多少度，有没有寒战？ 重放及唯一持久答案"
+      ],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "1b915c12-48f7-4d61-b6f3-53e041bf3255",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 5927.8,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "request_id": "4bc7e4c9-54d1-4f55-8d82-2d23c4de5dc4",
+          "answer": "有糖尿病5年。",
+          "expected": "有糖尿病5年。",
+          "click_to_visible_ms": 3256.1,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "5d21c04d-f0fa-429c-b261-00abb1bfec17",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 1865.5,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "0e91ec67-87a6-4c9e-a457-7dfe65fa1e21",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 3306,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "dbea5deb-8bb9-410f-84bc-01b729e89e7f",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "没有腹泻。",
+          "click_to_visible_ms": 2900.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "54d3d319-4703-4434-a1b7-69979768fa41",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 2055.8,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "5a39d2dd-781d-4b85-90ae-7276dd0e69fe",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，还有寒战。",
+          "click_to_visible_ms": 4390.6,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "e3bb6b78-358f-4395-afcc-59c1f47b7776",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 3000,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    },
+    {
+      "role": "patient_select_spark_20261208",
+      "batch": "latency-patient_select_spark_20261208-1796715866101445300",
+      "checks_passed": true,
+      "failed_checks": [],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "d05d9d81-d32e-4367-8a66-c9b64c014433",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 2939.4,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "request_id": "67cba586-d5e5-4dbb-a4ef-d391f30516b5",
+          "answer": "有糖尿病5年。",
+          "expected": "有糖尿病5年。",
+          "click_to_visible_ms": 2499.1,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "ff9c26b6-c6fc-4964-9f2d-7810203e8e67",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 1896.4,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "83b4db55-e54a-47a2-a2da-efc07d39009b",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 2732.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "a31a8711-a064-45b8-bfe3-b92556778799",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "排便基本正常，没有腹泻。",
+          "click_to_visible_ms": 1965.3,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "aadfce93-6f4a-4f30-8e09-baf3152955c8",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 1806.1,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "29942bcb-8545-4bf7-8960-84da01ff75ce",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，有寒战。",
+          "click_to_visible_ms": 1950.6,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "9b4b2e4c-17c4-41cb-8068-df2fd76a6109",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 1825.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    },
+    {
+      "role": "patient_select_spark_20261208",
+      "batch": "latency-patient_select_spark_20261208-1796715908120269200",
+      "checks_passed": true,
+      "failed_checks": [],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "bd4ca21c-85e6-4e0e-9279-ef395aa7ca0a",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 4626.7,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "request_id": "dd3de98a-126a-4a62-aa71-5411931da984",
+          "answer": "有糖尿病5年。",
+          "expected": "有糖尿病5年。",
+          "click_to_visible_ms": 3844.1,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "9d87520b-33a5-4db8-9397-d03af0befca4",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 1708.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "dde2c863-321c-4b7b-b271-7f8e33119e5c",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 1942.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "4466339b-fa64-4d31-9bd4-3bade5d025fa",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "排便基本正常，没有腹泻。",
+          "click_to_visible_ms": 3793.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "42169b58-efd0-42d7-af21-4945603b302b",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 2394.5,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "6ac58026-ccd4-4d5e-8781-d861c017a5b0",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，有寒战。",
+          "click_to_visible_ms": 1808.3,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "d6a29d20-7ab3-417d-953e-732cdef00f0d",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 2593.3,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    },
+    {
+      "role": "clinical_patient_single_verified",
+      "batch": "latency-clinical_patient_single_verified-1796716033519665900",
+      "checks_passed": false,
+      "failed_checks": [
+        "有糖尿病吗？ 五秒内可见"
+      ],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "b84377d0-7b9a-46ac-9820-bf4771719655",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 3032.7,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "request_id": "93dafab3-eba3-4c85-a70b-536bf9314e4d",
+          "answer": "有糖尿病5年。",
+          "expected": "有糖尿病5年。",
+          "click_to_visible_ms": 6433.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "c4b92141-5445-4890-a685-3fdb851cab23",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 3716.5,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "1c210975-ab5f-4844-9b4f-eaeb0957bbf4",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 1870.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "160cf247-a6ad-4bb9-afa5-913f39346766",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "排便基本正常，没有腹泻。",
+          "click_to_visible_ms": 2038.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "d5f97b71-55c7-4b02-8259-53f1ca0fed88",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 3719,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "d6757b90-7630-46bb-a652-4d8344718365",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，有寒战。",
+          "click_to_visible_ms": 2040.5,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "c5a2c76d-22d4-4734-9bb5-fdb14e5b0eb2",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 1821.1,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    },
+    {
+      "role": "patient_select_spark_short",
+      "batch": "latency-patient_select_spark_short-1796716107574771200",
+      "checks_passed": false,
+      "failed_checks": [
+        "当时在干什么？ 五秒内可见",
+        "发热多少度，有没有寒战？ 五秒内可见"
+      ],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "a4726a58-d249-4308-868e-632e296e02cb",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 4047.4,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "request_id": "c342197b-6ba2-4143-a392-9f93f223e6f9",
+          "answer": "有糖尿病5年。",
+          "expected": "有糖尿病5年。",
+          "click_to_visible_ms": 2052.7,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "7293fd55-ec74-4511-b7af-6e631f8ad5c2",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 3149.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "a6046414-ad1f-488f-961a-cdbb6cf7b627",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 6342.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "4f789ad8-4040-4f39-a6ea-ae5a74aa9e98",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "排便基本正常，没有腹泻。",
+          "click_to_visible_ms": 3256.1,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "2a607dc6-7c88-4701-8daa-ac6b9e02ef5d",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 4123.5,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "e734be90-f8cc-4a0e-8e1f-a7705ad25cfc",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，有寒战。",
+          "click_to_visible_ms": 6305.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "ebcf72a7-4541-49db-89ce-c68840dbf8a1",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 2920.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    },
+    {
+      "role": "clinical_patient_4b_lowlatency",
+      "batch": "latency-clinical_patient_4b_lowlatency-1796716210075588600",
+      "checks_passed": false,
+      "failed_checks": [
+        "有糖尿病吗？ 首次请求"
+      ],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "f582c88b-96c1-44aa-9423-f509dac0ba76",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 4125.7,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "error": "ask HTTP 502",
+          "tools": [],
+          "verified_commit": false
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "39b64ae1-5478-47f5-90bf-411dabfce461",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 3376.6,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "f9212724-c6b2-4e84-beb7-88d84cd0c868",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 3385.3,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "775565f3-9fbb-4b34-8cf3-d4e17a19a06a",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "排便基本正常，没有腹泻。",
+          "click_to_visible_ms": 3917.5,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "263cba4f-7ad5-4b00-824a-52090bee8f26",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 2919.7,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "2badd3cb-c0e2-45c4-b0d9-9de3bca7c506",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，有寒战。",
+          "click_to_visible_ms": 3257,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "824ff0e3-fde9-4bcb-bfd8-4b4d07a18fe5",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 2805.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    },
+    {
+      "role": "clinical_patient_17b_lowlatency",
+      "batch": "latency-clinical_patient_17b_lowlatency-1796716330701180100",
+      "checks_passed": true,
+      "failed_checks": [],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "396524a4-4bb9-4148-8788-771d99a63164",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 2629.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "request_id": "824f7e01-dc29-4db2-a274-eabd3f5d20dc",
+          "answer": "有糖尿病5年。",
+          "expected": "有糖尿病5年。",
+          "click_to_visible_ms": 2339.8,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "cc8c27f8-9395-4bca-ad79-2553c0aa0863",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 4042.6,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "09727969-07ec-495a-a062-2e2c79b8a6ea",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 2007.8,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "b5a0bef9-77da-417c-9e8a-f3b3634ed4a0",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "排便基本正常，没有腹泻。",
+          "click_to_visible_ms": 2111.6,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "079917d3-6b5a-4fde-9aeb-8d6fbb843d95",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 2057.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "28962f6e-19ab-4c29-aa8b-006386abd723",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，有寒战。",
+          "click_to_visible_ms": 1856.4,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "5f1ad311-2d31-4403-bd5e-2d54e4e1d5ef",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 4425.9,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    },
+    {
+      "role": "clinical_patient_17b_release",
+      "batch": "latency-clinical_patient_17b_release-1796716444816175800",
+      "checks_passed": true,
+      "failed_checks": [],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "6ab17682-042c-4daa-84a7-896d7974a43c",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 2714.7,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "request_id": "c64902b3-6fde-4098-a683-6511f619afe3",
+          "answer": "有糖尿病5年。",
+          "expected": "有糖尿病5年。",
+          "click_to_visible_ms": 1901.6,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "dd920298-8305-42fe-b9d0-8940668b1d93",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 2046.4,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "a57d2990-6661-4aa6-9ae8-317aabbc39d8",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 1881.6,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "6f173b65-2104-4a6d-8aa0-324db4343837",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "排便基本正常，没有腹泻。",
+          "click_to_visible_ms": 1995.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "cab8914c-d060-41ee-a51a-e3f71086c70a",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 2168.5,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "52f77240-fe93-4c25-83e8-7f973de2dceb",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，有寒战。",
+          "click_to_visible_ms": 1931.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "4aee5e95-0b27-4650-acf7-2d2afcb1d29a",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 1920.1,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    },
+    {
+      "role": "clinical_patient_17b_release",
+      "batch": "latency-clinical_patient_17b_release-1796716467747195700",
+      "checks_passed": true,
+      "failed_checks": [],
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "request_id": "d599a94c-d903-4bf3-ba8e-77aa5479bb6b",
+          "answer": "有高血压10年。",
+          "expected": "有高血压10年。",
+          "click_to_visible_ms": 2743.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "request_id": "756f219f-30ce-44eb-8a97-c328b2aa94b5",
+          "answer": "有糖尿病5年。",
+          "expected": "有糖尿病5年。",
+          "click_to_visible_ms": 2828.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "request_id": "15b6f6c4-d43f-4a67-940b-e01e75a4e638",
+          "answer": "没做过手术。",
+          "expected": "没做过手术。",
+          "click_to_visible_ms": 4029.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "request_id": "b46cbbb0-c8ac-4211-8e72-668b37529753",
+          "answer": "休息时突然发作。",
+          "expected": "休息时突然发作。",
+          "click_to_visible_ms": 1920.2,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "request_id": "0cf2f22c-a873-4840-badd-3e3235b5d142",
+          "answer": "排便基本正常，没有腹泻。",
+          "expected": "排便基本正常，没有腹泻。",
+          "click_to_visible_ms": 1968.7,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "request_id": "d51fad3d-9463-437b-b181-9b8c92ede23c",
+          "answer": "有房颤好几年。",
+          "expected": "有房颤好几年。",
+          "click_to_visible_ms": 1726.8,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "3e78f921-d345-4411-8a57-f997a262a922",
+          "answer": "最高体温39℃，有寒战。",
+          "expected": "最高体温39℃，有寒战。",
+          "click_to_visible_ms": 1951.3,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "request_id": "37530dff-b9ff-47c3-9c64-a5cfe588cd74",
+          "answer": "确诊糖尿病3年。",
+          "expected": "确诊糖尿病3年。",
+          "click_to_visible_ms": 2047.6,
+          "tools": [
+            "submit_fact_selection"
+          ],
+          "verified_commit": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-08",
+  "platform_version": "2.8.4",
+  "environment": "同一 Docker Desktop 主机，独立 Compose 项目、网络、数据卷、租户、账号、API key 与 MCP 服务。复用镜像和既有供应商模型服务。",
+  "public_package_sha256": {
+    "agent.json": "224fbc8fb9bb860b4b190b02a7a6377c21a32c26edd4fc2f176f870322eed4b5",
+    "feedback/agent.json": "696b898ec62cc24f8fbb9e77ed0f0d00d71c322a40b5cbbf77f02c6cf8f7bbd5"
+  },
+  "model_bindings": {
+    "qwen3.7-text-embedding": 1,
+    "spark-x2.5-1.7b": 2,
+    "spark-x2.6-4b": 3
+  },
+  "mcp_tools": [
+    "get_sealed_review",
+    "get_turn_context",
+    "search_teaching_basis",
+    "submit_fact_selection",
+    "submit_feedback"
+  ],
+  "knowledge": {
+    "embedding_dimension": 1024,
+    "files_completed": 9,
+    "indexed_filenames": [
+      "kb_aspirin_consideration.md",
+      "kb_chest_pain_history.md",
+      "kb_ddx_aortic_dissection.md",
+      "kb_ddx_pulmonary_embolism.md",
+      "kb_ecg_first.md",
+      "kb_feedback_principles.md",
+      "kb_reperfusion_timing.md",
+      "kb_stemi_ecg_criteria.md",
+      "kb_troponin_role.md"
+    ],
+    "chunk_count": 9
+  },
+  "published_roles": [
+    {
+      "name": "clinical_patient_17b_lowlatency",
+      "new_agent_id": 2,
+      "target_model_ids": [
+        2
+      ],
+      "override_model_ids": [
+        "2"
+      ],
+      "allow_chat_metadata": true,
+      "tools": [
+        "submit_fact_selection"
+      ],
+      "uses_target_index": false,
+      "publish_http": 200
+    },
+    {
+      "name": "clinical_reasoning_release_feedback",
+      "new_agent_id": 3,
+      "target_model_ids": [
+        3
+      ],
+      "override_model_ids": [
+        "3"
+      ],
+      "allow_chat_metadata": true,
+      "tools": [
+        "submit_feedback",
+        "get_sealed_review",
+        "search_teaching_basis",
+        "knowledge_base_search"
+      ],
+      "uses_target_index": true,
+      "publish_http": 200
+    }
+  ]
+}

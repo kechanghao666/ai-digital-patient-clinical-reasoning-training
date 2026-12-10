@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "85650e59eab04bbcb66eb63da860f3915343f5f7",
+  "branch": "codex/feedback-protocol-fix",
+  "case": "CASE-004",
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.18",
+    "node": "v24.18.0",
+    "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "output": "E:\\AI数字病人临床思维训练\\local-only\\rehearsal-ca27159\\local-only\\final-verify-keyboard-100-85650e5",
+    "zoom": "100"
+  },
+  "runs": {
+    "100": {
+      "checks": 30,
+      "passed": 30,
+      "failed": [],
+      "zoom": {
+        "requested": "100%",
+        "method": "Chromium viewport 1440x900 CSS px at DPR 1",
+        "native_control_note": "baseline",
+        "runtime": {
+          "dpr": 1,
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "visualViewportScale": 1
+        }
+      },
+      "session": {
+        "case_version": 2,
+        "session_id": "a649f18f-968d-4ab1-b68a-f5219ccd03e4",
+        "training_number": "a649f18f",
+        "questions": [
+          "发热多少度，有没有寒战",
+          "咳嗽咳痰吗",
+          "活动后有没有气短，休息后会不会好一点",
+          "吸烟多少年，有没有慢性支气管炎和药物过敏"
+        ],
+        "answers": [
+          "最高体温39℃，有寒战。",
+          "咳黄绿色的痰，咳得厉害时右侧胸口痛。",
+          "活动后气短，休息时好一点。",
+          "吸烟30年，有慢性支气管炎，没有药物过敏。"
+        ],
+        "sealed": true,
+        "seal_seq": 12,
+        "score": {
+          "total_score": 12,
+          "max_score": 16,
+          "status": "needs_review"
+        },
+        "feedback_source": "local_rules",
+        "feedback_stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "event_actions": [
+          {
+            "seq": 1,
+            "action": "ask"
+          },
+          {
+            "seq": 2,
+            "action": "ask"
+          },
+          {
+            "seq": 3,
+            "action": "ask"
+          },
+          {
+            "seq": 4,
+            "action": "ask"
+          },
+          {
+            "seq": 5,
+            "action": "order_exam"
+          },
+          {
+            "seq": 6,
+            "action": "order_exam"
+          },
+          {
+            "seq": 7,
+            "action": "order_exam"
+          },
+          {
+            "seq": 8,
+            "action": "wait"
+          },
+          {
+            "seq": 9,
+            "action": "update_notes"
+          },
+          {
+            "seq": 10,
+            "action": "submit_differential"
+          },
+          {
+            "seq": 11,
+            "action": "submit_diagnosis"
+          },
+          {
+            "seq": 12,
+            "action": "execute_treatment"
+          },
+          {
+            "seq": 13,
+            "action": "seal"
+          }
+        ]
+      }
+    },
+    "native200": {
+      "checks": 30,
+      "passed": 30,
+      "failed": [],
+      "zoom": {
+        "requested": "200%",
+        "method": "native browser page zoom via Edge Ctrl+Shift+= (OS SendKeys)",
+        "native_control_note": "measured before/after DPR and CSS viewport",
+        "native": {
+          "before": {
+            "dpr": 1,
+            "innerWidth": 1416,
+            "innerHeight": 808
+          },
+          "after": {
+            "dpr": 2,
+            "innerWidth": 708,
+            "innerHeight": 404,
+            "visualViewportScale": 1
+          }
+        },
+        "runtime": {
+          "dpr": 2,
+          "innerWidth": 708,
+          "innerHeight": 404,
+          "visualViewportScale": 1
+        }
+      },
+      "session": {
+        "case_version": 2,
+        "session_id": "507fc728-8749-4f27-a670-fa2803c6719a",
+        "training_number": "507fc728",
+        "questions": [
+          "发热多少度，有没有寒战",
+          "咳嗽咳痰吗",
+          "活动后有没有气短，休息后会不会好一点",
+          "吸烟多少年，有没有慢性支气管炎和药物过敏"
+        ],
+        "answers": [
+          "最高体温39℃，有寒战。",
+          "咳黄绿色的痰，咳得厉害时右侧胸口痛。",
+          "活动后气短，休息时好一点。",
+          "吸烟30年，有慢性支气管炎，没有药物过敏。"
+        ],
+        "sealed": true,
+        "seal_seq": 12,
+        "score": {
+          "total_score": 12,
+          "max_score": 16,
+          "status": "needs_review"
+        },
+        "feedback_source": "local_rules",
+        "feedback_stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "event_actions": [
+          {
+            "seq": 1,
+            "action": "ask"
+          },
+          {
+            "seq": 2,
+            "action": "ask"
+          },
+          {
+            "seq": 3,
+            "action": "ask"
+          },
+          {
+            "seq": 4,
+            "action": "ask"
+          },
+          {
+            "seq": 5,
+            "action": "order_exam"
+          },
+          {
+            "seq": 6,
+            "action": "order_exam"
+          },
+          {
+            "seq": 7,
+            "action": "order_exam"
+          },
+          {
+            "seq": 8,
+            "action": "wait"
+          },
+          {
+            "seq": 9,
+            "action": "update_notes"
+          },
+          {
+            "seq": 10,
+            "action": "submit_differential"
+          },
+          {
+            "seq": 11,
+            "action": "submit_diagnosis"
+          },
+          {
+            "seq": 12,
+            "action": "execute_treatment"
+          },
+          {
+            "seq": 13,
+            "action": "seal"
+          }
+        ]
+      }
+    }
+  },
+  "isolation": {
+    "100": {
+      "dirty_worktree": false,
+      "temporary_data_removed": true
+    },
+    "native200": {
+      "dirty_worktree": false,
+      "temporary_data_removed": true
+    }
+  },
+  "device_boundary": {
+    "desktop_browser": "Microsoft Edge 158.0.4370.45 on Windows 11; real native page zoom 200% applied with Ctrl+Shift+= and measured DPR 1→2 / CSS viewport 1416→708",
+    "real_phone": "未测试：本机无 adb 可用设备、无 USB Android/MTP 设备；软键盘与续训未验证"
+  },
+  "checks_note": "100% and native 200% runs are separate fresh temporary databases and accounts; no real model call.",
+  "not_done": [
+    "真实手机软键盘与续训未测试",
+    "真实学生使用与正式评测未开展"
+  ]
+}

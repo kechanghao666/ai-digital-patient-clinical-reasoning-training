@@ -1,0 +1,34 @@
+[
+  {
+    "model": "spark-x2.6-4b",
+    "scope": "direct_provider_synthetic_question",
+    "http": 200,
+    "elapsed_ms": 5031,
+    "answer": "有的，我患有高血压，已经持续10年了。",
+    "total_tokens": 258
+  },
+  {
+    "model": "spark-x2.6-1.7b",
+    "scope": "direct_provider_synthetic_question",
+    "http": 200,
+    "elapsed_ms": 2797,
+    "answer": "有。",
+    "total_tokens": 168
+  },
+  {
+    "model": "spark-x2.5-4b",
+    "scope": "direct_provider_synthetic_question",
+    "http": 200,
+    "elapsed_ms": 4422,
+    "answer": "有，我高血压已经10年了。",
+    "total_tokens": 261
+  },
+  {
+    "model": "spark-x2.5-1.7b",
+    "scope": "direct_provider_synthetic_question",
+    "http": 200,
+    "elapsed_ms": 1640,
+    "answer": "有。",
+    "total_tokens": 150
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "name": "CAP v2 12 项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ex_cxr 具体来源和待审状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ex_spo2 具体来源和待审状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ex_cbc 候选与边界",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "f_dyspnea 候选与边界",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CAP v1 12 项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1 ex_cxr",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1 ex_spo2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1 ex_cbc",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1 f_dyspnea",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ex_ecg 保留原有两篇文献",
+      "ok": true,
+      "detail": "2023 ESC Guidelines for the management of acute coronary syndromes / 2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain / 2025 ACS 指南，STEMI 再灌注章节"
+    },
+    {
+      "name": "心电图原始链接使用正确的两篇指南 DOI",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aortic_dissection 原始文献链接",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pulmonary_embolism 原始文献链接",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无前端脚本错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "服务退出且临时数据清理",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": true,
+  "real_model_calls": 0,
+  "main_js_sha256": "a1e7e00bbe34b35be212f6d1b5dd0ba337aec4bc4662e362773049ad868c0c0e"
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "case": "CASE-001",
+    "steps": [
+      [
+        "start",
+        404
+      ]
+    ],
+    "ok": false,
+    "failed": "start: HTTP 404"
+  },
+  {
+    "case": "CASE-002",
+    "steps": [
+      [
+        "start",
+        404
+      ]
+    ],
+    "ok": false,
+    "failed": "start: HTTP 404"
+  },
+  {
+    "case": "CASE-003",
+    "steps": [
+      [
+        "start",
+        404
+      ]
+    ],
+    "ok": false,
+    "failed": "start: HTTP 404"
+  },
+  {
+    "case": "CASE-004",
+    "steps": [
+      [
+        "start",
+        404
+      ]
+    ],
+    "ok": false,
+    "failed": "start: HTTP 404"
+  },
+  {
+    "case": "CASE-005",
+    "steps": [
+      [
+        "start",
+        404
+      ]
+    ],
+    "ok": false,
+    "failed": "start: HTTP 404"
+  }
+]
