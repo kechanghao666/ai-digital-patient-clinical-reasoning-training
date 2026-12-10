@@ -22,7 +22,7 @@ const ADVANCED = [["facts", "症状与体征"], ["exams", "检查与回报"], ["
 const STATUS_TONE: Record<string, string> = { draft: "", validated: "blue", under_review: "warn", published: "ok" };
 const AUDIT_LABEL: Record<string, string> = {
   draft_saved: "保存草稿", case_validated: "结构校验通过", case_submitted_for_review: "提交医学审核",
-  case_withdrawn: "撤回为草稿", case_published: "发布版本", training_stopped: "停止新训练",
+  case_withdrawn: "撤回为草稿", case_published: "发布版本", training_stopped: "停止新训练", training_resumed: "恢复新训练",
   case_rollback_draft_created: "从历史版本创建回退草稿",
 };
 
@@ -55,6 +55,11 @@ export function CaseManager({ selected }: { selected?: string }) {
     missing_clinical_stages: string[];
     notice: string;
     score_basis?: ScoreBasis;
+    source_basis?: {
+      source_case_id: string; source_version: number; auto_inherited: boolean; notice: string;
+      unmapped_basis_ids: string[];
+      entries: { basis_id: string; title: string; kind: string; registered_for_copy: boolean }[];
+    } | null;
   } | null>(null);
   const SCORE_BASIS_STATUS: Record<string, string> = {
     source_located: "已定位原文位置（待临床审核）",
@@ -185,6 +190,16 @@ export function CaseManager({ selected }: { selected?: string }) {
     setStopOpen(false); setStopReason(""); setStopConfirm(false);
     await reloadCoverage();
   }, "已停止该版本接受新训练，已有训练与评分保留");
+  const resumeVersion = () => current && run("resume", async () => {
+    await mutate(`resume-case:${current.case_id}:${current.version}`, "POST",
+      `/api/teacher/cases/${enc(current.case_id)}/versions/${current.version}/resume`, { reason: stopReason.trim() });
+    await reload();
+    const list = await get<Version[]>("/api/teacher/cases");
+    setCurrent(list.find((v) => v.case_id === current.case_id && v.version === current.version) || null);
+    setAuditEvents(await get<AuditEvent[]>(path(current) + "/audit"));
+    setStopOpen(false); setStopReason(""); setStopConfirm(false);
+    await reloadCoverage();
+  }, "已恢复该版本接受新训练，停止与恢复记录均保留在审计中");
   const caseVersions = current ? versions.filter((v) => v.case_id === current.case_id).sort((a, b) => a.version - b.version) : [];
   const hasLaterVersion = current ? caseVersions.some((v) => v.version > current.version) : false;
   const compareVersions = () => current && compareVersion !== null && run("compare", async () => {
@@ -337,6 +352,13 @@ export function CaseManager({ selected }: { selected?: string }) {
             {deptCatalogError && <Msg tone="bad">科室目录读取失败：{String(deptCatalogError)}</Msg>}
             {deptCatalog && !deptCatalog.configured && <Msg tone="warn">部署尚未配置院校启用目录。教师无权修改此设置；请部署管理员运行 scripts/configure_department_catalog.py。</Msg>}
             {coverage?.missing_clinical_stages?.length && current ? <Msg tone="warn">反馈链仍缺少专科临床依据：{coverage.missing_clinical_stages.join("、")}；评分依据候选见下方展开表，候选不等于已审核。</Msg> : null}
+            {coverage?.source_basis && coverage.source_basis.entries.length > 0 && (
+              <Msg tone={coverage.source_basis.unmapped_basis_ids.length ? "warn" : "ok"}>
+                来源 {coverage.source_basis.source_case_id} v{coverage.source_basis.source_version} 的教学依据 {coverage.source_basis.entries.length} 条，
+                已为本副本显式登记 {coverage.source_basis.entries.length - coverage.source_basis.unmapped_basis_ids.length} 条
+                {coverage.source_basis.unmapped_basis_ids.length ? `，未登记：${coverage.source_basis.unmapped_basis_ids.join("、")}` : ""}。{coverage.source_basis.notice}
+              </Msg>
+            )}
             {coverage && coverage.score_basis && coverage.score_basis.stages.length > 0 && (
               <Panel
                 title="评分环节依据（按评分项展开）"
@@ -503,7 +525,23 @@ export function CaseManager({ selected }: { selected?: string }) {
                       onClick={() => transition("publish", { review_date: publish.date, confirm_medical_review: true })}>确认审核并发布</button></div>
                   </div>}
                   {status === "published" && (current.training_stopped ? (
-                    <Msg tone="warn">此版本已停止接受新训练（{current.public_id} v{current.version}）：操作者 {current.stopped_by}，时间 {fmtTime(current.stopped_at)}，原因：{current.stop_reason}。已有训练与封存评分仍可按原版本回看。</Msg>
+                    <div className="stack">
+                      <Msg tone="warn">此版本已停止接受新训练（{current.public_id} v{current.version}）：操作者 {current.stopped_by}，时间 {fmtTime(current.stopped_at)}，原因：{current.stop_reason}。已有训练与封存评分仍可按原版本回看。</Msg>
+                      {!stopOpen && <div>
+                        <button className="btn" disabled={busy !== null} onClick={() => setStopOpen(true)}>恢复新训练</button>
+                      </div>}
+                      {stopOpen && <div className="stack">
+                        <Msg tone="warn">将对 {current.public_id} v{current.version} 恢复接受新训练。停止记录保留在审计中；科室未启用时仍不能开始新训练。</Msg>
+                        <label className="field"><span>恢复原因（教师可见）</span>
+                          <textarea className="textarea" maxLength={500} value={stopReason} onChange={(e) => setStopReason(e.target.value)} /></label>
+                        <label className="check"><input type="checkbox" checked={stopConfirm} onChange={(e) => setStopConfirm(e.target.checked)} />我确认恢复该版本接受新训练</label>
+                        <div className="row">
+                          <button className="btn btn-primary" disabled={!stopReason.trim() || !stopConfirm || busy !== null}
+                            onClick={resumeVersion}>{busy === "resume" ? "恢复中…" : "确认恢复新训练"}</button>
+                          <button className="btn" disabled={busy !== null} onClick={() => { setStopOpen(false); setStopReason(""); setStopConfirm(false); }}>取消</button>
+                        </div>
+                      </div>}
+                    </div>
                   ) : (
                     <div className="stack">
                       <Msg tone="ok">此版本已发布（审核人 {current.reviewer}，{current.review_date}）。需要修改时请复制为新草稿。</Msg>

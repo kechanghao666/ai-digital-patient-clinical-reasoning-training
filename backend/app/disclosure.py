@@ -375,6 +375,15 @@ def _continue_turn(state: SessionState, visible: list[Fact], facts: list[Fact]) 
     return [], "clarify_done"
 
 
+_NAMED_DRUG = re.compile(r"胰岛素|阿司匹林|抗凝|华法林|止痛")
+_MEDICATION_PATTERN = next(pattern for name, pattern, _ in CLINICAL_INTENTS if name == "medication")
+
+
+def _names_drug_only(query: str) -> bool:
+    """Whether the medication intent fired only because the question names a specific drug."""
+    return bool(_NAMED_DRUG.search(query)) and not _MEDICATION_PATTERN.search(_NAMED_DRUG.sub("", query))
+
+
 def _mentions_surgery_or_trauma(fact: Fact, asks_surgery: bool, asks_trauma: bool) -> bool:
     """Whether a fact's own text records the surgery/trauma history the question asks about.
 
@@ -466,6 +475,20 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         for word in words
     ]
     matched = {fact.fact_id for fact in visible if hits(fact, general)}
+    if "medication" in by_intent and _names_drug_only(query):
+        # "胰岛素有没有按时用" names one drug. The generic "用药 吃过药" routing words would also pull
+        # a past-history fact whose only link is its "用药" trigger, and the two facts can state
+        # opposite things (DKA: "一直打胰岛素" vs "胰岛素自己停了两天"). When some fact is reached
+        # without the generic words, keep only those facts; otherwise keep the generic routing.
+        specific_words = [
+            word
+            for name, words in by_intent.items()
+            if name not in ("named_disease", "surgery", "medication")
+            for word in words
+        ]
+        specific = {fact.fact_id for fact in visible if hits(fact, specific_words)}
+        if specific:
+            matched = specific
     if "surgery" in by_intent:
         matched.update(
             fact.fact_id

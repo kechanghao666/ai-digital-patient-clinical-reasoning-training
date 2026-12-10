@@ -282,6 +282,69 @@ def test_assignment_start_respects_stop_and_resumes_an_open_session(tmp_path, mo
     assert rejected.status_code == 422
 
 
+def resume(client: TestClient, teacher: dict[str, str], version: int = 1, request_id: str = "resume-1",
+           reason: str = "修订复核完成，恢复新训练"):
+    return client.post(f"/api/teacher/cases/{CASE_ID}/versions/{version}/resume", headers=teacher,
+                       json={"reason": reason, "request_id": request_id})
+
+
+def history_rows(database) -> list[tuple[str, str]]:
+    with sqlite3.connect(database) as connection:
+        return connection.execute(
+            "SELECT action, request_id FROM case_training_history ORDER BY event_id").fetchall()
+
+
+def test_resume_reopens_new_training_and_keeps_full_audit(tmp_path, monkeypatch):
+    client, teacher, student, store, runtime = install(tmp_path, monkeypatch)
+    public_id = publish_copy(client, teacher)["public_id"]
+    sealed_id = client.post(f"/api/sessions?case_id={public_id}", headers=student).json()["session_id"]
+    assert client.post(f"/api/sessions/{sealed_id}/ask", headers=student,
+                       json={"request_id": "ask-r", "question": "什么时候开始的"}).status_code == 200
+    assert client.post(f"/api/sessions/{sealed_id}/seal", headers=student,
+                       json={"request_id": "seal-r"}).status_code == 200
+    sealed_score = client.get(f"/api/sessions/{sealed_id}/score", headers=student).json()
+
+    # Resume before any stop is rejected; nothing is written.
+    assert resume(client, teacher, request_id="resume-early").status_code == 409
+    stop(client, teacher)
+    assert client.post(f"/api/sessions?case_id={public_id}", headers=student).status_code == 409
+
+    # Only a teacher can resume; drafts/unknown versions are rejected.
+    assert resume(client, student, request_id="student-resume").status_code == 403
+    assert resume(client, teacher, version=9, request_id="resume-unknown").status_code == 404
+
+    resumed = resume(client, teacher)
+    assert resumed.status_code == 200, resumed.text
+    body = resumed.json()
+    assert body["already_resumed"] is False and body["public_id"] == public_id and body["resumed_by"]
+    # The retry of the same request is idempotent; same id with other content is rejected.
+    again = resume(client, teacher)
+    assert again.status_code == 200 and again.json()["already_resumed"] is True
+    assert resume(client, teacher, reason="换了原因").status_code == 409
+    # Replaying the old stop request id after resume cannot silently re-stop.
+    replay = client.post(f"/api/teacher/cases/{CASE_ID}/versions/1/stop", headers=teacher,
+                         json={"reason": REASON, "request_id": "stop-1"})
+    assert replay.status_code == 409
+
+    assert stop_rows(runtime.settings.integration_db_path) == 0
+    assert history_rows(runtime.settings.integration_db_path) == [("stopped", "stop-1"), ("resumed", "resume-1")]
+    assert [(c["public_id"], c["version"]) for c in client.get("/api/cases", headers=student).json()] == [(public_id, 1)]
+    started = client.post(f"/api/sessions?case_id={public_id}", headers=student)
+    assert started.status_code == 200 and started.json()["case"]["version"] == 1
+
+    # Sealed score and medical review fields are untouched by stop + resume.
+    assert client.get(f"/api/sessions/{sealed_id}/score", headers=student).json() == sealed_score
+    case = store.get(CASE_ID, 1)
+    assert case.review_status.value == "published" and case.reviewer == REVIEWER
+
+    # A second stop is a new current record; the audit lists stop, resume, stop in order.
+    stop(client, teacher, request_id="stop-again", reason="再次停止")
+    actions = [e["action"] for e in client.get(f"/api/teacher/cases/{CASE_ID}/versions/1/audit", headers=teacher).json()
+               if e["action"].startswith("training_")]
+    assert actions == ["training_stopped", "training_resumed", "training_stopped"]
+    assert client.post(f"/api/sessions?case_id={public_id}", headers=student).status_code == 409
+
+
 def test_disabled_department_blocks_assignment_creation_and_new_session_but_keeps_open_session(tmp_path, monkeypatch):
     from app.department_config import save_department_config
 
@@ -312,3 +375,23 @@ def test_disabled_department_blocks_assignment_creation_and_new_session_but_keep
                        json={"request_id": "seal-open-after-department-disable"}).status_code == 200
     blocked = client.post(f"/api/assignments/{assignment_id}/start", headers=student)
     assert blocked.status_code == 409
+
+
+def test_copy_reports_unmapped_source_basis_without_inheriting(tmp_path, monkeypatch):
+    client, teacher, _, _, runtime = install(tmp_path, monkeypatch)
+    publish_copy(client, teacher)
+    body = client.get(f"/api/teacher/cases/{CASE_ID}/versions/1/teaching-basis", headers=teacher)
+    assert body.status_code == 200, body.text
+    data = body.json()
+    mapping = data["source_basis"]
+    assert mapping["source_case_id"] == "STEMI-001" and mapping["source_version"] == 3
+    assert mapping["auto_inherited"] is False and "不会自动继承" in mapping["notice"]
+    source_ids = [entry.basis_id for entry in runtime.knowledge.for_case("STEMI-001", 3)]
+    assert [entry["basis_id"] for entry in mapping["entries"]] == source_ids
+    own_ids = {entry["basis_id"] for entry in data["entries"]}
+    for entry in mapping["entries"]:
+        assert entry["registered_for_copy"] is (entry["basis_id"] in own_ids)
+    assert set(mapping["unmapped_basis_ids"]) == set(source_ids) - own_ids
+    # An original case has no source mapping block.
+    original = client.get("/api/teacher/cases/STEMI-001/versions/3/teaching-basis", headers=teacher).json()
+    assert original["source_basis"] is None

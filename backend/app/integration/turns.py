@@ -14,7 +14,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from threading import RLock
 from typing import Any, Iterable, Iterator
-from uuid import uuid4
 
 from ..sensitive_access import parse_iso_date
 
@@ -26,6 +25,10 @@ SUBMITTED = "submitted"
 FINALIZED = "finalized"
 CANCELLED = "cancelled"
 EXPIRED = "expired"
+
+# Compact turn credential: "<16 hex id>.<32 hex secret>" (64-bit id, 128-bit secret).
+TOKEN_ID_BYTES = 8
+TOKEN_SECRET_BYTES = 16
 
 
 
@@ -296,11 +299,18 @@ class TurnStore:
         if kind not in {PATIENT, FEEDBACK}:
             raise ValueError("unknown turn kind")
         now = time.time() if now is None else now
-        turn_id = uuid4().hex
-        secret = secrets.token_urlsafe(24)
+        # The model copies the token verbatim into its tool call, so its length is paid in output
+        # tokens on every turn. Lowercase hex tokenises far more compactly than the former
+        # uuid4 + token_urlsafe(24) form (65 mixed-case characters). The secret keeps 128 bits
+        # of CSPRNG entropy and remains bound to Bearer-authenticated MCP, a short TTL and a
+        # single live turn per session; ``resolve`` still accepts tokens of the former shape.
+        secret = secrets.token_hex(TOKEN_SECRET_BYTES)
         with self.lock, self._connect() as connection:
             # Replace the live turn atomically across API and MCP processes.
             connection.execute("BEGIN IMMEDIATE")
+            turn_id = secrets.token_hex(TOKEN_ID_BYTES)
+            while connection.execute("SELECT 1 FROM turns WHERE turn_id=?", (turn_id,)).fetchone():
+                turn_id = secrets.token_hex(TOKEN_ID_BYTES)
             # Only one live turn per (session, kind): the previous one can no longer act.
             connection.execute(
                 "UPDATE turns SET status=?, cancel_reason=? WHERE session_id=? AND kind=? AND status IN (?, ?)",

@@ -18,7 +18,7 @@ from .department_config import (
     load_department_config,
 )
 from .department_coverage import build_department_coverage
-from .integration.case_training import CaseTrainingStore
+from .integration.case_training import CaseTrainingStore, TrainingNotStoppedError
 from .integration.knowledge import KnowledgeStore
 from .integration.scoring_basis import build_score_basis
 from .models import CaseDefinition, ReviewStatus
@@ -67,6 +67,38 @@ def _summary(case: CaseDefinition) -> dict[str, Any]:
         "authored_by": case.authored_by,
         "source_case_id": case.source_case_id,
         "source_version": case.source_version,
+    }
+
+
+SOURCE_BASIS_NOTICE = (
+    "副本不会自动继承来源病例的教学依据。来源依据仅供核对；须经教学/医学审核确认后，"
+    "在知识库条目的 applies_to 中显式登记副本病例编号与版本，才会用于反馈和评分依据。"
+)
+
+
+def _source_basis_mapping(case: CaseDefinition, knowledge: KnowledgeStore) -> dict[str, Any] | None:
+    """Read-only comparison of a copy's teaching basis against its source version.
+
+    Nothing is inherited or written: each source entry reports whether it is explicitly
+    registered for the copy, so a teacher can see which basis still needs a reviewed mapping.
+    """
+    if not case.source_case_id or case.source_version is None:
+        return None
+    source_entries = knowledge.for_case(case.source_case_id, case.source_version)
+    own = {entry.basis_id for entry in knowledge.for_case(case.case_id, case.version)}
+    entries = [
+        {"basis_id": entry.basis_id, "title": entry.title, "kind": entry.kind,
+         "stages": list(entry.stages), "content_hash": entry.content_hash,
+         "registered_for_copy": entry.basis_id in own}
+        for entry in source_entries
+    ]
+    return {
+        "source_case_id": case.source_case_id,
+        "source_version": case.source_version,
+        "entries": entries,
+        "unmapped_basis_ids": [item["basis_id"] for item in entries if not item["registered_for_copy"]],
+        "auto_inherited": False,
+        "notice": SOURCE_BASIS_NOTICE,
     }
 
 
@@ -195,7 +227,8 @@ def build_router(get_store: Callable[[], CaseStore], current_teacher: Callable[.
         knowledge = get_knowledge()
         return {**knowledge.coverage(case.case_id, case.version),
                 "entries": knowledge.coverage_details(case.case_id, case.version),
-                "score_basis": build_score_basis(case, knowledge)}
+                "score_basis": build_score_basis(case, knowledge),
+                "source_basis": _source_basis_mapping(case, knowledge)}
 
     @router.get("/cases")
     def list_cases(_: str = Depends(current_teacher)) -> list[dict[str, Any]]:
@@ -402,6 +435,19 @@ def build_router(get_store: Callable[[], CaseStore], current_teacher: Callable[.
         except CaseStoreError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         stop = get_training().all().get((case_id, version))
+        for past in get_training().history(case_id, version):
+            events.append({
+                "case_id": case_id,
+                "case_version": version,
+                "public_id": case.public_id,
+                "action": "training_stopped" if past["action"] == "stopped" else "training_resumed",
+                "actor_id": past["teacher_id"],
+                "occurred_at": datetime.fromtimestamp(past["created_at"], timezone.utc)
+                    .isoformat(timespec="seconds").replace("+00:00", "Z"),
+                "department_code": case.department_code,
+                "subspecialty_code": case.subspecialty_code,
+                "reason": past["reason"],
+            })
         if stop is not None:
             events.append({
                 "case_id": case_id,
@@ -440,5 +486,28 @@ def build_router(get_store: Callable[[], CaseStore], current_teacher: Callable[.
         return {"case_id": case_id, "case_version": version, "public_id": case.public_id,
                 "stopped_at": record["created_at"], "stopped_by": record["teacher_id"],
                 "reason": record["reason"], "already_stopped": record["already_stopped"]}
+
+    @router.post("/cases/{case_id}/versions/{version}/resume")
+    def resume_training(case_id: str, version: int, request: StopTrainingRequest,
+                        teacher_id: str = Depends(current_teacher)) -> dict[str, Any]:
+        # Re-open new trainings for one stopped published version. The stop and the resume both
+        # stay in the audit trail; the case file, medical review fields and scores are untouched.
+        # Department enablement is still enforced separately when a training starts.
+        store = get_store()
+        try:
+            case = store.get(case_id, version)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail="病例版本不存在") from exc
+        if case.review_status != ReviewStatus.PUBLISHED:
+            raise HTTPException(status_code=409, detail="只有已发布版本可以恢复新训练")
+        try:
+            record = get_training().resume(case_id, version, teacher_id, request.reason, request.request_id)
+        except ConcurrentUpdateError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except TrainingNotStoppedError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        return {"case_id": case_id, "case_version": version, "public_id": case.public_id,
+                "resumed_at": record["created_at"], "resumed_by": record["teacher_id"],
+                "reason": record["reason"], "already_resumed": record["already_resumed"]}
 
     return router
