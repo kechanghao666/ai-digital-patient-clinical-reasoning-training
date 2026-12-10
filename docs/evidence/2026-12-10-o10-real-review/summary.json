@@ -1,0 +1,946 @@
+{
+  "kind": "o10-real-review-summary",
+  "date": "2026-12-10",
+  "mode": "nexent",
+  "batches": [
+    {
+      "batch": "browser-eight",
+      "first_attempts": 8,
+      "first_visible_within_5s": [
+        8,
+        8
+      ],
+      "complete_and_saved_within_60s": [
+        8,
+        8
+      ],
+      "pass": true,
+      "source_sha256": "66fd9db7bc91669f595ebffc4135d167050d7f0e8b189724aa76c83a5ab3c121",
+      "plan_sha256": "97a0b72402d2668bd1607cacc1f221db794516a8633e4d98a02599e927fa6d27",
+      "base_commit": "5fed87ea22da373b8cc23a9066dee29c54498e75",
+      "p50_ms": {
+        "click_to_first_visible": 2005.6,
+        "click_to_complete_visible": 2005.6
+      },
+      "p95_ms": {
+        "click_to_first_visible": 4203.2,
+        "click_to_complete_visible": 4203.2
+      },
+      "first_correct_and_within_5s": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "87721cd1-d4a1-4143-aea8-53c5de2accc9",
+          "durations_ms": {
+            "click_to_response_ms": 3890.8,
+            "click_to_visible_ms": 3892.5,
+            "click_to_paint_ms": 3910.6,
+            "response_to_visible_ms": 1.7,
+            "response_to_paint_ms": 19.8,
+            "click_to_first_visible_ms": 3892.5,
+            "click_to_complete_visible_ms": 3892.5,
+            "click_to_saved_verified_ms": 3950.9
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "66afe36c-896e-4e0c-bf57-34f5d34ee041"
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "repetition": 1,
+          "turn": 2,
+          "request_id": "dec7120d-6350-48a7-8356-79d148147be2",
+          "durations_ms": {
+            "click_to_response_ms": 2319.9,
+            "click_to_visible_ms": 2321.1,
+            "click_to_paint_ms": 2329.1,
+            "response_to_visible_ms": 1.2,
+            "response_to_paint_ms": 9.2,
+            "click_to_first_visible_ms": 2321.1,
+            "click_to_complete_visible_ms": 2321.1,
+            "click_to_saved_verified_ms": 2345.6
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "f551af15-9e22-495e-adce-4cae1f555341"
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "repetition": 1,
+          "turn": 3,
+          "request_id": "f014d615-abcb-4aa4-b566-c26017c0a167",
+          "durations_ms": {
+            "click_to_response_ms": 2025.6,
+            "click_to_visible_ms": 2026.9,
+            "click_to_paint_ms": 2038.4,
+            "response_to_visible_ms": 1.3,
+            "response_to_paint_ms": 12.8,
+            "click_to_first_visible_ms": 2026.9,
+            "click_to_complete_visible_ms": 2026.9,
+            "click_to_saved_verified_ms": 2062.4
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "dda83207-af2b-4d74-9f6d-3b4f7eac323d"
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "repetition": 1,
+          "turn": 4,
+          "request_id": "5f29af3c-895d-4f64-ae3f-f95f04b733ad",
+          "durations_ms": {
+            "click_to_response_ms": 1959.4,
+            "click_to_visible_ms": 1960.4,
+            "click_to_paint_ms": 1969.6,
+            "response_to_visible_ms": 1,
+            "response_to_paint_ms": 10.2,
+            "click_to_first_visible_ms": 1960.4,
+            "click_to_complete_visible_ms": 1960.4,
+            "click_to_saved_verified_ms": 1983.7
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "1b5ed280-1dbc-437b-9b44-f55c708a8d56"
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "aceef18d-6ecf-418c-bba4-2d62d8d1cc2c",
+          "durations_ms": {
+            "click_to_response_ms": 4201.6,
+            "click_to_visible_ms": 4203.2,
+            "click_to_paint_ms": 4210.9,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 9.3,
+            "click_to_first_visible_ms": 4203.2,
+            "click_to_complete_visible_ms": 4203.2,
+            "click_to_saved_verified_ms": 4224.8
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "b4238d37-095a-4d26-b674-f07d653513c2"
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "b3ac15a3-d941-4452-a8b3-20d43dcd249c",
+          "durations_ms": {
+            "click_to_response_ms": 2003.9,
+            "click_to_visible_ms": 2005.6,
+            "click_to_paint_ms": 2016.9,
+            "response_to_visible_ms": 1.7,
+            "response_to_paint_ms": 13,
+            "click_to_first_visible_ms": 2005.6,
+            "click_to_complete_visible_ms": 2005.6,
+            "click_to_saved_verified_ms": 2044.2
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "0e3e2398-e704-4d8c-afb8-8be036f4cc3a"
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "634eb063-a8ba-486d-a6d7-3874c55e6e42",
+          "durations_ms": {
+            "click_to_response_ms": 1946.5,
+            "click_to_visible_ms": 1949,
+            "click_to_paint_ms": 1961.2,
+            "response_to_visible_ms": 2.5,
+            "response_to_paint_ms": 14.7,
+            "click_to_first_visible_ms": 1949,
+            "click_to_complete_visible_ms": 1949,
+            "click_to_saved_verified_ms": 1982
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "3942a3b8-8ba7-420b-ae16-3c690cc701d0"
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "9812ed66-b09c-4477-a48c-ea5e71fa9d21",
+          "durations_ms": {
+            "click_to_response_ms": 1956.9,
+            "click_to_visible_ms": 1958.5,
+            "click_to_paint_ms": 1968.4,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 11.5,
+            "click_to_first_visible_ms": 1958.5,
+            "click_to_complete_visible_ms": 1958.5,
+            "click_to_saved_verified_ms": 1990.5
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "8bc70d3a-d42b-463d-b033-6439e9673f80"
+        }
+      ]
+    },
+    {
+      "batch": "release-24",
+      "first_attempts": 24,
+      "first_visible_within_5s": [
+        22,
+        24
+      ],
+      "complete_and_saved_within_60s": [
+        23,
+        24
+      ],
+      "pass": false,
+      "source_sha256": "5c07f4cf89097d60c1187076df85e4d09f5ccce2fce42d239bfcbce3a45fbb10",
+      "plan_sha256": "97a0b72402d2668bd1607cacc1f221db794516a8633e4d98a02599e927fa6d27",
+      "base_commit": "5fed87ea22da373b8cc23a9066dee29c54498e75",
+      "p50_ms": {
+        "click_to_first_visible": 2026.8,
+        "click_to_complete_visible": 2026.8
+      },
+      "p95_ms": {
+        "click_to_first_visible": 4156.9,
+        "click_to_complete_visible": 4156.9
+      },
+      "first_correct_and_within_5s": {
+        "numerator": 22,
+        "denominator": 24,
+        "rate": 0.9167
+      },
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "de3e8541-9b74-4252-ac69-d290e727f4fc",
+          "durations_ms": {
+            "click_to_response_ms": 2809.4,
+            "click_to_visible_ms": 2811,
+            "click_to_paint_ms": 2819.6,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 10.2,
+            "click_to_first_visible_ms": 2811,
+            "click_to_complete_visible_ms": 2811,
+            "click_to_saved_verified_ms": 2878.2
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "c60ecd74-f5dd-403e-a14d-8bfcac393b62"
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "repetition": 1,
+          "turn": 2,
+          "request_id": "3955aff0-309b-4bd9-9532-9a6afb6cbf87",
+          "durations_ms": {
+            "click_to_response_ms": 2007.3,
+            "click_to_visible_ms": 2008.7,
+            "click_to_paint_ms": 2020.5,
+            "response_to_visible_ms": 1.4,
+            "response_to_paint_ms": 13.2,
+            "click_to_first_visible_ms": 2008.7,
+            "click_to_complete_visible_ms": 2008.7,
+            "click_to_saved_verified_ms": 2052.6
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "b2932c7c-5b9d-42d3-a8aa-e7c52e5c9c0b"
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "repetition": 1,
+          "turn": 3,
+          "request_id": "02e3c943-2c87-47fa-9ba1-19fd92397635",
+          "durations_ms": {
+            "click_to_response_ms": 1973,
+            "click_to_visible_ms": 1974.1,
+            "click_to_paint_ms": 1983,
+            "response_to_visible_ms": 1.1,
+            "response_to_paint_ms": 10,
+            "click_to_first_visible_ms": 1974.1,
+            "click_to_complete_visible_ms": 1974.1,
+            "click_to_saved_verified_ms": 2001
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "ac85d66c-6828-4612-8424-e031e01c37b6"
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "repetition": 1,
+          "turn": 4,
+          "request_id": "00c56dd6-f017-436f-a8dc-bbf1d27646f8",
+          "durations_ms": {
+            "click_to_response_ms": 2109,
+            "click_to_visible_ms": 2110.1,
+            "click_to_paint_ms": 2121.9,
+            "response_to_visible_ms": 1.1,
+            "response_to_paint_ms": 12.9,
+            "click_to_first_visible_ms": 2110.1,
+            "click_to_complete_visible_ms": 2110.1,
+            "click_to_saved_verified_ms": 2144
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "610a2f3a-8247-40a3-86ed-c2f319a31740"
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "03c2e311-f3a4-4237-99dc-702f29d19df9",
+          "durations_ms": {
+            "click_to_response_ms": 1845.6,
+            "click_to_visible_ms": 1847,
+            "click_to_paint_ms": 1856.6,
+            "response_to_visible_ms": 1.4,
+            "response_to_paint_ms": 11,
+            "click_to_first_visible_ms": 1847,
+            "click_to_complete_visible_ms": 1847,
+            "click_to_saved_verified_ms": 1886.2
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "88888e62-617d-4dc2-b89d-920024a0f08d"
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "feef1267-d453-484a-8dc1-1ccc4715ca6f",
+          "durations_ms": {
+            "click_to_response_ms": 2025.2,
+            "click_to_visible_ms": 2026.8,
+            "click_to_paint_ms": 2035.2,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 10,
+            "click_to_first_visible_ms": 2026.8,
+            "click_to_complete_visible_ms": 2026.8,
+            "click_to_saved_verified_ms": 2050.4
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "f7b94d29-99c6-46de-9ae2-369a90708293"
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "36c1c0d3-85b2-4378-a432-1512d917ad4e",
+          "durations_ms": {
+            "click_to_response_ms": 2001.6,
+            "click_to_visible_ms": 2003.3,
+            "click_to_paint_ms": 2010.2,
+            "response_to_visible_ms": 1.7,
+            "response_to_paint_ms": 8.6,
+            "click_to_first_visible_ms": 2003.3,
+            "click_to_complete_visible_ms": 2003.3,
+            "click_to_saved_verified_ms": 2026.8
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "14236cf2-1e86-420a-975e-73d5f4fecd6c"
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "5981aa4a-2e93-4e9e-8fd8-433d145153f7",
+          "durations_ms": {
+            "click_to_response_ms": 4118.3,
+            "click_to_visible_ms": 4119.8,
+            "click_to_paint_ms": 4128.2,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 9.9,
+            "click_to_first_visible_ms": 4119.8,
+            "click_to_complete_visible_ms": 4119.8,
+            "click_to_saved_verified_ms": 4141.5
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "53beff39-c0d2-467a-bc86-9aabcfb0b32e"
+        },
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "repetition": 2,
+          "turn": 1,
+          "request_id": "04f5232a-e846-4028-bfb0-f0b421d4da98",
+          "durations_ms": {
+            "click_to_response_ms": 1953.1,
+            "click_to_visible_ms": 1955.2,
+            "click_to_paint_ms": 1972.1,
+            "response_to_visible_ms": 2.1,
+            "response_to_paint_ms": 19,
+            "click_to_first_visible_ms": 1955.2,
+            "click_to_complete_visible_ms": 1955.2,
+            "click_to_saved_verified_ms": 2001.3
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "cb894869-2841-455f-afa0-913a5cc91253"
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "repetition": 2,
+          "turn": 2,
+          "request_id": "ac493226-1974-45e3-b8fe-0d009fe5a441",
+          "durations_ms": {
+            "click_to_response_ms": 1874.5,
+            "click_to_visible_ms": 1875.6,
+            "click_to_paint_ms": 1887.8,
+            "response_to_visible_ms": 1.1,
+            "response_to_paint_ms": 13.3,
+            "click_to_first_visible_ms": 1875.6,
+            "click_to_complete_visible_ms": 1875.6,
+            "click_to_saved_verified_ms": 1912.6
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "6727d910-2a8d-43f1-8a99-e26da0b19cbe"
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "repetition": 2,
+          "turn": 3,
+          "request_id": "56cd42ac-aee5-42c6-9354-6dd108c60057",
+          "durations_ms": {
+            "click_to_response_ms": 2260.3,
+            "click_to_visible_ms": 2261.7,
+            "click_to_paint_ms": 2274.6,
+            "response_to_visible_ms": 1.4,
+            "response_to_paint_ms": 14.3,
+            "click_to_first_visible_ms": 2261.7,
+            "click_to_complete_visible_ms": 2261.7,
+            "click_to_saved_verified_ms": 2294.6
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "9b1f1064-d3f1-4f5b-ba49-1c3f7c1e59d6"
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "repetition": 2,
+          "turn": null,
+          "request_id": null,
+          "durations_ms": {
+            "click_to_response_ms": 6074.2,
+            "click_to_visible_ms": null,
+            "click_to_paint_ms": null,
+            "response_to_visible_ms": null,
+            "response_to_paint_ms": null
+          },
+          "saved_event_count": 0,
+          "visible_valid": false,
+          "saved_valid": false,
+          "correct": false,
+          "within_5s": false,
+          "within_60s": false,
+          "invalid_reasons": [
+            "request_error",
+            "visible_not_posted_answer",
+            "saved_event_mismatch",
+            "wrong_expected_answer",
+            "missing_first_visible_ms",
+            "missing_complete_ms",
+            "missing_saved_verified_ms"
+          ],
+          "posted_event_id": null
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "repetition": 2,
+          "turn": 1,
+          "request_id": "2480b41f-de2a-4e53-90c1-2607e62ad570",
+          "durations_ms": {
+            "click_to_response_ms": 2031.4,
+            "click_to_visible_ms": 2033,
+            "click_to_paint_ms": 2049.6,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 18.2,
+            "click_to_first_visible_ms": 2033,
+            "click_to_complete_visible_ms": 2033,
+            "click_to_saved_verified_ms": 2071.4
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "59277ee7-98c1-493b-98e4-fb0be907bbd4"
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "repetition": 2,
+          "turn": 1,
+          "request_id": "ab53026a-0b99-4351-a9fa-3345730cadf5",
+          "durations_ms": {
+            "click_to_response_ms": 3973.3,
+            "click_to_visible_ms": 3974.7,
+            "click_to_paint_ms": 3982.3,
+            "response_to_visible_ms": 1.4,
+            "response_to_paint_ms": 9,
+            "click_to_first_visible_ms": 3974.7,
+            "click_to_complete_visible_ms": 3974.7,
+            "click_to_saved_verified_ms": 3997.8
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "d178adc0-fc53-4171-a6a7-3e80805a5e99"
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "repetition": 2,
+          "turn": 1,
+          "request_id": "094187b4-d505-4989-9c6e-5376d663b60b",
+          "durations_ms": {
+            "click_to_response_ms": 2031.1,
+            "click_to_visible_ms": 2032.7,
+            "click_to_paint_ms": 2047.6,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 16.5,
+            "click_to_first_visible_ms": 2032.7,
+            "click_to_complete_visible_ms": 2032.7,
+            "click_to_saved_verified_ms": 2069.1
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "2cf92fbb-55e4-438f-8a98-af8e25d0f958"
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "repetition": 2,
+          "turn": 1,
+          "request_id": "0b404724-ce09-4f2f-b4ee-1c0776337542",
+          "durations_ms": {
+            "click_to_response_ms": 1945.3,
+            "click_to_visible_ms": 1946.8,
+            "click_to_paint_ms": 1955,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 9.7,
+            "click_to_first_visible_ms": 1946.8,
+            "click_to_complete_visible_ms": 1946.8,
+            "click_to_saved_verified_ms": 1969.9
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "d2b92376-a179-4f12-80d5-3778fd17f03a"
+        },
+        {
+          "case": "CASE-001",
+          "question": "有高血压吗？",
+          "repetition": 3,
+          "turn": 1,
+          "request_id": "04a7ce98-0dba-4e37-a47c-26aa995bde56",
+          "durations_ms": {
+            "click_to_response_ms": 2176.8,
+            "click_to_visible_ms": 2178.6,
+            "click_to_paint_ms": 2190.3,
+            "response_to_visible_ms": 1.8,
+            "response_to_paint_ms": 13.5,
+            "click_to_first_visible_ms": 2178.6,
+            "click_to_complete_visible_ms": 2178.6,
+            "click_to_saved_verified_ms": 2214.7
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "c8ffa68b-d2a8-4790-aa99-38458c7ad907"
+        },
+        {
+          "case": "CASE-001",
+          "question": "有糖尿病吗？",
+          "repetition": 3,
+          "turn": 2,
+          "request_id": "41b4feeb-482c-49fb-9c4f-d197ed58a1bb",
+          "durations_ms": {
+            "click_to_response_ms": 1997,
+            "click_to_visible_ms": 1998.4,
+            "click_to_paint_ms": 2010.8,
+            "response_to_visible_ms": 1.4,
+            "response_to_paint_ms": 13.8,
+            "click_to_first_visible_ms": 1998.4,
+            "click_to_complete_visible_ms": 1998.4,
+            "click_to_saved_verified_ms": 2037.7
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "28b19eb2-3797-46e5-bc91-b1fe9bde7adb"
+        },
+        {
+          "case": "CASE-001",
+          "question": "以前做过手术吗？",
+          "repetition": 3,
+          "turn": 3,
+          "request_id": "19c23e1d-5426-4e52-b982-275da8849b54",
+          "durations_ms": {
+            "click_to_response_ms": 1962.9,
+            "click_to_visible_ms": 1964.5,
+            "click_to_paint_ms": 1976.2,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 13.3,
+            "click_to_first_visible_ms": 1964.5,
+            "click_to_complete_visible_ms": 1964.5,
+            "click_to_saved_verified_ms": 1999.1
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "6baaaf6a-2ef0-4a4a-895b-80d94b771e88"
+        },
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "repetition": 3,
+          "turn": 4,
+          "request_id": "27d81925-f0f0-4848-bd3a-6b3f9964fe6b",
+          "durations_ms": {
+            "click_to_response_ms": 7700.4,
+            "click_to_visible_ms": 7701.6,
+            "click_to_paint_ms": 7711.3,
+            "response_to_visible_ms": 1.2,
+            "response_to_paint_ms": 10.9,
+            "click_to_first_visible_ms": 7701.6,
+            "click_to_complete_visible_ms": 7701.6,
+            "click_to_saved_verified_ms": 7727.4
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": false,
+          "within_60s": true,
+          "invalid_reasons": [
+            "first_visible_over_deadline"
+          ],
+          "posted_event_id": "ebe91851-dc4e-4539-9f62-aaf6f640659f"
+        },
+        {
+          "case": "CASE-002",
+          "question": "有没有腹泻？",
+          "repetition": 3,
+          "turn": 1,
+          "request_id": "947c03ad-2d74-4b8e-9b85-bde5ae4a1b30",
+          "durations_ms": {
+            "click_to_response_ms": 4154.8,
+            "click_to_visible_ms": 4156.9,
+            "click_to_paint_ms": 4173.7,
+            "response_to_visible_ms": 2.1,
+            "response_to_paint_ms": 18.9,
+            "click_to_first_visible_ms": 4156.9,
+            "click_to_complete_visible_ms": 4156.9,
+            "click_to_saved_verified_ms": 4188.6
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "d84d2b1f-5429-4c2e-bc38-9871f480b14f"
+        },
+        {
+          "case": "CASE-003",
+          "question": "有房颤吗？",
+          "repetition": 3,
+          "turn": 1,
+          "request_id": "615d457a-2225-4656-880c-34512dcf5937",
+          "durations_ms": {
+            "click_to_response_ms": 2030.3,
+            "click_to_visible_ms": 2031.8,
+            "click_to_paint_ms": 2038.2,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 7.9,
+            "click_to_first_visible_ms": 2031.8,
+            "click_to_complete_visible_ms": 2031.8,
+            "click_to_saved_verified_ms": 2055
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "d9d005bb-fb35-4b01-a3ac-587ab070107c"
+        },
+        {
+          "case": "CASE-004",
+          "question": "发热多少度，有没有寒战？",
+          "repetition": 3,
+          "turn": 1,
+          "request_id": "09006d80-c17a-4b11-a093-9f7db90ffc51",
+          "durations_ms": {
+            "click_to_response_ms": 1891.2,
+            "click_to_visible_ms": 1893.1,
+            "click_to_paint_ms": 1909,
+            "response_to_visible_ms": 1.9,
+            "response_to_paint_ms": 17.8,
+            "click_to_first_visible_ms": 1893.1,
+            "click_to_complete_visible_ms": 1893.1,
+            "click_to_saved_verified_ms": 1933.2
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "1b8d109e-e418-4abb-ab60-2f016bf4f2c3"
+        },
+        {
+          "case": "CASE-005",
+          "question": "既往有糖尿病吗？",
+          "repetition": 3,
+          "turn": 1,
+          "request_id": "69c88684-8e35-4c67-aaf2-52683a54c113",
+          "durations_ms": {
+            "click_to_response_ms": 1934.3,
+            "click_to_visible_ms": 1935.8,
+            "click_to_paint_ms": 1947.9,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 13.6,
+            "click_to_first_visible_ms": 1935.8,
+            "click_to_complete_visible_ms": 1935.8,
+            "click_to_saved_verified_ms": 1977.9
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "invalid_reasons": [],
+          "posted_event_id": "654e6b02-3ac5-460a-9aaf-d07eb2376789"
+        }
+      ]
+    },
+    {
+      "batch": "slow-question-rerun",
+      "first_attempts": 1,
+      "first_visible_within_5s": [
+        0,
+        1
+      ],
+      "complete_and_saved_within_60s": [
+        1,
+        1
+      ],
+      "pass": false,
+      "source_sha256": "884a7a5b636f5ab152999065bbb7050f925fa612addef8b050045fb967d9c9be",
+      "plan_sha256": "97a0b72402d2668bd1607cacc1f221db794516a8633e4d98a02599e927fa6d27",
+      "base_commit": "5fed87ea22da373b8cc23a9066dee29c54498e75",
+      "p50_ms": {
+        "click_to_first_visible": 7516.7,
+        "click_to_complete_visible": 7516.7
+      },
+      "p95_ms": {
+        "click_to_first_visible": 7516.7,
+        "click_to_complete_visible": 7516.7
+      },
+      "first_correct_and_within_5s": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "rows": [
+        {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "repetition": 1,
+          "turn": 1,
+          "request_id": "9af974ef-4fbf-4410-a0c5-b9205767362c",
+          "durations_ms": {
+            "click_to_response_ms": 7515.1,
+            "click_to_visible_ms": 7516.7,
+            "click_to_paint_ms": 7528.3,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 13.2,
+            "click_to_first_visible_ms": 7516.7,
+            "click_to_complete_visible_ms": 7516.7,
+            "click_to_saved_verified_ms": 7548.9
+          },
+          "saved_event_count": 1,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": false,
+          "within_60s": true,
+          "invalid_reasons": [
+            "first_visible_over_deadline"
+          ],
+          "posted_event_id": "e75d4771-698c-4d05-9082-a71fe5e5fd57"
+        }
+      ]
+    }
+  ],
+  "failed_request": {
+    "case": "CASE-001",
+    "question": "当时在干什么？",
+    "http_status": 502,
+    "first_attempt_visible": false
+  },
+  "rerun": {
+    "elapsed_ms": 7516.7,
+    "answer_correct": true,
+    "within_5s": false
+  },
+  "secrets_included": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "plan_id": "o10-latency-batches-20261209",
+  "frozen_at": "2026-12-09",
+  "purpose": "O10 真实学生页面固定八问计时；点击发送、首个有效患者正文、完整回答、保存记录核对分时点记录。历史批次各自保留口径，不合并为同一分母。",
+  "source": "docs/evidence/2026-12-08-independent-nexent/browser-eight.json 与 docs/evidence/2026-12-08-patient-latency 的三批记录。",
+  "thresholds": {
+    "first_visible_ms": 5000,
+    "complete_response_ms": 60000
+  },
+  "model_fields": "未记录（Nexent 回执不含型号或推理档字段）",
+  "required_server_mode": "nexent",
+  "automatic_retry": false,
+  "batches": {
+    "browser-eight": {
+      "label": "2026-12-08 同机独立 Nexent 浏览器固定八问",
+      "repetitions": 1,
+      "historical": {
+        "within_5s": 7,
+        "total": 8,
+        "slow": {
+          "case": "CASE-001",
+          "question": "当时在干什么？",
+          "click_to_visible_ms": 5029.9,
+          "note": "响应头后 1.0 ms 插入正文；服务端适配器返回时已用 5015 ms，无法分离供应商推理与网络。"
+        },
+        "status": "历史口径，非本轮新结果"
+      },
+      "questions": [
+        {"case": "CASE-001", "question": "有高血压吗？", "expected": "有高血压10年。"},
+        {"case": "CASE-001", "question": "有糖尿病吗？", "expected": "有糖尿病5年。"},
+        {"case": "CASE-001", "question": "以前做过手术吗？", "expected": "没做过手术。"},
+        {"case": "CASE-001", "question": "当时在干什么？", "expected": "休息时突然发作。"},
+        {"case": "CASE-002", "question": "有没有腹泻？", "expected": "排便基本正常，没有腹泻。"},
+        {"case": "CASE-003", "question": "有房颤吗？", "expected": "有房颤好几年。"},
+        {"case": "CASE-004", "question": "发热多少度，有没有寒战？", "expected": "最高体温39℃，有寒战。"},
+        {"case": "CASE-005", "question": "既往有糖尿病吗？", "expected": "确诊糖尿病3年。"}
+      ]
+    },
+    "release-24": {
+      "label": "2026-12-08 最终配置三批固定八问",
+      "repetitions": 3,
+      "historical": {
+        "within_5s": 24,
+        "total": 24,
+        "click_to_visible_range_ms": [1726.8, 4425.9],
+        "median_ms": 2047.0,
+        "status": "历史口径，非本轮新结果"
+      },
+      "questions": [
+        {"case": "CASE-001", "question": "有高血压吗？", "expected": "有高血压10年。"},
+        {"case": "CASE-001", "question": "有糖尿病吗？", "expected": "有糖尿病5年。"},
+        {"case": "CASE-001", "question": "以前做过手术吗？", "expected": "没做过手术。"},
+        {"case": "CASE-001", "question": "当时在干什么？", "expected": "休息时突然发作。"},
+        {"case": "CASE-002", "question": "有没有腹泻？", "expected": "排便基本正常，没有腹泻。"},
+        {"case": "CASE-003", "question": "有房颤吗？", "expected": "有房颤好几年。"},
+        {"case": "CASE-004", "question": "发热多少度，有没有寒战？", "expected": "最高体温39℃，有寒战。"},
+        {"case": "CASE-005", "question": "既往有糖尿病吗？", "expected": "确诊糖尿病3年。"}
+      ]
+    }
+  },
+  "replay_cases": [
+    {
+      "case": "CASE-001",
+      "question": "当时在干什么？",
+      "reason": "历史浏览器八问中唯一超过 5 秒的问句（5029.9 ms），用于单独复跑；不改变其他问句的历史分母。"
+    }
+  ],
+  "secrets": "本计划不含密钥、令牌、认证头或供应商端点。"
+}

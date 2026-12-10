@@ -4,22 +4,36 @@
 // fixed two-session measurement. --acceptance checks eight answers across five cases on real Nexent.
 // DOM insertion records the complete answer; the second animation frame is a paint estimate.
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
+const argValue = (name) => {
+  const index = process.argv.indexOf(name);
+  return index >= 0 ? process.argv[index + 1] : undefined;
+};
 const ROOT = process.env.PROJECT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const mode = process.env.NEXENT_MODE || "simulator";
 const acceptance = process.argv.includes("--acceptance");
 if (acceptance && mode !== "nexent") throw new Error("Acceptance requires a real Nexent instance");
 const threeTurns = process.argv.includes("--three-turns");
 const single = process.argv.includes("--single");
-if (!["simulator", "nexent", "fake"].includes(mode) || (["nexent", "fake"].includes(mode) && !acceptance && !threeTurns && !single)) {
-  throw new Error("Select simulator, or explicitly use NEXENT_MODE=nexent|fake with --three-turns or --single or --acceptance");
+const o10Batch = argValue("--o10-batch");
+if (o10Batch && !["browser-eight", "release-24"].includes(o10Batch)) {
+  throw new Error("--o10-batch must be browser-eight or release-24");
+}
+if (o10Batch && mode !== "nexent" && process.env.O10_ALLOW_SIMULATOR !== "1") {
+  throw new Error("O10 批次要求 NEXENT_MODE=nexent；仅工程演练可显式设置 O10_ALLOW_SIMULATOR=1");
+}
+if (!["simulator", "nexent", "fake"].includes(mode) || (["nexent", "fake"].includes(mode) && !acceptance && !threeTurns && !single && !o10Batch)) {
+  throw new Error("Select simulator, or explicitly use NEXENT_MODE=nexent|fake with --three-turns, --single, --acceptance or --o10-batch");
 }
 const OUT = process.env.OUT || mkdtempSync(path.join(tmpdir(), "o10a-latency-"));
+const O10_PLAN = process.env.O10_PLAN || path.join(ROOT, "evaluation", "o10_latency_plan_20261209.json");
+const O10_UNRECORDED = "未记录（当前回执不含型号或推理档字段）";
 const PYTHON = process.env.PYTHON || path.join(ROOT, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
 const CHROME = process.env.CHROME || [
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -28,18 +42,33 @@ const CHROME = process.env.CHROME || [
   path.join(process.env.LOCALAPPDATA || "", "Google/Chrome/Application/chrome.exe"),
 ].find(existsSync);
 const OWNER = "demo-o10a";
-if (process.env.OUT) mkdirSync(OUT); // Require a fresh output directory; never overwrite evidence.
+if (process.env.OUT) {
+  // Require a fresh output directory; never overwrite a failed batch or a retry record.
+  if (existsSync(OUT) && readdirSync(OUT).length > 0) {
+    throw new Error(`OUT 非空，拒绝覆盖已有证据：${OUT}`);
+  }
+  mkdirSync(OUT, { recursive: true });
+}
 
 const evidence = {
   base_commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(),
   model_policy: mode === "nexent" ? `${process.env.NEXENT_PATIENT_PROTOCOL || "dual"}; no automatic retries` : mode === "fake" ? "local fake Nexent; zero real model calls" : "rule simulator; zero real model calls",
+  model_id: O10_UNRECORDED,
+  reasoning_effort: O10_UNRECORDED,
   case_id: acceptance ? "CASE-001 through CASE-005" : "CASE-001 (synthetic teaching case)",
-  checks: [], scenarios: {}, page_errors: [],
+  checks: [], scenarios: {}, page_errors: [], o10: null,
 };
 const check = (scenario, name, ok, detail = "") => {
   evidence.checks.push({ scenario, name, ok: !!ok, detail });
   console.log(`${ok ? "OK  " : "FAIL"} [${scenario}] ${name}${detail ? `  ${typeof detail === "string" ? detail : JSON.stringify(detail)}` : ""}`);
   return !!ok;
+};
+const isWaitingText = (value) => {
+  const text = String(value || "").trim();
+  if (!text) return true;
+  return /^(?:患者)?(?:正在|请稍候|请稍等|稍等|等待)/.test(text)
+    || /^(?:正在)?(?:组织|生成|思考|处理)(?:回答|回复|中)?[.…。]*$/.test(text)
+    || /^[.…·]{3,}$/.test(text);
 };
 
 // NEXENT_MODE=nexent -> real Nexent instance (requires NEXENT_BASE_URL / NEXENT_API_KEY /
@@ -104,7 +133,7 @@ async function newPage() {
       mode: "demo", ownerId: owner,
       user: { id: owner, username: "demo", display_name: "合成学生", role: "student" },
     }));
-    window.__o10a = { clickT: null, postT: null, visibleT: null, paintT: null, visibleText: null, installed: false, observer: null };
+    window.__o10a = { clickT: null, postT: null, visibleT: null, paintT: null, visibleText: null, waitingTexts: [], installed: false, observer: null };
     if (!window.__o10a.installed) {
       window.__o10a.installed = true;
       document.addEventListener("click", (e) => {
@@ -143,12 +172,22 @@ async function openTraining(page, sid) {
         for (const node of m.addedNodes) {
           if (node.nodeType === 1 && node.classList && node.classList.contains("turn") && node.classList.contains("patient")) {
             const text = node.querySelector(".text:not(.faint)");
-            if (text && text.textContent.trim() && window.__o10a.visibleT === null) {
-              window.__o10a.visibleT = performance.now();
-              window.__o10a.visibleText = text.textContent.trim();
-              requestAnimationFrame(() => requestAnimationFrame(() => {
-                window.__o10a.paintT = performance.now();
-              }));
+            const value = text ? text.textContent.trim() : "";
+            if (value) {
+              // Waiting/placeholder text is not patient body: record it separately and keep
+              // waiting for the actual answer node. This prevents a 0-second timer on "正在...".
+              const waiting = /^(?:患者)?(?:正在|请稍候|请稍等|稍等|等待)/.test(value)
+                || /^(?:正在)?(?:组织|生成|思考|处理)(?:回答|回复|中)?[.…。]*$/.test(value)
+                || /^[.…·]{3,}$/.test(value);
+              if (waiting) {
+                window.__o10a.waitingTexts.push(value);
+              } else if (window.__o10a.visibleT === null) {
+                window.__o10a.visibleT = performance.now();
+                window.__o10a.visibleText = value;
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                  window.__o10a.paintT = performance.now();
+                }));
+              }
             }
           }
         }
@@ -170,6 +209,7 @@ const resetHarness = (page) => page.evaluate(() => {
   window.__o10a.visibleT = null;
   window.__o10a.paintT = null;
   window.__o10a.visibleText = null;
+  window.__o10a.waitingTexts = [];
 });
 const readHarness = (page) => page.evaluate(() => ({ ...window.__o10a }));
 const uiLatencyTitle = (page) => page.evaluate(() => {
@@ -177,7 +217,9 @@ const uiLatencyTitle = (page) => page.evaluate(() => {
   const s = spans.find((x) => (x.title || "").includes("应答"));
   return s ? s.title : null;
 });
-const waitPainted = (page) => page.waitForFunction(() => window.__o10a && window.__o10a.paintT !== null, null, { timeout: 15000 });
+const waitPainted = (page) => page.waitForFunction(
+  () => window.__o10a && window.__o10a.paintT !== null, null,
+  { timeout: mode === "nexent" ? 65000 : 15000 });
 
 function deltas(t, base = "clickT") {
   const out = {};
@@ -191,31 +233,67 @@ function deltas(t, base = "clickT") {
   return out;
 }
 
-async function measureAsk(page, sid, scenario, turnIndex, question) {
+async function measureAsk(page, sid, scenario, turnIndex, question, options = {}) {
   await resetHarness(page);
   const [response] = await Promise.all([postResponse(page, sid), clickSend(page, question)]);
   if (!response.ok()) throw new Error(`ask HTTP ${response.status()}`);
   const posted = await response.json();
   await waitPainted(page);
-  const t = await readHarness(page);
+  let t = await readHarness(page);
   const uiTitle = await uiLatencyTitle(page);
   const saved = await detail(sid);
   const askEvents = saved.state.events.filter((e) => e.action === "ask");
+  const savedEvent = askEvents.find((e) => e.event_id === posted.event.event_id);
+  const savedCount = askEvents.filter((e) => e.request_id === posted.event.request_id).length;
   const answerMatches = t.visibleText === posted.event.result.answer;
-  const savedMatches = askEvents.some((e) => e.event_id === posted.event.event_id);
+  const savedMatches = !!savedEvent && savedEvent.result?.answer === posted.event.result.answer;
+  // The complete answer may appear after the first patient node in a future streaming UI.
+  // For the current insertion UI these timestamps coincide; the wait still records the
+  // visible-complete instant rather than assuming response completion is visible completion.
+  let completeT = t.visibleT;
+  if (!answerMatches) {
+    await page.waitForFunction((answer) => [...document.querySelectorAll(".dialog-log .turn.patient .text:not(.faint)")]
+      .some((node) => node.textContent.trim() === answer), posted.event.result.answer, { timeout: 65000 });
+    t = await readHarness(page);
+    completeT = await page.evaluate(() => performance.now());
+  }
+  const savedVerifiedT = await page.evaluate(() => performance.now());
+  const durations = deltas(t);
+  durations.click_to_first_visible_ms = durations.click_to_visible_ms;
+  durations.click_to_complete_visible_ms = completeT !== null && t.clickT !== null
+    ? +(completeT - t.clickT).toFixed(2) : null;
+  durations.click_to_saved_verified_ms = t.clickT !== null
+    ? +(savedVerifiedT - t.clickT).toFixed(2) : null;
   const row = {
     scenario, turn: turnIndex, question, request_id: posted.event.request_id, server_timing: posted.timing,
-    timings: { clickT: t.clickT, postT: t.postT, visibleT: t.visibleT, paintT: t.paintT },
-    durations_ms: deltas(t),
+    timings: { clickT: t.clickT, postT: t.postT, visibleT: t.visibleT, paintT: t.paintT, completeT, savedVerifiedT },
+    durations_ms: durations,
     ui_latency_title: uiTitle,
     posted_event: { event_id: posted.event.event_id, seq: posted.event.seq, answer: posted.event.result.answer, replayed: posted.timing?.replayed },
+    posted_answer: posted.event.result.answer,
     visible_answer: t.visibleText,
-    answer_matches_posted: answerMatches,
+    saved_answer: savedEvent?.result?.answer ?? null,
+    saved_event_count: savedCount,
     saved_event_ids: askEvents.map((e) => e.event_id),
     saved_ask_count: askEvents.length,
+    waiting_texts: t.waitingTexts || [],
+    answer_matches_posted: answerMatches,
+    saved_matches_posted: savedMatches,
+    expected: options.expected ?? null,
+    case: options.case ?? null,
+    repetition: options.repetition ?? null,
+    attempt_index: options.attempt_index ?? 1,
+    retry_of: options.retry_of ?? null,
+    attempt_label: options.attempt_label ?? null,
+    replayed: !!posted.timing?.replayed,
   };
   check(scenario, `第 ${turnIndex} 轮显示回答与 POST 事件一致`, answerMatches, { visible: t.visibleText, posted: posted.event.result.answer });
-  check(scenario, `第 ${turnIndex} 轮 POST 事件已在服务端保存`, savedMatches, { event_id: posted.event.event_id });
+  check(scenario, `第 ${turnIndex} 轮 POST 事件已在服务端保存且答案一致`, savedMatches && savedCount === 1,
+    { event_id: posted.event.event_id, saved_answer: savedEvent?.result?.answer, saved_count: savedCount });
+  if (options.expected !== undefined && options.expected !== null) {
+    check(scenario, `第 ${turnIndex} 轮答案与冻结预期一致`, t.visibleText === options.expected,
+      { visible: t.visibleText, expected: options.expected });
+  }
   return row;
 }
 
@@ -443,8 +521,119 @@ async function measureSimulatorReplay() {
 
 }
 
+async function measureO10Batch() {
+  const plan = JSON.parse(readFileSync(O10_PLAN, "utf8"));
+  const batch = (plan.batches || {})[o10Batch];
+  if (!batch) throw new Error(`plan has no batch ${o10Batch}`);
+  const thresholds = plan.thresholds || {};
+  const questionFilter = argValue("--question");
+  const attemptLabel = argValue("--attempt-label") || "run-1";
+  const retryOf = argValue("--retry-of") || null;
+  let questions = batch.questions || [];
+  if (questionFilter) {
+    questions = questions.filter((row) => row.question.includes(questionFilter) || questionFilter.includes(row.question));
+    if (!questions.length) throw new Error(`no frozen question matches --question ${questionFilter}`);
+  }
+  const byCase = new Map();
+  for (const row of questions) {
+    if (!byCase.has(row.case)) byCase.set(row.case, []);
+    byCase.get(row.case).push(row);
+  }
+  const rows = [];
+  for (let repetition = 1; repetition <= (batch.repetitions || 1); repetition += 1) {
+    for (const [caseId, caseQuestions] of byCase) {
+      const sid = await createSession(caseId);
+      const { context, page } = await newPage();
+      let activeRequestId = null;
+      page.on("request", (request) => {
+        if (request.method() === "POST" && new URL(request.url()).pathname === `/api/sessions/${sid}/ask`) {
+          activeRequestId = request.postDataJSON()?.request_id || null;
+        }
+      });
+      try {
+        await openTraining(page, sid);
+        for (let index = 0; index < caseQuestions.length; index += 1) {
+          const frozen = caseQuestions[index];
+          try {
+            const row = await measureAsk(page, sid, `o10:${o10Batch}:${repetition}`, index + 1,
+              frozen.question, {
+                expected: frozen.expected, case: caseId, repetition,
+                attempt_index: 1, retry_of: retryOf, attempt_label: attemptLabel,
+              });
+            if (stack.control) {
+              try {
+                row.adapter_trace = await fetch(`${stack.control}/__trace/${sid}`)
+                  .then((response) => response.json());
+              } catch {
+                row.adapter_trace = null;
+              }
+              const trace = row.adapter_trace?.trace;
+              const committed = trace?.boundaries?.some((boundary) =>
+                boundary.request_id === row.request_id
+                && boundary.semantic === "submit_fact_selection_committed");
+              check(`o10:${caseId}`, `${frozen.question} 真实平台提交回执`,
+                !!trace && trace.request_id === row.request_id && !!committed,
+                { request_id: row.request_id, trace_request_id: trace?.request_id,
+                  boundaries: trace?.boundaries });
+            }
+            rows.push(row);
+            check(`o10:${caseId}`, `${frozen.question} 首正文≤5秒`,
+              Number.isFinite(row.durations_ms.click_to_first_visible_ms)
+                && row.durations_ms.click_to_first_visible_ms <= Number(thresholds.first_visible_ms || 5000),
+              row.durations_ms);
+            const completionTimes = [row.durations_ms.click_to_complete_visible_ms,
+              row.durations_ms.click_to_saved_verified_ms];
+            check(`o10:${caseId}`, `${frozen.question} 完整回答并保存≤60秒`,
+              completionTimes.every(Number.isFinite)
+                && Math.max(...completionTimes) <= Number(thresholds.complete_response_ms || 60000),
+              row.durations_ms);
+            check(`o10:${caseId}`, `${frozen.question} 等待文字未计作正文`,
+              !isWaitingText(row.visible_answer) && row.visible_answer === row.posted_answer,
+              { visible: row.visible_answer, waiting_texts: row.waiting_texts });
+          } catch (err) {
+            const timing = await readHarness(page);
+            const failedDetail = await detail(sid).catch(() => null);
+            const failedEvents = failedDetail?.state?.events?.filter((event) => event.action === "ask") || [];
+            const savedEvent = activeRequestId
+              ? failedEvents.find((event) => event.request_id === activeRequestId) : null;
+            rows.push({
+              case: caseId, session_id: sid, question: frozen.question, expected: frozen.expected,
+              request_id: activeRequestId, event_id: savedEvent?.event_id || null,
+              repetition, attempt_index: 1, retry_of: retryOf, attempt_label: attemptLabel,
+              error: err.message, durations_ms: deltas(timing),
+              visible_answer: timing.visibleText, posted_answer: null,
+              saved_answer: savedEvent?.result?.answer ?? null,
+              saved_event_count: activeRequestId
+                ? failedEvents.filter((event) => event.request_id === activeRequestId).length : 0,
+              waiting_texts: timing.waitingTexts || [], replayed: false,
+            });
+            check(`o10:${caseId}`, `${frozen.question} 首次请求失败`, false, err.message);
+          }
+        }
+      } finally {
+        await context.close();
+      }
+    }
+  }
+  evidence.o10 = {
+    batch: o10Batch,
+    plan_sha256: createHash("sha256").update(readFileSync(O10_PLAN)).digest("hex"),
+    plan_id: plan.plan_id,
+    thresholds,
+    model_id: O10_UNRECORDED,
+    reasoning_effort: O10_UNRECORDED,
+    historical: batch.historical || null,
+    attempt_label: attemptLabel,
+    retry_of: retryOf,
+    question_filter: questionFilter || null,
+    rows,
+  };
+  evidence.scenarios[o10Batch] = rows;
+}
+
 try {
-  if (acceptance) await measureAcceptance();
+  if (o10Batch) await measureO10Batch();
+  else if (acceptance) await measureAcceptance();
   else if (single) await measureSingle();
   else if (threeTurns) await measureThreeTurns();
   else await measureSimulatorReplay();
@@ -460,5 +649,11 @@ try {
 check("browser", "无未捕获前端脚本错误", evidence.page_errors.length === 0, evidence.page_errors.slice(0, 3));
 evidence.passed = evidence.checks.every((row) => row.ok);
 writeFileSync(path.join(OUT, "run.json"), JSON.stringify(evidence, null, 2), "utf-8");
+if (evidence.o10) {
+  writeFileSync(path.join(OUT, "o10-rows.json"), JSON.stringify({
+    ...evidence.o10, checks: evidence.checks, page_errors: evidence.page_errors,
+    passed: evidence.passed, base_commit: evidence.base_commit, model_policy: evidence.model_policy,
+  }, null, 2), "utf-8");
+}
 console.log(`${evidence.passed ? "ALL CHECKS PASSED" : "REGRESSION DETECTED"} -> ${path.join(OUT, "run.json")}`);
 process.exitCode = evidence.passed ? 0 : 1;
