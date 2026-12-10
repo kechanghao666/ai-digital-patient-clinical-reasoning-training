@@ -1,6 +1,6 @@
 # 项目现状复盘
 
-**2026-12-11 复核补记。** 当前本地分支、GitHub `codex/feedback-protocol-fix` 与 AtomGit `topic1/development` 均为 `3d578237044e840c791eb208f716e57d8c3bc16e`，工作区干净；GitHub PR #1 open，最新 push/PR 的 tests、web、dependency-audit 全部成功。GitCode 官方成果 MR !254 当前页面仅返回前端壳、旧 API 路径 404，官方 MR 最新状态未能在本轮确认；最后成功核验仍为 12 月 10 日记录。只读检查显示 Nexent Northbound healthy、Elasticsearch unhealthy、项目 API 8000/8006 未监听，D 盘可用空间约 20.3 GB；因此真实 O9/O10 仍被服务状态阻断。本轮未运行测试（无代码改动），未对 Docker 数据或历史评测证据做清理。
+**2026-12-11 复核补记。** 复核开始时本地分支、GitHub `codex/feedback-protocol-fix` 与 AtomGit `topic1/development` 均为 `3d578237044e840c791eb208f716e57d8c3bc16e`，工作区干净。本轮状态文档提交 `5741a9d` 已推送 AtomGit；GitHub 两次推送因 HTTPS 连接失败，远端仍为 `3d57823`，新提交尚无 GitHub CI。GitHub PR #1 open，`3d57823` 对应的 push/PR tests、web、dependency-audit 全部成功。GitCode 官方成果 MR !254 当前页面仅返回前端壳、旧 API 路径 404，官方 MR 最新状态未能在本轮确认；最后成功核验仍为 12 月 10 日记录。只读检查显示 Nexent Northbound healthy、Elasticsearch unhealthy、项目 API 8000/8006 未监听，D 盘可用空间约 20.3 GB；真实 O9/O10 仍被服务状态阻断。本轮未运行测试（仅文档改动），未对 Docker 数据或历史评测证据做清理。
 
 **2026-12-10 当前状态（按后续真实复测更新）。** 后续修正师生归属与首次改密后，O9 五例各三轮首次尝试为 7/15 完成、8/15 失败；完成的 7 轮教师均能读到五环节原稿，只有 CASE-004 达到三轮方向一致，O9 未通过。O10 后续真实学生页面批次 release-24 首正文 ≤5 秒为 22/24、完整且保存 ≤60 秒为 23/24；CASE-001“当时在干什么？”出现 502，独立复跑正确但耗时 7516.7 ms，O10a/O10b 未整体达标。较早的 15/15、4/5 与 9/24 属于不同批次，保留原记录，不作为当前最新结果。新代码全量工程回归本轮实跑 **1158 passed**，前端 typecheck 通过；仍未在新代码上重跑 Nexent。真实逐轮结果见[O9](evidence/2026-12-10-o9-real-review/README.md)和[O10](evidence/2026-12-10-o10-real-review/README.md)。
 
