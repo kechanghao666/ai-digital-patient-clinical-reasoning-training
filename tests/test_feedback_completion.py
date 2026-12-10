@@ -93,8 +93,11 @@ def test_compact_query_forbids_read_search_tools_and_extra_fields(tmp_path, monk
     state = api.repository.get(sid, "demo-cfg")
     case = api.store.get(state.case_id, state.case_version)
     query = FeedbackService(None, None, None, None)._compact_query(state, case)
+    assert query
     assert "请勿调用 get_sealed_review、search_teaching_basis" in query
     assert "下游可信工具提供的教学依据" not in query
+    assert "分成两次模型回复" in query
+    assert "<code>...</code>" not in query
     assert "use_stage_basis=True" in query
     assert "切勿附加 basis_ids、evidence_event_ids 或 score" in query
     lowered = "".join(query.casefold().split())
@@ -173,3 +176,82 @@ def test_trusted_completion_preserved_on_post_commit_timeout(tmp_path):
         client.run(agent_name="feedback", query="q", trusted_completion=lambda: False,
                    preserve_submission_on_stream_failure=True)
     assert exc_info.value.kind == "timeout"
+
+
+def test_feedback_committed_before_transport_disconnect_is_preserved(tmp_path, monkeypatch):
+    env = Env(tmp_path, monkeypatch, select("f_pain_character"), feedback_protocol="compact")
+    sid = _play_and_seal(env)
+    original = env.repository.get(sid, "demo-integration").model_dump_json()
+
+    class BrokenAfterCommit(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            yield sse({"type": "model_attempt_control", "phase": "begin", "attempt_id": 1})
+            raise httpx.ReadError("peer closed stream after MCP commit")
+
+    def agent(_, body, service):
+        token = token_of(body)
+        items = [{"stage": s, "comment": "请复核本环节得分。", "improvement": "按条目补齐记录。"} for s in FEEDBACK_STAGES]
+        assert service.submit_feedback(token, items, True)["ok"]
+        return httpx.Response(200, headers={"conversation_id": "77"}, stream=BrokenAfterCommit())
+
+    env.agent = agent
+    r = env.client.post(f"/api/sessions/{sid}/feedback", headers=env.headers, json={"request_id": "post-commit-eof"})
+    assert r.status_code == 200, r.text
+    assert env.repository.get(sid, "demo-integration").model_dump_json() == original
+    stored = env.runtime.feedback_store.get(sid, "demo-integration")
+    assert stored is not None and len(stored["items"]) == 5
+
+
+def test_nexent_client_records_attempt_controls_on_rollback_and_failure(tmp_path, monkeypatch):
+    import json
+
+    env = Env(tmp_path, monkeypatch, select("f_pain_character"), feedback_protocol="compact")
+    sid = env.new_session()
+
+    def patient_with_rollback(_, body, service):
+        token = token_of(body)
+        assert service.submit_fact_selection(token, ["f_hx_htn"])["ok"]
+        return httpx.Response(
+            200,
+            headers={"conversation_id": "78"},
+            content=sse(
+                {"type": "model_attempt_control", "phase": "begin", "attempt_id": "a1", "step": 1},
+                {"type": "model_output_thinking", "content": "x"},
+                {"type": "model_attempt_control", "content": '{"phase":"rollback","attempt_id":"a1","step":1}'},
+                {"type": "model_attempt_control", "action": "begin", "attempt": 2, "step": 1},
+                {"type": "model_attempt_control", "content": "commit", "attempt_id": 2, "step": 1},
+                {"type": "execution_logs", "content": '{"ok":true}'},
+            ),
+        )
+
+    env.agent = patient_with_rollback
+    ok = env.ask(sid, "有高血压吗？", "ask-rollback-ok")
+    assert ok.status_code == 200
+    trace = env.stored_events(sid)[-1].result["adapter"]["trace"]
+    assert trace["attempt_summary"] == {"total": 4, "begin": 2, "rollback": 1, "commit": 1, "unknown": 0}
+    assert [c["phase"] for c in trace["attempt_controls"]] == ["begin", "rollback", "begin", "commit"]
+    assert all(
+        set(c) == {"index", "phase", "attempt_id", "step", "at_ms"} and isinstance(c["at_ms"], int)
+        for c in trace["attempt_controls"]
+    )
+
+    def patient_pre_submit_exhausted(_, body, _service):
+        return httpx.Response(
+            200,
+            headers={"conversation_id": "79"},
+            content=sse(
+                *[{"type": "model_attempt_control", "phase": phase, "attempt_id": i}
+                  for i in range(8) for phase in ("begin", "rollback")],
+                {"type": "error", "error_code": "model_output_protocol_exhausted"},
+            ),
+        )
+
+    env.agent = patient_pre_submit_exhausted
+    failed = env.ask(sid, "以前做过手术吗？", "ask-exhausted-502")
+    assert failed.status_code == 502
+    with env.runtime.turns._connect() as conn:
+        row = conn.execute("SELECT turn_id FROM turns WHERE request_id=?", ("ask-exhausted-502",)).fetchone()
+    boundaries = env.runtime.turns.boundaries(row["turn_id"])
+    diag = json.loads(next(b["detail"] for b in boundaries if b["semantic"] == "nexent_run_failed"))
+    assert diag["attempt_summary"] == {"total": 16, "begin": 8, "rollback": 8, "commit": 0, "unknown": 0}
+    assert [c["phase"] for c in diag["attempt_controls"]] == ["begin", "rollback"] * 8

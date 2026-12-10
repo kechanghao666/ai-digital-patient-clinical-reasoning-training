@@ -364,7 +364,9 @@ def _run_case(api: Api, teacher_api: Api | None, student_owner_id: str,
 
 def _preflight(api: Api, plan: dict[str, Any], allow_simulator: bool,
                require_patient_protocol: str | None = None,
-               require_feedback_protocol: str | None = None) -> dict[str, Any]:
+               require_feedback_protocol: str | None = None,
+               require_patient_agent: str | None = None,
+               require_feedback_agent: str | None = None) -> dict[str, Any]:
     health = api.call("GET", "/health", stage="preflight")
     mode = health.get("patient_adapter")
     required = plan.get("required_server_mode")
@@ -387,6 +389,20 @@ def _preflight(api: Api, plan: dict[str, Any], allow_simulator: bool,
             "preflight",
             f"服务端反馈协议是 {feedback_protocol}，要求 {require_feedback_protocol}；"
             f"请按交付配置设置 NEXENT_FEEDBACK_PROTOCOL={require_feedback_protocol}。",
+        )
+    patient_agent = health.get("patient_agent")
+    if require_patient_agent and patient_agent != require_patient_agent:
+        raise StageFailure(
+            "preflight",
+            f"服务端病人角色是 {patient_agent}，要求 {require_patient_agent}；"
+            f"请核对 NEXENT_PATIENT_AGENT / NEXENT_PATIENT_AGENT_SINGLE。",
+        )
+    feedback_agent = health.get("feedback_agent")
+    if require_feedback_agent and feedback_agent != require_feedback_agent:
+        raise StageFailure(
+            "preflight",
+            f"服务端反馈角色是 {feedback_agent}，要求 {require_feedback_agent}；"
+            f"请绑定正式反馈角色 NEXENT_FEEDBACK_AGENT={require_feedback_agent}。",
         )
     cases = api.call("GET", "/api/cases", stage="preflight")
     versions = {row.get("public_id"): row.get("version") for row in cases}
@@ -461,6 +477,10 @@ def main() -> int:
                         help="可选：预检强制要求服务端 /health.patient_protocol 与交付配置一致（如 single）")
     parser.add_argument("--require-feedback-protocol", choices=["compact", "review_tool"], default=None,
                         help="可选：预检强制要求服务端 /health.feedback_protocol 与交付配置一致（如 compact）")
+    parser.add_argument("--require-patient-agent", default=None,
+                        help="可选：预检强制要求服务端 /health.patient_agent 为指定角色名")
+    parser.add_argument("--require-feedback-agent", default=None,
+                        help="可选：预检强制要求服务端 /health.feedback_agent 为正式反馈角色名")
     parser.add_argument("--preflight-only", action="store_true",
                         help="只检查 /health、病例版本和认证，不创建训练")
     parser.add_argument("--summarize", nargs="*", type=Path,
@@ -503,6 +523,8 @@ def main() -> int:
             "server_mode": None,
             "patient_protocol": None,
             "feedback_protocol": None,
+            "patient_agent": None,
+            "feedback_agent": None,
             "model_id": UNRECORDED_MODEL,
             "reasoning_effort": UNRECORDED_MODEL,
             "note": "型号/推理档未出现在供应商回执中，按未记录输出。",
@@ -518,11 +540,15 @@ def main() -> int:
                 api, plan, args.allow_simulator,
                 require_patient_protocol=args.require_patient_protocol,
                 require_feedback_protocol=args.require_feedback_protocol,
+                require_patient_agent=args.require_patient_agent,
+                require_feedback_agent=args.require_feedback_agent,
             )
             health = report["preflight"]["health"]
             report["config"]["server_mode"] = health.get("patient_adapter")
             report["config"]["patient_protocol"] = health.get("patient_protocol")
             report["config"]["feedback_protocol"] = health.get("feedback_protocol")
+            report["config"]["patient_agent"] = health.get("patient_agent")
+            report["config"]["feedback_agent"] = health.get("feedback_agent")
             if auth_mode == "bearer":
                 me = api.call("GET", "/api/auth/me", stage="preflight")
                 student_owner_id = me.get("id") if isinstance(me, dict) else None
@@ -543,6 +569,8 @@ def main() -> int:
             print(json.dumps({"preflight": "ok", "server_mode": report["config"]["server_mode"],
                               "patient_protocol": report["config"]["patient_protocol"],
                               "feedback_protocol": report["config"]["feedback_protocol"],
+                              "patient_agent": report["config"]["patient_agent"],
+                              "feedback_agent": report["config"]["feedback_agent"],
                               "case_versions": report["preflight"]["case_versions"]},
                              ensure_ascii=False))
             return 0

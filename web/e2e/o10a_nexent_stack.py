@@ -109,6 +109,7 @@ def serve(data: str):
                 trace = (event.result.get("adapter") or {}).get("trace") or {}
                 out = {key: trace[key] for key in (
                     "request_id", "conversation_id", "event_types",
+                    "attempt_controls", "attempt_summary",
                     "first_event_ms", "platform_first_final_event_ms",
                     "total_ms", "trusted_completion", "trusted_completion_ms",
                     "finalize_ms", "boundaries", "tool_calls",
@@ -119,6 +120,8 @@ def serve(data: str):
 
     @diagnostics.get("/__turn_trace/{request_id}")
     def turn_trace(request_id: str):
+        import json as _json
+
         turns = app_main.RUNTIME.turns
         with turns._connect() as connection:
             row = connection.execute(
@@ -131,6 +134,20 @@ def serve(data: str):
         turn_id = row["turn_id"]
         calls = turns.calls(turn_id)
         boundaries = turns.boundaries(turn_id)
+        failed_diag: dict = {}
+        for b in reversed(boundaries):
+            if b["semantic"] == "nexent_run_failed" and b.get("detail"):
+                try:
+                    parsed = _json.loads(b["detail"])
+                    if isinstance(parsed, dict):
+                        failed_diag = {
+                            k: parsed[k]
+                            for k in ("kind", "first_event_ms", "elapsed_ms", "event_types", "attempt_summary", "attempt_controls")
+                            if k in parsed
+                        }
+                        break
+                except ValueError:
+                    pass
         return {
             "turn_trace": {
                 "turn_id": turn_id,
@@ -140,6 +157,7 @@ def serve(data: str):
                 "patient_protocol": app_main.RUNTIME.settings.patient_protocol,
                 "status": row["status"],
                 "cancel_reason": row["cancel_reason"],
+                **failed_diag,
                 "tool_calls": [
                     {"tool": c["tool"], "ok": c["ok"], "at": c["at"]}
                     for c in calls

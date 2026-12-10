@@ -304,8 +304,73 @@ def _duration(row: dict[str, Any], key: str) -> float | None:
     return float(value)
 
 
+def _extract_attempt_controls(row: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Normalize Nexent model_attempt_control events and relative ms timestamps into fixed fields."""
+    adapter = row.get("adapter_trace")
+    trace: dict[str, Any] = {}
+    if isinstance(adapter, dict):
+        inner = adapter.get("trace") or adapter.get("turn_trace")
+        trace = inner if isinstance(inner, dict) else adapter
+
+    raw_controls = trace.get("attempt_controls")
+    controls: list[dict[str, Any]] = []
+    if isinstance(raw_controls, list):
+        for idx, item in enumerate(raw_controls, 1):
+            if not isinstance(item, dict):
+                continue
+            phase = str(item.get("phase") or "unknown").strip().lower()
+            if phase not in {"begin", "rollback", "commit"}:
+                phase = "unknown"
+            at_val = item.get("at_ms")
+            at_ms = int(at_val) if isinstance(at_val, (int, float)) and not isinstance(at_val, bool) else None
+            step_val = item.get("step")
+            step = int(step_val) if isinstance(step_val, int) and not isinstance(step_val, bool) else None
+            aid = item.get("attempt_id")
+            attempt_id = aid if (isinstance(aid, int) and not isinstance(aid, bool)) or isinstance(aid, str) else None
+            index_val = item.get("index")
+            index = int(index_val) if isinstance(index_val, int) and not isinstance(index_val, bool) else idx
+            controls.append({
+                "index": index,
+                "phase": phase,
+                "attempt_id": attempt_id,
+                "step": step,
+                "at_ms": at_ms,
+            })
+
+    if controls:
+        begin_count = sum(1 for c in controls if c["phase"] == "begin")
+        rollback_count = sum(1 for c in controls if c["phase"] == "rollback")
+        commit_count = sum(1 for c in controls if c["phase"] == "commit")
+        unknown_count = sum(1 for c in controls if c["phase"] == "unknown")
+        total = len(controls)
+    else:
+        ev_types = trace.get("event_types") if isinstance(trace.get("event_types"), dict) else {}
+        raw_total = ev_types.get("model_attempt_control", 0)
+        total = int(raw_total) if isinstance(raw_total, int) and not isinstance(raw_total, bool) else 0
+        begin_count = 0
+        rollback_count = 0
+        commit_count = 0
+        unknown_count = total
+
+    begins = [c["at_ms"] for c in controls if c["phase"] == "begin" and c["at_ms"] is not None]
+    rollbacks = [c["at_ms"] for c in controls if c["phase"] == "rollback" and c["at_ms"] is not None]
+    commits = [c["at_ms"] for c in controls if c["phase"] == "commit" and c["at_ms"] is not None]
+    summary = {
+        "total": total,
+        "begin": begin_count,
+        "rollback": rollback_count,
+        "commit": commit_count,
+        "unknown": unknown_count,
+        "first_begin_ms": begins[0] if begins else None,
+        "last_rollback_ms": rollbacks[-1] if rollbacks else None,
+        "commit_ms": commits[-1] if commits else None,
+    }
+    return controls, summary
+
+
 def normalize_o10_row(row: dict[str, Any], thresholds: dict[str, Any] | None = None) -> dict[str, Any]:
     thresholds = thresholds or {}
+    attempt_controls, attempt_summary = _extract_attempt_controls(row)
     first_threshold = float(thresholds.get("first_visible_ms", FIRST_VISIBLE_MS))
     complete_threshold = float(thresholds.get("complete_response_ms", COMPLETE_MS))
     visible = row.get("visible_answer")
@@ -368,6 +433,8 @@ def normalize_o10_row(row: dict[str, Any], thresholds: dict[str, Any] | None = N
         "within_60s": within60,
         "counted_first_attempt": counted,
         "first_correct_and_within_5s": counted and correct and visible_valid and saved_valid and within5,
+        "model_attempt_controls": attempt_controls,
+        "model_attempt_summary": attempt_summary,
         "invalid_reasons": reasons,
     }
 

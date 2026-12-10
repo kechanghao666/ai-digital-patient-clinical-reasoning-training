@@ -489,8 +489,10 @@ class FeedbackService:
             + json.dumps({"环节": stage_summary, "封存记录": treatment_evidence(state, case)},
                          ensure_ascii=False, separators=(",", ":"))
             + "以上 JSON 已包含本轮所需的全部封存评分、缺口与治疗记录。"
-            "请勿调用 get_sealed_review、search_teaching_basis 或知识库检索，也不要输出解释或 Markdown 围栏；"
-            "直接在一个 <code>...</code> 块中一次调用 submit_feedback(turn_token=..., items=..., use_stage_basis=True)。"
+            "请勿调用 get_sealed_review、search_teaching_basis 或知识库检索；"
+            "调用工具与完成声明必须分成两次模型回复：第一条回复只输出一个完整代码动作块执行 "
+            "print(submit_feedback(turn_token=..., items=items, use_stage_basis=True))，"
+            "到闭合代码标签立即结束整条回复并等待真实工具结果，严禁在同一条回复中拼接完成标签、Markdown 围栏或解释文字。"
             "items 必须恰好包含病史采集、检查选择、鉴别诊断、诊断、治疗 5 项，每项只能包含 stage、comment、improvement 三个字段，"
             "切勿附加 basis_ids、evidence_event_ids 或 score（系统会在 use_stage_basis=True 时自动绑定教学依据与封存评分证据）。"
             "每个环节写一句评语和一句改进建议，评语须准确指出该环节的实际缺口。"
@@ -533,6 +535,22 @@ class FeedbackService:
             # De-identified platform failure summary goes to the audit store, never the regular log.
             if exc.detail:
                 self.turns.record_call(turn.turn_id, "run", ok=False, detail=exc.detail[:200])
+            self.turns.record_boundary(
+                turn.turn_id,
+                "nexent_run_failed",
+                detail=json.dumps(
+                    {
+                        "kind": exc.kind,
+                        "first_event_ms": exc.first_event_ms,
+                        "elapsed_ms": exc.elapsed_ms,
+                        "event_types": {"model_attempt_control": exc.attempt_summary["total"]},
+                        "attempt_summary": exc.attempt_summary,
+                        "attempt_controls": exc.attempt_controls,
+                    },
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ),
+            )
             raise FeedbackUnavailable(exc.kind, "反馈服务暂不可用，请稍后重试") from exc
         current = self.turns.get(turn.turn_id)
         calls = self.turns.calls(turn.turn_id)
@@ -541,6 +559,8 @@ class FeedbackService:
             "turn_id": turn.turn_id,
             "conversation_id": run.conversation_id,
             "event_types": run.event_types,
+            "attempt_controls": run.attempt_controls,
+            "attempt_summary": run.attempt_summary,
             "first_event_ms": run.first_event_ms,
             "platform_first_event_ms": run.first_event_ms,
             "platform_first_final_event_ms": run.first_final_event_ms,

@@ -482,3 +482,72 @@ def test_o9_preflight_enforces_required_delivery_protocols():
                     require_patient_protocol="single", require_feedback_protocol="compact")
     assert ok["health"]["patient_protocol"] == "single"
     assert ok["health"]["feedback_protocol"] == "compact"
+
+
+def test_o9_preflight_enforces_formal_role_names_and_o10_normalizes_attempt_controls():
+    plan = json.loads(O9_PLAN.read_text(encoding="utf-8"))
+
+    class _RoleApi(_FakeApi):
+        def __init__(self, patient_agent: str, feedback_agent: str):
+            super().__init__(mode="nexent")
+            self.patient_agent = patient_agent
+            self.feedback_agent = feedback_agent
+
+        def call(self, method, path, *, body=None, expected=200, stage="api", label=None):
+            if path == "/health":
+                return {
+                    "status": "ok",
+                    "patient_adapter": self.mode,
+                    "patient_protocol": "single",
+                    "feedback_protocol": "compact",
+                    "patient_agent": self.patient_agent,
+                    "feedback_agent": self.feedback_agent,
+                }
+            return super().call(method, path, body=body, expected=expected, stage=stage, label=label)
+
+    with pytest.raises(StageFailure, match="clinical_reasoning_release_feedback"):
+        _preflight(
+            _RoleApi("clinical_patient_17b_lowlatency", "verify_delivery_feedback_20261208"),
+            plan, False,
+            require_patient_protocol="single",
+            require_feedback_protocol="compact",
+            require_patient_agent="clinical_patient_17b_lowlatency",
+            require_feedback_agent="clinical_reasoning_release_feedback",
+        )
+    ok = _preflight(
+        _RoleApi("clinical_patient_17b_lowlatency", "clinical_reasoning_release_feedback"),
+        plan, False,
+        require_patient_protocol="single",
+        require_feedback_protocol="compact",
+        require_patient_agent="clinical_patient_17b_lowlatency",
+        require_feedback_agent="clinical_reasoning_release_feedback",
+    )
+    assert ok["health"]["feedback_agent"] == "clinical_reasoning_release_feedback"
+
+    row = _latency_row("以前做过手术吗？", 8808.6, 8830.0, request_id="req-surgery")
+    row["adapter_trace"] = {
+        "trace": {
+            "request_id": "req-surgery",
+            "attempt_controls": [
+                {"index": 1, "phase": "begin", "attempt_id": 1, "step": 1, "at_ms": 156},
+                {"index": 2, "phase": "rollback", "attempt_id": 1, "step": 1, "at_ms": 4380},
+                {"index": 3, "phase": "begin", "attempt_id": 2, "step": 1, "at_ms": 4395},
+                {"index": 4, "phase": "commit", "attempt_id": 2, "step": 1, "at_ms": 8740},
+            ],
+        }
+    }
+    summary = summarize_o10_rows([row])
+    assert summary["model_id"].startswith("未记录")
+    assert summary["reasoning_effort"].startswith("未记录")
+    norm = summary["rows"][0]
+    assert norm["model_attempt_summary"] == {
+        "total": 4,
+        "begin": 2,
+        "rollback": 1,
+        "commit": 1,
+        "unknown": 0,
+        "first_begin_ms": 156,
+        "last_rollback_ms": 4380,
+        "commit_ms": 8740,
+    }
+    assert [c["phase"] for c in norm["model_attempt_controls"]] == ["begin", "rollback", "begin", "commit"]

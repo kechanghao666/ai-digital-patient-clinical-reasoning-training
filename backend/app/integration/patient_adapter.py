@@ -62,6 +62,22 @@ class NexentPatientAdapter:
             # De-identified platform failure summary goes to the audit store, never the regular log.
             if exc.detail:
                 self.turns.record_call(turn.turn_id, "run", ok=False, detail=exc.detail[:200])
+            self.turns.record_boundary(
+                turn.turn_id,
+                "nexent_run_failed",
+                detail=json.dumps(
+                    {
+                        "kind": exc.kind,
+                        "first_event_ms": exc.first_event_ms,
+                        "elapsed_ms": exc.elapsed_ms,
+                        "event_types": {"model_attempt_control": exc.attempt_summary["total"]},
+                        "attempt_summary": exc.attempt_summary,
+                        "attempt_controls": exc.attempt_controls,
+                    },
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ),
+            )
             raise
         current = self.turns.get(turn.turn_id)
         calls = self.turns.calls(turn.turn_id)
@@ -72,6 +88,8 @@ class NexentPatientAdapter:
             "request_id": turn.request_id,
             "conversation_id": run.conversation_id,
             "event_types": run.event_types,
+            "attempt_controls": run.attempt_controls,
+            "attempt_summary": run.attempt_summary,
             "first_event_ms": run.first_event_ms,
             "platform_first_event_ms": run.first_event_ms,
             "platform_first_final_event_ms": run.first_final_event_ms,

@@ -24,14 +24,130 @@ def _event_error_detail(event: dict) -> str:
     return "no-detail"
 
 
+_PHASE_ALIASES = {
+    "begin": "begin",
+    "start": "begin",
+    "started": "begin",
+    "rollback": "rollback",
+    "rolled_back": "rollback",
+    "abort": "rollback",
+    "reset": "rollback",
+    "commit": "commit",
+    "committed": "commit",
+}
+
+
+def _safe_attempt_id(value: Any) -> str | int | None:
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        cleaned = value.strip()
+        if cleaned and len(cleaned) <= 64 and not any(
+            marker in cleaned.lower() for marker in ("bearer", "secret", "token", "api_key")
+        ):
+            return cleaned
+    return None
+
+
+def _parse_attempt_control(event: dict[str, Any], index: int, at_ms: int) -> dict[str, Any]:
+    """Extract fixed, de-identified fields for one Nexent model_attempt_control SSE event."""
+    sources: list[dict[str, Any]] = [event]
+    for key in ("metadata", "data", "payload", "control_data"):
+        nested = event.get(key)
+        if isinstance(nested, dict):
+            sources.append(nested)
+    raw_content = event.get("content")
+    if isinstance(raw_content, dict):
+        sources.append(raw_content)
+    elif isinstance(raw_content, str):
+        stripped = raw_content.strip()
+        if stripped.startswith("{") and stripped.endswith("}"):
+            try:
+                parsed = json.loads(stripped)
+                if isinstance(parsed, dict):
+                    sources.append(parsed)
+            except json.JSONDecodeError:
+                pass
+
+    phase = "unknown"
+    for src in sources:
+        for key in ("phase", "action", "control", "stage", "status"):
+            val = src.get(key)
+            if isinstance(val, str) and val.strip().lower() in _PHASE_ALIASES:
+                phase = _PHASE_ALIASES[val.strip().lower()]
+                break
+        if phase != "unknown":
+            break
+    if phase == "unknown" and isinstance(raw_content, str):
+        token = raw_content.strip().lower()
+        if token in _PHASE_ALIASES:
+            phase = _PHASE_ALIASES[token]
+
+    attempt_id: str | int | None = None
+    for src in sources:
+        for key in ("attempt_id", "attempt", "attempt_index"):
+            candidate = _safe_attempt_id(src.get(key))
+            if candidate is not None:
+                attempt_id = candidate
+                break
+        if attempt_id is not None:
+            break
+
+    step: int | None = None
+    for src in sources:
+        for key in ("step", "step_index", "unit_index"):
+            val = src.get(key)
+            if isinstance(val, int) and not isinstance(val, bool):
+                step = val
+                break
+        if step is not None:
+            break
+
+    return {
+        "index": index,
+        "phase": phase,
+        "attempt_id": attempt_id,
+        "step": step,
+        "at_ms": at_ms,
+    }
+
+
+def _summarize_attempt_controls(controls: list[dict[str, Any]]) -> dict[str, int]:
+    return {
+        "total": len(controls),
+        "begin": sum(1 for c in controls if c["phase"] == "begin"),
+        "rollback": sum(1 for c in controls if c["phase"] == "rollback"),
+        "commit": sum(1 for c in controls if c["phase"] == "commit"),
+        "unknown": sum(1 for c in controls if c["phase"] == "unknown"),
+    }
+
+
 class NexentError(RuntimeError):
     """A model-safe failure; the message never includes credentials, request bodies or model output.
     ``detail`` carries a truncated platform error summary for the audit store only."""
 
-    def __init__(self, kind: str, message: str, detail: str = ""):
+    def __init__(
+        self,
+        kind: str,
+        message: str,
+        detail: str = "",
+        *,
+        event_types: dict[str, int] | None = None,
+        attempt_controls: list[dict[str, Any]] | None = None,
+        attempt_summary: dict[str, int] | None = None,
+        first_event_ms: int | None = None,
+        elapsed_ms: int | None = None,
+    ):
         super().__init__(message)
         self.kind = kind
         self.detail = detail
+        self.event_types = dict(event_types or {})
+        self.attempt_controls = list(attempt_controls or [])
+        self.attempt_summary = dict(
+            attempt_summary or _summarize_attempt_controls(self.attempt_controls)
+        )
+        self.first_event_ms = first_event_ms
+        self.elapsed_ms = elapsed_ms
 
 
 @dataclass
@@ -39,6 +155,10 @@ class NexentRun:
     conversation_id: int | None
     final_text: str
     event_types: dict[str, int] = field(default_factory=dict)
+    attempt_controls: list[dict[str, Any]] = field(default_factory=list)
+    attempt_summary: dict[str, int] = field(
+        default_factory=lambda: {"total": 0, "begin": 0, "rollback": 0, "commit": 0, "unknown": 0}
+    )
     first_event_ms: int | None = None
     first_final_event_ms: int | None = None
     total_ms: int = 0
@@ -110,6 +230,7 @@ class NexentClient:
         # Reserve a small part of the same budget for advisory stop, never an extra five seconds.
         work_deadline = deadline - min(0.25, self.settings.total_timeout_s * 0.25)
         types: dict[str, int] = {}
+        attempt_controls: list[dict[str, Any]] = []
         final_parts: list[str] = []
         final_text: str | None = None
         first_event_ms: int | None = None
@@ -120,6 +241,15 @@ class NexentClient:
         failure_detail: str = ""
         completed_by_tool = False
         trusted_completion_ms: int | None = None
+
+        def _attach_diag(err: NexentError) -> NexentError:
+            err.event_types = dict(types)
+            err.attempt_controls = list(attempt_controls)
+            err.attempt_summary = _summarize_attempt_controls(attempt_controls)
+            err.first_event_ms = first_event_ms
+            err.elapsed_ms = int((time.monotonic() - started) * 1000)
+            return err
+
         async with self._client(self.settings.first_event_timeout_s) as client:
             client_ready_ms = int((time.monotonic() - started) * 1000)
             try:
@@ -131,15 +261,15 @@ class NexentClient:
                             response_status = response.status_code
                             conv_id = _conversation_id(response.headers)
                             if response.status_code in (401, 403):
-                                raise NexentError("auth", "Nexent rejected the credentials")
+                                raise _attach_diag(NexentError("auth", "Nexent rejected the credentials"))
                             if response.headers.get("x-stream-status", "").lower() == "conflict":
-                                raise NexentError("conflict", "Nexent conversation is still busy")
+                                raise _attach_diag(NexentError("conflict", "Nexent conversation is still busy"))
                             if response.status_code == 429:
-                                raise NexentError("conflict", "Nexent rate limit reached")
+                                raise _attach_diag(NexentError("conflict", "Nexent rate limit reached"))
                             if response.status_code >= 500:
-                                raise NexentError("unavailable", f"Nexent server error {response.status_code}")
+                                raise _attach_diag(NexentError("unavailable", f"Nexent server error {response.status_code}"))
                             if response.status_code >= 400:
-                                raise NexentError("rejected", f"Nexent rejected the request ({response.status_code})")
+                                raise _attach_diag(NexentError("rejected", f"Nexent rejected the request ({response.status_code})"))
                             async for line in response.aiter_lines():
                                 if time.monotonic() >= work_deadline:
                                     raise TimeoutError
@@ -159,9 +289,14 @@ class NexentClient:
                                     continue
                                 event_type = str(event.get("type", "unknown"))
                                 types[event_type] = types.get(event_type, 0) + 1
+                                event_at_ms = int((time.monotonic() - started) * 1000)
                                 if first_event_ms is None:
-                                    first_event_ms = int((time.monotonic() - started) * 1000)
+                                    first_event_ms = event_at_ms
                                     first_timer.reschedule(None)
+                                if event_type == "model_attempt_control" and len(attempt_controls) < 32:
+                                    attempt_controls.append(
+                                        _parse_attempt_control(event, len(attempt_controls) + 1, event_at_ms)
+                                    )
                                 if event_type in {"error", "run_error", "failed"}:
                                     # If the trusted MCP tool already committed before a post-tool
                                     # stream/protocol error (e.g. closing prose formatting failure),
@@ -173,7 +308,7 @@ class NexentClient:
                                         break
                                     failure_event = event_type
                                     failure_detail = _event_error_detail(event)
-                                    raise NexentError("rejected", "Nexent reported a run error", failure_detail)
+                                    raise _attach_diag(NexentError("rejected", "Nexent reported a run error", failure_detail))
                                 # An SSE event is only a wakeup; completion comes from the trusted local store.
                                 if event_type in {"execution_logs", "execution_result"} and trusted_completion and trusted_completion():
                                     completed_by_tool = True
@@ -201,6 +336,7 @@ class NexentClient:
                     stop_outcome = await self._best_effort_stop(client, conv_id, min(deadline, time.monotonic() + 0.25))
                     logger.info("nexent_trusted_submission_received stop_outcome=%s", stop_outcome)
             except NexentError as exc:
+                _attach_diag(exc)
                 logger.warning(
                     "nexent_run_rejected kind=%s http_status=%s error_event=%s elapsed_ms=%d "
                     "first_event_ms=%s first_final_event_ms=%s event_count=%d event_types=%s",
@@ -222,21 +358,30 @@ class NexentClient:
                     logger.warning("nexent_run_failed kind=timeout elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
                                    int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
                                    first_final_event_ms, sum(types.values()), stop_outcome)
-                    raise NexentError("timeout", "Nexent did not complete within the time limit") from exc
+                    raise _attach_diag(NexentError("timeout", "Nexent did not complete within the time limit")) from exc
             except httpx.TransportError as exc:
+                if preserve_submission_on_stream_failure and trusted_completion and trusted_completion():
+                    completed_by_tool = True
+                    final_text = ""
+                    trusted_completion_ms = int((time.monotonic() - started) * 1000)
                 stop_outcome = await self._best_effort_stop(client, conv_id, deadline)
-                logger.warning("nexent_run_failed kind=unavailable elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
-                               int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
-                               first_final_event_ms, sum(types.values()), stop_outcome)
-                raise NexentError("unavailable", "Connection to Nexent was lost") from exc
+                if completed_by_tool:
+                    logger.info("nexent_trusted_submission_received_on_disconnect stop_outcome=%s", stop_outcome)
+                else:
+                    logger.warning("nexent_run_failed kind=unavailable elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
+                                   int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
+                                   first_final_event_ms, sum(types.values()), stop_outcome)
+                    raise _attach_diag(NexentError("unavailable", "Connection to Nexent was lost")) from exc
         if not completed_by_tool and time.monotonic() >= work_deadline:
-            raise NexentError("timeout", "Nexent did not complete within the time limit")
+            raise _attach_diag(NexentError("timeout", "Nexent did not complete within the time limit"))
         if final_text is None and final_parts:
             final_text = "".join(final_parts)
         if final_text is None:
-            raise NexentError("protocol", "Nexent stream ended without a final answer")
+            raise _attach_diag(NexentError("protocol", "Nexent stream ended without a final answer"))
         return NexentRun(
             conversation_id=conv_id, final_text=final_text, event_types=types,
+            attempt_controls=attempt_controls,
+            attempt_summary=_summarize_attempt_controls(attempt_controls),
             first_event_ms=first_event_ms, first_final_event_ms=first_final_event_ms,
             total_ms=int((time.monotonic() - started) * 1000),
             trusted_completion=completed_by_tool,
