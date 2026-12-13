@@ -83,6 +83,7 @@ def _record_for_basis(
     basis_id: str,
     case: CaseDefinition,
     stage: str,
+    item_id: str,
     knowledge: KnowledgeStore,
     manifest: dict[str, Any],
     sources: dict[str, dict[str, Any]],
@@ -107,6 +108,8 @@ def _record_for_basis(
                        for sid in source_ids)
             ):
                 return None, "来源声明已定位但缺少具体章节、表图或推荐条目"
+            if new_basis["applies_to"].get("item_id") != item_id:
+                return None, "已定位依据未明确适用于当前评分项"
             source_records = _source_records(
                 source_ids, sources, "original", references
             )
@@ -253,7 +256,7 @@ def build_score_basis(case: CaseDefinition, knowledge: KnowledgeStore) -> dict[s
             records: list[dict[str, Any]] = []
             for basis_id in basis_ids:
                 record, reason = _record_for_basis(
-                    basis_id, case, stage, knowledge, manifest, sources
+                    basis_id, case, stage, rubric_item.item_id, knowledge, manifest, sources
                 )
                 if record is None:
                     missing_reason = reason

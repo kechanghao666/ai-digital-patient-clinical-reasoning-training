@@ -67,9 +67,9 @@ def test_five_latest_cases_have_item_level_scoring_basis():
             assert data["summary"]["items_with_specific_location"] == 0
             assert data["summary"]["items_with_candidate_literature"] == 0
             assert data["summary"]["items_existing_draft"] == EXPECTED_ITEMS[case_id]
-        else:
-            assert data["summary"]["items_with_specific_location"] == 0
-            assert data["summary"]["items_with_candidate_literature"] == EXPECTED_ITEMS[case_id]
+        elif case_id == "APPY-001":
+            assert data["summary"]["items_with_specific_location"] == 7
+            assert data["summary"]["items_with_candidate_literature"] == 6
             assert data["summary"]["items_existing_draft"] == 0
         assert data["summary"]["stages_with_specific_basis"] == 5
         assert all(stage["items"] for stage in data["stages"])
@@ -77,6 +77,8 @@ def test_five_latest_cases_have_item_level_scoring_basis():
 
 
 @pytest.mark.parametrize("case,located,basis_id,siblings,locator,located_count,candidate_count", [
+    ("APPY-001", "ex_cbc", "sb_appy_cbc", ("ex_us",), "FBC", 7, 6),
+    ("APPY-001", "ex_urine", "sb_appy_urine", ("ex_us",), "Urinalysis", 7, 6),
     ("CAP-001", "ex_cxr", "sb_cap_cxr", ("ex_cbc",), "第 9 条", 2, 10),
     ("CAP-001", "ex_spo2", "sb_cap_spo2", ("ex_cbc",), "pulse oximetry", 2, 10),
     ("DKA-001", "ex_ketone", "sb_dka_ketone", ("ex_abg",), "Clinical Presentation", 2, 10),
@@ -273,11 +275,10 @@ def test_old_version_does_not_borrow_newer_scoring_basis():
 
     apy_v2 = _basis("APPY-001", 2)
     assert apy_v2["summary"]["items_missing"] == 0
-    assert all(stage["status"] == "candidate_literature" for stage in apy_v2["stages"])
-    assert all(
-        item["status"] == "candidate_literature" and item["missing_reason"] is None
-        for stage in apy_v2["stages"] for item in stage["items"]
-    )
+    assert [s["status"] for s in apy_v2["stages"]] == [
+        "source_located", "partial", "candidate_literature", "candidate_literature", "candidate_literature"
+    ]
+    assert all(i["missing_reason"] is None for s in apy_v2["stages"] for i in s["items"])
 
 
 def test_general_feedback_guidance_is_not_counted_as_clinical_basis(tmp_path):
@@ -356,6 +357,12 @@ def test_teacher_teaching_basis_endpoint_exposes_item_level_basis(tmp_path, monk
     }
     assert {"f_pain_migration", "ex_us", "ureteral_stone", "acute_appendicitis", "surgical_consult"} <= item_ids
     assert body["score_basis"]["stages"][0]["items"][0]["basis"][0]["sources"][0]["locator"]
+    history = {i["item_id"]: i["basis"][0] for i in score_basis["stages"][0]["items"]}
+    assert len(history) == 5
+    assert all(x["teaching_setting"] and all(s["located_reference"] for s in x["sources"]) for x in history.values())
+    assert "诱因" in history["f_onset"]["support"]
+    assert "食欲" in history["f_gi"]["support"]
+
 
 def _manifest_copy(tmp_path, mutate) -> KnowledgeStore:
     target = tmp_path / "knowledge"
@@ -369,14 +376,16 @@ def _manifest_copy(tmp_path, mutate) -> KnowledgeStore:
 
 def test_unresolved_or_missing_source_is_not_counted_as_located(tmp_path):
     def remove_sources(manifest):
-        next(item for item in manifest["basis"] if item["basis_id"] == "sb_appy_exam")["source_ids"] = []
+        for basis in manifest["basis"]:
+            if basis["basis_id"] in {"sb_appy_exam", "sb_appy_cbc", "sb_appy_urine"}:
+                basis["source_ids"] = []
 
     data = build_score_basis(
         CaseStore(ROOT / "cases").get("APPY-001", 2),
         _manifest_copy(tmp_path, remove_sources),
     )
-    assert data["summary"]["items_with_specific_location"] == 0
-    assert data["summary"]["items_with_candidate_literature"] == 10
+    assert data["summary"]["items_with_specific_location"] == 5
+    assert data["summary"]["items_with_candidate_literature"] == 5
     assert data["summary"]["items_missing"] == 3
     exam_stage = next(stage for stage in data["stages"] if stage["stage"] == "检查选择")
     assert exam_stage["status"] == "missing"
@@ -431,8 +440,8 @@ def test_candidate_basis_bound_to_a_foreign_case_is_not_counted(tmp_path):
         _manifest_copy(tmp_path, wrong_candidate),
     )
     assert data["summary"]["items_with_clinical_source"] == 12
-    assert data["summary"]["items_with_candidate_literature"] == 12
-    assert data["summary"]["items_with_specific_location"] == 0
+    assert data["summary"]["items_with_candidate_literature"] == 6
+    assert data["summary"]["items_with_specific_location"] == 6
     assert data["summary"]["items_missing"] == 1
     fever = next(
         item for stage in data["stages"] for item in stage["items"]
@@ -445,17 +454,17 @@ def test_candidate_basis_bound_to_a_foreign_case_is_not_counted(tmp_path):
 
 def test_unknown_source_quality_is_excluded_from_located_count(tmp_path):
     def unknown_quality(manifest):
-        next(
-            item for item in manifest["basis"]
-            if item["basis_id"] == "sb_appy_history"
-        )["source_quality"] = "unverified"
+        ids = manifest["case_versions"]["APPY-001"]["stages"]["病史采集"]["basis_ids"]
+        for basis in manifest["basis"]:
+            if basis["basis_id"] in ids:
+                basis["source_quality"] = "unverified"
 
     data = build_score_basis(
         CaseStore(ROOT / "cases").get("APPY-001", 2),
         _manifest_copy(tmp_path, unknown_quality),
     )
-    assert data["summary"]["items_with_specific_location"] == 0
-    assert data["summary"]["items_with_candidate_literature"] == 8
+    assert data["summary"]["items_with_specific_location"] == 2
+    assert data["summary"]["items_with_candidate_literature"] == 6
     assert data["summary"]["items_with_clinical_source"] == 8
     assert data["summary"]["items_missing"] == 5
     history = next(stage for stage in data["stages"] if stage["stage"] == "病史采集")
@@ -469,16 +478,16 @@ def test_unknown_source_quality_is_excluded_from_located_count(tmp_path):
 
 def test_located_quality_requires_a_concrete_locator(tmp_path):
     def claim_located(manifest):
-        next(
-            item for item in manifest["basis"]
-            if item["basis_id"] == "sb_appy_exam"
-        )["source_quality"] = "located"
+        for basis in manifest["basis"]:
+            if basis["basis_id"] in {"sb_appy_exam", "sb_appy_cbc", "sb_appy_urine"}:
+                basis["source_quality"] = "located"
+                basis.pop("located_references", None)
 
     data = build_score_basis(
         CaseStore(ROOT / "cases").get("APPY-001", 2),
         _manifest_copy(tmp_path, claim_located),
     )
-    assert data["summary"]["items_with_specific_location"] == 0
+    assert data["summary"]["items_with_specific_location"] == 5
     exam_stage = next(stage for stage in data["stages"] if stage["stage"] == "检查选择")
     assert all(item["status"] == "missing" for item in exam_stage["items"])
     assert all(
@@ -490,12 +499,14 @@ def test_located_quality_requires_a_concrete_locator(tmp_path):
 @pytest.mark.parametrize("scenario, expected", [
     ("empty_versions", "missing"), ("empty_stages", "missing"),
     ("null_locator", "missing"), ("unregistered_source", "missing"),
-    ("complete_locator", "source_located"),
+    ("missing_item", "missing"), ("complete_locator", "source_located"),
 ])
 def test_candidate_requires_scope_and_located_sources(tmp_path, scenario, expected):
     def change(manifest):
         basis = next(b for b in manifest["basis"] if b["basis_id"] == "sb_appy_exam")
         basis["source_quality"] = "located"
+        if scenario != "missing_item":
+            basis["applies_to"]["item_id"] = "ex_us"
         if scenario == "empty_versions":
             basis["applies_to"]["versions"] = {}
         if scenario == "empty_stages":
@@ -510,5 +521,21 @@ def test_candidate_requires_scope_and_located_sources(tmp_path, scenario, expect
     case = CaseStore(ROOT / "cases").get("APPY-001", 2)
     data = build_score_basis(case, _manifest_copy(tmp_path, change))
     exams = next(stage for stage in data["stages"] if stage["stage"] == "检查选择")
-    assert all(item["status"] == expected for item in exams["items"])
-    assert data["summary"]["items_with_specific_location"] == (3 if expected == "source_located" else 0)
+    assert {i["item_id"]: i["status"] for i in exams["items"]} == {
+        "ex_us": expected, "ex_cbc": "source_located", "ex_urine": "source_located",
+    }
+    assert data["summary"]["items_with_specific_location"] == (8 if expected == "source_located" else 7)
+
+
+def test_located_exam_cannot_be_reused_for_another_item_in_the_same_stage(tmp_path):
+    def misbind(manifest):
+        exams = manifest["case_versions"]["APPY-001"]["stages"]["检查选择"]["items"]
+        exams["ex_us"] = exams["ex_cbc"]
+
+    case = CaseStore(ROOT / "cases").get("APPY-001", 2)
+    data = build_score_basis(case, _manifest_copy(tmp_path, misbind))
+    items = {i["item_id"]: i for s in data["stages"] for i in s["items"]}
+    assert items["ex_us"]["status"] == "missing" and not items["ex_us"]["basis"]
+    assert "评分项" in items["ex_us"]["missing_reason"]
+    assert items["ex_cbc"]["status"] == "source_located"
+    assert data["summary"]["items_with_specific_location"] == 7

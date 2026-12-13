@@ -108,6 +108,34 @@
       "version_or_date": "2007，Clin Infect Dis 44 Suppl 2，DOI 10.1086/511159",
       "url": "https://www.thoracic.org/statements/resources/mtpi/idsaats-cap.pdf",
       "locator": "Diagnostic Testing，第 9 条及其后两段。历史版本，2019、2025 更新范围另列。"
+    },
+    {
+      "source_id": "src_nsw_cin_2011",
+      "title": "NSW Health 急诊护理培训手册（历史版）",
+      "version_or_date": "2011",
+      "locator": "附录 2，腹部评估，印刷页 89",
+      "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0003/273513/participants-manual-final.pdf#page=97"
+    },
+    {
+      "source_id": "src_qld_pccm_2025",
+      "title": "Queensland Health 基层临床手册第 12 版",
+      "version_or_date": "2025 版 v1.03（2026-07 更新）",
+      "locator": "Section 3，急性腹痛，印刷页 198–199",
+      "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf#page=207"
+    },
+    {
+      "source_id": "src_nsw_ecat_abdominal",
+      "title": "NSW Health 成人急诊评估流程 A7.1 腹痛",
+      "version_or_date": "2024-06 更新",
+      "locator": "病史提示、实验室检查",
+      "url": "https://aci.health.nsw.gov.au/ecat/adult/abdominal-pain"
+    },
+    {
+      "source_id": "src_niddk_appy_2021",
+      "title": "美国 NIDDK 阑尾炎诊断说明（公众资料）",
+      "version_or_date": "2021-07",
+      "locator": "病史与实验室检查",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/diagnosis"
     }
   ],
   "existing_basis_sources": {
@@ -141,49 +169,18 @@
   },
   "basis": [
     {
-      "basis_id": "sb_appy_history",
-      "title": "APPY-001 病史采集评分依据（候选）",
-      "source_ids": [
-        "src_appy_wses_2025"
-      ],
-      "support": "WSES 2025 诊断与处置章节作为急性腹痛评估来源；本项仅支持采集疼痛部位及转移、起病时间与诱因、发热、恶心呕吐和既往史这些教学要点。",
-      "conditions": "仅适用于 APPY-001 v2 的病例设定；具体问法、重复问法和排除其他急腹症的边界待临床确认。",
-      "exceptions": "儿童、妊娠、免疫抑制等特殊人群未在本病例定义，不能据本项外推。",
-      "review_status": "draft_unreviewed",
-      "clinical_review_status": "pending",
-      "pending_questions": [
-        "哪些问法算完成疼痛转移、起病诱因和既往史三项？",
-        "重复问同一症状是否应视为新增证据？"
-      ],
-      "source_quality": "candidate_literature",
-      "applies_to": {
-        "cases": [
-          "APPY-001"
-        ],
-        "versions": {
-          "APPY-001": [
-            2
-          ]
-        },
-        "stages": [
-          "病史采集"
-        ]
-      }
-    },
-    {
       "basis_id": "sb_appy_exam",
-      "title": "APPY-001 检查选择评分依据（候选）",
+      "title": "APPY-001 腹部超声（适用条件待核）",
       "source_ids": [
         "src_appy_wses_2025"
       ],
-      "support": "WSES 2025 诊断与处置章节支持以腹部超声、血常规和尿常规评估阑尾炎及鉴别泌尿系统原因；来源只支持检查选择方向，不证明项目设定的 2/1/1 分值。",
+      "support": "WSES 指南补充材料 eAppendix 3 推荐 3.1 建议，成人疑似阑尾炎在 CT 不易取得或优先减少辐射时，可联合 AIR 或 AAS 风险评分和超声。低剂量 CT 可用时优先考虑。",
       "conditions": "仅适用于 APPY-001 v2；检查时机、组合和延误阈值待临床确认。",
       "exceptions": "超声不可用、特殊人群或非典型表现时的替代路径未在本病例定义。",
       "review_status": "draft_unreviewed",
       "clinical_review_status": "pending",
       "pending_questions": [
-        "腹部超声、血常规、尿常规各自在哪些情况下不应扣分？",
-        "检查未回报时能否计分？"
+        "本例是否符合推荐 3.1 的适用条件？不同影像路径的评分如何处理？"
       ],
       "source_quality": "candidate_literature",
       "applies_to": {
@@ -736,7 +733,8 @@
         },
         "stages": [
           "检查选择"
-        ]
+        ],
+        "item_id": "ex_ketone"
       }
     },
     {
@@ -765,7 +763,8 @@
         },
         "stages": [
           "检查选择"
-        ]
+        ],
+        "item_id": "ex_ct_head"
       },
       "located_references": {
         "src_stroke_aha_2026": "第 3.2 节 Initial, Vascular, and Multimodal Imaging Approaches，IVT evaluation 第 1 条（COR 1、LOE A）。"
@@ -800,7 +799,8 @@
         },
         "stages": [
           "检查选择"
-        ]
+        ],
+        "item_id": "ex_glucose"
       }
     },
     {
@@ -830,7 +830,8 @@
         },
         "stages": [
           "检查选择"
-        ]
+        ],
+        "item_id": "ex_glucose"
       },
       "located_references": {
         "src_stroke_aha_2026": "第 4.6.1 节 General Principles，推荐 5（COR 1，B-NR）。",
@@ -864,7 +865,8 @@
         },
         "stages": [
           "检查选择"
-        ]
+        ],
+        "item_id": "ex_ecg"
       },
       "located_references": {
         "src_stroke_aha_2026": "第 3.3 节 Other Diagnostic Tests，推荐 1（COR 1，C-LD）。",
@@ -898,7 +900,8 @@
         },
         "stages": [
           "病史采集"
-        ]
+        ],
+        "item_id": "f_onset_time"
       },
       "located_references": {
         "src_can_stroke_ems_2022": "第 3.2 节，向患者、家属或目击者取得时间信息的推荐。",
@@ -961,7 +964,8 @@
         },
         "stages": [
           "检查选择"
-        ]
+        ],
+        "item_id": "ex_cxr"
       },
       "located_references": {
         "src_cap_idsa_ats_2007": "Diagnostic Testing，第 9 条解释中 A chest radiograph is required 起句。"
@@ -993,10 +997,248 @@
         },
         "stages": [
           "检查选择"
-        ]
+        ],
+        "item_id": "ex_spo2"
       },
       "located_references": {
         "src_cap_idsa_ats_2007": "Diagnostic Testing，第 9 条解释中 All patients should be screened by pulse oximetry 一句。"
+      }
+    },
+    {
+      "basis_id": "sb_appy_migration",
+      "title": "APPY-001 腹痛部位变化",
+      "source_ids": [
+        "src_nsw_cin_2011"
+      ],
+      "support": "评估表要求采集疼痛位置及其变化，对应病例从脐周转至右下腹。",
+      "conditions": "仅对照本例 24 岁男性急性腹痛初评。",
+      "exceptions": "位置转移与疼痛放射不同；历史教学资料不确定诊断。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "APPY-001"
+        ],
+        "versions": {
+          "APPY-001": [
+            2
+          ]
+        },
+        "stages": [
+          "病史采集"
+        ],
+        "item_id": "f_pain_migration"
+      },
+      "located_references": {
+        "src_nsw_cin_2011": "附录 2，印刷页 89，Abdominal Assessment，病史 (a) Pain 首项：位置与变化。"
+      }
+    },
+    {
+      "basis_id": "sb_appy_onset",
+      "title": "APPY-001 起病时间和诱因",
+      "source_ids": [
+        "src_nsw_cin_2011",
+        "src_qld_pccm_2025"
+      ],
+      "support": "询问首次发作时间、持续时间及当时情境或可能诱因。",
+      "conditions": "仅对照本例 24 岁男性急性腹痛初评。",
+      "exceptions": "无明显诱因是病例回答，不能按病因已确定理解。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "APPY-001"
+        ],
+        "versions": {
+          "APPY-001": [
+            2
+          ]
+        },
+        "stages": [
+          "病史采集"
+        ],
+        "item_id": "f_onset"
+      },
+      "located_references": {
+        "src_nsw_cin_2011": "附录 2，印刷页 89，病史 (a) Pain，Timing 与患者对诱因的看法。",
+        "src_qld_pccm_2025": "印刷页 198，急性腹痛第 3 节，Onset 与 Timing。"
+      }
+    },
+    {
+      "basis_id": "sb_appy_fever",
+      "title": "APPY-001 询问发热",
+      "source_ids": [
+        "src_qld_pccm_2025"
+      ],
+      "support": "腹痛病史采集包含询问是否发热。",
+      "conditions": "仅对照本例 24 岁男性急性腹痛初评。",
+      "exceptions": "本项考查问诊，不考查体温测量或诊断阈值。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "APPY-001"
+        ],
+        "versions": {
+          "APPY-001": [
+            2
+          ]
+        },
+        "stages": [
+          "病史采集"
+        ],
+        "item_id": "f_fever"
+      },
+      "located_references": {
+        "src_qld_pccm_2025": "印刷页 199，急性腹痛第 3 节，Ask about 伴随症状首项。"
+      }
+    },
+    {
+      "basis_id": "sb_appy_gi",
+      "title": "APPY-001 恶心、呕吐和食欲",
+      "source_ids": [
+        "src_qld_pccm_2025"
+      ],
+      "support": "询问伴随的恶心、呕吐和食欲变化，覆盖该复合项的三个维度。",
+      "conditions": "仅对照本例 24 岁男性急性腹痛初评。",
+      "exceptions": "只取得部分信息时的给分规则待教学确认。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "APPY-001"
+        ],
+        "versions": {
+          "APPY-001": [
+            2
+          ]
+        },
+        "stages": [
+          "病史采集"
+        ],
+        "item_id": "f_gi"
+      },
+      "located_references": {
+        "src_qld_pccm_2025": "印刷页 199，急性腹痛第 3 节，Ask about 前两项。"
+      }
+    },
+    {
+      "basis_id": "sb_appy_hx",
+      "title": "APPY-001 既往史、手术史和过敏史",
+      "source_ids": [
+        "src_nsw_ecat_abdominal"
+      ],
+      "support": "成人急诊腹痛病史提示涵盖既往疾病、手术及已知过敏史。",
+      "conditions": "仅对照本例 24 岁男性急性腹痛初评。",
+      "exceptions": "来源未要求在同一问句内完成三项。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "APPY-001"
+        ],
+        "versions": {
+          "APPY-001": [
+            2
+          ]
+        },
+        "stages": [
+          "病史采集"
+        ],
+        "item_id": "f_hx"
+      },
+      "located_references": {
+        "src_nsw_ecat_abdominal": "History prompts，内外科病史与已知过敏两项。"
+      }
+    },
+    {
+      "basis_id": "sb_appy_cbc",
+      "title": "APPY-001 开立血常规",
+      "source_ids": [
+        "src_nsw_ecat_abdominal",
+        "src_niddk_appy_2021"
+      ],
+      "support": "成人腹痛急诊流程列出血常规，NIDDK 解释疑似阑尾炎血检中白细胞计数的用途。",
+      "conditions": "仅对照本例 24 岁男性急性腹痛初评。",
+      "exceptions": "开单不等于确诊，不由此推定中性粒细胞比例或回报时限。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "APPY-001"
+        ],
+        "versions": {
+          "APPY-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ],
+        "item_id": "ex_cbc"
+      },
+      "located_references": {
+        "src_nsw_ecat_abdominal": "Pathology 首项 FBC。",
+        "src_niddk_appy_2021": "Lab tests 第 1 项，血液检查中的白细胞计数。"
+      }
+    },
+    {
+      "basis_id": "sb_appy_urine",
+      "title": "APPY-001 尿常规与泌尿系统鉴别",
+      "source_ids": [
+        "src_nsw_ecat_abdominal",
+        "src_niddk_appy_2021"
+      ],
+      "support": "成人腹痛流程列出尿检，NIDDK 说明其用于评估感染或结石等其他可能原因。",
+      "conditions": "仅对照本例 24 岁男性急性腹痛初评。",
+      "exceptions": "不据本条把未见红细胞等同于排除输尿管结石。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "APPY-001"
+        ],
+        "versions": {
+          "APPY-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ],
+        "item_id": "ex_urine"
+      },
+      "located_references": {
+        "src_nsw_ecat_abdominal": "Pathology 第 2 项 Urinalysis。",
+        "src_niddk_appy_2021": "Lab tests 第 3 项，尿液检查与泌尿系统鉴别。"
       }
     }
   ],
@@ -1083,39 +1325,45 @@
       "stages": {
         "病史采集": {
           "basis_ids": [
-            "sb_appy_history"
+            "sb_appy_migration",
+            "sb_appy_onset",
+            "sb_appy_fever",
+            "sb_appy_gi",
+            "sb_appy_hx"
           ],
           "items": {
             "f_pain_migration": [
-              "sb_appy_history"
+              "sb_appy_migration"
             ],
             "f_onset": [
-              "sb_appy_history"
+              "sb_appy_onset"
             ],
             "f_fever": [
-              "sb_appy_history"
+              "sb_appy_fever"
             ],
             "f_gi": [
-              "sb_appy_history"
+              "sb_appy_gi"
             ],
             "f_hx": [
-              "sb_appy_history"
+              "sb_appy_hx"
             ]
           }
         },
         "检查选择": {
           "basis_ids": [
-            "sb_appy_exam"
+            "sb_appy_exam",
+            "sb_appy_cbc",
+            "sb_appy_urine"
           ],
           "items": {
             "ex_us": [
               "sb_appy_exam"
             ],
             "ex_cbc": [
-              "sb_appy_exam"
+              "sb_appy_cbc"
             ],
             "ex_urine": [
-              "sb_appy_exam"
+              "sb_appy_urine"
             ]
           }
         },
@@ -1406,6 +1654,27 @@
         "ex_us": {
           "support": "WSES 指南补充材料 eAppendix 3 推荐 3.1 建议，成人疑似阑尾炎在 CT 不易取得或优先减少辐射时，可联合 AIR 或 AAS 风险评分和超声。低剂量 CT 可用时优先考虑。",
           "teaching_setting": "病例未记录 AIR/AAS 评分、CT 可及性或优先减少辐射的理由。成人超声的适用条件待核，2 分为项目教学设定。"
+        },
+        "f_pain_migration": {
+          "teaching_setting": "项目将“腹痛部位变化”设为 1 分，原文不规定权重或给分条件。"
+        },
+        "f_onset": {
+          "teaching_setting": "项目将“起病时间和诱因”设为 1 分，原文不规定权重或给分条件。"
+        },
+        "f_fever": {
+          "teaching_setting": "项目将“询问发热”设为 1 分，原文不规定权重或给分条件。"
+        },
+        "f_gi": {
+          "teaching_setting": "项目将“恶心、呕吐和食欲”设为 1 分，原文不规定权重或给分条件。"
+        },
+        "f_hx": {
+          "teaching_setting": "项目将“既往史、手术史和过敏史”设为 1 分，原文不规定权重或给分条件。"
+        },
+        "ex_cbc": {
+          "teaching_setting": "项目将“开立血常规”设为 1 分，原文不规定权重或给分条件。"
+        },
+        "ex_urine": {
+          "teaching_setting": "项目将“尿常规与泌尿系统鉴别”设为 1 分，原文不规定权重或给分条件。"
         }
       }
     },
