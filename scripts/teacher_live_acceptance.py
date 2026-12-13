@@ -80,6 +80,25 @@ def run(tmp, patch, font):
         ranks = [r[k] for r in report["rankings"] if r[k] and r[k] <= 3]
         report[k] = dict(hits3=len(ranks), denominator=len(QUERIES),
                          ndcg3=round(sum(1/math.log2(i+1) for i in ranks)/len(QUERIES), 4))
+    report["paraphrases"] = []
+    for target, query in (
+        ("kb_troponin_role", "抽血查什么可提示心肌有没有受到损伤"),
+        ("kb_ecg_first", "病人刚到急诊就要做的十二导联检查"),
+        ("kb_ddx_pulmonary_embolism", "突然气促伴胸痛，要不要考虑肺动脉血栓"),
+        ("kb_aspirin_consideration", "给抗血小板药之前需要确认哪些过敏和出血风险"),
+    ):
+        row = dict(target=target, query=query)
+        for label, result in (("search", search(api, query, sid)),
+                              ("rerank", rerank(api, sid, query=query, stage=None, order=order[::-1]))):
+            result.raise_for_status()
+            body = result.json()
+            ids = [b["basis_id"] for b in body["results"]]
+            assert set(ids) <= set(order)
+            ok = body["available"] and (label == "search" or body["reranked"])
+            row[label] = ids.index(target) + 1 if ok and target in ids else None
+        report["paraphrases"].append(row)
+    report["paraphrases_top3"] = all(0 < (row[k] or 0) <= 3
+                                      for row in report["paraphrases"] for k in ("search", "rerank"))
     stage = "检查选择"
     allowed = [b["basis_id"] for b in before["teaching_basis"]
                if b["kind"] == "clinical" and stage in b["stages"]]
@@ -139,7 +158,7 @@ if __name__ == "__main__":
     with args.output.open("x", encoding="utf8") as stream:
         json.dump(data, stream, indent=2, ensure_ascii=False)
     print(json.dumps(data, ensure_ascii=False))
-    if not all(data.get(k) for k in ("case_isolation", "stage_isolation", "invalid_orders_rejected", "saved_once", "score_unchanged")) or any(
+    if not all(data.get(k) for k in ("paraphrases_top3", "case_isolation", "stage_isolation", "invalid_orders_rejected", "saved_once", "score_unchanged")) or any(
             data[k]["hits3"] != len(QUERIES) for k in ("search", "rerank")) or any(
             k.endswith("_failure") for r in data["rankings"] for k in r):
         raise SystemExit(1)

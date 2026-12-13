@@ -132,6 +132,34 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
     if asks_about_rest_only(question):
         return REST_RELIEF.search(fragment.content) is not None
     _, question_intents, question_canonicals = detect_intents(question)
+    topics = set(question_intents)
+    content = fragment.content
+    if "prior_episode" in topics and not re.search(r"这次|现在|今天", question):
+        if "冬天" in question and "咳" in question:
+            return "冬天" in content and "咳" in content
+        if re.search(r"胸(?:口)?(?:发)?闷", question) and not re.search(r"痛|疼", question):
+            return fact.field == "既往发作" and "闷" in content
+    if topics == {"exposure"} and "外地" in question and not re.search(r"接触|家人|禽|动物", question):
+        return "外地" in content
+    if topics == {"nausea"} and "吐" in question and not re.search(r"恶心|反胃|想吐", question):
+        return "吐" in content
+    if topics == {"general"} and "睡" in question and not re.search(r"体重|瘦|胖|精神|乏力", question):
+        return "睡" in content
+    if topics == {"smoking"} and re.search(r"几根|几包|多少|一天|每天", question) and "年" not in question:
+        if any(unit in fact.content for unit in ("包", "根")):
+            return bool(re.search(r"包|根", content))
+    if "prior_care" in topics and re.search(r"谁陪|陪.{0,2}来|跟谁来", question) and fact.field == "就诊经过":
+        return "陪" in content
+    if topics == {"fever"} and fact.field == "发热":
+        if re.search(r"怕冷|畏寒|寒战", question) and not re.search(r"烧|体温|发热", question):
+            return bool(re.search(r"冷|寒", content))
+        if "体温" in question and _TEMPERATURE_VALUE.search(content):
+            return True
+    if topics == {"neuro"}:
+        if re.search(r"说话|口齿", question) and not re.search(r"手|脚|腿|胳膊|嘴歪", question):
+            return bool(re.search(r"说话|口齿", content))
+        if "手" in question and not re.search(r"腿|脚|走路|说话|口角|嘴歪", question):
+            return "手" in content or "拿" in content
     if "migration" in question_intents and fact.field == "疼痛部位与转移":
         return bool(re.search(r"一开始|转移", fragment.content))
     if "stairs" in question_intents and re.search(r"爬楼|上楼梯", fragment.content):

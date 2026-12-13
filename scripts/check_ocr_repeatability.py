@@ -4,16 +4,20 @@ import json
 import os
 from pathlib import Path
 import time
+import sys
 
 import httpx
 from phase2_compare import HOST, OCR
 from phase2_holdout import checklist, check_sheet
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+from app.integration.ocr import CHECKLIST_PROMPT
 
-def measure(index, font, model):
+
+def measure(index, font, model, prompt=None):
     row = dict(sheet=index, model=model)
     content = [{"type": "image_url", "image_url": {"url": checklist(index, font)}},
-               {"type": "text", "text": "请逐字转写图中的检查单文字，缺字或缺项处如实标注，不要补造。"}]
+               {"type": "text", "text": prompt or CHECKLIST_PROMPT}]
     start = time.monotonic()
     try:
         response = httpx.post(HOST + "/v2/chat/completions",
@@ -26,7 +30,7 @@ def measure(index, font, model):
         choice = data["choices"][0]
         row["finish"] = choice.get("finish_reason")
         draft = choice["message"]["content"]
-        if not isinstance(draft, str) or not draft.strip():
+        if row["finish"] != "stop" or not isinstance(draft, str) or not draft.strip():
             row["error"] = "empty_or_invalid"
         else:
             row["fields"] = check_sheet(draft, index)
@@ -41,11 +45,12 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--font", default="C:/Windows/Fonts/msyh.ttc")
     parser.add_argument("--model", choices=OCR, default="xophunyuanocr")
+    parser.add_argument("--prompt")
     args = parser.parse_args()
     failed = 0
     with args.output.open("x", encoding="utf8") as out:
         for index in (0, 1, 2, 3, 3, 2, 1, 0):
-            result = measure(index, args.font, args.model)
+            result = measure(index, args.font, args.model, args.prompt)
             print(json.dumps(result), file=out, flush=True)
             failed += not (result.get("model_match") and sum(result.get("fields", {}).values()) == 4)
     print(f"fully matched {8-failed}/8")

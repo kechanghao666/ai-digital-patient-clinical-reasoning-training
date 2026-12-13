@@ -93,6 +93,10 @@ def decision_control(client, main, number, path):
         act("order_exam", exam_id=echo)
     elif path != "omit":
         act("order_exam", exam_id=rule.delay_anchor_exam)
+    if path == "boundary":
+        exam = next(e for e in case.exams if e.exam_id == rule.delay_anchor_exam)
+        act("wait", minutes=exam.return_after_minutes + rule.delay_minutes - 1)
+        act("wait", minutes=1)
     if path in ("early", "plan"):
         act("execute_treatment" if path == "early" else "plan_treatment",
             treatment_id=treatment, confirm_execution=path == "early")
@@ -104,13 +108,16 @@ def decision_control(client, main, number, path):
     result = client.post(base + "/feedback", headers=headers, json={"request_id": "feedback"})
     result.raise_for_status()
     comment, = [i["comment"] for i in result.json()["items"] if i["stage"] == "治疗"]
-    expected = path in ("late", "plan")
+    expected = path in ("late", "plan", "boundary")
     triggers = [e["seq"] for e in history if e["action"] == "wait" and e["updates"]]
     linked = (len(triggers) == 1 and f"事件 #{triggers[0]}" in comment if expected
               else not triggers and "已触发病情演进" not in comment)
     extra_ok = path != "extra" or any(o["classification"] == "not_provided" for o in state["orders"])
+    boundary_ok = path != "boundary" or (
+        triggers == [history[2]["seq"]] and history[1]["state"] == "initial"
+        and history[2]["state"] == "deteriorating" and history[2]["updates"] == 1)
     return dict(case=public, version=case.version, path=path, history=history, expected_delay=expected,
-                treatment_feedback=comment, feedback_linked=linked, ok=linked and extra_ok)
+                treatment_feedback=comment, feedback_linked=linked, ok=linked and extra_ok and boundary_ok)
 
 
 def main_run():
@@ -133,7 +140,7 @@ def main_run():
         with TestClient(main.app) as client:
             if args.controls:
                 controls = [decision_control(client, main, i, path) for i in range(1, 6)
-                            for path in ("omit", "extra", "plan", "early", "late")]
+                            for path in ("omit", "extra", "plan", "early", "late", "boundary")]
                 count = sum(r["ok"] for r in controls)
                 args.output.parent.mkdir(exist_ok=True, parents=True)
                 with args.output.open("x", encoding="utf8") as stream:

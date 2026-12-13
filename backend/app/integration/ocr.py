@@ -64,6 +64,9 @@ def validate_image_data_url(image_data_url: str) -> str:
     return image_data_url
 
 
+CHECKLIST_PROMPT = "请识别图片中的全部文字。表格按行输出，每行各列用制表符分隔，空白或遮挡处保留空列。保持原始数字、单位和顺序，不添加解释。"
+
+
 class OcrClient:
     """Read-only OCR client used only for the teacher-side checklist text draft.
 
@@ -90,7 +93,7 @@ class OcrClient:
                 json={"model": self.settings.ocr_model, "messages": [
                     {"role": "user", "content": [
                         {"type": "image_url", "image_url": {"url": image_data_url}},
-                        {"type": "text", "text": "请逐字转写图中的检查单文字，缺字或缺项处如实标注，不要补造。"},
+                        {"type": "text", "text": CHECKLIST_PROMPT},
                     ]},
                 ]},
                 headers={"Authorization": f"Bearer {self.settings.ocr_api_key}"},
@@ -101,7 +104,13 @@ class OcrClient:
         if resp.status_code != 200:
             raise OcrError("ocr_http_error")
         try:
-            content = resp.json()["choices"][0]["message"]["content"]
+            body = resp.json()
+            if not isinstance(body, dict) or body.get("model", self.settings.ocr_model) != self.settings.ocr_model:
+                raise ValueError("unexpected OCR response or model")
+            choice = body["choices"][0]
+            if not isinstance(choice, dict) or choice.get("finish_reason", "stop") != "stop":
+                raise ValueError("incomplete OCR response")
+            content = choice["message"]["content"]
         except (KeyError, TypeError, ValueError, IndexError) as exc:
             raise OcrError("ocr_bad_response") from exc
         if not isinstance(content, str) or not content.strip():

@@ -27,7 +27,10 @@ export async function verifyLiveOcr(page, stack, ok) {
   const raw = await edit.inputValue();
   const flat = raw.replace(/<[^>]*>|[|\s*_]/g, "");
   ok("原稿与响应一致", raw === draft.draft_text.replace(/\r\n?/g, "\n"));
-  ok("原始四字段完全匹配", /血糖5\.7mmol\/L.*血钾mmol\/L.*氧合饱和度98%.*心率81次\/分/.test(flat));
+  const fields = {glucose: flat.includes("血糖5.7mmol/L"), empty: flat.includes("血钾mmol/L"),
+    wrapped: flat.includes("氧合饱和度98%"), pulse: flat.includes("心率81次/分")};
+  ok("原始四字段完全匹配", /血糖5\.7mmol\/L.*血钾mmol\/L.*氧合饱和度98%.*心率81次\/分/.test(flat),
+    JSON.stringify(fields));
   const reason = page.getByLabel(/复核原因与修改说明/);
   const corrected = "合成检查单：血糖 5.7 mmol/L；血钾留空；氧合饱和度 98%；心率 81 次/分";
   await edit.fill(corrected);

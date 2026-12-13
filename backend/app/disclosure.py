@@ -69,7 +69,7 @@ CLINICAL_INTENTS: tuple[tuple[str, re.Pattern[str], str], ...] = tuple(
          "伴随 其他症状"),
         ("sweat", r"出汗|冷汗|大汗|流汗|虚汗", "出汗 大汗"),
         ("fever", r"发烧|发热|体温|烧不烧|有没有烧|烧了|发冷|怕冷|寒战|打寒颤|畏寒", "发热 发烧 体温 寒战 畏寒"),
-        ("nausea", r"恶心|想吐|呕吐|吐(了|过|没|吗|不)|反胃", "恶心 呕吐 吐"),
+        ("nausea", r"有没有吐|恶心|想吐|呕吐|吐(了|过|没|吗|不)|反胃", "恶心 呕吐 吐"),
         ("appetite", r"食欲|胃口|吃(饭|东西)|吃(不|得)下|吃得怎么样|饮食", "食欲 胃口 吃饭 吃不下"),
         ("bowel", r"大便|拉肚子|腹泻|拉稀|排便|便秘|解手|大小便|黑便|便血", "大便 排便 腹泻"),
         ("urine", r"小便|尿(多|少|频|急|痛|血|量|次数|怎么样|色)|撒尿|排尿|大小便|夜尿|尿尿", "小便 尿"),
@@ -85,7 +85,7 @@ CLINICAL_INTENTS: tuple[tuple[str, re.Pattern[str], str], ...] = tuple(
         ("neuro", r"无力|没力气|没劲儿?|麻木|发麻|手脚|嘴歪|口角|说话|口齿|看东西|视物|看不清|走路|"
                   r"拿(东西|不住|得住|不动)|抬(起|不起)|使不上劲|动不了|(手|腿|胳膊)还?能",
          "无力 麻木 手脚 嘴歪 症状"),
-        ("thirst", r"口渴|口干|喝水|多饮|嘴(巴|里)?干|渴不渴", "口渴 喝水 多饮"),
+        ("thirst", r"口渴|口干|喝.{0,4}水|多饮|嘴(巴|里)?干|渴不渴", "口渴 喝水 多饮"),
         ("general", r"睡(觉|眠|得)|精神|体重|瘦|胖|乏力|累", "一般情况 睡眠 体重 精神 乏力"),
         ("past_history", r"既往史|病史|(既往|以前|之前|过去|从前|平时|原来|一直)\S{0,6}(病|毛病|疾病)|基础病|慢性病|老毛病|身体(?:一直)?(?:都)?(?:挺|很)?好(?:的)?吗|身体(?:情况)?(一直|平时|平常)?(怎么样|咋样|好吗|好不好|如何)|住过院|住院",
          "既往 既往史 病史 基础病"),
@@ -93,6 +93,7 @@ CLINICAL_INTENTS: tuple[tuple[str, re.Pattern[str], str], ...] = tuple(
         ("named_disease", r"高血压|血压|糖尿病|血糖|房颤|心脏病|心脏|支气管炎|肺病|冠心病|中风|脑梗", "既往"),
         ("medication", r"(吃|服|用|打)(过|了|着)?(什么|啥|哪些|点|些)?药|药物(?!过敏)|用药|吃药|的药|胰岛素|阿司匹林|抗凝|华法林|止痛",
          "用药 吃过药"),
+        ("bleeding", r"出血", "出血"),
         ("allergy", r"过敏", "过敏"),
         ("surgery", r"手术|开过刀|开刀|外伤|受(过)?伤|摔(倒|伤|过|跤)|撞", "手术 外伤"),
         ("smoking", r"抽烟|吸烟|烟|抽(多少|几)|几根|几包", "吸烟 烟"),
@@ -473,6 +474,10 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         field = "流行病学史" if topic == "contact" else "疼痛性质"
         matches = [fact for fact in visible if fact.field == field]
         return (matches, "fact") if matches else ([], "unconfigured")
+    if set(intents) == {"neuro"} and re.search(r"说话|口齿", query) and not re.search(r"手|脚|腿|胳膊|嘴歪", query):
+        speech = [f for f in visible if f.field in ("主诉", "症状细节") and re.search(r"说话|口齿", f.content)]
+        if speech:
+            return speech, "fact"
     if "family" in by_intent and RELATIVE_DISCOVERY_QUERY.search(query):
         # A relative who noticed the current symptoms is a narrative event, not family history.
         matches = [
