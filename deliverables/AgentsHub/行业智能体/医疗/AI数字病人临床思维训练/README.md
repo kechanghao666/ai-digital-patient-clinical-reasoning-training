@@ -1,5 +1,7 @@
 # AI数字病人临床思维训练
 
+**2026 年 12 月 13 日持久配置后复测。** Northbound 每用户会话上限持久设为 2,000 后，最新 O9 五例三轮完成 13/15，CASE-003 问诊 502、CASE-005 反馈 504，仅 3/5 病例完成且方向一致，整批未通过；同配置 O10 release-24 首答正确且 ≤5 秒为 24/24、完整正确保存且 ≤60 秒为 24/24，首正文 P50/P95 为 1951.5/3379.9 ms。前一批在持久设置前 O9 为 15/15，仍按独立批次保留。两批均为合成病例/账号的真实 Nexent 工程运行，不代表临床审核或真人评测。平台回执未提供模型 ID/推理档，也未证明本目录修正后的反馈导出已重新导入，因此目标实例复验仍待完成。[持久配置后 O9/O10 证据](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/codex/feedback-protocol-fix/docs/evidence/2026-12-13-persistent-config-retest/README.md) · [配置变更前批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/codex/feedback-protocol-fix/docs/evidence/2026-12-13-post-storage-live-retest/README.md)。
+
 **2026 年 12 月 13 日复测。** 工程 `2049464` 的两批真实学生网页首答均为 24/24 首次正确、5 秒内显示正文，且 60 秒内完成并核对保存。O9 五批完成数为 14/15、1/15、14/15、0/15、0/15，重复稳定性仍未通过。[本次复测与逐轮记录](https://gitcode.com/kechanghao/AgentsHub/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/evidence/2026-12-13-o9-o10-retest/README.md)。本包仍为阶段版。安装基线 `016a868` 含反馈工具参数修正，已通过离线验证；上述真实测量来自 `2049464`，修正后的包须另做目标实例复验。
 
 课题 1。学生针对合成病例进行问诊、开检查、读回报、写病历和提交诊疗推理。训练封存后系统按病例版本和量表评分，反馈智能体生成五环节教学草稿，由所属班级教师复核。教学模拟环境，非真实患者，不用于真实诊疗。

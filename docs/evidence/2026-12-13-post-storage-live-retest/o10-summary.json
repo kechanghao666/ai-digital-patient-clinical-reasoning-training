@@ -1,0 +1,4338 @@
+{
+  "kind": "o10-latency-report",
+  "thresholds": {
+    "first_visible_ms": 5000,
+    "complete_response_ms": 60000
+  },
+  "files": [
+    "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json"
+  ],
+  "reports": [
+    {
+      "kind": "o10-latency-summary",
+      "batch": "release-24",
+      "thresholds": {
+        "first_visible_ms": 5000,
+        "complete_response_ms": 60000
+      },
+      "model_id": "未记录（当前回执不含型号或推理档字段）",
+      "reasoning_effort": "未记录（当前回执不含型号或推理档字段）",
+      "denominator": {
+        "first_attempts": 24,
+        "first_attempts_with_first_visible_ms": 24,
+        "first_attempts_with_complete_ms": 24,
+        "planned_first_attempts": 24
+      },
+      "first_visible_within_5s": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "first_correct_and_within_5s": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "complete_and_saved_within_60s": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "first_correct_and_complete_within_60s": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "p50_ms": {
+        "click_to_first_visible": 1950.9,
+        "click_to_complete_visible": 1950.9
+      },
+      "p95_ms": {
+        "click_to_first_visible": 2686.5,
+        "click_to_complete_visible": 2686.5
+      },
+      "failures": [],
+      "retries": [],
+      "replays": [],
+      "by_case": [
+        {
+          "case": "CASE-001",
+          "first_attempts": 12,
+          "first_visible_within_5s": 12,
+          "first_correct_and_within_5s": 12,
+          "complete_within_60s": 12,
+          "failures": []
+        },
+        {
+          "case": "CASE-002",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "case": "CASE-003",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "case": "CASE-004",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "case": "CASE-005",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        }
+      ],
+      "by_question": [
+        {
+          "question": "以前做过手术吗？",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "question": "发热多少度，有没有寒战？",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "question": "当时在干什么？",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "question": "既往有糖尿病吗？",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "question": "有房颤吗？",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "question": "有没有腹泻？",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "question": "有糖尿病吗？",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        },
+        {
+          "question": "有高血压吗？",
+          "first_attempts": 3,
+          "first_visible_within_5s": 3,
+          "first_correct_and_within_5s": 3,
+          "complete_within_60s": 3,
+          "failures": []
+        }
+      ],
+      "rows": [
+        {
+          "scenario": "o10:release-24:1",
+          "session_id": "caea1729-e587-4d42-a334-9e99a56fb3e9",
+          "turn": 1,
+          "question": "有高血压吗？",
+          "request_id": "592ed8a5-3fae-40e4-a923-5be0b6d79e8a",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 2922,
+            "api_ready_ms": 2922,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 2922,
+              "validated": 2922,
+              "saved": 2922
+            }
+          },
+          "timings": {
+            "clickT": 378.69999999925494,
+            "postT": 3319.300000000745,
+            "visibleT": 3321.5,
+            "paintT": 3325.599999997765,
+            "completeT": 3321.5,
+            "savedVerifiedT": 3349.800000000745
+          },
+          "durations_ms": {
+            "click_to_response_ms": 2940.6,
+            "click_to_visible_ms": 2942.8,
+            "click_to_paint_ms": 2946.9,
+            "response_to_visible_ms": 2.2,
+            "response_to_paint_ms": 6.3,
+            "click_to_first_visible_ms": 2942.8,
+            "click_to_complete_visible_ms": 2942.8,
+            "click_to_saved_verified_ms": 2971.1
+          },
+          "ui_latency_title": "应答 2.9 秒",
+          "posted_event": {
+            "event_id": "c09519b4-1e17-4771-97ce-d120afea42af",
+            "seq": 1,
+            "answer": "有高血压10年。",
+            "replayed": false
+          },
+          "posted_answer": "有高血压10年。",
+          "visible_answer": "有高血压10年。",
+          "saved_answer": "有高血压10年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "c09519b4-1e17-4771-97ce-d120afea42af"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有高血压10年。",
+          "case": "CASE-001",
+          "repetition": 1,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "592ed8a5-3fae-40e4-a923-5be0b6d79e8a",
+              "conversation_id": 1201,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 69,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "a4029e8a44914326bf223b992a9934a6",
+                  "step": 4,
+                  "at_ms": 1375
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "a4029e8a44914326bf223b992a9934a6",
+                  "step": 5,
+                  "at_ms": 2827
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 468,
+              "platform_first_final_event_ms": null,
+              "total_ms": 2890,
+              "trusted_completion": true,
+              "trusted_completion_ms": 2843,
+              "finalize_ms": 2922,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "592ed8a5-3fae-40e4-a923-5be0b6d79e8a",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158776.035955,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "592ed8a5-3fae-40e4-a923-5be0b6d79e8a",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158776.0397522,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158776.048
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "a4029e8a44914326bf223b992a9934a6",
+              "step": 4,
+              "at_ms": 1375
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "a4029e8a44914326bf223b992a9934a6",
+              "step": 5,
+              "at_ms": 2827
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 1375,
+            "last_rollback_ms": null,
+            "commit_ms": 2827
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:1",
+          "session_id": "caea1729-e587-4d42-a334-9e99a56fb3e9",
+          "turn": 2,
+          "question": "有糖尿病吗？",
+          "request_id": "392988aa-ebcc-4cdc-ba9e-fa0076c7413b",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1797,
+            "api_ready_ms": 1797,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1797,
+              "validated": 1797,
+              "saved": 1797
+            }
+          },
+          "timings": {
+            "clickT": 3380.300000000745,
+            "postT": 5194.699999999255,
+            "visibleT": 5196.300000000745,
+            "paintT": 5200.599999997765,
+            "completeT": 5196.300000000745,
+            "savedVerifiedT": 5227.699999999255
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1814.4,
+            "click_to_visible_ms": 1816,
+            "click_to_paint_ms": 1820.3,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 5.9,
+            "click_to_first_visible_ms": 1816,
+            "click_to_complete_visible_ms": 1816,
+            "click_to_saved_verified_ms": 1847.4
+          },
+          "ui_latency_title": "应答 1.8 秒",
+          "posted_event": {
+            "event_id": "f8d60a70-d3c7-4697-b334-ad058507a959",
+            "seq": 2,
+            "answer": "有糖尿病5年。",
+            "replayed": false
+          },
+          "posted_answer": "有糖尿病5年。",
+          "visible_answer": "有糖尿病5年。",
+          "saved_answer": "有糖尿病5年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "c09519b4-1e17-4771-97ce-d120afea42af",
+            "f8d60a70-d3c7-4697-b334-ad058507a959"
+          ],
+          "saved_ask_count": 2,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有糖尿病5年。",
+          "case": "CASE-001",
+          "repetition": 1,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "392988aa-ebcc-4cdc-ba9e-fa0076c7413b",
+              "conversation_id": 1202,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 69,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "0c3639e4a0e94a529301dfd78ab6fcda",
+                  "step": 4,
+                  "at_ms": 500
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "0c3639e4a0e94a529301dfd78ab6fcda",
+                  "step": 5,
+                  "at_ms": 1735
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 188,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1782,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1735,
+              "finalize_ms": 1797,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "392988aa-ebcc-4cdc-ba9e-fa0076c7413b",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158777.9996712,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "392988aa-ebcc-4cdc-ba9e-fa0076c7413b",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158778.0016868,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158778.0117128
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "0c3639e4a0e94a529301dfd78ab6fcda",
+              "step": 4,
+              "at_ms": 500
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "0c3639e4a0e94a529301dfd78ab6fcda",
+              "step": 5,
+              "at_ms": 1735
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 500,
+            "last_rollback_ms": null,
+            "commit_ms": 1735
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:1",
+          "session_id": "caea1729-e587-4d42-a334-9e99a56fb3e9",
+          "turn": 3,
+          "question": "以前做过手术吗？",
+          "request_id": "9f3d8ec3-99bb-4805-b89a-57f7c2c7e8ad",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 2579,
+            "api_ready_ms": 2579,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 2579,
+              "validated": 2579,
+              "saved": 2579
+            }
+          },
+          "timings": {
+            "clickT": 5259.199999999255,
+            "postT": 7850.300000000745,
+            "visibleT": 7851.699999999255,
+            "paintT": 7860.599999997765,
+            "completeT": 7851.699999999255,
+            "savedVerifiedT": 7878.099999997765
+          },
+          "durations_ms": {
+            "click_to_response_ms": 2591.1,
+            "click_to_visible_ms": 2592.5,
+            "click_to_paint_ms": 2601.4,
+            "response_to_visible_ms": 1.4,
+            "response_to_paint_ms": 10.3,
+            "click_to_first_visible_ms": 2592.5,
+            "click_to_complete_visible_ms": 2592.5,
+            "click_to_saved_verified_ms": 2618.9
+          },
+          "ui_latency_title": "应答 2.6 秒",
+          "posted_event": {
+            "event_id": "39392820-e38b-4c55-9f77-7a4c49a9b943",
+            "seq": 3,
+            "answer": "没做过手术。",
+            "replayed": false
+          },
+          "posted_answer": "没做过手术。",
+          "visible_answer": "没做过手术。",
+          "saved_answer": "没做过手术。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "c09519b4-1e17-4771-97ce-d120afea42af",
+            "f8d60a70-d3c7-4697-b334-ad058507a959",
+            "39392820-e38b-4c55-9f77-7a4c49a9b943"
+          ],
+          "saved_ask_count": 3,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "没做过手术。",
+          "case": "CASE-001",
+          "repetition": 1,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "9f3d8ec3-99bb-4805-b89a-57f7c2c7e8ad",
+              "conversation_id": 1203,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 70,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "2aec38d0483a40d5a0783c7fdaaae2dd",
+                  "step": 4,
+                  "at_ms": 516
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "2aec38d0483a40d5a0783c7fdaaae2dd",
+                  "step": 5,
+                  "at_ms": 2516
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 204,
+              "platform_first_final_event_ms": null,
+              "total_ms": 2563,
+              "trusted_completion": true,
+              "trusted_completion_ms": 2532,
+              "finalize_ms": 2579,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "9f3d8ec3-99bb-4805-b89a-57f7c2c7e8ad",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158780.5943308,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "9f3d8ec3-99bb-4805-b89a-57f7c2c7e8ad",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158780.5978587,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158780.6092753
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "2aec38d0483a40d5a0783c7fdaaae2dd",
+              "step": 4,
+              "at_ms": 516
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "2aec38d0483a40d5a0783c7fdaaae2dd",
+              "step": 5,
+              "at_ms": 2516
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 516,
+            "last_rollback_ms": null,
+            "commit_ms": 2516
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:1",
+          "session_id": "caea1729-e587-4d42-a334-9e99a56fb3e9",
+          "turn": 4,
+          "question": "当时在干什么？",
+          "request_id": "244ae5e0-783a-4012-9dc1-e7c36a922c20",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1952,
+            "api_ready_ms": 1952,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1952,
+              "validated": 1952,
+              "saved": 1952
+            }
+          },
+          "timings": {
+            "clickT": 7908.5,
+            "postT": 9858.39999999851,
+            "visibleT": 9859.39999999851,
+            "paintT": 9865.5,
+            "completeT": 9859.39999999851,
+            "savedVerifiedT": 9887.89999999851
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1949.9,
+            "click_to_visible_ms": 1950.9,
+            "click_to_paint_ms": 1957,
+            "response_to_visible_ms": 1,
+            "response_to_paint_ms": 7.1,
+            "click_to_first_visible_ms": 1950.9,
+            "click_to_complete_visible_ms": 1950.9,
+            "click_to_saved_verified_ms": 1979.4
+          },
+          "ui_latency_title": "应答 1.9 秒",
+          "posted_event": {
+            "event_id": "3bcac8c0-d3b7-434d-b7fa-12f86e5bd0d6",
+            "seq": 4,
+            "answer": "休息时突然发作。",
+            "replayed": false
+          },
+          "posted_answer": "休息时突然发作。",
+          "visible_answer": "休息时突然发作。",
+          "saved_answer": "休息时突然发作。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "c09519b4-1e17-4771-97ce-d120afea42af",
+            "f8d60a70-d3c7-4697-b334-ad058507a959",
+            "39392820-e38b-4c55-9f77-7a4c49a9b943",
+            "3bcac8c0-d3b7-434d-b7fa-12f86e5bd0d6"
+          ],
+          "saved_ask_count": 4,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "休息时突然发作。",
+          "case": "CASE-001",
+          "repetition": 1,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "244ae5e0-783a-4012-9dc1-e7c36a922c20",
+              "conversation_id": 1204,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 75,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "9bd7ed03d7944ad5a6c1c70a3806ec7e",
+                  "step": 4,
+                  "at_ms": 452
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "9bd7ed03d7944ad5a6c1c70a3806ec7e",
+                  "step": 5,
+                  "at_ms": 1875
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 155,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1921,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1889,
+              "finalize_ms": 1952,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "244ae5e0-783a-4012-9dc1-e7c36a922c20",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158782.744475,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "244ae5e0-783a-4012-9dc1-e7c36a922c20",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158782.746983,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158782.7560835
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "9bd7ed03d7944ad5a6c1c70a3806ec7e",
+              "step": 4,
+              "at_ms": 452
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "9bd7ed03d7944ad5a6c1c70a3806ec7e",
+              "step": 5,
+              "at_ms": 1875
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 452,
+            "last_rollback_ms": null,
+            "commit_ms": 1875
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:1",
+          "session_id": "e3a885a1-4865-4dee-89cf-abf6ba85ac4b",
+          "turn": 1,
+          "question": "有没有腹泻？",
+          "request_id": "91d54792-11f3-4bc9-8ded-76d9fb2bab26",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1953,
+            "api_ready_ms": 1953,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1953,
+              "validated": 1953,
+              "saved": 1953
+            }
+          },
+          "timings": {
+            "clickT": 157.60000000149012,
+            "postT": 2116.800000000745,
+            "visibleT": 2118.5,
+            "paintT": 2123.5,
+            "completeT": 2118.5,
+            "savedVerifiedT": 2144.800000000745
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1959.2,
+            "click_to_visible_ms": 1960.9,
+            "click_to_paint_ms": 1965.9,
+            "response_to_visible_ms": 1.7,
+            "response_to_paint_ms": 6.7,
+            "click_to_first_visible_ms": 1960.9,
+            "click_to_complete_visible_ms": 1960.9,
+            "click_to_saved_verified_ms": 1987.2
+          },
+          "ui_latency_title": "应答 2.0 秒",
+          "posted_event": {
+            "event_id": "5edbc03d-1f4a-4b08-a32f-63ebe7b367ff",
+            "seq": 1,
+            "answer": "排便基本正常，没有腹泻。",
+            "replayed": false
+          },
+          "posted_answer": "排便基本正常，没有腹泻。",
+          "visible_answer": "排便基本正常，没有腹泻。",
+          "saved_answer": "排便基本正常，没有腹泻。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "5edbc03d-1f4a-4b08-a32f-63ebe7b367ff"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "排便基本正常，没有腹泻。",
+          "case": "CASE-002",
+          "repetition": 1,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "91d54792-11f3-4bc9-8ded-76d9fb2bab26",
+              "conversation_id": 1205,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 66,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "e01b4f1c3b3d4190b3a1139bbe2d414b",
+                  "step": 4,
+                  "at_ms": 468
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "e01b4f1c3b3d4190b3a1139bbe2d414b",
+                  "step": 5,
+                  "at_ms": 1859
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 155,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1920,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1889,
+              "finalize_ms": 1953,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "91d54792-11f3-4bc9-8ded-76d9fb2bab26",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158784.8447363,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "91d54792-11f3-4bc9-8ded-76d9fb2bab26",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158784.8490913,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158784.8602068
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "e01b4f1c3b3d4190b3a1139bbe2d414b",
+              "step": 4,
+              "at_ms": 468
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "e01b4f1c3b3d4190b3a1139bbe2d414b",
+              "step": 5,
+              "at_ms": 1859
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 468,
+            "last_rollback_ms": null,
+            "commit_ms": 1859
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:1",
+          "session_id": "fd3c8136-8a71-4778-86b1-d23ad55ac8dd",
+          "turn": 1,
+          "question": "有房颤吗？",
+          "request_id": "95d77434-700d-41f0-9d98-1a11235d913d",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1984,
+            "api_ready_ms": 2000,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1984,
+              "validated": 1984,
+              "saved": 2000
+            }
+          },
+          "timings": {
+            "clickT": 166,
+            "postT": 2165.7000000029802,
+            "visibleT": 2167.5,
+            "paintT": 2171.300000000745,
+            "completeT": 2167.5,
+            "savedVerifiedT": 2191.400000002235
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1999.7,
+            "click_to_visible_ms": 2001.5,
+            "click_to_paint_ms": 2005.3,
+            "response_to_visible_ms": 1.8,
+            "response_to_paint_ms": 5.6,
+            "click_to_first_visible_ms": 2001.5,
+            "click_to_complete_visible_ms": 2001.5,
+            "click_to_saved_verified_ms": 2025.4
+          },
+          "ui_latency_title": "应答 2.0 秒",
+          "posted_event": {
+            "event_id": "986464b0-03b3-44bc-8fa7-8c0dc6b4c3c8",
+            "seq": 1,
+            "answer": "有房颤好几年。",
+            "replayed": false
+          },
+          "posted_answer": "有房颤好几年。",
+          "visible_answer": "有房颤好几年。",
+          "saved_answer": "有房颤好几年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "986464b0-03b3-44bc-8fa7-8c0dc6b4c3c8"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有房颤好几年。",
+          "case": "CASE-003",
+          "repetition": 1,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "95d77434-700d-41f0-9d98-1a11235d913d",
+              "conversation_id": 1206,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 67,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "a561fb84f0934be2b741acf40e84c33b",
+                  "step": 4,
+                  "at_ms": 484
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "a561fb84f0934be2b741acf40e84c33b",
+                  "step": 5,
+                  "at_ms": 1922
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 172,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1969,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1937,
+              "finalize_ms": 1984,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "95d77434-700d-41f0-9d98-1a11235d913d",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158787.2482488,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "95d77434-700d-41f0-9d98-1a11235d913d",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158787.251481,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158787.260441
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "a561fb84f0934be2b741acf40e84c33b",
+              "step": 4,
+              "at_ms": 484
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "a561fb84f0934be2b741acf40e84c33b",
+              "step": 5,
+              "at_ms": 1922
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 484,
+            "last_rollback_ms": null,
+            "commit_ms": 1922
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:1",
+          "session_id": "7b96c8fc-4b21-435e-a35b-ac62e477e202",
+          "turn": 1,
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "c10b29a8-c273-48db-bb18-433952a86d41",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1936,
+            "api_ready_ms": 1936,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1936,
+              "validated": 1936,
+              "saved": 1936
+            }
+          },
+          "timings": {
+            "clickT": 180.89999999850988,
+            "postT": 2124.800000000745,
+            "visibleT": 2126.300000000745,
+            "paintT": 2131.300000000745,
+            "completeT": 2126.300000000745,
+            "savedVerifiedT": 2155
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1943.9,
+            "click_to_visible_ms": 1945.4,
+            "click_to_paint_ms": 1950.4,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 6.5,
+            "click_to_first_visible_ms": 1945.4,
+            "click_to_complete_visible_ms": 1945.4,
+            "click_to_saved_verified_ms": 1974.1
+          },
+          "ui_latency_title": "应答 1.9 秒",
+          "posted_event": {
+            "event_id": "69b43191-78bd-4d12-a5ae-fa8f31f48e87",
+            "seq": 1,
+            "answer": "最高体温39℃，有寒战。",
+            "replayed": false
+          },
+          "posted_answer": "最高体温39℃，有寒战。",
+          "visible_answer": "最高体温39℃，有寒战。",
+          "saved_answer": "最高体温39℃，有寒战。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "69b43191-78bd-4d12-a5ae-fa8f31f48e87"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "最高体温39℃，有寒战。",
+          "case": "CASE-004",
+          "repetition": 1,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "c10b29a8-c273-48db-bb18-433952a86d41",
+              "conversation_id": 1207,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 69,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "1dccea9b4d274c87b97322ba318511f3",
+                  "step": 4,
+                  "at_ms": 484
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "1dccea9b4d274c87b97322ba318511f3",
+                  "step": 5,
+                  "at_ms": 1875
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 170,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1905,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1875,
+              "finalize_ms": 1936,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "c10b29a8-c273-48db-bb18-433952a86d41",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158789.4970858,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "c10b29a8-c273-48db-bb18-433952a86d41",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158789.50131,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158789.5108292
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "1dccea9b4d274c87b97322ba318511f3",
+              "step": 4,
+              "at_ms": 484
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "1dccea9b4d274c87b97322ba318511f3",
+              "step": 5,
+              "at_ms": 1875
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 484,
+            "last_rollback_ms": null,
+            "commit_ms": 1875
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:1",
+          "session_id": "35273ef2-0e1d-42b6-ab83-a9fcd2ce45d9",
+          "turn": 1,
+          "question": "既往有糖尿病吗？",
+          "request_id": "0e2cab8f-9593-4a73-95e6-27b87f24fcad",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1920,
+            "api_ready_ms": 1937,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1920,
+              "validated": 1920,
+              "saved": 1937
+            }
+          },
+          "timings": {
+            "clickT": 151.30000000074506,
+            "postT": 2087,
+            "visibleT": 2089,
+            "paintT": 2097.400000002235,
+            "completeT": 2089,
+            "savedVerifiedT": 2115.7000000029802
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1935.7,
+            "click_to_visible_ms": 1937.7,
+            "click_to_paint_ms": 1946.1,
+            "response_to_visible_ms": 2,
+            "response_to_paint_ms": 10.4,
+            "click_to_first_visible_ms": 1937.7,
+            "click_to_complete_visible_ms": 1937.7,
+            "click_to_saved_verified_ms": 1964.4
+          },
+          "ui_latency_title": "应答 1.9 秒",
+          "posted_event": {
+            "event_id": "a4e57254-4f6c-47a3-ae6d-a9f30c311e73",
+            "seq": 1,
+            "answer": "确诊糖尿病3年。",
+            "replayed": false
+          },
+          "posted_answer": "确诊糖尿病3年。",
+          "visible_answer": "确诊糖尿病3年。",
+          "saved_answer": "确诊糖尿病3年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "a4e57254-4f6c-47a3-ae6d-a9f30c311e73"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "确诊糖尿病3年。",
+          "case": "CASE-005",
+          "repetition": 1,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "0e2cab8f-9593-4a73-95e6-27b87f24fcad",
+              "conversation_id": 1208,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 67,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "fd96b1679c174abf88b2de763e917fa7",
+                  "step": 4,
+                  "at_ms": 485
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "fd96b1679c174abf88b2de763e917fa7",
+                  "step": 5,
+                  "at_ms": 1860
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 172,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1890,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1860,
+              "finalize_ms": 1920,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "0e2cab8f-9593-4a73-95e6-27b87f24fcad",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158791.7920697,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "0e2cab8f-9593-4a73-95e6-27b87f24fcad",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158791.7959363,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158791.8057914
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "fd96b1679c174abf88b2de763e917fa7",
+              "step": 4,
+              "at_ms": 485
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "fd96b1679c174abf88b2de763e917fa7",
+              "step": 5,
+              "at_ms": 1860
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 485,
+            "last_rollback_ms": null,
+            "commit_ms": 1860
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:2",
+          "session_id": "ea5297fa-002a-470c-82de-692b8265cd3d",
+          "turn": 1,
+          "question": "有高血压吗？",
+          "request_id": "02749b0e-d97d-4e47-9eae-2a94eecb94e0",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1905,
+            "api_ready_ms": 1920,
+            "stages": {
+              "request_entry": 0,
+              "classified": 14,
+              "adapter_returned": 1905,
+              "validated": 1905,
+              "saved": 1920
+            }
+          },
+          "timings": {
+            "clickT": 161.79999999701977,
+            "postT": 2074.7999999970198,
+            "visibleT": 2076.39999999851,
+            "paintT": 2083.199999999255,
+            "completeT": 2076.39999999851,
+            "savedVerifiedT": 2102.5
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1913,
+            "click_to_visible_ms": 1914.6,
+            "click_to_paint_ms": 1921.4,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 8.4,
+            "click_to_first_visible_ms": 1914.6,
+            "click_to_complete_visible_ms": 1914.6,
+            "click_to_saved_verified_ms": 1940.7
+          },
+          "ui_latency_title": "应答 1.9 秒",
+          "posted_event": {
+            "event_id": "caf3c9e8-4509-4e98-ad8c-813c8e0259a3",
+            "seq": 1,
+            "answer": "有高血压10年。",
+            "replayed": false
+          },
+          "posted_answer": "有高血压10年。",
+          "visible_answer": "有高血压10年。",
+          "saved_answer": "有高血压10年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "caf3c9e8-4509-4e98-ad8c-813c8e0259a3"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有高血压10年。",
+          "case": "CASE-001",
+          "repetition": 2,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "02749b0e-d97d-4e47-9eae-2a94eecb94e0",
+              "conversation_id": 1209,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 72,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "e71aaffc56444b2e94cf46fa2c2916c2",
+                  "step": 4,
+                  "at_ms": 485
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "e71aaffc56444b2e94cf46fa2c2916c2",
+                  "step": 5,
+                  "at_ms": 1735
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 155,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1875,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1844,
+              "finalize_ms": 1890,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "02749b0e-d97d-4e47-9eae-2a94eecb94e0",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158794.0004828,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "02749b0e-d97d-4e47-9eae-2a94eecb94e0",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158794.0039675,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158794.0127273
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "e71aaffc56444b2e94cf46fa2c2916c2",
+              "step": 4,
+              "at_ms": 485
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "e71aaffc56444b2e94cf46fa2c2916c2",
+              "step": 5,
+              "at_ms": 1735
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 485,
+            "last_rollback_ms": null,
+            "commit_ms": 1735
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:2",
+          "session_id": "ea5297fa-002a-470c-82de-692b8265cd3d",
+          "turn": 2,
+          "question": "有糖尿病吗？",
+          "request_id": "77a740f3-9b32-4c81-9039-4c4ccfd522d9",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1905,
+            "api_ready_ms": 1921,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1905,
+              "validated": 1905,
+              "saved": 1921
+            }
+          },
+          "timings": {
+            "clickT": 2140.7999999970198,
+            "postT": 4059.7999999970198,
+            "visibleT": 4061.099999997765,
+            "paintT": 4068.099999997765,
+            "completeT": 4061.099999997765,
+            "savedVerifiedT": 4083.7999999970198
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1919,
+            "click_to_visible_ms": 1920.3,
+            "click_to_paint_ms": 1927.3,
+            "response_to_visible_ms": 1.3,
+            "response_to_paint_ms": 8.3,
+            "click_to_first_visible_ms": 1920.3,
+            "click_to_complete_visible_ms": 1920.3,
+            "click_to_saved_verified_ms": 1943
+          },
+          "ui_latency_title": "应答 1.9 秒",
+          "posted_event": {
+            "event_id": "a19a6126-b117-4096-bc70-281c32ca279a",
+            "seq": 2,
+            "answer": "有糖尿病5年。",
+            "replayed": false
+          },
+          "posted_answer": "有糖尿病5年。",
+          "visible_answer": "有糖尿病5年。",
+          "saved_answer": "有糖尿病5年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "caf3c9e8-4509-4e98-ad8c-813c8e0259a3",
+            "a19a6126-b117-4096-bc70-281c32ca279a"
+          ],
+          "saved_ask_count": 2,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有糖尿病5年。",
+          "case": "CASE-001",
+          "repetition": 2,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "77a740f3-9b32-4c81-9039-4c4ccfd522d9",
+              "conversation_id": 1210,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 71,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "ef83a55a2480468e9d96c3b50f2fa238",
+                  "step": 4,
+                  "at_ms": 453
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "ef83a55a2480468e9d96c3b50f2fa238",
+                  "step": 5,
+                  "at_ms": 1828
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 155,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1889,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1843,
+              "finalize_ms": 1905,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "77a740f3-9b32-4c81-9039-4c4ccfd522d9",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158795.9829016,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "77a740f3-9b32-4c81-9039-4c4ccfd522d9",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158795.9864755,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158795.9948642
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "ef83a55a2480468e9d96c3b50f2fa238",
+              "step": 4,
+              "at_ms": 453
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "ef83a55a2480468e9d96c3b50f2fa238",
+              "step": 5,
+              "at_ms": 1828
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 453,
+            "last_rollback_ms": null,
+            "commit_ms": 1828
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:2",
+          "session_id": "ea5297fa-002a-470c-82de-692b8265cd3d",
+          "turn": 3,
+          "question": "以前做过手术吗？",
+          "request_id": "e27f66d4-6965-4b25-b158-043c3a1b8073",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1796,
+            "api_ready_ms": 1796,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1796,
+              "validated": 1796,
+              "saved": 1796
+            }
+          },
+          "timings": {
+            "clickT": 4110.89999999851,
+            "postT": 5913.099999997765,
+            "visibleT": 5914.29999999702,
+            "paintT": 5923.099999997765,
+            "completeT": 5914.29999999702,
+            "savedVerifiedT": 5937.79999999702
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1802.2,
+            "click_to_visible_ms": 1803.4,
+            "click_to_paint_ms": 1812.2,
+            "response_to_visible_ms": 1.2,
+            "response_to_paint_ms": 10,
+            "click_to_first_visible_ms": 1803.4,
+            "click_to_complete_visible_ms": 1803.4,
+            "click_to_saved_verified_ms": 1826.9
+          },
+          "ui_latency_title": "应答 1.8 秒",
+          "posted_event": {
+            "event_id": "95a4d584-59ef-46b9-9bd8-9042ff0ad5d6",
+            "seq": 3,
+            "answer": "没做过手术。",
+            "replayed": false
+          },
+          "posted_answer": "没做过手术。",
+          "visible_answer": "没做过手术。",
+          "saved_answer": "没做过手术。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "caf3c9e8-4509-4e98-ad8c-813c8e0259a3",
+            "a19a6126-b117-4096-bc70-281c32ca279a",
+            "95a4d584-59ef-46b9-9bd8-9042ff0ad5d6"
+          ],
+          "saved_ask_count": 3,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "没做过手术。",
+          "case": "CASE-001",
+          "repetition": 2,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "e27f66d4-6965-4b25-b158-043c3a1b8073",
+              "conversation_id": 1211,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 68,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "b92ba698aba2454f88043445f3887922",
+                  "step": 4,
+                  "at_ms": 485
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "b92ba698aba2454f88043445f3887922",
+                  "step": 5,
+                  "at_ms": 1702
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 156,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1765,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1719,
+              "finalize_ms": 1796,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "e27f66d4-6965-4b25-b158-043c3a1b8073",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158797.951836,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "e27f66d4-6965-4b25-b158-043c3a1b8073",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158797.9553459,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158797.9623501
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "b92ba698aba2454f88043445f3887922",
+              "step": 4,
+              "at_ms": 485
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "b92ba698aba2454f88043445f3887922",
+              "step": 5,
+              "at_ms": 1702
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 485,
+            "last_rollback_ms": null,
+            "commit_ms": 1702
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:2",
+          "session_id": "ea5297fa-002a-470c-82de-692b8265cd3d",
+          "turn": 4,
+          "question": "当时在干什么？",
+          "request_id": "13421e90-b89e-42d0-9e22-5742cd305695",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1733,
+            "api_ready_ms": 1733,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1733,
+              "validated": 1733,
+              "saved": 1733
+            }
+          },
+          "timings": {
+            "clickT": 5970.89999999851,
+            "postT": 7711.5,
+            "visibleT": 7712.599999997765,
+            "paintT": 7718.199999999255,
+            "completeT": 7712.599999997765,
+            "savedVerifiedT": 7737.29999999702
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1740.6,
+            "click_to_visible_ms": 1741.7,
+            "click_to_paint_ms": 1747.3,
+            "response_to_visible_ms": 1.1,
+            "response_to_paint_ms": 6.7,
+            "click_to_first_visible_ms": 1741.7,
+            "click_to_complete_visible_ms": 1741.7,
+            "click_to_saved_verified_ms": 1766.4
+          },
+          "ui_latency_title": "应答 1.7 秒",
+          "posted_event": {
+            "event_id": "4083bf3b-9cce-48e4-880d-22616965e3fc",
+            "seq": 4,
+            "answer": "休息时突然发作。",
+            "replayed": false
+          },
+          "posted_answer": "休息时突然发作。",
+          "visible_answer": "休息时突然发作。",
+          "saved_answer": "休息时突然发作。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "caf3c9e8-4509-4e98-ad8c-813c8e0259a3",
+            "a19a6126-b117-4096-bc70-281c32ca279a",
+            "95a4d584-59ef-46b9-9bd8-9042ff0ad5d6",
+            "4083bf3b-9cce-48e4-880d-22616965e3fc"
+          ],
+          "saved_ask_count": 4,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "休息时突然发作。",
+          "case": "CASE-001",
+          "repetition": 2,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "13421e90-b89e-42d0-9e22-5742cd305695",
+              "conversation_id": 1212,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 71,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "30903d0fc7bd4594813237ed1a7f8c64",
+                  "step": 4,
+                  "at_ms": 467
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "30903d0fc7bd4594813237ed1a7f8c64",
+                  "step": 5,
+                  "at_ms": 1655
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 139,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1702,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1671,
+              "finalize_ms": 1733,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "13421e90-b89e-42d0-9e22-5742cd305695",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158799.7660675,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "13421e90-b89e-42d0-9e22-5742cd305695",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158799.7691443,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158799.7768104
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "30903d0fc7bd4594813237ed1a7f8c64",
+              "step": 4,
+              "at_ms": 467
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "30903d0fc7bd4594813237ed1a7f8c64",
+              "step": 5,
+              "at_ms": 1655
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 467,
+            "last_rollback_ms": null,
+            "commit_ms": 1655
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:2",
+          "session_id": "4c54596e-b852-4eb6-9e71-0593bc93b2c8",
+          "turn": 1,
+          "question": "有没有腹泻？",
+          "request_id": "91ba75dd-75af-4326-b9ea-42ec60d0f967",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1889,
+            "api_ready_ms": 1889,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1889,
+              "validated": 1889,
+              "saved": 1889
+            }
+          },
+          "timings": {
+            "clickT": 160.19999999925494,
+            "postT": 2067.099999997765,
+            "visibleT": 2068.599999997765,
+            "paintT": 2076.2999999970198,
+            "completeT": 2068.599999997765,
+            "savedVerifiedT": 2095.099999997765
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1906.9,
+            "click_to_visible_ms": 1908.4,
+            "click_to_paint_ms": 1916.1,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 9.2,
+            "click_to_first_visible_ms": 1908.4,
+            "click_to_complete_visible_ms": 1908.4,
+            "click_to_saved_verified_ms": 1934.9
+          },
+          "ui_latency_title": "应答 1.9 秒",
+          "posted_event": {
+            "event_id": "0f4c43af-8905-4c38-a48f-6f4385339d28",
+            "seq": 1,
+            "answer": "排便基本正常，没有腹泻。",
+            "replayed": false
+          },
+          "posted_answer": "排便基本正常，没有腹泻。",
+          "visible_answer": "排便基本正常，没有腹泻。",
+          "saved_answer": "排便基本正常，没有腹泻。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "0f4c43af-8905-4c38-a48f-6f4385339d28"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "排便基本正常，没有腹泻。",
+          "case": "CASE-002",
+          "repetition": 2,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "91ba75dd-75af-4326-b9ea-42ec60d0f967",
+              "conversation_id": 1213,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 70,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "0f35bf1a4919425b9dac814873e279af",
+                  "step": 4,
+                  "at_ms": 500
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "0f35bf1a4919425b9dac814873e279af",
+                  "step": 5,
+                  "at_ms": 1828
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 170,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1875,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1843,
+              "finalize_ms": 1889,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "91ba75dd-75af-4326-b9ea-42ec60d0f967",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158801.8873143,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "91ba75dd-75af-4326-b9ea-42ec60d0f967",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158801.891914,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158801.901103
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "0f35bf1a4919425b9dac814873e279af",
+              "step": 4,
+              "at_ms": 500
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "0f35bf1a4919425b9dac814873e279af",
+              "step": 5,
+              "at_ms": 1828
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 500,
+            "last_rollback_ms": null,
+            "commit_ms": 1828
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:2",
+          "session_id": "8c1fb223-a2e6-4d40-84c4-38eb981c807c",
+          "turn": 1,
+          "question": "有房颤吗？",
+          "request_id": "eb542d0e-3050-4921-9ad5-26006358bda3",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 2312,
+            "api_ready_ms": 2327,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 2312,
+              "validated": 2312,
+              "saved": 2327
+            }
+          },
+          "timings": {
+            "clickT": 151.70000000298023,
+            "postT": 2477.800000000745,
+            "visibleT": 2479.300000000745,
+            "paintT": 2487.900000002235,
+            "completeT": 2479.300000000745,
+            "savedVerifiedT": 2503.10000000149
+          },
+          "durations_ms": {
+            "click_to_response_ms": 2326.1,
+            "click_to_visible_ms": 2327.6,
+            "click_to_paint_ms": 2336.2,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 10.1,
+            "click_to_first_visible_ms": 2327.6,
+            "click_to_complete_visible_ms": 2327.6,
+            "click_to_saved_verified_ms": 2351.4
+          },
+          "ui_latency_title": "应答 2.3 秒",
+          "posted_event": {
+            "event_id": "a7988930-dbf3-4ea2-beb1-eecd36f98065",
+            "seq": 1,
+            "answer": "有房颤好几年。",
+            "replayed": false
+          },
+          "posted_answer": "有房颤好几年。",
+          "visible_answer": "有房颤好几年。",
+          "saved_answer": "有房颤好几年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "a7988930-dbf3-4ea2-beb1-eecd36f98065"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有房颤好几年。",
+          "case": "CASE-003",
+          "repetition": 2,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "eb542d0e-3050-4921-9ad5-26006358bda3",
+              "conversation_id": 1214,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 71,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "2ad4d0cfe4c445d89635f8751f57df10",
+                  "step": 4,
+                  "at_ms": 500
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "2ad4d0cfe4c445d89635f8751f57df10",
+                  "step": 5,
+                  "at_ms": 2250
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 171,
+              "platform_first_final_event_ms": null,
+              "total_ms": 2296,
+              "trusted_completion": true,
+              "trusted_completion_ms": 2265,
+              "finalize_ms": 2312,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "eb542d0e-3050-4921-9ad5-26006358bda3",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158804.5170996,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "eb542d0e-3050-4921-9ad5-26006358bda3",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158804.5206156,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158804.530337
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "2ad4d0cfe4c445d89635f8751f57df10",
+              "step": 4,
+              "at_ms": 500
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "2ad4d0cfe4c445d89635f8751f57df10",
+              "step": 5,
+              "at_ms": 2250
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 500,
+            "last_rollback_ms": null,
+            "commit_ms": 2250
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:2",
+          "session_id": "463fdd56-882a-44d8-99ce-b7e7226ddc80",
+          "turn": 1,
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "4a9fff67-3567-413f-8d54-d84a78e42e64",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 2000,
+            "api_ready_ms": 2000,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 2000,
+              "validated": 2000,
+              "saved": 2000
+            }
+          },
+          "timings": {
+            "clickT": 173.40000000223517,
+            "postT": 2174.5,
+            "visibleT": 2176.199999999255,
+            "paintT": 2184.400000002235,
+            "completeT": 2176.199999999255,
+            "savedVerifiedT": 2202
+          },
+          "durations_ms": {
+            "click_to_response_ms": 2001.1,
+            "click_to_visible_ms": 2002.8,
+            "click_to_paint_ms": 2011,
+            "response_to_visible_ms": 1.7,
+            "response_to_paint_ms": 9.9,
+            "click_to_first_visible_ms": 2002.8,
+            "click_to_complete_visible_ms": 2002.8,
+            "click_to_saved_verified_ms": 2028.6
+          },
+          "ui_latency_title": "应答 2.0 秒",
+          "posted_event": {
+            "event_id": "8e088166-dff5-43d8-bdde-acd8bbfad34d",
+            "seq": 1,
+            "answer": "最高体温39℃，有寒战。",
+            "replayed": false
+          },
+          "posted_answer": "最高体温39℃，有寒战。",
+          "visible_answer": "最高体温39℃，有寒战。",
+          "saved_answer": "最高体温39℃，有寒战。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "8e088166-dff5-43d8-bdde-acd8bbfad34d"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "最高体温39℃，有寒战。",
+          "case": "CASE-004",
+          "repetition": 2,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "4a9fff67-3567-413f-8d54-d84a78e42e64",
+              "conversation_id": 1215,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 66,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "0d2a7072032949c1b9212b88ed195bf4",
+                  "step": 4,
+                  "at_ms": 469
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "0d2a7072032949c1b9212b88ed195bf4",
+                  "step": 5,
+                  "at_ms": 1922
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 155,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1969,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1938,
+              "finalize_ms": 2000,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "4a9fff67-3567-413f-8d54-d84a78e42e64",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158806.8855512,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "4a9fff67-3567-413f-8d54-d84a78e42e64",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158806.88905,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158806.897768
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "0d2a7072032949c1b9212b88ed195bf4",
+              "step": 4,
+              "at_ms": 469
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "0d2a7072032949c1b9212b88ed195bf4",
+              "step": 5,
+              "at_ms": 1922
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 469,
+            "last_rollback_ms": null,
+            "commit_ms": 1922
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:2",
+          "session_id": "7b9a123e-524a-4f7c-83a1-abcea09966fb",
+          "turn": 1,
+          "question": "既往有糖尿病吗？",
+          "request_id": "9aad2b1d-e0f1-4612-a6fd-c6d9f6d6fb0c",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1796,
+            "api_ready_ms": 1796,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1780,
+              "validated": 1796,
+              "saved": 1796
+            }
+          },
+          "timings": {
+            "clickT": 162.5,
+            "postT": 1965.6000000014901,
+            "visibleT": 1967.1000000014901,
+            "paintT": 1973.800000000745,
+            "completeT": 1967.1000000014901,
+            "savedVerifiedT": 1992.300000000745
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1803.1,
+            "click_to_visible_ms": 1804.6,
+            "click_to_paint_ms": 1811.3,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 8.2,
+            "click_to_first_visible_ms": 1804.6,
+            "click_to_complete_visible_ms": 1804.6,
+            "click_to_saved_verified_ms": 1829.8
+          },
+          "ui_latency_title": "应答 1.8 秒",
+          "posted_event": {
+            "event_id": "1439a3f8-69f0-42b4-a00d-9a05912a0ac3",
+            "seq": 1,
+            "answer": "确诊糖尿病3年。",
+            "replayed": false
+          },
+          "posted_answer": "确诊糖尿病3年。",
+          "visible_answer": "确诊糖尿病3年。",
+          "saved_answer": "确诊糖尿病3年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "1439a3f8-69f0-42b4-a00d-9a05912a0ac3"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "确诊糖尿病3年。",
+          "case": "CASE-005",
+          "repetition": 2,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "9aad2b1d-e0f1-4612-a6fd-c6d9f6d6fb0c",
+              "conversation_id": 1216,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 70,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "5640795fb6e04c4d9c9f00037bf03dc2",
+                  "step": 4,
+                  "at_ms": 484
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "5640795fb6e04c4d9c9f00037bf03dc2",
+                  "step": 5,
+                  "at_ms": 1734
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 155,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1764,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1734,
+              "finalize_ms": 1780,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "9aad2b1d-e0f1-4612-a6fd-c6d9f6d6fb0c",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158808.994408,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "9aad2b1d-e0f1-4612-a6fd-c6d9f6d6fb0c",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158808.9976232,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158809.0056484
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "5640795fb6e04c4d9c9f00037bf03dc2",
+              "step": 4,
+              "at_ms": 484
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "5640795fb6e04c4d9c9f00037bf03dc2",
+              "step": 5,
+              "at_ms": 1734
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 484,
+            "last_rollback_ms": null,
+            "commit_ms": 1734
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:3",
+          "session_id": "6b75d26d-e330-4a40-91d8-d0ef22243d6e",
+          "turn": 1,
+          "question": "有高血压吗？",
+          "request_id": "828c2a5b-2155-474f-aa59-1854895734b8",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 2046,
+            "api_ready_ms": 2046,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 2046,
+              "validated": 2046,
+              "saved": 2046
+            }
+          },
+          "timings": {
+            "clickT": 162.5,
+            "postT": 2209.900000002235,
+            "visibleT": 2211.5,
+            "paintT": 2218.5,
+            "completeT": 2211.5,
+            "savedVerifiedT": 2237.300000000745
+          },
+          "durations_ms": {
+            "click_to_response_ms": 2047.4,
+            "click_to_visible_ms": 2049,
+            "click_to_paint_ms": 2056,
+            "response_to_visible_ms": 1.6,
+            "response_to_paint_ms": 8.6,
+            "click_to_first_visible_ms": 2049,
+            "click_to_complete_visible_ms": 2049,
+            "click_to_saved_verified_ms": 2074.8
+          },
+          "ui_latency_title": "应答 2.0 秒",
+          "posted_event": {
+            "event_id": "ef15ff4f-274b-43d4-b88c-3bef06c8c264",
+            "seq": 1,
+            "answer": "有高血压10年。",
+            "replayed": false
+          },
+          "posted_answer": "有高血压10年。",
+          "visible_answer": "有高血压10年。",
+          "saved_answer": "有高血压10年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "ef15ff4f-274b-43d4-b88c-3bef06c8c264"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有高血压10年。",
+          "case": "CASE-001",
+          "repetition": 3,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "828c2a5b-2155-474f-aa59-1854895734b8",
+              "conversation_id": 1217,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 72,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "0cb21938db824db5afce057f75f38d6e",
+                  "step": 4,
+                  "at_ms": 469
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "0cb21938db824db5afce057f75f38d6e",
+                  "step": 5,
+                  "at_ms": 1860
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 156,
+              "platform_first_final_event_ms": null,
+              "total_ms": 2015,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1969,
+              "finalize_ms": 2046,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "828c2a5b-2155-474f-aa59-1854895734b8",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158811.2713256,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "828c2a5b-2155-474f-aa59-1854895734b8",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158811.2748234,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158811.2865376
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "0cb21938db824db5afce057f75f38d6e",
+              "step": 4,
+              "at_ms": 469
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "0cb21938db824db5afce057f75f38d6e",
+              "step": 5,
+              "at_ms": 1860
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 469,
+            "last_rollback_ms": null,
+            "commit_ms": 1860
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:3",
+          "session_id": "6b75d26d-e330-4a40-91d8-d0ef22243d6e",
+          "turn": 2,
+          "question": "有糖尿病吗？",
+          "request_id": "106a549d-2d39-4821-9e25-122b1ca69299",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1983,
+            "api_ready_ms": 1983,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1983,
+              "validated": 1983,
+              "saved": 1983
+            }
+          },
+          "timings": {
+            "clickT": 2262.199999999255,
+            "postT": 4254,
+            "visibleT": 4255,
+            "paintT": 4263.5,
+            "completeT": 4255,
+            "savedVerifiedT": 4280.400000002235
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1991.8,
+            "click_to_visible_ms": 1992.8,
+            "click_to_paint_ms": 2001.3,
+            "response_to_visible_ms": 1,
+            "response_to_paint_ms": 9.5,
+            "click_to_first_visible_ms": 1992.8,
+            "click_to_complete_visible_ms": 1992.8,
+            "click_to_saved_verified_ms": 2018.2
+          },
+          "ui_latency_title": "应答 2.0 秒",
+          "posted_event": {
+            "event_id": "6d33c468-786f-42ca-a1c7-9f8c5f46105e",
+            "seq": 2,
+            "answer": "有糖尿病5年。",
+            "replayed": false
+          },
+          "posted_answer": "有糖尿病5年。",
+          "visible_answer": "有糖尿病5年。",
+          "saved_answer": "有糖尿病5年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "ef15ff4f-274b-43d4-b88c-3bef06c8c264",
+            "6d33c468-786f-42ca-a1c7-9f8c5f46105e"
+          ],
+          "saved_ask_count": 2,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有糖尿病5年。",
+          "case": "CASE-001",
+          "repetition": 3,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "106a549d-2d39-4821-9e25-122b1ca69299",
+              "conversation_id": 1218,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 71,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "3d028c0a04494bb3bc60fecdd1933455",
+                  "step": 4,
+                  "at_ms": 515
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "3d028c0a04494bb3bc60fecdd1933455",
+                  "step": 5,
+                  "at_ms": 1921
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 218,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1968,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1937,
+              "finalize_ms": 1983,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "106a549d-2d39-4821-9e25-122b1ca69299",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158813.3844,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "106a549d-2d39-4821-9e25-122b1ca69299",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158813.3889534,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158813.3980715
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "3d028c0a04494bb3bc60fecdd1933455",
+              "step": 4,
+              "at_ms": 515
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "3d028c0a04494bb3bc60fecdd1933455",
+              "step": 5,
+              "at_ms": 1921
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 515,
+            "last_rollback_ms": null,
+            "commit_ms": 1921
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:3",
+          "session_id": "6b75d26d-e330-4a40-91d8-d0ef22243d6e",
+          "turn": 3,
+          "question": "以前做过手术吗？",
+          "request_id": "2dec94dc-4507-41ca-b9f4-64c11e4428b2",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 2671,
+            "api_ready_ms": 2671,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 2671,
+              "validated": 2671,
+              "saved": 2671
+            }
+          },
+          "timings": {
+            "clickT": 4311.400000002235,
+            "postT": 6996.900000002235,
+            "visibleT": 6997.900000002235,
+            "paintT": 7003.300000000745,
+            "completeT": 6997.900000002235,
+            "savedVerifiedT": 7025.400000002235
+          },
+          "durations_ms": {
+            "click_to_response_ms": 2685.5,
+            "click_to_visible_ms": 2686.5,
+            "click_to_paint_ms": 2691.9,
+            "response_to_visible_ms": 1,
+            "response_to_paint_ms": 6.4,
+            "click_to_first_visible_ms": 2686.5,
+            "click_to_complete_visible_ms": 2686.5,
+            "click_to_saved_verified_ms": 2714
+          },
+          "ui_latency_title": "应答 2.7 秒",
+          "posted_event": {
+            "event_id": "acf20ee4-828d-4c87-b043-717363ad4d0d",
+            "seq": 3,
+            "answer": "没做过手术。",
+            "replayed": false
+          },
+          "posted_answer": "没做过手术。",
+          "visible_answer": "没做过手术。",
+          "saved_answer": "没做过手术。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "ef15ff4f-274b-43d4-b88c-3bef06c8c264",
+            "6d33c468-786f-42ca-a1c7-9f8c5f46105e",
+            "acf20ee4-828d-4c87-b043-717363ad4d0d"
+          ],
+          "saved_ask_count": 3,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "没做过手术。",
+          "case": "CASE-001",
+          "repetition": 3,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "2dec94dc-4507-41ca-b9f4-64c11e4428b2",
+              "conversation_id": 1219,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 70,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "e31383a09f6d4ca7a85f33432fa19354",
+                  "step": 4,
+                  "at_ms": 484
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "e31383a09f6d4ca7a85f33432fa19354",
+                  "step": 5,
+                  "at_ms": 2594
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 171,
+              "platform_first_final_event_ms": null,
+              "total_ms": 2640,
+              "trusted_completion": true,
+              "trusted_completion_ms": 2609,
+              "finalize_ms": 2671,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "2dec94dc-4507-41ca-b9f4-64c11e4428b2",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158816.121794,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "2dec94dc-4507-41ca-b9f4-64c11e4428b2",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158816.1257899,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158816.1357088
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "e31383a09f6d4ca7a85f33432fa19354",
+              "step": 4,
+              "at_ms": 484
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "e31383a09f6d4ca7a85f33432fa19354",
+              "step": 5,
+              "at_ms": 2594
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 484,
+            "last_rollback_ms": null,
+            "commit_ms": 2594
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:3",
+          "session_id": "6b75d26d-e330-4a40-91d8-d0ef22243d6e",
+          "turn": 4,
+          "question": "当时在干什么？",
+          "request_id": "572b303e-ac98-4dca-957b-6274eb113e6c",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1859,
+            "api_ready_ms": 1859,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1859,
+              "validated": 1859,
+              "saved": 1859
+            }
+          },
+          "timings": {
+            "clickT": 7061.10000000149,
+            "postT": 8926.800000000745,
+            "visibleT": 8927.800000000745,
+            "paintT": 8933.300000000745,
+            "completeT": 8927.800000000745,
+            "savedVerifiedT": 8950.10000000149
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1865.7,
+            "click_to_visible_ms": 1866.7,
+            "click_to_paint_ms": 1872.2,
+            "response_to_visible_ms": 1,
+            "response_to_paint_ms": 6.5,
+            "click_to_first_visible_ms": 1866.7,
+            "click_to_complete_visible_ms": 1866.7,
+            "click_to_saved_verified_ms": 1889
+          },
+          "ui_latency_title": "应答 1.9 秒",
+          "posted_event": {
+            "event_id": "2d827ee3-3247-4111-8a38-ff26d4317981",
+            "seq": 4,
+            "answer": "休息时突然发作。",
+            "replayed": false
+          },
+          "posted_answer": "休息时突然发作。",
+          "visible_answer": "休息时突然发作。",
+          "saved_answer": "休息时突然发作。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "ef15ff4f-274b-43d4-b88c-3bef06c8c264",
+            "6d33c468-786f-42ca-a1c7-9f8c5f46105e",
+            "acf20ee4-828d-4c87-b043-717363ad4d0d",
+            "2d827ee3-3247-4111-8a38-ff26d4317981"
+          ],
+          "saved_ask_count": 4,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "休息时突然发作。",
+          "case": "CASE-001",
+          "repetition": 3,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "572b303e-ac98-4dca-957b-6274eb113e6c",
+              "conversation_id": 1220,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 71,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "e8a31244086e4b5887a5a7b84530f2a3",
+                  "step": 4,
+                  "at_ms": 453
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "e8a31244086e4b5887a5a7b84530f2a3",
+                  "step": 5,
+                  "at_ms": 1796
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 155,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1844,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1811,
+              "finalize_ms": 1859,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "572b303e-ac98-4dca-957b-6274eb113e6c",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158818.1257694,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "572b303e-ac98-4dca-957b-6274eb113e6c",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158818.1291933,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158818.1369996
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "e8a31244086e4b5887a5a7b84530f2a3",
+              "step": 4,
+              "at_ms": 453
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "e8a31244086e4b5887a5a7b84530f2a3",
+              "step": 5,
+              "at_ms": 1796
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 453,
+            "last_rollback_ms": null,
+            "commit_ms": 1796
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:3",
+          "session_id": "7d9f2de4-a5bc-4737-906a-9857fdb1d8db",
+          "turn": 1,
+          "question": "有没有腹泻？",
+          "request_id": "4951de32-fe1e-4eb1-b40e-d11b4c89ef21",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1813,
+            "api_ready_ms": 1829,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1813,
+              "validated": 1813,
+              "saved": 1829
+            }
+          },
+          "timings": {
+            "clickT": 156.39999999850988,
+            "postT": 1985.2999999970198,
+            "visibleT": 1987,
+            "paintT": 1993,
+            "completeT": 1987,
+            "savedVerifiedT": 2011.699999999255
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1828.9,
+            "click_to_visible_ms": 1830.6,
+            "click_to_paint_ms": 1836.6,
+            "response_to_visible_ms": 1.7,
+            "response_to_paint_ms": 7.7,
+            "click_to_first_visible_ms": 1830.6,
+            "click_to_complete_visible_ms": 1830.6,
+            "click_to_saved_verified_ms": 1855.3
+          },
+          "ui_latency_title": "应答 1.8 秒",
+          "posted_event": {
+            "event_id": "ad0fa1be-3897-434f-a0a5-1b03bdac7b99",
+            "seq": 1,
+            "answer": "排便基本正常，没有腹泻。",
+            "replayed": false
+          },
+          "posted_answer": "排便基本正常，没有腹泻。",
+          "visible_answer": "排便基本正常，没有腹泻。",
+          "saved_answer": "排便基本正常，没有腹泻。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "ad0fa1be-3897-434f-a0a5-1b03bdac7b99"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "排便基本正常，没有腹泻。",
+          "case": "CASE-002",
+          "repetition": 3,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "4951de32-fe1e-4eb1-b40e-d11b4c89ef21",
+              "conversation_id": 1221,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 69,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "1e5dfe43960449f5b7aaba866559bea8",
+                  "step": 4,
+                  "at_ms": 469
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "1e5dfe43960449f5b7aaba866559bea8",
+                  "step": 5,
+                  "at_ms": 1766
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 157,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1797,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1766,
+              "finalize_ms": 1813,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "4951de32-fe1e-4eb1-b40e-d11b4c89ef21",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158820.220258,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "4951de32-fe1e-4eb1-b40e-d11b4c89ef21",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158820.224117,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158820.2331645
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "1e5dfe43960449f5b7aaba866559bea8",
+              "step": 4,
+              "at_ms": 469
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "1e5dfe43960449f5b7aaba866559bea8",
+              "step": 5,
+              "at_ms": 1766
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 469,
+            "last_rollback_ms": null,
+            "commit_ms": 1766
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:3",
+          "session_id": "d4809c22-3080-42c1-8bee-873191905e86",
+          "turn": 1,
+          "question": "有房颤吗？",
+          "request_id": "e6262454-23a4-4f33-85fc-28d0a88f70b7",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 1952,
+            "api_ready_ms": 1952,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 1952,
+              "validated": 1952,
+              "saved": 1952
+            }
+          },
+          "timings": {
+            "clickT": 153.39999999850988,
+            "postT": 2116.800000000745,
+            "visibleT": 2118.300000000745,
+            "paintT": 2124.10000000149,
+            "completeT": 2118.300000000745,
+            "savedVerifiedT": 2142.800000000745
+          },
+          "durations_ms": {
+            "click_to_response_ms": 1963.4,
+            "click_to_visible_ms": 1964.9,
+            "click_to_paint_ms": 1970.7,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 7.3,
+            "click_to_first_visible_ms": 1964.9,
+            "click_to_complete_visible_ms": 1964.9,
+            "click_to_saved_verified_ms": 1989.4
+          },
+          "ui_latency_title": "应答 2.0 秒",
+          "posted_event": {
+            "event_id": "62c2e74e-1b33-43c2-850c-0620d082b494",
+            "seq": 1,
+            "answer": "有房颤好几年。",
+            "replayed": false
+          },
+          "posted_answer": "有房颤好几年。",
+          "visible_answer": "有房颤好几年。",
+          "saved_answer": "有房颤好几年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "62c2e74e-1b33-43c2-850c-0620d082b494"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "有房颤好几年。",
+          "case": "CASE-003",
+          "repetition": 3,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "e6262454-23a4-4f33-85fc-28d0a88f70b7",
+              "conversation_id": 1222,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 69,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "df8bc097692a44659c0572222be4f41e",
+                  "step": 4,
+                  "at_ms": 468
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "df8bc097692a44659c0572222be4f41e",
+                  "step": 5,
+                  "at_ms": 1750
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 155,
+              "platform_first_final_event_ms": null,
+              "total_ms": 1937,
+              "trusted_completion": true,
+              "trusted_completion_ms": 1905,
+              "finalize_ms": 1952,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "e6262454-23a4-4f33-85fc-28d0a88f70b7",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158822.4294825,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "e6262454-23a4-4f33-85fc-28d0a88f70b7",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158822.4326372,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158822.441483
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "df8bc097692a44659c0572222be4f41e",
+              "step": 4,
+              "at_ms": 468
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "df8bc097692a44659c0572222be4f41e",
+              "step": 5,
+              "at_ms": 1750
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 468,
+            "last_rollback_ms": null,
+            "commit_ms": 1750
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:3",
+          "session_id": "8f79d33b-3100-44f0-aa61-9ceae94f6ca7",
+          "turn": 1,
+          "question": "发热多少度，有没有寒战？",
+          "request_id": "9393f7c8-be85-4f22-a826-5b0f406e6310",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 2077,
+            "api_ready_ms": 2092,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 2077,
+              "validated": 2077,
+              "saved": 2092
+            }
+          },
+          "timings": {
+            "clickT": 154.80000000074506,
+            "postT": 2247.10000000149,
+            "visibleT": 2248.60000000149,
+            "paintT": 2255.5,
+            "completeT": 2248.60000000149,
+            "savedVerifiedT": 2273.699999999255
+          },
+          "durations_ms": {
+            "click_to_response_ms": 2092.3,
+            "click_to_visible_ms": 2093.8,
+            "click_to_paint_ms": 2100.7,
+            "response_to_visible_ms": 1.5,
+            "response_to_paint_ms": 8.4,
+            "click_to_first_visible_ms": 2093.8,
+            "click_to_complete_visible_ms": 2093.8,
+            "click_to_saved_verified_ms": 2118.9
+          },
+          "ui_latency_title": "应答 2.1 秒",
+          "posted_event": {
+            "event_id": "1c4adbda-e95e-4d15-aca9-492f41954c6a",
+            "seq": 1,
+            "answer": "最高体温39℃，有寒战。",
+            "replayed": false
+          },
+          "posted_answer": "最高体温39℃，有寒战。",
+          "visible_answer": "最高体温39℃，有寒战。",
+          "saved_answer": "最高体温39℃，有寒战。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "1c4adbda-e95e-4d15-aca9-492f41954c6a"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "最高体温39℃，有寒战。",
+          "case": "CASE-004",
+          "repetition": 3,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "9393f7c8-be85-4f22-a826-5b0f406e6310",
+              "conversation_id": 1223,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 69,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "50a467953a0f4676ad1ee672004d5839",
+                  "step": 4,
+                  "at_ms": 469
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "50a467953a0f4676ad1ee672004d5839",
+                  "step": 5,
+                  "at_ms": 2015
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 156,
+              "platform_first_final_event_ms": null,
+              "total_ms": 2046,
+              "trusted_completion": true,
+              "trusted_completion_ms": 2031,
+              "finalize_ms": 2077,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "9393f7c8-be85-4f22-a826-5b0f406e6310",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158824.9114058,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "9393f7c8-be85-4f22-a826-5b0f406e6310",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158824.9140615,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158824.926285
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "50a467953a0f4676ad1ee672004d5839",
+              "step": 4,
+              "at_ms": 469
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "50a467953a0f4676ad1ee672004d5839",
+              "step": 5,
+              "at_ms": 2015
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 469,
+            "last_rollback_ms": null,
+            "commit_ms": 2015
+          },
+          "invalid_reasons": []
+        },
+        {
+          "scenario": "o10:release-24:3",
+          "session_id": "284c36a4-e952-4c8a-b712-4062958589a7",
+          "turn": 1,
+          "question": "既往有糖尿病吗？",
+          "request_id": "ba693106-7726-4d72-87ae-32c036205a8c",
+          "server_timing": {
+            "replayed": false,
+            "answer_validated_ms": 2296,
+            "api_ready_ms": 2296,
+            "stages": {
+              "request_entry": 0,
+              "classified": 0,
+              "adapter_returned": 2296,
+              "validated": 2296,
+              "saved": 2296
+            }
+          },
+          "timings": {
+            "clickT": 144,
+            "postT": 2445.199999999255,
+            "visibleT": 2446.900000002235,
+            "paintT": 2455.300000000745,
+            "completeT": 2446.900000002235,
+            "savedVerifiedT": 2471.10000000149
+          },
+          "durations_ms": {
+            "click_to_response_ms": 2301.2,
+            "click_to_visible_ms": 2302.9,
+            "click_to_paint_ms": 2311.3,
+            "response_to_visible_ms": 1.7,
+            "response_to_paint_ms": 10.1,
+            "click_to_first_visible_ms": 2302.9,
+            "click_to_complete_visible_ms": 2302.9,
+            "click_to_saved_verified_ms": 2327.1
+          },
+          "ui_latency_title": "应答 2.3 秒",
+          "posted_event": {
+            "event_id": "51527c20-99da-4792-a4cc-aeca77e4a929",
+            "seq": 1,
+            "answer": "确诊糖尿病3年。",
+            "replayed": false
+          },
+          "posted_answer": "确诊糖尿病3年。",
+          "visible_answer": "确诊糖尿病3年。",
+          "saved_answer": "确诊糖尿病3年。",
+          "saved_event_count": 1,
+          "saved_event_ids": [
+            "51527c20-99da-4792-a4cc-aeca77e4a929"
+          ],
+          "saved_ask_count": 1,
+          "waiting_texts": [],
+          "answer_matches_posted": true,
+          "saved_matches_posted": true,
+          "expected": "确诊糖尿病3年。",
+          "case": "CASE-005",
+          "repetition": 3,
+          "attempt_index": 1,
+          "retry_of": null,
+          "attempt_label": "run-1",
+          "replayed": false,
+          "adapter_trace": {
+            "trace": {
+              "request_id": "ba693106-7726-4d72-87ae-32c036205a8c",
+              "conversation_id": 1224,
+              "event_types": {
+                "conversation_created": 1,
+                "other": 1,
+                "agent_new_run": 2,
+                "step_count": 1,
+                "model_attempt_control": 2,
+                "model_output_thinking": 69,
+                "parse": 1,
+                "tool": 1,
+                "execution_logs": 1
+              },
+              "attempt_controls": [
+                {
+                  "index": 1,
+                  "phase": "begin",
+                  "attempt_id": "d5c2497e67a44fddb6df7e3531cda036",
+                  "step": 4,
+                  "at_ms": 500
+                },
+                {
+                  "index": 2,
+                  "phase": "commit",
+                  "attempt_id": "d5c2497e67a44fddb6df7e3531cda036",
+                  "step": 5,
+                  "at_ms": 2218
+                }
+              ],
+              "attempt_summary": {
+                "total": 2,
+                "begin": 1,
+                "rollback": 0,
+                "commit": 1,
+                "unknown": 0
+              },
+              "first_event_ms": 187,
+              "platform_first_final_event_ms": null,
+              "total_ms": 2264,
+              "trusted_completion": true,
+              "trusted_completion_ms": 2234,
+              "finalize_ms": 2296,
+              "boundaries": [
+                {
+                  "semantic": "submit_fact_selection_before_commit",
+                  "request_id": "ba693106-7726-4d72-87ae-32c036205a8c",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158827.62213,
+                  "detail": ""
+                },
+                {
+                  "semantic": "submit_fact_selection_committed",
+                  "request_id": "ba693106-7726-4d72-87ae-32c036205a8c",
+                  "timing_source": "mcp_process_wall_clock",
+                  "at": 1797158827.6243541,
+                  "detail": ""
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "submit_fact_selection",
+                  "ok": true,
+                  "at": 1797158827.631684
+                }
+              ],
+              "patient_protocol": "single"
+            }
+          },
+          "file": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+          "batch": "release-24",
+          "error": null,
+          "first_threshold_ms": 5000.0,
+          "complete_threshold_ms": 60000.0,
+          "waiting_text_detected": false,
+          "visible_valid": true,
+          "saved_valid": true,
+          "correct": true,
+          "within_5s": true,
+          "within_60s": true,
+          "counted_first_attempt": true,
+          "first_correct_and_within_5s": true,
+          "model_attempt_controls": [
+            {
+              "index": 1,
+              "phase": "begin",
+              "attempt_id": "d5c2497e67a44fddb6df7e3531cda036",
+              "step": 4,
+              "at_ms": 500
+            },
+            {
+              "index": 2,
+              "phase": "commit",
+              "attempt_id": "d5c2497e67a44fddb6df7e3531cda036",
+              "step": 5,
+              "at_ms": 2218
+            }
+          ],
+          "model_attempt_summary": {
+            "total": 2,
+            "begin": 1,
+            "rollback": 0,
+            "commit": 1,
+            "unknown": 0,
+            "first_begin_ms": 500,
+            "last_rollback_ms": null,
+            "commit_ms": 2218
+          },
+          "invalid_reasons": []
+        }
+      ],
+      "historical_baselines": {
+        "within_5s": 24,
+        "total": 24,
+        "click_to_visible_range_ms": [
+          1726.8,
+          4425.9
+        ],
+        "median_ms": 2047,
+        "status": "历史口径，非本轮新结果"
+      },
+      "historical_included_in_current_denominator": false,
+      "o10a_pass": true,
+      "o10b_pass": true,
+      "all_visible_answers_correct": true,
+      "all_first_correct_and_within_5s": true,
+      "pass": true,
+      "source": "local-only\\o10-formal-followup-1797158769537448700\\o10-rows.json",
+      "server_mode": "nexent",
+      "plan_sha256": "97a0b72402d2668bd1607cacc1f221db794516a8633e4d98a02599e927fa6d27",
+      "batch_errors": [],
+      "observed_rows_pass": true
+    }
+  ],
+  "combined": null,
+  "notice": "历史基线单列，不并入本轮分母；型号/推理档未出现在回执中，按未记录输出。"
+}

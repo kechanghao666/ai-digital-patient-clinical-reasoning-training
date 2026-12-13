@@ -1,0 +1,4614 @@
+{
+  "kind": "o9-three-independent-runs-summary",
+  "runs_per_case": 3,
+  "require_feedback_source": "nexent",
+  "cases": [
+    {
+      "public_id": "CASE-001",
+      "case_id": "STEMI-001",
+      "case_version_plan": 3,
+      "case_versions_seen": [
+        3
+      ],
+      "runs_required": 3,
+      "completed_runs": 3,
+      "failed_runs": 0,
+      "retries": [],
+      "items": [
+        {
+          "item_id": "f_pain_character",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ed62405a-aee6-4a00-a0fa-cfe1383bb3e3"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e01f8ceb-7c6f-4330-8328-a22e32bb4ac0"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "060f4a77-d756-4c29-9f79-faa829bc8368"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_pain_radiation",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7a4fbd56-f8ae-4008-a548-c87332524e8f"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "32b84d05-2891-47df-9ffe-906f3fe2c7d2"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "799a0219-c845-4ba0-afaf-a0674a8ef6ab"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_pain_onset",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b2779e52-0ec0-4fbe-a634-3e81dab54f0b"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "25d2bc62-be59-4502-be22-c244fe0346f5"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7ca8cb53-a9c3-4f18-96a9-dddfa10f6c70"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7b29b7f8-50b7-4f6e-ad57-08e74e25f750"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b6762782-6189-408e-a6b0-21d7ca87a43d"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7a181ebc-eb85-40dc-8869-0fcc12bc5c0d"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_troponin",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "453bb511-627e-4a39-b790-c104357de65f"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "502d6919-3376-4e67-ad7a-ebc37e6379f8"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "cdca3e85-eebf-4426-bd20-8b290db5ea1f"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "aortic_dissection",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ed62405a-aee6-4a00-a0fa-cfe1383bb3e3",
+                "b2779e52-0ec0-4fbe-a634-3e81dab54f0b"
+              ],
+              "evidence_seqs": [
+                1,
+                3
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e01f8ceb-7c6f-4330-8328-a22e32bb4ac0",
+                "25d2bc62-be59-4502-be22-c244fe0346f5"
+              ],
+              "evidence_seqs": [
+                1,
+                3
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "060f4a77-d756-4c29-9f79-faa829bc8368",
+                "7ca8cb53-a9c3-4f18-96a9-dddfa10f6c70"
+              ],
+              "evidence_seqs": [
+                1,
+                3
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "pulmonary_embolism",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b2779e52-0ec0-4fbe-a634-3e81dab54f0b",
+                "da2bc927-7e2a-4572-a91a-d5753fa54f6b"
+              ],
+              "evidence_seqs": [
+                3,
+                6
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "25d2bc62-be59-4502-be22-c244fe0346f5",
+                "df760fe2-ac9b-416f-a7cd-9b7216ee500d"
+              ],
+              "evidence_seqs": [
+                3,
+                6
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7ca8cb53-a9c3-4f18-96a9-dddfa10f6c70",
+                "5a2bfac0-f03c-48dc-a9e9-a1074a6b5bfa"
+              ],
+              "evidence_seqs": [
+                3,
+                6
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "stemi",
+          "stage": "诊断",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c963ce77-ad2e-4e81-a64d-825f4bee766a"
+              ],
+              "evidence_seqs": [
+                9
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "44371c99-ad5c-4cec-8c7f-412d7b793b35"
+              ],
+              "evidence_seqs": [
+                9
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "33c8c31f-14ee-4295-af9a-45801de3291f"
+              ],
+              "evidence_seqs": [
+                9
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "aspirin",
+          "stage": "治疗",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2aea86bd-f01f-402f-ade4-317d63f8b5c7"
+              ],
+              "evidence_seqs": [
+                10
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c6323f69-2906-4d5f-8691-83e5fcddd2ba"
+              ],
+              "evidence_seqs": [
+                10
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "36219d65-549f-42b1-98df-c35fafa638ac"
+              ],
+              "evidence_seqs": [
+                10
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "reperfusion_pathway",
+          "stage": "治疗",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c8b6e8fe-7297-459f-9f6c-000833c4441a"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e061f409-cf4a-4f1d-a60a-9e528e3d3d2b"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "cd4b934f-4c82-4454-af01-a8995fe7c7b1"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-001#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7b29b7f8-50b7-4f6e-ad57-08e74e25f750",
+                "453bb511-627e-4a39-b790-c104357de65f"
+              ],
+              "evidence_seqs": [
+                4,
+                5
+              ],
+              "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+              "run_index": 1
+            },
+            "CASE-001#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b6762782-6189-408e-a6b0-21d7ca87a43d",
+                "502d6919-3376-4e67-ad7a-ebc37e6379f8"
+              ],
+              "evidence_seqs": [
+                4,
+                5
+              ],
+              "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+              "run_index": 2
+            },
+            "CASE-001#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7a181ebc-eb85-40dc-8869-0fcc12bc5c0d",
+                "cdca3e85-eebf-4426-bd20-8b290db5ea1f"
+              ],
+              "evidence_seqs": [
+                4,
+                5
+              ],
+              "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        }
+      ],
+      "feedback_runs": [
+        {
+          "run_id": "CASE-001#attempt-1",
+          "session_id": "740666a1-f6c7-4ae5-ae87-9bd9cf57fe6b",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "维持完整病史采集覆盖，继续按完整维度完整采集，不省略任何病史要点。",
+              "comment": "病史采集三个维度均得满分，无已暴露的教学动作缺口。",
+              "evidence_event_ids": [
+                "ed62405a-aee6-4a00-a0fa-cfe1383bb3e3",
+                "7a4fbd56-f8ae-4008-a548-c87332524e8f",
+                "b2779e52-0ec0-4fbe-a634-3e81dab54f0b"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "在已覆盖的检查维度之外补齐其余未达满分维度的检查选择动作，确保检查选择覆盖完整。",
+              "comment": "检查选择一项已得满分，其余两项未满分，存在检查选择覆盖不全的教学动作缺口。",
+              "evidence_event_ids": [
+                "7b29b7f8-50b7-4f6e-ad57-08e74e25f750",
+                "453bb511-627e-4a39-b790-c104357de65f"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持鉴别诊断完整维度覆盖，继续按完整维度完成鉴别诊断判断。",
+              "comment": "鉴别诊断两个维度均得满分，无已暴露的教学动作缺口。",
+              "evidence_event_ids": [
+                "ed62405a-aee6-4a00-a0fa-cfe1383bb3e3",
+                "b2779e52-0ec0-4fbe-a634-3e81dab54f0b",
+                "da2bc927-7e2a-4572-a91a-d5753fa54f6b"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "维持诊断完整维度覆盖，继续按完整维度完成诊断判断。",
+              "comment": "诊断两个维度均得满分，无已暴露的教学动作缺口。",
+              "evidence_event_ids": [
+                "c963ce77-ad2e-4e81-a64d-825f4bee766a"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未见执行记录的处置补齐执行记录与相关已回报检查核对，针对已执行的处置维持执行状态记录与检查关联。",
+              "comment": "治疗中「阿司匹林」未见执行记录，「再灌注路径」为30分已执行且相关已回报检查为心电图II/III/aVF导联ST段抬高，存在治疗处置执行状态未完整覆盖的教学动作缺口。",
+              "evidence_event_ids": [
+                "2aea86bd-f01f-402f-ade4-317d63f8b5c7",
+                "c8b6e8fe-7297-459f-9f6c-000833c4441a"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-001#attempt-2",
+          "session_id": "0ae4835c-8aea-4a5e-ba81-3711b7c6bb1a",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持既有病史采集完整度，继续落实全面采集要求，维持现有质量水平。",
+              "comment": "病史采集三个分项均获满分，未发现对应教学动作缺口。",
+              "evidence_event_ids": [
+                "e01f8ceb-7c6f-4330-8328-a22e32bb4ac0",
+                "32b84d05-2891-47df-9ffe-906f3fe2c7d2",
+                "25d2bc62-be59-4502-be22-c244fe0346f5"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未满分维度补全必要检查记录，完善检查选择的教学动作，确保相关环节完整呈现。",
+              "comment": "检查选择存在两项未满分，对应教学动作存在记录缺失或完成度不足的缺口。",
+              "evidence_event_ids": [
+                "b6762782-6189-408e-a6b0-21d7ca87a43d",
+                "502d6919-3376-4e67-ad7a-ebc37e6379f8"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有鉴别诊断完整度，继续落实规范鉴别要求，维持现有质量水平。",
+              "comment": "鉴别诊断两项均获满分，未发现对应教学动作缺口。",
+              "evidence_event_ids": [
+                "e01f8ceb-7c6f-4330-8328-a22e32bb4ac0",
+                "25d2bc62-be59-4502-be22-c244fe0346f5",
+                "df760fe2-ac9b-416f-a7cd-9b7216ee500d"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有诊断完整度，继续落实规范诊断要求，维持现有质量水平。",
+              "comment": "诊断一项获满分，未发现对应教学动作缺口。",
+              "evidence_event_ids": [
+                "44371c99-ad5c-4cec-8c7f-412d7b793b35"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "依据已回报检查逐项核对处置执行状态，补全未见执行记录对应维度的教学动作，确保治疗环节记录完整。",
+              "comment": "治疗环节存在执行状态与相关已回报检查的对应缺口，需按相关检查补充执行记录。",
+              "evidence_event_ids": [
+                "c6323f69-2906-4d5f-8691-83e5fcddd2ba",
+                "e061f409-cf4a-4f1d-a60a-9e528e3d3d2b"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-001#attempt-3",
+          "session_id": "b293f9f4-be0f-4f5b-b9e1-d76b32d8f745",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "无需额外补全病史采集维度，维持现有采集结构与追问规范即可。",
+              "comment": "病史采集三项均满分，未发现教学动作缺口。",
+              "evidence_event_ids": [
+                "060f4a77-d756-4c29-9f79-faa829bc8368",
+                "799a0219-c845-4ba0-afaf-a0674a8ef6ab",
+                "7ca8cb53-a9c3-4f18-96a9-dddfa10f6c70"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未满分维度补充相应检查选择的说明与执行依据，补全缺失的检查选择内容。",
+              "comment": "检查选择第一项满分，后两项得分低于满分，存在检查选择维度未完整落实的教学动作缺口。",
+              "evidence_event_ids": [
+                "7a181ebc-eb85-40dc-8869-0fcc12bc5c0d",
+                "cdca3e85-eebf-4426-bd20-8b290db5ea1f"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "无需额外补全鉴别诊断维度，维持现有鉴别诊断表述与判断逻辑即可。",
+              "comment": "鉴别诊断两项均满分，未发现教学动作缺口。",
+              "evidence_event_ids": [
+                "060f4a77-d756-4c29-9f79-faa829bc8368",
+                "7ca8cb53-a9c3-4f18-96a9-dddfa10f6c70",
+                "5a2bfac0-f03c-48dc-a9e9-a1074a6b5bfa"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "无需额外补全诊断维度，维持现有诊断结论的呈现与依据衔接即可。",
+              "comment": "诊断满分，未发现教学动作缺口。",
+              "evidence_event_ids": [
+                "33c8c31f-14ee-4295-af9a-45801de3291f"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未见执行记录的处置补充执行安排，并就相关已回报检查核验处置衔接，仅针对待补充维度提出建议。",
+              "comment": "阿司匹林未见执行记录，再灌注路径在心电图回报后30分已执行；相关已回报检查为心电图（II/III/aVF导联ST段抬高）。",
+              "evidence_event_ids": [
+                "36219d65-549f-42b1-98df-c35fafa638ac",
+                "cd4b934f-4c82-4454-af01-a8995fe7c7b1"
+              ]
+            }
+          ]
+        }
+      ],
+      "feedback_source_ok": true,
+      "feedback_content_ok": true,
+      "status": "consistent"
+    },
+    {
+      "public_id": "CASE-002",
+      "case_id": "APPY-001",
+      "case_version_plan": 2,
+      "case_versions_seen": [
+        2
+      ],
+      "runs_required": 3,
+      "completed_runs": 3,
+      "failed_runs": 0,
+      "retries": [],
+      "items": [
+        {
+          "item_id": "f_pain_migration",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8c9e9b57-6c24-43a8-bd44-3b23fbb7ff49"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "69c8a527-3988-4e86-9a2d-98a68e72dc90"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e9649413-57b1-47dc-a8cb-f6e21b799fff"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_onset",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e26268ca-6cd2-4a41-a67e-edb8b1c7ddc5"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "20060be9-fe7b-466b-b12a-ef0b45ce4078"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7a03441f-eb0a-471b-9184-69545ae1b871"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_fever",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "05157d69-52da-44d0-85de-85bc812a9d8b"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "0fe7da99-d98d-4ef6-80d8-2b0576f247b8"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3fb9963c-7c04-464b-9fe2-00b77cb8f470"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8a93f9fc-bfe2-47c2-8508-e0d9dacb61a3"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "212951ca-1358-4fb8-8ab7-3ae01552d357"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "76c4368e-f907-444c-a121-b0cc6514179a"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "92af93f1-be3b-4b83-ad9b-35ee34c10881"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3ead7a98-e35d-471d-bdcd-1b419f10c800"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c8e1fd8b-958d-4061-967b-bd8b5ce0c789"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_us",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2a680c18-eb36-473a-8d77-fc0cbc2340a5"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3af3399e-135e-43b0-8b84-ccb71bbfd19a"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3a1fa214-6340-4171-839b-56c681bdbeb3"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_cbc",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "9e6f0829-365f-41b2-8ad6-7a6a7c7ec748"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "d09e1482-d1dc-49ab-994b-fd048735e082"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2d23594e-18c2-4020-8dd3-5f5ce0d1c364"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_urine",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "5e61c652-5ef9-49b2-b0f5-91975f1d0759"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "23e85363-7784-4f57-8605-8dadd3a3eabc"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "0bcd4063-08d7-4c31-95c8-6014eefae143"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ureteral_stone",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8c9e9b57-6c24-43a8-bd44-3b23fbb7ff49"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "69c8a527-3988-4e86-9a2d-98a68e72dc90"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e9649413-57b1-47dc-a8cb-f6e21b799fff"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8a93f9fc-bfe2-47c2-8508-e0d9dacb61a3",
+                "cda19e33-6748-4eec-acf8-5690d1c03515"
+              ],
+              "evidence_seqs": [
+                4,
+                9
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "212951ca-1358-4fb8-8ab7-3ae01552d357",
+                "de57bb49-53e3-4821-875e-3e3c7c35a1dc"
+              ],
+              "evidence_seqs": [
+                4,
+                9
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "76c4368e-f907-444c-a121-b0cc6514179a",
+                "a1978410-5850-4b25-80f8-cfbd8281b241"
+              ],
+              "evidence_seqs": [
+                4,
+                9
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "acute_appendicitis",
+          "stage": "诊断",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "43407b01-aaee-422c-ac45-d1ce319cfb3a"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c8742772-5f74-45fb-aa64-4e367bd91f63"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "626721bb-7183-4403-9e73-2339f8f52a4d"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "surgical_consult",
+          "stage": "治疗",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3a23de0a-5003-4557-aeb0-12694d710093"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "bbdfeeb2-d1dd-4149-a952-46d9ee4e6270"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "cd47d031-b855-4618-8548-1046c481fb81"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "fluids_antibiotics",
+          "stage": "治疗",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ee863cf5-3b5b-437e-aea8-a240a4658f27"
+              ],
+              "evidence_seqs": [
+                14
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "07159d5d-a763-476c-ae1f-d381c66c045f"
+              ],
+              "evidence_seqs": [
+                14
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "f279135e-95da-4128-8504-b92846a2ede4"
+              ],
+              "evidence_seqs": [
+                14
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-002#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2a680c18-eb36-473a-8d77-fc0cbc2340a5",
+                "9e6f0829-365f-41b2-8ad6-7a6a7c7ec748",
+                "5e61c652-5ef9-49b2-b0f5-91975f1d0759"
+              ],
+              "evidence_seqs": [
+                6,
+                7,
+                8
+              ],
+              "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+              "run_index": 1
+            },
+            "CASE-002#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3af3399e-135e-43b0-8b84-ccb71bbfd19a",
+                "d09e1482-d1dc-49ab-994b-fd048735e082",
+                "23e85363-7784-4f57-8605-8dadd3a3eabc"
+              ],
+              "evidence_seqs": [
+                6,
+                7,
+                8
+              ],
+              "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+              "run_index": 2
+            },
+            "CASE-002#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3a1fa214-6340-4171-839b-56c681bdbeb3",
+                "2d23594e-18c2-4020-8dd3-5f5ce0d1c364",
+                "0bcd4063-08d7-4c31-95c8-6014eefae143"
+              ],
+              "evidence_seqs": [
+                6,
+                7,
+                8
+              ],
+              "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        }
+      ],
+      "feedback_runs": [
+        {
+          "run_id": "CASE-002#attempt-1",
+          "session_id": "c4767063-f4ff-4f51-90da-12be8ded4f74",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持既有病史采集完整采集与询问流程，维持当前采集质量。",
+              "comment": "病史采集环节各分项均得满分，未发现完成度缺口。",
+              "evidence_event_ids": [
+                "8c9e9b57-6c24-43a8-bd44-3b23fbb7ff49",
+                "e26268ca-6cd2-4a41-a67e-edb8b1c7ddc5",
+                "05157d69-52da-44d0-85de-85bc812a9d8b",
+                "8a93f9fc-bfe2-47c2-8508-e0d9dacb61a3",
+                "92af93f1-be3b-4b83-ad9b-35ee34c10881"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未满分维度补充相关检查选择与确认要点，补全该分项未完成的采集内容。",
+              "comment": "检查选择环节第2项未满分，存在完成度不足的缺口。",
+              "evidence_event_ids": [
+                "2a680c18-eb36-473a-8d77-fc0cbc2340a5",
+                "9e6f0829-365f-41b2-8ad6-7a6a7c7ec748",
+                "5e61c652-5ef9-49b2-b0f5-91975f1d0759"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "维持现有鉴别诊断判断与梳理流程，保持该环节完整度。",
+              "comment": "鉴别诊断环节各分项均得满分，未发现完成度缺口。",
+              "evidence_event_ids": [
+                "8c9e9b57-6c24-43a8-bd44-3b23fbb7ff49",
+                "8a93f9fc-bfe2-47c2-8508-e0d9dacb61a3",
+                "cda19e33-6748-4eec-acf8-5690d1c03515"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "维持现有诊断归纳与结论形成流程，保持该环节完整度。",
+              "comment": "诊断环节各分项均得满分，未发现完成度缺口。",
+              "evidence_event_ids": [
+                "43407b01-aaee-422c-ac45-d1ce319cfb3a"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "围绕已执行处置核对后续追问与对应检查回报维度，补全该部分未完成的信息确认环节。",
+              "comment": "禁食、补液并使用抗生素处置已执行，未见相关已回报检查；请普外科会诊并准备手术处置已执行，相关已回报检查为腹部超声（结果阑尾增粗并周围渗出，回报时间分45）。",
+              "evidence_event_ids": [
+                "3a23de0a-5003-4557-aeb0-12694d710093",
+                "ee863cf5-3b5b-437e-aea8-a240a4658f27"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-002#attempt-2",
+          "session_id": "3aaf0d0f-18e2-4122-87c4-7b4ffb6b8bf5",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有病史采集完整记录与采集质量，无需额外改进。",
+              "comment": "病史采集各分项均得满分，未发现对应教学动作缺口，采集完成程度符合要求。",
+              "evidence_event_ids": [
+                "69c8a527-3988-4e86-9a2d-98a68e72dc90",
+                "20060be9-fe7b-466b-b12a-ef0b45ce4078",
+                "0fe7da99-d98d-4ef6-80d8-2b0576f247b8",
+                "212951ca-1358-4fb8-8ab7-3ae01552d357",
+                "3ead7a98-e35d-471d-bdcd-1b419f10c800"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对检查选择中未达满分的维度，补充完善对应的检查选择教学动作记录与待追问信息。",
+              "comment": "检查选择存在部分未满分项，记录中未体现相关未完成的教学动作，教学动作缺口需按封存记录进一步确认。",
+              "evidence_event_ids": [
+                "3af3399e-135e-43b0-8b84-ccb71bbfd19a",
+                "d09e1482-d1dc-49ab-994b-fd048735e082",
+                "23e85363-7784-4f57-8605-8dadd3a3eabc"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "维持现有鉴别诊断的完整记录与判断过程，保持教学动作完整即可。",
+              "comment": "鉴别诊断各分项均得满分，未发现对应教学动作缺口，鉴别诊断完成程度符合要求。",
+              "evidence_event_ids": [
+                "69c8a527-3988-4e86-9a2d-98a68e72dc90",
+                "212951ca-1358-4fb8-8ab7-3ae01552d357",
+                "de57bb49-53e3-4821-875e-3e3c7c35a1dc"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有诊断的完整记录与判断依据，无需额外补充教学动作。",
+              "comment": "诊断各分项均得满分，未发现对应教学动作缺口，诊断完成程度符合要求。",
+              "evidence_event_ids": [
+                "c8742772-5f74-45fb-aa64-4e367bd91f63"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对治疗环节未满分维度，依据已回报检查与处置执行状态，补充完善对应的治疗教学动作记录，并就相关待追问维度继续追问确认。",
+              "comment": "治疗环节存在部分未满分项，且封存记录显示相关处置已执行，但记录中相关已回报检查不全，治疗教学动作缺口需围绕已回报与执行状态补全。",
+              "evidence_event_ids": [
+                "bbdfeeb2-d1dd-4149-a952-46d9ee4e6270",
+                "07159d5d-a763-476c-ae1f-d381c66c045f"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-002#attempt-3",
+          "session_id": "769961bb-95e8-4955-b48a-80093a877fcc",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有病史采集完整性与记录质量，继续按完整采集要求执行。",
+              "comment": "病史采集环节各分项均得满分，患者相关病史采集完整、记录齐备，无教学动作缺口。",
+              "evidence_event_ids": [
+                "e9649413-57b1-47dc-a8cb-f6e21b799fff",
+                "7a03441f-eb0a-471b-9184-69545ae1b871",
+                "3fb9963c-7c04-464b-9fe2-00b77cb8f470",
+                "76c4368e-f907-444c-a121-b0cc6514179a",
+                "c8e1fd8b-958d-4061-967b-bd8b5ce0c789"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补充完善未完成检查选择维度，确保检查选择覆盖到位。",
+              "comment": "检查选择环节存在未满分项，相关检查选择部分未完成，存在教学动作缺口。",
+              "evidence_event_ids": [
+                "3a1fa214-6340-4171-839b-56c681bdbeb3",
+                "2d23594e-18c2-4020-8dd3-5f5ce0d1c364",
+                "0bcd4063-08d7-4c31-95c8-6014eefae143"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有鉴别诊断分析完整性与记录质量，继续按完整鉴别诊断要求执行。",
+              "comment": "鉴别诊断环节各分项均得满分，鉴别诊断分析完整、记录齐备，无教学动作缺口。",
+              "evidence_event_ids": [
+                "e9649413-57b1-47dc-a8cb-f6e21b799fff",
+                "76c4368e-f907-444c-a121-b0cc6514179a",
+                "a1978410-5850-4b25-80f8-cfbd8281b241"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有诊断结论的明确性与记录质量，继续按完整诊断要求执行。",
+              "comment": "诊断环节得满分，诊断结论明确、记录齐备，无教学动作缺口。",
+              "evidence_event_ids": [
+                "626721bb-7183-4403-9e73-2339f8f52a4d"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "按已回报检查核对治疗执行状态，保持与已回报检查对应的处置执行记录完整。",
+              "comment": "禁食、补液并使用抗生素：45分已执行，相关已回报检查为空；请普外科会诊并准备手术：45分已执行，相关已回报检查为腹部超声（结果：阑尾增粗并周围渗出，回报时间分45分），治疗执行状态与相关已回报检查均与记录一致。",
+              "evidence_event_ids": [
+                "cd47d031-b855-4618-8548-1046c481fb81",
+                "f279135e-95da-4128-8504-b92846a2ede4"
+              ]
+            }
+          ]
+        }
+      ],
+      "feedback_source_ok": true,
+      "feedback_content_ok": true,
+      "status": "consistent"
+    },
+    {
+      "public_id": "CASE-003",
+      "case_id": "STROKE-001",
+      "case_version_plan": 2,
+      "case_versions_seen": [
+        2
+      ],
+      "runs_required": 3,
+      "completed_runs": 3,
+      "failed_runs": 0,
+      "retries": [],
+      "items": [
+        {
+          "item_id": "f_onset_time",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "9878f857-a8d1-4403-afbf-4c0e9d666758"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "15c15ac6-80d3-40d8-b11d-e5f4a7b15ebf"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "a53f2039-25c3-40a2-ae01-533178b12414"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_symptom_detail",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ac324f9a-9bff-46cc-bfb6-4327214d31e3"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "cbb368af-7518-463d-aa55-0c35502365df"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "173acfa2-dfb9-4005-a026-38c5513ca423"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_anticoag",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "32dbb95d-5465-4940-b3f3-447a59fde3c7",
+                "2250be82-604f-48ea-86e3-83fea71c8603"
+              ],
+              "evidence_seqs": [
+                3,
+                4
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c848e884-9a5e-4851-adca-c6f18d38d1e0",
+                "8e8bbda0-9b8a-4c94-aa24-d69253a4da03"
+              ],
+              "evidence_seqs": [
+                3,
+                4
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "380e9b37-76e3-402b-98d2-5f04135d4f3d",
+                "a9436d50-153f-4878-a509-3326e8d3ce84"
+              ],
+              "evidence_seqs": [
+                3,
+                4
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_hx_af",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2250be82-604f-48ea-86e3-83fea71c8603"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8e8bbda0-9b8a-4c94-aa24-d69253a4da03"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "a9436d50-153f-4878-a509-3326e8d3ce84"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_ct_head",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3255b289-8c2a-46f3-8b68-e00ef31bd3fb"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "84c94436-1676-4e3f-9f00-a7ce5b7da6c5"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b47fbfd8-61e9-4c16-b4e2-ccae1c46a01f"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "0f831f72-8867-4e2c-936e-4ac261141f79"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "db15a710-6e4f-42ce-ad04-4ab1e46bd418"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "5008d12e-3ee4-45eb-829f-1458b6074390"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "92c13f53-a5c0-4cc0-8f9d-0666cf83a8e4"
+              ],
+              "evidence_seqs": [
+                9
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2f5f4985-bcc3-4060-8053-744386d9fe88"
+              ],
+              "evidence_seqs": [
+                9
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2c7a1a31-c1b7-4a7c-9824-0256056fddf7"
+              ],
+              "evidence_seqs": [
+                9
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "intracerebral_hemorrhage",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "4bbeffb0-5d05-4449-95bf-1dede520b19f",
+                "6612a34e-c54f-4f77-aedb-d0c74bc0ca14"
+              ],
+              "evidence_seqs": [
+                5,
+                10
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7010e550-cd26-4ade-8da4-0ccf97c55a46",
+                "6972c5a2-b467-46ee-8190-3195ffc2d9e5"
+              ],
+              "evidence_seqs": [
+                5,
+                10
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "132187ff-ff1c-4603-b418-9850999a6945",
+                "e2ec3586-ac05-4fc6-807d-fd9b2ae10c70"
+              ],
+              "evidence_seqs": [
+                5,
+                10
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "hypoglycemia",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "6612a34e-c54f-4f77-aedb-d0c74bc0ca14"
+              ],
+              "evidence_seqs": [
+                10
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "6972c5a2-b467-46ee-8190-3195ffc2d9e5"
+              ],
+              "evidence_seqs": [
+                10
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e2ec3586-ac05-4fc6-807d-fd9b2ae10c70"
+              ],
+              "evidence_seqs": [
+                10
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "acute_ischemic_stroke",
+          "stage": "诊断",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "bb2eef3c-527f-4110-a047-e7f54a18e65b"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8de2b7c4-893b-432e-8f78-a1d53a621eb1"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "a41900c9-d74c-41fb-80d9-21734f9b61f4"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "stroke_pathway",
+          "stage": "治疗",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "95926359-351b-48c4-9972-8bc9eb3fd640"
+              ],
+              "evidence_seqs": [
+                14
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "a446ac54-9e33-40be-a682-c2eb4462f861"
+              ],
+              "evidence_seqs": [
+                14
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "02b7da7b-7060-4ff5-8482-53a557e6709c"
+              ],
+              "evidence_seqs": [
+                14
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "supportive_care",
+          "stage": "治疗",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ac0f94b0-9a76-458a-a68b-5c45cd28fd89"
+              ],
+              "evidence_seqs": [
+                15
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b80ce528-2fdf-433f-b99f-cb512a4f93ea"
+              ],
+              "evidence_seqs": [
+                15
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "763c5dcf-f964-4e8a-aaf5-f143de98d0ca"
+              ],
+              "evidence_seqs": [
+                15
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-003#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3255b289-8c2a-46f3-8b68-e00ef31bd3fb",
+                "0f831f72-8867-4e2c-936e-4ac261141f79",
+                "92c13f53-a5c0-4cc0-8f9d-0666cf83a8e4"
+              ],
+              "evidence_seqs": [
+                7,
+                8,
+                9
+              ],
+              "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+              "run_index": 1
+            },
+            "CASE-003#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "84c94436-1676-4e3f-9f00-a7ce5b7da6c5",
+                "db15a710-6e4f-42ce-ad04-4ab1e46bd418",
+                "2f5f4985-bcc3-4060-8053-744386d9fe88"
+              ],
+              "evidence_seqs": [
+                7,
+                8,
+                9
+              ],
+              "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+              "run_index": 2
+            },
+            "CASE-003#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b47fbfd8-61e9-4c16-b4e2-ccae1c46a01f",
+                "5008d12e-3ee4-45eb-829f-1458b6074390",
+                "2c7a1a31-c1b7-4a7c-9824-0256056fddf7"
+              ],
+              "evidence_seqs": [
+                7,
+                8,
+                9
+              ],
+              "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        }
+      ],
+      "feedback_runs": [
+        {
+          "run_id": "CASE-003#attempt-1",
+          "session_id": "c117e466-8b5d-4d9d-b820-361e1415f5c2",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议针对再灌注评估相关病史维度补充追问并完善记录。",
+              "comment": "部分环节未完成：再灌注评估相关病史记录存在缺口，需补全待追问维度。",
+              "evidence_event_ids": [
+                "9878f857-a8d1-4403-afbf-4c0e9d666758",
+                "ac324f9a-9bff-46cc-bfb6-4327214d31e3",
+                "32dbb95d-5465-4940-b3f3-447a59fde3c7",
+                "2250be82-604f-48ea-86e3-83fea71c8603"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议针对影像检查选择维度补充追问并完善记录。",
+              "comment": "部分环节未完成：影像学检查选择存在缺口，需补全待追问维度。",
+              "evidence_event_ids": [
+                "3255b289-8c2a-46f3-8b68-e00ef31bd3fb",
+                "0f831f72-8867-4e2c-936e-4ac261141f79",
+                "92c13f53-a5c0-4cc0-8f9d-0666cf83a8e4"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议针对待鉴别诊断方向补充分析记录。",
+              "comment": "存在缺口：鉴别诊断分析未完整覆盖相关待鉴别方向，需补全记录。",
+              "evidence_event_ids": [
+                "4bbeffb0-5d05-4449-95bf-1dede520b19f",
+                "6612a34e-c54f-4f77-aedb-d0c74bc0ca14"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议针对诊断相关记录补充完善，明确已回报与待确认内容。",
+              "comment": "存在缺口：诊断结论相关记录不完整，需补全已回报与待确认维度。",
+              "evidence_event_ids": [
+                "bb2eef3c-527f-4110-a047-e7f54a18e65b"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议针对相关已回报检查与处置执行状态补充完善记录。",
+              "comment": "存在缺口：治疗处置执行状态需依据已回报检查与执行记录补全待确认内容。",
+              "evidence_event_ids": [
+                "95926359-351b-48c4-9972-8bc9eb3fd640",
+                "ac0f94b0-9a76-458a-a68b-5c45cd28fd89"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-003#attempt-2",
+          "session_id": "b9cac1e1-8531-418e-8b3c-9b940349751c",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对记录缺失的病情要素补全采集并留存对应记录，确保环节信息完整。",
+              "comment": "病史采集部分得分未满分，存在教学动作缺口，未完整记录相关病情要素。",
+              "evidence_event_ids": [
+                "15c15ac6-80d3-40d8-b11d-e5f4a7b15ebf",
+                "cbb368af-7518-463d-aa55-0c35502365df",
+                "c848e884-9a5e-4851-adca-c6f18d38d1e0",
+                "8e8bbda0-9b8a-4c94-aa24-d69253a4da03"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "按已回报的病情与检查需求补齐检查选择的教学动作，确保选择过程完整可追溯。",
+              "comment": "检查选择部分存在得分不足，相关教学动作未完全落实到位。",
+              "evidence_event_ids": [
+                "84c94436-1676-4e3f-9f00-a7ce5b7da6c5",
+                "db15a710-6e4f-42ce-ad04-4ab1e46bd418",
+                "2f5f4985-bcc3-4060-8053-744386d9fe88"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补全鉴别诊断所需的判断与记录动作，完善该环节教学过程。",
+              "comment": "鉴别诊断部分未满分，相关教学动作处于未完成或待完善状态。",
+              "evidence_event_ids": [
+                "7010e550-cd26-4ade-8da4-0ccf97c55a46",
+                "6972c5a2-b467-46ee-8190-3195ffc2d9e5"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补全诊断环节相关教学动作与记录，使诊断过程完整可核查。",
+              "comment": "诊断环节未满分，存在教学动作缺口，诊断相关过程记录未完整。",
+              "evidence_event_ids": [
+                "8de2b7c4-893b-432e-8f78-a1d53a621eb1"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未见相关已回报检查的处置，补充该处置直接相关的已回报检查信息，完善治疗依据记录。",
+              "comment": "启动卒中绿色通道并评估再灌注治疗已执行，头颅CT平扫未见出血已回报；心电监护并维持气道与对症支持已执行，未见相关已回报检查记录。",
+              "evidence_event_ids": [
+                "a446ac54-9e33-40be-a682-c2eb4462f861",
+                "b80ce528-2fdf-433f-b99f-cb512a4f93ea"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-003#attempt-3",
+          "session_id": "c9dc8525-df96-4cba-888d-26de033620df",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对尚未完整采集的病史维度逐项补充追问，确保记录完整覆盖待完善内容。",
+              "comment": "病史采集存在部分完成缺口：3 个分项未取得完整得分，记录存在缺失或待完善情况。",
+              "evidence_event_ids": [
+                "a53f2039-25c3-40a2-ae01-533178b12414",
+                "173acfa2-dfb9-4005-a026-38c5513ca423",
+                "380e9b37-76e3-402b-98d2-5f04135d4f3d",
+                "a9436d50-153f-4878-a509-3326e8d3ce84"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对尚未完整确定的检查选择维度补充完善，确保检查选择记录完整。",
+              "comment": "检查选择存在部分完成缺口：3 个分项未取得完整得分，检查选择记录存在部分缺失。",
+              "evidence_event_ids": [
+                "b47fbfd8-61e9-4c16-b4e2-ccae1c46a01f",
+                "5008d12e-3ee4-45eb-829f-1458b6074390",
+                "2c7a1a31-c1b7-4a7c-9824-0256056fddf7"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对尚未完整完成的鉴别诊断维度补充判断与记录，补全待完善内容。",
+              "comment": "鉴别诊断存在部分完成缺口：2 个分项得分未满分，鉴别诊断记录存在部分缺口。",
+              "evidence_event_ids": [
+                "132187ff-ff1c-4603-b418-9850999a6945",
+                "e2ec3586-ac05-4fc6-807d-fd9b2ae10c70"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对尚未完整完成的诊断维度补充完善，确保诊断记录完整。",
+              "comment": "诊断分项未取得满分，诊断记录存在部分缺失或待完善情况。",
+              "evidence_event_ids": [
+                "a41900c9-d74c-41fb-80d9-21734f9b61f4"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对尚未完整完成的治疗处置维度补充完善，确保治疗执行记录与相关已回报检查对应完整。",
+              "comment": "治疗环节存在部分完成缺口：分项得分未满分，治疗执行与相关检查记录存在部分未完整覆盖。",
+              "evidence_event_ids": [
+                "02b7da7b-7060-4ff5-8482-53a557e6709c",
+                "763c5dcf-f964-4e8a-aaf5-f143de98d0ca"
+              ]
+            }
+          ]
+        }
+      ],
+      "feedback_source_ok": true,
+      "feedback_content_ok": true,
+      "status": "consistent"
+    },
+    {
+      "public_id": "CASE-004",
+      "case_id": "CAP-001",
+      "case_version_plan": 2,
+      "case_versions_seen": [
+        2
+      ],
+      "runs_required": 3,
+      "completed_runs": 3,
+      "failed_runs": 0,
+      "retries": [],
+      "items": [
+        {
+          "item_id": "f_fever_detail",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ed93daab-fcfa-4572-a0e3-d2d707fa5f48"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "26ee0dbe-c6a1-43b7-a626-6d3135e4f1ae"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "828db734-15bf-47ec-a18d-620e90193cba"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_cough",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2919ab80-a01e-4f4e-b501-dbfd04bc08ca"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7b605db1-1b1f-4bce-bc48-6e7e35dc173d"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e8ddedff-cece-4cc9-a1d6-56c79f993ff2"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_dyspnea",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b8ed1d1c-1d67-4c9b-bfb2-c798ceb4d427"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "08925ab5-d643-4b22-ad3b-0ebef3546e2c"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "0b10a1b5-d6b8-4754-81f9-275f757ab040"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "94ac20d8-6503-4334-9e46-81a68ec3c26a"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "aa32c006-57d7-4c20-9e9e-7eea13718438"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "a147ddfa-3227-48bc-86b1-3d3bf0d0d1fc"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_cxr",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "886a43a4-a4f3-4c0e-b533-6c66a95c3454"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "bdbffd83-f736-4fa5-bfff-643f3fb76bd6"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "76937cfe-0fa5-4607-9479-efc822bb7916"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_cbc",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "68602b39-a6d2-44b2-8b9d-43ac4c782b08"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "29926b91-9115-4203-a5e9-405aab4a28ac"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c47e179c-a961-4911-9e94-01d7efda82aa"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_spo2",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "6e1a6f39-0491-44d8-979c-0115bccaba20"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "0b39b29c-07b0-4c26-abb0-06d6eabc5563"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c22f8f91-3cb5-45f3-912e-2f76df07266c"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "acute_bronchitis",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2919ab80-a01e-4f4e-b501-dbfd04bc08ca",
+                "41b282f1-6e1d-4541-be5e-111735dcb028"
+              ],
+              "evidence_seqs": [
+                2,
+                8
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7b605db1-1b1f-4bce-bc48-6e7e35dc173d",
+                "49970b01-e6d5-4c36-bdbb-dd1ee8df2260"
+              ],
+              "evidence_seqs": [
+                2,
+                8
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e8ddedff-cece-4cc9-a1d6-56c79f993ff2",
+                "50459ed0-f9ce-4fbd-ba07-f7c362e3b0d5"
+              ],
+              "evidence_seqs": [
+                2,
+                8
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "pulmonary_embolism",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ed93daab-fcfa-4572-a0e3-d2d707fa5f48",
+                "b8ed1d1c-1d67-4c9b-bfb2-c798ceb4d427"
+              ],
+              "evidence_seqs": [
+                1,
+                3
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "26ee0dbe-c6a1-43b7-a626-6d3135e4f1ae",
+                "08925ab5-d643-4b22-ad3b-0ebef3546e2c"
+              ],
+              "evidence_seqs": [
+                1,
+                3
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "828db734-15bf-47ec-a18d-620e90193cba",
+                "0b10a1b5-d6b8-4754-81f9-275f757ab040"
+              ],
+              "evidence_seqs": [
+                1,
+                3
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "community_acquired_pneumonia",
+          "stage": "诊断",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "d9b6d9c3-4177-4098-8002-8b36a34c595f"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "9c9940ae-47e3-474a-b582-eacfe194be65"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "dad47950-3db1-4d63-a954-fffeb2d1cccb"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "antibiotics",
+          "stage": "治疗",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "dad4b720-5fa7-4a1e-91cd-86202814d99e"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "028d4b4f-bcc7-423f-83a5-745605ca4b7b"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8d290075-985e-4474-85c5-8084d9cd4d80"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "oxygen_support",
+          "stage": "治疗",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "949a046e-693a-4904-b664-76eca8c908e0"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "104edac4-e75a-4416-b927-426a33834624"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "da51afa5-7468-4f39-b56c-9d6d7ff7ffd9"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-004#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "886a43a4-a4f3-4c0e-b533-6c66a95c3454",
+                "68602b39-a6d2-44b2-8b9d-43ac4c782b08",
+                "6e1a6f39-0491-44d8-979c-0115bccaba20"
+              ],
+              "evidence_seqs": [
+                5,
+                6,
+                7
+              ],
+              "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+              "run_index": 1
+            },
+            "CASE-004#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "bdbffd83-f736-4fa5-bfff-643f3fb76bd6",
+                "29926b91-9115-4203-a5e9-405aab4a28ac",
+                "0b39b29c-07b0-4c26-abb0-06d6eabc5563"
+              ],
+              "evidence_seqs": [
+                5,
+                6,
+                7
+              ],
+              "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+              "run_index": 2
+            },
+            "CASE-004#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "76937cfe-0fa5-4607-9479-efc822bb7916",
+                "c47e179c-a961-4911-9e94-01d7efda82aa",
+                "c22f8f91-3cb5-45f3-912e-2f76df07266c"
+              ],
+              "evidence_seqs": [
+                5,
+                6,
+                7
+              ],
+              "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        }
+      ],
+      "feedback_runs": [
+        {
+          "run_id": "CASE-004#attempt-1",
+          "session_id": "0870974a-2c45-4ce9-b7d3-2f56c73a574f",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "继续按固定病史采集维度完整记录，确保每一分项均完整覆盖已获得信息与待进一步确认内容。",
+              "comment": "病史采集各分项均得满分，无已完成但未记录完整或待追问的维度，未体现具体信息缺口。",
+              "evidence_event_ids": [
+                "ed93daab-fcfa-4572-a0e3-d2d707fa5f48",
+                "2919ab80-a01e-4f4e-b501-dbfd04bc08ca",
+                "b8ed1d1c-1d67-4c9b-bfb2-c798ceb4d427",
+                "94ac20d8-6503-4334-9e46-81a68ec3c26a"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未满分维度补全检查选择项的采集与确认记录，逐项确认各检查选择的适用条件与待追问内容。",
+              "comment": "检查选择前两项已满分，后三项存在得分缺口：检查选择分项未全部按教学要求完成记录与确认，存在部分完成或记录缺失。",
+              "evidence_event_ids": [
+                "886a43a4-a4f3-4c0e-b533-6c66a95c3454",
+                "68602b39-a6d2-44b2-8b9d-43ac4c782b08",
+                "6e1a6f39-0491-44d8-979c-0115bccaba20"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补全鉴别诊断项的完整记录与判断依据，逐项确认待进一步明确的鉴别维度，确保该项完整完成。",
+              "comment": "鉴别诊断两项均得1分/满分，存在得分缺口，鉴别诊断的完成程度未达到满分要求，记录存在缺失或未充分完善。",
+              "evidence_event_ids": [
+                "2919ab80-a01e-4f4e-b501-dbfd04bc08ca",
+                "41b282f1-6e1d-4541-be5e-111735dcb028",
+                "ed93daab-fcfa-4572-a0e3-d2d707fa5f48",
+                "b8ed1d1c-1d67-4c9b-bfb2-c798ceb4d427"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "维持诊断环节的完整记录与判断流程，保持该分项已取得的完整完成状态。",
+              "comment": "诊断已得2分/满分，未发现实际缺口，完成程度达到满分要求。",
+              "evidence_event_ids": [
+                "d9b6d9c3-4177-4098-8002-8b36a34c595f"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对治疗环节按「相关已回报检查→执行状态」补全对应关系，对相关已回报检查为空的处置补充与实际已回报检查的对应记录，仅按已列记录陈述执行状态。",
+              "comment": "相关已回报检查为胸部X线（结果右下肺斑片状浸润影，回报时间分30）；「经验性抗感染治疗」为30分已执行，「吸氧并监测血氧」为30分已执行，但「吸氧并监测血氧」相关已回报检查为空，执行状态记录已完成，未体现与检查的直接对应回报。",
+              "evidence_event_ids": [
+                "dad4b720-5fa7-4a1e-91cd-86202814d99e",
+                "949a046e-693a-4904-b664-76eca8c908e0"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-004#attempt-2",
+          "session_id": "96b832f3-94dc-45e5-9cb4-c5bae426d0d9",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "维持现有完整病史采集流程，继续按规范逐项落实病史采集要求，确保后续记录不出现缺项。",
+              "comment": "病史采集各维度均得满分，未发现记录缺失或待追问的采集缺口。",
+              "evidence_event_ids": [
+                "26ee0dbe-c6a1-43b7-a626-6d3135e4f1ae",
+                "7b605db1-1b1f-4bce-bc48-6e7e35dc173d",
+                "08925ab5-d643-4b22-ad3b-0ebef3546e2c",
+                "aa32c006-57d7-4c20-9e9e-7eea13718438"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补全未满分检查子项的采集与选择依据，明确待追问的维度并完成对应确认，只补充缺失的维度。",
+              "comment": "检查选择整体得满分，但其余三个子项存在未满分，存在部分子项未完整完成的缺口。",
+              "evidence_event_ids": [
+                "bdbffd83-f736-4fa5-bfff-643f3fb76bd6",
+                "29926b91-9115-4203-a5e9-405aab4a28ac",
+                "0b39b29c-07b0-4c26-abb0-06d6eabc5563"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "围绕未满分子项补充待追问的鉴别维度，完成对应鉴别信息的确认，不涉及已完成的维度。",
+              "comment": "鉴别诊断存在未满分子项，提示鉴别方向或相关鉴别要素的完善存在缺口。",
+              "evidence_event_ids": [
+                "7b605db1-1b1f-4bce-bc48-6e7e35dc173d",
+                "49970b01-e6d5-4c36-bdbb-dd1ee8df2260",
+                "26ee0dbe-c6a1-43b7-a626-6d3135e4f1ae",
+                "08925ab5-d643-4b22-ad3b-0ebef3546e2c"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有完整诊断流程，持续规范诊断记录，确保诊断环节各记录要素完整无缺项。",
+              "comment": "诊断整体得满分，未发现记录缺失或待追问的缺口。",
+              "evidence_event_ids": [
+                "9c9940ae-47e3-474a-b582-eacfe194be65"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未满分治疗子项，补全待追问的处置执行确认维度，与已回报检查对应明确执行状态，仅补充缺失维度。",
+              "comment": "治疗存在未满分子项，即治疗执行与相关检查回报对应存在缺口，执行状态与已回报检查的对应关系需进一步明确。",
+              "evidence_event_ids": [
+                "028d4b4f-bcc7-423f-83a5-745605ca4b7b",
+                "104edac4-e75a-4416-b927-426a33834624"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-004#attempt-3",
+          "session_id": "8a59de55-4f42-4f8a-a807-557045f60002",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "维持现有采集质量，继续按规范完整记录病史相关教学动作，确保后续可追溯。",
+              "comment": "病史采集各维度均得满分，实际未记录教学动作缺口。",
+              "evidence_event_ids": [
+                "828db734-15bf-47ec-a18d-620e90193cba",
+                "e8ddedff-cece-4cc9-a1d6-56c79f993ff2",
+                "0b10a1b5-d6b8-4754-81f9-275f757ab040",
+                "a147ddfa-3227-48bc-86b1-3d3bf0d0d1fc"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "围绕尚未完整的检查选择维度补充完整评估记录，明确待补齐的具体选择依据与判定要点。",
+              "comment": "检查选择存在部分完成缺口，仅部分维度已获完整评价。",
+              "evidence_event_ids": [
+                "76937cfe-0fa5-4607-9479-efc822bb7916",
+                "c47e179c-a961-4911-9e94-01d7efda82aa",
+                "c22f8f91-3cb5-45f3-912e-2f76df07266c"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未满分项补齐鉴别诊断相关的教学动作记录，明确待完善的具体鉴别维度与判断依据。",
+              "comment": "鉴别诊断存在未满分项，对应教学动作记录缺失或仅部分完成。",
+              "evidence_event_ids": [
+                "e8ddedff-cece-4cc9-a1d6-56c79f993ff2",
+                "50459ed0-f9ce-4fbd-ba07-f7c362e3b0d5",
+                "828db734-15bf-47ec-a18d-620e90193cba",
+                "0b10a1b5-d6b8-4754-81f9-275f757ab040"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "保持现有诊断环节完整记录，确保诊断相关教学动作完整可追溯，维持现有评分完整性。",
+              "comment": "诊断环节得满分，实际未记录教学动作缺口。",
+              "evidence_event_ids": [
+                "dad47950-3db1-4d63-a954-fffeb2d1cccb"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未满分项补充治疗依据相关的完整记录，明确待完善的治疗评估维度与执行状态记录，不延伸推断未列出的处置状态。",
+              "comment": "治疗环节存在未满分项，相关已回报检查与执行状态仅能按记录陈述，存在部分完成缺口。",
+              "evidence_event_ids": [
+                "8d290075-985e-4474-85c5-8084d9cd4d80",
+                "da51afa5-7468-4f39-b56c-9d6d7ff7ffd9"
+              ]
+            }
+          ]
+        }
+      ],
+      "feedback_source_ok": true,
+      "feedback_content_ok": true,
+      "status": "consistent"
+    },
+    {
+      "public_id": "CASE-005",
+      "case_id": "DKA-001",
+      "case_version_plan": 2,
+      "case_versions_seen": [
+        2
+      ],
+      "runs_required": 3,
+      "completed_runs": 3,
+      "failed_runs": 0,
+      "retries": [],
+      "items": [
+        {
+          "item_id": "f_polyuria",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7849bc0e-b7a1-4d4f-ae9c-47fa3d0f5141"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "bd6756fa-a117-4e90-86da-835efc36e8b2"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b68d8058-23c4-4d08-b6ef-3c0282f5830a"
+              ],
+              "evidence_seqs": [
+                1
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "546d2036-9ef1-4faf-ba56-8a6683c9191b"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "4aafe8c2-fae5-4d85-8c00-72a878675762"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "d9528a30-06e7-441b-99bf-3223a7652235"
+              ],
+              "evidence_seqs": [
+                2
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "eec64d20-0e38-4c97-9708-c3879f4e406a"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b4f33221-93fa-4d7d-9099-eb891a4ccf9f"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b35a1df5-b78d-42df-8275-4958028fa7dc"
+              ],
+              "evidence_seqs": [
+                3
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "f_insulin",
+          "stage": "病史采集",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8235922e-6c2a-4dad-af74-ae139920dc3c"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8428d2fa-3693-47cb-9383-51a4fa1d6e25"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3588f2e2-6e9b-432d-9723-3622b1b3b2d4"
+              ],
+              "evidence_seqs": [
+                4
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "cc09061f-f949-4ce4-a417-9496ff4d7a49"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "eea41b11-7c50-45b9-9b97-d71f50e1e86d"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3952c91b-98d8-41ae-b498-d7ba39b7a494"
+              ],
+              "evidence_seqs": [
+                5
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_ketone",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ede193b5-baf8-4cb1-acb7-c35310685748"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3f8729cc-4574-433c-b510-e3693b1ed052"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8e65e4fd-3158-49a5-8077-a874c9d49acc"
+              ],
+              "evidence_seqs": [
+                6
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "ex_abg",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "8abf62f8-5f5f-4cf5-ab79-9415f6088806"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "5b6bf809-9383-4cc9-a5a7-8a8a8cf0ee8f"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "b6321008-28b5-4ddf-aeb3-2fbe94410d3e"
+              ],
+              "evidence_seqs": [
+                7
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "546d2036-9ef1-4faf-ba56-8a6683c9191b",
+                "2fd46ba6-f68f-494c-9426-fe034bcea5ef"
+              ],
+              "evidence_seqs": [
+                2,
+                8
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "4aafe8c2-fae5-4d85-8c00-72a878675762",
+                "2aa9cf36-a5d9-40a4-ad73-a5164f91b775"
+              ],
+              "evidence_seqs": [
+                2,
+                8
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "d9528a30-06e7-441b-99bf-3223a7652235",
+                "66eeee6f-8580-4485-a685-30670e03673d"
+              ],
+              "evidence_seqs": [
+                2,
+                8
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "hyperosmolar_state",
+          "stage": "鉴别诊断",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2fd46ba6-f68f-494c-9426-fe034bcea5ef"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "2aa9cf36-a5d9-40a4-ad73-a5164f91b775"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "66eeee6f-8580-4485-a685-30670e03673d"
+              ],
+              "evidence_seqs": [
+                8
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "diabetic_ketoacidosis",
+          "stage": "诊断",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "7195d84b-ea25-4920-82d0-64e56b6af454"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "cd497405-5722-4ba6-bc9f-abf3bd2e919d"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "e681683b-5a86-4cd6-985c-c8f16b70fa2e"
+              ],
+              "evidence_seqs": [
+                11
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "fluids_insulin",
+          "stage": "治疗",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c3f32aef-0bb9-4778-99d8-68199f19f8fc"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "db493448-13cc-4611-9b86-f996266f413f"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 2.0,
+              "max_score": 2.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "ed580b90-04f8-49ce-8f6c-acaecd5de816"
+              ],
+              "evidence_seqs": [
+                12
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "monitoring",
+          "stage": "治疗",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3b2b3446-c1f9-43d0-9d27-d4798d91111c"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "669d4f98-673c-4f0d-a956-b86826e2c5ad"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "c87f6a43-5dac-4467-bebb-5c58a3c8434b"
+              ],
+              "evidence_seqs": [
+                13
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "runs": {
+            "CASE-005#attempt-1": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "cc09061f-f949-4ce4-a417-9496ff4d7a49",
+                "ede193b5-baf8-4cb1-acb7-c35310685748",
+                "8abf62f8-5f5f-4cf5-ab79-9415f6088806"
+              ],
+              "evidence_seqs": [
+                5,
+                6,
+                7
+              ],
+              "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+              "run_index": 1
+            },
+            "CASE-005#attempt-2": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "eea41b11-7c50-45b9-9b97-d71f50e1e86d",
+                "3f8729cc-4574-433c-b510-e3693b1ed052",
+                "5b6bf809-9383-4cc9-a5a7-8a8a8cf0ee8f"
+              ],
+              "evidence_seqs": [
+                5,
+                6,
+                7
+              ],
+              "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+              "run_index": 2
+            },
+            "CASE-005#attempt-3": {
+              "score": 1.0,
+              "max_score": 1.0,
+              "direction": "hit",
+              "evidence_event_ids": [
+                "3952c91b-98d8-41ae-b498-d7ba39b7a494",
+                "8e65e4fd-3158-49a5-8077-a874c9d49acc",
+                "b6321008-28b5-4ddf-aeb3-2fbe94410d3e"
+              ],
+              "evidence_seqs": [
+                5,
+                6,
+                7
+              ],
+              "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+              "run_index": 3
+            }
+          },
+          "directions": [
+            "hit",
+            "hit",
+            "hit"
+          ],
+          "consistent": true,
+          "differences": []
+        }
+      ],
+      "feedback_runs": [
+        {
+          "run_id": "CASE-005#attempt-1",
+          "session_id": "0d6306b2-07bc-49aa-98f8-e67cb66b3d28",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "后续采集保持各维度信息完整，对仍需进一步确认的维度继续追问，以完整覆盖病史采集要求。",
+              "comment": "病史采集环节已完整获取所记录的临床信息，未见记录缺失或部分完成情形。",
+              "evidence_event_ids": [
+                "7849bc0e-b7a1-4d4f-ae9c-47fa3d0f5141",
+                "546d2036-9ef1-4faf-ba56-8a6683c9191b",
+                "eec64d20-0e38-4c97-9708-c3879f4e406a",
+                "8235922e-6c2a-4dad-af74-ae139920dc3c"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未完成检查维度补全相关检查选择，按检查选择要求逐项确认并完善，补全缺失的采集内容。",
+              "comment": "检查选择环节存在未满分项，部分检查维度未完成，记录存在记录缺失或部分完成情形。",
+              "evidence_event_ids": [
+                "cc09061f-f949-4ce4-a417-9496ff4d7a49",
+                "ede193b5-baf8-4cb1-acb7-c35310685748",
+                "8abf62f8-5f5f-4cf5-ab79-9415f6088806"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未完成的鉴别维度补充相关鉴别分析，按鉴别诊断要求逐项完善，补全缺失的鉴别判断内容。",
+              "comment": "鉴别诊断环节存在未满分项，鉴别维度存在记录缺失或部分完成情形。",
+              "evidence_event_ids": [
+                "546d2036-9ef1-4faf-ba56-8a6683c9191b",
+                "2fd46ba6-f68f-494c-9426-fe034bcea5ef"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对待追问的诊断维度继续追问并完善，补全诊断判断中缺失的维度内容，确保诊断判断完整。",
+              "comment": "诊断环节已取得与待追问，诊断判断已部分完成，存在记录缺失或部分完成情形。",
+              "evidence_event_ids": [
+                "7195d84b-ea25-4920-82d0-64e56b6af454"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对转入监护并监测电解质与血糖这一未见执行记录的处置，按治疗监测要求完成对应执行与记录，补全待执行的监测维度。",
+              "comment": "治疗依据中补液并启动胰岛素治疗已有动脉血气分析相关回报记录，转入监护并监测电解质与血糖未见执行记录；相关已回报检查与执行状态已回报。",
+              "evidence_event_ids": [
+                "c3f32aef-0bb9-4778-99d8-68199f19f8fc",
+                "3b2b3446-c1f9-43d0-9d27-d4798d91111c"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-005#attempt-2",
+          "session_id": "4ed086d1-72db-46ff-89fc-a1f36602e9c6",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议针对尚未取得的病史维度继续追问，补全采集记录。",
+              "comment": "患者相关病史采集未取得完整记录，存在记录缺失，存在待进一步追问的维度。",
+              "evidence_event_ids": [
+                "bd6756fa-a117-4e90-86da-835efc36e8b2",
+                "4aafe8c2-fae5-4d85-8c00-72a878675762",
+                "b4f33221-93fa-4d7d-9099-eb891a4ccf9f",
+                "8428d2fa-3693-47cb-9383-51a4fa1d6e25"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议补全未完成的检查选择分项，确保相关检查选择记录完整。",
+              "comment": "部分检查选择项未达到满分要求，检查选择存在记录缺口或未完成的分项。",
+              "evidence_event_ids": [
+                "eea41b11-7c50-45b9-9b97-d71f50e1e86d",
+                "3f8729cc-4574-433c-b510-e3693b1ed052",
+                "5b6bf809-9383-4cc9-a5a7-8a8a8cf0ee8f"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议针对尚未完成的鉴别维度继续补充，完善鉴别诊断记录。",
+              "comment": "鉴别诊断未取得完整记录，存在记录缺失，部分鉴别维度待完善。",
+              "evidence_event_ids": [
+                "4aafe8c2-fae5-4d85-8c00-72a878675762",
+                "2aa9cf36-a5d9-40a4-ad73-a5164f91b775"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议补全未完成的诊断分项，确保诊断记录完整准确。",
+              "comment": "诊断环节存在记录缺口，部分诊断项未完成，需补全诊断记录。",
+              "evidence_event_ids": [
+                "cd497405-5722-4ba6-bc9f-abf3bd2e919d"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "建议针对未见执行记录的监护处置补充执行确认，并持续跟进已执行处置的相关检查回报。",
+              "comment": "相关已回报检查为动脉血气分析（结果：代谢性酸中毒），处置「补液并启动胰岛素治疗」的执行状态为20分已执行；处置「转入监护并监测电解质与血糖」未见执行记录，无相关已回报检查。",
+              "evidence_event_ids": [
+                "db493448-13cc-4611-9b86-f996266f413f",
+                "669d4f98-673c-4f0d-a956-b86826e2c5ad"
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": "CASE-005#attempt-3",
+          "session_id": "8bd72b06-92c7-4391-843c-ecee99403c4a",
+          "source": "nexent",
+          "review_status": "pending_teacher_review",
+          "directions": [
+            {
+              "stage": "病史采集",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补全缺失的病史采集维度，逐项确认症状信息是否已完整采集，待追问未明确的部分。",
+              "comment": "病史采集第4项得分未满，存在记录缺失或部分完成的教学动作缺口：未完整采集对应症状细节，未完成全部采集维度。",
+              "evidence_event_ids": [
+                "b68d8058-23c4-4d08-b6ef-3c0282f5830a",
+                "d9528a30-06e7-441b-99bf-3223a7652235",
+                "b35a1df5-b78d-42df-8275-4958028fa7dc",
+                "3588f2e2-6e9b-432d-9723-3622b1b3b2d4"
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补全未完成的检查选择环节动作，核对所选检查与所需评估维度的对应情况，待追问未明确部分。",
+              "comment": "检查选择第1项得分未满，存在记录缺失或部分完成的教学动作缺口：检查选择相关记录未完整落实。",
+              "evidence_event_ids": [
+                "3952c91b-98d8-41ae-b498-d7ba39b7a494",
+                "8e65e4fd-3158-49a5-8077-a874c9d49acc",
+                "b6321008-28b5-4ddf-aeb3-2fbe94410d3e"
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补全鉴别诊断环节的判定与记录动作，逐项核对诊断鉴别依据，待追问未明确部分。",
+              "comment": "鉴别诊断两项均得分未满，存在记录缺失或部分完成的教学动作缺口：鉴别诊断相关记录未完整完成。",
+              "evidence_event_ids": [
+                "d9528a30-06e7-441b-99bf-3223a7652235",
+                "66eeee6f-8580-4485-a685-30670e03673d"
+              ]
+            },
+            {
+              "stage": "诊断",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "补全诊断环节的记录与确认动作，核对诊断依据与记录完整性，待追问未明确部分。",
+              "comment": "诊断环节得分未满，存在记录缺失或部分完成的教学动作缺口：诊断相关记录未完整落实。",
+              "evidence_event_ids": [
+                "e681683b-5a86-4cd6-985c-c8f16b70fa2e"
+              ]
+            },
+            {
+              "stage": "治疗",
+              "missed_item_ids": [],
+              "direction": "保持",
+              "feedback_available": true,
+              "improvement": "针对未见执行记录的治疗处置，补充该处置的执行与相关检查回报记录，待追问相关检查与处置完成情况。",
+              "comment": "治疗环节第一项得分未满，治疗依据中补液并启动胰岛素治疗已执行（相关已回报检查：动脉血气分析，结果为代谢性酸中毒），转入监护并监测电解质与血糖未见执行记录、无相关已回报检查。",
+              "evidence_event_ids": [
+                "ed580b90-04f8-49ce-8f6c-acaecd5de816",
+                "c87f6a43-5dac-4467-bebb-5c58a3c8434b"
+              ]
+            }
+          ]
+        }
+      ],
+      "feedback_source_ok": true,
+      "feedback_content_ok": true,
+      "status": "consistent"
+    }
+  ],
+  "totals": {
+    "cases": 5,
+    "cases_consistent": 5,
+    "runs_required": 15,
+    "runs_completed": 15,
+    "runs_failed": 0,
+    "retries": 0
+  },
+  "pass": true,
+  "criteria": "5 例各 3 次首次尝试完成、每个评分项方向一致、反馈来源为要求的真实平台；失败与重试不并入成功分母。",
+  "model_id": "未记录（当前回执不含型号或推理档字段）",
+  "reasoning_effort": "未记录（当前回执不含型号或推理档字段）",
+  "server_modes": [
+    "nexent"
+  ],
+  "version_conflicts": [],
+  "duplicate_runs": [],
+  "formal_errors": [],
+  "formal_o9_pass": true,
+  "source_reports": [
+    "o9-20261213-183705-e84b0caf"
+  ],
+  "output": "E:\\AI数字病人临床思维训练\\local-only\\o9-real-1797158221863730100-summary"
+}
