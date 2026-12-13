@@ -136,6 +136,20 @@
       "version_or_date": "2021-07",
       "locator": "病史与实验室检查",
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/diagnosis"
+    },
+    {
+      "source_id": "src_nhlbi_pneumonia",
+      "title": "NHLBI Pneumonia Diagnosis",
+      "version_or_date": "2022-03-24",
+      "locator": "Diagnostic tests and procedures，Blood tests 条目，complete blood count (CBC)",
+      "url": "https://www.nhlbi.nih.gov/health/pneumonia/diagnosis"
+    },
+    {
+      "source_id": "src_nhlbi_stroke",
+      "title": "NHLBI Stroke Diagnosis",
+      "version_or_date": "2023-05-26",
+      "locator": "Medical history and physical exam，询问表现和起始时间的句子",
+      "url": "https://www.nhlbi.nih.gov/health/stroke/diagnosis"
     }
   ],
   "existing_basis_sources": {
@@ -433,37 +447,6 @@
         },
         "stages": [
           "病史采集"
-        ]
-      }
-    },
-    {
-      "basis_id": "sb_cap_exam",
-      "title": "CAP-001 检查选择评分依据（候选）",
-      "source_ids": [
-        "src_cap_ats_2025",
-        "src_cap_ats_idsa_2019"
-      ],
-      "support": "2019 ATS/IDSA Table 1 将白细胞、血小板减少列入重症分层。其问题 1、2 讨论痰与血培养。本病例血常规用于评估感染，开单适用条件待核。",
-      "conditions": "仅适用于 CAP-001 v2；影像时机、严重度和氧合阈值待临床确认。",
-      "exceptions": "资源受限、妊娠和特殊人群的替代检查未在本病例定义。",
-      "review_status": "draft_unreviewed",
-      "clinical_review_status": "pending",
-      "pending_questions": [
-        "胸部 X 线、血常规、血氧饱和度是否均必须？",
-        "哪些严重度或例外下不应扣分？"
-      ],
-      "source_quality": "candidate_literature",
-      "applies_to": {
-        "cases": [
-          "CAP-001"
-        ],
-        "versions": {
-          "CAP-001": [
-            2
-          ]
-        },
-        "stages": [
-          "检查选择"
         ]
       }
     },
@@ -1240,6 +1223,72 @@
         "src_nsw_ecat_abdominal": "Pathology 第 2 项 Urinalysis。",
         "src_niddk_appy_2021": "Lab tests 第 3 项，尿液检查与泌尿系统鉴别。"
       }
+    },
+    {
+      "basis_id": "sb_pneumonia_ex_cbc",
+      "title": "血常规评估感染",
+      "source_ids": [
+        "src_nhlbi_pneumonia"
+      ],
+      "support": "NHLBI 在疑似肺炎的诊断检查中列举血常规，用于评估免疫系统对感染的反应。",
+      "conditions": "CAP-001 v2 疑诊场景，限于核对教学动作。",
+      "exceptions": "资料为患者教育，未规定所有情形必须检查，也不单凭血常规判断病原。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "哪些替代路径可接受，怎样计分？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "CAP-001"
+        ],
+        "versions": {
+          "CAP-001": [
+            2
+          ]
+        },
+        "stages": [
+          "检查选择"
+        ],
+        "item_id": "ex_cbc"
+      },
+      "located_references": {
+        "src_nhlbi_pneumonia": "Diagnostic tests and procedures，Blood tests 条目，complete blood count (CBC)"
+      }
+    },
+    {
+      "basis_id": "sb_stroke_f_symptom_detail",
+      "title": "询问卒中具体表现",
+      "source_ids": [
+        "src_nhlbi_stroke"
+      ],
+      "support": "NHLBI 明确提及医生向患者或家属询问症状和体征。",
+      "conditions": "STROKE-001 v2 疑诊场景，限于核对教学动作。",
+      "exceptions": "未规定所有症状必须在同一轮问出，也没有指定手、腿、嘴角三部分的评分方式。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "哪些替代路径可接受，怎样计分？"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "STROKE-001"
+        ],
+        "versions": {
+          "STROKE-001": [
+            2
+          ]
+        },
+        "stages": [
+          "病史采集"
+        ],
+        "item_id": "f_symptom_detail"
+      },
+      "located_references": {
+        "src_nhlbi_stroke": "Medical history and physical exam，询问表现和起始时间的句子"
+      }
     }
   ],
   "case_versions": {
@@ -1413,15 +1462,16 @@
         "病史采集": {
           "basis_ids": [
             "sb_stroke_onset",
-            "sb_stroke_history",
-            "sb_stroke_anticoag"
+            "sb_stroke_f_symptom_detail",
+            "sb_stroke_anticoag",
+            "sb_stroke_history"
           ],
           "items": {
             "f_onset_time": [
               "sb_stroke_onset"
             ],
             "f_symptom_detail": [
-              "sb_stroke_history"
+              "sb_stroke_f_symptom_detail"
             ],
             "f_anticoag": [
               "sb_stroke_anticoag"
@@ -1513,8 +1563,8 @@
         },
         "检查选择": {
           "basis_ids": [
-            "sb_cap_exam",
             "sb_cap_cxr",
+            "sb_pneumonia_ex_cbc",
             "sb_cap_spo2"
           ],
           "items": {
@@ -1522,7 +1572,7 @@
               "sb_cap_cxr"
             ],
             "ex_cbc": [
-              "sb_cap_exam"
+              "sb_pneumonia_ex_cbc"
             ],
             "ex_spo2": [
               "sb_cap_spo2"
@@ -1653,7 +1703,7 @@
       "2": {
         "ex_us": {
           "support": "WSES 2025 完整补充材料 eAppendix 3 KQ3 推荐 3.1：仅在 CT 不易取得或优先减少辐射、且结合 AIR/AAS 风险分层时，可将超声作为低剂量 CT 的替代；可用时优先考虑低剂量 CT。",
-          "teaching_setting": "病例未记录 AIR/AAS 评分、CT 可及性或减少辐射的理由，推荐适用性未建立；腹部超声 2 分仍属项目教学设定。"
+          "teaching_setting": "病例未记录 AIR/AAS 评分、CT 可及性或减少辐射的理由，推荐适用性未建立；腹部超声 2 分仍属项目教学设定。 待裁定项：缺 AIR/AAS 分层及影像资源条件。需裁定本例超声与其他影像路径可否等价。"
         },
         "f_pain_migration": {
           "teaching_setting": "项目将“腹痛部位变化”设为 1 分，原文不规定权重或给分条件。"
@@ -1678,23 +1728,23 @@
         },
         "ureteral_stone": {
           "support": "已核读 WSES 2025 急性阑尾炎指南补充材料 eAppendix 1、3、5；这些推荐讨论风险分层、疑似阑尾炎影像和无并发症阑尾炎治疗，未提供本评分项所要求的“输尿管结石反对证据”具体规则。",
-          "teaching_setting": "结石反对证据的事实选择与 1 分权重均为项目教学设定，需临床审核。"
+          "teaching_setting": "结石反对证据的事实选择与 1 分权重均为项目教学设定，需临床审核。 待裁定项：核定尿检及疼痛转移分别能否作为结石反证，是否允许其他证据。"
         },
         "gastroenteritis": {
           "support": "已核读 WSES 2025 急性阑尾炎指南补充材料 eAppendix 1、3、5；所查推荐未规定急性胃肠炎的支持/反对证据组合。",
-          "teaching_setting": "鉴别证据组合与 1 分权重均为项目教学设定，需临床审核。"
+          "teaching_setting": "鉴别证据组合与 1 分权重均为项目教学设定，需临床审核。 待裁定项：核定消化道表现和疼痛演变的正反证据组合，明确每侧最低要求。"
         },
         "acute_appendicitis": {
           "support": "WSES 2025 指南补充材料 eAppendix 1 KQ1 推荐 1 建议使用 AIR、AAS、PAS 临床及实验室风险评分指导疑似阑尾炎初始诊断工作；并非对本例单独提交诊断动作或项目评分的直接规则。",
-          "teaching_setting": "病例未冻结上述风险评分；直接诊断是否满足本量表的给分规则及 2 分权重待临床审核。"
+          "teaching_setting": "病例未冻结上述风险评分；直接诊断是否满足本量表的给分规则及 2 分权重待临床审核。 待裁定项：病例未计算风险评分。需区分临床诊断与本项目接受的诊断名称。"
         },
         "surgical_consult": {
           "support": "WSES 2025 指南补充材料 eAppendix 5 KQ5 推荐 5.1 允许符合条件的无并发症成人在监测与共同决策下将抗生素作为阑尾切除的替代方案；未规定“完成外科会诊”这一过程动作。",
-          "teaching_setting": "病例未登记无并发症判定、监测或共同决策；会诊动作及 2 分权重为项目设定，待临床审核。"
+          "teaching_setting": "病例未登记无并发症判定、监测或共同决策；会诊动作及 2 分权重为项目设定，待临床审核。 待裁定项：需确定非手术路径的适用范围及会诊与手术准备是否分开计分。"
         },
         "fluids_antibiotics": {
           "support": "WSES 2025 指南补充材料 eAppendix 5 KQ5 推荐 5.1 讨论符合条件的无并发症成人在监测与共同决策下采用抗生素替代阑尾切除；未覆盖补液方案、抗菌药物选择/剂量或本病例给分规则。",
-          "teaching_setting": "病例分项未写补液指征、药物方案或上述适用条件；1 分权重为项目教学设定，待临床审核。"
+          "teaching_setting": "病例分项未写补液指征、药物方案或上述适用条件；1 分权重为项目教学设定，待临床审核。 待裁定项：需分别确认禁食、补液和抗菌治疗的时点及不适用情形。"
         }
       }
     },
@@ -1702,19 +1752,48 @@
       "2": {
         "f_dyspnea": {
           "support": "2019 ATS/IDSA 的 16 个推荐问题和 2025 ATS 的四个问题均未直接要求同时询问活动后气短与休息缓解。",
-          "teaching_setting": "项目量表的两项信息合计 1 分。报告 index 为 35、36、39、40 的评分差异及 37、41 的教学歧义均为 0/1，仅记录到活动后气短。38、42 是明确追问休息缓解后得到两项信息的 1/1 对照。"
+          "teaching_setting": "项目量表的两项信息合计 1 分。报告 index 为 35、36、39、40 的评分差异及 37、41 的教学歧义均为 0/1，仅记录到活动后气短。38、42 是明确追问休息缓解后得到两项信息的 1/1 对照。 待裁定项：裁定气短和休息缓解是否均必问。对照 index 35–42 的明确追问、同义重复及含糊追问。"
         },
         "ex_cxr": {
           "teaching_setting": "2 分、critical 和模拟 30 分钟回报均由项目设定。",
           "support": "2007 年 IDSA/ATS 对临床疑似肺炎者的常规评估明确提出胸部 X 线用于确诊和鉴别。本病例为成人疑似 CAP 初评。"
         },
         "ex_cbc": {
-          "support": "2019 ATS/IDSA Table 1 将白细胞、血小板减少列入重症分层。其问题 1、2 讨论痰与血培养。本病例血常规用于评估感染，开单适用条件待核。",
-          "teaching_setting": "血常规开单 1 分。培养与血常规是不同检查；现有条文没有解决本例感染评估的给分条件。"
+          "support": "NHLBI 在疑似肺炎的诊断检查中列举血常规，用于评估免疫系统对感染的反应。",
+          "teaching_setting": "1 分为项目教学设定。资料为患者教育，未规定所有情形必须检查，也不单凭血常规判断病原。"
         },
         "ex_spo2": {
           "teaching_setting": "1 分和模拟回报 92% 为项目设定。临床处置阈值、PaO2/FiO2 与该读数之间的换算未作验证。",
           "support": "2007 年 IDSA/ATS 在诊断评估段明确提出脉搏血氧筛查，用于发现低氧，支持本病例初评时测量血氧饱和度。"
+        },
+        "f_fever_detail": {
+          "teaching_setting": "待裁定项：询问发热程度和寒战是否分别取得信息，测温记录能否替代问诊。"
+        },
+        "f_cough": {
+          "teaching_setting": "待裁定项：需裁定咳嗽、痰和胸痛三种信息是否均须问到，主动披露是否计入。"
+        },
+        "f_hx": {
+          "teaching_setting": "待裁定项：吸烟、基础病和过敏史合并计分的必要性与部分完成规则待定。"
+        },
+        "acute_bronchitis": {
+          "teaching_setting": "待裁定项：核对咳嗽与影像、指氧作为支气管炎正反证据的权重和可替代性。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+        },
+        "pulmonary_embolism": {
+          "teaching_setting": "待裁定项：发热、胸片能否按项目规则充当反证需专项审核，不能据此直接排除。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+        },
+        "community_acquired_pneumonia": {
+          "teaching_setting": "待裁定项：核定仅提交肺炎或细菌性肺炎是否足以证明社区获得性，是否需补采集地点。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+        },
+        "antibiotics": {
+          "teaching_setting": "待裁定项：病例缺就诊场景和完整用药前提，需核定执行时点、适用范围及例外。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+        },
+        "oxygen_support": {
+          "teaching_setting": "待裁定项：单个模拟指氧读数不足以确认给氧及监测的合并计分条件。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
         }
       }
     },
@@ -1733,7 +1812,34 @@
           "teaching_setting": "本版按 f_onset_time#a1 问答证据计 2 分；报告编号 87、报告编号 91 的教学歧义待审。"
         },
         "f_anticoag": {
-          "teaching_setting": "当前按 ASK 事件命中复合事实 f_anticoag 计 1 分；没有四个独立计分条件。报告编号 105、报告编号 110 保留待审。"
+          "teaching_setting": "当前按 ASK 事件命中复合事实 f_anticoag 计 1 分；没有四个独立计分条件。报告编号 105、报告编号 110 保留待审。 本次重放 index 105、110 询问出血时不再同时取得外伤史，两条新训练均为 0/1。原报告 1/1 保留。 待裁定项：需裁定抗凝、出血、手术、外伤是否分开给分及末次用药信息的要求。"
+        },
+        "f_symptom_detail": {
+          "support": "NHLBI 明确提及医生向患者或家属询问症状和体征。",
+          "teaching_setting": "1 分为项目教学设定。未规定所有症状必须在同一轮问出，也没有指定手、腿、嘴角三部分的评分方式。"
+        },
+        "f_hx_af": {
+          "teaching_setting": "待裁定项：目前只要求房颤史首个片段，需核定是否另须规律用药史。对照 index 95、99。"
+        },
+        "intracerebral_hemorrhage": {
+          "teaching_setting": "待裁定项：核对病例的支持线索及影像反证，明确问诊与影像各自的证明范围。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+        },
+        "hypoglycemia": {
+          "teaching_setting": "待裁定项：需确认模拟定性血糖回报作为反证的适用时间及是否要求定量结果。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+        },
+        "acute_ischemic_stroke": {
+          "teaching_setting": "待裁定项：需区分量表接受的诊断表述与影像、病程能实际支持的确定程度。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+        },
+        "stroke_pathway": {
+          "teaching_setting": "待裁定项：核定启动通道及评估再灌注的操作证据，避免与已实施再灌注混淆。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+        },
+        "supportive_care": {
+          "teaching_setting": "待裁定项：需确定监护与支持治疗分别可接受的证据，不能只用笼统指令代替。",
+          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
         }
       }
     },
@@ -1744,10 +1850,37 @@
         },
         "ex_abg": {
           "support": "病例的检查名称和量表明确要求动脉血气。回报“代谢性酸中毒”未注明标本。共识的初始采样清单列出静脉血气，第 4 节治疗监测列出静脉 pH。该条款未直接支持本例指定动脉采样；是否需要动脉标本待临床与教学负责人裁定。",
-          "teaching_setting": "项目把 ex_abg 设为 1 分，是教学量表设定；原文支持初始酸碱评估（静脉血气），不支持“动脉”标本与分值。"
+          "teaching_setting": "项目把 ex_abg 设为 1 分，是教学量表设定；原文支持初始酸碱评估（静脉血气），不支持“动脉”标本与分值。 待裁定项：量表指定动脉，登记原文涉及静脉标本。需裁定是否允许替代及修改版本。"
         },
         "ex_glucose": {
           "teaching_setting": "项目把 ex_glucose 设为 1 分，是教学量表设定；原文支持初始血糖检测，不能由该条反推分值。病例回报“明显升高”为教学简化；诊断阈值与治疗期复测属另两件事，不与开单动作混同。"
+        },
+        "f_polyuria": {
+          "teaching_setting": "待裁定项：核定口渴、多饮和尿量或频率是否可替代，定性回答能否满足要求。"
+        },
+        "f_gi": {
+          "teaching_setting": "待裁定项：症状记录未规定恶心呕吐及腹痛的逐项问诊与部分给分方式。"
+        },
+        "f_hx": {
+          "teaching_setting": "待裁定项：既往治疗与最近停药属于不同事实，需裁定跨事实证据能否合并。对照 index 68、72。"
+        },
+        "f_insulin": {
+          "teaching_setting": "待裁定项：泛问停药时患者主动指明药名是否算明确问到胰岛素。对照 index 78、84。"
+        },
+        "gastroenteritis": {
+          "teaching_setting": "待裁定项：需核定病例消化道表现和代谢异常作为鉴别正反证据的组合。"
+        },
+        "hyperosmolar_state": {
+          "teaching_setting": "待裁定项：缺少定量渗透压，需明确重叠情况和证据不足时如何评分。"
+        },
+        "diabetic_ketoacidosis": {
+          "teaching_setting": "待裁定项：定性血糖、酮体和酸碱描述不足以逐一复核定量条件。"
+        },
+        "fluids_insulin": {
+          "teaching_setting": "待裁定项：缺少相应血钾信息。需裁定合并执行的前提与延后执行的例外。"
+        },
+        "monitoring": {
+          "teaching_setting": "待裁定项：需明确转入监护的独立条件及对电解质监测证据的要求。"
         }
       }
     }

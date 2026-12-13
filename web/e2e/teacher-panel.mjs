@@ -254,6 +254,15 @@ try {
   });
   await page.goto(stack.base + "/#/teacher/cases");
   const basis = heading("评分环节依据");
+  for (const [number, located, candidates, slug] of [
+    ["003", 5, 7, "stroke"], ["004", 3, 9, "pneumonia"], ["005", 2, 10, null], ["002", 7, 6, null],
+  ]) {
+    await page.locator("button.list-item").filter({hasText:"CASE-" + number}).filter({hasText:"v2"}).click();
+    await basis.getByText(new RegExp(`已定位 ${located} / 候选 ${candidates}`)).waitFor();
+    const links = basis.locator(`a[href="https://www.nhlbi.nih.gov/health/${slug}/diagnosis"]`);
+    ok("CASE-" + number + " 逐项裁定说明及新增来源", await basis.getByText(/待裁定项/).count() === candidates
+       && (!slug || await links.count() === 1));
+  }
   for (const [version, located, candidate] of [[2, 7, 6], [1, 0, 0]]) {
     await page.locator("button.list-item").filter({hasText:"CASE-002"}).filter({hasText:`v${version}`}).click();
     await basis.getByText(new RegExp(`已定位 ${located} / 候选 ${candidate}`)).waitFor();

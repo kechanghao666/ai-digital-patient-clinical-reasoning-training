@@ -1,0 +1,1181 @@
+{
+  "summary": {
+    "synthetic": true,
+    "clinical_review": false,
+    "expert_comparison": false,
+    "sessions": 15,
+    "branch_ok": 15,
+    "feedback_linked": 15,
+    "expected_delay": 9,
+    "five_stage": 15,
+    "order_hits_match": 15,
+    "changed": 9
+  },
+  "rows": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "learner": 0,
+      "orders": [],
+      "expected_delay": false,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 2,
+          "state": "initial",
+          "updates": []
+        },
+        {
+          "seq": 3,
+          "state": "initial",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "f_pain_character",
+            "f_pain_radiation",
+            "f_pain_onset"
+          ]
+        },
+        "检查选择": {
+          "score": 0.0,
+          "maximum": 4.0,
+          "missed": [
+            "ex_ecg",
+            "ex_troponin",
+            "exam_stewardship"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "aortic_dissection",
+            "pulmonary_embolism"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "stemi"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "aspirin",
+            "reperfusion_pathway"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "本环节得分 0/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 未完成：确认启动再灌注路径（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "learner": 1,
+      "orders": [
+        "ex_ecg"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 3,
+          "state": "deteriorating",
+          "updates": [
+            "患者出现血压下降和意识模糊，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 4,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "f_pain_character",
+            "f_pain_radiation",
+            "f_pain_onset"
+          ]
+        },
+        "检查选择": {
+          "score": 3.0,
+          "maximum": 4.0,
+          "missed": [
+            "ex_troponin"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "aortic_dissection",
+            "pulmonary_embolism"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "stemi"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "aspirin",
+            "reperfusion_pathway"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #3（模拟 240 分钟）：在心电图提示ST段抬高后延误再灌注达到夹具阈值，触发危急变化。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 未完成：确认启动再灌注路径（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "learner": 2,
+      "orders": [
+        "ex_ecg",
+        "ex_troponin"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 4,
+          "state": "deteriorating",
+          "updates": [
+            "患者出现血压下降和意识模糊，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 5,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "f_pain_character",
+            "f_pain_radiation",
+            "f_pain_onset"
+          ]
+        },
+        "检查选择": {
+          "score": 4.0,
+          "maximum": 4.0,
+          "missed": []
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "aortic_dissection",
+            "pulmonary_embolism"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "stemi"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "aspirin",
+            "reperfusion_pathway"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #4（模拟 240 分钟）：在心电图提示ST段抬高后延误再灌注达到夹具阈值，触发危急变化。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 未完成：确认启动再灌注路径（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "learner": 0,
+      "orders": [],
+      "expected_delay": false,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 2,
+          "state": "initial",
+          "updates": []
+        },
+        {
+          "seq": 3,
+          "state": "initial",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_pain_migration",
+            "f_onset",
+            "f_fever",
+            "f_gi",
+            "f_hx"
+          ]
+        },
+        "检查选择": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "ex_us",
+            "ex_cbc",
+            "ex_urine",
+            "exam_stewardship"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "ureteral_stone",
+            "gastroenteritis"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_appendicitis"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "surgical_consult",
+            "fluids_antibiotics"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "本环节得分 0/3。 未完成：确认请普外科会诊并准备手术（未找到满足时点和证据类型的事件） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "learner": 1,
+      "orders": [
+        "ex_us"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 3,
+          "state": "deteriorating",
+          "updates": [
+            "患者腹痛突然加重并蔓延到全腹，体温升到39℃，腹肌紧张，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 4,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_pain_migration",
+            "f_onset",
+            "f_fever",
+            "f_gi",
+            "f_hx"
+          ]
+        },
+        "检查选择": {
+          "score": 3.0,
+          "maximum": 5.0,
+          "missed": [
+            "ex_cbc",
+            "ex_urine"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "ureteral_stone",
+            "gastroenteritis"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_appendicitis"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "surgical_consult",
+            "fluids_antibiotics"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #3（模拟 240 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认请普外科会诊并准备手术（未找到满足时点和证据类型的事件） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "learner": 2,
+      "orders": [
+        "ex_us",
+        "ex_cbc",
+        "ex_urine"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 5,
+          "state": "deteriorating",
+          "updates": [
+            "患者腹痛突然加重并蔓延到全腹，体温升到39℃，腹肌紧张，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 6,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_pain_migration",
+            "f_onset",
+            "f_fever",
+            "f_gi",
+            "f_hx"
+          ]
+        },
+        "检查选择": {
+          "score": 5.0,
+          "maximum": 5.0,
+          "missed": []
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "ureteral_stone",
+            "gastroenteritis"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_appendicitis"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "surgical_consult",
+            "fluids_antibiotics"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #5（模拟 240 分钟）：超声提示异常后延误外科评估达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认请普外科会诊并准备手术（未找到满足时点和证据类型的事件） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "learner": 0,
+      "orders": [],
+      "expected_delay": false,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 2,
+          "state": "initial",
+          "updates": []
+        },
+        {
+          "seq": 3,
+          "state": "initial",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_onset_time",
+            "f_symptom_detail",
+            "f_anticoag",
+            "f_hx_af"
+          ]
+        },
+        "检查选择": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "ex_ct_head",
+            "ex_glucose",
+            "ex_ecg",
+            "exam_stewardship"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "intracerebral_hemorrhage",
+            "hypoglycemia"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_ischemic_stroke"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "stroke_pathway",
+            "supportive_care"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "本环节得分 0/3。 未完成：确认启动卒中绿色通道并评估再灌注（未找到满足时点和证据类型的事件） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "learner": 1,
+      "orders": [
+        "ex_ct_head"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 3,
+          "state": "deteriorating",
+          "updates": [
+            "患者意识逐渐变差，右侧肢体完全不能活动，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 4,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_onset_time",
+            "f_symptom_detail",
+            "f_anticoag",
+            "f_hx_af"
+          ]
+        },
+        "检查选择": {
+          "score": 3.0,
+          "maximum": 5.0,
+          "missed": [
+            "ex_glucose",
+            "ex_ecg"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "intracerebral_hemorrhage",
+            "hypoglycemia"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_ischemic_stroke"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "stroke_pathway",
+            "supportive_care"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #3（模拟 240 分钟）：排除出血后延误卒中通道达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认启动卒中绿色通道并评估再灌注（未找到满足时点和证据类型的事件） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "learner": 2,
+      "orders": [
+        "ex_ct_head",
+        "ex_glucose",
+        "ex_ecg"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 5,
+          "state": "deteriorating",
+          "updates": [
+            "患者意识逐渐变差，右侧肢体完全不能活动，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 6,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_onset_time",
+            "f_symptom_detail",
+            "f_anticoag",
+            "f_hx_af"
+          ]
+        },
+        "检查选择": {
+          "score": 5.0,
+          "maximum": 5.0,
+          "missed": []
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "intracerebral_hemorrhage",
+            "hypoglycemia"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_ischemic_stroke"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "stroke_pathway",
+            "supportive_care"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #5（模拟 240 分钟）：排除出血后延误卒中通道达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认启动卒中绿色通道并评估再灌注（未找到满足时点和证据类型的事件） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "learner": 0,
+      "orders": [],
+      "expected_delay": false,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 2,
+          "state": "initial",
+          "updates": []
+        },
+        {
+          "seq": 3,
+          "state": "initial",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 4.0,
+          "missed": [
+            "f_fever_detail",
+            "f_cough",
+            "f_dyspnea",
+            "f_hx"
+          ]
+        },
+        "检查选择": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "ex_cxr",
+            "ex_cbc",
+            "ex_spo2",
+            "exam_stewardship"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_bronchitis",
+            "pulmonary_embolism"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "community_acquired_pneumonia"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "antibiotics",
+            "oxygen_support"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "本环节得分 0/3。 未完成：确认开始经验性抗感染治疗（未找到满足时点和证据类型的事件） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "learner": 1,
+      "orders": [
+        "ex_cxr"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 3,
+          "state": "deteriorating",
+          "updates": [
+            "患者呼吸急促加重，血氧下降，意识变差，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 4,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 4.0,
+          "missed": [
+            "f_fever_detail",
+            "f_cough",
+            "f_dyspnea",
+            "f_hx"
+          ]
+        },
+        "检查选择": {
+          "score": 3.0,
+          "maximum": 5.0,
+          "missed": [
+            "ex_cbc",
+            "ex_spo2"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_bronchitis",
+            "pulmonary_embolism"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "community_acquired_pneumonia"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "antibiotics",
+            "oxygen_support"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #3（模拟 240 分钟）：影像提示异常后延误抗感染达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认开始经验性抗感染治疗（未找到满足时点和证据类型的事件） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "learner": 2,
+      "orders": [
+        "ex_cxr",
+        "ex_cbc",
+        "ex_spo2"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 5,
+          "state": "deteriorating",
+          "updates": [
+            "患者呼吸急促加重，血氧下降，意识变差，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 6,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 4.0,
+          "missed": [
+            "f_fever_detail",
+            "f_cough",
+            "f_dyspnea",
+            "f_hx"
+          ]
+        },
+        "检查选择": {
+          "score": 5.0,
+          "maximum": 5.0,
+          "missed": []
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "acute_bronchitis",
+            "pulmonary_embolism"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "community_acquired_pneumonia"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "antibiotics",
+            "oxygen_support"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #5（模拟 240 分钟）：影像提示异常后延误抗感染达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认开始经验性抗感染治疗（未找到满足时点和证据类型的事件） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "learner": 0,
+      "orders": [],
+      "expected_delay": false,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 2,
+          "state": "initial",
+          "updates": []
+        },
+        {
+          "seq": 3,
+          "state": "initial",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_polyuria",
+            "f_gi",
+            "f_hx",
+            "f_insulin"
+          ]
+        },
+        "检查选择": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "ex_glucose",
+            "ex_ketone",
+            "ex_abg",
+            "exam_stewardship"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "gastroenteritis",
+            "hyperosmolar_state"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "diabetic_ketoacidosis"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "fluids_insulin",
+            "monitoring"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "本环节得分 0/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "learner": 1,
+      "orders": [
+        "ex_glucose"
+      ],
+      "expected_delay": false,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 3,
+          "state": "initial",
+          "updates": []
+        },
+        {
+          "seq": 4,
+          "state": "initial",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_polyuria",
+            "f_gi",
+            "f_hx",
+            "f_insulin"
+          ]
+        },
+        "检查选择": {
+          "score": 2.0,
+          "maximum": 5.0,
+          "missed": [
+            "ex_ketone",
+            "ex_abg"
+          ]
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "gastroenteritis",
+            "hyperosmolar_state"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "diabetic_ketoacidosis"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "fluids_insulin",
+            "monitoring"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "本环节得分 0/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "learner": 2,
+      "orders": [
+        "ex_glucose",
+        "ex_ketone",
+        "ex_abg"
+      ],
+      "expected_delay": true,
+      "branch_ok": true,
+      "changes": [
+        {
+          "seq": 5,
+          "state": "deteriorating",
+          "updates": [
+            "患者意识逐渐模糊，呼吸更深更快，血压下降，需要立即重新评估。"
+          ]
+        },
+        {
+          "seq": 6,
+          "state": "deteriorating",
+          "updates": []
+        }
+      ],
+      "stages": {
+        "病史采集": {
+          "score": 0.0,
+          "maximum": 5.0,
+          "missed": [
+            "f_polyuria",
+            "f_gi",
+            "f_hx",
+            "f_insulin"
+          ]
+        },
+        "检查选择": {
+          "score": 5.0,
+          "maximum": 5.0,
+          "missed": []
+        },
+        "鉴别诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "gastroenteritis",
+            "hyperosmolar_state"
+          ]
+        },
+        "诊断": {
+          "score": 0.0,
+          "maximum": 2.0,
+          "missed": [
+            "diabetic_ketoacidosis"
+          ]
+        },
+        "治疗": {
+          "score": 0.0,
+          "maximum": 3.0,
+          "missed": [
+            "fluids_insulin",
+            "monitoring"
+          ]
+        }
+      },
+      "feedback_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "treatment_feedback": [
+        "训练记录显示已触发病情演进：事件 #5（模拟 240 分钟）：血气提示异常后延误补液和胰岛素达到夹具阈值，触发病情加重。错误环节：治疗处置未及时执行。 本环节得分 0/3。 未完成：确认补液并启动胰岛素治疗（未找到满足时点和证据类型的事件） 未完成：确认转入监护并监测电解质（未找到满足时点和证据类型的事件）"
+      ],
+      "feedback_linked": true,
+      "order_hits_match": true
+    }
+  ]
+}

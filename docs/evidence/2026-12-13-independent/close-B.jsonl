@@ -1,0 +1,8 @@
+{"sheet": 0, "model": "xophunyuanocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 1703}
+{"sheet": 1, "model": "xophunyuanocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 2172}
+{"sheet": 2, "model": "xophunyuanocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": false, "pulse": true}, "ms": 8093}
+{"sheet": 3, "model": "xophunyuanocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 2922}
+{"sheet": 3, "model": "xophunyuanocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 7297}
+{"sheet": 2, "model": "xophunyuanocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 953}
+{"sheet": 1, "model": "xophunyuanocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 1844}
+{"sheet": 0, "model": "xophunyuanocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 750}

@@ -55,13 +55,17 @@ def test_five_latest_cases_have_item_level_scoring_basis():
         assert data["summary"]["item_count"] == EXPECTED_ITEMS[case_id]
         assert data["summary"]["items_missing"] == 0
         assert data["summary"]["items_with_clinical_source"] == EXPECTED_ITEMS[case_id]
-        if case_id in {"DKA-001", "CAP-001"}:
+        if case_id == "DKA-001":
             assert data["summary"]["items_with_specific_location"] == 2
             assert data["summary"]["items_with_candidate_literature"] == 10
             assert data["summary"]["items_existing_draft"] == 0
+        elif case_id == "CAP-001":
+            assert data["summary"]["items_with_specific_location"] == 3
+            assert data["summary"]["items_with_candidate_literature"] == 9
+            assert data["summary"]["items_existing_draft"] == 0
         elif case_id == "STROKE-001":
-            assert data["summary"]["items_with_specific_location"] == 4
-            assert data["summary"]["items_with_candidate_literature"] == 8
+            assert data["summary"]["items_with_specific_location"] == 5
+            assert data["summary"]["items_with_candidate_literature"] == 7
             assert data["summary"]["items_existing_draft"] == 0
         elif case_id == "STEMI-001":
             assert data["summary"]["items_with_specific_location"] == 0
@@ -79,8 +83,9 @@ def test_five_latest_cases_have_item_level_scoring_basis():
 @pytest.mark.parametrize("case,located,basis_id,siblings,locator,located_count,candidate_count", [
     ("APPY-001", "ex_cbc", "sb_appy_cbc", ("ex_us",), "FBC", 7, 6),
     ("APPY-001", "ex_urine", "sb_appy_urine", ("ex_us",), "Urinalysis", 7, 6),
-    ("CAP-001", "ex_cxr", "sb_cap_cxr", ("ex_cbc",), "第 9 条", 2, 10),
-    ("CAP-001", "ex_spo2", "sb_cap_spo2", ("ex_cbc",), "pulse oximetry", 2, 10),
+    ("CAP-001", "ex_cbc", "sb_pneumonia_ex_cbc", (), "CBC", 3, 9),
+    ("CAP-001", "ex_cxr", "sb_cap_cxr", (), "第 9 条", 3, 9),
+    ("CAP-001", "ex_spo2", "sb_cap_spo2", (), "pulse oximetry", 3, 9),
     ("DKA-001", "ex_ketone", "sb_dka_ketone", ("ex_abg",), "Clinical Presentation", 2, 10),
     ("DKA-001", "ex_glucose", "sb_dka_glucose", ("ex_abg",), "initial samples", 2, 10),
 ])
@@ -104,7 +109,7 @@ def test_located_exam_does_not_upgrade_siblings_or_stage(
         sibling = next(item for item in exam["items"] if item["item_id"] == item_id)
         assert sibling["status"] == "candidate_literature"
         assert not sibling["basis"][0]["sources"][0].get("located_reference")
-    assert exam["status"] == "partial"
+    assert exam["status"] == ("partial" if siblings else "source_located")
     assert data["summary"]["items_with_specific_location"] == located_count
     assert data["summary"]["items_with_candidate_literature"] == candidate_count
 
@@ -154,6 +159,7 @@ def test_stroke_sources_match_scoring_actions_and_keep_composite_pending():
         ("ex_ct_head", "sb_stroke_ct_head", "IVT evaluation"),
         ("ex_glucose", "sb_stroke_glucose", "4.6.1"),
         ("ex_ecg", "sb_stroke_ecg", "3.3"),
+        ("f_symptom_detail", "sb_stroke_f_symptom_detail", "Medical history"),
         ("f_onset_time", "sb_stroke_onset", "3.2"),
     ]:
         assert items[key]["status"] == "source_located"
@@ -204,7 +210,7 @@ def test_cap_review_links_match_frozen_scores():
     assert (38, 1) in grouped["as_rubric_text"] and (42, 1) in grouped["as_rubric_text"]
     data = _basis("CAP-001", 2)
     items = {item["item_id"]: item for stage in data["stages"] for item in stage["items"]}
-    for name in ("f_dyspnea", "ex_cbc"):
+    for name in ("f_dyspnea",):
         assert items[name]["status"] == "candidate_literature"
         assert {s["source_id"] for s in items[name]["basis"][0]["sources"]} == {
             "src_cap_ats_2025", "src_cap_ats_idsa_2019"
@@ -246,9 +252,9 @@ def test_cap_exam_item_does_not_borrow_foreign_located_entry(tmp_path):
     assert item["missing_reason"] == "依据条目声明不适用于当前病例"
     assert not item["basis"]
     siblings = {item["item_id"]: item["status"] for stage in data["stages"] for item in stage["items"]}
-    assert siblings["ex_cbc"] == "candidate_literature"
+    assert siblings["ex_cbc"] == "source_located"
     assert siblings["ex_spo2"] == "source_located"
-    assert data["summary"]["items_with_specific_location"] == 1
+    assert data["summary"]["items_with_specific_location"] == 2
 
 
 
