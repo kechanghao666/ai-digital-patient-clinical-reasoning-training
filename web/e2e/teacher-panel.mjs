@@ -69,6 +69,42 @@ try {
 
   // ---- has data + refresh + export preview/download
   await login("tpanel_teacher", stack.teacherPw);
+  await context.route("**/api/teacher/feedback/ocr/draft", route =>
+    route.fulfill({ json: { available: true, draft_text: "心率 78 次/分\n血钾：" } }));
+  await context.route("**/api/teacher/feedback/probe?*", route =>
+    route.fulfill({ json: {
+      owner_id: "probe", session_id: "probe", current_revision: 0,
+      case: { public_id: "CASE-001", title: "合成教学", version: 3 },
+      original: { items: [], source: "local_rules" }, effective: { items: [] },
+      feedback: { items: [] }, items: [], reviews: [], teaching_basis: [],
+      score_snapshot: { total_score: 0, max_score: 5, items: [] },
+      events: [], submissions: {}, evidence_conflicts: [], original_evidence_conflicts: []
+    } }));
+  await page.goto(stack.base + "/#/teacher/feedback?owner=probe&session=probe");
+  const upload = page.locator('input[type="file"]');
+  await upload.waitFor({ state: "attached", timeout: 5000 });
+  const sample = await page.evaluate(() => {
+    const cv = document.createElement("canvas");
+    cv.getContext("2d").fillText("HR 75", 10, 20);
+    return cv.toDataURL().split(",")[1];
+  });
+  await upload.setInputFiles({ name: "test.png", mimeType: "image/png", buffer: Buffer.from(sample, "base64") });
+  const edit = page.getByLabel("教师校对稿");
+  await edit.waitFor({ timeout: 5000 });
+  const reason = page.getByLabel(/复核原因与修改说明/);
+  const apply = page.getByRole("button", { name: "确认校对并加入教师复核说明" });
+  ok("原图已加载", await page.getByAltText("检查单原图").evaluate(img => img.naturalWidth > 0));
+  await reason.fill("已有说明");
+  await edit.fill("长".repeat(1000));
+  ok("超长校对不能追加", await apply.isDisabled());
+  await edit.fill("心率 75 次/分\n血钾：");
+  ok("确认前未写入", await reason.inputValue() === "已有说明");
+  await apply.click();
+  ok("保留原文及空栏", await reason.inputValue() === "已有说明\n检查单（教师核对）：心率 75 次/分\n血钾：" &&
+    await page.getByText(/心率 78 次/).count() > 0);
+  await context.unroute("**/api/teacher/feedback/probe?*");
+  await context.unroute("**/api/teacher/feedback/ocr/draft");
+  await page.goto(stack.base + "/#/teacher/dashboard");
   const obs = heading("模型调用观测");
   await obs.locator(".panel-head h3", { hasText: "模型调用观测" }).waitFor({ timeout: 15000 });
   await obs.locator(".faint", { hasText: "记录回合数" }).waitFor({ timeout: 15000 });

@@ -1,0 +1,22 @@
+{"index": 0, "model": "xoppaddleocrv16", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 953}
+{"index": 0, "model": "xophunyuanocr", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 1234}
+{"index": 0, "model": "xopdeepseekocr", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 906}
+{"index": 1, "model": "xophunyuanocr", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 969}
+{"index": 1, "model": "xopdeepseekocr", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 859}
+{"index": 1, "model": "xoppaddleocrv16", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 797}
+{"index": 2, "model": "xopdeepseekocr", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 1187}
+{"index": 2, "model": "xoppaddleocrv16", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 781}
+{"index": 2, "model": "xophunyuanocr", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": false, "pulse": true}, "ms": 1110}
+{"index": 3, "model": "xoppaddleocrv16", "http": 200, "model_echo": true, "fields": {"glucose": false, "empty": false, "wrapped": false, "pulse": false}, "ms": 672}
+{"index": 3, "model": "xophunyuanocr", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": false}, "ms": 1641}
+{"index": 3, "model": "xopdeepseekocr", "http": 200, "model_echo": true, "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 891}
+{"index": 0, "model": "xop3qwen8bembedding", "http": 200, "model_echo": true, "order": [0, 4, 2, 3, 1], "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 375}
+{"index": 0, "model": "xop3qwen8breranker", "http": 200, "model_echo": true, "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 4093}
+{"index": 1, "model": "xop3qwen8bembedding", "http": 200, "model_echo": true, "order": [1, 2, 3, 0, 4], "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 453}
+{"index": 1, "model": "xop3qwen8breranker", "http": 200, "model_echo": true, "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 266}
+{"index": 2, "model": "xop3qwen8bembedding", "http": 200, "model_echo": true, "order": [2, 3, 0, 1, 4], "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 422}
+{"index": 2, "model": "xop3qwen8breranker", "http": 200, "model_echo": true, "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 281}
+{"index": 3, "model": "xop3qwen8bembedding", "http": 200, "model_echo": true, "order": [3, 2, 1, 4, 0], "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 406}
+{"index": 3, "model": "xop3qwen8breranker", "http": 200, "model_echo": true, "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 1782}
+{"index": 4, "model": "xop3qwen8bembedding", "http": 200, "model_echo": true, "order": [4, 2, 3, 0, 1], "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 453}
+{"index": 4, "model": "xop3qwen8breranker", "http": 200, "model_echo": true, "rank": 1, "recall3": 1, "ndcg3": 1.0, "ms": 12359}
