@@ -514,3 +514,30 @@ def test_fever_severity_question_still_discloses_requested_temperature_and_chill
     event = api.repository.get(session_id, "demo-cfg").events[-1]
     assert event.result["answer_atom_ids"] == ["f_fever_detail#a1", "f_fever_detail#a2"]
     assert event.fact_ids_revealed == ["f_fever_detail"]
+
+
+@pytest.mark.parametrize("case_id, question", [
+    ("APPY-001", "这几天有没有畏寒？"),
+    ("STROKE-001", "您姐妹的身体怎么样？"),
+    ("DKA-001", "呕吐了多少次？"),
+    ("CAP-001", "平躺时会不会气短？"),
+])
+def test_unspecified_detail_does_not_award_nearby_fact(tmp_path, monkeypatch, case_id, question):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start(case_id)
+    response = _post_question(api, sid, "missing-detail", question)
+    assert response.json()["answer"] == non_fact_reply(question, "unconfigured")
+    event = api.repository.get(sid, "demo-cfg").events[-1]
+    assert not event.fact_ids_revealed and not event.result["answer_atom_ids"]
+
+
+def test_known_frequency_and_mixed_question_are_not_suppressed():
+    assert ids("APPY-001", "吐了几次？")
+    assert ids("CAP-001", "发烧多少度，有没有怕冷？")
+
+
+def test_sibling_question_routes_to_recorded_brother(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start("STROKE-001")
+    response = _post_question(api, sid, "family-brother", "兄弟姐妹身体怎么样？")
+    assert response.json()["answer"] == "我哥哥前几年也中过风。"

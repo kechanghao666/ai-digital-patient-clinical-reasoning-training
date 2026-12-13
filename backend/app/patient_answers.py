@@ -129,6 +129,10 @@ def _family_topic_matches(question: str, fragment: FactFragment, fact: Fact) -> 
 
 
 def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact, *, continuing_topic: bool = False) -> bool:
+    from .disclosure import SIBLING_HEALTH, _clean, sibling_terms
+    siblings = SIBLING_HEALTH.fullmatch(_clean(question))
+    if siblings:
+        return any(t in (fragment.subject_prefix or "") + fragment.content for t in sibling_terms(siblings[1]))
     if asks_about_rest_only(question):
         return REST_RELIEF.search(fragment.content) is not None
     _, question_intents, question_canonicals = detect_intents(question)

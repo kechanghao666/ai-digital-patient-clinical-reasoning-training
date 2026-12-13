@@ -423,6 +423,27 @@ def focused_history_topic(question: str) -> str | None:
     return None
 
 
+SIBLING_HEALTH = re.compile(
+    r"(?:请问)?(?:您|你)?的?(?:家里)?(兄弟姐妹|兄弟|姐妹|哥哥|弟弟|姐姐|妹妹)的?"
+    r"(?:身体怎么样|身体好吗|健康状况如何|有病吗)(?:呢|啊)?"
+)
+
+
+def sibling_terms(subject: str) -> tuple[str, ...]:
+    groups = {"兄弟": ("哥哥", "弟弟", "兄弟"), "姐妹": ("姐姐", "妹妹", "姐妹")}
+    return groups["兄弟"] + groups["姐妹"] if subject == "兄弟姐妹" else groups.get(subject, (subject,))
+
+
+DETAIL_QUERIES = tuple(
+    (re.compile(r"(?:请问)?(?:您|你)?(?:最近|这几天)?(?:" + query + r")(?:了|的)?(?:吗|呢|啊)?"), re.compile(content))
+    for query, content in (
+        (r"(?:有没有|会不会|有无)?(?:怕冷|畏寒|发冷|寒战|打寒颤)", r"怕冷|畏寒|发冷|寒战|打寒颤"),
+        (r"(?:呕吐|吐)(?:了|过)?(?:几|多少)次", r"吐.{0,5}(?:次|回)|没(?:有)?(?:呕吐|吐)"),
+        (r"(?:平躺|躺下|躺着)(?:时|后)?(?:会不会|会|有没有)?(?:喘|气短|呼吸困难)(?:得更厉害|加重)?", r"平躺|躺下|躺着|平卧"),
+    )
+)
+
+
 def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tuple[list[Fact], str]:
     """Authorize facts for one student question and label the turn.
 
@@ -468,6 +489,16 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         social == "diagnosis_request" and set(intents) <= {"named_disease"}
     ):
         return [], "social"
+    siblings = SIBLING_HEALTH.fullmatch(query)
+    if siblings:
+        subjects = sibling_terms(siblings[1])
+        matches = [f for f in visible if f.field == "家族史" and any(t in f.content for t in subjects)]
+        return (matches, "fact") if matches else ([], "unconfigured")
+    # A related detail (activity, parents, fever) cannot answer a narrower
+    # question. Only intercept standalone questions without a recorded answer.
+    for pattern, evidence in DETAIL_QUERIES:
+        if pattern.fullmatch(query) and not any(evidence.search(f.content) for f in visible):
+            return [], "unconfigured"
     topic = focused_history_topic(question)
     if topic:
         # The symptom belongs to a contact, or describes a condition of the pain.
