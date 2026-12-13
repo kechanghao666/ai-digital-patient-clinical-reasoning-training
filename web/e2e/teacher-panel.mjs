@@ -73,6 +73,15 @@ try {
   await obs.locator(".panel-head h3", { hasText: "模型调用观测" }).waitFor({ timeout: 15000 });
   await obs.locator(".faint", { hasText: "记录回合数" }).waitFor({ timeout: 15000 });
   ok("有数据：观测面板显示记录回合数", true);
+  const reviewed = heading("训练明细").getByRole("row").filter({ hasText: "面板学生" });
+  await reviewed.getByText("已裁定", {exact:true}).waitFor();
+  const cells = await reviewed.getByRole("cell").allInnerTexts();
+  ok("分列封存原分和零分裁定", /^1\/5\s+20%$/.test(cells[6])
+    && /^0\/5\s+第 1 版$/.test(cells[7]), JSON.stringify(cells.slice(6, 8)));
+  const pendingOnly = page.getByRole("checkbox", {name:"只看待复核"});
+  await pendingOnly.check();
+  ok("只看待复核时排除已裁定训练", await reviewed.count() === 0);
+  await pendingOnly.uncheck();
 
   const refreshed = page.waitForResponse(r => r.url().endsWith("/api/teacher/observability") && r.status() === 200);
   await obs.getByRole("button", { name: "刷新", exact: true }).click();

@@ -128,7 +128,7 @@ def build_router(get_repository: Callable[[], SessionRepository], get_cases: Cal
     router = APIRouter(prefix="/api/teacher/scores", tags=["teacher"])
 
     def context(session_id: str, owner_id: str, teacher_id: str):
-        require_teacher_student(get_roster, teacher_id, owner_id)
+        require_teacher_student(get_roster, teacher_id, owner_id, session_id)
         try:
             state = get_repository().get(session_id, owner_id)
         except KeyError as exc:

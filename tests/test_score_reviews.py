@@ -92,6 +92,7 @@ def test_score_review_keeps_original_and_exposes_separate_student_projection(tmp
     env, sid, state = needs_review_env(tmp_path, monkeypatch)
     record = read(env, sid, state).json()
     assert env.client.get("/api/teacher/todo", headers=TEACHER).json()["counts"]["needs_review"] == 1
+    assert env.client.get("/api/teacher/dashboard", headers=TEACHER).json()["overview"]["needs_review"] == 1
     original = copy.deepcopy(record["original_score"])
     before = state.model_dump_json()
     response = env.client.post(f"/api/teacher/scores/{sid}", headers=TEACHER,
@@ -100,6 +101,12 @@ def test_score_review_keeps_original_and_exposes_separate_student_projection(tmp
     assert response.json()["revision"] == 1
     persisted = env.repository.get(sid, state.owner_id)
     assert env.client.get("/api/teacher/todo", headers=TEACHER).json()["counts"]["needs_review"] == 0
+    dashboard = env.client.get("/api/teacher/dashboard", headers=TEACHER).json()
+    assert dashboard["overview"]["needs_review"] == dashboard["cases"][0]["needs_review"] == 0
+    training = dashboard["trainings"][0]
+    assert training["score_status"] == "needs_review" and training["review_pending"] is False
+    assert training["score_total"] == original["total_score"]
+    assert training["review"]["revision"] == 1 and training["review"]["total_score"] == 0
     assert persisted.score_snapshot.model_dump(mode="json") == original
     assert persisted.model_dump_json() == before
     student = env.client.get(f"/api/sessions/{sid}/score-review", headers=env.headers)

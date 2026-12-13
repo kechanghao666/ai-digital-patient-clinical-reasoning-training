@@ -68,7 +68,9 @@ def build_router(get_repository: Callable, get_cases: Callable, get_roster: Call
             record_audit(audit, teacher_id, {}, 0, "failed", "scope_error")
             raise HTTPException(503, "导出暂不可用") from exc
         try:
-            states = [s for s in get_repository().list_all() if s.owner_id in member_ids]
+            history = roster.assignment_history(teacher_id, body.class_id)
+            states = [s for s in get_repository().list_all()
+                      if s.owner_id in member_ids and history.get(s.session_id, {}) is not None]
             records = build_deidentified_records(states, get_cases().get)
             json.dumps(records, ensure_ascii=False, allow_nan=False)
         except Exception as exc:

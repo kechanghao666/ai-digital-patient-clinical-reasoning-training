@@ -62,18 +62,22 @@ def render_dashboard(api):
     only_review = right.toggle("只看待复核", key="dashboard_review_only")
     trainings = [t for t in data["trainings"]
                  if (chosen == "全部病例" or t["public_id"] == chosen)
-                 and (not only_review or t["score_status"] == "needs_review")]
+                 and (not only_review or t["review_pending"])]
     table = [{
         "学生": t["display_name"] or t["username"], "账号": t["username"], "病例": f"{t['public_id']} v{t['case_version']}",
         "训练编号": t["summary_id"], "提问数": t["question_count"],
         "问诊结构": f"{t['history_domains']}/{t['history_domains_total']}",
-        "状态": STATUS.get(t["score_status"], t["score_status"]), "得分率%": _pct(t["score_ratio"]),
+        "任务": (t.get("assignment_title") or t.get("assignment_id") or "自主练习") + ("（已撤回）" if t.get("assignment_archived") else ""),
+        "状态": "已裁定" if t["review"] else STATUS.get(t["score_status"], t["score_status"]),
+        "封存原分": t["score_total"], "得分率%": _pct(t["score_ratio"]),
+        "教师裁定": (f"第{t['review']['revision']}版 {t['review']['total_score']:g}/{t['review']['max_score']:g}"
+                    if t["review"] else "—"),
     } for t in trainings]
     st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
     reviewable = [t for t in trainings if t["score_status"] in {"complete", "needs_review"}]
     if reviewable:
         labels = {t["session_id"]: f"{t['display_name'] or t['username']} · {t['public_id']} · {t['summary_id']}"
-                  f" · {STATUS.get(t['score_status'])}" for t in reviewable}
+                  f" · {'已裁定' if t['review'] else STATUS.get(t['score_status'])}" for t in reviewable}
         target = st.selectbox("选择训练进行评分复核", list(labels), format_func=labels.get, key="dashboard_target")
         if st.button("打开评分复核与裁定", key="dashboard_open_review"):
             training = next(t for t in reviewable if t["session_id"] == target)

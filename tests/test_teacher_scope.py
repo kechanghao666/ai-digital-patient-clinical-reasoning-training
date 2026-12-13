@@ -92,6 +92,33 @@ def test_teachers_cannot_read_or_write_each_others_students(scoped, suffix):
                           params={"class_id": classes[own]}).status_code == 404
 
 
+def test_shared_learner_task_belongs_to_its_assigning_class_even_after_archive(scoped, tmp_path, monkeypatch):
+    from app.export import ExportAudit
+
+    env, accounts, headers, sessions, classes = scoped
+    monkeypatch.setattr(main, "EXPORT_AUDIT", ExportAudit(tmp_path / "history-audit.db"))
+    roster = roster_for(main.ACCOUNTS)
+    state = sessions["student-a"]
+    with main.ACCOUNTS.connect() as db:
+        db.execute("INSERT INTO class_members VALUES (?,?,0)", (classes["teacher-b"], state.owner_id))
+    case = env.service.cases.get(state.case_id, state.case_version)
+    task = roster.create_assignment(classes["teacher-a"], accounts["teacher-a"], case.public_id,
+                                    "历史任务", "", None)
+    roster.link(task["id"], state.owner_id, state.session_id)
+    roster.archive_assignment(task["id"], accounts["teacher-a"])
+    for who, expected in (("teacher-a", {state.session_id}), ("teacher-b", {sessions["student-b"].session_id})):
+        board = env.client.get("/api/teacher/dashboard", headers=headers[who]).json()
+        assert {item["session_id"] for item in board["trainings"]} == expected
+        export = env.client.post("/api/teacher/export", headers=headers[who], json={"class_id": classes[who]})
+        assert export.status_code == 200 and export.json()["record_count"] == 1
+    for method, path, kwargs in requests_for(env, state):
+        assert env.client.request(method, path, headers=headers["teacher-b"], **kwargs).status_code == 404
+    assert not env.runtime.score_reviews.list(state.session_id, state.owner_id)
+    assert not env.runtime.feedback_store.reviews(state.session_id, state.owner_id)
+    assert env.client.get(f"/api/teacher/scores/{state.session_id}", headers=headers["teacher-a"],
+                          params={"owner_id": state.owner_id}).status_code == 200
+
+
 def test_teacher_without_classes_has_no_access_even_in_demo_enabled_process(scoped, monkeypatch):
     env, accounts, headers, sessions, _ = scoped
     monkeypatch.setenv("APP_AUTH_MODE", "demo")

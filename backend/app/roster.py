@@ -502,6 +502,26 @@ class RosterStore:
                               (account_id, account_id)).fetchall()
         return [dict(r) for r in rows]
 
+    def assignment_history(self, teacher_id: str, class_id: str | None = None) -> dict[str, dict | None]:
+        """An absent link means independent practice; None means an out-of-scope task."""
+        with self.accounts.connect() as db:
+            rows = db.execute("""
+                SELECT s.session_id, a.id AS assignment_id, a.title AS assignment_title,
+                       a.archived AS assignment_archived, a.class_id, c.teacher_id,
+                       m.account_id AS enrolled
+                FROM assignment_sessions s JOIN assignments a ON a.id=s.assignment_id
+                JOIN classes c ON c.id=a.class_id
+                LEFT JOIN class_members m ON m.class_id=c.id AND m.account_id=s.account_id
+                WHERE s.account_id IN (
+                    SELECT cm.account_id FROM class_members cm JOIN classes cl ON cl.id=cm.class_id
+                    WHERE cl.teacher_id=? AND (? IS NULL OR cl.id=?))
+            """, (teacher_id, class_id, class_id)).fetchall()
+        return {r["session_id"]: ({"assignment_id": r["assignment_id"], "assignment_title": r["assignment_title"],
+                                   "assignment_archived": bool(r["assignment_archived"]), "class_id": r["class_id"]}
+                                  if r["enrolled"] and r["teacher_id"] == teacher_id
+                                  and (class_id is None or r["class_id"] == class_id) else None)
+                for r in rows}
+
     def linked_sessions(self, assignment_id: str, account_id: str | None = None) -> list[dict]:
         query, params = "SELECT * FROM assignment_sessions WHERE assignment_id=?", [assignment_id]
         if account_id:
@@ -681,8 +701,11 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                     result["tasks"].append({"assignment_id": task["id"], "class_name": cls["name"],
                                             "title": task["title"] or case.title})
         # A learner may be in multiple classes. Count a pinned training only once.
+        history = store.assignment_history(teacher_id)
         for member in sorted(members):
             for state in get_repository().list_for_owner(member):
+                if history.get(state.session_id, {}) is None:
+                    continue
                 if (state.case_id, state.case_version) != (case.case_id, version):
                     continue
                 score = state.score_snapshot if state.sealed else None
@@ -728,9 +751,10 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                           "case": case_title(task["case_public_id"]), "progress": progress,
                           "completed": len(done), "in_progress": sum(p["status"] == "in_progress" for p in progress.values()),
                           "average_ratio": round(sum(ratios) / len(ratios), 4) if ratios else None})
-        sessions_by_owner = {m["id"]: get_repository().list_for_owner(m["id"]) for m in members}
+        history = store.assignment_history(teacher_id, class_id)
         for member in members:
-            sessions = sessions_by_owner[member["id"]]
+            sessions = [s for s in get_repository().list_for_owner(member["id"])
+                        if history.get(s.session_id, {}) is not None]
             sealed = [s for s in sessions if s.sealed and s.score_snapshot and s.score_snapshot.max_score]
             member["trainings"] = len(sessions)
             member["sealed"] = len(sealed)

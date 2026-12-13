@@ -143,7 +143,7 @@ def build_router(
     router = APIRouter(prefix="/api/teacher/feedback", tags=["teacher"])
 
     def context(session_id: str, owner_id: str, teacher_id: str) -> tuple[SessionState, CaseDefinition]:
-        require_teacher_student(get_roster, teacher_id, owner_id)
+        require_teacher_student(get_roster, teacher_id, owner_id, session_id)
         try:
             state = get_repository().get(session_id, owner_id)
         except KeyError as exc:

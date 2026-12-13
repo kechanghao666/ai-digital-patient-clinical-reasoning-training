@@ -39,6 +39,7 @@ def build_dashboard(states, case_lookup, people, get_score_reviews: Callable | N
         snapshot = state.score_snapshot
         reviews = get_score_reviews().list(state.session_id, state.owner_id) if get_score_reviews else []
         latest_review = reviews[-1] if reviews else None
+        pending = bool(snapshot and snapshot.status == "needs_review" and not latest_review)
         coverage = history_coverage(state.events)
         person = people.get(state.owner_id) or {}
         stage_scores: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
@@ -61,6 +62,7 @@ def build_dashboard(states, case_lookup, people, get_score_reviews: Callable | N
             "history_domains": coverage["covered"],
             "history_domains_total": coverage["total"],
             "score_status": snapshot.status if snapshot else None,
+            "review_pending": pending,
             "score_total": snapshot.total_score if snapshot else None,
             "score_max": snapshot.max_score if snapshot else None,
             "score_ratio": _ratio(snapshot.total_score, snapshot.max_score) if snapshot else None,
@@ -81,7 +83,7 @@ def build_dashboard(states, case_lookup, people, get_score_reviews: Callable | N
         if not snapshot:
             continue
         bucket["sealed"] += 1
-        bucket["needs_review"] += snapshot.status == "needs_review"
+        bucket["needs_review"] += pending
         if snapshot.max_score:
             bucket["_ratios"].append(snapshot.total_score / snapshot.max_score)
         descriptions = {item.item_id: item.description for item in case.rubric}
@@ -113,7 +115,7 @@ def build_dashboard(states, case_lookup, people, get_score_reviews: Callable | N
             "trainings": len(trainings),
             "students": len({t["owner_id"] for t in trainings}),
             "sealed": sum(t["sealed"] for t in trainings),
-            "needs_review": sum(t["score_status"] == "needs_review" for t in trainings),
+            "needs_review": sum(t["review_pending"] for t in trainings),
             "average_ratio": round(sum(t["score_ratio"] for t in sealed) / len(sealed), 4) if sealed else None,
         },
         "cases": cases,
@@ -130,9 +132,14 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
     @router.get("/dashboard")
     def dashboard(class_id: str | None = None, teacher_id: str = Depends(current_teacher)) -> dict:
         members = set(teacher_member_ids(get_roster, teacher_id, class_id))
-        states = [state for state in get_repository().list_all() if state.owner_id in members]
+        history = get_roster().assignment_history(teacher_id, class_id)
+        states = [state for state in get_repository().list_all() if state.owner_id in members
+                  and history.get(state.session_id, {}) is not None]
         people = get_accounts().directory(state.owner_id for state in states)
-        return build_dashboard(states, get_cases().get, people, get_score_reviews)
+        result = build_dashboard(states, get_cases().get, people, get_score_reviews)
+        for training in result["trainings"]:
+            training.update(history.get(training["session_id"], {}))
+        return result
 
     @router.get("/classes/{class_id}/gradebook")
     def gradebook(class_id: str, teacher_id: str = Depends(current_teacher)) -> dict:
@@ -143,18 +150,11 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
         members = roster.members(class_id)
         people = get_accounts().directory(member_ids)
         assignments = roster.class_assignments(class_id)
-        assignment_links = []
-        for assignment in assignments:
-            for link in roster.linked_sessions(assignment["id"]):
-                if link["account_id"] in member_ids:
-                    assignment_links.append({**link, "assignment_id": assignment["id"],
-                                             "assignment_title": assignment["title"],
-                                             "case_public_id": assignment["case_public_id"],
-                                             "group_id": assignment.get("group_id")})
-        link_by_session = {link["session_id"]: link for link in assignment_links}
+        link_by_session = roster.assignment_history(teacher_id, class_id)
         rows = []
         for state in get_repository().list_all():
-            if state.owner_id not in member_ids:
+            link = link_by_session.get(state.session_id, {})
+            if state.owner_id not in member_ids or link is None:
                 continue
             try:
                 case = get_cases().get(state.case_id, state.case_version)
@@ -163,7 +163,6 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
             snapshot = state.score_snapshot
             reviews = get_score_reviews().list(state.session_id, state.owner_id) if get_score_reviews else []
             latest = reviews[-1] if reviews else None
-            link = link_by_session.get(state.session_id, {})
             stage_scores: dict[str, dict[str, float]] = {}
             item_scores = []
             if snapshot:
@@ -179,6 +178,7 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                 "owner_id": state.owner_id, "username": person.get("username", state.owner_id),
                 "display_name": person.get("display_name", ""),
                 "assignment_id": link.get("assignment_id"), "assignment_title": link.get("assignment_title", ""),
+                "assignment_archived": link.get("assignment_archived", False),
                 "case_public_id": case.public_id, "case_version": case.version, "title": case.title,
                 "sealed": state.sealed, "status": "已封存" if state.sealed else "进行中",
                 "score_status": snapshot.status if snapshot else None,
@@ -198,7 +198,7 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
         data = gradebook(class_id, teacher_id)
         stream = io.StringIO()
         fields = ["学生", "账号", "任务", "病例", "版本", "训练号", "状态", "系统原分", "满分", "得分率",
-                  "教师复核版本", "复核总分", "复核满分", "分项明细"]
+                  "教师复核版本", "复核总分", "复核满分", "分项明细", "任务编号", "任务已撤回"]
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for row in data["rows"]:
@@ -206,7 +206,8 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
             writer.writerow({
                 "学生": row.get("display_name") or row.get("username"), "账号": row.get("username"),
                 "任务": row.get("assignment_title", ""), "病例": row.get("case_public_id"),
-                "版本": row.get("case_version"), "训练号": row.get("summary_id"), "状态": row.get("status"),
+                "任务编号": row["assignment_id"], "任务已撤回": row["assignment_archived"] if row["assignment_id"] else None,
+                "版本": row.get("case_version"), "训练号": row["session_id"], "状态": row.get("status"),
                 "系统原分": row.get("total_score"), "满分": row.get("max_score"), "得分率": row.get("ratio"),
                 "教师复核版本": review.get("revision"), "复核总分": review.get("total_score"),
                 "复核满分": review.get("max_score"),

@@ -31,6 +31,9 @@ def make_client(audit, *, case_error=False, roster_error=False):
         def member_ids(self, class_id):
             return ["private-student"]
 
+        def assignment_history(self, teacher_id, class_id):
+            return {}
+
         def owned_class(self, class_id, teacher_id):
             if class_id != "owned-class":
                 raise KeyError(class_id)

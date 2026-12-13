@@ -3,9 +3,12 @@ import { ApiError, enc, get, getIdentity, request } from "../../api";
 import { navigate } from "../../App";
 import type { TodoEntry } from "../../types";
 import { STAGES } from "../../types";
-import { Bar, Loading, Msg, Panel, pct, toneFor, useLoad } from "../../ui";
+import { Bar, fmt, Loading, Msg, Panel, pct, useLoad } from "../../ui";
 
 interface Training {
+  assignment_id?: string; assignment_title?: string; assignment_archived?: boolean;
+  score_total: number | null; score_max: number | null; review_pending: boolean;
+  review: { revision: number; total_score: number; max_score: number } | null;
   session_id: string; summary_id: string; owner_id: string; username: string; display_name: string;
   public_id: string; case_version: number; title: string; sealed: boolean; question_count: number;
   history_domains: number; history_domains_total: number; score_status: string | null; score_ratio: number | null;
@@ -94,7 +97,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
   }
   if (!data || error) return <Loading error={error} onRetry={reload} />;
   const o = data.overview;
-  const rows = data.trainings.filter((t) => (!caseFilter || t.public_id === caseFilter) && (!reviewOnly || t.score_status === "needs_review"));
+  const rows = data.trainings.filter((t) => (!caseFilter || t.public_id === caseFilter) && (!reviewOnly || t.review_pending));
   const lost = data.cases.flatMap((c) => c.frequently_lost.map((i) => ({ ...i, public_id: c.public_id }))).sort((a, b) => b.loss_rate - a.loss_rate || b.lost - a.lost).slice(0, 8);
   return (
     <div className="stack-lg">
@@ -205,15 +208,19 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
             <option value="">全部病例</option>{data.cases.map((c) => <option key={c.public_id}>{c.public_id}</option>)}</select>
           <label className="check"><input type="checkbox" checked={reviewOnly} onChange={(e) => setReviewOnly(e.target.checked)} />只看待复核</label></>}>
           <div className="table-wrap"><table className="table">
-            <thead><tr><th>学生</th><th>病例</th><th>训练编号</th><th className="num">提问</th><th className="num">问诊结构</th><th>状态</th><th>得分率</th><th /></tr></thead>
+            <thead><tr><th>学生</th><th>病例与任务</th><th>训练编号</th><th className="num">提问</th><th className="num">问诊结构</th><th>状态</th><th>封存原分</th><th>教师裁定</th><th /></tr></thead>
             <tbody>{rows.map((t) => (
               <tr key={t.session_id}>
                 <td>{t.display_name || t.username}<div className="faint mono">{t.username}</div></td>
-                <td>{t.public_id} <span className="faint">v{t.case_version}</span></td>
+                <td>{t.public_id} <span className="faint">v{t.case_version}</span>
+                  <div className="faint">{t.assignment_id ? t.assignment_title || t.assignment_id : "自主练习"}{t.assignment_archived && "（已撤回）"}</div></td>
                 <td className="mono">{t.summary_id}</td><td className="num">{t.question_count}</td>
                 <td className="num">{t.history_domains}/{t.history_domains_total}</td>
-                <td>{t.sealed ? <span className={`status ${STATUS[t.score_status || ""]?.[1] || ""}`}>{STATUS[t.score_status || ""]?.[0] || "已提交"}</span> : <span className="status info">进行中</span>}</td>
-                <td style={{ minWidth: 120 }}>{t.score_ratio == null ? "—" : <div className="row" style={{ flexWrap: "nowrap" }}><div className="grow"><Bar value={t.score_ratio} tone={toneFor(t.score_ratio)} /></div><span className="num">{pct(t.score_ratio)}</span></div>}</td>
+                <td>{t.review ? <span className="status ok">已裁定</span> : t.sealed ? <span className={`status ${STATUS[t.score_status || ""]?.[1] || ""}`}>{STATUS[t.score_status || ""]?.[0] || "已提交"}</span> : <span className="status info">进行中</span>}</td>
+                <td className="num">{t.score_total == null || t.score_max == null ? "—" : <>
+                  {fmt(t.score_total)}/{fmt(t.score_max)}<div className="faint">{pct(t.score_ratio)}</div></>}</td>
+                <td className="num">{t.review ? <>{fmt(t.review.total_score)}/{fmt(t.review.max_score)}
+                  <div className="faint">第 {t.review.revision} 版</div></> : "—"}</td>
                 <td className="num" style={{ whiteSpace: "nowrap" }}>
                   <button className="btn" disabled={!t.sealed || !t.score_status || t.score_status === "failed"} onClick={() => navigate(`/teacher/scores?owner=${enc(t.owner_id)}&session=${enc(t.session_id)}`)}>评分复核</button>{" "}
                   <button className="btn" disabled={!t.sealed} onClick={() => navigate(`/teacher/feedback?owner=${enc(t.owner_id)}&session=${enc(t.session_id)}`)}>反馈复核</button></td>

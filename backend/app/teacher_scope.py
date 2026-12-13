@@ -30,11 +30,15 @@ def teacher_member_ids(get_roster: Callable | None, teacher_id: str,
         raise HTTPException(503, "班级授权暂不可用") from exc
 
 
-def require_teacher_student(get_roster: Callable | None, teacher_id: str, owner_id: str) -> None:
+def require_teacher_student(get_roster: Callable | None, teacher_id: str, owner_id: str,
+                            session_id: str | None = None) -> None:
     try:
         if get_roster is None:
             raise RuntimeError("roster is not configured")
-        allowed = get_roster().teaches(teacher_id, owner_id)
+        roster = get_roster()
+        allowed = roster.teaches(teacher_id, owner_id)
+        if allowed and session_id is not None:
+            allowed = roster.assignment_history(teacher_id).get(session_id, {}) is not None
     except Exception as exc:
         logger.warning("teacher membership lookup failed: %s", type(exc).__name__)
         raise HTTPException(503, "班级授权暂不可用") from exc

@@ -111,7 +111,7 @@ def _copy_assignments(api, class_id, names):
 def _gradebook_csv(rows):
     stream = io.StringIO()
     fields = ["学生", "账号", "任务", "病例", "版本", "训练号", "状态", "系统原分", "满分",
-              "得分率", "教师复核版本", "复核总分", "复核满分"]
+              "得分率", "教师复核版本", "复核总分", "复核满分", "任务编号", "任务已撤回"]
     writer = csv.DictWriter(stream, fieldnames=fields)
     writer.writeheader()
     for row in rows:
@@ -120,7 +120,8 @@ def _gradebook_csv(rows):
             "学生": row.get("display_name") or row.get("username"),
             "账号": row.get("username"), "任务": row.get("assignment_title", ""),
             "病例": row.get("case_public_id"), "版本": row.get("case_version"),
-            "训练号": row.get("summary_id"), "状态": row.get("status"),
+            "训练号": row["session_id"], "状态": row.get("status"),
+            "任务编号": row["assignment_id"], "任务已撤回": row["assignment_archived"] if row["assignment_id"] else None,
             "系统原分": row.get("total_score"), "满分": row.get("max_score"),
             "得分率": row.get("ratio"), "教师复核版本": review.get("revision"),
             "复核总分": review.get("total_score"), "复核满分": review.get("max_score"),
@@ -169,7 +170,8 @@ def render_classroom(api) -> None:
         review = row.get("review") or {}
         table.append({
             "学生": row.get("display_name") or row.get("username"), "账号": row.get("username"),
-            "任务": row.get("assignment_title"), "病例": row.get("case_public_id"),
+            "任务": (row["assignment_title"] or row["assignment_id"] or "自主练习") + ("（已撤回）" if row["assignment_archived"] else ""),
+            "病例": row.get("case_public_id"),
             "版本": f"v{row.get('case_version')}", "训练号": row.get("summary_id"),
             "状态": row.get("status"), "系统原分": row.get("total_score"), "满分": row.get("max_score"),
             "得分率": row.get("ratio"), "教师复核": (f"第{review.get('revision')}版 {review.get('total_score')}/{review.get('max_score')}"

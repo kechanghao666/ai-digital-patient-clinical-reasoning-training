@@ -52,18 +52,21 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
     @router.get("/todo")
     def todo(class_id: str | None = None, teacher_id: str = Depends(current_teacher)) -> dict:
         members = set(teacher_member_ids(get_roster, teacher_id, class_id))
-        # Class names per member, for the inbox line; a student in several classes lists them all.
+        roster = get_roster()
+        history = roster.assignment_history(teacher_id, class_id)
+        classes = {c["id"]: c["name"] for c in roster.classes(teacher_id) if not class_id or c["id"] == class_id}
         class_names: dict[str, list[str]] = {}
-        if get_roster is not None:
-            roster = get_roster()
-            for klass in roster.classes(teacher_id):
-                if class_id and klass["id"] != class_id:
-                    continue
-                for member_id in roster.member_ids(klass["id"]):
-                    class_names.setdefault(member_id, []).append(klass["name"])
+        for cid, name in classes.items():
+            for member_id in roster.member_ids(cid):
+                class_names.setdefault(member_id, []).append(name)
+
+        def names_for(state):
+            task = history.get(state.session_id)
+            return [classes[task["class_id"]]] if task else class_names.get(state.owner_id, [])
 
         appeals = get_appeals().pending(members)
-        sealed = [state for member in members for state in get_repository().list_for_owner(member) if state.sealed]
+        sealed = [state for member in members for state in get_repository().list_for_owner(member)
+                  if state.sealed and history.get(state.session_id, {}) is not None]
         by_owner_session = {(state.owner_id, state.session_id): state for state in sealed}
         people = get_accounts().directory(
             [appeal["owner_id"] for appeal in appeals] + [state.owner_id for state in sealed])
@@ -76,12 +79,12 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
             item_note = "、".join(appeal["item_ids"])
             evidence_note = f"，附证据 {len(appeal['evidence_event_ids'])} 条" if appeal["evidence_event_ids"] else ""
             entries.append(_entry("appeal", state, people.get(appeal["owner_id"], {}),
-                                  class_names.get(appeal["owner_id"], []),
+                                  names_for(state),
                                   f"对失分项（{item_note}）提出异议{evidence_note}：{appeal['message']}",
                                   appeal["created_at"]))
         for state in sealed:
             person = people.get(state.owner_id, {})
-            names = class_names.get(state.owner_id, [])
+            names = names_for(state)
             snapshot = state.score_snapshot
             if (snapshot is not None and snapshot.status == "needs_review"
                     and not get_score_reviews().list(state.session_id, state.owner_id)):

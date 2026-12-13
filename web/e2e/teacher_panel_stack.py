@@ -107,6 +107,8 @@ def serve(data):
                                                       evidence_event_ids=[], reason="命中")]),
     ))
 
+    app_main.RUNTIME.score_reviews.append(sid, student_id, teacher_id, "panel-review", 0,
+                                          "模拟裁定", {"total_score": 0, "max_score": 5})
     turn, _ = app_main.RUNTIME.turns.issue(
         kind="patient", owner_id=student_id, session_id=sid, case_id=case.case_id,
         case_version=case.version, request_id="r1", state_version=0, question="有高血压吗",

@@ -6,6 +6,9 @@
 """
 from __future__ import annotations
 
+import csv
+import io
+
 import pytest
 
 from app import main
@@ -89,6 +92,43 @@ def _adjudicate(api, teacher, owner_id, sid, reason):
         "owner_id": owner_id, "request_id": f"rev-{sid[:8]}-{pending or 0}",
         "expected_revision": record["current_revision"],
         "reason": reason, "confirmed": True, "items": items, "appeal_id": pending})
+
+
+def test_archived_assignment_keeps_history_in_its_original_class(env):
+    client = env["api"].client
+    teacher, cid = env["teacher"], env["class_id"]
+    student, person = env["zhang"]
+    other = client.post("/api/teacher/classes", headers=teacher, json={"name": "另一个学期"}).json()["id"]
+    added = client.post(f"/api/teacher/classes/{other}/students", headers=teacher,
+                        json={"students": [{"username": "stu-zhang"}]})
+    assert added.status_code == 200
+    task = client.post(f"/api/teacher/classes/{cid}/assignments", headers=teacher,
+                       json={"case_public_id": "CASE-004", "title": "秋季训练"}).json()
+    sid = client.post(f"/api/assignments/{task['id']}/start", headers=student).json()["session_id"]
+    assert client.post(f"/api/sessions/{sid}/seal", headers=student, json={"request_id": "seal"}).status_code == 200
+    assert client.post(f"/api/sessions/{sid}/appeal", headers=student, json={
+        "request_id": "appeal", "item_ids": ["f_dyspnea"], "message": "请复核。"}).status_code == 200
+    assert client.delete(f"/api/teacher/assignments/{task['id']}", headers=teacher).status_code == 200
+    practice, _ = _seal_with_loss(env["api"], env["zhang"], "有没有气短？")
+    for class_id in (cid, other):
+        expected = {practice, sid} if class_id == cid else {practice}
+        report = client.get(f"/api/teacher/dashboard?class_id={class_id}", headers=teacher).json()
+        assert {row["session_id"] for row in report["trainings"]} == expected
+        book = client.get(f"/api/teacher/classes/{class_id}/gradebook", headers=teacher).json()
+        assert {row["session_id"] for row in book["rows"]} == expected
+        detail = client.get(f"/api/teacher/classes/{class_id}", headers=teacher).json()
+        member = next(m for m in detail["members"] if m["id"] == person["id"])
+        assert member["trainings"] == member["sealed"] == len(expected)
+        assert member["average_ratio"] == report["overview"]["average_ratio"]
+        todo = client.get(f"/api/teacher/todo?class_id={class_id}", headers=teacher).json()
+        assert todo["counts"]["appeal"] == int(class_id == cid)
+    assert client.get("/api/teacher/todo", headers=teacher).json()["entries"][0]["class_name"] == "一班"
+    assert _adjudicate(env["api"], teacher, person["id"], sid, "复核归档训练").status_code == 200
+    report = client.get(f"/api/teacher/classes/{cid}/gradebook.csv", headers=teacher)
+    rows = list(csv.DictReader(io.StringIO(report.text)))
+    archived = next(r for r in rows if r["训练号"] == sid)
+    assert archived["任务"] == "秋季训练" and archived["任务编号"] == task["id"]
+    assert archived["任务已撤回"] == "True" and archived["教师复核版本"] == "1"
 
 
 def test_todo_progresses_from_one_item_to_next_to_empty(env):
