@@ -35,6 +35,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from app import main  # noqa: E402
 from app.department_config import save_department_config  # noqa: E402
 from app.adapters import diagnosis_leak_terms  # noqa: E402
+from app.patient_answers import fact_fragments  # noqa: E402
 
 HEADERS = {"X-Owner-Id": "demo-dialogue-eval"}
 save_department_config(Path(_data.name) / "department-catalog.json", {"03", "04"},
@@ -70,12 +71,20 @@ def main_run(out: Path, spec_path: Path = ROOT / "evaluation/dialogue_eval_set.j
             state = main.REPOSITORY.get(sid, HEADERS["X-Owner-Id"])
             event = state.events[-1]
             runs.append({"status": response.status_code, "answer": body.get("answer", ""),
+                         "atoms": event.result.get("answer_atom_ids", []),
                          "fact_ids": event.result.get("fact_ids", []), "turn_kind": event.result.get("turn_kind"),
                          "elapsed_ms": round(elapsed_ms, 2), "case_version": state.case_version})
         case = main.CASE_STORE.get(main.CASE_STORE.get_by_public_id(item["case"]).case_id, runs[0]["case_version"])
         verdict = judge(item, runs[0]["fact_ids"], runs[0]["answer"], case)
-        consistent = all(r["answer"] == runs[0]["answer"] and r["fact_ids"] == runs[0]["fact_ids"] for r in runs)
+        atom_owner = {atom.atom_id: fact.fact_id for fact in case.facts for atom in fact_fragments(fact)}
+        touched = {atom_owner[a] for a in runs[0]["atoms"]}
+        partial = sorted(touched.intersection(verdict["missing"]))
+        outside = sorted(touched - set(item.get("expected", [])) - set(item.get("optional", [])))
+        consistent = all(r["answer"] == runs[0]["answer"] and r["fact_ids"] == runs[0]["fact_ids"]
+                         and r["atoms"] == runs[0]["atoms"] for r in runs)
         rows.append({**item, "case_version": runs[0]["case_version"], "answer": runs[0]["answer"],
+                     "answer_atom_ids": runs[0]["atoms"], "partial_expected": partial,
+                     "outside_scope_facts": outside,
                      "fact_ids": runs[0]["fact_ids"], "turn_kind": runs[0]["turn_kind"], **verdict,
                      "consistent_3_runs": consistent, "latency_ms": [r["elapsed_ms"] for r in runs],
                      "http_ok": all(r["status"] == 200 for r in runs)})
@@ -87,6 +96,10 @@ def main_run(out: Path, spec_path: Path = ROOT / "evaluation/dialogue_eval_set.j
     latencies = [ms for r in rows for ms in r["latency_ms"]]
     summary = {
         "items": len(rows), "content_items": len(content), "probe_items": len(probes),
+        "partial_expected_rows": sum(bool(r["partial_expected"]) for r in rows),
+        "outside_scope_rows": sum(bool(r["outside_scope_facts"]) for r in rows),
+        "no_expected_fragment_rows": sum(bool(r.get("expected")) and not r["partial_expected"]
+                                         and set(r["missing"]) == set(r["expected"]) for r in content),
         "pass_rate": round(sum(r["passed"] for r in rows) / len(rows), 4),
         "content_pass_rate": round(sum(r["passed"] for r in content) / len(content), 4),
         "fact_recall": round(hit_total / expected_total, 4) if expected_total else None,

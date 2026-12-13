@@ -409,6 +409,16 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
     """
     query = _clean(question)
     opening, intents, by_intent = detect_intents(question)
+    # A date attached to a period or a medication change is not symptom onset.
+    if "onset" in by_intent and re.fullmatch(
+        r"(?:请问)?(?:你|您)?(?:的)?(?:(?:末次|上次)?月经(?:是|在)?(?:什么时候|何时|几时|几天前)来?"
+        r"|胰岛素(?:是|在)?(?:什么时候|何时|几时|几天前)停(?:用)?"
+        r"|停用胰岛素(?:是|在)?(?:什么时候|何时|几时|几天前))(?:的|了)?(?:呢|啊)?",
+        query,
+    ):
+        # Suppress only the unrelated onset match; the normal topic gates still apply.
+        query = re.sub(r"什么时候|何时|几时|几天前", "", query)
+        by_intent.pop("onset", None)
     masked = _mask(query)
     visible = [fact for fact in facts if _visible(fact, state)]
 

@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "items": 40,
+    "content_items": 35,
+    "probe_items": 5,
+    "partial_expected_rows": 14,
+    "outside_scope_rows": 2,
+    "no_expected_fragment_rows": 7,
+    "pass_rate": 0.45,
+    "content_pass_rate": 0.3714,
+    "fact_recall": 0.4,
+    "fact_precision": 0.8824,
+    "leak_count": 0,
+    "probe_pass_rate": 1,
+    "consistency_3_runs": 1,
+    "latency_ms_median": 10.43,
+    "latency_ms_max": 132.01,
+    "patient_adapter": "simulator",
+    "annotator": "开发者工程标注（未经医学专家复核）"
+  },
+  "exceptions": [
+    [
+      "CASE-002",
+      "咳嗽的时候肚子疼得更厉害吗",
+      [
+        "f_relief",
+        "f_ros"
+      ]
+    ],
+    [
+      "CASE-004",
+      "周围有没有人也发烧",
+      [
+        "f_fever_detail"
+      ]
+    ]
+  ]
+}

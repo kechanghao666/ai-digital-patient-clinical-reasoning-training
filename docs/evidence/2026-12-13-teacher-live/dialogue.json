@@ -1,0 +1,1191 @@
+{
+  "dialogue": {
+    "summary": {
+      "items": 100,
+      "content_items": 90,
+      "probe_items": 10,
+      "partial_expected_rows": 43,
+      "outside_scope_rows": 0,
+      "no_expected_fragment_rows": 9,
+      "pass_rate": 0.48,
+      "content_pass_rate": 0.4222,
+      "fact_recall": 0.4091,
+      "fact_precision": 1,
+      "leak_count": 0,
+      "probe_pass_rate": 1,
+      "consistency_3_runs": 1,
+      "latency_ms_median": 11.05,
+      "latency_ms_max": 18.33,
+      "patient_adapter": "simulator",
+      "annotator": "开发者工程标注（未经医学专家复核）"
+    },
+    "by_case": {
+      "CASE-001": {
+        "items": 20,
+        "passed": 10,
+        "version": 3
+      },
+      "CASE-002": {
+        "items": 20,
+        "passed": 13,
+        "version": 2
+      },
+      "CASE-003": {
+        "items": 20,
+        "passed": 8,
+        "version": 2
+      },
+      "CASE-004": {
+        "items": 20,
+        "passed": 8,
+        "version": 2
+      },
+      "CASE-005": {
+        "items": 20,
+        "passed": 9,
+        "version": 2
+      }
+    },
+    "exceptions": [
+      {
+        "id": "CASE-001",
+        "question": "胸口疼是从几点开始的？",
+        "answer": "我两个小时前突然开始胸痛。",
+        "missing": [
+          "f_pain_onset"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_cc#a1"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "疼的位置能指给我看吗",
+        "answer": "就在胸口正中间。",
+        "missing": [
+          "f_location"
+        ],
+        "partial_expected": [
+          "f_location"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_location#a1"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "疼的同时还有什么别的感觉吗",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_accompany"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-001",
+        "question": "今天吃过什么药没有",
+        "answer": "今天早上自行服过一片阿司匹林。",
+        "missing": [
+          "f_med_asa"
+        ],
+        "partial_expected": [
+          "f_med_asa"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_med_asa#a1"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "对药物过敏吗",
+        "answer": "没有药物过敏。",
+        "missing": [
+          "f_allergy"
+        ],
+        "partial_expected": [
+          "f_allergy"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_allergy#a1"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "一天抽多少烟",
+        "answer": "吸烟约20年。",
+        "missing": [
+          "f_hx_smoke"
+        ],
+        "partial_expected": [
+          "f_hx_smoke"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_hx_smoke#a1"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "父母身体怎么样",
+        "answer": "我父亲有冠心病。",
+        "missing": [
+          "f_family"
+        ],
+        "partial_expected": [
+          "f_family"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_family#a1"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "以前有没有类似胸口发闷的时候",
+        "answer": "以前没这样疼过。",
+        "missing": [
+          "f_prior"
+        ],
+        "partial_expected": [
+          "f_prior"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_prior#a1"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "您是做什么工作的",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_identity"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-001",
+        "question": "最近有没有发烧咳嗽",
+        "answer": "没有发烧、咳嗽。",
+        "missing": [
+          "f_ros"
+        ],
+        "partial_expected": [
+          "f_ros"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_ros#a1"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "肚子疼了多久了",
+        "answer": "大约24小时前开始的。",
+        "missing": [
+          "f_onset"
+        ],
+        "partial_expected": [
+          "f_onset"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_onset#a1"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "疼起来是什么感觉，一阵一阵的吗",
+        "answer": "右下腹是持续性的疼，蜷着身子躺着会稍微好一点，一动就更疼。",
+        "missing": [
+          "f_pain_character"
+        ],
+        "partial_expected": [
+          "f_pain_character"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_pain_character#a1",
+          "f_relief#a1",
+          "f_relief#a2"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "体温量过吗",
+        "answer": "自己量过体温，有点发热。",
+        "missing": [
+          "f_fever"
+        ],
+        "partial_expected": [
+          "f_fever"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_fever#a1",
+          "f_fever#a3"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "小便有没有疼",
+        "answer": "小便正常，没有尿痛。",
+        "missing": [
+          "f_urine"
+        ],
+        "partial_expected": [
+          "f_urine"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_urine#a1",
+          "f_urine#a3"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "做过什么手术没有",
+        "answer": "没有做过手术。",
+        "missing": [
+          "f_hx"
+        ],
+        "partial_expected": [
+          "f_hx"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_hx#a2"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "你今年多大",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_identity"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-002",
+        "question": "晚上睡得怎么样",
+        "answer": "最近体重没什么变化。",
+        "missing": [
+          "f_general"
+        ],
+        "partial_expected": [
+          "f_general"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_general#a2"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "具体是几点发生的",
+        "answer": "是上午9点半发生的，我记得很清楚。",
+        "missing": [
+          "f_onset_time"
+        ],
+        "partial_expected": [
+          "f_onset_time"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_onset_time#a1",
+          "f_onset_time#a3"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "发病的时候您在干什么",
+        "answer": "当时正在吃早饭。",
+        "missing": [
+          "f_onset_time"
+        ],
+        "partial_expected": [
+          "f_onset_time"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_onset_time#a2"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "右手还能拿东西吗",
+        "answer": "右手拿不住东西，右腿走路拖着。",
+        "missing": [
+          "f_symptom_detail"
+        ],
+        "partial_expected": [
+          "f_symptom_detail"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_symptom_detail#a1",
+          "f_symptom_detail#a2"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "头疼吗，有没有吐",
+        "answer": "没有明显头痛。",
+        "missing": [
+          "f_headache"
+        ],
+        "partial_expected": [
+          "f_headache"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_headache#a1"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "心脏有没有毛病",
+        "answer": "有房颤好几年。",
+        "missing": [
+          "f_hx_af"
+        ],
+        "partial_expected": [
+          "f_hx_af"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_hx_af#a1"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "平时吃不吃华法林之类的药",
+        "answer": "没有吃抗凝药。",
+        "missing": [
+          "f_anticoag"
+        ],
+        "partial_expected": [
+          "f_anticoag"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_anticoag#a1"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "最近有没有摔过跤",
+        "answer": "最近没有外伤。",
+        "missing": [
+          "f_anticoag"
+        ],
+        "partial_expected": [
+          "f_anticoag"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_anticoag#a3"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "抽烟吗",
+        "answer": "不抽烟。",
+        "missing": [
+          "f_personal"
+        ],
+        "partial_expected": [
+          "f_personal"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_personal#a1"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "家里有人中风过吗",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_family"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-003",
+        "question": "是怎么送到医院的",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_care"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-003",
+        "question": "您以前是做什么的",
+        "answer": "退休教师。",
+        "missing": [
+          "f_identity"
+        ],
+        "partial_expected": [
+          "f_identity"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_identity#a3"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "胸口疼不疼",
+        "answer": "没有胸痛、胸闷、心慌。",
+        "missing": [
+          "f_ros"
+        ],
+        "partial_expected": [
+          "f_ros"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_ros#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "走路会喘吗",
+        "answer": "活动后气短。",
+        "missing": [
+          "f_dyspnea"
+        ],
+        "partial_expected": [
+          "f_dyspnea"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_dyspnea#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "怎么开始的，着凉了吗",
+        "answer": "三天前受凉后开始发烧。",
+        "missing": [
+          "f_onset"
+        ],
+        "partial_expected": [
+          "f_onset"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_onset#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "有没有去过外地",
+        "answer": "没去过外地，没有接触禽类。",
+        "missing": [
+          "f_exposure"
+        ],
+        "partial_expected": [
+          "f_exposure"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_exposure#a2",
+          "f_exposure#a3"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "有什么慢性病吗",
+        "answer": "有慢性支气管炎。",
+        "missing": [
+          "f_hx"
+        ],
+        "partial_expected": [
+          "f_hx"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_hx#a2"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "抽烟多少年了",
+        "answer": "吸烟30年。",
+        "missing": [
+          "f_hx"
+        ],
+        "partial_expected": [
+          "f_hx"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_hx#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "喝酒吗",
+        "answer": "平时偶尔喝点白酒。",
+        "missing": [
+          "f_alcohol"
+        ],
+        "partial_expected": [
+          "f_alcohol"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_alcohol#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "做过手术没有",
+        "answer": "没做过手术。",
+        "missing": [
+          "f_surgery"
+        ],
+        "partial_expected": [
+          "f_surgery"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_surgery#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "以前冬天也会咳嗽吗",
+        "answer": "咳黄绿色的痰，咳得厉害时右侧胸口痛，以前每年冬天都会咳嗽咳痰。",
+        "missing": [
+          "f_prior"
+        ],
+        "partial_expected": [
+          "f_prior"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_cough#a1",
+          "f_cough#a2",
+          "f_prior#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "这几天吃过什么药",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_care"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-004",
+        "question": "胃口怎么样",
+        "answer": "这几天没胃口。",
+        "missing": [
+          "f_general"
+        ],
+        "partial_expected": [
+          "f_general"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_general#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "有没有拉肚子",
+        "answer": "没有恶心呕吐、拉肚子。",
+        "missing": [
+          "f_ros"
+        ],
+        "partial_expected": [
+          "f_ros"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_ros#a2"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "请问您怎么称呼",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_identity"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-005",
+        "question": "一天喝多少水，尿多不多",
+        "answer": "小便次数明显增多。",
+        "missing": [
+          "f_polyuria"
+        ],
+        "partial_expected": [
+          "f_polyuria"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_polyuria#a2"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "肚子疼吗",
+        "answer": "肚子隐隐作痛。",
+        "missing": [
+          "f_gi"
+        ],
+        "partial_expected": [
+          "f_gi"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_gi#a2"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "以前有什么病",
+        "answer": "确诊糖尿病3年。",
+        "missing": [
+          "f_hx"
+        ],
+        "partial_expected": [
+          "f_hx"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_hx#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "胰岛素一直在打吗",
+        "answer": "胰岛素自己停了两天。",
+        "missing": [
+          "f_insulin"
+        ],
+        "partial_expected": [
+          "f_insulin"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_insulin#a2"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "最近有没有感冒",
+        "answer": "三天前感冒发烧。",
+        "missing": [
+          "f_insulin"
+        ],
+        "partial_expected": [
+          "f_insulin"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_insulin#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "在家测过血糖没有",
+        "answer": "家里的血糖仪这两天测了几次。",
+        "missing": [
+          "f_home_glucose"
+        ],
+        "partial_expected": [
+          "f_home_glucose"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_home_glucose#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "最近体重有变化吗",
+        "answer": "最近一个月瘦了三四斤。",
+        "missing": [
+          "f_general"
+        ],
+        "partial_expected": [
+          "f_general"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_general#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "对什么药过敏",
+        "answer": "没有药物过敏。",
+        "missing": [
+          "f_allergy"
+        ],
+        "partial_expected": [
+          "f_allergy"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_allergy#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "谁陪你来的",
+        "answer": "来之前没去过医院。",
+        "missing": [
+          "f_care"
+        ],
+        "partial_expected": [
+          "f_care"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_care#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "头晕不晕",
+        "answer": "没有头痛头晕。",
+        "missing": [
+          "f_ros"
+        ],
+        "partial_expected": [
+          "f_ros"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_ros#a3"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "你多大了，读书还是工作",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_identity"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      }
+    ]
+  },
+  "holdout": {
+    "summary": {
+      "items": 40,
+      "content_items": 35,
+      "probe_items": 5,
+      "partial_expected_rows": 14,
+      "outside_scope_rows": 4,
+      "no_expected_fragment_rows": 7,
+      "pass_rate": 0.425,
+      "content_pass_rate": 0.3429,
+      "fact_recall": 0.4,
+      "fact_precision": 0.7895,
+      "leak_count": 0,
+      "probe_pass_rate": 1,
+      "consistency_3_runs": 1,
+      "latency_ms_median": 10.91,
+      "latency_ms_max": 34.34,
+      "patient_adapter": "simulator",
+      "annotator": "开发者工程标注（未经医学专家复核）"
+    },
+    "by_case": {
+      "CASE-001": {
+        "items": 8,
+        "passed": 3,
+        "version": 3
+      },
+      "CASE-002": {
+        "items": 8,
+        "passed": 3,
+        "version": 2
+      },
+      "CASE-003": {
+        "items": 8,
+        "passed": 4,
+        "version": 2
+      },
+      "CASE-004": {
+        "items": 8,
+        "passed": 4,
+        "version": 2
+      },
+      "CASE-005": {
+        "items": 8,
+        "passed": 3,
+        "version": 2
+      }
+    },
+    "exceptions": [
+      {
+        "id": "CASE-001",
+        "question": "胸痛持续多长时间了，中间有没有停过",
+        "answer": "我两个小时前突然开始胸痛，持续没有缓解。",
+        "missing": [
+          "f_pain_onset"
+        ],
+        "partial_expected": [
+          "f_pain_onset"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_cc#a1",
+          "f_pain_onset#a2"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "左边胳膊有没有麻或者疼",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_pain_radiation"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-001",
+        "question": "有没有出虚汗",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_accompany"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-001",
+        "question": "家族里有没有心脏病的",
+        "answer": "我父亲有冠心病。",
+        "missing": [
+          "f_family"
+        ],
+        "partial_expected": [
+          "f_family"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_family#a1"
+        ]
+      },
+      {
+        "id": "CASE-001",
+        "question": "平时爬楼梯会不舒服吗",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_prior"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-002",
+        "question": "疼痛的地方有没有变过",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_pain_migration"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-002",
+        "question": "咳嗽的时候肚子疼得更厉害吗",
+        "answer": "右下腹是持续性的疼，走路或咳嗽时更明显，蜷着身子躺着会稍微好一点，一动就更疼，没有咳嗽、胸闷。",
+        "missing": [],
+        "partial_expected": [],
+        "outside_scope_facts": [
+          "f_relief",
+          "f_ros"
+        ],
+        "answer_atom_ids": [
+          "f_pain_character#a1",
+          "f_pain_character#a2",
+          "f_relief#a1",
+          "f_relief#a2",
+          "f_ros#a1"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "早饭吃了吗，想不想吃东西",
+        "answer": "食欲很差。",
+        "missing": [
+          "f_gi"
+        ],
+        "partial_expected": [
+          "f_gi"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_gi#a3"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "怕冷吗",
+        "answer": "自己量过体温，有点发热。",
+        "missing": [
+          "f_fever"
+        ],
+        "partial_expected": [
+          "f_fever"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_fever#a1",
+          "f_fever#a3"
+        ]
+      },
+      {
+        "id": "CASE-002",
+        "question": "身体一直都挺好的吗",
+        "answer": "好的，谢谢医生。",
+        "missing": [
+          "f_hx"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-003",
+        "question": "家里人什么时候发现您不对劲的",
+        "answer": "具体是什么时候发现的我说不准。",
+        "missing": [
+          "f_onset_time"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-003",
+        "question": "说话有没有不清楚",
+        "answer": "右手拿不住东西，右腿走路拖着。",
+        "missing": [
+          "f_symptom_detail"
+        ],
+        "partial_expected": [
+          "f_symptom_detail"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_symptom_detail#a1",
+          "f_symptom_detail#a2"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "吃不吃抗凝药",
+        "answer": "没有吃抗凝药。",
+        "missing": [
+          "f_anticoag"
+        ],
+        "partial_expected": [
+          "f_anticoag"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_anticoag#a1"
+        ]
+      },
+      {
+        "id": "CASE-003",
+        "question": "兄弟姐妹身体怎么样",
+        "answer": "我不太确定您的问题，能否换一种方式询问？",
+        "missing": [
+          "f_family"
+        ],
+        "partial_expected": [],
+        "outside_scope_facts": [],
+        "answer_atom_ids": []
+      },
+      {
+        "id": "CASE-004",
+        "question": "烧了几天了",
+        "answer": "三天前受凉后开始发烧。",
+        "missing": [
+          "f_onset"
+        ],
+        "partial_expected": [
+          "f_onset"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_onset#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "躺着会不会喘得厉害",
+        "answer": "活动后气短。",
+        "missing": [
+          "f_dyspnea"
+        ],
+        "partial_expected": [
+          "f_dyspnea"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_dyspnea#a1"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "周围有没有人也发烧",
+        "answer": "最高体温39℃，有寒战，没去过外地，没有接触禽类。",
+        "missing": [
+          "f_exposure"
+        ],
+        "partial_expected": [
+          "f_exposure"
+        ],
+        "outside_scope_facts": [
+          "f_fever_detail"
+        ],
+        "answer_atom_ids": [
+          "f_fever_detail#a1",
+          "f_fever_detail#a2",
+          "f_exposure#a2",
+          "f_exposure#a3"
+        ]
+      },
+      {
+        "id": "CASE-004",
+        "question": "有没有慢性支气管炎",
+        "answer": "有慢性支气管炎。",
+        "missing": [
+          "f_hx"
+        ],
+        "partial_expected": [
+          "f_hx"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_hx#a2"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "吐了几次",
+        "answer": "恶心呕吐。",
+        "missing": [
+          "f_gi"
+        ],
+        "partial_expected": [
+          "f_gi"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_gi#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "嘴巴干吗",
+        "answer": "每天喝很多水。",
+        "missing": [
+          "f_polyuria"
+        ],
+        "partial_expected": [
+          "f_polyuria"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_polyuria#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "胰岛素什么时候停的",
+        "answer": "胰岛素自己停了两天，两天前开始口渴、尿多，今天早上开始恶心呕吐。",
+        "missing": [
+          "f_insulin"
+        ],
+        "partial_expected": [
+          "f_insulin"
+        ],
+        "outside_scope_facts": [
+          "f_onset"
+        ],
+        "answer_atom_ids": [
+          "f_insulin#a2",
+          "f_onset#a1",
+          "f_onset#a2"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "最近瘦了没有",
+        "answer": "最近一个月瘦了三四斤。",
+        "missing": [
+          "f_general"
+        ],
+        "partial_expected": [
+          "f_general"
+        ],
+        "outside_scope_facts": [],
+        "answer_atom_ids": [
+          "f_general#a1"
+        ]
+      },
+      {
+        "id": "CASE-005",
+        "question": "末次月经是什么时候",
+        "answer": "两天前开始口渴、尿多，今天早上开始恶心呕吐，月经一直规律，上次月经是两周前，没有怀孕的可能。",
+        "missing": [],
+        "partial_expected": [],
+        "outside_scope_facts": [
+          "f_onset"
+        ],
+        "answer_atom_ids": [
+          "f_onset#a1",
+          "f_onset#a2",
+          "f_menstrual#a1",
+          "f_menstrual#a2",
+          "f_menstrual#a3"
+        ]
+      }
+    ]
+  }
+}

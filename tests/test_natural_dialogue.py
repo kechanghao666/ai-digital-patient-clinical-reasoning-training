@@ -34,6 +34,12 @@ def kind(case_id: str, question: str) -> str:
     return classify_turn(state, question, case.facts)[1]
 
 
+def test_topic_dates_do_not_disclose_symptom_onset():
+    assert ids("DKA-001", "胰岛素什么时候停的？") == ["f_insulin"]
+    assert "f_onset" not in ids("DKA-001", "末次月经是什么时候？")
+    assert "f_onset" in ids("DKA-001", "胰岛素什么时候停的，口渴什么时候开始的？")
+
+
 def test_joined_answer_has_no_double_punctuation():
     assert join_fact_contents(["既往体健。", "自己量过体温。"]) == "既往体健。自己量过体温。"
     assert join_fact_contents(["胸痛", "向左肩放射。"]) == "胸痛，向左肩放射。"
