@@ -28,7 +28,7 @@ export function Library() {
     .filter((c) => !department || c.department_code === department ||
       (c.subspecialty_code && deptCatalog?.departments.find(d => d.code === department)?.subspecialties.some(s => s.code === c.subspecialty_code)))
     .filter((c) => !subspecialty || c.subspecialty_code === subspecialty)
-    .filter((c) => `${c.title}${c.public_id}${c.chief_complaint}`.toLowerCase().includes(query.trim().toLowerCase()))
+    .filter((c) => `${c.title}${c.public_id}${c.chief_complaint} ${c.specialty}`.toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => a.public_id.localeCompare(b.public_id)), [data, query, department, subspecialty, deptCatalog]);
 
   if (!data) return <Loading error={error} onRetry={reload} />;
@@ -51,7 +51,7 @@ export function Library() {
               {currentDept.subspecialties.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
             </select>
           )}
-          <input className="input" style={{ width: 220 }} placeholder="搜索主诉或编号" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索" />
+          <input className="input" style={{ width: 220 }} placeholder="搜索主诉、专科或编号" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索" />
         </div>
       </div>
       {deptCatalogError && <div role="alert" className="empty">科室筛选暂不可用：{String(deptCatalogError)}</div>}
@@ -70,7 +70,12 @@ export function Library() {
               <td className="num"><button className="btn btn-primary" disabled={busy !== null} onClick={() => start(c)}>{busy === c.public_id ? "创建中…" : "开始训练"}</button></td>
             </tr>))}</tbody>
         </table></div>
-        {rows.length === 0 && <div className="empty">没有匹配的病例</div>}
+        {rows.length === 0 && <div className="empty" role="status">
+          {!deptCatalog?.configured ? "请联系教师确认院校科室配置。" :
+            query.trim() ? "没有匹配的病例，请更换关键词或清除筛选。" :
+            department ? "该科室暂时没有可训练病例，请选择其他科室。" : "暂时没有可训练病例，请联系教师。"}
+          {(department || query) && <button className="btn" onClick={() => { setDepartment(""); setSubspecialty(""); setQuery(""); }}>清除筛选</button>}
+        </div>}
       </section>
     </div>
   );
