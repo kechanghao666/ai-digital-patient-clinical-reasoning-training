@@ -18,7 +18,8 @@ from __future__ import annotations
 from typing import Any
 
 from .adapters import diagnosis_leak_terms
-from .models import CaseDefinition, ScoreSnapshot
+from .models import ActionKind, CaseDefinition, ScoreSnapshot, SessionState
+from .scoring import student_score_snapshot
 
 
 def _case_summary(case: CaseDefinition) -> dict[str, Any]:
@@ -165,3 +166,47 @@ def comparison_rows(current_case: CaseDefinition, current_snapshot: ScoreSnapsho
         "notice": ("对照仅按两病例量表中同环节同名评分项计算；"
                    "其余项目因量表不同不可比，只列出不计分。"),
     }
+
+
+def practice_recommendations(case: CaseDefinition, snapshot: ScoreSnapshot,
+                             candidates: list[CaseDefinition]) -> dict[str, Any]:
+    """Rank confirmed capability matches first, preserving loss order within each group."""
+    snapshot = student_score_snapshot(snapshot, case)
+    protected = diagnosis_leak_terms(case)
+    lost = [item for item in snapshot.items if item.score < item.max_score]
+    lost.sort(key=lambda i: (i.max_score - i.score), reverse=True)
+    targets = []
+    for item in lost:
+        description = next(
+            (r.description for r in case.rubric if r.item_id == item.item_id), item.stage)
+        if any(term in "".join(description.casefold().split()) for term in protected):
+            description = item.stage
+        pair = find_practice_pair(case, item.item_id, candidates)
+        targets.append({
+            "item_id": item.item_id, "stage": item.stage, "description": description,
+            "lost_points": item.max_score - item.score, "reason": item.reason,
+            "pair": pair,
+        })
+    targets.sort(key=lambda target: target["pair"] is None)
+    return {"targets": targets[:3],
+            "notice": "配对病例必须有可核对的同能力依据（同名评分项或同病史域加共同学习目标）；"
+                      "仅同科室不同病例不足以构成配对。无配对时显示缺口，不用同一病例重练冒充。"}
+
+
+def practice_report(case: CaseDefinition, snapshot: ScoreSnapshot, state: SessionState, reviews: list[dict],
+                    other_case: CaseDefinition, other_snapshot: ScoreSnapshot, other_state: SessionState,
+                    other_reviews: list[dict]) -> dict[str, Any]:
+    """Attach teacher decisions and evidence strictly from each training's sealed events."""
+    result = comparison_rows(case, snapshot, other_case, other_snapshot)
+    result["current"]["adjudication_revision"] = reviews[-1]["revision"] if reviews else 0
+    result["other"]["adjudication_revision"] = other_reviews[-1]["revision"] if other_reviews else 0
+    for key, state_, history in (("current", state, reviews), ("other", other_state, other_reviews)):
+        result[key]["reviewed_total"] = history[-1]["snapshot"]["total_score"] if history else None
+        scores = {r["item_id"]: r["score"] for r in history[-1]["snapshot"]["items"]} if history else {}
+        events = {e.event_id: {"seq": e.seq, "action": e.action.value, "question": e.intent if e.action == ActionKind.ASK else None}
+                  for e in state_.events[:state_.seal_seq]}
+        for row in result["comparable_items"]:
+            row[key + "_reviewed"] = scores.get(row["item_id" if key == "current" else "other_item_id"])
+            row[key + "_evidence"] = [events[i] for i in row[key + "_evidence"] if i in events]
+    result["notice"] += " 教师裁定版本分列；原始封存评分与证据不受对照影响。"
+    return result

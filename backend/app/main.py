@@ -55,7 +55,7 @@ from .models import (
     SessionState,
     TreatmentRequest,
 )
-from .practice_pairing import comparison_rows, find_practice_pair
+from .practice_pairing import practice_recommendations, practice_report
 from .scoring import score_session, student_score_snapshot
 from .student_appeal_api import build_router as build_appeal_router
 from .teacher_api import build_router as build_teacher_router
@@ -634,26 +634,7 @@ def practice_targets(session_id: str, owner_id: str = Depends(current_owner)) ->
 
     candidates = [CASE_STORE.resolve_for_student(c["public_id"], include_unpublished=False)
                   for c in CASE_STORE.list_public(include_unpublished=False, available=_available)]
-    snapshot = student_score_snapshot(snapshot, case)
-    protected = diagnosis_leak_terms(case)
-    lost = [item for item in snapshot.items if item.score < item.max_score]
-    lost.sort(key=lambda i: (i.max_score - i.score), reverse=True)
-    targets = []
-    for item in lost:  # the three biggest lost items keep the target list actionable
-        description = next(
-            (r.description for r in case.rubric if r.item_id == item.item_id), item.stage)
-        if any(term in "".join(description.casefold().split()) for term in protected):
-            description = item.stage
-        pair = find_practice_pair(case, item.item_id, candidates)
-        targets.append({
-            "item_id": item.item_id, "stage": item.stage, "description": description,
-            "lost_points": item.max_score - item.score, "reason": item.reason,
-            "pair": pair,
-        })
-    targets.sort(key=lambda target: target["pair"] is None)
-    return {"targets": targets[:3],
-            "notice": "配对病例必须有可核对的同能力依据（同名评分项或同病史域加共同学习目标）；"
-                      "仅同科室不同病例不足以构成配对。无配对时显示缺口，不用同一病例重练冒充。"}
+    return practice_recommendations(case, snapshot, candidates)
 
 
 @app.post("/api/sessions/{session_id}/practice")
@@ -707,19 +688,7 @@ def practice_comparison(session_id: str, other: str = Query(min_length=8),
     other_snapshot = other_state.score_snapshot or score_session(other_state, other_case)
     reviews = RUNTIME.score_reviews.list(session_id, owner_id)
     other_reviews = RUNTIME.score_reviews.list(other, owner_id)
-    result = comparison_rows(case, snapshot, other_case, other_snapshot)
-    result["current"]["adjudication_revision"] = reviews[-1]["revision"] if reviews else 0
-    result["other"]["adjudication_revision"] = other_reviews[-1]["revision"] if other_reviews else 0
-    for key, state_, history in (("current", state, reviews), ("other", other_state, other_reviews)):
-        result[key]["reviewed_total"] = history[-1]["snapshot"]["total_score"] if history else None
-        scores = {r["item_id"]: r["score"] for r in history[-1]["snapshot"]["items"]} if history else {}
-        events = {e.event_id: {"seq": e.seq, "action": e.action.value, "question": e.intent if e.action == ActionKind.ASK else None}
-                  for e in state_.events[:state_.seal_seq]}
-        for row in result["comparable_items"]:
-            row[key + "_reviewed"] = scores.get(row["item_id" if key == "current" else "other_item_id"])
-            row[key + "_evidence"] = [events[i] for i in row[key + "_evidence"] if i in events]
-    result["notice"] += " 教师裁定版本分列；原始封存评分与证据不受对照影响。"
-    return result
+    return practice_report(case, snapshot, state, reviews, other_case, other_snapshot, other_state, other_reviews)
 
 
 @app.post("/api/sessions/{session_id}/ask")
