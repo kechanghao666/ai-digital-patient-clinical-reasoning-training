@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-13",
+  "checked_at_utc": "2026-12-13T10:08:06.533853+00:00",
+  "source_commit": "af3f5504db64a8b4ffa1f8e97327ed15f9f42f47",
+  "command": "python scripts/verify_delivery_package.py",
+  "verification": {
+    "problems": [],
+    "exports": {
+      "agent.json": "structure_checked",
+      "feedback/agent.json": "structure_checked"
+    },
+    "offline_verified": true,
+    "scope": "File checks cover root-role tool names, sources and chat metadata. Export provenance, live bindings, knowledge scope and target import require separate review."
+  },
+  "files": [
+    {
+      "path": "deliverables/AgentsHub/行业智能体/医疗/AI数字病人临床思维训练/agent.json",
+      "bytes": 3422,
+      "sha256": "783d56a2fae1147c63668afae5796baefcb3250c2da0fa48d00e1d65d144a298"
+    },
+    {
+      "path": "deliverables/AgentsHub/行业智能体/医疗/AI数字病人临床思维训练/feedback/agent.json",
+      "bytes": 6073,
+      "sha256": "d8ea2c800e6c61762675e8e5623b5eda3ea2eec68d17be92b26a3fdf2af534ee"
+    }
+  ],
+  "checks_not_performed": [
+    "Nexent export provenance",
+    "model and knowledge binding in the live instance",
+    "target tenant import and publication",
+    "real model call and persisted feedback",
+    "clinical review and official acceptance"
+  ]
+}

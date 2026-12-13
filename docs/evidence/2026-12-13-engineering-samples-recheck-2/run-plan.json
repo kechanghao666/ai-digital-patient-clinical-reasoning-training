@@ -1,0 +1,20 @@
+{
+  "code_sha": "af3f5504db64a8b4ffa1f8e97327ed15f9f42f47",
+  "selected_samples": [
+    "SIM-01",
+    "SIM-02",
+    "SIM-03",
+    "SIM-04",
+    "SIM-05",
+    "SIM-06",
+    "SIM-07",
+    "SIM-08",
+    "SIM-09",
+    "SIM-10",
+    "SIM-11",
+    "SIM-12"
+  ],
+  "started_at": "2026-12-13T09:50:08.921010+00:00",
+  "output": "E:\\AI数字病人临床思维训练\\docs\\evidence\\2026-12-13-engineering-samples-recheck-2",
+  "note": "中断时保留本目录；重试请使用新的输出目录，不要覆盖失败批次"
+}

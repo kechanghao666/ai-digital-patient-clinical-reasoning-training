@@ -1,5 +1,13 @@
 # 第三方资源与AI工具披露
 
+## 2026-12-13 许可复核增补
+
+本轮按锁定版本补查了两个当前安装条目。Python `fastmcp-slim==4.1.6` 的已安装元数据声明 `Apache-2.0`；GitHub 上游 [tag `v4.1.6`](https://github.com/PrefectHQ/fastmcp/tree/v4.1.6) 指向 commit `1302563111a0e72176174cdb5ac19838cb0687c3`，其 `LICENSE` 已逐字节复制到 [`docs/third-party-notices/fastmcp-slim-4.1.6-LICENSE`](third-party-notices/fastmcp-slim-4.1.6-LICENSE)，SHA-256 为 `43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1`。npm 锁定的 `esbuild==0.28.2` 与 Windows 二进制包 `@esbuild/win32-x64==0.28.2` 声明 MIT；二进制包根目录未重复附许可证，使用同版本 esbuild 包的 `LICENSE.md`，SHA-256 `b40ec5bae7cbb34fa5b1c09521fa3cd52d5fad7adfed74932a2010d3612a681`。esbuild 是构建依赖，不进入前端运行时 bundle。
+
+因此 2026-12-02 清单中的“当前环境已安装且锁版本匹配”的 91 个 Python 条目现均有可定位许可证文本；10 个已安装 npm 条目中，缺少独立包根 LICENSE 的 Windows esbuild 二进制已关联至同版本上游许可证。此项是文件来源与版本对应检查，不是法律意见；未安装的 25 个可选 npm 平台包、其他部署平台的实际安装清单、许可证兼容性判断、全部第三方 NOTICE 义务仍须按最终目标环境和分发形态复核。
+
+当前公开交付包 `scripts/verify_delivery_package.py` 复核为 `problems=[]`、`offline_verified=true`。它只检查包文件结构、工具名/来源、聊天元数据和凭据模式；不验证导出由 Nexent 实例产生、模型与知识范围绑定、目标租户导入/发布或临床内容。包内角色导出已存在，但上述来源和线上状态仍未独立确认。
+
 2026-12-02 逐项比对 Windows 项目环境和两个锁文件。94 个 Python 版本条目中有 91 个适用于此环境，版本全部匹配，90 个在安装清单中找到许可或声明文件。其余三个版本条目受平台或 Python 版本条件限制。35 个 npm 条目中安装了 10 个，9 个在包根目录找到相应文件，25 个未安装条目均为可选。接续复核 fastmcp-slim 及 Windows 的 esbuild 二进制包随附声明、目标部署平台依赖和拟实际分发的文件。[包名、版本、文件路径和指纹](evidence/2026-12-02-requirement-audit/dependency-notice-inventory.json)
 
 2026-11-28 核对浏览器生产包。构建会把 React、React DOM、Scheduler 三个实际打包的运行时依赖所附 LICENSE 全文写入 [third-party-licenses.txt](../web/dist/assets/third-party-licenses.txt)，与构建工具生成的版权注释一起分发。此项仅覆盖这三个前端包；Python 传递依赖、模型与知识资产仍按各自来源核对。
