@@ -114,6 +114,8 @@ def _family_topic_matches(question: str, fragment: FactFragment, fact: Fact) -> 
         return False
     query = normalize(question)
     content = normalize(fragment.content)
+    if "中风" in query and "中过风" in content:
+        return True
     if any(term in query for term in ("类似", "相似", "相同", "一样")):
         if any(term in content for term in ("类似", "相似", "相同", "一样")):
             return True
@@ -130,6 +132,22 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
     if asks_about_rest_only(question):
         return REST_RELIEF.search(fragment.content) is not None
     _, question_intents, question_canonicals = detect_intents(question)
+    if "migration" in question_intents and fact.field == "疼痛部位与转移":
+        return bool(re.search(r"一开始|转移", fragment.content))
+    if "stairs" in question_intents and re.search(r"爬楼|上楼梯", fragment.content):
+        return True
+    if "past_history" in question_intents and fragment.content == "既往体健" and "身体" in question:
+        return "family" not in question_intents
+    if "prior_care" in question_intents and fact.field == "就诊经过" and "120" in fragment.content:
+        return bool(re.search(r"送到|送来|怎么来|怎么到|救护车|120", question))
+    if "medication" in question_intents and fact.field == "就诊经过" and re.search(
+        r"(吃|用|服)(过|了)?(什么|哪些|啥)药", question
+    ):
+        return "药" in fragment.content
+    if set(question_intents) == {"accompany"} and fact.field == "伴随症状" and re.search(
+        r"(别的|其他|其它|什么)(感觉|不舒服|症状)", question
+    ):
+        return True
     topic = focused_history_topic(question)
     if topic == "contact":
         return fact.field == "流行病学史" and bool(re.search(r"家里|家人|周围|身边", fragment.content))

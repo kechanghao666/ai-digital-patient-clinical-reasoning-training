@@ -80,6 +80,19 @@ def run(tmp, patch, font):
         ranks = [r[k] for r in report["rankings"] if r[k] and r[k] <= 3]
         report[k] = dict(hits3=len(ranks), denominator=len(QUERIES),
                          ndcg3=round(sum(1/math.log2(i+1) for i in ranks)/len(QUERIES), 4))
+    stage = "检查选择"
+    allowed = [b["basis_id"] for b in before["teaching_basis"]
+               if b["kind"] == "clinical" and stage in b["stages"]]
+    query = QUERIES["kb_aspirin_consideration"]
+    assert "kb_aspirin_consideration" not in allowed and allowed
+    scoped = search(api, query, sid, stage=stage).json()
+    ranked = rerank(api, sid, query=query, stage=stage, order=allowed[::-1]).json()
+    report["stage_isolation"] = bool(scoped["available"] and ranked["reranked"]
+        and {b["basis_id"] for b in scoped["results"]} <= set(allowed)
+        and {b["basis_id"] for b in ranked["results"]} == set(allowed))
+    report["invalid_orders_rejected"] = all(
+        rerank(api, sid, query=query, stage=stage, order=bad).status_code == 422
+        for bad in (order, allowed + allowed[:1], ["unknown"]))
     other = seal_session(api, "CASE-002")
     negative = search(api, "心电图", other).json()
     report["case_isolation"] = negative["available"] and not negative["results"] and (
@@ -126,7 +139,7 @@ if __name__ == "__main__":
     with args.output.open("x", encoding="utf8") as stream:
         json.dump(data, stream, indent=2, ensure_ascii=False)
     print(json.dumps(data, ensure_ascii=False))
-    if not all(data.get(k) for k in ("case_isolation", "saved_once", "score_unchanged")) or any(
+    if not all(data.get(k) for k in ("case_isolation", "stage_isolation", "invalid_orders_rejected", "saved_once", "score_unchanged")) or any(
             data[k]["hits3"] != len(QUERIES) for k in ("search", "rerank")) or any(
             k.endswith("_failure") for r in data["rankings"] for k in r):
         raise SystemExit(1)

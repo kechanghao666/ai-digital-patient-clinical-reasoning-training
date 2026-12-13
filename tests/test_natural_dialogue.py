@@ -60,6 +60,24 @@ def test_single_topic_preserves_only_requested_atom(tmp_path, monkeypatch, case_
     assert api.repository.get(sid, "demo-cfg").events[-1].result["answer_atom_ids"] == [atom]
 
 
+@pytest.mark.parametrize("case_id,question,contains,excluded", [
+    ("STROKE-001", "家里有人中风过吗", "中过风", "高血压"),
+    ("STROKE-001", "是怎么送到医院的", "120", "吃过任何药"),
+    ("CAP-001", "这几天吃过什么药", "退烧药", "第一次来医院"),
+    ("STEMI-001", "平时爬楼梯会不舒服吗", "胸口发闷", "歇一会儿"),
+    ("STEMI-001", "左边胳膊有没有麻或者疼", "左上肢", "冷汗"),
+    ("APPY-001", "疼痛的地方有没有变过", "右下腹", "手术"),
+    ("APPY-001", "以前有什么病吗？", "体健", "过敏"),
+    ("APPY-001", "身体一直都挺好的吗", "体健", "过敏"),
+    ("STEMI-001", "有没有出虚汗", "冷汗", "恶心"),
+])
+def test_history_synonyms(tmp_path, monkeypatch, case_id, question, contains, excluded):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start(case_id)
+    answer = _post_question(api, sid, "synonym", question).json()["answer"]
+    assert contains in answer and excluded not in answer
+
+
 def test_joined_answer_has_no_double_punctuation():
     assert join_fact_contents(["既往体健。", "自己量过体温。"]) == "既往体健。自己量过体温。"
     assert join_fact_contents(["胸痛", "向左肩放射。"]) == "胸痛，向左肩放射。"

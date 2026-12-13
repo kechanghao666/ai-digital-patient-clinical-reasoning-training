@@ -51,10 +51,17 @@ def exercise(client, main, number, learner):
     expected = ANCHORS[number] in selected
     observed = sum(len(change["updates"]) for change in changes)
     state_ok = changes[-1]["state"] == ("deteriorating" if expected else "initial")
+    treatment = [f["comment"] for f in feedback if f["stage"] == "治疗"]
+    triggers = [change["seq"] for change in changes if change["updates"]]
+    linked = len(treatment) == 1 and (
+        (len(triggers) == 1 and f"事件 #{triggers[0]}" in treatment[0]
+         and "错误环节：治疗" in treatment[0]) if expected
+        else not triggers and "已触发病情演进" not in treatment[0]
+    )
     return dict(case=public, version=case.version, learner=learner, orders=selected,
                 expected_delay=expected, branch_ok=state_ok and observed == int(expected),
                 changes=changes, stages=results, feedback_stages=[f["stage"] for f in feedback],
-                treatment_feedback=[f["comment"] for f in feedback if f["stage"] == "治疗"],
+                treatment_feedback=treatment, feedback_linked=linked,
                 order_hits_match=checks == {exam: exam in selected for exam in orders})
 
 
@@ -78,6 +85,7 @@ def main_run():
             rows = [exercise(client, main, i, j) for i in range(1, 6) for j in range(3)]
     report = dict(synthetic=True, clinical_review=False, expert_comparison=False, sessions=len(rows),
                   branch_ok=sum(r["branch_ok"] for r in rows),
+                  feedback_linked=sum(r["feedback_linked"] for r in rows),
                   expected_delay=sum(r["expected_delay"] for r in rows),
                   five_stage=sum(sorted(r["feedback_stages"]) == sorted(STAGES) for r in rows),
                   order_hits_match=sum(r["order_hits_match"] for r in rows),
@@ -86,7 +94,7 @@ def main_run():
     args.output.parent.mkdir(exist_ok=True, parents=True)
     with args.output.open("x", encoding="utf8") as stream:
         json.dump(dict(summary=report, rows=rows), stream, ensure_ascii=False, indent=2)
-    if any(report[k] != 15 for k in ("five_stage", "order_hits_match", "branch_ok")):
+    if any(report[k] != 15 for k in ("five_stage", "order_hits_match", "branch_ok", "feedback_linked")):
         raise SystemExit(1)
 
 

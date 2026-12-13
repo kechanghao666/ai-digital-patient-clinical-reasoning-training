@@ -2,7 +2,7 @@
 
 Creates a teacher (with a class + student + one training + one trusted turn), a second teacher with
 no class, then serves the API for a real browser. All data is in a temporary directory; the
-simulator mode issues no real model call. Run from web/e2e/teacher-panel.mjs.
+only --live-ocr enables a provider call. Run from web/e2e/teacher-panel.mjs.
 """
 from __future__ import annotations
 
@@ -58,6 +58,15 @@ def serve(data):
     os.environ["WEB_DIST_DIR"] = str(ROOT / "web" / "dist")
     os.environ["APP_DATA_DIR"] = data
     os.environ["INTEGRATION_DB_PATH"] = str(Path(data) / "integration.db")
+
+    live_ocr = "--live-ocr" in sys.argv
+    if live_ocr:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from phase2_compare import HOST
+        from phase2_holdout import checklist
+        os.environ.update(OCR_MODEL="xopdeepseekocr", OCR_BASE_URL=HOST + "/v2/chat/completions",
+                          OCR_API_KEY=os.environ.pop("PHASE2_API_KEY"))
+        (Path(data) / "sheet.txt").write_text(checklist(0, "C:/Windows/Fonts/msyh.ttc"), encoding="ascii")
 
     from app import main as app_main
     from app.department_config import save_department_config
@@ -124,6 +133,8 @@ def serve(data):
     from app.turn_budget import write_budget
     write_budget(Path(data) / "accounts.db", 1)
 
+    if live_ocr:
+        (Path(data) / "owner.txt").write_text(student_id, encoding="utf8")
     server = LiveServer(app_main.app).start()
     print(f"READY http://127.0.0.1:{server.port} {password} {data}", flush=True)
     try:

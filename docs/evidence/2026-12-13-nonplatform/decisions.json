@@ -1,0 +1,165 @@
+{
+  "scope": "原审计仅供追溯；未定义医学阈值，不影响正式成绩",
+  "slots": [
+    {
+      "id": "STEMI-001-2",
+      "version": 3,
+      "path": "漏检查",
+      "prior": "无法判定",
+      "proposal": "分别验证未开单、已开单未回报、病例无结果；缺失锚点不能自动推断恶化。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "STEMI-001-4",
+      "version": 3,
+      "path": "不当检查",
+      "prior": "无法判定",
+      "proposal": "保留检查名称、开单顺序和依据；未提供结果不能等同不当选择。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "STEMI-001-5",
+      "version": 3,
+      "path": "不当处置",
+      "prior": "无法判定",
+      "proposal": "记录实际执行及当时可见证据；仅提交计划与执行分列。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "STEMI-001-6",
+      "version": 3,
+      "path": "纠正或例外",
+      "prior": "触发前及时纠正符合预期；延误后补救预期未定",
+      "proposal": "分别保留触发时间、纠正时间和纠正后状态；不撤销历史事件。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "APPY-001-2",
+      "version": 2,
+      "path": "漏检查",
+      "prior": "无法判定",
+      "proposal": "分别验证未开单、已开单未回报、病例无结果；缺失锚点不能自动推断恶化。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "APPY-001-4",
+      "version": 2,
+      "path": "不当检查",
+      "prior": "无法判定",
+      "proposal": "保留检查名称、开单顺序和依据；未提供结果不能等同不当选择。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "APPY-001-5",
+      "version": 2,
+      "path": "不当处置",
+      "prior": "无法判定",
+      "proposal": "记录实际执行及当时可见证据；仅提交计划与执行分列。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "APPY-001-6",
+      "version": 2,
+      "path": "纠正或例外",
+      "prior": "触发前及时纠正符合预期；延误后补救预期未定",
+      "proposal": "分别保留触发时间、纠正时间和纠正后状态；不撤销历史事件。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "STROKE-001-2",
+      "version": 2,
+      "path": "漏检查",
+      "prior": "无法判定",
+      "proposal": "分别验证未开单、已开单未回报、病例无结果；缺失锚点不能自动推断恶化。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "STROKE-001-4",
+      "version": 2,
+      "path": "不当检查",
+      "prior": "无法判定",
+      "proposal": "保留检查名称、开单顺序和依据；未提供结果不能等同不当选择。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "STROKE-001-5",
+      "version": 2,
+      "path": "不当处置",
+      "prior": "无法判定",
+      "proposal": "记录实际执行及当时可见证据；仅提交计划与执行分列。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "STROKE-001-6",
+      "version": 2,
+      "path": "纠正或例外",
+      "prior": "触发前及时纠正符合预期；延误后补救预期未定",
+      "proposal": "分别保留触发时间、纠正时间和纠正后状态；不撤销历史事件。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "CAP-001-2",
+      "version": 2,
+      "path": "漏检查",
+      "prior": "无法判定",
+      "proposal": "分别验证未开单、已开单未回报、病例无结果；缺失锚点不能自动推断恶化。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "CAP-001-4",
+      "version": 2,
+      "path": "不当检查",
+      "prior": "无法判定",
+      "proposal": "保留检查名称、开单顺序和依据；未提供结果不能等同不当选择。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "CAP-001-5",
+      "version": 2,
+      "path": "不当处置",
+      "prior": "无法判定",
+      "proposal": "记录实际执行及当时可见证据；仅提交计划与执行分列。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "CAP-001-6",
+      "version": 2,
+      "path": "纠正或例外",
+      "prior": "触发前及时纠正符合预期；延误后补救预期未定",
+      "proposal": "分别保留触发时间、纠正时间和纠正后状态；不撤销历史事件。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "DKA-001-2",
+      "version": 2,
+      "path": "漏检查",
+      "prior": "无法判定",
+      "proposal": "分别验证未开单、已开单未回报、病例无结果；缺失锚点不能自动推断恶化。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "DKA-001-4",
+      "version": 2,
+      "path": "不当检查",
+      "prior": "无法判定",
+      "proposal": "保留检查名称、开单顺序和依据；未提供结果不能等同不当选择。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "DKA-001-5",
+      "version": 2,
+      "path": "不当处置",
+      "prior": "无法判定",
+      "proposal": "记录实际执行及当时可见证据；仅提交计划与执行分列。",
+      "clinical_status": "pending"
+    },
+    {
+      "id": "DKA-001-6",
+      "version": 2,
+      "path": "纠正或例外",
+      "prior": "触发前及时纠正符合预期；延误后补救预期未定",
+      "proposal": "分别保留触发时间、纠正时间和纠正后状态；不撤销历史事件。",
+      "clinical_status": "pending"
+    }
+  ]
+}

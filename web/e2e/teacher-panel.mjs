@@ -1,7 +1,7 @@
 // Browser probe for the teacher observability + de-identified export panels.
 // Starts web/e2e/teacher_panel_stack.py (local accounts, simulator mode, temporary data, one
 // training + one trusted turn) and verifies: has data, no data, endpoint failure + retry recovery,
-// and export preview + download. No real model call.
+// and export preview + download. Only --live-ocr enables a real provider call.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const ROOT = process.env.PROJECT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const liveOcr = process.argv.includes("--live-ocr");
 const OUT = process.env.OUT || mkdtempSync(path.join(tmpdir(), "teacher-panel-"));
 const PYTHON = process.env.PYTHON || path.join(ROOT, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
 const CHROME = process.env.CHROME || [
@@ -24,7 +25,7 @@ if (process.env.OUT) mkdirSync(OUT);
 
 function startStack() {
   return new Promise((resolve, reject) => {
-    const child = spawn(PYTHON, [path.join(ROOT, "web", "e2e", "teacher_panel_stack.py")], {
+    const child = spawn(PYTHON, [path.join(ROOT, "web", "e2e", "teacher_panel_stack.py"), ...(liveOcr ? ["--live-ocr"] : [])], {
       cwd: ROOT, env: { ...process.env, PYTHONUNBUFFERED: "1" }, stdio: ["pipe", "pipe", "pipe"],
     });
     let output = "";
@@ -41,6 +42,7 @@ function startStack() {
   });
 }
 
+let liveRequests = 0;
 let stack = null;
 let browser = null;
 let page = null;
@@ -61,6 +63,7 @@ async function login(user, password) {
 
 try {
   stack = await startStack();
+  delete process.env.PHASE2_API_KEY;
   browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "zh-CN", acceptDownloads: true });
   page = await context.newPage();
@@ -69,6 +72,13 @@ try {
 
   // ---- has data + refresh + export preview/download
   await login("tpanel_teacher", stack.teacherPw);
+  if (liveOcr) {
+    const { verifyLiveOcr } = await import("./verify-live-ocr.mjs");
+    const count = r => { if (r.url().endsWith("/ocr/draft")) liveRequests++; };
+    page.on("request", count);
+    await verifyLiveOcr(page, stack, ok);
+    page.off("request", count);
+  }
   await context.route("**/api/teacher/feedback/ocr/draft", route =>
     route.fulfill({ json: { available: true, draft_text: "心率 78 次/分\n血钾：" } }));
   await context.route("**/api/teacher/feedback/probe?*", route =>
@@ -500,6 +510,6 @@ try {
 
 const passed = checks.length > 0 && checks.every((c) => c.ok);
 const mainJsSha256 = createHash("sha256").update(await readFile(path.join(ROOT, "web/dist/assets/main.js"))).digest("hex");
-writeFileSync(path.join(OUT, "run.json"), JSON.stringify({ checks, passed, real_model_calls: 0, main_js_sha256: mainJsSha256 }, null, 2), "utf-8");
+writeFileSync(path.join(OUT, "run.json"), JSON.stringify({ checks, passed, real_model_calls: liveOcr ? null : 0, live_ocr_requests: liveRequests, main_js_sha256: mainJsSha256 }, null, 2), "utf-8");
 console.log(passed ? "ALL CHECKS PASSED" : "REGRESSION DETECTED", "->", path.join(OUT, "run.json"));
 process.exit(passed ? 0 : 1);

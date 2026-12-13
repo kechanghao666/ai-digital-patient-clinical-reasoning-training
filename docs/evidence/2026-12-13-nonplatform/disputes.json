@@ -1,0 +1,295 @@
+{
+  "scope": "合成工程复核，原始 index 从 1 开始；建议未采用，不是临床裁定",
+  "baseline": "f7d67dc",
+  "matches_baseline": true,
+  "rows": [
+    {
+      "index": 35,
+      "id": "CAP-001",
+      "v": 1,
+      "fact": "f_dyspnea",
+      "scenario": "S3_one_shot_dyspnea",
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0,
+      "questions": [
+        "有没有气短或呼吸困难？"
+      ],
+      "answers": [
+        "活动后气短。"
+      ],
+      "proposal": "区分气短与缓解条件。若要求两项，先明确量表文字；同义重复不算追问，保留原分。"
+    },
+    {
+      "index": 36,
+      "id": "CAP-001",
+      "v": 1,
+      "fact": "f_dyspnea",
+      "scenario": "S2_dyspnea_two_questions",
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0,
+      "questions": [
+        "有没有气短？",
+        "呼吸困难吗？"
+      ],
+      "answers": [
+        "活动后气短。",
+        "活动后气短。"
+      ],
+      "proposal": "区分气短与缓解条件。若要求两项，先明确量表文字；同义重复不算追问，保留原分。"
+    },
+    {
+      "index": 37,
+      "id": "CAP-001",
+      "v": 1,
+      "fact": "f_dyspnea",
+      "scenario": "S1c_dyspnea_then_vague",
+      "verdict": "for_teaching_review",
+      "score": 0,
+      "questions": [
+        "有没有气短或呼吸困难？",
+        "后来呢？"
+      ],
+      "answers": [
+        "活动后气短。",
+        "最高体温39℃，有寒战。"
+      ],
+      "proposal": "区分气短与缓解条件。若要求两项，先明确量表文字；同义重复不算追问，保留原分。"
+    },
+    {
+      "index": 39,
+      "id": "CAP-001",
+      "v": 2,
+      "fact": "f_dyspnea",
+      "scenario": "S3_one_shot_dyspnea",
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0,
+      "questions": [
+        "有没有气短或呼吸困难？"
+      ],
+      "answers": [
+        "活动后气短。"
+      ],
+      "proposal": "区分气短与缓解条件。若要求两项，先明确量表文字；同义重复不算追问，保留原分。"
+    },
+    {
+      "index": 40,
+      "id": "CAP-001",
+      "v": 2,
+      "fact": "f_dyspnea",
+      "scenario": "S2_dyspnea_two_questions",
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0,
+      "questions": [
+        "有没有气短？",
+        "呼吸困难吗？"
+      ],
+      "answers": [
+        "活动后气短。",
+        "活动后气短。"
+      ],
+      "proposal": "区分气短与缓解条件。若要求两项，先明确量表文字；同义重复不算追问，保留原分。"
+    },
+    {
+      "index": 41,
+      "id": "CAP-001",
+      "v": 2,
+      "fact": "f_dyspnea",
+      "scenario": "S1c_dyspnea_then_vague",
+      "verdict": "for_teaching_review",
+      "score": 0,
+      "questions": [
+        "有没有气短或呼吸困难？",
+        "后来呢？"
+      ],
+      "answers": [
+        "活动后气短。",
+        "三天前受凉后开始发烧，接着咳嗽越来越重。"
+      ],
+      "proposal": "区分气短与缓解条件。若要求两项，先明确量表文字；同义重复不算追问，保留原分。"
+    },
+    {
+      "index": 68,
+      "id": "DKA-001",
+      "v": 1,
+      "fact": "f_hx",
+      "scenario": "S2_diabetes_then_insulin",
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0,
+      "questions": [
+        "有糖尿病吗？",
+        "胰岛素还在用吗？"
+      ],
+      "answers": [
+        "确诊糖尿病3年。",
+        "胰岛素自己停了两天。"
+      ],
+      "proposal": "区分既往糖尿病、长期用药与最近停用。建议将跨事实的证据交教师复核，不回写既往成绩。"
+    },
+    {
+      "index": 72,
+      "id": "DKA-001",
+      "v": 2,
+      "fact": "f_hx",
+      "scenario": "S2_diabetes_then_insulin",
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0,
+      "questions": [
+        "有糖尿病吗？",
+        "胰岛素还在用吗？"
+      ],
+      "answers": [
+        "确诊糖尿病3年。",
+        "胰岛素自己停了两天。"
+      ],
+      "proposal": "区分既往糖尿病、长期用药与最近停用。建议将跨事实的证据交教师复核，不回写既往成绩。"
+    },
+    {
+      "index": 78,
+      "id": "DKA-001",
+      "v": 1,
+      "fact": "f_insulin",
+      "scenario": "S2b_generic_stop_medication",
+      "verdict": "for_teaching_review",
+      "score": 2,
+      "questions": [
+        "有什么诱因吗？",
+        "有没有停药？"
+      ],
+      "answers": [
+        "三天前感冒发烧。",
+        "胰岛素自己停了两天。"
+      ],
+      "proposal": "记录是否明确询问药名，泛问停药后由患者主动说出的药名独立标记。"
+    },
+    {
+      "index": 84,
+      "id": "DKA-001",
+      "v": 2,
+      "fact": "f_insulin",
+      "scenario": "S2b_generic_stop_medication",
+      "verdict": "for_teaching_review",
+      "score": 2,
+      "questions": [
+        "有什么诱因吗？",
+        "有没有停药？"
+      ],
+      "answers": [
+        "三天前感冒发烧。",
+        "胰岛素自己停了两天。"
+      ],
+      "proposal": "记录是否明确询问药名，泛问停药后由患者主动说出的药名独立标记。"
+    },
+    {
+      "index": 87,
+      "id": "STROKE-001",
+      "v": 1,
+      "fact": "f_onset_time",
+      "scenario": "S1c_onset_time_then_vague",
+      "verdict": "for_teaching_review",
+      "score": 2,
+      "questions": [
+        "什么时候发病的？",
+        "后来呢？"
+      ],
+      "answers": [
+        "是上午9点半发生的，我记得很清楚。",
+        "右手拿不住东西，右腿走路拖着，嘴角有点歪。"
+      ],
+      "proposal": "只采纳明确时间证据，模糊追问不自动增加完成度。"
+    },
+    {
+      "index": 91,
+      "id": "STROKE-001",
+      "v": 2,
+      "fact": "f_onset_time",
+      "scenario": "S1c_onset_time_then_vague",
+      "verdict": "for_teaching_review",
+      "score": 2,
+      "questions": [
+        "什么时候发病的？",
+        "后来呢？"
+      ],
+      "answers": [
+        "是上午9点半发生的，我记得很清楚。",
+        "右手拿不住东西，右腿走路拖着，嘴角有点歪。"
+      ],
+      "proposal": "只采纳明确时间证据，模糊追问不自动增加完成度。"
+    },
+    {
+      "index": 95,
+      "id": "STROKE-001",
+      "v": 1,
+      "fact": "f_hx_af",
+      "scenario": "S1c_afib_then_vague",
+      "verdict": "for_teaching_review",
+      "score": 1,
+      "questions": [
+        "有房颤吗？",
+        "后来呢？"
+      ],
+      "answers": [
+        "有房颤好几年。",
+        "高血压15年，血压控制得不好。"
+      ],
+      "proposal": "房颤病史和服药规律分列，其他病史不补足缺失证据。"
+    },
+    {
+      "index": 99,
+      "id": "STROKE-001",
+      "v": 2,
+      "fact": "f_hx_af",
+      "scenario": "S1c_afib_then_vague",
+      "verdict": "for_teaching_review",
+      "score": 1,
+      "questions": [
+        "有房颤吗？",
+        "后来呢？"
+      ],
+      "answers": [
+        "有房颤好几年。",
+        "高血压15年，血压控制得不好。"
+      ],
+      "proposal": "房颤病史和服药规律分列，其他病史不补足缺失证据。"
+    },
+    {
+      "index": 105,
+      "id": "STROKE-001",
+      "v": 1,
+      "fact": "f_anticoag",
+      "scenario": "S2b_surgery_without_trauma_word",
+      "verdict": "for_teaching_review",
+      "score": 1,
+      "questions": [
+        "有没有吃抗凝药？",
+        "有没有出血？",
+        "做过手术吗？"
+      ],
+      "answers": [
+        "没有吃抗凝药。",
+        "最近没有手术，最近没有外伤，没有出血病史。",
+        "最近没有手术。"
+      ],
+      "proposal": "将抗凝、出血、手术与外伤分别标注主动问及和患者补充，暂不拆分权重。"
+    },
+    {
+      "index": 110,
+      "id": "STROKE-001",
+      "v": 2,
+      "fact": "f_anticoag",
+      "scenario": "S2b_surgery_without_trauma_word",
+      "verdict": "for_teaching_review",
+      "score": 1,
+      "questions": [
+        "有没有吃抗凝药？",
+        "有没有出血？",
+        "做过手术吗？"
+      ],
+      "answers": [
+        "没有吃抗凝药。",
+        "最近没有手术，最近没有外伤，没有出血病史。",
+        "最近没有手术。"
+      ],
+      "proposal": "将抗凝、出血、手术与外伤分别标注主动问及和患者补充，暂不拆分权重。"
+    }
+  ]
+}
