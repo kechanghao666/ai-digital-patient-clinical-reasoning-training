@@ -36,6 +36,8 @@ parser.add_argument("out", help="输出目录（必须不存在）")
 parser.add_argument("--students", type=int, default=8, help="合成班额（默认 8；真实班额待校方确认）")
 parser.add_argument("--workers", type=int, default=4, help="并发学生数（默认 4）")
 parser.add_argument("--inject-timeout", action="store_true", help="模拟第一名学生首次问诊超时，再以原请求重试")
+parser.add_argument("--campus", choices=["general", "respiratory"], default="general",
+                    help="独立合成机构配置，呼吸教学点只启用内科和呼吸专业")
 args = parser.parse_args()
 if args.students < 1 or args.workers < 1:
     parser.error("students 和 workers 必须为正整数")
@@ -197,14 +199,20 @@ app_main.RUNTIME = IntegrationRuntime(settings)
 if args.inject_timeout:
     adapter = TimeoutOnce()
     app_main.RUNTIME.patient_adapter = lambda: adapter
-save_department_config(SOURCE / "department-catalog.json", {"03", "04"},
-                        {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
-                        "synthetic-classroom-rehearsal")
+respiratory = args.campus == "respiratory"
+save_department_config(SOURCE / "department-catalog.json", {"03"} if respiratory else {"03", "04"},
+                       {"03.01"} if respiratory else {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
+                       "synthetic-classroom-" + args.campus)
 bootstrap = TestClient(app_main.app)
 app_main.ACCOUNTS.create("class_teacher", TEACHER_PW, "teacher", "整班演练教师（合成）")
 teacher_headers = login(bootstrap, "class_teacher", TEACHER_PW)
 klass = bootstrap.post("/api/teacher/classes", headers=teacher_headers,
                        json={"name": f"整班演练班（合成 {args.students} 人）"}).json()
+if respiratory:
+    available_cases = bootstrap.get("/api/cases", headers=teacher_headers)
+    available_cases.raise_for_status()
+    if {c["public_id"] for c in available_cases.json()} != {"CASE-004"}:
+        raise RuntimeError("呼吸教学点启用范围与病例库不符")
 assignment_id = bootstrap.post(f"/api/teacher/classes/{klass['id']}/assignments", headers=teacher_headers,
                                json={"case_public_id": "CASE-004"}).json()["id"]
 student_names = [f"stu-{i:03d}" for i in range(1, args.students + 1)]
@@ -245,6 +253,7 @@ report: dict[str, Any] = {
     "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     "resumed_count": sum(bool(r.get("resumed")) for r in records),
     "synthetic": True, "mode": "simulator", "real_model_calls": 0,
+    "campus": args.campus,
     "class_size": args.students, "workers": args.workers,
     "denominator": args.students,
     "login_first_success": sum(1 for r in records if r.get("login_ok")),
