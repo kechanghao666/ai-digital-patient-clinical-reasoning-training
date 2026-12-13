@@ -15,35 +15,35 @@
       "case_version_plan": 3,
       "completed_runs": 3,
       "failed_runs": 0,
-      "consistent": null
+      "consistent": true
     },
     {
       "public_id": "CASE-002",
       "case_version_plan": 2,
       "completed_runs": 3,
       "failed_runs": 0,
-      "consistent": null
+      "consistent": true
     },
     {
       "public_id": "CASE-003",
       "case_version_plan": 2,
       "completed_runs": 3,
       "failed_runs": 0,
-      "consistent": null
+      "consistent": true
     },
     {
       "public_id": "CASE-004",
       "case_version_plan": 2,
       "completed_runs": 3,
       "failed_runs": 0,
-      "consistent": null
+      "consistent": true
     },
     {
       "public_id": "CASE-005",
       "case_version_plan": 2,
       "completed_runs": 3,
       "failed_runs": 0,
-      "consistent": null
+      "consistent": true
     }
   ]
 }

@@ -1,0 +1,128 @@
+{
+  "batch": "release-24",
+  "server_mode": "nexent",
+  "first_visible_p50_ms": 2118.9,
+  "first_visible_nearest_rank_p95_ms": 3833.4,
+  "rows": [
+    {
+      "n": 1,
+      "first_ms": 3833.4,
+      "saved_ms": 3864.8
+    },
+    {
+      "n": 2,
+      "first_ms": 2011.7,
+      "saved_ms": 2045.4
+    },
+    {
+      "n": 3,
+      "first_ms": 3344.7,
+      "saved_ms": 3369.3
+    },
+    {
+      "n": 4,
+      "first_ms": 2355,
+      "saved_ms": 2380.8
+    },
+    {
+      "n": 5,
+      "first_ms": 2494.7,
+      "saved_ms": 2536.1
+    },
+    {
+      "n": 6,
+      "first_ms": 2476.9,
+      "saved_ms": 2519.4
+    },
+    {
+      "n": 7,
+      "first_ms": 1879.1,
+      "saved_ms": 1959.3
+    },
+    {
+      "n": 8,
+      "first_ms": 2530.1,
+      "saved_ms": 2579.4
+    },
+    {
+      "n": 9,
+      "first_ms": 2008.2,
+      "saved_ms": 2058.2
+    },
+    {
+      "n": 10,
+      "first_ms": 2317.6,
+      "saved_ms": 2356.8
+    },
+    {
+      "n": 11,
+      "first_ms": 2380.5,
+      "saved_ms": 2421.9
+    },
+    {
+      "n": 12,
+      "first_ms": 2046,
+      "saved_ms": 2099.4
+    },
+    {
+      "n": 13,
+      "first_ms": 2145.8,
+      "saved_ms": 2198.3
+    },
+    {
+      "n": 14,
+      "first_ms": 2382.7,
+      "saved_ms": 2430
+    },
+    {
+      "n": 15,
+      "first_ms": 1980.1,
+      "saved_ms": 2039.6
+    },
+    {
+      "n": 16,
+      "first_ms": 2431.7,
+      "saved_ms": 2492.2
+    },
+    {
+      "n": 17,
+      "first_ms": 1837.6,
+      "saved_ms": 1875.1
+    },
+    {
+      "n": 18,
+      "first_ms": 4130.4,
+      "saved_ms": 4183.8
+    },
+    {
+      "n": 19,
+      "first_ms": 1832.7,
+      "saved_ms": 1881.8
+    },
+    {
+      "n": 20,
+      "first_ms": 1902.5,
+      "saved_ms": 1984.2
+    },
+    {
+      "n": 21,
+      "first_ms": 2092,
+      "saved_ms": 2149.6
+    },
+    {
+      "n": 22,
+      "first_ms": 2067.6,
+      "saved_ms": 2130.6
+    },
+    {
+      "n": 23,
+      "first_ms": 1906.9,
+      "saved_ms": 1968.8
+    },
+    {
+      "n": 24,
+      "first_ms": 1976.7,
+      "saved_ms": 2029.5
+    }
+  ]
+}
