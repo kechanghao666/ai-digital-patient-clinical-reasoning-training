@@ -440,7 +440,8 @@ class FeedbackService:
             if existing:
                 return existing
             if self.settings.uses_nexent:
-                items, source, trace = self._from_nexent(state, case, request_id, effort)
+                items, source, trace = self._from_nexent(
+                    state, case, request_id, effort or self.settings.default_effort())
             elif self.settings.mode == "simulator":
                 items, source, trace = self._from_local_rules(state, case)
             else:

@@ -66,6 +66,10 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
   // Read-only: it never writes into the case, the review or the score. On any failure the
   // previous draft is dropped, so a stale transcription can never pass as a fresh one.
   const [ocrDraft, setOcrDraft] = useState<string | null>(null);
+  const [ocrImage, setOcrImage] = useState("");
+  const [corrected, setCorrected] = useState("");
+  const [applied, setApplied] = useState(false);
+  const appendix = (reason ? "\n" : "") + "检查单（教师核对）：" + corrected;
   const [ocrMsg, setOcrMsg] = useState<string | null>(null);
   const [ocrBusy, setOcrBusy] = useState(false);
   // 点击矛盾提示后定位到对应封存事件，便于教师在修订前核对问句与答复。
@@ -282,7 +286,12 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
       const r = await request<{ available: boolean; reason?: string; notice?: string; draft_text?: string }>(
         "POST", "/api/teacher/feedback/ocr/draft", { image_data_url: dataUrl });
       if (seq !== ocrSeq.current) return;  // superseded in flight: drop the result
-      if (r.available && typeof r.draft_text === "string") setOcrDraft(r.draft_text);
+      if (r.available && typeof r.draft_text === "string" && r.draft_text.trim()) {
+        setOcrImage(dataUrl);
+        setOcrDraft(r.draft_text);
+        setCorrected(r.draft_text);
+        setApplied(false);
+      }
       else setOcrMsg(r.reason === "ocr_unconfigured" ? "OCR 未配置，暂不可用。" : "OCR 服务暂时不可用，未生成文字草稿。");
     } catch (e) {
       if (seq !== ocrSeq.current) return;
@@ -456,8 +465,19 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
                 </div>
                 {ocrMsg && <Msg tone="warn">{ocrMsg}</Msg>}
                 {ocrDraft && <div className="stack" style={{ gap: 6 }}>
-                  <div className="faint">文字草稿，未经核对　缺失字段须人工核对，不得作为已识别值使用。　仅辅助阅读，不自动写入病例或评分。</div>
-                  <div className="small muted" style={{ whiteSpace: "pre-wrap" }}>{ocrDraft}</div>
+                  <div className="faint">原始识别文本，未经核对。请对照原图保留空栏。</div>
+                  <img src={ocrImage} alt="检查单原图" style={{ width: "100%", height: "auto" }} />
+                  <div className="small muted" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{ocrDraft}</div>
+                  <label className="field"><span>教师校对稿</span>
+                    <textarea className="textarea" rows={6} value={corrected} readOnly={applied}
+                      onChange={e => setCorrected(e.target.value)} />
+                  </label>
+                  {!applied && reason.length + appendix.length > 1000 &&
+                    <Msg tone="warn">复核说明合计超过 1000 字，请精简校对稿。</Msg>}
+                  <button type="button" className="btn" disabled={applied || !corrected.trim() || reason.length + appendix.length > 1000}
+                    onClick={() => { setReason(reason + appendix); setApplied(true); }}>
+                    {applied ? "已加入复核说明（未保存）" : "确认校对并加入教师复核说明"}
+                  </button>
                 </div>}
               </div>
             </Panel>

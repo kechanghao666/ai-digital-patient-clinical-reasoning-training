@@ -121,6 +121,9 @@ class IntegrationSettings:
     def uses_nexent(self) -> bool:
         return self.mode == "nexent"
 
+    def default_effort(self) -> str | None:
+        return "none" if "none" in self.efforts() else None
+
     def efforts(self) -> list[str]:
         return list(dict(self.effort_profiles)) if self.uses_nexent else []
 

@@ -26,10 +26,13 @@ def test_simultaneous_requests_keep_independent_profiles(tmp_path, monkeypatch):
 
     env = Env(tmp_path, monkeypatch, agent)
     configure(env, monkeypatch)
-    ids = [env.new_session(), env.new_session()]
+    owners = [env.headers, {"X-Owner-Id": "demo-second"}]
+    ids = [env.client.post("/api/sessions?case_id=CASE-001", headers=h).json()["session_id"]
+           for h in owners]
+    assert env.client.get(f"/api/sessions/{ids[0]}", headers=owners[1]).status_code == 404
 
     def ask(n, level):
-        return env.client.post(f"/api/sessions/{ids[n]}/ask", headers=env.headers, json={
+        return env.client.post(f"/api/sessions/{ids[n]}/ask", headers=owners[n], json={
             "request_id": "same", "question": "有高血压吗？", "reasoning_effort": level})
 
     with ThreadPoolExecutor(2) as pool:
@@ -41,6 +44,25 @@ def test_simultaneous_requests_keep_independent_profiles(tmp_path, monkeypatch):
     assert len(env.runs) == 2
     with pytest.raises(ValueError):
         replace(env.settings, effort_profiles=(("low", 1), ("high", 1)))
+
+
+def test_default_profile_and_exam_drift(tmp_path, monkeypatch):
+    env = Env(tmp_path, monkeypatch, select("f_hx_htn"))
+    settings = replace(env.settings, mode="nexent", effort_profiles=(("none", 41), ("high", 42)))
+    runtime = IntegrationRuntime(settings, httpx.MockTransport(env._handle))
+    monkeypatch.setattr(main, "RUNTIME", runtime)
+    sid = env.new_session()
+    path = f"/api/sessions/{sid}/ask"
+    payload = {"request_id": "default", "question": "有高血压吗？"}
+    assert env.client.post(path, headers=env.headers, json=payload).status_code == 200
+    assert env.runs[0]["model_id"] == 41
+    frozen = main.model_descriptor_from_settings(settings)
+    assert frozen["default_effort"] == "none" and frozen["default_model_id"] == 41
+    frozen["default_model_id"] = 43
+    monkeypatch.setattr(runtime.assessment_conditions, "get",
+                        lambda _: {"hint_policy": "denied", "model": frozen})
+    assert env.client.post(path, headers=env.headers, json=dict(payload, request_id="changed")).status_code == 409
+    assert len(env.runs) == 1
 
 
 def test_teacher_generation_once(tmp_path, monkeypatch):

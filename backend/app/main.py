@@ -757,8 +757,12 @@ def ask(session_id: str, request: AskRequest, owner_id: str = Depends(current_ow
     ):
         raise HTTPException(status_code=422, detail="当前训练不支持此推理档")
     if visible:
+        if _session_hint_policy(state) == "denied":
+            frozen = (RUNTIME.assessment_conditions.get(state.session_id) or {}).get("model") or {}
+            if "default_model_id" in frozen and frozen != model_descriptor_from_settings(RUNTIME.settings):
+                raise HTTPException(status_code=409, detail="考核模型配置已变化，请联系教师恢复开训配置")
         turn_request = PatientTurnRequest(
-            reasoning_effort=request.reasoning_effort,
+            reasoning_effort=request.reasoning_effort or RUNTIME.settings.default_effort(),
             owner_id=state.owner_id,
             session_id=state.session_id,
             case_id=state.case_id,
