@@ -24,6 +24,6 @@ Nexent v2.8.4。病人使用讯飞星火 Spark X2.5-1.7B，显式关闭深度思
 
 病例和教学轨迹均为合成数据。病例与依据为教学草稿，专业评审及真人学生抽检仍待进行。项目采用 MIT 许可；模型由服务方提供，仓库不分发模型权重。Codex 用于工程实现、模拟测试与文档整理。依赖、模型与内容来源详见[第三方资源及 AI 使用披露](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/third-party-and-ai-disclosure.md)。
 
-五个合成病例连续三批共 24 次从学生点击到有效正文为 1.73–4.43 秒。题集、逐问答案、可信提交、请求重放及失败对照见[问诊实测记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-12-08-patient-latency/README.md)。
+2026 年 12 月 8 日历史批次，五个合成病例连续三批共 24 次从学生点击到有效正文为 1.73–4.43 秒。[该批问诊记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-12-08-patient-latency/README.md)与后续批次分开计数。2026 年 12 月 10 日晚间复测，首个有效正文 ≤5 秒为 9/24，完整且正确保存 ≤60 秒为 24/24；五例各三轮训练均完成且教师能读取原稿，结论方向一致 4/5。首字与重复稳定性仍待达标。[12 月 10 日复测](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)单列应用基线、分母与失败情况。
 
 同机新建的独立 Nexent 实例完成了五例训练。浏览器八问的回答与保存记录全部一致，7/8 在 5 秒内显示，最慢 5.0299 秒。异机复建、正式教学评测与现场抽样仍待完成。[独立实例逐例记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-12-08-independent-nexent/README.md)
