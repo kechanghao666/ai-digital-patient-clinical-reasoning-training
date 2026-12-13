@@ -10,7 +10,7 @@
 | 二：四项功能选模 | 9 型中 6 型有回执；问诊和反馈当前采用不同型号，尚未确定共用的对话型号。 | 按[模型验收表](阶段二模型能力验收表.md)补指定向量、HunyuanOCR、DeepSeek-OCR，四类分别同题对照、各选一个型号，验证可调推理档实参、最快合格档和默认档。 |
 | 三：架构重构与前端重建 | 已有工作台；新版架构和配套界面未启动。 | 先量首训、申诉处理与反馈查找成本，再以同一流程联验新接口和新界面，核对历史迁移、回退及第二家机构部署。 |
 
-**本轮复核范围。** O9/O10 和文档证据提交 `f92fe3f08b6fd775bd62630919d30e952f0c485f` 已推到 GitHub `codex/feedback-protocol-fix` 与 AtomGit `topic1/development`；GitHub 对该提交的 tests/web/dependency-audit 均成功。全量 pytest **1175 passed**，前端 typecheck/build 通过，官方交付包验证器 `offline_verified=true`。持久配置后 O9/O10 原始记录复算均退出 0；O9 正式判定未通过，O10 通过。正式三表有效问答、完整学生、有效错误决策仍为 0；医学审核 0/25，五例版本仍为草稿。未把合成工程样本计入正式评审。
+**本轮复核范围。** O9/O10 证据提交 `f92fe3f08b6fd775bd62630919d30e952f0c485f` 与本次状态文档提交 `6560206fef7e430efbd73b2e1213a84f163801bd` 均已推到 GitHub `codex/feedback-protocol-fix` 与 AtomGit `topic1/development`；GitHub 对最新提交的两条流水线中 tests/web/dependency-audit 均成功，PR #1 仍 open、merge state CLEAN。全量 pytest **1175 passed**，前端 typecheck/build 通过，官方交付包验证器 `offline_verified=true`。持久配置后 O9/O10 原始记录复算均退出 0；O9 正式判定未通过，O10 通过。正式三表有效问答、完整学生、有效错误决策仍为 0；医学审核 0/25，五例版本仍为草稿。未把合成工程样本计入正式评审。
 
 **平台与磁盘。** 当前 D 盘可用约 150 GB，Elasticsearch 与 Nexent Northbound healthy，Northbound 运行态读回 `MAX_CONVERSATIONS_PER_USER=2000`。工程开发服务器 `127.0.0.1:8006/health` 当前是 `patient_adapter=simulator` 且真实 agent 名为空；本轮真实测试由专用脚本在新隔离数据目录启动真实 Nexent 模式。没有清理生产会话、索引或失败批次。
 
