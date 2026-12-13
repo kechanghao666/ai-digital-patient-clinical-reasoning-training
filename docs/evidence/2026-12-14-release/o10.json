@@ -1,0 +1,223 @@
+{
+  "plan": "97a0b72402d2668bd1607cacc1f221db794516a8633e4d98a02599e927fa6d27",
+  "passed": true,
+  "model": "未记录（当前回执不含型号或推理档字段）",
+  "rows": [
+    {
+      "case": "CASE-001",
+      "repetition": 1,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 3827.1,
+      "verified": 3851.7
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 1,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 3957.9,
+      "verified": 3983.5
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 1,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1879.7,
+      "verified": 1915.5
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 1,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1876.1,
+      "verified": 1903.5
+    },
+    {
+      "case": "CASE-002",
+      "repetition": 1,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 2723.2,
+      "verified": 2745.6
+    },
+    {
+      "case": "CASE-003",
+      "repetition": 1,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1797.8,
+      "verified": 1824.4
+    },
+    {
+      "case": "CASE-004",
+      "repetition": 1,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1895.4,
+      "verified": 1921.4
+    },
+    {
+      "case": "CASE-005",
+      "repetition": 1,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1734.8,
+      "verified": 1758.5
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 2,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1758.2,
+      "verified": 1781.4
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 2,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 2368.1,
+      "verified": 2394.1
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 2,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1862.2,
+      "verified": 1888.9
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 2,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 2039.1,
+      "verified": 2064.5
+    },
+    {
+      "case": "CASE-002",
+      "repetition": 2,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1759.4,
+      "verified": 1784
+    },
+    {
+      "case": "CASE-003",
+      "repetition": 2,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 2033,
+      "verified": 2057
+    },
+    {
+      "case": "CASE-004",
+      "repetition": 2,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 2089.9,
+      "verified": 2114.3
+    },
+    {
+      "case": "CASE-005",
+      "repetition": 2,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 2106.6,
+      "verified": 2148.9
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 3,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1997.7,
+      "verified": 2024.6
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 3,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1822.8,
+      "verified": 1848.5
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 3,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1911.8,
+      "verified": 1943.5
+    },
+    {
+      "case": "CASE-001",
+      "repetition": 3,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1832.9,
+      "verified": 1857.6
+    },
+    {
+      "case": "CASE-002",
+      "repetition": 3,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1763.6,
+      "verified": 1789.9
+    },
+    {
+      "case": "CASE-003",
+      "repetition": 3,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1852.6,
+      "verified": 1877.6
+    },
+    {
+      "case": "CASE-004",
+      "repetition": 3,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1959.6,
+      "verified": 1984.5
+    },
+    {
+      "case": "CASE-005",
+      "repetition": 3,
+      "correct": true,
+      "saved": true,
+      "replayed": false,
+      "visible": 1958.4,
+      "verified": 1982.5
+    }
+  ]
+}
