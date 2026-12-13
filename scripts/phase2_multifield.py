@@ -44,12 +44,12 @@ def cases(structured):
 
 
 def trial(client, job):
-    index, role, prompt, expected, model = job
-    row = dict(index=index, role=role, model=model, correct=False)
+    index, role, prompt, expected, model, effort = job
+    row = dict(index=index, role=role, model=model, effort=effort, correct=False)
     start = time.monotonic()
     try:
         resp = client.post("/v1/responses", json=dict(model=model, input=prompt, store=False,
-                                                     reasoning={"effort": "none"}))
+                                                     reasoning={"effort": effort}))
         row["http"] = resp.status_code
         resp.raise_for_status()
         obj = resp.json()
@@ -70,9 +70,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--structured", action="store_true")
+    parser.add_argument("--compare-efforts", action="store_true",
+                        help="Compare none/low/high on the two X2.6 candidates")
     args = parser.parse_args()
-    jobs = [(i, *case, model) for i, case in enumerate(cases(args.structured))
-            for model in CHAT[i % len(CHAT):] + CHAT[:i % len(CHAT)]]
+    models = CHAT[:2] if args.compare_efforts else CHAT
+    efforts = ["none", "low", "high"] if args.compare_efforts else ["none"]
+    jobs = []
+    for i, case in enumerate(cases(args.structured)):
+        offset = i % len(efforts)
+        for effort in efforts[offset:] + efforts[:offset]:
+            for model in models[i % len(models):] + models[:i % len(models)]:
+                jobs.append((i, *case, model, effort))
     headers = {"Authorization": "Bearer " + os.environ["PHASE2_API_KEY"]}
     with args.output.open("x", encoding="utf8") as out, httpx.Client(
             base_url=HOST, headers=headers, timeout=30, trust_env=False) as client, ThreadPoolExecutor(2) as pool:

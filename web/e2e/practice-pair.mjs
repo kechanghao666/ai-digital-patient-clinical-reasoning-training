@@ -13,6 +13,7 @@ const OUT = process.env.OUT || "shots";
 mkdirSync(OUT, { recursive: true });
 
 const log = [];
+const metrics = { baseline: process.env.PAIR_BASELINE === "1" };
 const errors = [];
 const step = (name, ok = true, detail = "") => {
   log.push({ name, ok, detail });
@@ -65,14 +66,27 @@ const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });
 const panel = (title) => page.locator(".panel", { hasText: title });
 
 try {
+  async function useBaseline() {
+    const { execFileSync } = await import("node:child_process");
+    for (const asset of ["main.js", "main.css"]) {
+      const body = execFileSync("git", ["show", "17aba2e:web/dist/assets/" + asset]);
+      await page.route("**/assets/" + asset + "*", route => route.fulfill({
+        contentType: asset.endsWith("js") ? "application/javascript" : "text/css", body
+      }));
+    }
+  }
+  if (metrics.baseline) await useBaseline();
   await page.goto(BASE + "/#/login");
-  await page.getByLabel("账号").fill("pair_student");
-  await page.getByLabel("密码").fill(password);
+  if (Boolean(await page.locator(".login-header").count()) === metrics.baseline)
+    throw new Error("Unexpected frontend version");
+  await page.getByRole("textbox",{name:"账号",exact:true}).fill("pair_student");
+  await page.locator("input[type=password]").first().fill(password);
   await page.getByRole("button", { name: "登录" }).click();
   await page.getByRole("heading", { name: "我的任务" }).waitFor();
 
   // 第一次训练：偏题问诊 → 失分。会话经学生 API 令牌创建，页面继续训练。
   const studentHeaders = await apiLogin("pair_student", password);
+  const start = performance.now();
   const first = await fetch(`${BASE}/api/sessions?case_id=CASE-002`, { method: "POST", headers: studentHeaders });
   step("学生开始第一次训练（偏题问诊）", first.ok);
   const firstSid = (await first.json()).session_id;
@@ -84,6 +98,7 @@ try {
   await page.getByRole("tab", { name: "处置与提交" }).click();
   await page.getByRole("button", { name: "提交并评分" }).click();
   await page.getByRole("heading", { name: "临床思维评分" }).waitFor();
+  metrics.short_session_ms = Math.round(performance.now() - start);
   step("第一次训练封存并生成评分");
 
   // 复盘页：优先练习目标显示配对病例与同能力依据。
@@ -115,35 +130,64 @@ try {
     /询问起病时间和诱因/.test(comparisonText) && /不可比/.test(comparisonText));
   await shot("practice-comparison");
   await page.getByRole("button",{name:"提异议"}).first().click();
-  await page.getByLabel("异议说明（教师复核时可见）").fill("请核对起病时间");
+  await page.getByRole("textbox",{name:"异议说明（教师复核时可见）"}).fill("请核对起病时间");
   await page.getByRole("button",{name:"提交异议"}).click();
   await page.getByText("待教师处理",{exact:true}).waitFor();
   await page.getByRole("button",{name:"退出"}).click();
-  await page.getByLabel("账号").fill(process.env.TEACHER);
-  await page.getByLabel("密码").fill(password);
+  await page.getByRole("textbox",{name:"账号",exact:true}).fill(process.env.TEACHER);
+  await page.locator("input[type=password]").first().fill(password);
   await page.getByRole("button",{name:"登录",exact:true}).click();
   await page.getByRole("heading",{name:"班级与任务"}).waitFor();
   await page.goto(BASE+"/#/teacher/dashboard?class_id="+empty.id);
   await page.getByText(/暂无待办/).waitFor();
   await page.getByLabel("班级",{exact:true}).selectOption(klass.id);
+  const reviewStart = performance.now();
   await page.locator("tr",{hasText:"请核对起病时间"}).getByRole("button",{name:"评分复核"}).click();
   await panel("学生异议").getByText("请核对起病时间",{exact:true}).waitFor();
   await page.getByLabel("整体裁定原因（仅教师可见）").fill("已核对训练记录");
   await page.getByLabel("我已逐项核对分数、封存前事件和适用量表").check();
-  await page.getByRole("button",{name:"保存独立评分裁定"}).click();
+  await page.getByRole("button",{name:/保存(独立评分裁定|评分裁定)/}).click();
   await page.getByText("已由第 1 版裁定处理",{exact:true}).waitFor();
+  metrics.appeal_ms = Math.round(performance.now() - reviewStart);
   await page.getByRole("button",{name:"返回待办（保留班级）"}).click();
   await page.getByText(/暂无待办/).waitFor();
   step("同教师空班无该异议，原班处理后返回并清空", await page.getByLabel("班级",{exact:true}).inputValue() === klass.id);
+  await page.getByRole("button",{name:"退出"}).click();
+  await page.getByRole("textbox",{name:"账号",exact:true}).fill("pair_student");
+  await page.locator("input[type=password]").first().fill(password);
+  await page.getByRole("button",{name:"登录",exact:true}).click();
+  await page.getByRole("heading",{name:"我的任务"}).waitFor();
+  await page.goto(BASE + "/#/training/" + firstSid);
+  await page.getByText("已由教师裁定第 1 版处理",{exact:true}).waitFor();
+  step("学生重读原训练和异议裁定版本");
+  if (process.env.PAIR_ROLLBACK === "1" && !metrics.baseline) {
+    await useBaseline();
+    await page.reload();
+    await page.getByText("已由教师裁定第 1 版处理",{exact:true}).waitFor();
+    await page.getByRole("button",{name:"对照两次表现"}).click();
+    await page.getByText(/不可比/).first().waitFor();
+    step("旧前端读回新版异议和两次训练");
+    const next = await fetch(BASE + "/api/sessions?case_id=CASE-002", {method:"POST",headers:studentHeaders});
+    const sid = (await next.json()).session_id;
+    await page.goto(BASE + "/#/training/" + sid);
+    await page.getByLabel("问诊内容").fill("还疼吗？");
+    await page.getByRole("button",{name:"发送"}).click();
+    await page.locator(".turn.patient .text").first().waitFor();
+    await page.unrouteAll();
+    await page.reload();
+    await page.locator(".turn.patient .text").first().waitFor();
+    step("新版续读回退期间新增的唯一问诊", await page.locator(".turn.patient .text").count() === 1
+      && await page.locator(".turn").filter({hasText:"还疼吗？"}).count() === 1);
+  }
 } catch (e) {
   process.exitCode = 1;
   log.push({ name: "流程中断", ok: false, detail: String(e).split("\n")[0] });
-  console.log("✗ 流程中断", String(e).split("\n")[0]);
+  console.log("✗ 流程中断", String(e));
   await shot("zz-failure").catch(() => {});
 } finally {
   log.push({ name: "无前端脚本错误", ok: errors.length === 0, detail: errors.slice(0, 3).join(" | ") });
   if (errors.length) process.exitCode = 1;
-  writeFileSync(`${OUT}/run.json`, JSON.stringify({ steps: log, console_errors: errors }, null, 2));
+  writeFileSync(`${OUT}/run.json`, JSON.stringify({ metrics, steps: log, console_errors: errors }, null, 2));
   await context.close();
   await browser.close();
 }

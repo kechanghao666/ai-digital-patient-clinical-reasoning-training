@@ -1,3 +1,4 @@
+import { reviewReturn } from "./reviewNavigation";
 import { useRef, useState } from "react";
 import { ApiError, enc, get, mutate, request } from "../../api";
 import { navigate } from "../../App";
@@ -303,9 +304,8 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
     <div className="stack-lg">
       <div className="page-title">
         <h1>反馈复核</h1>
-        {params.get("from") === "todo" && (
-          <button className="btn" onClick={() => navigate(
-            `/teacher/dashboard${params.get("class_id") ? `?class_id=${enc(params.get("class_id")!)}` : ""}`)}>
+        {(params.get("from") === "todo" || params.get("from") === "center") && (
+          <button className="btn" onClick={() => navigate(reviewReturn(params))}>
             返回待办{params.get("class_id") ? "（保留班级）" : ""}</button>
         )}
       </div>

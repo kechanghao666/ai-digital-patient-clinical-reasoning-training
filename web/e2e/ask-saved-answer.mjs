@@ -42,6 +42,12 @@ const deferred = () => {
   const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
   return { promise, resolve, reject };
 };
+const bounded = async (promise, label) => {
+  let timer;
+  try {
+    return await Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`Timed out waiting for ${label}`)), 30000); })]);
+  } finally { clearTimeout(timer); }
+};
 const settle = (page) => page.evaluate(() => new Promise((resolve) => {
   requestAnimationFrame(() => requestAnimationFrame(resolve));
 }));
@@ -181,7 +187,7 @@ await scenario("refresh-gate", async (sequence) => {
     const response = await waitingPost;
     const posted = await response.json();
     sequence.push("POST response body read");
-    await gate.seen;
+    await bounded(gate.seen, "refresh GET interception");
     sequence.push("refresh GET held");
     await page.waitForFunction(() => document.querySelector('[aria-label="问诊内容"]').value === "");
     const visibleBeforeRelease = await turnMatches(page, "有高血压吗", posted.event.result.answer);
@@ -215,7 +221,7 @@ await scenario("refresh-failure", async (sequence) => {
     const waitingPost = postResponse(page, sid);
     await clickSend(page, "有糖尿病吗");
     const posted = await (await waitingPost).json();
-    await gate.seen;
+    await bounded(gate.seen, "refresh GET interception");
     await page.waitForFunction(() => document.querySelector('[aria-label="问诊内容"]').value === "");
     check("refresh-failure", "刷新失败前已显示服务端确认的回答", await turnMatches(page, "有糖尿病吗", posted.event.result.answer));
     const waitingRefresh = refreshResponse(page, sid);
@@ -278,8 +284,11 @@ await scenario("post-failure", async (sequence) => {
     const retry = postResponse(page, sid);
     await page.keyboard.press("Enter");
     const retried = await retry;
-    await page.locator(PATIENT).first().waitFor();
     const result = await retried.json();
+    if (!retried.ok()) throw new Error(`Retry POST failed ${retried.status()}: ${JSON.stringify(result)}`);
+    // CSS zoom changes layout geometry in Chromium; this scenario separately asserts keyboard visibility.
+    // Here assert the persisted turn exists and matches the server event, rather than relying on zoomed hit geometry.
+    await page.locator(PATIENT).first().waitFor({ state: "attached" });
     check("post-failure", "原样键盘重试后显示唯一持久回答", retried.ok()
       && await turnMatches(page, "有高血压吗", result.event.result.answer) && (await detail(sid)).state.events.length === 1);
   } finally {
@@ -324,7 +333,7 @@ await scenario("request-replay", async (sequence) => {
     const waitingPost = postResponse(page, sid);
     await clickSend(page);
     const replayed = await (await waitingPost).json();
-    await gate.seen;
+    await bounded(gate.seen, "refresh GET interception");
     await page.waitForFunction(() => document.querySelector('[aria-label="问诊内容"]').value === "");
     check("request-replay", "重放响应在 GET 放行前显示既有事件", await turnMatches(page, "有高血压吗", replayed.event.result.answer));
     check("request-replay", "重放复用请求编号与事件", replayed.timing.replayed === true && replayed.event.event_id === firstSaved.event.event_id && requestIds.length === 2 && requestIds[0] === requestIds[1], requestIds);
@@ -367,7 +376,7 @@ await scenario("session-switch", async (sequence) => {
     });
     const waitingPost = postResponse(page, sidA);
     await clickSend(page, "有高血压吗");
-    await upstreamReady.promise;
+    await bounded(upstreamReady.promise, "training A upstream POST");
     await page.evaluate((sid) => { window.location.hash = `#/training/${sid}`; }, sidB);
     await page.waitForFunction((id) => document.body.innerText.includes(id.slice(0, 8)), sidB);
     await page.getByLabel("问诊内容").fill("B 训练尚未发送的草稿");

@@ -8,7 +8,7 @@ import { Loading, useAction, useLoad } from "../ui";
 export function Library() {
   const { data, error, reload } = useLoad(() => get<CaseSummary[]>("/api/cases"), []);
   const { data: deptCatalog, error: deptCatalogError } = useLoad(() => get<DepartmentCatalog>("/api/department-catalog"), []);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.hash.split("?")[1] || "").get("query") || "");
   const [department, setDepartment] = useState("");
   const [subspecialty, setSubspecialty] = useState("");
   const { busy, run } = useAction();

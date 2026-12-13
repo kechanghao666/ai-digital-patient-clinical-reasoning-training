@@ -3,7 +3,7 @@ import { ApiError, enc, get, mutate, type Identity } from "../api";
 import { navigate, setUnsavedGuard } from "../App";
 import type { DifferentialDraft, Order, SessionDetail, TrainingEvent } from "../types";
 import { CLINICAL_STATE, ORDER_STATE, patientLine, type CatalogExam } from "../types";
-import { Loading, Msg, Panel, Pick, Tabs, useAction, useLoad } from "../ui";
+import { Loading, Msg, Panel, Pick, useAction, useLoad } from "../ui";
 import { Replay, Review } from "./Review";
 
 type Tab = "intake" | "reasoning" | "treatment" | "review";
@@ -92,7 +92,8 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
     .map((e) => ({ id: e.event_id, label: evidenceLabel(e) }));
 
   return (
-    <div className="stack">
+    <div className="stack-lg training-page">
+      <div className="page-title"><div><h1>临床思维训练</h1><p className="page-subtitle">完成问诊、检查、诊断与处置，所有关键操作将形成可复核证据。</p></div><button className="btn" onClick={() => navigate("/trainings")}>训练记录</button></div>
       <Monitor data={data} sealed={sealed} />
       {state.clinical_updates.map((u, i) => <div key={i} className="alert-line" role="alert">病情变化：{u}</div>)}
       {data.history_coverage.hint_denied && !sealed && (
@@ -110,13 +111,13 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
           onClick={() => { setIntroSeen(true); try { sessionStorage.setItem("clinic.introSeen", "1"); } catch { /* ignore */ } }}>知道了</button>
       </Msg>}
 
-      <section className="panel">
-        <Tabs<Tab> value={tab || "intake"} onChange={setTab} items={[
-          { id: "intake", label: "问诊与检查" },
-          { id: "reasoning", label: "病历与诊断", mark: pending.length > 0 },
-          { id: "treatment", label: "处置与提交" },
-          { id: "review", label: "评分与复盘" },
-        ]} />
+      <section className="phase-rail" role="tablist" aria-label="训练阶段">
+        {([
+          ["intake", "问诊与检查"], ["reasoning", "病历与诊断"], ["treatment", "处置与提交"], ["review", "评分与复盘"],
+        ] as [Tab, string][]).map(([id, label], index) => {
+          const currentIndex = ["intake", "reasoning", "treatment", "review"].indexOf(tab || "intake");
+          return <button key={id} role="tab" aria-selected={index === currentIndex} className={`phase-step ${index === currentIndex ? "active" : index < currentIndex ? "done" : ""}`} aria-current={index === currentIndex ? "step" : undefined} onClick={() => setTab(id)}><i>{index < currentIndex ? "✓" : index + 1}</i><span>{label}{id === "reasoning" && pending.length > 0 ? " · 未保存" : ""}</span></button>;
+        })}
       </section>
 
       {tab === "intake" && <Intake key={sessionId} data={data} sealed={sealed} busy={busy} run={run} reload={reload} act={act} sessionId={sessionId}

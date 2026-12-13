@@ -1,3 +1,4 @@
+import { openReview } from "./reviewNavigation";
 import { useEffect, useRef, useState } from "react";
 import { ApiError, enc, get, getIdentity, request } from "../../api";
 import { navigate } from "../../App";
@@ -110,8 +111,15 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
           <button className="btn" onClick={() => { reload(); reloadObs(); reloadTodo(); }}>刷新</button>
         </div>
       </div>
+      <div className="metric-grid teacher-overview-metrics">
+        <button className="metric-card" onClick={() => setReviewOnly(false)}><span>训练总数</span><strong>{o.trainings}</strong><small>{o.students} 名学生参与</small></button>
+        <button className="metric-card" onClick={() => setReviewOnly(false)}><span>已完成</span><strong>{o.sealed}</strong><small>已封存训练</small></button>
+        <button className="metric-card" onClick={() => setReviewOnly(true)}><span>待复核</span><strong>{o.needs_review}</strong><small>评分需要教师处理</small></button>
+        <div className="metric-card"><span>平均得分率</span><strong>{pct(o.average_ratio)}</strong><small>原始评分统计</small><div className="bar" style={{ marginTop: 8, width: "100%" }}><i style={{ width: `${(o.average_ratio || 0) * 100}%` }}/></div></div>
+      </div>
       <Panel title="待办" actions={<>
         <span className="faint">{KIND_ORDER.map((k) => `${KIND_TAG[k]} ${todo?.counts?.[k] ?? 0}`).join("　")}</span>
+        {local && <button className="btn" onClick={() => navigate("/teacher/todo")}>进入待办中心</button>}
         <button className="btn" onClick={() => reloadTodo()}>刷新待办</button></>}>
         {todoError ? <div className="empty">待办暂不可用　<button className="btn-link btn" onClick={() => reloadTodo()}>重试</button></div>
           : !todo ? <div className="empty">待办加载中…</div>
@@ -127,8 +135,8 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
                   <td className="small" style={{ maxWidth: 420 }}>{e.detail}</td>
                   <td className="num" style={{ whiteSpace: "nowrap" }}>
                     {e.kind === "feedback_pending"
-                      ? <button className="btn" onClick={() => navigate(`/teacher/feedback?owner=${enc(e.owner_id)}&session=${enc(e.session_id)}&from=todo&class_id=${enc(classId)}`)}>反馈复核</button>
-                      : <button className="btn" onClick={() => navigate(`/teacher/scores?owner=${enc(e.owner_id)}&session=${enc(e.session_id)}&from=todo&class_id=${enc(classId)}`)}>评分复核</button>}
+                      ? <button className="btn" onClick={() => navigate(openReview(e, "todo", classId))}>反馈复核</button>
+                      : <button className="btn" onClick={() => navigate(openReview(e, "todo", classId))}>评分复核</button>}
                   </td>
                 </tr>))}
             </tbody></table></div>)}

@@ -364,10 +364,10 @@ try {
   await page.getByText("第一组（1人）").waitFor();
   ok("学生可加入分组", true);
   await page.getByRole("button", { name: "训练任务" }).click();
-  await page.getByLabel("病例").selectOption("CASE-001");
+  await page.getByRole("combobox",{name:/^病例/}).selectOption("CASE-001");
   await page.getByRole("button", { name: "布置", exact: true }).click();
   await page.locator("th", { hasText: "CASE-001" }).waitFor();
-  await page.getByLabel("病例").selectOption("CASE-001");
+  await page.getByRole("combobox",{name:/^病例/}).selectOption("CASE-001");
   page.once("dialog", (dialog) => dialog.accept("阑尾炎问诊模板"));
   await page.getByRole("button", { name: "保存为模板" }).click();
   await page.getByRole("cell", { name: /阑尾炎问诊模板/ }).waitFor();
@@ -383,7 +383,7 @@ try {
   await copyPanel.getByRole("button", { name: /复制（1 个班）/ }).click();
   await page.getByText(/复制到其他班：跳过已有 1 项/).waitFor();
   ok("跨班复制对已有同病例任务的班级幂等跳过", true);
-  await page.getByLabel("病例").selectOption("CASE-003");
+  await page.getByRole("combobox",{name:/^病例/}).selectOption("CASE-003");
   await page.getByLabel("任务分组").selectOption({ label: "第一组（1人）" });
   await page.getByRole("button", { name: "布置", exact: true }).click();
   const groupedHeader = page.locator("th", { hasText: "CASE-003" });
@@ -453,7 +453,7 @@ try {
     }
     // In-app navigation, like a real user; page.goto with a fragment-only change does not
     // reliably re-run the list load in this back-and-forth sequence.
-    await page.getByRole("button", { name: "返回" }).click();
+    await page.getByRole("button", { name: "返回", exact: true }).click();
     await page.getByRole("heading", { name: "班级与任务" }).waitFor();
   };
   await linkCourse("面板班");
@@ -482,7 +482,7 @@ try {
   await page.getByRole("button", { name: "新建班级" }).click();
   await page.getByLabel("关联课程").selectOption({ label: "临床诊断学秋季班（2026 秋季学期）" });
   await page.getByText("已关联课程").waitFor();
-  await page.getByRole("button", { name: "返回" }).click();
+  await page.getByRole("button", { name: "返回", exact: true }).click();
   await fallRow.getByText("秋季新班（0人/0任务）").waitFor();
   for (const expected of ["新建 1 项", "跳过已有 1 项"]) {
     await courseRow.getByRole("button", { name: "跨学期复用" }).click();

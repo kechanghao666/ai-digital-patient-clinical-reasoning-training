@@ -120,6 +120,12 @@ try {
   await page.getByRole("heading", { name: "我的任务" }).waitFor();
   await shot("04-student-tasks");
   await step("首次登录强制改密后进入我的任务");
+  await page.goto(BASE + "/#/home");
+  await page.locator(".student-metrics").waitFor();
+  await shot("04a-student-home");
+  await step("学生训练首页展示真实任务与统计", await page.locator(".student-metrics .metric-card").count() === 4);
+  await page.goto(BASE + "/#/tasks");
+  await page.getByRole("heading", { name: "我的任务" }).waitFor();
   const [detail] = await Promise.all([
     page.waitForResponse(r => r.request().method() === "GET" && /\/api\/sessions\/[^/?]+$/.test(r.url()) && r.ok()),
     page.getByRole("button", { name: "开始" }).click(),
@@ -276,6 +282,12 @@ try {
   // ---- Teacher: progress, statistics, score review, case management
   await login(TEACHER, process.env.TEACHER_PW);
   await page.getByRole("heading", { name: "班级与任务" }).waitFor();
+  await page.goto(BASE + "/#/teacher/todo");
+  await page.locator(".todo-table tbody tr").first().waitFor();
+  await shot("09a-teacher-todo");
+  await step("教师待办中心汇总真实复核事项", await page.locator(".todo-metrics .metric-card").count() === 4);
+  await page.goto(BASE + "/#/teacher/classes");
+  await page.getByRole("heading", { name: "班级与任务" }).waitFor();
   await page.getByRole("button", { name: "管理" }).first().click();
   await page.locator("td .status", { hasText: "%" }).first().waitFor();
   await shot("10-teacher-class-progress");
@@ -285,25 +297,48 @@ try {
   await settle();
   await shot("11-teacher-statistics", true);
   await page.getByRole("button", { name: "评分复核" }).first().click();
-  await page.locator(".ddx").first().waitFor();
+  await page.locator(".decision-form").first().waitFor();
   if (process.env.EXAM_DEMO === "1") {
-    await page.getByText("开训选定设置", { exact: true }).waitFor();
-    await step("教师可回看禁提示条件与问诊回执", await page.getByText(/禁止提示（正式考核口径）/).first().isVisible()
-      && await page.getByText("问诊实际生效", { exact: true }).isVisible());
+    const conditions = page.locator("details.fold").filter({ hasText: "考核条件与实际模型配置" });
+    await conditions.locator("summary").click();
+    const conditionText = await conditions.innerText();
+    await step("教师可回看禁提示条件与问诊回执", conditionText.includes('"hint_policy": "denied"') && conditionText.includes('"patient"'));
   }
   await shot("12-teacher-score-review");
-  if (RECORD) await page.locator(".ddx").first().scrollIntoViewIfNeeded();
-  const proposed = await page.getByText("裁定合计", { exact: false }).locator("b").innerText();
-  await step("从学情进入评分复核；初始裁定合计与原分一致", Number(proposed) === score.total_score);
+  if (RECORD) await page.locator(".decision-form").first().scrollIntoViewIfNeeded();
+  const proposed = await page.locator(".summary-score strong.teal").innerText();
+  await step("从学情进入评分复核；初始裁定合计与原分一致", Number.parseFloat(proposed) === score.total_score);
   if (RECORD) {
     await page.getByRole("button", { name: /定位证据/ }).first().click();
     await present("教师定位评分依据，查看封存前事件；不改写原分", 8000);
   }
+  const ownerId = await page.getByLabel("学生账号编号").inputValue();
+  await page.getByLabel("整体裁定原因（仅教师可见）").fill("已逐项核对原规则评分、学生提交和封存前事件，保存教学复核记录。");
+  await page.getByRole("checkbox", { name: /我已逐项核对/ }).check();
+  await page.getByRole("button", { name: "保存评分裁定" }).click();
+  await page.getByText(/已保存评分裁定第 1 版/).waitFor();
+  await page.locator(".summary-score strong.teal").waitFor();
+  await step("教师评分裁定独立保存且保留原分", await page.locator(".summary-score strong.teal").count() === 1);
+  await page.goto(BASE + `/#/teacher/feedback?owner=${encodeURIComponent(ownerId)}&session=${encodeURIComponent(sessionEvidence.session_id)}`);
+  await page.getByLabel("复核原因与修改说明（仅教师可见）").fill("已核对五环节反馈、事件引用与教学依据，发布本次教师复核版本。");
+  await page.getByRole("button", { name: "保存反馈复核版本" }).click();
+  await page.getByText(/已保存反馈复核第 1 版/).waitFor();
+  await shot("12b-teacher-feedback");
+  await step("教师反馈复核独立保存并发布");
   await page.goto(BASE + "/#/teacher/cases");
   await page.getByRole("button").filter({ has: page.getByText(`${publicCase} v${opened.case.version}`, { exact: true }) }).click();
   await page.getByText("症状与体征").first().waitFor();
   await shot("13-teacher-cases");
   await step("病例管理可打开病例");
+  await logout();
+  await login(STUDENT, NEW_PW);
+  await page.getByRole("heading",{name:"我的任务"}).waitFor();
+  await page.getByRole("link",{name:"训练记录"}).first().click();
+  await page.locator("tr",{hasText:"教师已发布"}).getByRole("button",{name:"复盘"}).click();
+  await page.getByText("教师已发布反馈",{exact:true}).first().waitFor();
+  await step("学生从任务经训练记录和复盘两步读回发布反馈",
+    page.url().endsWith("/training/" + sessionEvidence.session_id) &&
+    await panel("分环节反馈").locator("tbody tr").count() === 5);
 } catch (e) {
   process.exitCode = 1;
   log.push({ name: "流程中断", ok: false, detail: String(e).split("\n")[0] });

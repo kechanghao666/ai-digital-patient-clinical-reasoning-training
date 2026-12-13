@@ -109,7 +109,7 @@ export function CaseManager({ selected }: { selected?: string }) {
   const [rollbackOpen, setRollbackOpen] = useState(false);
   const [rollbackReason, setRollbackReason] = useState("");
   const [rollbackConfirm, setRollbackConfirm] = useState(false);
-  const [filter, setFilter] = useState("");
+  const [filter, setFilter] = useState(selected || "");
   const [deptFilter, setDeptFilter] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
   const { busy, run } = useAction();
