@@ -42,9 +42,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", nargs="?")
     parser.add_argument("--case", choices=[f"CASE-{n:03d}" for n in range(1, 6)], default="CASE-004")
-    parser.add_argument("--zoom", choices=["100", "200", "native200"], default="native200",
+    parser.add_argument("--zoom", choices=["100", "125", "150", "200", "native200"], default="native200",
                         help="100=baseline, 200=viewport/DPR emulation, native200=real browser page zoom")
-    parser.add_argument("--viewport", choices=["desktop", "mobile390", "mobile320"], default="desktop",
+    parser.add_argument("--viewport", choices=["desktop", "tablet", "mobile390", "mobile320"], default="desktop",
                         help="desktop or simulated mobile viewport; not a physical-device test")
     args = parser.parse_args()
     if args.zoom == "native200" and args.viewport != "desktop":

@@ -16,9 +16,11 @@ const TEMP_PW = process.env.STUDENT_PW;
 const NEW_PW = randomBytes(24).toString("base64url");
 const ZOOM = process.env.ZOOM_MODE || "100";
 const VIEWPORT_MODE = process.env.VIEWPORT_MODE || "desktop";
+const scale = Number(ZOOM) / 100;
 const publicCase = process.env.DEMO_CASE || "CASE-004";
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+  tablet: { width: 820, height: 1180, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
   mobile390: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
   mobile320: { width: 320, height: 568, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
@@ -35,8 +37,8 @@ const evidence = {
   mode: "simulator", auth: "local", public_case: publicCase, real_model_calls: 0,
   zoom: ZOOM === "native200"
     ? { requested: "200%", method: "native browser page zoom via Edge Ctrl+Shift+= (OS SendKeys)", native_control_note: "measured before/after DPR and CSS viewport" }
-    : ZOOM === "200"
-    ? { requested: "200%", method: "Chromium viewport 720x450 CSS px at DPR 2 (layout-equivalent to native 200% page zoom)", native_control_note: "emulation mode" }
+    : scale > 1
+    ? { requested: ZOOM + "%", method: "Chromium equivalent CSS viewport and DPR", native_control_note: "emulation mode" }
     : { requested: "100%", method: VIEWPORT_MODE === "desktop" ? "Chromium desktop baseline" : "Chromium simulated mobile viewport", native_control_note: "emulation mode" },
   viewport_mode: VIEWPORT_MODE,
   viewport: VIEWPORTS[VIEWPORT_MODE],
@@ -89,8 +91,8 @@ Start-Sleep -Milliseconds 500
 } else {
   browser = await chromium.launch({ executablePath: process.env.CHROME, args: ["--no-sandbox"] });
   const viewport = VIEWPORT_MODE === "desktop"
-    ? (ZOOM === "200"
-      ? { width: 720, height: 450, deviceScaleFactor: 2, isMobile: false, hasTouch: false }
+    ? (scale > 1
+      ? { width: Math.round(1440 / scale), height: Math.round(900 / scale), deviceScaleFactor: scale, isMobile: false, hasTouch: false }
       : VIEWPORTS.desktop)
     : VIEWPORTS[VIEWPORT_MODE];
   context = await browser.newContext({
