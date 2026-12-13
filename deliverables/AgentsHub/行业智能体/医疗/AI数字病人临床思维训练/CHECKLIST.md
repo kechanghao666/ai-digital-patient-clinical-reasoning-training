@@ -82,12 +82,12 @@
 |---|---|---|
 | 首个有效正文 ≤5 秒 | 本批 24/24 | 2026-12-13，应用 `2049464`，首次正确且达时。P50 1891.3 ms、P95 2658.3 ms。 |
 | 完整且正确保存 ≤60 秒 | 本批 24/24 | 2026-12-13，显示结果和保存事件一致；无重试。 |
-| 五例各三轮结论方向一致 | 未达标 | 2026-12-13 两批分别完成 14/15 和 1/15，方向一致分别 4/5 和 0/5。 |
+| 五例各三轮结论方向一致 | 未达标 | 2026-12-13 四批分别完成 14/15、1/15、14/15、0/15，方向一致为 4/5、未定、4/5、未定。 |
 | 20 轮问答一致率 ≥95% | ❌ | 未开展独立盲测/专家评审 |
 | ≥3 名学生与专家分项一致率 ≥85% | ❌ | 未开展 |
 | 明显错误决策触发率 100% | ❌ | 临床分支未最终审核 |
 
-见[12 月 13 日逐问与逐轮证据](https://gitcode.com/kechanghao/AgentsHub/blob/e656aa2738d2472119b4cdac313be079a6a10fd1/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。目标环境仍须独立复验。
+见[12 月 13 日逐问与逐轮证据](https://gitcode.com/kechanghao/AgentsHub/blob/db268d525435748337399b21d6f2def21410340b/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。目标环境仍须独立复验。
 
 ## 8. 已知缺失与开放项
 

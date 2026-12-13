@@ -1,0 +1,285 @@
+{
+  "mode": "nexent",
+  "patient_protocol": "single",
+  "feedback_protocol": "compact",
+  "patient_role": "clinical_patient_17b_lowlatency",
+  "feedback_role": "clinical_reasoning_release_feedback",
+  "plan_sha256": "9b134adad64fbe3a39a2a5e46c7a69c70454d1f0ad017b90e237d75e64b20e37",
+  "expected": 15,
+  "observed": 15,
+  "complete": 0,
+  "teacher_readable_five_stages": 0,
+  "source_sha256": "350c15c505d05340b1d4a40bcb0184ac70071e50e4b6af8b3b41ea506ab9226b",
+  "rows": [
+    {
+      "public_id": "CASE-001",
+      "case_version": 3,
+      "run_id": "CASE-001#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "daf619d7-4f4c-4475-a565-72de1743cff4",
+      "status": "failed",
+      "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 118.58
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-001",
+      "case_version": 3,
+      "run_id": "CASE-001#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "aa467e6f-7805-451c-be09-382deb773e6b",
+      "status": "failed",
+      "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 34.67
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-001",
+      "case_version": 3,
+      "run_id": "CASE-001#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "9a220e95-1994-4fb8-a356-77137f341772",
+      "status": "failed",
+      "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 40.73
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-002",
+      "case_version": 2,
+      "run_id": "CASE-002#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "ba6c80b5-d57e-4344-ad03-60fa30a06f1b",
+      "status": "failed",
+      "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 66.4
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-002",
+      "case_version": 2,
+      "run_id": "CASE-002#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "d116a1aa-d1ff-40e3-9eed-61e8036b0575",
+      "status": "failed",
+      "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 31.01
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-002",
+      "case_version": 2,
+      "run_id": "CASE-002#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "25ae144f-f004-48b4-9ecb-d898f4779cad",
+      "status": "failed",
+      "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 45.42
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-003",
+      "case_version": 2,
+      "run_id": "CASE-003#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "5b412832-5bca-410b-bbe5-a47b5d85d389",
+      "status": "failed",
+      "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 46.68
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-003",
+      "case_version": 2,
+      "run_id": "CASE-003#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "888ed13a-2ce3-42b4-a59a-58bc0e189d74",
+      "status": "failed",
+      "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 39.63
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-003",
+      "case_version": 2,
+      "run_id": "CASE-003#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "c83d47de-8198-4f0e-8587-125a4bf1abfa",
+      "status": "failed",
+      "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 52.57
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-004",
+      "case_version": 2,
+      "run_id": "CASE-004#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "672f8789-ce51-48c3-b0a6-59acaec18dd2",
+      "status": "failed",
+      "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 34.3
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-004",
+      "case_version": 2,
+      "run_id": "CASE-004#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "800802d0-8015-4ddc-9e5c-318b9ea3cddd",
+      "status": "failed",
+      "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 42.62
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-004",
+      "case_version": 2,
+      "run_id": "CASE-004#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "347fdd0a-0cb4-4fcb-83ce-87b0de483e52",
+      "status": "failed",
+      "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 44.5
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-005",
+      "case_version": 2,
+      "run_id": "CASE-005#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "561183a9-ffb0-4bb4-96a0-c52078d67651",
+      "status": "failed",
+      "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 39.03
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-005",
+      "case_version": 2,
+      "run_id": "CASE-005#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "9900f807-1cc3-4a8f-902b-bb3f33d2722a",
+      "status": "failed",
+      "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 50.72
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    },
+    {
+      "public_id": "CASE-005",
+      "case_version": 2,
+      "run_id": "CASE-005#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "27f11d05-1c6d-4c50-b18b-5970d5b00471",
+      "status": "failed",
+      "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+      "score_items": [],
+      "failure": {
+        "stage": "ask",
+        "http_status": 502,
+        "elapsed_ms": 42.49
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": []
+    }
+  ]
+}
