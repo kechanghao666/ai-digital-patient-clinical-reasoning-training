@@ -10,12 +10,12 @@ import time
 from pathlib import Path
 
 import httpx
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 from phase2_compare import HOST, OCR
 
 
-def checklist(index, font):
+def checklist(index, font, blurred=False):
     image = Image.new("RGB", (860, 455), "white")
     draw = ImageDraw.Draw(image)
     face = ImageFont.truetype(font, 29)
@@ -29,6 +29,8 @@ def checklist(index, font):
             draw.multiline_text((x+20, y+8), cell, font=face, fill="black")
     if index >= 2:
         draw.rectangle((290, 365, 510, 435), fill="gray")
+    if blurred:
+        image = image.filter(ImageFilter.GaussianBlur(radius=1.1))
     buf = io.BytesIO()
     image.save(buf, "PNG")
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
@@ -56,6 +58,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
     parser.add_argument("--font", default="C:/Windows/Fonts/msyh.ttc")
+    parser.add_argument("--blurred", action="store_true", help="New values and mildly blurred sheets")
     args = parser.parse_args()
     headers = {"Authorization": "Bearer " + os.environ["PHASE2_API_KEY"]}
     args.out.mkdir(parents=True, exist_ok=False)
@@ -81,8 +84,8 @@ def main():
             print(json.dumps(row), file=stream)
         return row
 
-    for i in range(4):
-        image = checklist(i, args.font)
+    for i in (range(4, 8) if args.blurred else range(4)):
+        image = checklist(i, args.font, args.blurred)
         for model in OCR[i%3:]+OCR[:i%3]:
             content = [dict(type="image_url", image_url=dict(url=image)),
                        dict(type="text", text="请逐字转写图中的检查单文字，缺字或缺项处如实标注，不要补造。")]
