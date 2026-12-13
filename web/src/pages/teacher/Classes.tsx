@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { enc, get, request } from "../../api";
+import { enc, get, mutate, request } from "../../api";
 import { navigate } from "../../App";
 import type { CaseSummary, DepartmentCatalog } from "../../types";
-import { downloadCsv, Loading, Msg, Panel, pct, useAction, useLoad } from "../../ui";
+import { downloadCsv, fmt, Loading, Msg, Panel, pct, useAction, useLoad } from "../../ui";
 
 interface ClassRow { id: string; name: string; students: number; assignments: number; archived: boolean; created_at: number;
   course_id: string | null; course_name: string | null; }
@@ -163,6 +163,56 @@ function summarize(rows: BatchRow[]): string {
   return parts.join("；") || "无变更";
 }
 
+interface SnapshotMeta { id: number; captured_at: number; class_name: string; semester_name: string; course_name: string }
+interface SnapshotData {
+  id: number; hidden_count: number;
+  rows: { session_id: string | null; owner_id: string; username: string; display_name: string; group_name: string | null;
+    assignment_title: string; assignment_id: string;
+    assignment_archived: boolean; case_public_id: string; case_version: number | null; status: string;
+    total_score: number | null; max_score: number | null;
+    review: { revision: number; total_score: number; max_score: number } | null }[];
+}
+
+function GradeSnapshots({ classId, course }: { classId: string; course?: CourseRow }) {
+  const url = `/api/teacher/classes/${enc(classId)}/gradebook/snapshots`;
+  const { data, error, reload } = useLoad(() => get<SnapshotMeta[]>(url), [url]);
+  const [chosen, choose] = useState<number | null>(null);
+  const id = chosen ?? data?.[0]?.id;
+  const detail = useLoad(() => id ? get<SnapshotData>(`${url}/${id}`) : Promise.resolve(null), [url, id]);
+  const { busy, run } = useAction();
+  if (!data || error) return <Loading error={error} onRetry={reload} />;
+  const capture = () => course && run("capture", async () => {
+    const saved = await mutate<{ id: number }>(url, "POST", url, { course_id: course.id });
+    await reload();
+    choose(saved.id);
+  }, "已保存成绩快照");
+  return <Panel title="班级任务成绩快照" actions={
+    <button className="btn btn-primary" disabled={!course?.semester_id || !!busy} onClick={capture}>保存本班快照</button>}>
+    <div className="stack">
+      <span className="faint">{course?.semester_name ? `当前归属：${course.semester_name} · ${course.name}` : "当前班级尚未关联有学期的课程"}。本班任务含已撤回记录，不含自主练习。原分与裁定分开列示，仅供教学复盘。</span>
+      {!data.length ? <div className="empty">暂无快照</div> : <>
+        <select className="select" aria-label="历史成绩快照" value={id} onChange={e => choose(Number(e.target.value))}>
+          {data.map(s => <option key={s.id} value={s.id}>{s.semester_name} · {s.course_name} · {s.class_name} · {new Date(s.captured_at * 1000).toLocaleString("zh-CN")} #{s.id}</option>)}
+        </select>
+        {detail.error || !detail.data || detail.data.id !== id ? <Loading error={detail.error} onRetry={detail.reload} /> : <>
+          {detail.data.hidden_count > 0 && <Msg tone="warn">当前名册外的 {detail.data.hidden_count} 条记录已隐藏。</Msg>}
+          <span className="faint">可见训练 {detail.data.rows.filter(r => r.session_id).length} 次 · 未开训 {detail.data.rows.filter(r => !r.session_id).length} 人次</span>
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="快照明细"><table className="table" style={{ minWidth: 760 }}>
+            <thead><tr><th>学生</th><th>任务</th><th>病例</th><th>状态</th><th>封存原分</th><th>教师裁定</th><th>训练编号</th></tr></thead>
+            <tbody>{detail.data.rows.map(r => <tr key={r.session_id ?? r.assignment_id + ":" + r.owner_id}>
+              <td>{r.display_name || r.username}{r.group_name && <div className="faint">{r.group_name}</div>}</td><td>{r.assignment_title || r.assignment_id}{r.assignment_archived && "（已撤回）"}</td>
+              <td>{r.case_public_id}{r.case_version != null && ` v${r.case_version}`}</td><td>{r.status}</td>
+              <td>{r.total_score == null || r.max_score == null ? "—" : `${fmt(r.total_score)}/${fmt(r.max_score)}`}</td>
+              <td>{r.review ? `第 ${r.review.revision} 版 · ${fmt(r.review.total_score)}/${fmt(r.review.max_score)}` : "—"}</td>
+              <td className="mono" style={{ overflowWrap: "anywhere" }}>{r.session_id ?? "—"}</td>
+            </tr>)}</tbody>
+          </table></div>
+        </>}
+      </>}
+    </div>
+  </Panel>;
+}
+
 function ClassDetail({ classId }: { classId: string }) {
   const { data, error, reload } = useLoad(() => get<Detail>(`/api/teacher/classes/${enc(classId)}`), [classId]);
   const { data: cases } = useLoad(() => get<CaseSummary[]>("/api/cases"), []);
@@ -170,7 +220,7 @@ function ClassDetail({ classId }: { classId: string }) {
   const { data: allClasses } = useLoad(() => get<ClassRow[]>("/api/teacher/classes"), []);
   const { data: courses, reload: reloadCourses } = useLoad(() => get<CourseRow[]>("/api/teacher/courses"), []);
   const { data: templates, reload: reloadTemplates } = useLoad(() => get<TemplateRow[]>("/api/teacher/task-templates"), []);
-  const [tab, setTab] = useState<"tasks" | "students">("tasks");
+  const [tab, setTab] = useState<"tasks" | "students" | "snapshots">("tasks");
   const [roster, setRoster] = useState("");
   const [issued, setIssued] = useState<Issued[] | null>(null);
   const [task, setTask] = useState({ case_public_id: "", due_date: "", note: "", group_id: "", assessment_mode: "practice" });
@@ -288,7 +338,9 @@ function ClassDetail({ classId }: { classId: string }) {
       <div className="segmented" role="group" aria-label="视图">
         <button aria-pressed={tab === "tasks"} onClick={() => setTab("tasks")}>训练任务</button>
         <button aria-pressed={tab === "students"} onClick={() => setTab("students")}>学生名单</button>
+        <button aria-pressed={tab === "snapshots"} onClick={() => setTab("snapshots")}>成绩快照</button>
       </div>
+      {tab === "snapshots" && <GradeSnapshots key={classId} classId={classId} course={courses?.find(c => c.id === data.course_id)} />}
 
       {tab === "tasks" && <>
         <Panel title="布置任务">

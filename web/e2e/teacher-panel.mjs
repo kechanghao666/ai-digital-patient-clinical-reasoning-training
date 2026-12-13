@@ -358,6 +358,28 @@ try {
     await page.getByRole("heading", { name: className, exact: true }).waitFor();
     await page.getByLabel("关联课程").selectOption({ label: "临床诊断学（2026 春季学期）" });
     await page.getByText("已关联课程").waitFor();
+    if (className === "面板班") {
+      await page.getByRole("button", {name:"成绩快照", exact:true}).click();
+      await page.getByRole("button", {name:"保存本班快照"}).click();
+      const snapshot = heading("班级任务成绩快照");
+      const historical = snapshot.getByRole("row").filter({hasText:"既往课堂训练（已撤回）"});
+      await historical.waitFor({timeout:8000});
+      ok("历史快照分列原分与裁定", await historical.getByText("1/5", {exact:true}).isVisible()
+        && await historical.getByText("第 1 版 · 0/5", {exact:true}).isVisible());
+      await page.getByRole("button", {name:"训练任务", exact:true}).click();
+      await page.getByRole("button", {name:"成绩快照", exact:true}).click();
+      await historical.waitFor();
+      ok("再次打开读取原学期", (await snapshot.locator("option:checked").innerText()).includes("2026 春季学期"));
+      const desktop = page.viewportSize();
+      for (const width of [desktop.width, 390]) {
+        await page.setViewportSize({width, height:desktop.height});
+        await snapshot.scrollIntoViewIfNeeded();
+        ok(`快照视口 ${width} 无页面横向溢出`, await page.evaluate(() =>
+          document.documentElement.scrollWidth <= innerWidth + 1));
+        await page.screenshot({path:path.join(OUT, `grade-${width}.png`)});
+      }
+      await page.setViewportSize(desktop);
+    }
     // In-app navigation, like a real user; page.goto with a fragment-only change does not
     // reliably re-run the list load in this back-and-forth sequence.
     await page.getByRole("button", { name: "返回" }).click();

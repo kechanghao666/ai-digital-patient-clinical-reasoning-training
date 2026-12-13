@@ -131,6 +131,66 @@ def test_archived_assignment_keeps_history_in_its_original_class(env):
     assert archived["任务已撤回"] == "True" and archived["教师复核版本"] == "1"
 
 
+def test_grade_snapshot_pins_term_and_revision_and_applies_live_membership(env, monkeypatch):
+    client, teacher, cid = env["api"].client, env["teacher"], env["class_id"]
+    student, person = env["zhang"]
+    base = f"/api/teacher/classes/{cid}"
+    url = base + "/gradebook/snapshots"
+    semester = client.post("/api/teacher/semesters", headers=teacher, json={"name": "春季"}).json()
+    course = client.post("/api/teacher/courses", headers=teacher,
+                         json={"name": "临床诊断", "semester_id": semester["id"]}).json()
+    body = {"course_id": course["id"], "request_id": "snap-first"}
+    assert client.post(url, headers=teacher, json=body).status_code == 409
+    assert client.put(base + "/course", headers=teacher, json={"course_id": course["id"]}).status_code == 200
+    _seal_with_loss(env["api"], env["zhang"], "气短吗？")
+    assert client.post(url, headers=teacher, json=body).status_code == 409
+    task = client.post(base + "/assignments", headers=teacher,
+                       json={"case_public_id": "CASE-004", "title": "原班任务"}).json()
+    sid = client.post(f"/api/assignments/{task['id']}/start", headers=student).json()["session_id"]
+    assert client.post(f"/api/sessions/{sid}/seal", headers=student, json={"request_id": "seal"}).status_code == 200
+    with monkeypatch.context() as patch:
+        def missing_case(*args):
+            raise KeyError("missing")
+        patch.setattr(env["api"].store, "get", missing_case)
+        assert client.post(url, headers=teacher, json=body).status_code == 409
+        assert client.get(url, headers=teacher).json() == []
+    first = client.post(url, headers=teacher, json=body)
+    assert first.status_code == 200, first.text
+    detail = f"{url}/{first.json()['id']}"
+    original = client.get(detail, headers=teacher).json()
+    row, idle = original["rows"]
+    assert idle["display_name"] == "李四" and idle["status"] == "未开训"
+    assert idle["case_version"] is idle["total_score"] is idle["session_id"] is None
+    assert row["session_id"] == sid and not row["assignment_archived"] and row["review"] is None
+    assert _adjudicate(env["api"], teacher, person["id"], sid, "期中复核").status_code == 200
+    assert client.delete(f"/api/teacher/assignments/{task['id']}", headers=teacher).status_code == 200
+    assert client.post(url, headers=teacher, json=body).json() == first.json()
+    second = client.post(url, headers=teacher, json=dict(body, request_id="snap-second")).json()
+    updated = client.get(f"{url}/{second['id']}", headers=teacher).json()["rows"][0]
+    assert updated["review"]["revision"] == 1 and updated["assignment_archived"]
+    assert updated["total_score"] == row["total_score"]
+    group = client.post(base + "/groups", headers=teacher, json={"name": "甲组"}).json()
+    membership = f"{base}/groups/{group['id']}/students/{person['id']}"
+    assert client.put(membership, headers=teacher).status_code == 200
+    client.post(base + "/assignments", headers=teacher,
+                json={"case_public_id": "CASE-004", "title": "组内任务", "group_id": group["id"]}).raise_for_status()
+    third = client.post(url, headers=teacher, json=dict(body, request_id="group")).json()
+    assert client.delete(membership, headers=teacher).status_code == 200
+    prior, pending = client.get(f"{url}/{third['id']}", headers=teacher).json()["rows"]
+    assert prior["session_id"] == sid and pending["group_name"] == "甲组"
+    assert pending["owner_id"] == person["id"] and pending["status"] == "未开训"
+    assert client.put(base + "/course", headers=teacher, json={"course_id": None}).status_code == 200
+    saved = client.get(url, headers=teacher).json()
+    assert len(saved) == 3 and saved[-1]["semester_name"] == "春季" and saved[-1]["course_name"] == "临床诊断"
+    assert client.get(detail, headers=teacher).json() == original
+    for path in (url, detail):
+        assert client.get(path, headers=env["teacher_b"]).status_code == 404
+        assert client.get(path, headers=student).status_code == 403
+    assert client.delete(base + "/students/" + person["id"], headers=teacher).status_code == 200
+    hidden = client.get(detail, headers=teacher).json()
+    assert hidden["rows"] == [idle] and hidden["hidden_count"] == 1 and person["id"] not in str(hidden)
+
+
 def test_todo_progresses_from_one_item_to_next_to_empty(env):
     api, teacher = env["api"], env["teacher"]
     # 两个学生各有一条异议待办。

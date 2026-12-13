@@ -109,6 +109,10 @@ def serve(data):
 
     app_main.RUNTIME.score_reviews.append(sid, student_id, teacher_id, "panel-review", 0,
                                           "模拟裁定", {"total_score": 0, "max_score": 5})
+    roster = app_main.roster_for(app_main.ACCOUNTS)
+    prior = roster.create_assignment(klass["id"], teacher_id, case.public_id, "既往课堂训练", "", None)
+    roster.link(prior["id"], student_id, sid)
+    roster.archive_assignment(prior["id"], teacher_id)
     turn, _ = app_main.RUNTIME.turns.issue(
         kind="patient", owner_id=student_id, session_id=sid, case_id=case.case_id,
         case_version=case.version, request_id="r1", state_version=0, question="有高血压吗",

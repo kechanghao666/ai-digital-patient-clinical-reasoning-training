@@ -9,11 +9,13 @@ import csv
 import io
 import json
 import logging
+import time
 from collections import defaultdict
 from typing import Callable
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import PlainTextResponse
+from pydantic import BaseModel, ConfigDict, Field
 
 from .history_coverage import history_coverage
 from .integration.turns import empty_stats
@@ -22,6 +24,12 @@ from .teacher_scope import teacher_member_ids
 logger = logging.getLogger(__name__)
 
 STAGES = ("病史采集", "检查选择", "鉴别诊断", "诊断", "治疗")
+
+
+class SnapshotRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    request_id: str = Field(min_length=1, max_length=128)
+    course_id: str = Field(min_length=1, max_length=64)
 
 
 def _ratio(score: float, maximum: float) -> float | None:
@@ -192,6 +200,85 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
             })
         return {"class_id": class_id, "members": members, "assignments": assignments, "rows": rows,
                 "notice": "系统原分与教师复核分开；未封存学生不按 0 分计入平均。"}
+
+    @router.post("/classes/{class_id}/gradebook/snapshots")
+    def capture(class_id: str, body: SnapshotRequest, teacher_id: str = Depends(current_teacher)) -> dict:
+        teacher_member_ids(get_roster, teacher_id, class_id)
+        roster = get_roster()
+        with roster.accounts.connect() as db:
+            # Keep membership, class and course fixed while reading the gradebook.
+            db.execute("BEGIN IMMEDIATE")
+            existing = db.execute("""SELECT id, course_id FROM gradebook_snapshots
+                WHERE class_id=? AND teacher_id=? AND request_id=?""",
+                (class_id, teacher_id, body.request_id)).fetchone()
+            if existing:
+                if existing["course_id"] != body.course_id:
+                    raise HTTPException(409, "该请求已用于其他课程")
+                return {"id": existing["id"]}
+            context = db.execute("""SELECT c.name, co.name, s.id, s.name FROM classes c
+                JOIN courses co ON co.id=c.course_id AND co.teacher_id=c.teacher_id
+                JOIN semesters s ON s.id=co.semester_id AND s.teacher_id=c.teacher_id
+                WHERE c.id=? AND c.teacher_id=? AND co.id=?""",
+                (class_id, teacher_id, body.course_id)).fetchone()
+            if not context:
+                raise HTTPException(409, "课程已变更或未关联学期，请刷新班级信息")
+            book = gradebook(class_id, teacher_id)
+            rows = [row for row in book["rows"] if row["assignment_id"]]
+            expected = {(r[0], r[1], r[2]) for r in db.execute("""
+                SELECT s.session_id, s.account_id, a.id FROM assignment_sessions s
+                JOIN assignments a ON a.id=s.assignment_id
+                JOIN class_members m ON m.class_id=a.class_id AND m.account_id=s.account_id
+                WHERE a.class_id=?""", (class_id,))}
+            if expected != {(r["session_id"], r["owner_id"], r["assignment_id"]) for r in rows}:
+                raise HTTPException(409, "任务训练或病例版本缺失，未保存快照，请核对训练记录")
+            groups = {g["id"]: g for g in roster.groups(class_id)}
+            started = {(r["assignment_id"], r["owner_id"]) for r in rows}
+            for task in book["assignments"]:
+                group = groups.get(task["group_id"])
+                if task["group_id"] and not group:
+                    raise HTTPException(409, "任务分组缺失，未保存快照")
+                for member in book["members"]:
+                    if group and member["id"] not in group["member_ids"]:
+                        continue
+                    if (task["id"], member["id"]) not in started:
+                        rows.append({"owner_id": member["id"], "username": member["username"],
+                                     "display_name": member["display_name"], "assignment_id": task["id"],
+                                     "assignment_title": task["title"], "assignment_archived": False,
+                                     "case_public_id": task["case_public_id"], "case_version": None,
+                                     "session_id": None, "sealed": False, "status": "未开训",
+                                     "total_score": None, "max_score": None, "review": None})
+            if not rows:
+                raise HTTPException(409, "本班暂无应训学生或任务训练记录")
+            group_by_member = {uid: g["name"] for g in groups.values() for uid in g["member_ids"]}
+            for row in rows:
+                row["group_name"] = group_by_member.get(row["owner_id"])
+            payload = json.dumps(rows, ensure_ascii=False, allow_nan=False)
+            saved = db.execute("""INSERT INTO gradebook_snapshots
+                (class_id,teacher_id,request_id,captured_at,class_name,course_id,course_name,
+                 semester_id,semester_name,payload) VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                (class_id, teacher_id, body.request_id, time.time(), context[0], body.course_id,
+                 context[1], context[2], context[3], payload))
+            return {"id": saved.lastrowid}
+
+    @router.get("/classes/{class_id}/gradebook/snapshots")
+    def snapshots(class_id: str, teacher_id: str = Depends(current_teacher)) -> list[dict]:
+        teacher_member_ids(get_roster, teacher_id, class_id)
+        with get_roster().accounts.connect() as db:
+            return [dict(row) for row in db.execute("""SELECT id, captured_at, class_name, course_name,
+                semester_name FROM gradebook_snapshots WHERE class_id=? AND teacher_id=? ORDER BY id DESC""",
+                (class_id, teacher_id))]
+
+    @router.get("/classes/{class_id}/gradebook/snapshots/{snapshot_id}")
+    def snapshot_detail(class_id: str, snapshot_id: int, teacher_id: str = Depends(current_teacher)) -> dict:
+        members = set(teacher_member_ids(get_roster, teacher_id, class_id))
+        with get_roster().accounts.connect() as db:
+            saved = db.execute("""SELECT payload FROM gradebook_snapshots
+                WHERE id=? AND class_id=? AND teacher_id=?""", (snapshot_id, class_id, teacher_id)).fetchone()
+        if not saved:
+            raise HTTPException(404, "未找到本班成绩快照")
+        captured = json.loads(saved["payload"])
+        visible = [row for row in captured if row["owner_id"] in members]
+        return {"id": snapshot_id, "rows": visible, "hidden_count": len(captured) - len(visible)}
 
     @router.get("/classes/{class_id}/gradebook.csv", response_class=PlainTextResponse)
     def gradebook_csv(class_id: str, teacher_id: str = Depends(current_teacher)) -> PlainTextResponse:

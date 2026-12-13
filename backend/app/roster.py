@@ -79,6 +79,13 @@ class RosterStore:
                     id TEXT PRIMARY KEY, teacher_id TEXT NOT NULL REFERENCES accounts(id),
                     semester_id TEXT REFERENCES semesters(id), name TEXT NOT NULL, created_at REAL NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS gradebook_snapshots (
+                    id INTEGER PRIMARY KEY, class_id TEXT NOT NULL REFERENCES classes(id),
+                    teacher_id TEXT NOT NULL REFERENCES accounts(id), request_id TEXT NOT NULL,
+                    captured_at REAL NOT NULL, class_name TEXT NOT NULL, course_id TEXT NOT NULL,
+                    course_name TEXT NOT NULL, semester_id TEXT NOT NULL, semester_name TEXT NOT NULL,
+                    payload TEXT NOT NULL, UNIQUE(class_id, teacher_id, request_id)
+                );
             """)
             db.execute("BEGIN IMMEDIATE")
             columns = {row["name"] for row in db.execute("PRAGMA table_info(assignments)")}
