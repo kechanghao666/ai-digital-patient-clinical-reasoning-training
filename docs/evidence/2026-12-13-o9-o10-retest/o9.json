@@ -1,0 +1,3116 @@
+{
+  "mode": "nexent",
+  "patient_protocol": "single",
+  "feedback_protocol": "compact",
+  "patient_role": "clinical_patient_17b_lowlatency",
+  "feedback_role": "clinical_reasoning_release_feedback",
+  "plan_sha256": "9b134adad64fbe3a39a2a5e46c7a69c70454d1f0ad017b90e237d75e64b20e37",
+  "expected": 15,
+  "observed": 15,
+  "complete": 14,
+  "teacher_readable_five_stages": 14,
+  "source_sha256": "6098da890b63d79495bb920a34881586f7db792ef78509f475c4933dee060c54",
+  "rows": [
+    {
+      "public_id": "CASE-001",
+      "case_version": 3,
+      "run_id": "CASE-001#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "93d07efe-0a54-4977-ba93-1f42b0f8d22b",
+      "status": "complete",
+      "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+      "seal_seq": 11,
+      "score_items": [
+        {
+          "item_id": "f_pain_character",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "e143011d-9c72-4dd1-a020-2117970281da"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_pain_radiation",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "41f0f112-2027-4c5b-aa06-f423dbe803bb"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_pain_onset",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "11b83b32-a8db-4b4c-8524-ffa5dfe334a4"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "ebf2320e-2b76-4590-9502-b5a9765b3d10"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_troponin",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "bb1bd294-1916-42d0-a66a-6098f2ffa3f8"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "aortic_dissection",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "e143011d-9c72-4dd1-a020-2117970281da",
+            "11b83b32-a8db-4b4c-8524-ffa5dfe334a4"
+          ],
+          "evidence_seqs": [
+            1,
+            3
+          ]
+        },
+        {
+          "item_id": "pulmonary_embolism",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "11b83b32-a8db-4b4c-8524-ffa5dfe334a4",
+            "2fa80581-761d-4279-9910-26479508b836"
+          ],
+          "evidence_seqs": [
+            3,
+            6
+          ]
+        },
+        {
+          "item_id": "stemi",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "39984b39-fdf6-4815-8dab-c911863d298f"
+          ],
+          "evidence_seqs": [
+            9
+          ]
+        },
+        {
+          "item_id": "aspirin",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "3b7c87f4-e997-4c14-a07a-7f93d6174c4c"
+          ],
+          "evidence_seqs": [
+            10
+          ]
+        },
+        {
+          "item_id": "reperfusion_pathway",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "0dc30aca-ed74-42c7-9432-cbf8c9c505bd"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "ebf2320e-2b76-4590-9502-b5a9765b3d10",
+            "bb1bd294-1916-42d0-a66a-6098f2ffa3f8"
+          ],
+          "evidence_seqs": [
+            4,
+            5
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "b4db1949e41128fc",
+        "request_id": "CASE-001#attempt-1:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141281.2795236
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-001",
+      "case_version": 3,
+      "run_id": "CASE-001#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "f3ff4804-52c2-49d1-99f9-71941850de91",
+      "status": "complete",
+      "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+      "seal_seq": 11,
+      "score_items": [
+        {
+          "item_id": "f_pain_character",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "606ce229-54e0-4820-bd41-0bb65ee89d9f"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_pain_radiation",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "fdc55aca-0a8e-41df-ac9c-572df65354f7"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_pain_onset",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c8df3b40-6193-4ddd-9211-d144bf02ae65"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "1e9d5799-3e99-4d62-8474-8933ffc7d7e0"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_troponin",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "a15840ee-d9d8-48d4-a32e-3e92d12efef1"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "aortic_dissection",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "606ce229-54e0-4820-bd41-0bb65ee89d9f",
+            "c8df3b40-6193-4ddd-9211-d144bf02ae65"
+          ],
+          "evidence_seqs": [
+            1,
+            3
+          ]
+        },
+        {
+          "item_id": "pulmonary_embolism",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c8df3b40-6193-4ddd-9211-d144bf02ae65",
+            "6c9f8230-7455-470e-8022-e97d843dd210"
+          ],
+          "evidence_seqs": [
+            3,
+            6
+          ]
+        },
+        {
+          "item_id": "stemi",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "e6d65eff-45b2-4c2f-98d4-1b2461398d85"
+          ],
+          "evidence_seqs": [
+            9
+          ]
+        },
+        {
+          "item_id": "aspirin",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "942249d5-4d47-415b-a147-b84021ced568"
+          ],
+          "evidence_seqs": [
+            10
+          ]
+        },
+        {
+          "item_id": "reperfusion_pathway",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "6ff6ecc8-837d-445b-ad00-8e0221de2ef6"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "1e9d5799-3e99-4d62-8474-8933ffc7d7e0",
+            "a15840ee-d9d8-48d4-a32e-3e92d12efef1"
+          ],
+          "evidence_seqs": [
+            4,
+            5
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "f9f506418c0647f3",
+        "request_id": "CASE-001#attempt-2:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141295.2369206
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-001",
+      "case_version": 3,
+      "run_id": "CASE-001#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "61866ed4-2cc4-4f37-ae03-76f9195cd2f4",
+      "status": "complete",
+      "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+      "seal_seq": 11,
+      "score_items": [
+        {
+          "item_id": "f_pain_character",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "f7561847-e8ae-4bca-8c0f-9167d2b9b6a2"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_pain_radiation",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "ef508b99-c27f-4478-ba43-763a3b9e2ca9"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_pain_onset",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "06fdda34-9b51-468e-8c02-bac14ba02728"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "65a5d57c-13da-4cad-999c-b4b8342371a1"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_troponin",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "5829c625-b5fd-4e71-bdb1-a7084c6f245f"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "aortic_dissection",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "f7561847-e8ae-4bca-8c0f-9167d2b9b6a2",
+            "06fdda34-9b51-468e-8c02-bac14ba02728"
+          ],
+          "evidence_seqs": [
+            1,
+            3
+          ]
+        },
+        {
+          "item_id": "pulmonary_embolism",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "06fdda34-9b51-468e-8c02-bac14ba02728",
+            "3830ae50-fdd2-415f-877a-100fba85d8b0"
+          ],
+          "evidence_seqs": [
+            3,
+            6
+          ]
+        },
+        {
+          "item_id": "stemi",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "667d77e0-4f49-4c8a-9ab4-55676ee95143"
+          ],
+          "evidence_seqs": [
+            9
+          ]
+        },
+        {
+          "item_id": "aspirin",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c387dc2d-7dd0-4ae3-84af-6e35c27a1270"
+          ],
+          "evidence_seqs": [
+            10
+          ]
+        },
+        {
+          "item_id": "reperfusion_pathway",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c9831278-2da8-4b7e-89c0-51bedf6bc180"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "65a5d57c-13da-4cad-999c-b4b8342371a1",
+            "5829c625-b5fd-4e71-bdb1-a7084c6f245f"
+          ],
+          "evidence_seqs": [
+            4,
+            5
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "8e9978d1ce679558",
+        "request_id": "CASE-001#attempt-3:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141307.6337297
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-002",
+      "case_version": 2,
+      "run_id": "CASE-002#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "3ad50757-9fbf-4ecf-8296-cda9e14e4830",
+      "status": "complete",
+      "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+      "seal_seq": 14,
+      "score_items": [
+        {
+          "item_id": "f_pain_migration",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "83099100-eebe-4ef9-90da-d083f51e5bdd"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_onset",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "f525f9d2-9a85-4847-a9e9-35b8ea67ff99"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_fever",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "3185584e-e48f-4704-aaa8-ec2393ba8a30"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b2c60525-6244-47db-be53-798a443cbaf7"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "5e4c2fcf-6e26-474d-987d-fde9bc6eea32"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_us",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "4d07fbfe-f74d-45b6-9694-aeb6f059642c"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_cbc",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "ae7c0c80-7a5f-404b-bbf1-85d6154a28bb"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "ex_urine",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "69285523-6b41-4c75-b2c8-1ad6df730759"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "ureteral_stone",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "83099100-eebe-4ef9-90da-d083f51e5bdd"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b2c60525-6244-47db-be53-798a443cbaf7",
+            "b7988e6c-f540-480e-97ab-2ef041c54fef"
+          ],
+          "evidence_seqs": [
+            4,
+            9
+          ]
+        },
+        {
+          "item_id": "acute_appendicitis",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "f2401c2c-d668-462f-a495-383c297af10d"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "surgical_consult",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "80774430-1f3a-477e-9cad-f90110a6df04"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "fluids_antibiotics",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b84a71bd-8eed-4aaa-97e6-7b7c36afe9e3"
+          ],
+          "evidence_seqs": [
+            14
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "4d07fbfe-f74d-45b6-9694-aeb6f059642c",
+            "ae7c0c80-7a5f-404b-bbf1-85d6154a28bb",
+            "69285523-6b41-4c75-b2c8-1ad6df730759"
+          ],
+          "evidence_seqs": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "36f6bf7fc25f7041",
+        "request_id": "CASE-002#attempt-1:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141324.0828192
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-002",
+      "case_version": 2,
+      "run_id": "CASE-002#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "246a8638-bc95-4a4b-93b9-c4ae38e32983",
+      "status": "complete",
+      "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+      "seal_seq": 14,
+      "score_items": [
+        {
+          "item_id": "f_pain_migration",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "24f41eb1-d531-4976-9f7f-9b31c3c54305"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_onset",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b375a1db-a5c2-4071-9964-e75187a342ae"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_fever",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c1c3bed6-cfd6-4fc8-983b-49965991d597"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b869ca09-a599-4a95-8bb4-f2503d3d5d51"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "367cb660-f767-4f2e-bef5-95117aaa5e2e"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_us",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "82c9e08f-970a-473d-ab04-d21333229d88"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_cbc",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "61e520ac-7ca0-4822-b03b-614ac1cf1b0f"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "ex_urine",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "293bdef0-1768-46ef-8401-fcf210647f77"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "ureteral_stone",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "24f41eb1-d531-4976-9f7f-9b31c3c54305"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b869ca09-a599-4a95-8bb4-f2503d3d5d51",
+            "28830b99-3c9a-45c6-a151-921b56f2ba2e"
+          ],
+          "evidence_seqs": [
+            4,
+            9
+          ]
+        },
+        {
+          "item_id": "acute_appendicitis",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "d1614d2b-e195-45a2-8ca2-b3ddca1e4a98"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "surgical_consult",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "df86a824-912e-4296-b07a-de95408d0a70"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "fluids_antibiotics",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "452da70c-b90f-4e03-bd65-ccc96571632a"
+          ],
+          "evidence_seqs": [
+            14
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "82c9e08f-970a-473d-ab04-d21333229d88",
+            "61e520ac-7ca0-4822-b03b-614ac1cf1b0f",
+            "293bdef0-1768-46ef-8401-fcf210647f77"
+          ],
+          "evidence_seqs": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "da0c0dec8c5be135",
+        "request_id": "CASE-002#attempt-2:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141341.1179893
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-002",
+      "case_version": 2,
+      "run_id": "CASE-002#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "77a4a150-0a1a-441a-80be-4730ce773ac3",
+      "status": "complete",
+      "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+      "seal_seq": 14,
+      "score_items": [
+        {
+          "item_id": "f_pain_migration",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "5e0e5f62-2b24-4624-8e20-0792a94f768a"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_onset",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "0e2668fb-27e9-49cf-8bbf-4c6793b92c25"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_fever",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "955bb713-321c-4a01-8aba-da482901bbf2"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "79c7a370-db07-4688-aaef-a18f778dfb06"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c221cb28-3790-43ea-ad15-eb53315648ad"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_us",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "4b50d1d4-92ec-4829-9d70-ab325f5562f2"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_cbc",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "83985451-08ba-4c7c-bdef-ffa60b030ad2"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "ex_urine",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c7f3a1f3-2a45-4971-b222-5a867453f3ae"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "ureteral_stone",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "5e0e5f62-2b24-4624-8e20-0792a94f768a"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "79c7a370-db07-4688-aaef-a18f778dfb06",
+            "3f395434-742e-43cf-a6b0-f5531b878b1b"
+          ],
+          "evidence_seqs": [
+            4,
+            9
+          ]
+        },
+        {
+          "item_id": "acute_appendicitis",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c94e7901-07b3-448b-ac55-317d54399ee5"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "surgical_consult",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "8a62d32d-78bf-431e-91ba-b402c68c0e2c"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "fluids_antibiotics",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "84e079a7-bb0c-4b34-ac38-e25dba3dfc73"
+          ],
+          "evidence_seqs": [
+            14
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "4b50d1d4-92ec-4829-9d70-ab325f5562f2",
+            "83985451-08ba-4c7c-bdef-ffa60b030ad2",
+            "c7f3a1f3-2a45-4971-b222-5a867453f3ae"
+          ],
+          "evidence_seqs": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "4d0f1d47fc55f7e8",
+        "request_id": "CASE-002#attempt-3:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141363.4437811
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-003",
+      "case_version": 2,
+      "run_id": "CASE-003#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "b36e9867-d63c-4fa7-ac83-3f42a0e26d1a",
+      "status": "complete",
+      "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+      "seal_seq": 15,
+      "score_items": [
+        {
+          "item_id": "f_onset_time",
+          "stage": "病史采集",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "76f6886e-ee68-4972-ba66-031c1a6e0028"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_symptom_detail",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "02db8ea6-4bb5-4c54-8d85-1e589b71fd41"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_anticoag",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "7da60ece-d0e9-470b-9255-9eb76a4cbebe",
+            "5a26ba9e-edf3-4f16-8d9f-93a8c249636f"
+          ],
+          "evidence_seqs": [
+            3,
+            4
+          ]
+        },
+        {
+          "item_id": "f_hx_af",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "5a26ba9e-edf3-4f16-8d9f-93a8c249636f"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_ct_head",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "12bc25ee-a3b1-4182-90fd-893c39aca00d"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c7d00425-642e-462f-94ec-fb102d64f907"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "3811ab27-6a01-4481-8bd5-b1a4841a863a"
+          ],
+          "evidence_seqs": [
+            9
+          ]
+        },
+        {
+          "item_id": "intracerebral_hemorrhage",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "a918be42-a7b5-4462-9265-2c44f06df295",
+            "55084420-f3aa-4165-8089-eeb2ed1a63a9"
+          ],
+          "evidence_seqs": [
+            5,
+            10
+          ]
+        },
+        {
+          "item_id": "hypoglycemia",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "55084420-f3aa-4165-8089-eeb2ed1a63a9"
+          ],
+          "evidence_seqs": [
+            10
+          ]
+        },
+        {
+          "item_id": "acute_ischemic_stroke",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "8fc1a053-ca2a-4e18-876a-9c365c1c9e07"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "stroke_pathway",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "11853397-2b4a-42e4-9717-ab4b7998e74d"
+          ],
+          "evidence_seqs": [
+            14
+          ]
+        },
+        {
+          "item_id": "supportive_care",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "d2d24fce-72aa-4f24-8a5c-cecc390773fe"
+          ],
+          "evidence_seqs": [
+            15
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "12bc25ee-a3b1-4182-90fd-893c39aca00d",
+            "c7d00425-642e-462f-94ec-fb102d64f907",
+            "3811ab27-6a01-4481-8bd5-b1a4841a863a"
+          ],
+          "evidence_seqs": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "82bb3fa0de684290",
+        "request_id": "CASE-003#attempt-1:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141388.1507533
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-003",
+      "case_version": 2,
+      "run_id": "CASE-003#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "efa5af1a-901d-4546-8432-0c18080dc3b8",
+      "status": "complete",
+      "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+      "seal_seq": 15,
+      "score_items": [
+        {
+          "item_id": "f_onset_time",
+          "stage": "病史采集",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "3fa8fa84-ea94-4cc4-b4cd-8edbe6b0cfb1"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_symptom_detail",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b983cd0c-63b5-42c5-bc29-70eac5443533"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_anticoag",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "aaf9435a-366a-448d-b851-eeb487f2ff01",
+            "71baedb9-eea5-4883-a768-e462793b6386"
+          ],
+          "evidence_seqs": [
+            3,
+            4
+          ]
+        },
+        {
+          "item_id": "f_hx_af",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "71baedb9-eea5-4883-a768-e462793b6386"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_ct_head",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "1b9fb00b-a936-4d0b-bc54-67e03b7fdd4b"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c8a5dba8-221f-434e-bdb7-6938926d4c91"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "1667b40b-4369-4d1e-ae1f-b4bf97127065"
+          ],
+          "evidence_seqs": [
+            9
+          ]
+        },
+        {
+          "item_id": "intracerebral_hemorrhage",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "2b2c80e0-ffa9-4e41-b483-a8df13671d21",
+            "76e4b6f1-62a3-4317-8953-4f2bd1ba6e16"
+          ],
+          "evidence_seqs": [
+            5,
+            10
+          ]
+        },
+        {
+          "item_id": "hypoglycemia",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "76e4b6f1-62a3-4317-8953-4f2bd1ba6e16"
+          ],
+          "evidence_seqs": [
+            10
+          ]
+        },
+        {
+          "item_id": "acute_ischemic_stroke",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "3877e1e9-7f15-4841-8a9a-1828c51d5163"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "stroke_pathway",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "82313f97-5941-492e-b415-4a0fbda7b837"
+          ],
+          "evidence_seqs": [
+            14
+          ]
+        },
+        {
+          "item_id": "supportive_care",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b0e98ac8-17b5-488c-bdd2-d787a815477c"
+          ],
+          "evidence_seqs": [
+            15
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "1b9fb00b-a936-4d0b-bc54-67e03b7fdd4b",
+            "c8a5dba8-221f-434e-bdb7-6938926d4c91",
+            "1667b40b-4369-4d1e-ae1f-b4bf97127065"
+          ],
+          "evidence_seqs": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "4c1e750e23e0c66b",
+        "request_id": "CASE-003#attempt-2:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141407.1307383
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-003",
+      "case_version": 2,
+      "run_id": "CASE-003#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "bcd32771-9a15-47b3-bcdf-59477fba187e",
+      "status": "complete",
+      "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+      "seal_seq": 15,
+      "score_items": [
+        {
+          "item_id": "f_onset_time",
+          "stage": "病史采集",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "dbe1477c-bbdf-424c-bf44-fa93a11bde79"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_symptom_detail",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "481c9364-6947-4623-b486-ccce4443a18d"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_anticoag",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "a82fe5ff-92d6-4457-9905-3c3d25831c94",
+            "a4123c78-d22a-49bc-8696-5a4698cf6497"
+          ],
+          "evidence_seqs": [
+            3,
+            4
+          ]
+        },
+        {
+          "item_id": "f_hx_af",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "a4123c78-d22a-49bc-8696-5a4698cf6497"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_ct_head",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "aaae38f4-6d8b-4e46-9142-fa5125717948"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "980adbfe-70df-48ab-b847-294243460ee4"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "ex_ecg",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "7dfe502d-598f-4cff-b2bd-a1b86e4339d4"
+          ],
+          "evidence_seqs": [
+            9
+          ]
+        },
+        {
+          "item_id": "intracerebral_hemorrhage",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "d63b944c-b26e-46de-8a8f-f88c45b9247e",
+            "3db175ef-446a-4eab-9f05-9402f3335538"
+          ],
+          "evidence_seqs": [
+            5,
+            10
+          ]
+        },
+        {
+          "item_id": "hypoglycemia",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "3db175ef-446a-4eab-9f05-9402f3335538"
+          ],
+          "evidence_seqs": [
+            10
+          ]
+        },
+        {
+          "item_id": "acute_ischemic_stroke",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "3f40f07b-c340-43ae-959a-7f0045a01527"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "stroke_pathway",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b2c1be53-433b-4771-b7d0-5e084eec3f70"
+          ],
+          "evidence_seqs": [
+            14
+          ]
+        },
+        {
+          "item_id": "supportive_care",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "e1fc029e-8b1e-4ac8-a405-78e297dc1472"
+          ],
+          "evidence_seqs": [
+            15
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "aaae38f4-6d8b-4e46-9142-fa5125717948",
+            "980adbfe-70df-48ab-b847-294243460ee4",
+            "7dfe502d-598f-4cff-b2bd-a1b86e4339d4"
+          ],
+          "evidence_seqs": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "ae18250feea42833",
+        "request_id": "CASE-003#attempt-3:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141427.3300352
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-004",
+      "case_version": 2,
+      "run_id": "CASE-004#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "2394eca2-76a1-4707-b4e9-7d1c15676fe7",
+      "status": "complete",
+      "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+      "seal_seq": 13,
+      "score_items": [
+        {
+          "item_id": "f_fever_detail",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "2839f375-0a2d-4750-952f-b4d7c02f807b"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_cough",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b60f5d06-f85a-4c83-8f32-4734562d3e10"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_dyspnea",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b1ebd081-82be-47bf-835a-57d10fc4d234"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "752b0d8b-0b67-49a2-8267-40b835095a1c"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_cxr",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "7a9217db-32d1-4d63-bcb3-8786344f1647"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_cbc",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "23370285-6bad-469b-9148-a60d4681f164"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_spo2",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "edaf4bd1-6a93-4db5-8867-b2347f0970ab"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "acute_bronchitis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b60f5d06-f85a-4c83-8f32-4734562d3e10",
+            "5c81a0e9-91a7-49cc-9b48-cdb620356624"
+          ],
+          "evidence_seqs": [
+            2,
+            8
+          ]
+        },
+        {
+          "item_id": "pulmonary_embolism",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "2839f375-0a2d-4750-952f-b4d7c02f807b",
+            "b1ebd081-82be-47bf-835a-57d10fc4d234"
+          ],
+          "evidence_seqs": [
+            1,
+            3
+          ]
+        },
+        {
+          "item_id": "community_acquired_pneumonia",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "dc14a80b-2027-4182-8713-b9a90cf19586"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "antibiotics",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "6a488aa2-462f-4f15-bf00-c6986658949b"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "oxygen_support",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "34eff208-d86b-4997-98eb-52fd60819c22"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "7a9217db-32d1-4d63-bcb3-8786344f1647",
+            "23370285-6bad-469b-9148-a60d4681f164",
+            "edaf4bd1-6a93-4db5-8867-b2347f0970ab"
+          ],
+          "evidence_seqs": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "f6e03846e9b4357a",
+        "request_id": "CASE-004#attempt-1:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141442.7873788
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-004",
+      "case_version": 2,
+      "run_id": "CASE-004#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "0f6f8167-abc3-4b4a-b753-010396369081",
+      "status": "complete",
+      "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+      "seal_seq": 13,
+      "score_items": [
+        {
+          "item_id": "f_fever_detail",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "d0c2ef7c-d301-4246-9d9a-eed6a68b8e8c"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_cough",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "da2c92a9-db32-4f83-b843-ec0c059280e5"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_dyspnea",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "0c52a754-16d8-4821-9220-e08338ab1368"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "02ff6e24-f2c7-48e5-a476-41eb257815e4"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_cxr",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "e6b99541-07b3-4338-bd53-b37bd3cceef9"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_cbc",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "11905dd8-18ea-45fa-b630-753ae36513a0"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_spo2",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "93ba8833-cf1c-431c-9ea4-ac018768be9b"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "acute_bronchitis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "da2c92a9-db32-4f83-b843-ec0c059280e5",
+            "b2fa6fe3-948f-4cd3-87e9-3bc47edbc4c6"
+          ],
+          "evidence_seqs": [
+            2,
+            8
+          ]
+        },
+        {
+          "item_id": "pulmonary_embolism",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "d0c2ef7c-d301-4246-9d9a-eed6a68b8e8c",
+            "0c52a754-16d8-4821-9220-e08338ab1368"
+          ],
+          "evidence_seqs": [
+            1,
+            3
+          ]
+        },
+        {
+          "item_id": "community_acquired_pneumonia",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "80a8dc7b-c51f-4a4e-bd94-449820d1e388"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "antibiotics",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "56a92055-cfc1-42e3-9d08-441b08b0ca5f"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "oxygen_support",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b0944d4c-afcc-4dbc-87cb-398290ba7a5d"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "e6b99541-07b3-4338-bd53-b37bd3cceef9",
+            "11905dd8-18ea-45fa-b630-753ae36513a0",
+            "93ba8833-cf1c-431c-9ea4-ac018768be9b"
+          ],
+          "evidence_seqs": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "43da8d4ddc7af36b",
+        "request_id": "CASE-004#attempt-2:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141458.6464581
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-004",
+      "case_version": 2,
+      "run_id": "CASE-004#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "b7c74fb5-0d3b-49f9-8cdf-b9bb6aac1994",
+      "status": "complete",
+      "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+      "seal_seq": 13,
+      "score_items": [
+        {
+          "item_id": "f_fever_detail",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "48ddc469-1a9a-4e9c-ab96-f5464e9f6c5d"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_cough",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "bed0ffc8-8a75-4fde-8961-4ccb559edce9"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_dyspnea",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "f6cab3b2-c631-4436-9d63-c3a3628958f5"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "36e6f5d0-efd9-409a-b71f-2459542d30b8"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_cxr",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "452176dc-f97f-453b-b4a0-3440c9fbf7dd"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_cbc",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "5b3b5eee-3338-445e-ba39-74109c12960b"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_spo2",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c9f7fd96-1fd9-4649-9e35-0b4493d9cd85"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "acute_bronchitis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "bed0ffc8-8a75-4fde-8961-4ccb559edce9",
+            "b5f145e3-4170-432f-b205-80ec0cf902ca"
+          ],
+          "evidence_seqs": [
+            2,
+            8
+          ]
+        },
+        {
+          "item_id": "pulmonary_embolism",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "48ddc469-1a9a-4e9c-ab96-f5464e9f6c5d",
+            "f6cab3b2-c631-4436-9d63-c3a3628958f5"
+          ],
+          "evidence_seqs": [
+            1,
+            3
+          ]
+        },
+        {
+          "item_id": "community_acquired_pneumonia",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b5706bed-d776-43e1-9682-c65252cb2e11"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "antibiotics",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "98f72d6a-e6a5-410e-99c3-d95e133ca976"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "oxygen_support",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "42040a78-282d-4c79-a473-9902516985ac"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "452176dc-f97f-453b-b4a0-3440c9fbf7dd",
+            "5b3b5eee-3338-445e-ba39-74109c12960b",
+            "c9f7fd96-1fd9-4649-9e35-0b4493d9cd85"
+          ],
+          "evidence_seqs": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "fb3a193c6c9b4967",
+        "request_id": "CASE-004#attempt-3:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141473.6706474
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-005",
+      "case_version": 2,
+      "run_id": "CASE-005#attempt-1",
+      "attempt_index": 1,
+      "retry_of": null,
+      "session_id": "5b18057c-1c3b-4d89-a110-fa0ff9708061",
+      "status": "complete",
+      "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+      "seal_seq": 13,
+      "score_items": [
+        {
+          "item_id": "f_polyuria",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "484e8093-f38e-42a8-b55b-4b78ae21cfc5"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c0e756d9-f48b-4057-aa0d-03e30b563f47"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "e87cbc2a-5894-47d7-b65e-0b4401715fcc"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_insulin",
+          "stage": "病史采集",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "876ee9f4-5426-46bf-a4ff-9a563ab529c0"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "895dc11c-5a6d-40be-a407-66ba47f6ef96"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_ketone",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "b08b8e1b-fb44-42dc-81d0-ac45d9a13d79"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_abg",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "0dbdc8c9-d5e2-41ba-80eb-657a4f2821da"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c0e756d9-f48b-4057-aa0d-03e30b563f47",
+            "2a6b21f9-e7d0-4643-9493-3b8bcf33cf5f"
+          ],
+          "evidence_seqs": [
+            2,
+            8
+          ]
+        },
+        {
+          "item_id": "hyperosmolar_state",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "2a6b21f9-e7d0-4643-9493-3b8bcf33cf5f"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "diabetic_ketoacidosis",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "77216348-c89a-4fe5-abc9-df0f1eb2e866"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "fluids_insulin",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "34edeb67-3e73-41be-bea1-89d9c9cc257a"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "monitoring",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "df298be5-860f-47a1-829c-65c35118f12b"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "895dc11c-5a6d-40be-a407-66ba47f6ef96",
+            "b08b8e1b-fb44-42dc-81d0-ac45d9a13d79",
+            "0dbdc8c9-d5e2-41ba-80eb-657a4f2821da"
+          ],
+          "evidence_seqs": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "713b27df7ac363b6",
+        "request_id": "CASE-005#attempt-1:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141488.7752085
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-005",
+      "case_version": 2,
+      "run_id": "CASE-005#attempt-2",
+      "attempt_index": 2,
+      "retry_of": null,
+      "session_id": "8bb4cd79-7727-4ea4-82b3-7c4daeb9b979",
+      "status": "complete",
+      "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+      "seal_seq": 13,
+      "score_items": [
+        {
+          "item_id": "f_polyuria",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "9a1e5c27-2ade-4558-a422-2d46911e6b1a"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "136d4d28-7bb7-4806-9b02-7f00ac668a5d"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "a60b5016-7dd1-4c6a-8bff-b258e4245ac4"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_insulin",
+          "stage": "病史采集",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "95e3b0ed-cd74-4450-8aeb-feffc4c8d9e0"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "178bce5c-827e-4c85-a5b2-d2ee6d3b0192"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_ketone",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "eebf4f4c-b0ff-4c74-b518-5af4f1e2388b"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_abg",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "0a1a1ae4-a8c0-45ee-aaa1-35685f374bdc"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "136d4d28-7bb7-4806-9b02-7f00ac668a5d",
+            "6c775c4e-f009-4f1f-8a39-b970e559eaef"
+          ],
+          "evidence_seqs": [
+            2,
+            8
+          ]
+        },
+        {
+          "item_id": "hyperosmolar_state",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "6c775c4e-f009-4f1f-8a39-b970e559eaef"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "diabetic_ketoacidosis",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "19c52fd3-6a50-4cf9-9303-45fcabb38f78"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "fluids_insulin",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "345c89d3-5846-431e-ab2e-f21f9a5bba2f"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "monitoring",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "34a82ed3-1d84-420b-a16d-eb1b932e193d"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "178bce5c-827e-4c85-a5b2-d2ee6d3b0192",
+            "eebf4f4c-b0ff-4c74-b518-5af4f1e2388b",
+            "0a1a1ae4-a8c0-45ee-aaa1-35685f374bdc"
+          ],
+          "evidence_seqs": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "teacher_original_source": "nexent",
+      "teacher_original_stages": [
+        "病史采集",
+        "检查选择",
+        "鉴别诊断",
+        "诊断",
+        "治疗"
+      ],
+      "feedback_turn": {
+        "turn_id": "98973a58408ffd5c",
+        "request_id": "CASE-005#attempt-2:feedback",
+        "status": "finalized",
+        "cancel_reason": null,
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": 1,
+            "at": 1797141502.7602577
+          }
+        ]
+      }
+    },
+    {
+      "public_id": "CASE-005",
+      "case_version": 2,
+      "run_id": "CASE-005#attempt-3",
+      "attempt_index": 3,
+      "retry_of": null,
+      "session_id": "ed04bf65-6f6e-4a21-9601-2b252e05569b",
+      "status": "failed",
+      "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+      "seal_seq": 13,
+      "score_items": [
+        {
+          "item_id": "f_polyuria",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c7cf758a-5517-4462-94c0-c56ddf965e67"
+          ],
+          "evidence_seqs": [
+            1
+          ]
+        },
+        {
+          "item_id": "f_gi",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "92f42d1d-df21-4a40-90a7-d712d0d8a973"
+          ],
+          "evidence_seqs": [
+            2
+          ]
+        },
+        {
+          "item_id": "f_hx",
+          "stage": "病史采集",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "3be23b47-67b5-461a-89da-8a2430fad931"
+          ],
+          "evidence_seqs": [
+            3
+          ]
+        },
+        {
+          "item_id": "f_insulin",
+          "stage": "病史采集",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "4ef4fa39-594d-47c3-94eb-00fb31af0856"
+          ],
+          "evidence_seqs": [
+            4
+          ]
+        },
+        {
+          "item_id": "ex_glucose",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "59dc8cb8-f20f-4ea2-bc08-ce2478e7b62f"
+          ],
+          "evidence_seqs": [
+            5
+          ]
+        },
+        {
+          "item_id": "ex_ketone",
+          "stage": "检查选择",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "fc860fda-607c-4117-b111-864f6bb918f8"
+          ],
+          "evidence_seqs": [
+            6
+          ]
+        },
+        {
+          "item_id": "ex_abg",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "1c7d7643-67d6-473f-80f4-ff8960d1e5de"
+          ],
+          "evidence_seqs": [
+            7
+          ]
+        },
+        {
+          "item_id": "gastroenteritis",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "92f42d1d-df21-4a40-90a7-d712d0d8a973",
+            "00d935a7-d8cb-48ac-8dad-8b1cd92e91eb"
+          ],
+          "evidence_seqs": [
+            2,
+            8
+          ]
+        },
+        {
+          "item_id": "hyperosmolar_state",
+          "stage": "鉴别诊断",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "00d935a7-d8cb-48ac-8dad-8b1cd92e91eb"
+          ],
+          "evidence_seqs": [
+            8
+          ]
+        },
+        {
+          "item_id": "diabetic_ketoacidosis",
+          "stage": "诊断",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "4e57f66e-16a4-46fd-aa6f-19478f3d9f5d"
+          ],
+          "evidence_seqs": [
+            11
+          ]
+        },
+        {
+          "item_id": "fluids_insulin",
+          "stage": "治疗",
+          "score": 2.0,
+          "max_score": 2.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "c2df0105-963d-4498-9407-d371d72fb618"
+          ],
+          "evidence_seqs": [
+            12
+          ]
+        },
+        {
+          "item_id": "monitoring",
+          "stage": "治疗",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "2f4c6bd7-6fe7-47c1-8b1a-fc49a085155a"
+          ],
+          "evidence_seqs": [
+            13
+          ]
+        },
+        {
+          "item_id": "exam_stewardship",
+          "stage": "检查选择",
+          "score": 1.0,
+          "max_score": 1.0,
+          "direction": "hit",
+          "evidence_event_ids": [
+            "59dc8cb8-f20f-4ea2-bc08-ce2478e7b62f",
+            "fc860fda-607c-4117-b111-864f6bb918f8",
+            "1c7d7643-67d6-473f-80f4-ff8960d1e5de"
+          ],
+          "evidence_seqs": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "failure": {
+        "stage": "feedback",
+        "http_status": 502,
+        "elapsed_ms": 9284.45
+      },
+      "teacher_original_source": null,
+      "teacher_original_stages": [],
+      "feedback_turn": {
+        "turn_id": "7a852f7dafe3ce91",
+        "request_id": "CASE-005#attempt-3:feedback",
+        "status": "cancelled",
+        "cancel_reason": "no_feedback",
+        "calls": []
+      }
+    }
+  ]
+}
