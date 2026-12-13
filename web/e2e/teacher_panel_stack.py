@@ -64,7 +64,7 @@ def serve(data):
         sys.path.insert(0, str(ROOT / "scripts"))
         from phase2_compare import HOST
         from phase2_holdout import checklist
-        os.environ.update(OCR_MODEL="xopdeepseekocr", OCR_BASE_URL=HOST + "/v2/chat/completions",
+        os.environ.update(OCR_MODEL="xophunyuanocr", OCR_BASE_URL=HOST + "/v2/chat/completions",
                           OCR_API_KEY=os.environ.pop("PHASE2_API_KEY"))
         (Path(data) / "sheet.txt").write_text(checklist(0, "C:/Windows/Fonts/msyh.ttc"), encoding="ascii")
 

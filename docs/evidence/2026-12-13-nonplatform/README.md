@@ -1,6 +1,6 @@
 # 2026-12-13 非平台复核
 
-比较基线 f7d67dc。全量执行 1194 项通过，最后一次既往史修复后自然问诊专项 60 项通过。前端类型检查、构建、正式空表与哈希检查通过。
+最终全量复跑通过 1195 项，用时 266.40 秒。比较基线 f7d67dc。全量执行 1194 项通过，最后一次既往史修复后自然问诊专项 60 项通过。前端类型检查、构建、正式空表与哈希检查通过。
 
 ## 问诊与评分
 
@@ -10,7 +10,23 @@
 
 [演进](review.json)用 scripts/rehearse_local_review.py 跑五例各三条合成路径。延误 9 次触发、6 次对照，五环节、开单、分支、事件引用各 15/15。[20 个待裁定槽位](decisions.json)不计入正式分母。
 
-## 教师模型
+## 延误与纠正
+
+[25 个对照](controls-1213.json)通过 scripts/rehearse_local_review.py --controls 复现。五例各测未开单、额外目录检查、只计划未执行、提前执行和延误后执行，25/25 保留预期的等待事件及反馈引用。最后一组执行后五例状态仍为 deteriorating，历史事件保留。未给额外检查定性为错误，未定义补救疗效。
+
+## 同图复测及选型
+
+使用 scripts/check_ocr_repeatability.py 输出文件 --model 型号。四张图按正序、逆序各测一次。每次四字段，空响应按零命中。脚本在任何一次未全对时返回非零。24 次均有 HTTP 200 和对应型号回显。
+
+| 型号 | 字段 | 整张匹配 | 耗时范围 ms |
+| --- | --- | --- | --- |
+| [xophunyuanocr](xophunyuanocr-1213.jsonl) | 30/32 | 6/8 | 1109–3000 |
+| [xoppaddleocrv16](xoppaddleocrv16-1213.jsonl) | 28/32 | 6/8 | 704–1500 |
+| [xopdeepseekocr](ocr-repeat1213.jsonl) | 21/32 | 4/8 | 578–937 |
+
+按字段匹配优先，隔离教师脚本采用混元。仅比较合成表格，匹配会受排版影响。[混元接口](teacher-hy-1213.json)四字段、重复保存一版及原分保护均通过。[混元浏览器](browser-hy.json)67/68，原始字段匹配失败，校对后唯一修订和原分读取成功。未改变共享服务配置。
+
+## 教师模型首批（DeepSeek-OCR，提交 57158c7）
 
 临时合成班级，进程注入 PHASE2_API_KEY。运行 python scripts/teacher_live_acceptance.py local-only/新文件.json 和 node web/e2e/teacher-panel.mjs --live-ocr。默认浏览器使用模拟响应。
 

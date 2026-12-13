@@ -46,7 +46,7 @@ def run(tmp, patch, font):
     settings = settings_for(tmp, mode="simulator",
         embedding_model="xop3qwen8bembedding", embedding_base_url=HOST+"/v2/embeddings", embedding_api_key=key,
         rerank_model="xop3qwen8breranker", rerank_base_url=HOST+"/v2/rerank", rerank_api_key=key,
-        ocr_model="xopdeepseekocr", ocr_base_url=HOST+"/v2/chat/completions", ocr_api_key=key)
+        ocr_model="xophunyuanocr", ocr_base_url=HOST+"/v2/chat/completions", ocr_api_key=key)
     patch.setattr(main, "RUNTIME", IntegrationRuntime(settings))
     bind_demo_class(tmp, patch, [TEACHER["X-Owner-Id"]], [OWNER])
     api = env.client

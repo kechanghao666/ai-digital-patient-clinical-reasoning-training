@@ -65,8 +65,57 @@ def exercise(client, main, number, learner):
                 order_hits_match=checks == {exam: exam in selected for exam in orders})
 
 
+def decision_control(client, main, number, path):
+    from app import exam_catalog
+
+    public = f"CASE-{number:03}"
+    case = main.CASE_STORE.get_by_public_id(public)
+    rule, = [r for r in case.rules if r.delay_anchor_exam == ANCHORS[number]]
+    treatment, = rule.delay_exclusion_treatments
+    headers = {"X-Owner-Id": "demo-control-" + path}
+    start = client.post("/api/sessions", params={"case_id": public}, headers=headers)
+    start.raise_for_status()
+    base = "/api/sessions/" + start.json()["session_id"]
+    history = []
+
+    def act(action, **payload):
+        response = client.post(base + "/action", headers=headers, json={
+            "action": action, "request_id": "step-" + str(len(history)), "payload": payload})
+        response.raise_for_status()
+        body = response.json()
+        history.append(dict(seq=body["event"]["seq"], action=action, payload=payload,
+                            state=body["state"]["clinical_state"],
+                            updates=len(body["response"].get("clinical_updates", []))))
+        return body["state"]
+
+    if path == "extra":
+        echo = next(e.catalog_id for e in exam_catalog.CATALOG if e.name == "心脏超声")
+        act("order_exam", exam_id=echo)
+    elif path != "omit":
+        act("order_exam", exam_id=rule.delay_anchor_exam)
+    if path in ("early", "plan"):
+        act("execute_treatment" if path == "early" else "plan_treatment",
+            treatment_id=treatment, confirm_execution=path == "early")
+    state = act("wait", minutes=240)
+    if path == "late":
+        act("execute_treatment", treatment_id=treatment, confirm_execution=True)
+        act("wait", minutes=1)
+    client.post(base + "/seal", headers=headers, json={"request_id": "seal"}).raise_for_status()
+    result = client.post(base + "/feedback", headers=headers, json={"request_id": "feedback"})
+    result.raise_for_status()
+    comment, = [i["comment"] for i in result.json()["items"] if i["stage"] == "治疗"]
+    expected = path in ("late", "plan")
+    triggers = [e["seq"] for e in history if e["action"] == "wait" and e["updates"]]
+    linked = (len(triggers) == 1 and f"事件 #{triggers[0]}" in comment if expected
+              else not triggers and "已触发病情演进" not in comment)
+    extra_ok = path != "extra" or any(o["classification"] == "not_provided" for o in state["orders"])
+    return dict(case=public, version=case.version, path=path, history=history, expected_delay=expected,
+                treatment_feedback=comment, feedback_linked=linked, ok=linked and extra_ok)
+
+
 def main_run():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--controls", action="store_true")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.output.exists():
@@ -82,6 +131,18 @@ def main_run():
                                {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
                                "synthetic-review")
         with TestClient(main.app) as client:
+            if args.controls:
+                controls = [decision_control(client, main, i, path) for i in range(1, 6)
+                            for path in ("omit", "extra", "plan", "early", "late")]
+                count = sum(r["ok"] for r in controls)
+                args.output.parent.mkdir(exist_ok=True, parents=True)
+                with args.output.open("x", encoding="utf8") as stream:
+                    json.dump(dict(synthetic=True, clinical_review=False, passed=count, rows=controls),
+                              stream, ensure_ascii=False, indent=2)
+                print(f"controls {count}/{len(controls)}")
+                if count != len(controls):
+                    raise SystemExit(1)
+                return
             rows = [exercise(client, main, i, j) for i in range(1, 6) for j in range(3)]
     report = dict(synthetic=True, clinical_review=False, expert_comparison=False, sessions=len(rows),
                   branch_ok=sum(r["branch_ok"] for r in rows),

@@ -1,0 +1,8 @@
+{"sheet": 0, "model": "xopdeepseekocr", "http": 200, "model_match": true, "finish": "stop", "error": "empty_or_invalid", "ms": 672}
+{"sheet": 1, "model": "xopdeepseekocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": false, "empty": false, "wrapped": true, "pulse": true}, "ms": 734}
+{"sheet": 2, "model": "xopdeepseekocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": false, "pulse": true}, "ms": 937}
+{"sheet": 3, "model": "xopdeepseekocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 813}
+{"sheet": 3, "model": "xopdeepseekocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": false, "empty": false, "wrapped": false, "pulse": false}, "ms": 578}
+{"sheet": 2, "model": "xopdeepseekocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 797}
+{"sheet": 1, "model": "xopdeepseekocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 796}
+{"sheet": 0, "model": "xopdeepseekocr", "http": 200, "model_match": true, "finish": "stop", "fields": {"glucose": true, "empty": true, "wrapped": true, "pulse": true}, "ms": 766}

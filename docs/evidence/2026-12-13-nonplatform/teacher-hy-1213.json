@@ -1,0 +1,90 @@
+{
+  "synthetic": true,
+  "case": {
+    "title": "突发胸痛的成人模拟患者",
+    "public_id": "CASE-001",
+    "version": 3
+  },
+  "models": [
+    "xop3qwen8bembedding",
+    "xop3qwen8breranker",
+    "xophunyuanocr"
+  ],
+  "rankings": [
+    {
+      "target": "kb_chest_pain_history",
+      "original_rank": 1,
+      "search": 1,
+      "rerank": 1
+    },
+    {
+      "target": "kb_ecg_first",
+      "original_rank": 2,
+      "search": 1,
+      "rerank": 1
+    },
+    {
+      "target": "kb_troponin_role",
+      "original_rank": 3,
+      "search": 1,
+      "rerank": 1
+    },
+    {
+      "target": "kb_ddx_aortic_dissection",
+      "original_rank": 5,
+      "search": 1,
+      "rerank": 1
+    },
+    {
+      "target": "kb_ddx_pulmonary_embolism",
+      "original_rank": 6,
+      "search": 1,
+      "rerank": 1
+    },
+    {
+      "target": "kb_aspirin_consideration",
+      "original_rank": 8,
+      "search": 1,
+      "rerank": 1
+    },
+    {
+      "target": "kb_reperfusion_timing",
+      "original_rank": 7,
+      "search": 1,
+      "rerank": 1
+    },
+    {
+      "target": "kb_stemi_ecg_criteria",
+      "original_rank": 4,
+      "search": 1,
+      "rerank": 1
+    }
+  ],
+  "original_rank": {
+    "hits3": 3,
+    "denominator": 8,
+    "ndcg3": 0.2664
+  },
+  "search": {
+    "hits3": 8,
+    "denominator": 8,
+    "ndcg3": 1.0
+  },
+  "rerank": {
+    "hits3": 8,
+    "denominator": 8,
+    "ndcg3": 1.0
+  },
+  "stage_isolation": true,
+  "invalid_orders_rejected": true,
+  "case_isolation": true,
+  "fields": {
+    "glucose": true,
+    "empty": true,
+    "wrapped": true,
+    "pulse": true
+  },
+  "revisions": 1,
+  "saved_once": true,
+  "score_unchanged": true
+}
