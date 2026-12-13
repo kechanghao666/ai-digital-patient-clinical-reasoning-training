@@ -87,5 +87,6 @@ def test_single_query_has_one_action_boundary_and_compact_payload():
     assert ", " not in query.split("\n")[1]  # compact separators in the data line
     assert query.count(token) == 1
     assert "<code>print(submit_fact_selection(" in query
+    assert 'fact_ids=["候选ID"]' in query
     assert "到闭合代码标签立即结束本条回复" in query
     assert "严禁同轮拼接完成标签" in query
