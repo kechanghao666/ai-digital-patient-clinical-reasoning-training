@@ -407,6 +407,27 @@ def _validate_payload_content(payload_dir: Path, indexed_paths: set[str]) -> Non
                 _validate_case_file(path)
 
 
+def verify_backup(source: str | Path, *, max_age_hours: int | None = None) -> dict[str, Any]:
+    """Check a finished offline snapshot without publishing a restore."""
+    if max_age_hours is not None and (type(max_age_hours) is not int or max_age_hours < 1):
+        raise BackupRestoreError("备份时限须为正整数小时")
+    try:
+        manifest, payload = _read_and_validate_backup(_resolved(source))
+        created = datetime.fromisoformat(manifest["created_at_utc"])
+        age = (datetime.now(timezone.utc) - created).total_seconds()
+        _validate_payload_content(payload, {entry["path"] for entry in manifest["files"]})
+    except BackupRestoreError:
+        raise
+    except (OSError, KeyError, TypeError, ValueError, OverflowError) as exc:
+        raise BackupRestoreError("无法校验备份内容或创建时间") from exc
+    if age < 0:
+        raise BackupRestoreError("备份时间晚于当前时间，请核对系统时钟")
+    if max_age_hours is not None and age > max_age_hours * 3600:
+        raise BackupRestoreError("备份超出指定时限")
+    return {"verified": True, "file_count": len(manifest["files"]),
+            "created_at_utc": manifest["created_at_utc"], "age_seconds": int(age)}
+
+
 def restore_backup(
     source: str | Path,
     target_data_directory: str | Path,

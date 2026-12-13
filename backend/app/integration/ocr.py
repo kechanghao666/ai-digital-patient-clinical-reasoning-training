@@ -105,10 +105,12 @@ class OcrClient:
             raise OcrError("ocr_http_error")
         try:
             body = resp.json()
-            if not isinstance(body, dict) or body.get("model", self.settings.ocr_model) != self.settings.ocr_model:
+            if not isinstance(body, dict) or body.get("model") != self.settings.ocr_model:
                 raise ValueError("unexpected OCR response or model")
+            if not isinstance(body.get("choices"), list) or len(body["choices"]) != 1:
+                raise ValueError("expected one OCR draft")
             choice = body["choices"][0]
-            if not isinstance(choice, dict) or choice.get("finish_reason", "stop") != "stop":
+            if not isinstance(choice, dict) or choice.get("finish_reason") != "stop":
                 raise ValueError("incomplete OCR response")
             content = choice["message"]["content"]
         except (KeyError, TypeError, ValueError, IndexError) as exc:

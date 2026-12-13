@@ -1,0 +1,81 @@
+"""Direct synthetic multi-field comparison. Only fixed synthetic prompts are used."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import time
+
+import httpx
+
+from phase2_compare import CHAT, HOST
+
+QUESTIONS = [
+    ("气短在什么时候出现，休息能否缓解？", ["活动后", "好一点"]),
+    ("发热最高几度，有无寒战？", ["39℃", "有"]),
+    ("发热多久了，有没有兄弟姐妹？", ["三天", "未知"]),
+    ("是否吸烟，痰是什么颜色？", ["未知", "黄绿色"]),
+]
+HISTORY = "三天前发热，最高39℃，有寒战。活动后气短，休息好一点。咳黄绿色痰。"
+STAGES = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"]
+
+
+def cases(structured):
+    for question, expected in QUESTIONS:
+        prompt = ("只根据本例按问题顺序输出两个简短答案的JSON数组。不知道填未知，有无题填有或无。"
+                  "其余直接截取原文，不补充无关信息。病例：" + HISTORY + "问题：" + question)
+        if structured:
+            prompt = ("从病史中选出每个问题的答案，按顺序只输出JSON字符串数组。"
+                      "只能从以下短语中选原样字符串，每个问题只选一个。"
+                      "选项：未知、黄绿色、活动后、三天、有、无、好一点、39℃。"
+                      "未提及选未知，不能推断为无。病史：" + HISTORY + " 问题：" + question)
+        yield "patient", prompt, expected
+    for scores in ([0, 1, 2, 2, 1], [2, 2, 0, 1, 2], [2] * 5, [1, 2, 1, 2, 0]):
+        events = [(stage, score, "E" + str(17 - i * 3)) for i, (stage, score) in enumerate(zip(STAGES, scores))]
+        prompt = ("各环节满分2分。按记录顺序只列未满分环节和对应事件号，输出JSON二维数组，"
+                  "每行两个字符串，全满分输出空数组。记录为环节、得分、事件号。" +
+                  json.dumps(events, ensure_ascii=False))
+        if structured:
+            prompt = ("严格过滤以下数据，只保留分数为0或1的行。删除分数，保留原顺序。"
+                      '例：输入[["甲",1,"E8"],["乙",2,"E9"]]，输出[["甲","E8"]]。'
+                      "没有符合条件的行输出[]。仅返回JSON，禁止解释。输入：" +
+                      json.dumps(events, ensure_ascii=False))
+        yield "feedback", prompt, [[stage, event] for stage, score, event in events if score < 2]
+
+
+def trial(client, job):
+    index, role, prompt, expected, model = job
+    row = dict(index=index, role=role, model=model, correct=False)
+    start = time.monotonic()
+    try:
+        resp = client.post("/v1/responses", json=dict(model=model, input=prompt, store=False,
+                                                     reasoning={"effort": "none"}))
+        row["http"] = resp.status_code
+        resp.raise_for_status()
+        obj = resp.json()
+        row["model_match"] = obj.get("model") == model
+        row["complete"] = obj.get("status") == "completed"
+        content = "".join(c["text"] for m in obj["output"] if m["type"] == "message"
+                          for c in m["content"] if c["type"] == "output_text")
+        row["synthetic_answer"] = content[:240]
+        row["exact"] = json.loads(content) == expected
+        row["correct"] = row["model_match"] and row["complete"] and row["exact"]
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        row["error"] = type(exc).__name__
+    row["ms"] = round((time.monotonic() - start) * 1000)
+    return row
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--structured", action="store_true")
+    args = parser.parse_args()
+    jobs = [(i, *case, model) for i, case in enumerate(cases(args.structured))
+            for model in CHAT[i % len(CHAT):] + CHAT[:i % len(CHAT)]]
+    headers = {"Authorization": "Bearer " + os.environ["PHASE2_API_KEY"]}
+    with args.output.open("x", encoding="utf8") as out, httpx.Client(
+            base_url=HOST, headers=headers, timeout=30, trust_env=False) as client, ThreadPoolExecutor(2) as pool:
+        for result in pool.map(lambda job: trial(client, job), jobs):
+            result["structured"] = args.structured
+            print(json.dumps(result), file=out, flush=True)

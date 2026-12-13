@@ -27,10 +27,12 @@ def measure(index, font, model, prompt=None):
         response.raise_for_status()
         data = response.json()
         row["model_match"] = data.get("model") == row["model"]
+        if not isinstance(data.get("choices"), list) or len(data["choices"]) != 1:
+            raise ValueError("expected one OCR draft")
         choice = data["choices"][0]
         row["finish"] = choice.get("finish_reason")
         draft = choice["message"]["content"]
-        if row["finish"] != "stop" or not isinstance(draft, str) or not draft.strip():
+        if not row["model_match"] or row["finish"] != "stop" or not isinstance(draft, str) or not draft.strip():
             row["error"] = "empty_or_invalid"
         else:
             row["fields"] = check_sheet(draft, index)

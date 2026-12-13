@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.backup_restore import BackupRestoreError, create_backup, restore_backup  # noqa: E402
+from app.backup_restore import BackupRestoreError, create_backup, restore_backup, verify_backup  # noqa: E402
 
 
 def main() -> int:
@@ -31,8 +31,15 @@ def main() -> int:
     restore.add_argument("--target-data-dir", required=True, type=Path, help="必须不存在的新隔离数据目录")
     restore.add_argument("--confirm-services-stopped", action="store_true", help="确认目标没有运行服务或其他写入者")
 
+    verify = commands.add_parser("verify", help="独立核对备份完整性和时限")
+    verify.add_argument("--source", required=True, type=Path)
+    verify.add_argument("--max-age-hours", type=int)
+
     args = parser.parse_args()
     try:
+        if args.command == "verify":
+            print(json.dumps(verify_backup(args.source, max_age_hours=args.max_age_hours)))
+            return 0
         if args.command == "backup":
             if not args.confirm_services_stopped:
                 raise BackupRestoreError("必须显式确认 API、MCP 及所有写入者均已停止")

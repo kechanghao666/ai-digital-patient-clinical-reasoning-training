@@ -181,6 +181,17 @@ def test_ocr_client_rejects_unalignable_responses(tmp_path, monkeypatch):
             client.extract_draft(PNG)
         assert exc.value.reason == "ocr_bad_response"
 
+    message = {"content": "合成检查单片段"}
+    complete = {"finish_reason": "stop", "message": message}
+    for payload in ({"choices": [complete]},
+                    {"model": settings.ocr_model, "choices": [{"message": message}]},
+                    {"model": settings.ocr_model, "choices": [complete, complete]}):
+        with_response(200, payload)
+        with pytest.raises(OcrError, match="ocr_bad_response"):
+            client.extract_draft(PNG)
+    with_response(200, {"model": settings.ocr_model, "choices": [complete]})
+    assert client.extract_draft(PNG) == message["content"]
+
     with_response(503, {"detail": "down"})
     with pytest.raises(OcrError) as exc:
         client.extract_draft(PNG)

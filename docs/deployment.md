@@ -113,6 +113,10 @@ $BackupDir = 'E:\restricted-backups\snapshot-2026-11-25'
 
 # 如果服务使用自定义集成库，在备份命令中加：--integration-db 'D:\clinic-runtime\integration.db'
 
+# 独立核验已完成的快照，24 小时仅为示例。省略 --max-age-hours 时不限制时长。
+& .\.venv\Scripts\python.exe scripts\backup_restore.py verify --source $BackupDir --max-age-hours 24
+if ($LASTEXITCODE -ne 0) { throw '备份完整性、时间或读取异常，请检查备份和系统时钟' }
+
 # 恢复只接受从未存在过的新目录；即使目标为空也拒绝覆盖。
 $RestoreDir = 'D:\clinic-app\restore-2026-11-25'
 & .\.venv\Scripts\python.exe scripts\backup_restore.py restore `

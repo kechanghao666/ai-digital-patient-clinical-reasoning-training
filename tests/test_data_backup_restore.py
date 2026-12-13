@@ -344,3 +344,24 @@ def test_backup_rejects_corrupt_source_database_without_publishing_output(tmp_pa
     with pytest.raises(BackupRestoreError, match="SQLite"):
         create_backup(data_dir, external_db, backup_dir, confirm_services_stopped=True)
     assert not backup_dir.exists()
+
+
+def test_verify_offline_backup_without_restoring(tmp_path):
+    import json
+    from app.backup_restore import verify_backup
+
+    data, external, *_ = _seed_snapshot(tmp_path)
+    folder = tmp_path / "verify"
+    manifest = create_backup(data, external, folder, confirm_services_stopped=True)
+    before = {p: p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+    assert verify_backup(folder, max_age_hours=1)["file_count"] == len(manifest["files"])
+    assert before == {p: p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+    index = folder / "manifest.json"
+    for timestamp in ("2000-01-01T00:00:00+00:00", "2999-01-01T00:00:00+00:00", "bad"):
+        index.write_text(json.dumps(dict(manifest, created_at_utc=timestamp)), encoding="utf8")
+        with pytest.raises(BackupRestoreError):
+            verify_backup(folder, max_age_hours=24)
+    index.write_bytes(before[index])
+    (folder / "payload" / "app.db").write_bytes(b"damaged")
+    with pytest.raises(BackupRestoreError):
+        verify_backup(folder)

@@ -36,3 +36,24 @@
 项目虚拟环境下运行 scripts/run_dialogue_eval.py、scripts/run_o3_spotcheck.py、scripts/audit_compound_scores.py、scripts/rehearse_local_review.py（另加 --controls 跑边界）、scripts/run_engineering_samples.py，各用新输出路径。冻结题集为 evaluation/o3_question_coverage_20261202.json，留出集参数为 --set evaluation/dialogue_holdout_set.json。
 
 供应商测试从当前进程读取 PHASE2_API_KEY。scripts/check_ocr_repeatability.py 和 scripts/teacher_live_acceptance.py 各接新文件路径。教师浏览器使用 node web/e2e/teacher-panel.mjs，加入 --live-ocr 后调用真实识别。
+
+## 追加复核
+
+在 0d97306 启动全量测试，1209 项通过。运行期间增加了备份核验及 OCR 完整性检查，两项对应套件另跑 16 项通过，不能合并计数。
+
+[40 人合成班级与键盘测试](class40.json)使用 classroom_rehearsal.py 的 --students 40 --workers 8 --inject-timeout。首次问诊 39/40，注入超时后恢复 1 人。续训与封存各 40/40，重复保存 0，恢复 0.033 秒，成绩不一致 0。独立 verify 查验快照 4 个文件通过，时限参数 24 小时只用于演练。student_keyboard.py --zoom 200 在 720×450、DPR 2 下完成 30 项，未验证真实屏幕阅读器。
+
+[严格 OCR 复测](ocr-strict.jsonl)使用 check_ocr_repeatability.py，8/8 张次、32/32 字段通过。产品与探针均要求返回匹配型号、唯一候选和 stop，缺字段的兼容服务将无法生成草稿。
+
+### 对话直连多字段测试
+
+运行 scripts/phase2_multifield.py 加新文件名。四型号关闭推理，四道双问和四道多失分事件定位，按 JSON 解码后逐值比较。[初测](multi-1213.jsonl) 8/32，[相同输入重跑](multi-replay.jsonl) 5/32，重跑保留合成回答。[加入 --structured](multi-structured.jsonl) 提供有限选项和格式示例后 24/32。两组重跑并发执行，不作延时排名。题目已用于调整提示，无法作为独立盲测。
+
+| 型号 | 限定选项问诊 | 多项反馈定位 |
+| --- | --- | --- |
+| X2.6 4B | 3/4 | 4/4 |
+| X2.6 1.7B | 4/4 | 1/4 |
+| X2.5 4B | 4/4 | 4/4 |
+| X2.5 1.7B | 2/4 | 2/4 |
+
+错误包括同义表达、额外嵌套、未提及吸烟却推断为无，以及遗漏零分事件。保留病例事实约束和封存量表判分。此次 X2.5 4B 领先，前批基础筛选 X2.6 4B 领先，暂不依据单轮换型。平台双角色和三档实传待复测。
