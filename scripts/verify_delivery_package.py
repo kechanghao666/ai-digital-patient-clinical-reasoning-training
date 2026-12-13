@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check public delivery files offline. The report goes to stdout, outside the package."""
+import ast
 import json
 import re
 from pathlib import Path
@@ -30,7 +31,24 @@ def role_tools_match(agent: dict, filename: str) -> bool:
         return False
     if filename == 'agent.json':
         return bindings == PATIENT_TOOLS or bindings == {('submit_fact_selection', 'mcp')}
-    return bindings == FEEDBACK_TOOLS or bindings == FEEDBACK_TOOLS | {('knowledge_base_search', 'local')}
+    if bindings not in (FEEDBACK_TOOLS, FEEDBACK_TOOLS | {('knowledge_base_search', 'local')}):
+        return False
+    tool = next(tool for tool in tools if tool['name'] == 'search_teaching_basis')
+    if isinstance(tool.get('inputs'), str):
+        try:
+            inputs = json.loads(tool['inputs'])
+        except ValueError:
+            try:
+                inputs = ast.literal_eval(tool['inputs'])
+            except (SyntaxError, ValueError, TypeError):
+                return False
+        stage = inputs.get('stage') if isinstance(inputs, dict) else None
+    else:
+        parameters = tool.get('parameters')
+        properties = parameters.get('properties') if isinstance(parameters, dict) else None
+        stage = properties.get('stage') if isinstance(properties, dict) else None
+    return (isinstance(stage, dict) and 'type' not in stage and stage.get('default') is None and
+            stage.get('anyOf') == [{'type': 'string'}, {'type': 'null'}])
 
 
 def verify(directory: Path) -> dict:

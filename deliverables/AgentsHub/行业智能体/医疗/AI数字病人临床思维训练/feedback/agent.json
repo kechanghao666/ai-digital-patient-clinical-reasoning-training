@@ -50,7 +50,7 @@
           "name": "search_teaching_basis",
           "description": "封存后反馈专用：检索教学依据条目（未经医学审核的教学草稿），返回条目ID、正文与来源。",
           "description_zh": null,
-          "inputs": "{'turn_token': {'type': 'string', 'description': 'see tool description'}, 'query': {'type': 'string', 'description': 'see tool description'}, 'stage': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'description': 'see tool description', 'type': 'string'}}",
+          "inputs": "{'turn_token': {'type': 'string', 'description': 'see tool description'}, 'query': {'type': 'string', 'description': 'see tool description'}, 'stage': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'description': 'see tool description'}}",
           "output_type": "object",
           "params": {},
           "source": "mcp",

@@ -1,3 +1,4 @@
+import ast
 import json
 from shutil import copyfile
 
@@ -19,6 +20,11 @@ def package(tmp_path):
                  else ['get_sealed_review', 'search_teaching_basis', 'submit_feedback'])
         agent = {'agent_id': 1, 'prompt': 'fixture', 'allow_chat_metadata': True,
                  'tools': [{'name': n, 'source': 'mcp'} for n in names]}
+        if name == 'feedback/agent.json':
+            agent['tools'][1]['inputs'] = repr({
+                'turn_token': {'type': 'string'}, 'query': {'type': 'string'},
+                'stage': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None},
+            })
         path.write_text(json.dumps({'agent_id': 1, 'agent_info': {'1': agent}}), encoding='utf-8')
     return tmp_path
 
@@ -91,3 +97,20 @@ def test_public_registration_name_matches_exported_bindings():
 def test_mcp_example_cannot_be_empty(package):
     (package / 'mcps/mcp-config.example.json').write_text('{}', encoding='utf-8')
     assert not verify(package)['offline_verified']
+
+
+def test_feedback_stage_schema_accepts_nullable_string_without_conflicting_type(package):
+    assert verify(package)['offline_verified']
+
+
+def test_feedback_stage_schema_rejects_conflicting_top_level_type(package):
+    path = package / 'feedback/agent.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    tool = data['agent_info']['1']['tools'][1]
+    schema = ast.literal_eval(tool['inputs'])
+    schema['stage']['type'] = 'string'
+    tool['inputs'] = repr(schema)
+    path.write_text(json.dumps(data), encoding='utf-8')
+    result = verify(package)
+    assert not result['offline_verified']
+    assert result['exports']['feedback/agent.json'] == 'invalid'

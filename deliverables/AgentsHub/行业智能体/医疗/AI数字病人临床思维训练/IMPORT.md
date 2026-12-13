@@ -71,7 +71,7 @@
 
 1. 在新实例注册同一 MCP（步骤 1）。在两个公开文件的工作副本中，将 `target-tenant` 和 `https://nexent.test/mcp` 分别改为目标租户与已注册的 MCP 地址。反馈角色另需把 `target-teaching-basis-index` 换成步骤 3 建成的教学依据库索引。核对根 `agent_id` 与 `agent_info` 的对应关系，保持工作副本内部引用一致。导入后记录平台分配的两个角色 ID，按目标模型重选 `model_ids`，同时核对 `model_params_override` 的键指向目标模型 ID。
 2. 导入脱敏后的 `agent.json`（病人）和 `feedback/agent.json`（反馈）。
-3. 逐项核对模型 ID、工具归属、知识库挂载和 `allow_chat_metadata`。对照扫描到的 `search_teaching_basis` 签名验证 `stage`：需要按环节检索时传字符串，没有环节时省略此参数。来源平台导出的参数摘要同时含 `anyOf` 和 `type: string`，不要依赖显式传 `null`。
+3. 逐项核对模型 ID、工具归属、知识库挂载和 `allow_chat_metadata`。对照扫描到的 `search_teaching_basis` 签名验证 `stage`：该参数可选，按环节检索时传字符串，没有环节时省略。整理平台导出副本时，若参数摘要同时含 `anyOf` 字符串/空值和顶层 `type: string`，删除冲突的顶层 `type` 并保留 `anyOf` 与空值默认值；不要显式传 `null`。
 4. 重新发布两个智能体。
 5. 配置后端环境变量指向新实例智能体名称，启动 API。
 6. 运行五病例完整闭环（见 `CHECKLIST.md`）。
