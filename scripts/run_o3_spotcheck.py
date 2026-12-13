@@ -17,7 +17,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-DEFAULT_DATASET = ROOT / "evaluation" / "o3_engineering_spotcheck_20261125.json"
+DEFAULT_DATASET = ROOT / "evaluation" / "o3_question_coverage_20261202.json"
 
 
 def sha256(data: bytes) -> str:

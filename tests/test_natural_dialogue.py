@@ -281,7 +281,6 @@ def test_o3_question_coverage_expansion_regression(tmp_path):
     report_path = tmp_path / "o3-question-coverage.json"
     subprocess.run([
         sys.executable, str(ROOT / "scripts/run_o3_spotcheck.py"),
-        "--dataset", str(dataset_path),
         "--report", str(report_path),
     ], check=True, capture_output=True, timeout=180)
     report = json.loads(report_path.read_text(encoding="utf-8"))

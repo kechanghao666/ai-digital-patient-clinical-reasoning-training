@@ -35,6 +35,7 @@ parser = argparse.ArgumentParser(description="整班合成演练与恢复（隔�
 parser.add_argument("out", help="输出目录（必须不存在）")
 parser.add_argument("--students", type=int, default=8, help="合成班额（默认 8；真实班额待校方确认）")
 parser.add_argument("--workers", type=int, default=4, help="并发学生数（默认 4）")
+parser.add_argument("--inject-timeout", action="store_true", help="模拟第一名学生首次问诊超时，再以原请求重试")
 args = parser.parse_args()
 if args.students < 1 or args.workers < 1:
     parser.error("students 和 workers 必须为正整数")
@@ -59,6 +60,8 @@ for key in list(os.environ):
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app import main as app_main  # noqa: E402
+from app.adapters import SimulatorPatientAdapter  # noqa: E402
+from app.integration.nexent_client import NexentError  # noqa: E402
 from app.backup_restore import create_backup, restore_backup  # noqa: E402
 from app.department_config import save_department_config  # noqa: E402
 from app.integration.runtime import IntegrationRuntime  # noqa: E402
@@ -86,6 +89,16 @@ def login(client: TestClient, username: str, password: str) -> dict[str, str]:
     return {"Authorization": "Bearer " + response.json()["token"]}
 
 
+class TimeoutOnce(SimulatorPatientAdapter):
+    pending = True
+
+    def select_facts(self, turn):
+        if self.pending and turn.request_id == "q-1":
+            self.pending = False
+            raise NexentError("timeout", "synthetic classroom timeout")
+        return super().select_facts(turn)
+
+
 def run_student(index: int) -> dict[str, Any]:
     """One student: login, one question, idempotent duplicate seal retry, seal; all timed."""
     record: dict[str, Any] = {"student": f"stu-{index:03d}"}
@@ -105,18 +118,39 @@ def run_student(index: int) -> dict[str, Any]:
         session = client.post(start_path, headers=headers).json()
         sid = session["session_id"]
         record["session_id"] = sid
-        asked = client.post(f"/api/sessions/{sid}/ask", headers=headers,
-                            json={"request_id": f"q-{index}", "question": "有没有气短？"})
+        base = f"/api/sessions/{sid}"
+        draft = f"合成病历 {index}：待核对气短情况"
+        client.post(f"{base}/action", headers=headers, json={
+            "request_id": f"draft-{index}", "action": "update_notes", "payload": {"notes": draft}
+        }).raise_for_status()
+        question = {"request_id": f"q-{index}", "question": "有没有气短？"}
+        ask_start = time.perf_counter()
+        asked = client.post(f"{base}/ask", headers=headers, json=question)
+        record["ask_first_seconds"] = time.perf_counter() - ask_start
+        record["ask_first_status"] = asked.status_code
+        if args.inject_timeout and index == 1:
+            assert asked.status_code == 504, "未得到预期的超时回执"
+            state = client.get(base, headers=headers).json()["state"]
+            assert state["case_notes"] == draft and not any(e["action"] == "ask" for e in state["events"])
+            asked = client.post(f"{base}/ask", headers=headers, json=question)
         record["ask_ok"] = asked.status_code == 200
         record["ask_status"] = asked.status_code
         assert record["ask_ok"], f"问诊 HTTP {asked.status_code}"
+        assert asked.json()["answer"] == "活动后气短。", "回答与冻结病例预期不一致"
         client.close()
         client = TestClient(app_main.app)
         headers = login(client, record["student"], STUDENT_PW)
         resumed = client.post(start_path, headers=headers).json()
         assert resumed == {"session_id": sid, "resumed": True}, "重新登录未恢复原训练"
-        detail = client.get(f"/api/sessions/{sid}", headers=headers).json()["state"]
-        assert any(e["event_id"] == asked.json()["event"]["event_id"] for e in detail["events"]), "问诊事件丢失"
+        # Model a lost response by resending the same request after reconnecting.
+        replay = client.post(f"{base}/ask", headers=headers, json=question).json()
+        assert replay["timing"]["replayed"] and replay["event"]["event_id"] == asked.json()["event"]["event_id"]
+        detail = client.get(base, headers=headers).json()["state"]
+        assert detail["case_notes"] == draft, "重连后病历丢失或串号"
+        asks = [e for e in detail["events"] if e["action"] == "ask"]
+        assert len(asks) == 1 and asks[0]["event_id"] == replay["event"]["event_id"], "问诊丢失或重复"
+        assert asks[0]["result"]["answer"] == asked.json()["answer"], "保存与回执不一致"
+        record["ask_verified"] = True
         record["resumed"] = True
         seal_start = time.perf_counter()
         # Duplicate seal with the SAME request id: the retry must be idempotent, never a second seal.
@@ -160,6 +194,9 @@ settings = IntegrationSettings(
     knowledge_dir=ROOT / "knowledge",
 )
 app_main.RUNTIME = IntegrationRuntime(settings)
+if args.inject_timeout:
+    adapter = TimeoutOnce()
+    app_main.RUNTIME.patient_adapter = lambda: adapter
 save_department_config(SOURCE / "department-catalog.json", {"03", "04"},
                         {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
                         "synthetic-classroom-rehearsal")
@@ -201,6 +238,7 @@ wall_s = round(time.perf_counter() - t0, 3)
 
 bootstrap.close()
 seal_latencies = [r["seal_seconds"] for r in records if r.get("seal_ok")]
+ask_latencies = [r["ask_first_seconds"] for r in records if "ask_first_seconds" in r]
 report: dict[str, Any] = {
     "basis_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
     "dirty_worktree": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)),
@@ -210,7 +248,14 @@ report: dict[str, Any] = {
     "class_size": args.students, "workers": args.workers,
     "denominator": args.students,
     "login_first_success": sum(1 for r in records if r.get("login_ok")),
-    "ask_first_success": sum(1 for r in records if r.get("ask_ok")),
+    "timeout_requested": args.inject_timeout,
+    "ask_first_success": sum(r.get("ask_first_status") == 200 for r in records),
+    "ask_first_correct_saved_within_5s": sum(1 for r in records if r.get("ask_verified")
+                                            and r["ask_first_status"] == 200 and r["ask_first_seconds"] <= 5),
+    "ask_first_p50_s": percentile(ask_latencies, 0.5),
+    "ask_first_p95_s": percentile(ask_latencies, 0.95),
+    "ask_timeout_recovered": sum(1 for r in records if r.get("ask_first_status") == 504 and r.get("ask_verified")),
+    "draft_and_single_ask_verified": sum(bool(r.get("ask_verified")) for r in records),
     "seal_first_success": sum(1 for r in records if r.get("seal_ok")),
     "duplicate_seal_rejected_or_idempotent": sum(
         1 for r in records if r.get("idempotent")),
