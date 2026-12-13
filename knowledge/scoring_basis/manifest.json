@@ -562,8 +562,8 @@
       "source_ids": [
         "src_dka_2024"
       ],
-      "support": "2024 成人高血糖危象共识支持采集多尿多饮、恶心呕吐、糖尿病史与胰岛素中断诱因；本项不设定补液或胰岛素剂量。",
-      "conditions": "仅适用于 DKA-001 v2；泛问“停药”是否足以证明胰岛素中断待教学确认。",
+      "support": "2024 共识第 3 节 Clinical Presentation 供核对症状，Fig. 2A 供核对糖尿病史的诊断意义。症状描述不能确定学生应采用的问句，也未证明单问糖尿病或泛问停药即可完成复合项。",
+      "conditions": "仅适用于 DKA-001 v2；既往史与用药合并计分的差异见报告 index 68、72（v1、v2），泛问停药歧义见 78、84。旧版本仅作审计对照。",
       "exceptions": "妊娠、肾功能不全和特殊类型糖尿病未在本病例定义。",
       "review_status": "draft_unreviewed",
       "clinical_review_status": "pending",
@@ -622,7 +622,7 @@
       "source_ids": [
         "src_dka_2024"
       ],
-      "support": "2024 高血糖危象共识支持将急性胃肠炎和高渗高血糖状态纳入鉴别；最低证据集合和阈值待临床确认。",
+      "support": "2024 共识第 3 节 Diagnostic Criteria for HHS、Fig. 2B 及随后讨论的两类危象重叠可用于对照高渗状态。病例缺少定量渗透压，不据此排除混合表现。此处没有取得急性胃肠炎鉴别评分的直接依据。",
       "conditions": "仅适用于 DKA-001 v2；血糖、有效渗透压和酮体的判定口径不由本条确定。",
       "exceptions": "尿崩症、其他原因意识改变和特殊人群未在本病例定义。",
       "review_status": "draft_unreviewed",
@@ -651,7 +651,7 @@
       "source_ids": [
         "src_dka_2024"
       ],
-      "support": "2024 高血糖危象共识支持糖尿病酮症酸中毒的诊断方向；本项目诊断表述和严重度分级待临床确认。",
+      "support": "2024 共识第 3 节 Diagnostic Criteria for DKA 首段及 Fig. 2A 明确要求各诊断要素共同成立。病例的血糖、酮体和酸碱回报为定性描述，无法逐一复核定量标准。保留候选，不据此确认分级或诊断项教学分值。",
       "conditions": "仅适用于 DKA-001 v2；不得据本项外推到其他高血糖病例。",
       "exceptions": "高渗高血糖综合征、混合型和特殊人群未在本病例完整定义。",
       "review_status": "draft_unreviewed",
@@ -680,7 +680,7 @@
       "source_ids": [
         "src_dka_2024"
       ],
-      "support": "2024 高血糖危象共识的 Potassium 与治疗监测部分支持补液、胰岛素和电解质监测方向；项目将动作合并为两项评分，分值与拆分待临床确认。",
+      "support": "2024 共识第 4 节开头讨论监测，Potassium 段提示某些情况下需推迟胰岛素治疗。模拟病例缺少对应血钾结果，不能确认合并处置的前提。监测指标也不能单独证明应转入监护。两项均保留候选。",
       "conditions": "仅适用于 DKA-001 v2；补液/胰岛素先后、血钾安全条件和监测频率待临床确认。",
       "exceptions": "低钾、无尿、儿童和妊娠场景未在本病例定义。",
       "review_status": "draft_unreviewed",
