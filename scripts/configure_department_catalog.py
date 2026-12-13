@@ -33,15 +33,20 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--show", action="store_true", help="显示当前启用配置，不读取业务数据库")
     mode.add_argument("--restore-previous", action="store_true", help="恢复上一份有效配置")
+    mode.add_argument("--import-config", type=Path, help="导入另一实例导出的科室配置，重新登记操作者")
     parser.add_argument("--enabled-departments", help="完整替换 L1 启用编码，如 03,04；空字符串表示全部停用")
     parser.add_argument("--enabled-subspecialties", help="完整替换 L2 启用编码，如 03.04,04.01；可为空")
     args = parser.parse_args()
+    if (args.show or args.restore_previous or args.import_config) and (
+            args.enabled_departments is not None or args.enabled_subspecialties is not None):
+        parser.error("查看、恢复和导入不能同时指定编码")
     path = config_path_for_data_dir(data_directory())
 
     try:
         if args.show:
             config = load_department_config(path)
             print(json.dumps({
+                "schema_version": 1,
                 "path": str(path),
                 "configured": config.configured,
                 "enabled_departments": sorted(config.enabled_departments),
@@ -50,7 +55,13 @@ def main() -> int:
                 "updated_at": config.updated_at,
             }, ensure_ascii=False, indent=2))
             return 0
-        if args.restore_previous:
+        if args.import_config:
+            incoming = load_department_config(args.import_config)
+            if not incoming.configured:
+                parser.error("导入文件不存在")
+            config = save_department_config(path, set(incoming.enabled_departments),
+                                            set(incoming.enabled_subspecialties), getuser())
+        elif args.restore_previous:
             config = restore_previous_department_config(path, getuser())
         else:
             if args.enabled_departments is None or args.enabled_subspecialties is None:
