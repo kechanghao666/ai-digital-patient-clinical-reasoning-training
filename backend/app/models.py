@@ -418,6 +418,7 @@ class DiagnosisRequest(BaseModel):
 
 
 class AskRequest(BaseModel):
+    reasoning_effort: Literal["none", "low", "high"] | None = None
     model_config = ConfigDict(extra="forbid")
     request_id: str = Field(min_length=1)
     question: str = Field(min_length=1)

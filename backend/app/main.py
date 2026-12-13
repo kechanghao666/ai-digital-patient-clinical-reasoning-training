@@ -605,6 +605,7 @@ def session_detail(session_id: str, owner_id: str = Depends(current_owner)) -> d
     policy = _session_hint_policy(state)
     return {"state": safe_state(state), "case": safe_case(case), "options": safe_options(case),
             "history_coverage": _coverage_for_session(state, policy),
+            "reasoning_efforts": [] if policy == "denied" else RUNTIME.settings.efforts(),
             "assessment": project_conditions(RUNTIME.assessment_conditions.get(state.session_id),
                                              audience="student", sealed=state.sealed,
                                              hint_denied=policy == "denied")}
@@ -744,13 +745,20 @@ def ask(session_id: str, request: AskRequest, owner_id: str = Depends(current_ow
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     if result is not None:
         event = next(event for event in state.events if event.request_id == request.request_id)
+        if event.result.get("requested_effort") != request.reasoning_effort:
+            raise HTTPException(status_code=409, detail="同一问诊请求不能更换推理档")
         return {"answer": event.result.get("answer", ""), "event": safe_event(event, case),
                 "timing": {"replayed": True, "answer_validated_ms": None,
                            "api_ready_ms": int((time.monotonic() - started) * 1000)}}
     if state.sealed:
         raise HTTPException(status_code=409, detail="session is sealed")
+    if request.reasoning_effort is not None and (
+        request.reasoning_effort not in RUNTIME.settings.efforts() or _session_hint_policy(state) == "denied"
+    ):
+        raise HTTPException(status_code=422, detail="当前训练不支持此推理档")
     if visible:
         turn_request = PatientTurnRequest(
+            reasoning_effort=request.reasoning_effort,
             owner_id=state.owner_id,
             session_id=state.session_id,
             case_id=state.case_id,
@@ -813,6 +821,7 @@ def ask(session_id: str, request: AskRequest, owner_id: str = Depends(current_ow
             "fallback": was_fallback,
             "turn_kind": turn_kind if answer_atom_ids or not visible else "fallback",
             "adapter": {"source": selection.source, "trace": selection.trace},
+            "requested_effort": request.reasoning_effort,
             "server_stage_ms": stage_ms,
         },
         intent=request.question,

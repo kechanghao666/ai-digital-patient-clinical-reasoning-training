@@ -270,6 +270,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   isActive: (askedSession: string) => boolean; onSavedAsk: (askedSession: string, event: TrainingEvent) => boolean;
 }) {
   const { state, options, history_coverage: coverage } = data;
+  const [effort, setEffort] = useState("");
   const draftKey = `clinic.askDraft:${sessionId}`;
   const [question, setQuestion] = useState(() => {
     try { return sessionStorage.getItem(draftKey) || ""; } catch { return ""; }
@@ -297,7 +298,8 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
       const t = performance.now();
       let saved: { event: TrainingEvent };
       try {
-        saved = await mutate<{ event: TrainingEvent }>(`${sessionId}:ask`, "POST", `/api/sessions/${enc(sessionId)}/ask`, { question: q });
+        saved = await mutate<{ event: TrainingEvent }>(`${sessionId}:ask`, "POST", `/api/sessions/${enc(sessionId)}/ask`,
+          { question: q, ...(effort && data.reasoning_efforts?.includes(effort) ? { reasoning_effort: effort } : {}) });
       } catch (e) {
         // Keep the draft and the rest of the training state. `mutate` keeps the same request id while the
         // question is unchanged, so retrying the same text can never register a second turn; only an edited
@@ -343,6 +345,11 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           : `本次提问未取得有效回答（${askError.reason}）。输入已保留，请先原样重试以确认记录。`}</Msg>}
         {refreshFailed && <Msg tone="warn">回答已保存并显示，但训练记录重新读取失败。请重新读取。
           <button type="button" className="btn-link btn" disabled={busy !== null} onClick={reread}>重新读取</button></Msg>}
+        {!sealed && !!data.reasoning_efforts?.length && <label className="row">问诊推理强度
+          <select className="select" value={effort} disabled={busy !== null} onChange={e => setEffort(e.target.value)}>
+            <option value="">默认</option>
+            {data.reasoning_efforts.map(v => <option key={v} value={v}>{v === "none" ? "关闭" : v === "low" ? "低" : "高"}</option>)}
+          </select></label>}
         <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(); }}>
           <input className="input" placeholder={sealed ? "已提交，只读" : "输入问诊内容，回车发送"} value={question} disabled={sealed}
             onChange={(e) => { setQuestion(e.target.value); setAskError(null); }} aria-label="问诊内容" autoComplete="off" />

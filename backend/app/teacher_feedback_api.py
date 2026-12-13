@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .case_store import CaseStore
 from .integration.embedding import EmbeddingError
+from .integration.feedback import FeedbackUnavailable
 from .integration.knowledge import STAGES
 from .integration.ocr import OcrError, validate_image_data_url
 from .integration.rerank import RerankError
@@ -23,6 +24,13 @@ _BASIS_MIN_SCORE = 0.45
 _BASIS_RESULT_LIMIT = 3
 # The library is an unreviewed engineering draft; every result must carry this label.
 _BASIS_DRAFT_NOTICE = "草稿，未医学审核"
+
+
+class GenerateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    owner_id: str = Field(min_length=1, max_length=200)
+    request_id: str = Field(min_length=1, max_length=100)
+    reasoning_effort: str
 
 
 class FeedbackReviewRequest(BaseModel):
@@ -176,6 +184,7 @@ def build_router(
                             "treatment": state.treatment_submission},
             "case_notes": state.case_notes,
             "original": original, "reviews": reviews,
+            "reasoning_efforts": runtime.settings.efforts(),
             "current_revision": reviews[-1]["revision"] if reviews else 0,
             "validation_error": checked if isinstance(checked, str) else None,
             "original_validation_error": original_check if isinstance(original_check, str) else None,
@@ -193,6 +202,18 @@ def build_router(
             "notice": "仅复核反馈文字及引用，不改变封存分数或待评分复核状态，也不代表医学审核。",
             "basis_coverage": runtime.knowledge.coverage(case.case_id, case.version),
         }
+
+    @router.post("/{session_id}/generate")
+    def generate(session_id: str, request: GenerateRequest, teacher_id: str = Depends(current_teacher)):
+        state, case = context(session_id, request.owner_id, teacher_id)
+        runtime = get_runtime()
+        if request.reasoning_effort not in runtime.settings.efforts():
+            raise HTTPException(status_code=422, detail="当前配置不支持此推理档")
+        try:
+            runtime.feedback_service.get_or_generate(state, case, request.request_id, request.reasoning_effort)
+        except FeedbackUnavailable as exc:
+            raise HTTPException(status_code=504 if exc.kind == "timeout" else 502, detail=str(exc)) from exc
+        return {"available": True}
 
     @router.post("/{session_id}")
     def review(session_id: str, request: FeedbackReviewRequest,

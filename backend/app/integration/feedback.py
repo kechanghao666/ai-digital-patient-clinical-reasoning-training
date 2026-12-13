@@ -431,7 +431,8 @@ class FeedbackService:
             self._client = NexentClient(self.settings)
         return self._client
 
-    def get_or_generate(self, state: SessionState, case: CaseDefinition, request_id: str) -> dict[str, Any]:
+    def get_or_generate(self, state: SessionState, case: CaseDefinition, request_id: str,
+                        effort: str | None = None) -> dict[str, Any]:
         if not state.sealed or state.score_snapshot is None:
             raise FeedbackUnavailable("not_sealed", "feedback is only available after sealing")
         with self._locks[state.session_id]:
@@ -439,7 +440,7 @@ class FeedbackService:
             if existing:
                 return existing
             if self.settings.uses_nexent:
-                items, source, trace = self._from_nexent(state, case, request_id)
+                items, source, trace = self._from_nexent(state, case, request_id, effort)
             elif self.settings.mode == "simulator":
                 items, source, trace = self._from_local_rules(state, case)
             else:
@@ -500,7 +501,7 @@ class FeedbackService:
             "不得推断或披露隐藏诊断，不得改分或编造观察结果。"
         )
 
-    def _from_nexent(self, state: SessionState, case: CaseDefinition, request_id: str):
+    def _from_nexent(self, state: SessionState, case: CaseDefinition, request_id: str, effort=None):
         turn, token = self.turns.issue(
             kind=turn_states.FEEDBACK,
             owner_id=state.owner_id,
@@ -523,7 +524,8 @@ class FeedbackService:
                 agent_name=self.settings.feedback_agent_name,
                 query=f"【系统回合】{query} turn_token 为 {token}。",
                 metadata={"turn_token": token, "role": "feedback"},
-                audit_metadata={"turn_id": turn.turn_id, "request_id": request_id},
+                audit_metadata={"turn_id": turn.turn_id, "request_id": turn.turn_id,
+                                "requested_effort": effort},
                 idempotency_key=turn.turn_id,
                 preserve_submission_on_stream_failure=self.settings.feedback_protocol == "compact",
                 trusted_completion=(
@@ -541,6 +543,7 @@ class FeedbackService:
                 detail=json.dumps(
                     {
                         "kind": exc.kind,
+                        "nexent_request_id": exc.request_id,
                         "http_status": exc.http_status,
                         "transport_error_type": exc.transport_error_type,
                         "first_event_ms": exc.first_event_ms,
@@ -558,6 +561,9 @@ class FeedbackService:
         calls = self.turns.calls(turn.turn_id)
         trace = {
             "real_platform": True,
+            "nexent_request_id": run.request_id,
+            "requested_effort": effort,
+            "requested_model_id": dict(self.settings.effort_profiles).get(effort),
             "turn_id": turn.turn_id,
             "conversation_id": run.conversation_id,
             "event_types": run.event_types,

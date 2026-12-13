@@ -39,6 +39,7 @@ class PatientTurnRequest:
     state_version: int
     question: str
     candidates: tuple[Fact, ...]
+    reasoning_effort: str | None = None
 
 
 @dataclass

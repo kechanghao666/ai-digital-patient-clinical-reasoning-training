@@ -13,6 +13,7 @@ interface EvidenceConflict {
   evidence: { event_id: string; seq: number; question: string; answer: string }[];
 }
 interface FbRecord {
+  reasoning_efforts?: string[];
   session_id: string; owner_id: string; case: { title: string; public_id: string; version: number };
   score_snapshot: ScoreSnapshot; events: Digest[]; submissions: Record<string, unknown>; case_notes: string;
   original: unknown; reviews: unknown[]; current_revision: number; validation_error: string | null; original_validation_error: string | null;
@@ -45,6 +46,7 @@ interface RerankResponse { available: boolean; reranked: boolean; reason?: strin
 
 export function FeedbackReview({ params }: { params: URLSearchParams }) {
   const [record, setRecord] = useState<FbRecord | null>(null);
+  const [generating, setGenerating] = useState(false);
   const [items, setItems] = useState<FbItem[]>([]);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -302,6 +304,27 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
       {error && <Msg tone="bad">{error}</Msg>}
       {saved && <Msg tone={saved.stale ? "warn" : "ok"}>{saved.text}</Msg>}
       {record && <>
+        {!record.original && !record.current_revision && !!record.reasoning_efforts?.length &&
+          <form className="row" key={record.session_id} onSubmit={async e => {
+            e.preventDefault();
+            if (generating) return;
+            const seq = loadSeq.current;
+            const effort = new FormData(e.currentTarget).get("effort");
+            setGenerating(true);
+            try {
+              await mutate(`generate:${record.session_id}`, "POST",
+                `/api/teacher/feedback/${enc(record.session_id)}/generate`,
+                { owner_id: record.owner_id, reasoning_effort: effort });
+              if (seq === loadSeq.current) await load(record.owner_id, record.session_id);
+            } catch (err) {
+              if (seq === loadSeq.current) setError(err instanceof ApiError ? err.message : "反馈生成失败");
+            } finally { setGenerating(false); }
+          }}>
+            <label>反馈推理强度 <select name="effort" className="select" disabled={generating}>
+              {record.reasoning_efforts.map(v => <option key={v} value={v}>{v === "none" ? "关闭" : v === "low" ? "低" : "高"}</option>)}
+            </select></label>
+            <button className="btn btn-primary" disabled={generating}>{generating ? "生成中…" : "生成反馈草稿"}</button>
+          </form>}
         <Msg tone="warn">只修订评语与引用，不改变评分。保存后学生看到最新复核版本。</Msg>
         {record.evidence_conflicts && record.evidence_conflicts.length > 0 && (
           <Panel title="待发布反馈与封存证据矛盾"

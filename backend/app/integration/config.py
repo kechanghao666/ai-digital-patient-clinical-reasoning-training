@@ -61,6 +61,8 @@ class IntegrationSettings:
     ocr_base_url: str = ""
     ocr_api_key: str = ""
     ocr_model: str = ""
+    # Each ID is a separately configured Nexent profile of the same Spark model.
+    effort_profiles: tuple[tuple[str, int], ...] = ()
 
     @classmethod
     def from_env(cls) -> "IntegrationSettings":
@@ -91,9 +93,18 @@ class IntegrationSettings:
             ocr_base_url=os.getenv("OCR_BASE_URL", "").strip().rstrip("/"),
             ocr_api_key=os.getenv("OCR_API_KEY", ""),
             ocr_model=os.getenv("OCR_MODEL", "").strip(),
+            effort_profiles=tuple((level, int(value)) for level in ("none", "low", "high")
+                                  if (value := os.getenv("NEXENT_SPARK_" + level.upper() + "_ID"))),
         )
 
     def __post_init__(self):
+        if self.effort_profiles and (
+            len(dict(self.effort_profiles)) != len(self.effort_profiles)
+            or len({i for _, i in self.effort_profiles}) != len(self.effort_profiles)
+            or any(k not in ("none", "low", "high") or type(i) is not int or i <= 0
+                   for k, i in self.effort_profiles)
+        ):
+            raise ValueError("Use distinct positive Nexent model IDs for Spark effort profiles")
         if self.feedback_protocol not in {"review_tool", "compact"}:
             raise ValueError("NEXENT_FEEDBACK_PROTOCOL must be review_tool or compact")
         if self.patient_protocol not in {"dual", "single"}:
@@ -109,6 +120,9 @@ class IntegrationSettings:
     @property
     def uses_nexent(self) -> bool:
         return self.mode == "nexent"
+
+    def efforts(self) -> list[str]:
+        return list(dict(self.effort_profiles)) if self.uses_nexent else []
 
     @property
     def embedding_enabled(self) -> bool:

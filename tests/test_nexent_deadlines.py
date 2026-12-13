@@ -218,16 +218,37 @@ def test_comment_prefix_does_not_count_as_first_event(tmp_path):
 
 
 def test_server_failure_records_only_http_status(tmp_path, caplog):
+    requests = []
     def handler(request):
+        requests.append(request)
         return httpx.Response(502, text="upstream failure with private details")
 
     client = NexentClient(settings_for(tmp_path), httpx.MockTransport(handler))
     with pytest.raises(NexentError) as raised:
-        client.run(agent_name="a", query="q")
+        client.run(agent_name="a", query="q", audit_metadata={"request_id": "trace-123"})
     assert raised.value.kind == "unavailable"
     assert raised.value.http_status == 502
+    assert raised.value.request_id == "trace-123"
+    assert requests[0].headers["x-request-id"] == "trace-123"
+    assert "request_id=trace-123" in caplog.text
     assert "http_status=502" in caplog.text
     assert "private details" not in caplog.text
+
+
+def test_request_correlation_id_is_rejected_when_it_cannot_safely_fit_a_header(tmp_path):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(200, content=b'data: {"type":"final_answer","content":"ok"}\n\n')
+
+    client = NexentClient(settings_for(tmp_path), httpx.MockTransport(handler))
+    result = client.run(
+        agent_name="a", query="q", audit_metadata={"request_id": "trace\r\nInjected: yes"}
+    )
+    assert result.request_id is None
+    assert "x-request-id" not in calls[0].headers
+    assert "request_id" not in calls[0].read().decode("utf-8")
 
 
 def test_transport_failure_records_only_exception_type(tmp_path):

@@ -53,7 +53,8 @@ class NexentPatientAdapter:
                 agent_name=agent_name,
                 query=query,
                 metadata={"turn_token": token, "role": "patient"},
-                audit_metadata={"turn_id": turn.turn_id, "request_id": request.request_id},
+                audit_metadata={"turn_id": turn.turn_id, "request_id": turn.turn_id,
+                                "requested_effort": request.reasoning_effort},
                 idempotency_key=f"{turn.turn_id}",
                 trusted_completion=lambda: self.turns.get(turn.turn_id).status == turn_states.SUBMITTED,
             )
@@ -68,6 +69,7 @@ class NexentPatientAdapter:
                 detail=json.dumps(
                     {
                         "kind": exc.kind,
+                        "nexent_request_id": exc.request_id,
                         "http_status": exc.http_status,
                         "transport_error_type": exc.transport_error_type,
                         "first_event_ms": exc.first_event_ms,
@@ -86,6 +88,9 @@ class NexentPatientAdapter:
         boundaries = self.turns.boundaries(turn.turn_id)
         trace = {
             "real_platform": True,
+            "nexent_request_id": run.request_id,
+            "requested_effort": request.reasoning_effort,
+            "requested_model_id": dict(self.settings.effort_profiles).get(request.reasoning_effort),
             "turn_id": turn.turn_id,
             "request_id": turn.request_id,
             "conversation_id": run.conversation_id,

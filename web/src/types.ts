@@ -98,6 +98,7 @@ export interface Coverage {
   hint_denied?: boolean;
 }
 export interface SessionDetail {
+  reasoning_efforts?: string[];
   state: TrainingState; case: CaseSummary; history_coverage: Coverage;
   options: {
     exams: CatalogExam[];

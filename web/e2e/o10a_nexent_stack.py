@@ -108,7 +108,8 @@ def serve(data: str):
             if event.action == "ask":
                 trace = (event.result.get("adapter") or {}).get("trace") or {}
                 out = {key: trace[key] for key in (
-                    "request_id", "conversation_id", "event_types",
+                    "request_id", "nexent_request_id", "requested_effort", "requested_model_id",
+                    "conversation_id", "event_types",
                     "attempt_controls", "attempt_summary",
                     "first_event_ms", "platform_first_final_event_ms",
                     "total_ms", "trusted_completion", "trusted_completion_ms",
@@ -142,7 +143,8 @@ def serve(data: str):
                     if isinstance(parsed, dict):
                         failed_diag = {
                             k: parsed[k]
-                            for k in ("kind", "first_event_ms", "elapsed_ms", "event_types", "attempt_summary", "attempt_controls")
+                            for k in ("kind", "nexent_request_id", "http_status", "transport_error_type",
+                                      "first_event_ms", "elapsed_ms", "event_types", "attempt_summary", "attempt_controls")
                             if k in parsed
                         }
                         break

@@ -49,6 +49,16 @@ def _safe_attempt_id(value: Any) -> str | int | None:
     return None
 
 
+def _safe_request_id(value: Any) -> str | None:
+    """Return a bounded opaque correlation id suitable for an HTTP header and audit record."""
+    if not isinstance(value, str):
+        return None
+    cleaned = value.strip()
+    if not cleaned or len(cleaned) > 128 or any(ord(char) < 33 or ord(char) > 126 for char in cleaned):
+        return None
+    return cleaned
+
+
 def _parse_attempt_control(event: dict[str, Any], index: int, at_ms: int) -> dict[str, Any]:
     """Extract fixed, de-identified fields for one Nexent model_attempt_control SSE event."""
     sources: list[dict[str, Any]] = [event]
@@ -139,6 +149,7 @@ class NexentError(RuntimeError):
         elapsed_ms: int | None = None,
         http_status: int | None = None,
         transport_error_type: str | None = None,
+        request_id: str | None = None,
     ):
         super().__init__(message)
         self.kind = kind
@@ -152,10 +163,12 @@ class NexentError(RuntimeError):
         self.elapsed_ms = elapsed_ms
         self.http_status = http_status
         self.transport_error_type = transport_error_type
+        self.request_id = request_id
 
 
 @dataclass
 class NexentRun:
+    request_id: str | None
     conversation_id: int | None
     final_text: str
     event_types: dict[str, int] = field(default_factory=dict)
@@ -220,13 +233,27 @@ class NexentClient:
         if not agent_name:
             raise NexentError("unavailable", "Nexent agent name is not configured")
         body: dict[str, Any] = {"agent_name": agent_name, "query": query, "final_answer_mode": "complete"}
+        effort = (audit_metadata or {}).get("requested_effort")
+        if effort is not None:
+            if effort not in self.settings.efforts():
+                raise NexentError("unavailable", "Unconfigured reasoning profile")
+            body["model_id"] = dict(self.settings.effort_profiles)[effort]
         if metadata:
             body["metadata"] = metadata
+        correlation_id = _safe_request_id((audit_metadata or {}).get("request_id"))
         if audit_metadata:
-            body["meta_data"] = audit_metadata
+            safe_audit_metadata = dict(audit_metadata)
+            if "request_id" in safe_audit_metadata:
+                if correlation_id:
+                    safe_audit_metadata["request_id"] = correlation_id
+                else:
+                    safe_audit_metadata.pop("request_id")
+            body["meta_data"] = safe_audit_metadata
         if conversation_id is not None:
             body["conversation_id"] = conversation_id
         headers = {"Content-Type": "application/json", "Accept": "text/event-stream"}
+        if correlation_id:
+            headers["X-Request-Id"] = correlation_id
         if idempotency_key:
             headers["Idempotency-Key"] = idempotency_key
 
@@ -253,6 +280,7 @@ class NexentClient:
             err.first_event_ms = first_event_ms
             err.elapsed_ms = int((time.monotonic() - started) * 1000)
             err.http_status = response_status
+            err.request_id = correlation_id
             return err
 
         async with self._client(self.settings.first_event_timeout_s) as client:
@@ -343,9 +371,9 @@ class NexentClient:
             except NexentError as exc:
                 _attach_diag(exc)
                 logger.warning(
-                    "nexent_run_rejected kind=%s http_status=%s error_event=%s elapsed_ms=%d "
+                    "nexent_run_rejected request_id=%s kind=%s http_status=%s error_event=%s elapsed_ms=%d "
                     "first_event_ms=%s first_final_event_ms=%s event_count=%d event_types=%s",
-                    exc.kind, response_status, failure_event,
+                    exc.request_id, exc.kind, response_status, failure_event,
                     int((time.monotonic() - started) * 1000),
                     first_event_ms, first_final_event_ms, sum(types.values()),
                     json.dumps(types, ensure_ascii=False),
@@ -360,8 +388,8 @@ class NexentClient:
                 if completed_by_tool:
                     logger.info("nexent_trusted_submission_received_on_timeout stop_outcome=%s", stop_outcome)
                 else:
-                    logger.warning("nexent_run_failed kind=timeout elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
-                                   int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
+                    logger.warning("nexent_run_failed request_id=%s kind=timeout elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
+                                   correlation_id, int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
                                    first_final_event_ms, sum(types.values()), stop_outcome)
                     raise _attach_diag(NexentError("timeout", "Nexent did not complete within the time limit")) from exc
             except httpx.TransportError as exc:
@@ -373,8 +401,8 @@ class NexentClient:
                 if completed_by_tool:
                     logger.info("nexent_trusted_submission_received_on_disconnect stop_outcome=%s", stop_outcome)
                 else:
-                    logger.warning("nexent_run_failed kind=unavailable elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
-                                   int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
+                    logger.warning("nexent_run_failed request_id=%s kind=unavailable elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
+                                   correlation_id, int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
                                    first_final_event_ms, sum(types.values()), stop_outcome)
                     raise _attach_diag(NexentError(
                         "unavailable", "Connection to Nexent was lost",
@@ -387,6 +415,7 @@ class NexentClient:
         if final_text is None:
             raise _attach_diag(NexentError("protocol", "Nexent stream ended without a final answer"))
         return NexentRun(
+            request_id=correlation_id,
             conversation_id=conv_id, final_text=final_text, event_types=types,
             attempt_controls=attempt_controls,
             attempt_summary=_summarize_attempt_controls(attempt_controls),

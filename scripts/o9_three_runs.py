@@ -123,6 +123,7 @@ class Api:
             data = text
         self.requests.append({
             "method": method, "path": path, "status": response.status_code,
+            "request_id": (body or {}).get("request_id"),
             "elapsed_ms": elapsed, "expected_status": expected, "stage": stage,
             "label": label,
         })
