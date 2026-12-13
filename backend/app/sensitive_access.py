@@ -142,7 +142,7 @@ def _turn_cutoff(now: datetime, turn_age_days: int | None) -> datetime | None:
 
 def preview_retention(app_db: Path, accounts_db: Path, integration_db: Path, *,
                       session_age_days: int | None, turn_age_days: int | None,
-                      include_expired_logins: bool = True) -> dict[str, Any]:
+                      include_expired_logins: bool = True, snapshot_age_days: int | None = None) -> dict[str, Any]:
     """Read-only dry run: what a retention policy *would* remove. Nothing is ever deleted here.
 
     Session ages use the seal time (or the newest event) from the persisted state; turn and login
@@ -152,8 +152,9 @@ def preview_retention(app_db: Path, accounts_db: Path, integration_db: Path, *,
     """
     session_age_days = _require_age(session_age_days, "session_age_days")
     turn_age_days = _require_age(turn_age_days, "turn_age_days")
-    if session_age_days is None and turn_age_days is None and not include_expired_logins:
-        raise ValueError("预览至少需要一个留存条件（会话天数、回合天数或过期登录）")
+    snapshot_age_days = _require_age(snapshot_age_days, "snapshot_age_days")
+    if session_age_days is None and turn_age_days is None and snapshot_age_days is None and not include_expired_logins:
+        raise ValueError("预览至少需要一个留存条件（会话天数、回合天数、快照天数或过期登录）")
     now = datetime.now(timezone.utc)
     session_cutoff = None if session_age_days is None else now - timedelta(days=session_age_days)
     turn_cutoff = _turn_cutoff(now, turn_age_days)
@@ -190,11 +191,24 @@ def preview_retention(app_db: Path, accounts_db: Path, integration_db: Path, *,
         })
 
     expired_login_sessions = expired_login_attempts = None
-    if include_expired_logins and Path(accounts_db).is_file():
+    snapshots: dict[str, Any] = {"present": False}
+    if (include_expired_logins or snapshot_age_days is not None) and Path(accounts_db).is_file():
         with closing(sqlite3.connect(Path(accounts_db).resolve().as_uri() + "?mode=ro", uri=True)) as connection:
             epoch_now = now.timestamp()
+            if snapshot_age_days is not None and connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='gradebook_snapshots'"
+            ).fetchone():
+                total, old, first, last = connection.execute(
+                    "SELECT COUNT(*), COUNT(CASE WHEN captured_at < ? THEN 1 END), MIN(captured_at), "
+                    "MAX(captured_at) FROM gradebook_snapshots", (epoch_now - snapshot_age_days * 86400,)
+                ).fetchone()
+                snapshots.update(present=True, total=total, over_age=old,
+                                 oldest=datetime.fromtimestamp(first, timezone.utc).isoformat() if total else None,
+                                 newest=datetime.fromtimestamp(last, timezone.utc).isoformat() if total else None)
             for table, column, target in (("login_sessions", "expires_at", "expired_login_sessions"),
                                           ("login_attempts", "reset_at", "expired_login_attempts")):
+                if not include_expired_logins:
+                    break
                 exists = connection.execute(
                     "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)
                 ).fetchone()
@@ -250,9 +264,11 @@ def preview_retention(app_db: Path, accounts_db: Path, integration_db: Path, *,
         "executed": False,
         "policy": {
             "session_age_days": session_age_days, "turn_age_days": turn_age_days,
+            "snapshot_age_days": snapshot_age_days,
             "include_expired_logins": include_expired_logins, "clock": "UTC",
         },
         "sessions": sessions,
+        "gradebook_snapshots": snapshots if snapshot_age_days is not None else None,
         "expired_login_sessions": expired_login_sessions,
         "expired_login_attempts": expired_login_attempts,
         "turns": turns,

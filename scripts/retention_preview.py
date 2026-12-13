@@ -29,6 +29,7 @@ def main() -> None:
                         help="训练留存天数：封存或最后活动早于该天数的会话计入预览")
     parser.add_argument("--turn-age-days", type=int, default=None,
                         help="可信回合留存天数：终态回合早于该天数的计入预览")
+    parser.add_argument("--snapshot-age-days", type=int, help="班级成绩快照独立留存天数（不读取成绩明细）")
     parser.add_argument("--skip-expired-logins", action="store_true",
                         help="不统计过期登录会话与限流记录")
     args = parser.parse_args()
@@ -42,6 +43,7 @@ def main() -> None:
     try:
         result = preview_retention(app_db, accounts_db, integration_db,
                                    session_age_days=args.session_age_days,
+                                   snapshot_age_days=args.snapshot_age_days,
                                    turn_age_days=args.turn_age_days,
                                    include_expired_logins=not args.skip_expired_logins)
     except ValueError as exc:
@@ -53,6 +55,7 @@ def main() -> None:
 
     audit = SensitiveAccessAudit(accounts_db)
     scope = {"session_age_days": args.session_age_days, "turn_age_days": args.turn_age_days,
+             "snapshot_age_days": args.snapshot_age_days,
              "include_expired_logins": not args.skip_expired_logins}
     try:
         audit.append("retention_preview", "local-ops", scope, "success")

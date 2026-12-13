@@ -136,6 +136,21 @@ def test_preview_counts_scope_and_deletes_nothing(stores):
     assert {name: Path(path).read_bytes() for name, path in stores.items()} == before
 
 
+def test_snapshot_age_is_independent_and_does_not_read_or_modify_scores(stores):
+    with closing(sqlite3.connect(stores["accounts_db"])) as db:
+        db.execute("CREATE TABLE gradebook_snapshots(captured_at REAL NOT NULL)")
+        db.executemany("INSERT INTO gradebook_snapshots VALUES (?)", [(time.time(),), (time.time() - 40 * 86400,)])
+        db.commit()
+    before = Path(stores["accounts_db"]).read_bytes()
+    assert preview_retention(**stores, session_age_days=1, turn_age_days=None)["gradebook_snapshots"] is None
+    result = preview_retention(**stores, session_age_days=None, turn_age_days=None,
+                               snapshot_age_days=30, include_expired_logins=False)
+    snapshots = result["gradebook_snapshots"]
+    assert snapshots["total"] == 2 and snapshots["over_age"] == 1
+    assert snapshots["oldest"] < snapshots["newest"] and result["expired_login_sessions"] is None
+    assert before == Path(stores["accounts_db"]).read_bytes()
+
+
 def test_preview_without_any_criterion_is_rejected(stores):
     with pytest.raises(ValueError):
         preview_retention(stores["app_db"], stores["accounts_db"], stores["integration_db"],
