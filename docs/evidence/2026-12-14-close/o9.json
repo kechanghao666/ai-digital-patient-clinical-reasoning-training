@@ -1,0 +1,247 @@
+[
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": false,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 3,
+      "runs_required": 15,
+      "runs_completed": 10,
+      "runs_failed": 5,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 1,
+        "failed_runs": 2,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 0,
+        "failed_runs": 3,
+        "consistent": false
+      }
+    ]
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": false,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 0,
+      "runs_required": 15,
+      "runs_completed": 0,
+      "runs_failed": 15,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 0,
+        "failed_runs": 3,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 0,
+        "failed_runs": 3,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 0,
+        "failed_runs": 3,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 0,
+        "failed_runs": 3,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 0,
+        "failed_runs": 3,
+        "consistent": false
+      }
+    ]
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": false,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 3,
+      "runs_required": 15,
+      "runs_completed": 13,
+      "runs_failed": 2,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 2,
+        "failed_runs": 1,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 2,
+        "failed_runs": 1,
+        "consistent": false
+      }
+    ]
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": true,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      }
+    ]
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": true,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      }
+    ]
+  }
+]

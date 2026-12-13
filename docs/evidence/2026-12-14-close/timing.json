@@ -1,0 +1,50 @@
+[
+  {
+    "baseline": true,
+    "short_session_ms": 424,
+    "appeal_ms": 321,
+    "trial": 1,
+    "checks": 9,
+    "passed": true
+  },
+  {
+    "baseline": false,
+    "short_session_ms": 843,
+    "appeal_ms": 332,
+    "trial": 1,
+    "checks": 11,
+    "passed": true
+  },
+  {
+    "baseline": true,
+    "short_session_ms": 415,
+    "appeal_ms": 348,
+    "trial": 2,
+    "checks": 9,
+    "passed": true
+  },
+  {
+    "baseline": false,
+    "short_session_ms": 1512,
+    "appeal_ms": 349,
+    "trial": 2,
+    "checks": 11,
+    "passed": true
+  },
+  {
+    "baseline": true,
+    "short_session_ms": 433,
+    "appeal_ms": 331,
+    "trial": 3,
+    "checks": 9,
+    "passed": true
+  },
+  {
+    "baseline": false,
+    "short_session_ms": 633,
+    "appeal_ms": 333,
+    "trial": 3,
+    "checks": 11,
+    "passed": true
+  }
+]

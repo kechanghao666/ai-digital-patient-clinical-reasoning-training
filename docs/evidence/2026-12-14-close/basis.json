@@ -1,0 +1,2270 @@
+{
+  "simulation": true,
+  "access": [
+    [
+      "src_stemi_2025_acs",
+      403,
+      5323
+    ],
+    [
+      "src_appy_wses_2025",
+      403,
+      5318
+    ],
+    [
+      "src_stroke_aha_2026",
+      "ConnectError",
+      0
+    ],
+    [
+      "src_cap_ats_2025",
+      403,
+      5176
+    ],
+    [
+      "src_dka_2024",
+      200,
+      405035
+    ],
+    [
+      "src_esc_acs_2023",
+      403,
+      5192
+    ],
+    [
+      "src_aha_acc_chest_pain_2021",
+      403,
+      5336
+    ],
+    [
+      "src_acc_aha_aortic_2022",
+      403,
+      5336
+    ],
+    [
+      "src_esc_pe_2019",
+      403,
+      5185
+    ],
+    [
+      "src_udmi_2018",
+      403,
+      5330
+    ],
+    [
+      "src_csc_stemi_2019",
+      203,
+      5590
+    ],
+    [
+      "src_can_stroke_ed_2022",
+      200,
+      222259
+    ],
+    [
+      "src_can_stroke_ems_2022",
+      200,
+      192057
+    ],
+    [
+      "src_cap_ats_idsa_2019",
+      200,
+      479583
+    ],
+    [
+      "src_cap_idsa_ats_2007",
+      200,
+      383228
+    ],
+    [
+      "src_nsw_cin_2011",
+      403,
+      5349
+    ],
+    [
+      "src_qld_pccm_2025",
+      403,
+      5284
+    ],
+    [
+      "src_nsw_ecat_abdominal",
+      403,
+      5180
+    ],
+    [
+      "src_niddk_appy_2021",
+      200,
+      43565
+    ],
+    [
+      "src_nhlbi_pneumonia",
+      200,
+      69387
+    ],
+    [
+      "src_nhlbi_stroke",
+      200,
+      71241
+    ]
+  ],
+  "items": [
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "病史采集",
+      "id": "f_pain_character",
+      "description": "询问胸痛性质",
+      "weight": 1.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_chest_pain_history",
+          "sources": [
+            {
+              "source_id": "src_aha_acc_chest_pain_2021",
+              "title": "2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain",
+              "version_or_date": "2021",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1161/CIR.0000000000001029",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "病史采集",
+      "id": "f_pain_radiation",
+      "description": "询问疼痛放射",
+      "weight": 1.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_chest_pain_history",
+          "sources": [
+            {
+              "source_id": "src_aha_acc_chest_pain_2021",
+              "title": "2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain",
+              "version_or_date": "2021",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1161/CIR.0000000000001029",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "病史采集",
+      "id": "f_pain_onset",
+      "description": "询问起病时间和诱因",
+      "weight": 1.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_chest_pain_history",
+          "sources": [
+            {
+              "source_id": "src_aha_acc_chest_pain_2021",
+              "title": "2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain",
+              "version_or_date": "2021",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1161/CIR.0000000000001029",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "检查选择",
+      "id": "ex_ecg",
+      "description": "优先开立心电图",
+      "weight": 2.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_ecg_first",
+          "sources": [
+            {
+              "source_id": "src_esc_acs_2023",
+              "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+              "version_or_date": "2023",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1093/eurheartj/ehad191",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_aha_acc_chest_pain_2021",
+              "title": "2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain",
+              "version_or_date": "2021",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1161/CIR.0000000000001029",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "检查选择",
+      "id": "ex_troponin",
+      "description": "开立肌钙蛋白",
+      "weight": 1.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_troponin_role",
+          "sources": [
+            {
+              "source_id": "src_esc_acs_2023",
+              "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+              "version_or_date": "2023",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1093/eurheartj/ehad191",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "鉴别诊断",
+      "id": "aortic_dissection",
+      "description": "提供主动脉夹层的支持/反对证据",
+      "weight": 1.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_ddx_aortic_dissection",
+          "sources": [
+            {
+              "source_id": "src_acc_aha_aortic_2022",
+              "title": "2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease",
+              "version_or_date": "2022",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1161/CIR.0000000000001106",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "鉴别诊断",
+      "id": "pulmonary_embolism",
+      "description": "提供肺栓塞的支持/反对证据",
+      "weight": 1.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_ddx_pulmonary_embolism",
+          "sources": [
+            {
+              "source_id": "src_esc_pe_2019",
+              "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
+              "version_or_date": "2019",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1093/eurheartj/ehz405",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "诊断",
+      "id": "stemi",
+      "description": "提交急性ST段抬高型心肌梗死方向",
+      "weight": 2.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。",
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_stemi_ecg_criteria",
+          "sources": [
+            {
+              "source_id": "src_udmi_2018",
+              "title": "Fourth Universal Definition of Myocardial Infarction (2018)",
+              "version_or_date": "2018",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1161/CIR.0000000000000617",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_csc_stemi_2019",
+              "title": "急性ST段抬高型心肌梗死诊断和治疗指南（2019，中华医学会心血管病学分会）",
+              "version_or_date": "2019",
+              "locator": "PMID 31648459，题名已核对，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/31648459/",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        },
+        {
+          "basis": "kb_troponin_role",
+          "sources": [
+            {
+              "source_id": "src_esc_acs_2023",
+              "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+              "version_or_date": "2023",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1093/eurheartj/ehad191",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "治疗",
+      "id": "aspirin",
+      "description": "确认执行阿司匹林动作（适用条件待审核）",
+      "weight": 1.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_aspirin_consideration",
+          "sources": [
+            {
+              "source_id": "src_esc_acs_2023",
+              "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+              "version_or_date": "2023",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1093/eurheartj/ehad191",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STEMI-001",
+      "version": 3,
+      "stage": "治疗",
+      "id": "reperfusion_pathway",
+      "description": "确认启动再灌注路径",
+      "weight": 2.0,
+      "status": "existing_draft",
+      "review_points": [
+        "本项依据为既有草稿，需临床审核适用条件与例外。"
+      ],
+      "records": [
+        {
+          "basis": "kb_reperfusion_timing",
+          "sources": [
+            {
+              "source_id": "src_esc_acs_2023",
+              "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+              "version_or_date": "2023",
+              "locator": "题名登记，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://doi.org/10.1093/eurheartj/ehad191",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_csc_stemi_2019",
+              "title": "急性ST段抬高型心肌梗死诊断和治疗指南（2019，中华医学会心血管病学分会）",
+              "version_or_date": "2019",
+              "locator": "PMID 31648459，题名已核对，逐项条款待核对",
+              "located_reference": "",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/31648459/",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stemi_2025_acs",
+              "title": "2025 ACS 指南，STEMI 再灌注章节",
+              "version_or_date": "2025",
+              "locator": "STEMI 再灌注章节（临床审核登记线索，条款待核对）",
+              "located_reference": "",
+              "url": "https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009",
+              "relation": "candidate"
+            }
+          ],
+          "limits": "适用于 STEMI-001；版本 {'STEMI-001': (1, 2, 3)}；条款待临床审核。",
+          "exceptions": "原文中的适用条件和例外待审核人补充；本项不自行增加阈值。",
+          "teaching": null,
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_pain_migration",
+      "description": "询问疼痛部位及是否转移",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_migration",
+          "sources": [
+            {
+              "source_id": "src_nsw_cin_2011",
+              "title": "NSW Health 急诊护理培训手册（历史版）",
+              "version_or_date": "2011",
+              "locator": "附录 2，腹部评估，印刷页 89",
+              "located_reference": "附录 2，印刷页 89，Abdominal Assessment，病史 (a) Pain 首项：位置与变化。",
+              "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0003/273513/participants-manual-final.pdf#page=97",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅对照本例 24 岁男性急性腹痛初评。",
+          "exceptions": "位置转移与疼痛放射不同；历史教学资料不确定诊断。",
+          "teaching": "项目将“腹痛部位变化”设为 1 分，原文不规定权重或给分条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_onset",
+      "description": "询问起病时间和诱因",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_onset",
+          "sources": [
+            {
+              "source_id": "src_nsw_cin_2011",
+              "title": "NSW Health 急诊护理培训手册（历史版）",
+              "version_or_date": "2011",
+              "locator": "附录 2，腹部评估，印刷页 89",
+              "located_reference": "附录 2，印刷页 89，病史 (a) Pain，Timing 与患者对诱因的看法。",
+              "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0003/273513/participants-manual-final.pdf#page=97",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_qld_pccm_2025",
+              "title": "Queensland Health 基层临床手册第 12 版",
+              "version_or_date": "2025 版 v1.03（2026-07 更新）",
+              "locator": "Section 3，急性腹痛，印刷页 198–199",
+              "located_reference": "印刷页 198，急性腹痛第 3 节，Onset 与 Timing。",
+              "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf#page=207",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅对照本例 24 岁男性急性腹痛初评。",
+          "exceptions": "无明显诱因是病例回答，不能按病因已确定理解。",
+          "teaching": "项目将“起病时间和诱因”设为 1 分，原文不规定权重或给分条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_fever",
+      "description": "询问是否发热",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_fever",
+          "sources": [
+            {
+              "source_id": "src_qld_pccm_2025",
+              "title": "Queensland Health 基层临床手册第 12 版",
+              "version_or_date": "2025 版 v1.03（2026-07 更新）",
+              "locator": "Section 3，急性腹痛，印刷页 198–199",
+              "located_reference": "印刷页 199，急性腹痛第 3 节，Ask about 伴随症状首项。",
+              "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf#page=207",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅对照本例 24 岁男性急性腹痛初评。",
+          "exceptions": "本项考查问诊，不考查体温测量或诊断阈值。",
+          "teaching": "项目将“询问发热”设为 1 分，原文不规定权重或给分条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_gi",
+      "description": "询问恶心呕吐和食欲",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_gi",
+          "sources": [
+            {
+              "source_id": "src_qld_pccm_2025",
+              "title": "Queensland Health 基层临床手册第 12 版",
+              "version_or_date": "2025 版 v1.03（2026-07 更新）",
+              "locator": "Section 3，急性腹痛，印刷页 198–199",
+              "located_reference": "印刷页 199，急性腹痛第 3 节，Ask about 前两项。",
+              "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf#page=207",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅对照本例 24 岁男性急性腹痛初评。",
+          "exceptions": "只取得部分信息时的给分规则待教学确认。",
+          "teaching": "项目将“恶心、呕吐和食欲”设为 1 分，原文不规定权重或给分条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_hx",
+      "description": "询问既往史、手术史和过敏史",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_hx",
+          "sources": [
+            {
+              "source_id": "src_nsw_ecat_abdominal",
+              "title": "NSW Health 成人急诊评估流程 A7.1 腹痛",
+              "version_or_date": "2024-06 更新",
+              "locator": "病史提示、实验室检查",
+              "located_reference": "History prompts，内外科病史与已知过敏两项。",
+              "url": "https://aci.health.nsw.gov.au/ecat/adult/abdominal-pain",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅对照本例 24 岁男性急性腹痛初评。",
+          "exceptions": "来源未要求在同一问句内完成三项。",
+          "teaching": "项目将“既往史、手术史和过敏史”设为 1 分，原文不规定权重或给分条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_us",
+      "description": "开立腹部超声",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "本例是否符合推荐 3.1 的适用条件？不同影像路径的评分如何处理？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_exam",
+          "sources": [
+            {
+              "source_id": "src_appy_wses_2025",
+              "title": "WSES 2025 急性阑尾炎指南及补充材料（JAMA Surgery）",
+              "version_or_date": "2026-01-28 在线发表",
+              "locator": "文章页 Supplemental Online Content：eAppendix 1 推荐 1、eAppendix 3 推荐 3.1–3.4、eAppendix 5 推荐 5.1。",
+              "located_reference": "",
+              "url": "https://doi.org/10.1001/jamasurg.2025.6218",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 APPY-001 v2；检查时机、组合和延误阈值待临床确认。",
+          "exceptions": "超声不可用、特殊人群或非典型表现时的替代路径未在本病例定义。",
+          "teaching": "病例未记录 AIR/AAS 评分、CT 可及性或减少辐射的理由，推荐适用性未建立；腹部超声 2 分仍属项目教学设定。 待裁定项：缺 AIR/AAS 分层及影像资源条件。需裁定本例超声与其他影像路径可否等价。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_cbc",
+      "description": "开立血常规",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_cbc",
+          "sources": [
+            {
+              "source_id": "src_nsw_ecat_abdominal",
+              "title": "NSW Health 成人急诊评估流程 A7.1 腹痛",
+              "version_or_date": "2024-06 更新",
+              "locator": "病史提示、实验室检查",
+              "located_reference": "Pathology 首项 FBC。",
+              "url": "https://aci.health.nsw.gov.au/ecat/adult/abdominal-pain",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_niddk_appy_2021",
+              "title": "美国 NIDDK 阑尾炎诊断说明（公众资料）",
+              "version_or_date": "2021-07",
+              "locator": "病史与实验室检查",
+              "located_reference": "Lab tests 第 1 项，血液检查中的白细胞计数。",
+              "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/diagnosis",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅对照本例 24 岁男性急性腹痛初评。",
+          "exceptions": "开单不等于确诊，不由此推定中性粒细胞比例或回报时限。",
+          "teaching": "项目将“开立血常规”设为 1 分，原文不规定权重或给分条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_urine",
+      "description": "开立尿常规以评估泌尿系统原因",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "原文适用范围与本院教学评分口径是否一致？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_urine",
+          "sources": [
+            {
+              "source_id": "src_nsw_ecat_abdominal",
+              "title": "NSW Health 成人急诊评估流程 A7.1 腹痛",
+              "version_or_date": "2024-06 更新",
+              "locator": "病史提示、实验室检查",
+              "located_reference": "Pathology 第 2 项 Urinalysis。",
+              "url": "https://aci.health.nsw.gov.au/ecat/adult/abdominal-pain",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_niddk_appy_2021",
+              "title": "美国 NIDDK 阑尾炎诊断说明（公众资料）",
+              "version_or_date": "2021-07",
+              "locator": "病史与实验室检查",
+              "located_reference": "Lab tests 第 3 项，尿液检查与泌尿系统鉴别。",
+              "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/diagnosis",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅对照本例 24 岁男性急性腹痛初评。",
+          "exceptions": "不据本条把未见红细胞等同于排除输尿管结石。",
+          "teaching": "项目将“尿常规与泌尿系统鉴别”设为 1 分，原文不规定权重或给分条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "鉴别诊断",
+      "id": "ureteral_stone",
+      "description": "提供输尿管结石的反对证据",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "输尿管结石和胃肠炎各自的最低证据集合是什么？",
+        "仅有反对证据时能否得分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_ddx",
+          "sources": [
+            {
+              "source_id": "src_appy_wses_2025",
+              "title": "WSES 2025 急性阑尾炎指南及补充材料（JAMA Surgery）",
+              "version_or_date": "2026-01-28 在线发表",
+              "locator": "文章页 Supplemental Online Content：eAppendix 1 推荐 1、eAppendix 3 推荐 3.1–3.4、eAppendix 5 推荐 5.1。",
+              "located_reference": "",
+              "url": "https://doi.org/10.1001/jamasurg.2025.6218",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 APPY-001 v2；各候选需要多少支持和反对证据由教学量表规定，临床条款待审。",
+          "exceptions": "特殊人群和复杂阑尾炎的表现差异未在本病例覆盖。",
+          "teaching": "结石反对证据的事实选择与 1 分权重均为项目教学设定，需临床审核。 待裁定项：核定尿检及疼痛转移分别能否作为结石反证，是否允许其他证据。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "鉴别诊断",
+      "id": "gastroenteritis",
+      "description": "提供急性胃肠炎的支持与反对证据",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "输尿管结石和胃肠炎各自的最低证据集合是什么？",
+        "仅有反对证据时能否得分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_ddx",
+          "sources": [
+            {
+              "source_id": "src_appy_wses_2025",
+              "title": "WSES 2025 急性阑尾炎指南及补充材料（JAMA Surgery）",
+              "version_or_date": "2026-01-28 在线发表",
+              "locator": "文章页 Supplemental Online Content：eAppendix 1 推荐 1、eAppendix 3 推荐 3.1–3.4、eAppendix 5 推荐 5.1。",
+              "located_reference": "",
+              "url": "https://doi.org/10.1001/jamasurg.2025.6218",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 APPY-001 v2；各候选需要多少支持和反对证据由教学量表规定，临床条款待审。",
+          "exceptions": "特殊人群和复杂阑尾炎的表现差异未在本病例覆盖。",
+          "teaching": "鉴别证据组合与 1 分权重均为项目教学设定，需临床审核。 待裁定项：核定消化道表现和疼痛演变的正反证据组合，明确每侧最低要求。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "诊断",
+      "id": "acute_appendicitis",
+      "description": "提交急性阑尾炎",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "诊断表述需要包含哪些鉴别信息？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_diagnosis",
+          "sources": [
+            {
+              "source_id": "src_appy_wses_2025",
+              "title": "WSES 2025 急性阑尾炎指南及补充材料（JAMA Surgery）",
+              "version_or_date": "2026-01-28 在线发表",
+              "locator": "文章页 Supplemental Online Content：eAppendix 1 推荐 1、eAppendix 3 推荐 3.1–3.4、eAppendix 5 推荐 5.1。",
+              "located_reference": "",
+              "url": "https://doi.org/10.1001/jamasurg.2025.6218",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 APPY-001 v2；不得据本条外推到其他腹痛病例。",
+          "exceptions": "复杂阑尾炎、脓肿和特殊人群诊断路径未在本病例定义。",
+          "teaching": "病例未冻结上述风险评分；直接诊断是否满足本量表的给分规则及 2 分权重待临床审核。 待裁定项：病例未计算风险评分。需区分临床诊断与本项目接受的诊断名称。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "治疗",
+      "id": "surgical_consult",
+      "description": "确认请普外科会诊并准备手术",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "外科会诊与手术准备是否必须同时执行？",
+        "哪些例外情况下不应扣治疗分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_treatment",
+          "sources": [
+            {
+              "source_id": "src_appy_wses_2025",
+              "title": "WSES 2025 急性阑尾炎指南及补充材料（JAMA Surgery）",
+              "version_or_date": "2026-01-28 在线发表",
+              "locator": "文章页 Supplemental Online Content：eAppendix 1 推荐 1、eAppendix 3 推荐 3.1–3.4、eAppendix 5 推荐 5.1。",
+              "located_reference": "",
+              "url": "https://doi.org/10.1001/jamasurg.2025.6218",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 APPY-001 v2；会诊时机、抗生素选择和手术准备的安全条件待临床确认。",
+          "exceptions": "非复杂阑尾炎、保守治疗和特殊人群路径未在本病例定义。",
+          "teaching": "病例未登记无并发症判定、监测或共同决策；会诊动作及 2 分权重为项目设定，待临床审核。 待裁定项：需确定非手术路径的适用范围及会诊与手术准备是否分开计分。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "APPY-001",
+      "version": 2,
+      "stage": "治疗",
+      "id": "fluids_antibiotics",
+      "description": "确认禁食、补液并使用抗生素",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "外科会诊与手术准备是否必须同时执行？",
+        "哪些例外情况下不应扣治疗分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_appy_treatment",
+          "sources": [
+            {
+              "source_id": "src_appy_wses_2025",
+              "title": "WSES 2025 急性阑尾炎指南及补充材料（JAMA Surgery）",
+              "version_or_date": "2026-01-28 在线发表",
+              "locator": "文章页 Supplemental Online Content：eAppendix 1 推荐 1、eAppendix 3 推荐 3.1–3.4、eAppendix 5 推荐 5.1。",
+              "located_reference": "",
+              "url": "https://doi.org/10.1001/jamasurg.2025.6218",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 APPY-001 v2；会诊时机、抗生素选择和手术准备的安全条件待临床确认。",
+          "exceptions": "非复杂阑尾炎、保守治疗和特殊人群路径未在本病例定义。",
+          "teaching": "病例分项未写补液指征、药物方案或上述适用条件；1 分权重为项目教学设定，待临床审核。 待裁定项：需分别确认禁食、补液和抗菌治疗的时点及不适用情形。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_onset_time",
+      "description": "询问起病的具体时间",
+      "weight": 2.0,
+      "status": "source_located",
+      "review_points": [
+        "教学计分及其适用范围待临床与教学负责人审核。"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_onset",
+          "sources": [
+            {
+              "source_id": "src_can_stroke_ems_2022",
+              "title": "加拿大卒中最佳实践：院前卒中评估",
+              "version_or_date": "2022，第七版",
+              "locator": "第 3.2 节 Paramedic On-Scene Management",
+              "located_reference": "第 3.2 节，向患者、家属或目击者取得时间信息的推荐。",
+              "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-medical-services-management-of-acute-stroke-patients",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_can_stroke_ed_2022",
+              "title": "加拿大卒中最佳实践：急诊初评与管理",
+              "version_or_date": "2022，第七版",
+              "locator": "第 4.1、4.4 节",
+              "located_reference": "第 4.1 节，初始评估考虑症状起始时间的推荐。",
+              "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
+              "relation": "original"
+            }
+          ],
+          "limits": "患者自述上午 9:30 出现症状。",
+          "exceptions": "病例未独立记录最后正常时间或首次被他人发现的时间。",
+          "teaching": "本版按 f_onset_time#a1 问答证据计 2 分；报告编号 87、报告编号 91 的教学歧义待审。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_symptom_detail",
+      "description": "询问具体症状表现",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "哪些替代路径可接受，怎样计分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_f_symptom_detail",
+          "sources": [
+            {
+              "source_id": "src_nhlbi_stroke",
+              "title": "NHLBI Stroke Diagnosis",
+              "version_or_date": "2023-05-26",
+              "locator": "Medical history and physical exam，询问表现和起始时间的句子",
+              "located_reference": "Medical history and physical exam，询问表现和起始时间的句子",
+              "url": "https://www.nhlbi.nih.gov/health/stroke/diagnosis",
+              "relation": "original"
+            }
+          ],
+          "limits": "STROKE-001 v2 疑诊场景，限于核对教学动作。",
+          "exceptions": "未规定所有症状必须在同一轮问出，也没有指定手、腿、嘴角三部分的评分方式。",
+          "teaching": "1 分为项目教学设定。未规定所有症状必须在同一轮问出，也没有指定手、腿、嘴角三部分的评分方式。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_anticoag",
+      "description": "询问抗凝药、出血和手术外伤史",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "应按哪几类独立问答证据计分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_anticoag",
+          "sources": [
+            {
+              "source_id": "src_can_stroke_ed_2022",
+              "title": "加拿大卒中最佳实践：急诊初评与管理",
+              "version_or_date": "2022，第七版",
+              "locator": "第 4.1、4.4 节",
+              "located_reference": "",
+              "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            }
+          ],
+          "limits": "适用于此版本的复合病史项。",
+          "exceptions": "资格评估取决于具体病史，单次泛问不能证明四类信息均被询问。",
+          "teaching": "当前按 ASK 事件命中复合事实 f_anticoag 计 1 分；没有四个独立计分条件。报告编号 105、报告编号 110 保留待审。 本次重放 index 105、110 询问出血时不再同时取得外伤史，两条新训练均为 0/1。原报告 1/1 保留。 待裁定项：需裁定抗凝、出血、手术、外伤是否分开给分及末次用药信息的要求。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_hx_af",
+      "description": "询问房颤等心脏病史",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "起病时间与最后正常时间分别怎样计分？",
+        "泛问停药或房颤是否算完成？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_history",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 STROKE-001 v2；起病明确/不明、目击者和最后正常时间的计分口径待临床确认。",
+          "exceptions": "睡眠中起病、时间不明和转运前信息缺失的路径未在本病例完整定义。",
+          "teaching": "待裁定项：目前只要求房颤史首个片段，需核定是否另须规律用药史。对照 index 95、99。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_ct_head",
+      "description": "开立头颅CT平扫",
+      "weight": 2.0,
+      "status": "source_located",
+      "review_points": [
+        "教学评分是否接受等效影像路径？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_ct_head",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "第 3.2 节 Initial, Vascular, and Multimodal Imaging Approaches，IVT evaluation 第 1 条（COR 1、LOE A）。",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            }
+          ],
+          "limits": "对应 STROKE-001 v2 突发神经功能缺损患者的初始评估，病例记录平扫未见出血。",
+          "exceptions": "指南也列出 MRI。单次平扫结果不足以判定再灌注资格。",
+          "teaching": "本病例把开立 CT 平扫设为 2 分。MRI 也是指南列出的选项，替代路径的教学计分待审。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_glucose",
+      "description": "开立快速血糖以排除低血糖",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "教学计分及其适用范围待临床与教学负责人审核。"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_glucose",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "第 4.6.1 节 General Principles，推荐 5（COR 1，B-NR）。",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_can_stroke_ed_2022",
+              "title": "加拿大卒中最佳实践：急诊初评与管理",
+              "version_or_date": "2022，第七版",
+              "locator": "第 4.1、4.4 节",
+              "located_reference": "第 4.1 节初始评估，含 point-of-care glucose 的推荐。",
+              "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
+              "relation": "original"
+            }
+          ],
+          "limits": "对应本例为排查低血糖而开立快速血糖。",
+          "exceptions": "病例未指定标本。初评、溶栓前取得结果和治疗期间监测是不同情境。",
+          "teaching": "开单得 1 分；5 分钟是模拟回报时间，本版预设结果为“正常范围”。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_ecg",
+      "description": "开立心电图评估心律",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "教学计分及其适用范围待临床与教学负责人审核。"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_ecg",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "第 3.3 节 Other Diagnostic Tests，推荐 1（COR 1，C-LD）。",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_can_stroke_ed_2022",
+              "title": "加拿大卒中最佳实践：急诊初评与管理",
+              "version_or_date": "2022，第七版",
+              "locator": "第 4.1、4.4 节",
+              "located_reference": "第 4.4 节 Cardiovascular Investigations，十二导联心电图及其时机。",
+              "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
+              "relation": "original"
+            }
+          ],
+          "limits": "病例开立心电图，回报房颤；检查名称未指定导联数。",
+          "exceptions": "申请检查和等待回报是两个动作。",
+          "teaching": "匹配开单事件得 1 分；5 分钟是病例设定。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "鉴别诊断",
+      "id": "intracerebral_hemorrhage",
+      "description": "提供脑出血的支持与反对证据",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "脑出血和低血糖各需要哪些支持/反对证据？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_ddx",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 STROKE-001 v2；各候选的最低证据集合待临床确认。",
+          "exceptions": "少见病因、后循环卒中和特殊人群表现未在本病例定义。",
+          "teaching": "待裁定项：核对病例的支持线索及影像反证，明确问诊与影像各自的证明范围。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "鉴别诊断",
+      "id": "hypoglycemia",
+      "description": "提供低血糖的反对证据",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "脑出血和低血糖各需要哪些支持/反对证据？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_ddx",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 STROKE-001 v2；各候选的最低证据集合待临床确认。",
+          "exceptions": "少见病因、后循环卒中和特殊人群表现未在本病例定义。",
+          "teaching": "待裁定项：需确认模拟定性血糖回报作为反证的适用时间及是否要求定量结果。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "诊断",
+      "id": "acute_ischemic_stroke",
+      "description": "提交急性缺血性卒中",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "诊断陈述需要包含哪些时间与影像依据？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_diagnosis",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 STROKE-001 v2；诊断名称、时间窗和影像条件待临床确认。",
+          "exceptions": "出血性卒中、短暂性脑缺血发作和未知起病时间未在本病例完整定义。",
+          "teaching": "待裁定项：需区分量表接受的诊断表述与影像、病程能实际支持的确定程度。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "治疗",
+      "id": "stroke_pathway",
+      "description": "确认启动卒中绿色通道并评估再灌注",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "绿色通道与再灌注评估是否应合并计分？",
+        "哪些例外不应扣治疗分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_treatment",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 STROKE-001 v2；再灌注时间窗、禁忌和监护条件待临床确认。",
+          "exceptions": "出血转化、严重合并症和转运限制未在本病例定义。",
+          "teaching": "待裁定项：核定启动通道及评估再灌注的操作证据，避免与已实施再灌注混淆。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "STROKE-001",
+      "version": 2,
+      "stage": "治疗",
+      "id": "supportive_care",
+      "description": "确认监护与支持治疗",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "绿色通道与再灌注评估是否应合并计分？",
+        "哪些例外不应扣治疗分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_stroke_treatment",
+          "sources": [
+            {
+              "source_id": "src_stroke_aha_2026",
+              "title": "AHA/ASA 2026 急性缺血性卒中早期管理指南，急诊评估和影像章节",
+              "version_or_date": "2026",
+              "locator": "2026 AHA/ASA 推荐表，第 3.2、3.3、4.6.1 节。期刊 DOI 10.1161/STR.0000000000000513。",
+              "located_reference": "",
+              "url": "https://www.guidelinecentral.com/guideline/7091/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 STROKE-001 v2；再灌注时间窗、禁忌和监护条件待临床确认。",
+          "exceptions": "出血转化、严重合并症和转运限制未在本病例定义。",
+          "teaching": "待裁定项：需确定监护与支持治疗分别可接受的证据，不能只用笼统指令代替。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_fever_detail",
+      "description": "询问发热程度和寒战",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "只问一句气短得到活动后气短是否应得 1/1？",
+        "分两轮重复问是否算新增证据？",
+        "追问转到无关症状是否影响完整度？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_history",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_cap_ats_idsa_2019",
+              "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia（2019 ATS/IDSA 官方临床实践指南）",
+              "version_or_date": "2019（Am J Respir Crit Care Med 200(7):e45–e67，DOI 10.1164/rccm.201908-1581ST）",
+              "locator": "全文公开（PMC6812437）；本轮已核读 Overview、Introduction、Table 1、Q1–Q2、Q6–Q7、Q15–Q16 相关段落",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；气短问题的一次问法、分轮问法和重复回答计分口径待教学确认。",
+          "exceptions": "免疫抑制、儿童和特殊病原体人群未在本病例定义。",
+          "teaching": "待裁定项：询问发热程度和寒战是否分别取得信息，测温记录能否替代问诊。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_cough",
+      "description": "询问咳嗽、咳痰和胸痛",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "只问一句气短得到活动后气短是否应得 1/1？",
+        "分两轮重复问是否算新增证据？",
+        "追问转到无关症状是否影响完整度？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_history",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_cap_ats_idsa_2019",
+              "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia（2019 ATS/IDSA 官方临床实践指南）",
+              "version_or_date": "2019（Am J Respir Crit Care Med 200(7):e45–e67，DOI 10.1164/rccm.201908-1581ST）",
+              "locator": "全文公开（PMC6812437）；本轮已核读 Overview、Introduction、Table 1、Q1–Q2、Q6–Q7、Q15–Q16 相关段落",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；气短问题的一次问法、分轮问法和重复回答计分口径待教学确认。",
+          "exceptions": "免疫抑制、儿童和特殊病原体人群未在本病例定义。",
+          "teaching": "待裁定项：需裁定咳嗽、痰和胸痛三种信息是否均须问到，主动披露是否计入。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_dyspnea",
+      "description": "询问气短和呼吸困难",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "只问一句气短得到活动后气短是否应得 1/1？",
+        "分两轮重复问是否算新增证据？",
+        "追问转到无关症状是否影响完整度？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_history",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_cap_ats_idsa_2019",
+              "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia（2019 ATS/IDSA 官方临床实践指南）",
+              "version_or_date": "2019（Am J Respir Crit Care Med 200(7):e45–e67，DOI 10.1164/rccm.201908-1581ST）",
+              "locator": "全文公开（PMC6812437）；本轮已核读 Overview、Introduction、Table 1、Q1–Q2、Q6–Q7、Q15–Q16 相关段落",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；气短问题的一次问法、分轮问法和重复回答计分口径待教学确认。",
+          "exceptions": "免疫抑制、儿童和特殊病原体人群未在本病例定义。",
+          "teaching": "项目量表的两项信息合计 1 分。报告 index 为 35、36、39、40 的评分差异及 37、41 的教学歧义均为 0/1，仅记录到活动后气短。38、42 是明确追问休息缓解后得到两项信息的 1/1 对照。 待裁定项：裁定气短和休息缓解是否均必问。对照 index 35–42 的明确追问、同义重复及含糊追问。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_hx",
+      "description": "询问吸烟史、基础病和过敏史",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "只问一句气短得到活动后气短是否应得 1/1？",
+        "分两轮重复问是否算新增证据？",
+        "追问转到无关症状是否影响完整度？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_history",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            },
+            {
+              "source_id": "src_cap_ats_idsa_2019",
+              "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia（2019 ATS/IDSA 官方临床实践指南）",
+              "version_or_date": "2019（Am J Respir Crit Care Med 200(7):e45–e67，DOI 10.1164/rccm.201908-1581ST）",
+              "locator": "全文公开（PMC6812437）；本轮已核读 Overview、Introduction、Table 1、Q1–Q2、Q6–Q7、Q15–Q16 相关段落",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；气短问题的一次问法、分轮问法和重复回答计分口径待教学确认。",
+          "exceptions": "免疫抑制、儿童和特殊病原体人群未在本病例定义。",
+          "teaching": "待裁定项：吸烟、基础病和过敏史合并计分的必要性与部分完成规则待定。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_cxr",
+      "description": "开立胸部X线",
+      "weight": 2.0,
+      "status": "source_located",
+      "review_points": [
+        "该版本的适用范围与教学权重是否合适？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_cxr",
+          "sources": [
+            {
+              "source_id": "src_cap_idsa_ats_2007",
+              "title": "IDSA/ATS Consensus Guidelines on the Management of Community-Acquired Pneumonia in Adults",
+              "version_or_date": "2007，Clin Infect Dis 44 Suppl 2，DOI 10.1086/511159",
+              "locator": "Diagnostic Testing，第 9 条及其后两段。历史版本，2019、2025 更新范围另列。",
+              "located_reference": "Diagnostic Testing，第 9 条解释中 A chest radiograph is required 起句。",
+              "url": "https://www.thoracic.org/statements/resources/mtpi/idsaats-cap.pdf",
+              "relation": "original"
+            }
+          ],
+          "limits": "成人疑似社区获得性肺炎初评。记载科室为呼吸内科/急诊，未记录最终收治地点。",
+          "exceptions": "具体检查例外及该历史版本对当前院校教学的适用性待临床核定。",
+          "teaching": "2 分、critical 和模拟 30 分钟回报均由项目设定。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_cbc",
+      "description": "开立血常规评估感染",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "哪些替代路径可接受，怎样计分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_pneumonia_ex_cbc",
+          "sources": [
+            {
+              "source_id": "src_nhlbi_pneumonia",
+              "title": "NHLBI Pneumonia Diagnosis",
+              "version_or_date": "2022-03-24",
+              "locator": "Diagnostic tests and procedures，Blood tests 条目，complete blood count (CBC)",
+              "located_reference": "Diagnostic tests and procedures，Blood tests 条目，complete blood count (CBC)",
+              "url": "https://www.nhlbi.nih.gov/health/pneumonia/diagnosis",
+              "relation": "original"
+            }
+          ],
+          "limits": "CAP-001 v2 疑诊场景，限于核对教学动作。",
+          "exceptions": "资料为患者教育，未规定所有情形必须检查，也不单凭血常规判断病原。",
+          "teaching": "1 分为项目教学设定。资料为患者教育，未规定所有情形必须检查，也不单凭血常规判断病原。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_spo2",
+      "description": "测量血氧饱和度评估严重度",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "该版本的适用范围与教学权重是否合适？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_spo2",
+          "sources": [
+            {
+              "source_id": "src_cap_idsa_ats_2007",
+              "title": "IDSA/ATS Consensus Guidelines on the Management of Community-Acquired Pneumonia in Adults",
+              "version_or_date": "2007，Clin Infect Dis 44 Suppl 2，DOI 10.1086/511159",
+              "locator": "Diagnostic Testing，第 9 条及其后两段。历史版本，2019、2025 更新范围另列。",
+              "located_reference": "Diagnostic Testing，第 9 条解释中 All patients should be screened by pulse oximetry 一句。",
+              "url": "https://www.thoracic.org/statements/resources/mtpi/idsaats-cap.pdf",
+              "relation": "original"
+            }
+          ],
+          "limits": "成人疑似社区获得性肺炎初评。记载科室为呼吸内科/急诊，未记录最终收治地点。",
+          "exceptions": "具体检查例外及该历史版本对当前院校教学的适用性待临床核定。",
+          "teaching": "1 分和模拟回报 92% 为项目设定。临床处置阈值、PaO2/FiO2 与该读数之间的换算未作验证。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "鉴别诊断",
+      "id": "acute_bronchitis",
+      "description": "提供急性支气管炎的支持与反对证据",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "急性支气管炎和肺栓塞各需要哪些证据？",
+        "缺少反对证据时能否得分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_ddx",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；各候选支持/反对证据的计分规则待审。",
+          "exceptions": "结核、心衰等未在本病例定义。",
+          "teaching": "待裁定项：核对咳嗽与影像、指氧作为支气管炎正反证据的权重和可替代性。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "鉴别诊断",
+      "id": "pulmonary_embolism",
+      "description": "提供肺栓塞的支持与反对证据",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "急性支气管炎和肺栓塞各需要哪些证据？",
+        "缺少反对证据时能否得分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_ddx",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；各候选支持/反对证据的计分规则待审。",
+          "exceptions": "结核、心衰等未在本病例定义。",
+          "teaching": "待裁定项：发热、胸片能否按项目规则充当反证需专项审核，不能据此直接排除。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "诊断",
+      "id": "community_acquired_pneumonia",
+      "description": "提交社区获得性肺炎",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "诊断陈述必须包含哪些影像或病原学信息？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_diagnosis",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；不得据本项外推到其他发热病例。",
+          "exceptions": "医院获得性肺炎、免疫抑制和特殊病原体未在本病例定义。",
+          "teaching": "待裁定项：核定仅提交肺炎或细菌性肺炎是否足以证明社区获得性，是否需补采集地点。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "治疗",
+      "id": "antibiotics",
+      "description": "确认开始经验性抗感染治疗",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "抗感染与氧疗是否必须同时执行？",
+        "哪些例外下不应扣治疗分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_treatment",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；抗生素选择、给药时机和氧疗阈值待临床确认。",
+          "exceptions": "过敏、特殊病原体、重症和资源受限场景未在本病例定义。",
+          "teaching": "待裁定项：病例缺就诊场景和完整用药前提，需核定执行时点、适用范围及例外。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "CAP-001",
+      "version": 2,
+      "stage": "治疗",
+      "id": "oxygen_support",
+      "description": "确认吸氧并监测血氧",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "抗感染与氧疗是否必须同时执行？",
+        "哪些例外下不应扣治疗分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_cap_treatment",
+          "sources": [
+            {
+              "source_id": "src_cap_ats_2025",
+              "title": "ATS 成人社区获得性肺炎指南，诊断与管理问题",
+              "version_or_date": "2025",
+              "locator": "全文 Recommendations，Questions 1–4。病史采集项未获直接支持。",
+              "located_reference": "",
+              "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 CAP-001 v2；抗生素选择、给药时机和氧疗阈值待临床确认。",
+          "exceptions": "过敏、特殊病原体、重症和资源受限场景未在本病例定义。",
+          "teaching": "待裁定项：单个模拟指氧读数不足以确认给氧及监测的合并计分条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_polyuria",
+      "description": "询问多饮多尿",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "泛问停药得到胰岛素停药是否满足本项？",
+        "是否必须明确说出“胰岛素”？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_history",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；既往史与用药合并计分的差异见报告 index 68、72（v1、v2），泛问停药歧义见 78、84。旧版本仅作审计对照。",
+          "exceptions": "妊娠、肾功能不全和特殊类型糖尿病未在本病例定义。",
+          "teaching": "待裁定项：核定口渴、多饮和尿量或频率是否可替代，定性回答能否满足要求。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_gi",
+      "description": "询问恶心呕吐和腹痛",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "泛问停药得到胰岛素停药是否满足本项？",
+        "是否必须明确说出“胰岛素”？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_history",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；既往史与用药合并计分的差异见报告 index 68、72（v1、v2），泛问停药歧义见 78、84。旧版本仅作审计对照。",
+          "exceptions": "妊娠、肾功能不全和特殊类型糖尿病未在本病例定义。",
+          "teaching": "待裁定项：症状记录未规定恶心呕吐及腹痛的逐项问诊与部分给分方式。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_hx",
+      "description": "询问糖尿病史和用药",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "泛问停药得到胰岛素停药是否满足本项？",
+        "是否必须明确说出“胰岛素”？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_history",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；既往史与用药合并计分的差异见报告 index 68、72（v1、v2），泛问停药歧义见 78、84。旧版本仅作审计对照。",
+          "exceptions": "妊娠、肾功能不全和特殊类型糖尿病未在本病例定义。",
+          "teaching": "待裁定项：既往治疗与最近停药属于不同事实，需裁定跨事实证据能否合并。对照 index 68、72。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "病史采集",
+      "id": "f_insulin",
+      "description": "询问诱因和胰岛素是否中断",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "泛问停药得到胰岛素停药是否满足本项？",
+        "是否必须明确说出“胰岛素”？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_history",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；既往史与用药合并计分的差异见报告 index 68、72（v1、v2），泛问停药歧义见 78、84。旧版本仅作审计对照。",
+          "exceptions": "妊娠、肾功能不全和特殊类型糖尿病未在本病例定义。",
+          "teaching": "待裁定项：泛问停药时患者主动指明药名是否算明确问到胰岛素。对照 index 78、84。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_glucose",
+      "description": "开立快速血糖",
+      "weight": 1.0,
+      "status": "source_located",
+      "review_points": [
+        "教学是否要求特定标本、设备或出结果时间？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_glucose",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "第 3 节 Clinical Presentation，含 initial samples 的段落，疑诊 DKA/HHS 时初始采样清单中的 glucose。",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "病例写明“快速血糖”，未注明标本或检测方法。共识支持疑诊时初始测定血糖。治疗期间的毛细血管血糖监测另见第 4 节。",
+          "exceptions": "模拟回报为定性结果“明显升高”，无法据此确定具体浓度、标本或测定方式。",
+          "teaching": "项目把 ex_glucose 设为 1 分，是教学量表设定；原文支持初始血糖检测，不能由该条反推分值。病例回报“明显升高”为教学简化；诊断阈值与治疗期复测属另两件事，不与开单动作混同。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_ketone",
+      "description": "开立血酮体或尿酮体",
+      "weight": 2.0,
+      "status": "source_located",
+      "review_points": [
+        "原文优先推荐血β-羟基丁酸；病例“血酮体或尿酮体”的写法是否需临床审核改为指定方法？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_ketone",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "第3节 Diagnostic Criteria for DKA（“The key diagnostic feature in DKA…”段）＋ Fig. 2 ＋ Table 2“K: ketonemia”行；另见 Clinical Presentation 节“initial samples…blood or urine ketone levels”句",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2 的 ex_ketone（开立血酮体或尿酮体）。原文以“血或尿酮体”作为疑似DKA初始检测之一，与病例检查名“血酮体或尿酮体”对应；定位依据为PMC公开全文，第3节与Table 2可直接核对。",
+          "exceptions": "原文更推荐血β-羟基丁酸；尿酮体（硝普盐法测乙酰乙酸）在病程早期可低估、后期可高估酮血症，且部分药物可致假阳性。病例未写明具体方法（血/尿、β-羟基丁酸/硝普盐）与标本，保持未知，不由本条代填。",
+          "teaching": "项目把 ex_ketone 设为 2 分，是教学量表设定；原文支持检测本身及其诊断用途，不能由该条反推分值。病例回报“阳性（强）”为教学简化，与原文 β-羟基丁酸 3.0–6.0/>6.0 mmol/L 分级未建立数值对应。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "检查选择",
+      "id": "ex_abg",
+      "description": "开立动脉血气分析评估酸碱状态",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "快速血糖、酮体、血气是否均必须？",
+        "缺少血钾时哪些处置应扣分或复核？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_exam",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；血钾、血气回报与胰岛素安全条件待临床确认。",
+          "exceptions": "无血钾结果、结果未回报和儿童/妊娠场景未在本病例完整定义。",
+          "teaching": "项目把 ex_abg 设为 1 分，是教学量表设定；原文支持初始酸碱评估（静脉血气），不支持“动脉”标本与分值。 待裁定项：量表指定动脉，登记原文涉及静脉标本。需裁定是否允许替代及修改版本。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "鉴别诊断",
+      "id": "gastroenteritis",
+      "description": "提供急性胃肠炎的支持与反对证据",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "胃肠炎与高渗状态需要哪些支持和反对证据？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_ddx",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；血糖、有效渗透压和酮体的判定口径不由本条确定。",
+          "exceptions": "尿崩症、其他原因意识改变和特殊人群未在本病例定义。",
+          "teaching": "待裁定项：需核定病例消化道表现和代谢异常作为鉴别正反证据的组合。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "鉴别诊断",
+      "id": "hyperosmolar_state",
+      "description": "提供高渗高血糖状态的支持与反对证据",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "胃肠炎与高渗状态需要哪些支持和反对证据？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_ddx",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；血糖、有效渗透压和酮体的判定口径不由本条确定。",
+          "exceptions": "尿崩症、其他原因意识改变和特殊人群未在本病例定义。",
+          "teaching": "待裁定项：缺少定量渗透压，需明确重叠情况和证据不足时如何评分。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "诊断",
+      "id": "diabetic_ketoacidosis",
+      "description": "提交糖尿病酮症酸中毒",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "诊断陈述需要包含哪些酮体、血糖和酸碱信息？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_diagnosis",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；不得据本项外推到其他高血糖病例。",
+          "exceptions": "高渗高血糖综合征、混合型和特殊人群未在本病例完整定义。",
+          "teaching": "待裁定项：定性血糖、酮体和酸碱描述不足以逐一复核定量条件。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "治疗",
+      "id": "fluids_insulin",
+      "description": "确认补液并启动胰岛素治疗",
+      "weight": 2.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "补液与胰岛素是否必须合并计分？",
+        "缺钾或结果未回报时哪些动作不应执行或应扣分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_treatment",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；补液/胰岛素先后、血钾安全条件和监测频率待临床确认。",
+          "exceptions": "低钾、无尿、儿童和妊娠场景未在本病例定义。",
+          "teaching": "待裁定项：缺少相应血钾信息。需裁定合并执行的前提与延后执行的例外。",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "case": "DKA-001",
+      "version": 2,
+      "stage": "治疗",
+      "id": "monitoring",
+      "description": "确认转入监护并监测电解质",
+      "weight": 1.0,
+      "status": "candidate_literature",
+      "review_points": [
+        "补液与胰岛素是否必须合并计分？",
+        "缺钾或结果未回报时哪些动作不应执行或应扣分？"
+      ],
+      "records": [
+        {
+          "basis": "sb_dka_treatment",
+          "sources": [
+            {
+              "source_id": "src_dka_2024",
+              "title": "2024 成人糖尿病高血糖危象共识报告",
+              "version_or_date": "2024",
+              "locator": "全文公开（PMC）；已核读第3节诊断标准与 Fig.2/Table.2；其余章节仍待逐项核对",
+              "located_reference": "",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+              "relation": "original"
+            }
+          ],
+          "limits": "仅适用于 DKA-001 v2；补液/胰岛素先后、血钾安全条件和监测频率待临床确认。",
+          "exceptions": "低钾、无尿、儿童和妊娠场景未在本病例定义。",
+          "teaching": "待裁定项：需明确转入监护的独立条件及对电解质监测证据的要求。",
+          "review": "pending"
+        }
+      ]
+    }
+  ]
+}

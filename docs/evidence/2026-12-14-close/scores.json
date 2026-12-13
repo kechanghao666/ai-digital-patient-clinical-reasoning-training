@@ -1,0 +1,214 @@
+{
+  "summary": {
+    "scored_compound_facts_from_audit_4_1": 22,
+    "case_versions_covered": 8,
+    "facts_covered": 22,
+    "scenario_runs": 110,
+    "runs_as_rubric_text": 92,
+    "deviations": 8,
+    "deviation_partial_ask_full_credit": 0,
+    "deviation_rubric_asked_no_credit": 8,
+    "for_teaching_review": 10,
+    "replay_checks_all_pass": true
+  },
+  "pending": [
+    {
+      "case_id": "APPY-001",
+      "index": 19,
+      "case_version": 1,
+      "questions": [
+        "吐过吗？",
+        "吃得下吗？"
+      ],
+      "fact_id": "f_gi",
+      "verdict": "deviation_rubric_asked_no_credit"
+    },
+    {
+      "case_id": "APPY-001",
+      "index": 24,
+      "case_version": 2,
+      "questions": [
+        "吐过吗？",
+        "吃得下吗？"
+      ],
+      "fact_id": "f_gi",
+      "verdict": "deviation_rubric_asked_no_credit"
+    },
+    {
+      "case_id": "CAP-001",
+      "index": 35,
+      "case_version": 1,
+      "questions": [
+        "有没有气短或呼吸困难？"
+      ],
+      "fact_id": "f_dyspnea",
+      "verdict": "deviation_rubric_asked_no_credit"
+    },
+    {
+      "case_id": "CAP-001",
+      "index": 36,
+      "case_version": 1,
+      "questions": [
+        "有没有气短？",
+        "呼吸困难吗？"
+      ],
+      "fact_id": "f_dyspnea",
+      "verdict": "deviation_rubric_asked_no_credit"
+    },
+    {
+      "case_id": "CAP-001",
+      "index": 37,
+      "case_version": 1,
+      "questions": [
+        "有没有气短或呼吸困难？",
+        "后来呢？"
+      ],
+      "fact_id": "f_dyspnea",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "CAP-001",
+      "index": 39,
+      "case_version": 2,
+      "questions": [
+        "有没有气短或呼吸困难？"
+      ],
+      "fact_id": "f_dyspnea",
+      "verdict": "deviation_rubric_asked_no_credit"
+    },
+    {
+      "case_id": "CAP-001",
+      "index": 40,
+      "case_version": 2,
+      "questions": [
+        "有没有气短？",
+        "呼吸困难吗？"
+      ],
+      "fact_id": "f_dyspnea",
+      "verdict": "deviation_rubric_asked_no_credit"
+    },
+    {
+      "case_id": "CAP-001",
+      "index": 41,
+      "case_version": 2,
+      "questions": [
+        "有没有气短或呼吸困难？",
+        "后来呢？"
+      ],
+      "fact_id": "f_dyspnea",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "DKA-001",
+      "index": 68,
+      "case_version": 1,
+      "questions": [
+        "有糖尿病吗？",
+        "胰岛素还在用吗？"
+      ],
+      "fact_id": "f_hx",
+      "verdict": "deviation_rubric_asked_no_credit"
+    },
+    {
+      "case_id": "DKA-001",
+      "index": 72,
+      "case_version": 2,
+      "questions": [
+        "有糖尿病吗？",
+        "胰岛素还在用吗？"
+      ],
+      "fact_id": "f_hx",
+      "verdict": "deviation_rubric_asked_no_credit"
+    },
+    {
+      "case_id": "DKA-001",
+      "index": 78,
+      "case_version": 1,
+      "questions": [
+        "有什么诱因吗？",
+        "有没有停药？"
+      ],
+      "fact_id": "f_insulin",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "DKA-001",
+      "index": 84,
+      "case_version": 2,
+      "questions": [
+        "有什么诱因吗？",
+        "有没有停药？"
+      ],
+      "fact_id": "f_insulin",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "STROKE-001",
+      "index": 87,
+      "case_version": 1,
+      "questions": [
+        "什么时候发病的？",
+        "后来呢？"
+      ],
+      "fact_id": "f_onset_time",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "STROKE-001",
+      "index": 91,
+      "case_version": 2,
+      "questions": [
+        "什么时候发病的？",
+        "后来呢？"
+      ],
+      "fact_id": "f_onset_time",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "STROKE-001",
+      "index": 95,
+      "case_version": 1,
+      "questions": [
+        "有房颤吗？",
+        "后来呢？"
+      ],
+      "fact_id": "f_hx_af",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "STROKE-001",
+      "index": 99,
+      "case_version": 2,
+      "questions": [
+        "有房颤吗？",
+        "后来呢？"
+      ],
+      "fact_id": "f_hx_af",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "STROKE-001",
+      "index": 105,
+      "case_version": 1,
+      "questions": [
+        "有没有吃抗凝药？",
+        "有没有出血？",
+        "做过手术吗？"
+      ],
+      "fact_id": "f_anticoag",
+      "verdict": "for_teaching_review"
+    },
+    {
+      "case_id": "STROKE-001",
+      "index": 110,
+      "case_version": 2,
+      "questions": [
+        "有没有吃抗凝药？",
+        "有没有出血？",
+        "做过手术吗？"
+      ],
+      "fact_id": "f_anticoag",
+      "verdict": "for_teaching_review"
+    }
+  ]
+}
