@@ -254,4 +254,6 @@ def test_nexent_client_records_attempt_controls_on_rollback_and_failure(tmp_path
     boundaries = env.runtime.turns.boundaries(row["turn_id"])
     diag = json.loads(next(b["detail"] for b in boundaries if b["semantic"] == "nexent_run_failed"))
     assert diag["attempt_summary"] == {"total": 16, "begin": 8, "rollback": 8, "commit": 0, "unknown": 0}
+    assert diag["http_status"] == 200
+    assert diag["transport_error_type"] is None
     assert [c["phase"] for c in diag["attempt_controls"]] == ["begin", "rollback"] * 8

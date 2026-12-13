@@ -68,6 +68,8 @@ class NexentPatientAdapter:
                 detail=json.dumps(
                     {
                         "kind": exc.kind,
+                        "http_status": exc.http_status,
+                        "transport_error_type": exc.transport_error_type,
                         "first_event_ms": exc.first_event_ms,
                         "elapsed_ms": exc.elapsed_ms,
                         "event_types": {"model_attempt_control": exc.attempt_summary["total"]},

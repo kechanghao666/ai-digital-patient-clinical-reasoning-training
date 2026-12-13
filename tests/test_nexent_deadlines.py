@@ -217,6 +217,32 @@ def test_comment_prefix_does_not_count_as_first_event(tmp_path):
     assert result.event_types == {"final_answer": 1}  # the comment was skipped, never parsed
 
 
+def test_server_failure_records_only_http_status(tmp_path, caplog):
+    def handler(request):
+        return httpx.Response(502, text="upstream failure with private details")
+
+    client = NexentClient(settings_for(tmp_path), httpx.MockTransport(handler))
+    with pytest.raises(NexentError) as raised:
+        client.run(agent_name="a", query="q")
+    assert raised.value.kind == "unavailable"
+    assert raised.value.http_status == 502
+    assert "http_status=502" in caplog.text
+    assert "private details" not in caplog.text
+
+
+def test_transport_failure_records_only_exception_type(tmp_path):
+    def handler(request):
+        raise httpx.ConnectError("request URL and private transport detail")
+
+    client = NexentClient(settings_for(tmp_path), httpx.MockTransport(handler))
+    with pytest.raises(NexentError) as raised:
+        client.run(agent_name="a", query="q")
+    assert raised.value.kind == "unavailable"
+    assert raised.value.http_status is None
+    assert raised.value.transport_error_type == "ConnectError"
+    assert "private transport detail" not in str(raised.value)
+
+
 def test_comment_only_stream_does_not_extend_first_event_deadline(tmp_path, caplog):
     # The comment-prefix test above proves comments are not *counted* as events, but it alone cannot
     # prove a comment never *resets* the first-event deadline. This deterministic (MockTransport)

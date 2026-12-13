@@ -137,6 +137,8 @@ class NexentError(RuntimeError):
         attempt_summary: dict[str, int] | None = None,
         first_event_ms: int | None = None,
         elapsed_ms: int | None = None,
+        http_status: int | None = None,
+        transport_error_type: str | None = None,
     ):
         super().__init__(message)
         self.kind = kind
@@ -148,6 +150,8 @@ class NexentError(RuntimeError):
         )
         self.first_event_ms = first_event_ms
         self.elapsed_ms = elapsed_ms
+        self.http_status = http_status
+        self.transport_error_type = transport_error_type
 
 
 @dataclass
@@ -248,6 +252,7 @@ class NexentClient:
             err.attempt_summary = _summarize_attempt_controls(attempt_controls)
             err.first_event_ms = first_event_ms
             err.elapsed_ms = int((time.monotonic() - started) * 1000)
+            err.http_status = response_status
             return err
 
         async with self._client(self.settings.first_event_timeout_s) as client:
@@ -371,7 +376,10 @@ class NexentClient:
                     logger.warning("nexent_run_failed kind=unavailable elapsed_ms=%d client_ready_ms=%d first_event_ms=%s first_final_event_ms=%s event_count=%d stop_outcome=%s",
                                    int((time.monotonic() - started) * 1000), client_ready_ms, first_event_ms,
                                    first_final_event_ms, sum(types.values()), stop_outcome)
-                    raise _attach_diag(NexentError("unavailable", "Connection to Nexent was lost")) from exc
+                    raise _attach_diag(NexentError(
+                        "unavailable", "Connection to Nexent was lost",
+                        transport_error_type=type(exc).__name__,
+                    )) from exc
         if not completed_by_tool and time.monotonic() >= work_deadline:
             raise _attach_diag(NexentError("timeout", "Nexent did not complete within the time limit"))
         if final_text is None and final_parts:
