@@ -3,7 +3,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .disclosure import DISEASE_ALIASES, REST_RELIEF, asks_about_rest_only, detect_intents, normalize
+from .disclosure import (
+    DISEASE_ALIASES, REST_RELIEF, asks_about_rest_only, detect_intents, focused_history_topic, normalize,
+)
 from .models import Fact
 
 
@@ -128,6 +130,18 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
     if asks_about_rest_only(question):
         return REST_RELIEF.search(fragment.content) is not None
     _, question_intents, question_canonicals = detect_intents(question)
+    topic = focused_history_topic(question)
+    if topic == "contact":
+        return fact.field == "流行病学史" and bool(re.search(r"家里|家人|周围|身边", fragment.content))
+    if topic == "aggravation":
+        return fact.field == "疼痛性质" and "咳嗽" in fragment.content
+    if fact.field == "一般情况":
+        if "age" in question_intents and re.search(r"[0-9]+岁", fragment.content):
+            return True
+        if "name" in question_intents and fragment.content.startswith("我叫"):
+            return True
+        if "occupation" in question_intents and re.search(r"上班|退休|出租车|学生|教师", fragment.content):
+            return True
     if not question_intents:
         return False
     _, fragment_intents, _ = detect_intents(fragment.content)

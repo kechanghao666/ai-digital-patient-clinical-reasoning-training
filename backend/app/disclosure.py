@@ -401,6 +401,25 @@ def _mentions_surgery_or_trauma(fact: Fact, asks_surgery: bool, asks_trauma: boo
     return False
 
 
+_CONTACT_FEVER = re.compile(
+    r"(?:请问)?(?:您|你)?(?:最近|近期)?(?:身边|周围|家里)(?:最近|近期)?"
+    r"(?:有没有人|有人|的人有|人有没有|人有)(?:也|同样)?(?:发热|发烧|生病)(?:了|的)?(?:吗|呢)?"
+)
+_COUGH_AGGRAVATION = re.compile(
+    r"(?:请问)?(?:您|你)?(?:一)?咳嗽(?:时|的时候|后|起来)?(?:会不会|会|是否|就)?"
+    r"(?:肚子|腹部|右下腹|腹)(?:疼痛|疼|痛)(?:得|会|就)?(?:加重|更厉害|更明显|更疼|更痛)(?:吗|呢)?"
+)
+
+
+def focused_history_topic(question: str) -> str | None:
+    query = _clean(question)
+    if _CONTACT_FEVER.fullmatch(query):
+        return "contact"
+    if _COUGH_AGGRAVATION.fullmatch(query):
+        return "aggravation"
+    return None
+
+
 def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tuple[list[Fact], str]:
     """Authorize facts for one student question and label the turn.
 
@@ -446,6 +465,12 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         social == "diagnosis_request" and set(intents) <= {"named_disease"}
     ):
         return [], "social"
+    topic = focused_history_topic(question)
+    if topic:
+        # The symptom belongs to a contact, or describes a condition of the pain.
+        field = "流行病学史" if topic == "contact" else "疼痛性质"
+        matches = [fact for fact in visible if fact.field == field]
+        return (matches, "fact") if matches else ([], "unconfigured")
     if "family" in by_intent and RELATIVE_DISCOVERY_QUERY.search(query):
         # A relative who noticed the current symptoms is a narrative event, not family history.
         matches = [

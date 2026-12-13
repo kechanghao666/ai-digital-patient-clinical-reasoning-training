@@ -40,6 +40,26 @@ def test_topic_dates_do_not_disclose_symptom_onset():
     assert "f_onset" in ids("DKA-001", "胰岛素什么时候停的，口渴什么时候开始的？")
 
 
+def test_history_subject_limits_do_not_discard_compound_questions():
+    assert ids("CAP-001", "最近身边有人发热吗？") == ["f_exposure"]
+    assert ids("APPY-001", "咳嗽时腹痛会加重吗？") == ["f_pain_character"]
+    assert "f_fever_detail" in ids("CAP-001", "周围有人发热吗，您自己最高体温多少度？")
+
+
+@pytest.mark.parametrize("case_id,question,atom", [
+    ("CAP-001", "周围有没有人也发烧", "f_exposure#a1"),
+    ("APPY-001", "咳嗽的时候肚子疼得更厉害吗", "f_pain_character#a2"),
+    ("CAP-001", "请问您怎么称呼", "f_identity#a1"),
+    ("APPY-001", "你今年多大", "f_identity#a2"),
+    ("STEMI-001", "您是做什么工作的", "f_identity#a3"),
+])
+def test_single_topic_preserves_only_requested_atom(tmp_path, monkeypatch, case_id, question, atom):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start(case_id)
+    assert _post_question(api, sid, "single-topic", question).status_code == 200
+    assert api.repository.get(sid, "demo-cfg").events[-1].result["answer_atom_ids"] == [atom]
+
+
 def test_joined_answer_has_no_double_punctuation():
     assert join_fact_contents(["既往体健。", "自己量过体温。"]) == "既往体健。自己量过体温。"
     assert join_fact_contents(["胸痛", "向左肩放射。"]) == "胸痛，向左肩放射。"

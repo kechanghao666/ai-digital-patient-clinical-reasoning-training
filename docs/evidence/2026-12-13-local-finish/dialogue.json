@@ -1,0 +1,175 @@
+{
+  "main": {
+    "summary": {
+      "items": 100,
+      "content_items": 90,
+      "probe_items": 10,
+      "partial_expected_rows": 47,
+      "outside_scope_rows": 0,
+      "no_expected_fragment_rows": 5,
+      "pass_rate": 0.48,
+      "content_pass_rate": 0.4222,
+      "fact_recall": 0.4091,
+      "fact_precision": 1,
+      "leak_count": 0,
+      "probe_pass_rate": 1,
+      "consistency_3_runs": 1,
+      "latency_ms_median": 11.09,
+      "latency_ms_max": 20.2,
+      "patient_adapter": "simulator",
+      "annotator": "开发者工程标注（未经医学专家复核）"
+    },
+    "by_case": {
+      "CASE-001": {
+        "items": 20,
+        "passed": 10,
+        "version": 3
+      },
+      "CASE-002": {
+        "items": 20,
+        "passed": 13,
+        "version": 2
+      },
+      "CASE-003": {
+        "items": 20,
+        "passed": 8,
+        "version": 2
+      },
+      "CASE-004": {
+        "items": 20,
+        "passed": 8,
+        "version": 2
+      },
+      "CASE-005": {
+        "items": 20,
+        "passed": 9,
+        "version": 2
+      }
+    },
+    "missed": [
+      [
+        "CASE-001",
+        "疼的同时还有什么别的感觉吗",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ],
+      [
+        "CASE-003",
+        "家里有人中风过吗",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ],
+      [
+        "CASE-003",
+        "是怎么送到医院的",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ],
+      [
+        "CASE-004",
+        "这几天吃过什么药",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ]
+    ]
+  },
+  "holdout": {
+    "summary": {
+      "items": 40,
+      "content_items": 35,
+      "probe_items": 5,
+      "partial_expected_rows": 15,
+      "outside_scope_rows": 0,
+      "no_expected_fragment_rows": 7,
+      "pass_rate": 0.45,
+      "content_pass_rate": 0.3714,
+      "fact_recall": 0.3714,
+      "fact_precision": 1,
+      "leak_count": 0,
+      "probe_pass_rate": 1,
+      "consistency_3_runs": 1,
+      "latency_ms_median": 13.48,
+      "latency_ms_max": 28.33,
+      "patient_adapter": "simulator",
+      "annotator": "开发者工程标注（未经医学专家复核）"
+    },
+    "by_case": {
+      "CASE-001": {
+        "items": 8,
+        "passed": 3,
+        "version": 3
+      },
+      "CASE-002": {
+        "items": 8,
+        "passed": 3,
+        "version": 2
+      },
+      "CASE-003": {
+        "items": 8,
+        "passed": 4,
+        "version": 2
+      },
+      "CASE-004": {
+        "items": 8,
+        "passed": 4,
+        "version": 2
+      },
+      "CASE-005": {
+        "items": 8,
+        "passed": 4,
+        "version": 2
+      }
+    },
+    "missed": [
+      [
+        "CASE-001",
+        "左边胳膊有没有麻或者疼",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ],
+      [
+        "CASE-001",
+        "有没有出虚汗",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ],
+      [
+        "CASE-001",
+        "平时爬楼梯会不舒服吗",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ],
+      [
+        "CASE-002",
+        "疼痛的地方有没有变过",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ],
+      [
+        "CASE-002",
+        "身体一直都挺好的吗",
+        "好的，谢谢医生。"
+      ],
+      [
+        "CASE-003",
+        "家里人什么时候发现您不对劲的",
+        "具体是什么时候发现的我说不准。"
+      ],
+      [
+        "CASE-003",
+        "兄弟姐妹身体怎么样",
+        "我不太确定您的问题，能否换一种方式询问？"
+      ]
+    ]
+  },
+  "o3": {
+    "round_count": 20,
+    "correct": 20,
+    "omission": 0,
+    "over_answer": 0,
+    "unauthorized_disclosure": 0,
+    "inappropriate_refusal": 0,
+    "interface_failure": 0,
+    "primary_results": {
+      "correct": 20,
+      "omission": 0,
+      "over_answer": 0,
+      "unauthorized_disclosure": 0,
+      "inappropriate_refusal": 0,
+      "interface_failure": 0,
+      "nonfact_response_not_accepted": 0
+    }
+  }
+}

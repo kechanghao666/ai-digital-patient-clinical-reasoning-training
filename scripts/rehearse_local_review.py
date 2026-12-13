@@ -1,0 +1,94 @@
+"""Three synthetic learners, five cases. No expert labels or production data."""
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGES = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"]
+ANCHORS = {1: "ex_ecg", 2: "ex_us", 3: "ex_ct_head", 4: "ex_cxr", 5: "ex_abg"}
+
+
+def exercise(client, main, number, learner):
+    public = f"CASE-{number:03}"
+    headers = {"X-Owner-Id": f"demo-rehearsal-{learner}"}
+    start = client.post("/api/sessions", params={"case_id": public}, headers=headers)
+    start.raise_for_status()
+    sid = start.json()["session_id"]
+    base = "/api/sessions/" + sid
+    case = main.CASE_STORE.get_by_public_id(public)
+
+    def post(endpoint, request_id, **body):
+        response = client.post(base + "/" + endpoint, headers=headers,
+                               json={"request_id": request_id, **body})
+        response.raise_for_status()
+        return response.json()
+
+    post("ask", "open", question="您哪里不舒服？")
+    orders = [r.item_id for r in case.rubric if r.stage == "检查选择"]
+    selected = [[], orders[:1], orders][learner]
+    for exam in selected:
+        post("action", exam, action="order_exam", payload={"exam_id": exam})
+    changes = []
+    for i in range(2):
+        wait = post("action", f"wait-{i}", action="wait", payload={"minutes": 240})
+        changes.append(dict(seq=wait["event"]["seq"], state=wait["state"]["clinical_state"],
+                            updates=wait["response"]["clinical_updates"]))
+    post("seal", "seal")
+    response = client.get(base + "/score", headers=headers)
+    response.raise_for_status()
+    items = response.json()["items"]
+    feedback = post("feedback", "feedback")["items"]
+    results = {}
+    for stage in STAGES:
+        subset = [r for r in items if r["stage"] == stage]
+        results[stage] = dict(score=sum(r["score"] for r in subset),
+                              maximum=sum(r["max_score"] for r in subset),
+                              missed=[r["item_id"] for r in subset if not r["hit"]])
+    checks = {r["item_id"]: r["hit"] for r in items if r["item_id"] in orders}
+    expected = ANCHORS[number] in selected
+    observed = sum(len(change["updates"]) for change in changes)
+    state_ok = changes[-1]["state"] == ("deteriorating" if expected else "initial")
+    return dict(case=public, version=case.version, learner=learner, orders=selected,
+                expected_delay=expected, branch_ok=state_ok and observed == int(expected),
+                changes=changes, stages=results, feedback_stages=[f["stage"] for f in feedback],
+                treatment_feedback=[f["comment"] for f in feedback if f["stage"] == "治疗"],
+                order_hits_match=checks == {exam: exam in selected for exam in orders})
+
+
+def main_run():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Choose an unused output")
+    with tempfile.TemporaryDirectory(prefix="synthetic-review-") as folder:
+        os.environ.update(APP_DATA_DIR=folder, INTEGRATION_DB_PATH=str(Path(folder)/"integration.db"),
+                          APP_ENV="development", APP_AUTH_MODE="demo", NEXENT_MODE="simulator")
+        sys.path.insert(0, str(ROOT/"backend"))
+        from fastapi.testclient import TestClient
+        from app import main
+        from app.department_config import save_department_config
+        save_department_config(Path(folder)/"department-catalog.json", {"03", "04"},
+                               {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
+                               "synthetic-review")
+        with TestClient(main.app) as client:
+            rows = [exercise(client, main, i, j) for i in range(1, 6) for j in range(3)]
+    report = dict(synthetic=True, clinical_review=False, expert_comparison=False, sessions=len(rows),
+                  branch_ok=sum(r["branch_ok"] for r in rows),
+                  expected_delay=sum(r["expected_delay"] for r in rows),
+                  five_stage=sum(sorted(r["feedback_stages"]) == sorted(STAGES) for r in rows),
+                  order_hits_match=sum(r["order_hits_match"] for r in rows),
+                  changed=sum(any(c["updates"] for c in r["changes"]) for r in rows))
+    print(json.dumps(report))
+    args.output.parent.mkdir(exist_ok=True, parents=True)
+    with args.output.open("x", encoding="utf8") as stream:
+        json.dump(dict(summary=report, rows=rows), stream, ensure_ascii=False, indent=2)
+    if any(report[k] != 15 for k in ("five_stage", "order_hits_match", "branch_ok")):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main_run()
