@@ -1,6 +1,6 @@
 # AI数字病人临床思维训练
 
-**2026 年 12 月 13 日复测。** 工程 `2049464` 的两批真实学生网页首答均为 24/24 首次正确、5 秒内显示正文，且 60 秒内完成并核对保存。O9 五批完成数为 14/15、1/15、14/15、0/15、0/15，重复稳定性仍未通过。[本次复测与逐轮记录](https://gitcode.com/kechanghao/AgentsHub/blob/d808ffa9ef62a47eb6e69d9ae734835dcb47fe20/docs/evidence/2026-12-13-o9-o10-retest/README.md)。这份更新仍属阶段版，安装基线和验收状态不变。
+**2026 年 12 月 13 日复测。** 工程 `2049464` 的两批真实学生网页首答均为 24/24 首次正确、5 秒内显示正文，且 60 秒内完成并核对保存。O9 五批完成数为 14/15、1/15、14/15、0/15、0/15，重复稳定性仍未通过。[本次复测与逐轮记录](https://gitcode.com/kechanghao/AgentsHub/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/evidence/2026-12-13-o9-o10-retest/README.md)。本包仍为阶段版。安装基线 `016a868` 含反馈工具参数修正，已通过离线验证；上述真实测量来自 `2049464`，修正后的包须另做目标实例复验。
 
 课题 1。学生针对合成病例进行问诊、开检查、读回报、写病历和提交诊疗推理。训练封存后系统按病例版本和量表评分，反馈智能体生成五环节教学草稿，由所属班级教师复核。教学模拟环境，非真实患者，不用于真实诊疗。
 
@@ -16,16 +16,16 @@
 
 Nexent v2.8.4。病人使用讯飞星火 Spark X2.5-1.7B，显式关闭深度思考，单次调用可信提交工具。反馈使用 Spark X2.6-4B。两个角色均无自定义 Skill。病人只接收服务端授权的本轮候选，不挂载教学知识库。反馈角色具备三个反馈 MCP 工具和平台知识库检索能力，运行时使用 compact 协议；本次验证仅向反馈角色绑定本项目教学依据库。
 
-1. 从[配套开源工程](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training)检出 `2af2b710ddc59fd58bcc432e959a67f9f09e38b6`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
+1. 从[配套开源工程](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training)检出 `016a868e28f0a3988d53a224edad8493e8c04f29`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
 2. 按 [IMPORT.md](IMPORT.md) 配置真实模式、鉴权 MCP、模型与知识库。分别导入、核对并发布两个角色。产品后端设置 `NEXENT_PATIENT_PROTOCOL=single`、`NEXENT_FEEDBACK_PROTOCOL=compact`，角色名填写目标平台实际发布的内部名称。
 3. 从产品根目录启动 `python -m backend.app.mcp_server` 和 `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`。两进程共用本次训练的数据目录和可信回合库。教师建班布置任务，学生完成并封存训练，教师在反馈复核页面可查看模型草稿。模型超时或提交不合规时，页面保留失败状态。
 
 ## 证据与披露
 
-[使用手册](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/user-guide.md) · [部署与账号](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/deployment.md) · [3 分 40 秒模拟器演示](https://raw.githubusercontent.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-11-29-delivery-review/simulator-workflow.mp4) · [AtomGit 工程记录](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development)
+[使用手册](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/user-guide.md) · [部署与账号](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/deployment.md) · [3 分 40 秒模拟器演示](https://raw.githubusercontent.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/016a868e28f0a3988d53a224edad8493e8c04f29/docs/evidence/2026-11-29-delivery-review/simulator-workflow.mp4) · [AtomGit 工程记录](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development)
 
-病例和教学轨迹均为合成数据。病例与依据为教学草稿，专业评审及真人学生抽检仍待进行。项目采用 MIT 许可；模型由服务方提供，仓库不分发模型权重。Codex 用于工程实现、模拟测试与文档整理。依赖、模型与内容来源详见[第三方资源及 AI 使用披露](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/third-party-and-ai-disclosure.md)。
+病例和教学轨迹均为合成数据。病例与依据为教学草稿，专业评审及真人学生抽检仍待进行。项目采用 MIT 许可；模型由服务方提供，仓库不分发模型权重。Codex 用于工程实现、模拟测试与文档整理。依赖、模型与内容来源详见[第三方资源及 AI 使用披露](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/third-party-and-ai-disclosure.md)。
 
-2026 年 12 月 8 日历史批次，五个合成病例连续三批共 24 次从学生点击到有效正文为 1.73–4.43 秒。[该批问诊记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-12-08-patient-latency/README.md)与后续批次分开计数。2026 年 12 月 10 日晚间复测，首个有效正文 ≤5 秒为 9/24，完整且正确保存 ≤60 秒为 24/24；五例各三轮训练均完成且教师能读取原稿，结论方向一致 4/5。首字与重复稳定性仍待达标。[12 月 10 日复测](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)单列应用基线、分母与失败情况。
+2026 年 12 月 8 日历史批次，五个合成病例连续三批共 24 次从学生点击到有效正文为 1.73–4.43 秒。[该批问诊记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/evidence/2026-12-08-patient-latency/README.md)与后续批次分开计数。2026 年 12 月 10 日晚间复测，首个有效正文 ≤5 秒为 9/24，完整且正确保存 ≤60 秒为 24/24；五例各三轮训练均完成且教师能读取原稿，结论方向一致 4/5。首字与重复稳定性仍待达标。[12 月 10 日复测](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)单列应用基线、分母与失败情况。
 
-同机新建的独立 Nexent 实例完成了五例训练。浏览器八问的回答与保存记录全部一致，7/8 在 5 秒内显示，最慢 5.0299 秒。异机复建、正式教学评测与现场抽样仍待完成。[独立实例逐例记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/2af2b710ddc59fd58bcc432e959a67f9f09e38b6/docs/evidence/2026-12-08-independent-nexent/README.md)
+同机新建的独立 Nexent 实例完成了五例训练。浏览器八问的回答与保存记录全部一致，7/8 在 5 秒内显示，最慢 5.0299 秒。异机复建、正式教学评测与现场抽样仍待完成。[独立实例逐例记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/evidence/2026-12-08-independent-nexent/README.md)
