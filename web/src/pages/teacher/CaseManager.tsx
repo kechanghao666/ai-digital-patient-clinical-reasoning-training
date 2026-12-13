@@ -40,6 +40,34 @@ function newDraft(source: CaseJson, copiedFromCurrent = false): CaseJson {
 const fmtTime = (value?: number | null) => (value ? new Date(value * 1000).toLocaleString("zh-CN") : "");
 const fmtAuditTime = (value: string) => new Date(value).toLocaleString("zh-CN");
 
+interface TrainingImpact {
+  current_version: number | null;
+  roster_available: boolean;
+  tasks: { assignment_id: string; class_name: string; title: string }[];
+  sessions: { session_id: string; sealed: boolean; total: number | null; maximum: number | null }[];
+}
+
+function TrainingImpactList({ url, version }: { url: string; version: number }) {
+  const { data, error, reload } = useLoad(() => get<TrainingImpact>(url + "/training-impact"), [url]);
+  if (error || !data) return <Loading error={error} onRetry={reload} />;
+  if (!data.roster_available) return <Msg tone="warn">当前模式无法核对班级任务和成绩。</Msg>;
+  const sealed = data.sessions.filter(s => s.sealed).length;
+  return <div className="stack">
+    <strong>我的班级 · v{version} 影响清单</strong>
+    {data.current_version !== version
+      ? <span>{data.current_version ? `新训练使用 v${data.current_version}，本次操作不影响该版本的任务。` : "当前没有可选的新训版本。"}</span>
+      : <><span>关联的在用任务：{data.tasks.length} 项</span>
+        {data.tasks.map(t => <span key={t.assignment_id}>{t.class_name} · {t.title}</span>)}</>}
+    <details>
+      <summary>保留记录：在训 {data.sessions.length - sealed} 次，已封存 {sealed} 次</summary>
+      {data.sessions.map(s => <p key={s.session_id} className="small" style={{ overflowWrap: "anywhere" }}>
+        {s.session_id} · {!s.sealed ? "在训" : s.total === null ? "已封存，暂无成绩" : `封存原分 ${s.total}/${s.maximum}`}
+      </p>)}
+    </details>
+    <span className="small muted">仅列本人班级。版本启停对全校生效，其他教师的班级未计入。</span>
+  </div>;
+}
+
 export function CaseManager({ selected }: { selected?: string }) {
   const { data: versions, error, reload } = useLoad(() => get<Version[]>("/api/teacher/cases"), []);
   const { data: deptCatalog, error: deptCatalogError } = useLoad(() => get<DepartmentCatalog>("/api/teacher/department-catalog"), []);
@@ -524,6 +552,8 @@ export function CaseManager({ selected }: { selected?: string }) {
                     <div><button className="btn btn-primary" disabled={!publish.confirm || !canReview || !publish.date || busy !== null}
                       onClick={() => transition("publish", { review_date: publish.date, confirm_medical_review: true })}>确认审核并发布</button></div>
                   </div>}
+                  {status === "published" && stopOpen &&
+                    <TrainingImpactList key={path(current)} url={path(current)} version={current.version} />}
                   {status === "published" && (current.training_stopped ? (
                     <div className="stack">
                       <Msg tone="warn">此版本已停止接受新训练（{current.public_id} v{current.version}）：操作者 {current.stopped_by}，时间 {fmtTime(current.stopped_at)}，原因：{current.stop_reason}。已有训练与封存评分仍可按原版本回看。</Msg>

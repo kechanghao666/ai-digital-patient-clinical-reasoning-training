@@ -659,6 +659,38 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                 "unavailable_reason": "stopped" if stopped else "department_disabled" if not department_enabled else None}
 
     # ---------------------------------------------------------------- teacher
+    @router.get("/teacher/cases/{case_id}/versions/{version}/training-impact")
+    def training_impact(case_id: str, version: int, teacher_id: str = Depends(current_teacher)) -> dict:
+        try:
+            case = get_cases().get(case_id, version)
+        except KeyError as exc:
+            raise HTTPException(404, "病例版本不存在") from exc
+        current = case_title(case.public_id)
+        result = {"current_version": current.get("case_version"), "tasks": [], "sessions": [],
+                  "roster_available": auth_mode() == "local"}
+        if not result["roster_available"]:
+            return result
+        store = roster()
+        members = set()
+        for cls in store.classes(teacher_id):
+            members.update(store.member_ids(cls["id"]))
+            if cls["archived"] or result["current_version"] != version:
+                continue
+            for task in store.class_assignments(cls["id"]):
+                if task["case_public_id"] == case.public_id:
+                    result["tasks"].append({"assignment_id": task["id"], "class_name": cls["name"],
+                                            "title": task["title"] or case.title})
+        # A learner may be in multiple classes. Count a pinned training only once.
+        for member in sorted(members):
+            for state in get_repository().list_for_owner(member):
+                if (state.case_id, state.case_version) != (case.case_id, version):
+                    continue
+                score = state.score_snapshot if state.sealed else None
+                result["sessions"].append({"session_id": state.session_id, "sealed": state.sealed,
+                                           "total": score.total_score if score else None,
+                                           "maximum": score.max_score if score else None})
+        return result
+
     @router.get("/teacher/classes")
     def list_classes(teacher_id: str = Depends(current_teacher)) -> list[dict]:
         return roster().classes(teacher_id)

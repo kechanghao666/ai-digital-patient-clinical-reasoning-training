@@ -222,6 +222,14 @@ try {
   ok("合成审核发布请求成功", (await published).status() === 200);
   await page.getByText(/已绑定账号与外部核验登记资质/).waitFor();
   ok("发布审计展示绑定身份", true);
+  const impact = page.waitForResponse(r => r.url().endsWith("/TEACH-QUAL-PROBE/versions/1/training-impact"));
+  await page.getByRole("button", { name: "停止新训练", exact: true }).click();
+  ok("查看停训影响清单", (await impact).status() === 200);
+  await page.getByText("我的班级 · v1 影响清单", { exact: true }).waitFor();
+  await page.getByText("关联的在用任务：0 项", { exact: true }).waitFor();
+  await page.getByText("保留记录：在训 0 次，已封存 0 次", { exact: true }).click();
+  await heading("审核与发布").getByRole("button", { name: "取消", exact: true }).click();
+  ok("取消预览后仍可停训", await page.getByRole("button", { name: "停止新训练", exact: true }).isVisible());
   await page.getByLabel("病例标题").fill("合成资质发布探针 v2");
   const savedVersion = page.waitForResponse(r => r.request().method() === "PUT"
     && r.url().endsWith("/api/teacher/cases/TEACH-QUAL-PROBE"));

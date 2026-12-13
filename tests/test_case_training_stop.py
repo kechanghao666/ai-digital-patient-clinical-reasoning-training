@@ -181,6 +181,10 @@ def test_stopping_an_old_version_does_not_affect_newer_or_fall_back(tmp_path, mo
     client, teacher, student, _, _ = install(tmp_path, monkeypatch)
     meta = publish_copy(client, teacher)
     public_id = meta["public_id"]
+    cls = client.get("/api/teacher/classes", headers=teacher).json()[0]
+    task = client.post(f"/api/teacher/classes/{cls['id']}/assignments", headers=teacher,
+                       json={"case_public_id": public_id}).json()
+    prior_id = client.post(f"/api/assignments/{task['id']}/start", headers=student).json()["session_id"]
 
     # Publish a newer version with the same public id.
     latest = client.get(f"/api/teacher/cases/{CASE_ID}/versions/1", headers=teacher).json()
@@ -194,6 +198,13 @@ def test_stopping_an_old_version_does_not_affect_newer_or_fall_back(tmp_path, mo
         json={"review_date": date.today().isoformat(), "confirm_medical_review": True},
     )
     assert published_two.status_code == 200, published_two.text
+    base = f"/api/teacher/cases/{CASE_ID}/versions"
+    old = client.get(f"{base}/1/training-impact", headers=teacher).json()
+    new = client.get(f"{base}/2/training-impact", headers=teacher).json()
+    assert old["current_version"] == 2 and old["tasks"] == []
+    assert [s["session_id"] for s in old["sessions"]] == [prior_id]
+    assert [t["assignment_id"] for t in new["tasks"]] == [task["id"]]
+    assert new["sessions"] == []
     assert [(c["public_id"], c["version"]) for c in client.get("/api/cases", headers=student).json()] == [(public_id, 2)]
 
     # Stopping v1 must not hurt the newer published v2.
@@ -259,7 +270,21 @@ def test_assignment_start_respects_stop_and_resumes_an_open_session(tmp_path, mo
     assert second.status_code == 200
     session_id = second.json()["session_id"]
     assert session_id != first_sealed
+    impact = f"/api/teacher/cases/{CASE_ID}/versions/1/training-impact"
+    assert client.get(impact, headers=student).status_code == 403
+    main.ACCOUNTS.create("other_teacher", TEACHER[1], "teacher", "另一教师", must_change=False)
+    other = login(client, "other_teacher", TEACHER[1])
+    own = client.get(impact, headers=other).json()
+    assert own["sessions"] == [] and own["tasks"] == []
+    preview = client.get(impact, headers=teacher).json()
+    assert preview["tasks"] == [{"assignment_id": assignment_id, "class_name": "停止新训练测试班",
+                                 "title": "停止入口测试"}]
+    score = client.get(f"/api/sessions/{first_sealed}/score", headers=student).json()
+    assert len(preview["sessions"]) == 2  # same learner in the seed and assignment classes
+    assert {r["session_id"]: (r["sealed"], r["total"], r["maximum"]) for r in preview["sessions"]} == {
+        first_sealed: (True, score["total_score"], score["max_score"]), session_id: (False, None, None)}
     stop(client, teacher)
+    assert client.get(impact, headers=teacher).json() == preview
     after = client.get("/api/assignments", headers=student).json()
     assert after[0]["latest_sealed_session_id"] == first_sealed
     assert after[0]["open_session_id"] == session_id
