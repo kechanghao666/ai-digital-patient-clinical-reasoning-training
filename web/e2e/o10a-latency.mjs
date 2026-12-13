@@ -265,7 +265,7 @@ async function measureAsk(page, sid, scenario, turnIndex, question, options = {}
   durations.click_to_saved_verified_ms = t.clickT !== null
     ? +(savedVerifiedT - t.clickT).toFixed(2) : null;
   const row = {
-    scenario, turn: turnIndex, question, request_id: posted.event.request_id, server_timing: posted.timing,
+    scenario, session_id: sid, turn: turnIndex, question, request_id: posted.event.request_id, server_timing: posted.timing,
     timings: { clickT: t.clickT, postT: t.postT, visibleT: t.visibleT, paintT: t.paintT, completeT, savedVerifiedT },
     durations_ms: durations,
     ui_latency_title: uiTitle,
@@ -628,6 +628,7 @@ async function measureO10Batch() {
   }
   evidence.o10 = {
     batch: o10Batch,
+    server_mode: mode,
     plan_sha256: createHash("sha256").update(readFileSync(O10_PLAN)).digest("hex"),
     plan_id: plan.plan_id,
     thresholds,

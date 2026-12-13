@@ -413,9 +413,12 @@ def test_o10_summary_cli_writes_report_with_traceable_denominator(tmp_path, monk
     out = tmp_path / "report"
     monkeypatch.setattr(sys, "argv", ["summarize_o10_latency.py", str(rows_path),
                                       "--out", str(out)])
-    assert summarize_o10_latency.main() == 0
+    assert summarize_o10_latency.main() == 1
     summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     report = summary["reports"][0]
+    assert report["observed_rows_pass"] and not report["pass"]
+    assert "frozen_questions_mismatch" in report["batch_errors"]
+    assert report["denominator"]["planned_first_attempts"] == 8
     assert report["denominator"]["first_attempts"] == 2
     assert report["first_visible_within_5s"]["numerator"] == 2
     assert report["historical_baselines"]["within_5s"] == 7
@@ -424,11 +427,89 @@ def test_o10_summary_cli_writes_report_with_traceable_denominator(tmp_path, monk
     assert all(row.get("file") for row in report["rows"])
 
 
+@pytest.mark.parametrize("batch", ["browser-eight", "release-24"])
+def test_frozen_o10_requires_independent_sessions_and_matching_receipts(batch):
+    import hashlib
+    from scripts.summarize_o10_latency import _batch_errors
+
+    plan = json.loads(O10_PLAN.read_bytes())
+    digest = hashlib.sha256(O10_PLAN.read_bytes()).hexdigest()
+    data = {"batch": batch, "plan_id": plan["plan_id"], "plan_sha256": digest,
+            "server_mode": "nexent", "thresholds": plan["thresholds"], "passed": True}
+    rows = []
+    for rep in range(1, plan["batches"][batch]["repetitions"] + 1):
+        for q in plan["batches"][batch]["questions"]:
+            rid, eid = f"r{len(rows)}", f"e{len(rows)}"
+            answer = q["expected"]
+            row = _latency_row(q["question"], 1200, 1300, case=q["case"], request_id=rid,
+                               visible=answer, posted=answer, saved=answer, expected=answer)
+            row.update(repetition=rep, session_id=f"{rep}-{q['case']}", saved_event_ids=[eid],
+                       posted_event={"event_id": eid, "answer": answer},
+                       adapter_trace={"trace": {"request_id": rid, "boundaries": [
+                           {"request_id": rid, "semantic": "submit_fact_selection_committed"}]}})
+            rows.append(row)
+    summary = summarize_o10_rows(rows)
+    assert summary["pass"] and not _batch_errors(data, summary, plan, digest)
+    assert "real_mode_unconfirmed" in _batch_errors(dict(data, server_mode="simulator"), summary, plan, digest)
+    assert "threshold_mismatch" in _batch_errors(dict(data, thresholds={}), summary, plan, digest)
+    assert "frozen_questions_mismatch" in _batch_errors(data, summarize_o10_rows(rows[:-1]), plan, digest)
+    rows[-1]["session_id"] = rows[0]["session_id"]
+    rows[0]["adapter_trace"]["trace"]["boundaries"] = []
+    rows[1]["saved_event_ids"] = []
+    rows[2]["request_id"] = rows[0]["request_id"]
+    rows[3]["question"] = rows[2]["question"]
+    assert set(_batch_errors(data, summarize_o10_rows(rows), plan, digest)) >= {
+        "invalid_session_group", "duplicate_or_replayed_event", "frozen_questions_mismatch",
+        "saved_event_unconfirmed", "trusted_commit_unconfirmed"}
+
+
+def test_o10_errors_invalid_timings_and_unlabelled_retries_cannot_pass():
+    row = _latency_row("q", 100, 200)
+    assert not summarize_o10_rows([dict(row, error="request failed")])["pass"]
+    assert not summarize_o10_rows([dict(row, attempt_index=2)])["denominator"]["first_attempts"]
+    assert not summarize_o10_rows([_latency_row("q", -1, 200)])["pass"]
+    assert not summarize_o10_rows([_latency_row("q", 200, 100)])["pass"]
+
+
 def test_report_redaction_removes_authorization_and_token_text():
     text = redact_text("Authorization: Bearer super-secret-token api_key=abc123")
     assert "super-secret-token" not in text
     assert "abc123" not in text
     assert "<redacted>" in text
+
+
+def test_o9_formal_gate_rejects_reused_sessions_drift_and_incomplete_originals(tmp_path):
+    from scripts.o9_three_runs import _input_digest, _read_plan
+
+    plan, digest = _read_plan(O9_PLAN)
+    store = CaseStore(ROOT / "cases")
+    report = {"plan": {"sha256": digest}, "config": {"server_mode": "nexent"}, "cases": []}
+    for target in plan["cases"]:
+        case = store.get(target["case_id"], target["case_version"])
+        runs = []
+        for n in range(1, 4):
+            sid = f"{target['public_id']}-{n}"
+            run = _run(sid, n, session=sid, items=[
+                _item(i.item_id, i.weight, i.weight, i.stage) for i in case.rubric])
+            run["score_items"].append(_item("exam_stewardship", 1, 1, "检查选择"))
+            run.update(case_public_id=target["public_id"], case_version=case.version,
+                       input_sha256=_input_digest(target, digest))
+            run["feedback"]["teacher"].update(session_id=sid, original={
+                "source": "nexent", "items": _feedback_all()})
+            runs.append(run)
+        report["cases"].append(dict(target, runs=runs))
+    assert _summarize([report], tmp_path)["formal_o9_pass"]
+    a, b, c = report["cases"][0]["runs"]
+    b["session_id"] = a["session_id"]
+    c["input_sha256"] = "other"
+    a["feedback"]["teacher"]["original"]["items"].pop()
+    a["feedback"]["teacher"]["editable_items"] = _feedback_all()
+    for run in (a, b, c):
+        run["score_items"].pop()
+    result = _summarize([report], tmp_path)
+    assert not result["formal_o9_pass"]
+    assert {e.split(":")[-1] for e in result["formal_errors"]} >= {
+        "teacher_original_unconfirmed", "rubric_mismatch", "missing_or_reused_session", "input_mismatch"}
 
 
 def test_o9_subset_cannot_pass_full_gate(tmp_path):

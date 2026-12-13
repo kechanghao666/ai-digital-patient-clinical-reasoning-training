@@ -83,6 +83,9 @@ def direction_from_item(item: dict[str, Any]) -> str:
 def _feedback_items(run: dict[str, Any]) -> list[dict[str, Any]]:
     feedback = run.get("feedback") or {}
     teacher = feedback.get("teacher") or {}
+    original = teacher.get("original") or {}
+    if isinstance(original.get("items"), list):
+        return original["items"]
     if isinstance(teacher.get("editable_items"), list):
         return teacher["editable_items"]
     student = feedback.get("student") or {}
@@ -299,7 +302,7 @@ def merge_o9_reports(reports: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def _duration(row: dict[str, Any], key: str) -> float | None:
     value = (row.get("durations_ms") or {}).get(key)
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if not typeof_number(value) or not math.isfinite(value) or value < 0:
         return None
     return float(value)
 
@@ -382,22 +385,23 @@ def normalize_o10_row(row: dict[str, Any], thresholds: dict[str, Any] | None = N
     retry_of = row.get("retry_of")
     attempt_index = row.get("attempt_index", 1)
     waiting = is_waiting_text(visible) if visible else False
-    visible_valid = bool(visible) and not waiting and posted is not None and visible == posted
+    visible_valid = not error and bool(visible) and not waiting and posted is not None and visible == posted
     saved_count = row.get("saved_event_count")
     saved_valid = (bool(saved) and posted is not None and saved == posted
-                   and isinstance(saved_count, int) and saved_count == 1)
+                   and type(saved_count) is int and saved_count == 1)
     correct = expected is None or visible == expected
     first_ms = _duration(row, "click_to_first_visible_ms")
     complete_ms = _duration(row, "click_to_complete_visible_ms")
     within5 = first_ms is not None and first_ms <= first_threshold
     saved_ms = _duration(row, "click_to_saved_verified_ms")
     within60 = (complete_ms is not None and saved_ms is not None
-                and max(complete_ms, saved_ms) <= complete_threshold)
-    counted = retry_of in (None, "") and not replayed
+                and complete_ms <= saved_ms <= complete_threshold
+                and (first_ms is None or first_ms <= complete_ms))
+    counted = retry_of in (None, "") and not replayed and attempt_index == 1
     reasons: list[str] = []
     if replayed:
         reasons.append("same_session_replay")
-    if retry_of:
+    if retry_of or attempt_index != 1:
         reasons.append("retry")
     if error:
         reasons.append("request_error")
@@ -415,6 +419,9 @@ def normalize_o10_row(row: dict[str, Any], thresholds: dict[str, Any] | None = N
         reasons.append("missing_complete_ms")
     if saved_ms is None:
         reasons.append("missing_saved_verified_ms")
+    if complete_ms is not None and ((first_ms is not None and first_ms > complete_ms)
+                                    or (saved_ms is not None and saved_ms < complete_ms)):
+        reasons.append("invalid_timing_order")
     if max(complete_ms or 0, saved_ms or 0) > complete_threshold:
         reasons.append("complete_or_saved_over_deadline")
     if first_ms is not None and not within5:
@@ -459,7 +466,7 @@ def summarize_o10_rows(rows: Iterable[dict[str, Any]], thresholds: dict[str, Any
                        batch: str | None = None, historical: dict[str, Any] | None = None) -> dict[str, Any]:
     normalized = [normalize_o10_row(row, thresholds) for row in rows]
     first = [row for row in normalized if row["counted_first_attempt"]]
-    retries = [row for row in normalized if row.get("retry_of")]
+    retries = [row for row in normalized if "retry" in row["invalid_reasons"]]
     replays = [row for row in normalized if row.get("replayed")]
     failures = [row for row in first if row["invalid_reasons"]]
     first_visible = _rate(sum(1 for row in first if row["within_5s"] and row["visible_valid"]), len(first))
@@ -538,6 +545,8 @@ def render_o9_markdown(summary: dict[str, Any]) -> str:
     lines = [
         "# O9 三次独立运行汇总",
         "",
+        f"- 正式批次通过：{summary.get('formal_o9_pass', '未核验')}；"
+        f"证据问题：{', '.join(summary.get('formal_errors', [])) or '无'}",
         f"- 判定：{'通过（仅表示三次方向一致）' if summary['pass'] else '未通过/未完成'}",
         f"- 病例数：{summary['totals']['cases']}；完成首次尝试：{summary['totals']['runs_completed']}/"
         f"{summary['totals']['runs_required']}；失败：{summary['totals']['runs_failed']}；重试：{summary['totals']['retries']}",

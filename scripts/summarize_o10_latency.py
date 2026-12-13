@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -33,10 +34,62 @@ def _load(path: Path) -> dict[str, Any] | None:
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
     if "o10" in data and isinstance(data["o10"], dict):
-        data = data["o10"]
+        data = {**data, **data["o10"]}
     if not isinstance(data.get("rows"), list):
         return None
     return data
+
+
+def _batch_errors(data: dict, summary: dict, plan: dict, digest: str) -> list[str]:
+    batch = plan["batches"].get(data.get("batch"))
+    if not batch:
+        return ["unknown_batch"]
+    errors = set()
+    if data.get("plan_id") != plan["plan_id"] or data.get("plan_sha256") != digest:
+        errors.add("plan_mismatch")
+    if data.get("thresholds") != plan["thresholds"]:
+        errors.add("threshold_mismatch")
+    if data.get("server_mode") != plan["required_server_mode"]:
+        errors.add("real_mode_unconfirmed")
+    if data.get("page_errors") or data.get("passed") is not True:
+        errors.add("browser_checks_not_passed")
+    if data.get("retry_of") or data.get("question_filter"):
+        errors.add("diagnostic_only")
+    first = [r for r in summary["rows"] if r["counted_first_attempt"]]
+    expected = [(i, q["case"], q["question"], q["expected"])
+                for i in range(1, batch["repetitions"] + 1) for q in batch["questions"]]
+    summary["denominator"]["planned_first_attempts"] = len(expected)
+    if [(r.get("repetition"), r.get("case"), r.get("question"), r.get("expected"))
+            for r in first] != expected:
+        errors.add("frozen_questions_mismatch")
+    sessions = {}
+    requests = set()
+    events = set()
+    for row in first:
+        sid, rid = row.get("session_id"), row.get("request_id")
+        event = row.get("posted_event") or {}
+        eid = event.get("event_id")
+        if not all(isinstance(x, str) and x.strip() for x in (sid, rid, eid)):
+            errors.add("missing_identifiers")
+            continue
+        key = (row.get("repetition"), row.get("case"))
+        if sessions.setdefault(key, sid) != sid:
+            errors.add("invalid_session_group")
+        if rid in requests or eid in events or event.get("replayed"):
+            errors.add("duplicate_or_replayed_event")
+        requests.add(rid)
+        events.add(eid)
+        if event.get("answer") != row.get("posted_answer") or eid not in (row.get("saved_event_ids") or []):
+            errors.add("saved_event_unconfirmed")
+        trace = (row.get("adapter_trace") or {}).get("trace") or {}
+        if trace.get("request_id") != rid or sum(
+            b.get("request_id") == rid and b.get("semantic") == "submit_fact_selection_committed"
+            for b in trace.get("boundaries") or []
+        ) != 1:
+            errors.add("trusted_commit_unconfirmed")
+    if len(set(sessions.values())) != len(sessions):
+        errors.add("invalid_session_group")
+    return sorted(errors)
 
 
 def main() -> int:
@@ -50,8 +103,8 @@ def main() -> int:
     for path in args.paths:
         data = _load(path)
         if data is None:
-            print(f"跳过：找不到 o10 rows：{path}", file=sys.stderr)
-            continue
+            print(f"找不到 o10 rows：{path}", file=sys.stderr)
+            return 2
         loaded.append((str(path), data))
     if not loaded:
         print("没有可汇总的 O10 证据", file=sys.stderr)
@@ -59,10 +112,11 @@ def main() -> int:
 
     out = (args.out or (args.paths[0] if args.paths[0].is_dir() else args.paths[0].parent)).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    thresholds = loaded[0][1].get("thresholds") or {}
-    batch_labels = {data.get("batch") for _, data in loaded}
+    raw_plan = (ROOT / "evaluation/o10_latency_plan_20261209.json").read_bytes()
+    plan = json.loads(raw_plan)
+    digest = hashlib.sha256(raw_plan).hexdigest()
+    thresholds = plan["thresholds"]
     reports = []
-    all_rows: list[dict[str, Any]] = []
     for source, data in loaded:
         rows = []
         for row in data.get("rows") or []:
@@ -74,36 +128,29 @@ def main() -> int:
         summary = summarize_o10_rows(rows, thresholds, batch=data.get("batch"),
                                      historical=data.get("historical"))
         summary["source"] = source
+        summary["server_mode"] = data.get("server_mode")
+        summary["plan_sha256"] = data.get("plan_sha256")
+        summary["batch_errors"] = _batch_errors(data, summary, plan, digest)
+        summary["observed_rows_pass"] = summary["pass"]
+        summary["pass"] = summary["observed_rows_pass"] and not summary["batch_errors"]
         reports.append(summary)
-        all_rows.extend(rows)
-
-    combined = None
-    if len(batch_labels) == 1:
-        combined = summarize_o10_rows(all_rows, thresholds, batch=next(iter(batch_labels)),
-                                      historical=None)
-        combined["source"] = "combined"
     result = {
         "kind": "o10-latency-report",
         "thresholds": thresholds,
         "files": [source for source, _ in loaded],
         "reports": reports,
-        "combined": combined,
+        "combined": None,
         "notice": "历史基线单列，不并入本轮分母；型号/推理档未出现在回执中，按未记录输出。",
     }
     (out / "summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                                       encoding="utf-8")
-    markdown = ["# O10 真实学生页面计时汇总", ""]
+    markdown = ["# O10 学生页面计时汇总（各次运行独立统计）", ""]
     for report in reports:
         markdown.append(f"## {report.get('batch') or '未记录批次'}")
         markdown.append(f"来源：{report['source']}")
+        markdown.append(f"冻结批次通过：{report['pass']}；核验问题：{', '.join(report['batch_errors']) or '无'}")
         markdown.append("")
         markdown.append(render_o10_markdown(report).split("\n", 1)[1])
-    if combined is not None:
-        markdown.append("## 合并（同批次）")
-        markdown.append(render_o10_markdown(combined).split("\n", 1)[1])
-    else:
-        markdown.append("## 合并")
-        markdown.append("输入包含多个批次，未合并分母；请分别查看各批次。")
     (out / "report.md").write_text("\n".join(markdown), encoding="utf-8")
     passed = all(report["pass"] for report in reports)
     print(json.dumps({
@@ -113,7 +160,7 @@ def main() -> int:
              "first_visible_within_5s": report["first_visible_within_5s"],
              "complete_and_saved_within_60s": report["complete_and_saved_within_60s"],
              "failures": len(report["failures"]), "retries": len(report["retries"]),
-             "pass": report["pass"]}
+             "batch_errors": report["batch_errors"], "pass": report["pass"]}
             for report in reports
         ],
         "passed": passed,

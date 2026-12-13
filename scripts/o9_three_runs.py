@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.o9_o10_reporting import (  # noqa: E402
+    STAGES,
     UNRECORDED_MODEL,
     base_url_origin,
     canonical_json,
@@ -144,6 +145,11 @@ def _record_event(events: dict[str, dict[str, Any]], label: str, event: dict[str
     }
 
 
+def _input_digest(case: dict, plan_sha256: str) -> str:
+    return sha256_canonical({"plan_sha256": plan_sha256, "public_id": case["public_id"],
+                             "case_version": case.get("case_version"), "actions": case.get("actions")})
+
+
 def _run_case(api: Api, teacher_api: Api | None, student_owner_id: str,
               case: dict[str, Any], attempt_index: int, retry_of: str | None,
               teacher_auth_mode: str, plan_sha256: str,
@@ -158,12 +164,7 @@ def _run_case(api: Api, teacher_api: Api | None, student_owner_id: str,
         "public_id": public_id,
         "case_id_plan": case.get("case_id"),
         "case_version_plan": case.get("case_version"),
-        "input_sha256": sha256_canonical({
-            "plan_sha256": plan_sha256,
-            "public_id": public_id,
-            "case_version": case.get("case_version"),
-            "actions": case.get("actions"),
-        }),
+        "input_sha256": _input_digest(case, plan_sha256),
         "started_at": _now(),
         "request_log": [],
         "actions": [],
@@ -423,6 +424,59 @@ def _write(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _formal_errors(reports: list[dict], merged: list[dict]) -> list[str]:
+    from backend.app.case_store import CaseStore
+    from backend.app.scoring import STEWARDSHIP_ITEM
+
+    plan, digest = _read_plan(PLAN_PATH)
+    expected = {case["public_id"]: case for case in plan["cases"]}
+    errors = set()
+    if {case["public_id"] for case in merged} != set(expected):
+        errors.add("case_set_mismatch")
+    if any(report.get("plan", {}).get("sha256") != digest for report in reports):
+        errors.add("plan_mismatch")
+    store = CaseStore(ROOT / "cases")
+    seen = set()
+    for case in merged:
+        pid = case["public_id"]
+        target = expected.get(pid)
+        if not target:
+            continue
+        version = target["case_version"]
+        if case.get("case_id") != target["case_id"] or case.get("case_version") != version:
+            errors.add(f"{pid}:case_mismatch")
+        rubric = store.get(target["case_id"], version).rubric
+        required = {(item.item_id, item.stage, item.weight) for item in rubric}
+        required.add((STEWARDSHIP_ITEM, "检查选择", 1.0))
+        runs = [r for r in case["runs"] if not r.get("retry_of")]
+        if sorted(r.get("attempt_index", 0) for r in runs) != list(range(1, plan["runs_per_case"] + 1)):
+            errors.add(f"{pid}:attempts_mismatch")
+        for run in runs:
+            label = f"{pid}#{run.get('attempt_index')}"
+            sid = run.get("session_id")
+            if not sid or sid in seen:
+                errors.add(f"{label}:missing_or_reused_session")
+            seen.add(sid)
+            if (run.get("case_public_id") != pid or run.get("case_version") != version
+                    or run.get("input_sha256") != _input_digest(target, digest)):
+                errors.add(f"{label}:input_mismatch")
+            items = run.get("score_items") or []
+            if (len(items) != len(required)
+                    or {(i.get("item_id"), i.get("stage"), i.get("max_score")) for i in items} != required
+                    or any(type(i.get("score")) not in (int, float)
+                           or not 0 <= i["score"] <= i["max_score"] for i in items)):
+                errors.add(f"{label}:rubric_mismatch")
+            teacher = (run.get("feedback") or {}).get("teacher") or {}
+            original = teacher.get("original") or {}
+            feedback = original.get("items") or []
+            if (teacher.get("session_id") != sid or original.get("source") != plan["require_feedback_source"]
+                    or teacher.get("original_validation_error") or len(feedback) != len(STAGES)
+                    or {item.get("stage") for item in feedback} != set(STAGES)
+                    or not all(str(item.get("comment") or "").strip() for item in feedback)):
+                errors.add(f"{label}:teacher_original_unconfirmed")
+    return sorted(errors)
+
+
 def _summarize(reports: list[dict[str, Any]], out: Path) -> dict[str, Any]:
     from scripts.o9_o10_reporting import merge_o9_reports
 
@@ -440,10 +494,9 @@ def _summarize(reports: list[dict[str, Any]], out: Path) -> dict[str, Any]:
     ]
     summary["pass"] = bool(summary["pass"] and not summary["version_conflicts"]
                            and not summary["duplicate_runs"])
-    expected = {row["public_id"]: row["case_version"] for row in _read_plan(PLAN_PATH)[0]["cases"]}
-    observed = {row["public_id"]: row["case_version_plan"] for row in summary["cases"]}
+    summary["formal_errors"] = _formal_errors(reports, merged)
     summary["formal_o9_pass"] = bool(
-        summary["pass"] and real_modes == {"nexent"} and observed == expected
+        summary["pass"] and real_modes == {"nexent"} and not summary["formal_errors"]
     )
     summary["source_reports"] = [report.get("report_id") for report in reports]
     summary["output"] = str(out)
