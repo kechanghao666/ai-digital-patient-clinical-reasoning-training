@@ -1,5 +1,7 @@
 # 独立实例复验清单
 
+**12 月 14 日追加复测**　[安装源码 5471873](https://gitcode.com/kechanghao/AgentsHub/tree/5471873cfc43fe97ff7057caa1a88dd324e4249a) · [逐批结果](https://gitcode.com/kechanghao/AgentsHub/blob/5471873cfc43fe97ff7057caa1a88dd324e4249a/docs/evidence/2026-12-14-close/README.md)。Nexent 会话容量调整后，24 问首次正确、五秒内可见且六十秒内保存均通过。带班级的五例三轮复测依次完成 13、15、15 次，每批 15 次。后两批均五例方向一致，先前的容量和超时失败另列。医学审核、正式教学和目标实例验收待完成。
+
 **2026 年 12 月 14 日联调。** 新版工程及安装基线 [e779e38](https://gitcode.com/kechanghao/AgentsHub/tree/e779e38cb4ed839161911bed614cf5e27cd1a380) 含前端构建、[复测记录](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/README.md)和[五分钟师生演示](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/student-teacher.mp4)。视频用合成教学数据和规则模拟器。真实 Nexent 五例三轮 O9 首批 14/15，CASE-002 第二轮反馈 502，第二批 15/15 且五例方向一致。O10 首答正确且五秒内可见、正确保存且六十秒内完成均 24/24。平台档位实传、目标实例重新导入、临床与真人教学评审待验证。以下保留各批次原始结果。
 
 > 状态说明：
