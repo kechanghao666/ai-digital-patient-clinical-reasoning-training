@@ -46,7 +46,7 @@
 
 #### 官方课题逐项覆盖与证据入口（2026-12-08 核对）
 
-本节对应课题 1 及对所有课题适用的开发、交付、验收要求。官方 main 为 `8b3212cb9cc5dbf6d4e14ec410cdb8dc3d90bc07`，需求包、README、MIT 许可证的 Git 对象与归档一致，公告 #26 正文的 SHA-256 与归档一致。按[需求包通用部分及课题 1](evidence/official-20261127/requirements.md)、[活动公告与办理规则](evidence/official-20261127/announcement.md)、[仓库导入与提交规范](evidence/official-20261127/upstream-readme.md)执行。项目代号 O1–O15 便于查证；各条实测结果、待办与批次日期见[官方证据台账](官方要求核对.md)。
+本节对应课题 1 及对所有课题适用的开发、交付、验收要求。2026-12-13 复核官方 main `a8ead3a02b82618fb50aacd25bf0051bb81260cf`，需求包、README、MIT 许可证的 Git 对象与归档一致。公告 #26 采用归档记录，本次未取得新评论或延期确认。按[需求包通用部分及课题 1](evidence/official-20261127/requirements.md)、[活动公告与办理规则](evidence/official-20261127/announcement.md)、[仓库导入与提交规范](evidence/official-20261127/upstream-readme.md)执行。项目代号 O1–O15 便于查证；各条实测结果、待办与批次日期见[官方证据台账](官方要求核对.md)。
 
 | 官方来源与范围 | 第一阶段实施或验收时逐项检查 |
 | --- | --- |
