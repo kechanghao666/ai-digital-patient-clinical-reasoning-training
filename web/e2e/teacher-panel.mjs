@@ -207,6 +207,22 @@ try {
     stack.child.stdin.write(command + "\n");
   });
   await page.goto(stack.base + "/#/teacher/cases");
+  const basis = heading("评分环节依据");
+  for (const [version, located, candidate] of [[2, 7, 6], [1, 0, 0]]) {
+    await page.locator("button.list-item").filter({hasText:"CASE-002"}).filter({hasText:`v${version}`}).click();
+    await basis.getByText(new RegExp(`已定位 ${located} / 候选 ${candidate}`)).waitFor();
+    const rows = basis.locator("tbody tr");
+    if (version === 2) {
+      const diagnostic = rows.filter({has:page.getByText("acute_appendicitis", {exact:true})});
+      const ultrasonography = rows.filter({has:page.getByText("ex_us", {exact:true})});
+      ok("APPY v2 证据计数与诊断候选一致", await rows.count() === 13
+        && await diagnostic.getByText(/AIR、AAS、PAS/).count() === 1
+        && await diagnostic.locator('a[href*="doi.org/10.1001/jamasurg.2025.6218"]').count() === 1
+        && await ultrasonography.getByText("仅有候选文献（待核对原文）", {exact:true}).count() === 1);
+    } else {
+      ok("APPY v1 不继承 v2 依据", await rows.count() === 13 && await rows.locator("a").count() === 0);
+    }
+  }
   await page.getByRole("button").filter({ hasText: "合成资质发布探针" }).click();
   const publishButton = page.getByRole("button", { name: "确认审核并发布", exact: true });
   await publishButton.waitFor();

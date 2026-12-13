@@ -323,6 +323,23 @@ def test_cap_dyspnea_and_appy_exam_have_teaching_settings_and_candidate_literatu
         assert record["sources"]
 
 
+def test_appy_wses_full_supplement_is_visible_without_overstating_candidate_support():
+    data = _basis("APPY-001", 2)
+    items = {i["item_id"]: i for s in data["stages"] for i in s["items"]}
+    for item_id in ("ex_us", "ureteral_stone", "gastroenteritis", "acute_appendicitis",
+                    "surgical_consult", "fluids_antibiotics"):
+        item = items[item_id]
+        assert item["status"] == "candidate_literature"
+        source, = item["basis"][0]["sources"]
+        assert source["source_id"] == "src_appy_wses_2025"
+        assert "Supplemental Online Content" in source["locator"]
+        assert item["basis"][0]["teaching_setting"]
+    assert "CT 不易取得" in items["ex_us"]["basis"][0]["support"]
+    assert "未规定" in items["surgical_consult"]["basis"][0]["support"]
+    assert data["summary"]["items_with_specific_location"] == 7
+    assert data["summary"]["items_with_candidate_literature"] == 6
+
+
 def test_pending_clinical_questions_remain_pending_not_reviewed():
     for case_id, version in LATEST.items():
         data = _basis(case_id, version)
