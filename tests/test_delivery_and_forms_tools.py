@@ -60,6 +60,7 @@ def _protected_export(name: str, *, with_secrets: bool = True, role: str = "pati
         ]
     for tool in tools:
         tool["source"] = "mcp"
+        tool["usage"] = "digital_patient_trusted"
     agent = {
         "agent_id": 7,
         "name": name,
@@ -77,7 +78,8 @@ def _protected_export(name: str, *, with_secrets: bool = True, role: str = "pati
         agent["api_key"] = "sk-synthetic-secret-000000000001"
         agent["auth_note"] = "access_token=zyxwv9876543210abcd"
         agent["callback_url"] = "http://callback.example:9000/hook?key=abc123456789"
-    return {"agent_id": 7, "agent_info": {"7": agent}}
+    return {"agent_id": 7, "agent_info": {"7": agent},
+            "mcp_info": [{"mcp_server_name": "digital_patient_trusted"}]}
 
 
 # --- delivery export preparation ------------------------------------------------

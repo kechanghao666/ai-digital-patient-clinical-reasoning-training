@@ -19,13 +19,14 @@ def package(tmp_path):
         names = (['get_turn_context', 'submit_fact_selection'] if name == 'agent.json'
                  else ['get_sealed_review', 'search_teaching_basis', 'submit_feedback'])
         agent = {'agent_id': 1, 'prompt': 'fixture', 'allow_chat_metadata': True,
-                 'tools': [{'name': n, 'source': 'mcp'} for n in names]}
+                 'tools': [{'name': n, 'source': 'mcp', 'usage': 'digital_patient_trusted'} for n in names]}
         if name == 'feedback/agent.json':
             agent['tools'][1]['inputs'] = repr({
                 'turn_token': {'type': 'string'}, 'query': {'type': 'string'},
                 'stage': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None},
             })
-        path.write_text(json.dumps({'agent_id': 1, 'agent_info': {'1': agent}}), encoding='utf-8')
+        path.write_text(json.dumps({'agent_id': 1, 'agent_info': {'1': agent},
+                                    'mcp_info': [{'mcp_server_name': 'digital_patient_trusted'}]}), encoding='utf-8')
     return tmp_path
 
 
@@ -83,6 +84,17 @@ def test_role_tool_contract(package, role, change, ok):
         agent['allow_chat_metadata'] = False
     path.write_text(json.dumps(data), encoding='utf-8')
     assert verify(package)['offline_verified'] is ok
+
+
+@pytest.mark.parametrize('filename', EXPORTS)
+@pytest.mark.parametrize('field', ['usage', 'mcp_server_name'])
+def test_mismatched_registration_blocks_delivery(package, filename, field):
+    path = package / filename
+    data = json.loads(path.read_text(encoding='utf8'))
+    target = data['mcp_info'][0] if field == 'mcp_server_name' else data['agent_info']['1']['tools'][0]
+    target[field] = 'old_registration'
+    path.write_text(json.dumps(data), encoding='utf8')
+    assert verify(package)['exports'][filename] == 'invalid'
 
 
 def test_public_registration_name_matches_exported_bindings():
