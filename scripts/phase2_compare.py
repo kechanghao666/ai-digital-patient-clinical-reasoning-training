@@ -27,6 +27,17 @@ QUESTIONS = [
 STAGES = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"]
 
 
+def cosine(a, b):
+    if not a or len(a) != len(b) or any(
+        type(x) not in (int, float) or not math.isfinite(x) for vector in (a, b) for x in vector
+    ):
+        raise ValueError("invalid embedding")
+    na, nb = math.hypot(*a), math.hypot(*b)
+    if not na or not nb or not math.isfinite(max(na, nb)):
+        raise ValueError("invalid embedding norm")
+    return math.fsum((x / na) * (y / nb) for x, y in zip(a, b, strict=True))
+
+
 def model_receipt(obj, requested):
     returned = obj.get("model")
     if not returned:
@@ -107,7 +118,7 @@ def main():
                     raise ValueError("incomplete vectors")
                 q, *v = [a["embedding"] for a in data]
                 def sim(j):
-                    return sum(a*b for a,b in zip(q,v[j],strict=True))/(math.hypot(*q)*math.hypot(*v[j]))
+                    return cosine(q, v[j])
                 return ranking(sorted(range(2), key=sim, reverse=True))
             trial("embedding", i, rep, dict(model="xop3qwen8bembedding", input=[query]+docs),
                   "/v2/embeddings", vectors)

@@ -13,9 +13,9 @@ import httpx
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 if __package__:
-    from .phase2_compare import HOST, OCR, model_receipt
+    from .phase2_compare import HOST, OCR, cosine, model_receipt
 else:
-    from phase2_compare import HOST, OCR, model_receipt
+    from phase2_compare import HOST, OCR, cosine, model_receipt
 
 
 def checklist(index, font, blurred=False):
@@ -141,9 +141,9 @@ def main():
             if [d["index"] for d in data] != list(range(6)):
                 raise ValueError("incomplete vectors")
             q, *v = [d["embedding"] for d in data]
-            def cosine(j):
-                return sum(x*y for x, y in zip(q, v[j], strict=True))/(math.hypot(*q)*math.hypot(*v[j]))
-            order = sorted(range(5), key=cosine, reverse=True)
+            def similarity(j):
+                return cosine(q, v[j])
+            order = sorted(range(5), key=similarity, reverse=True)
             return dict(order=order, **ranking(order, i))
 
         before = run("/v2/embeddings", dict(model="xop3qwen8bembedding", input=[query]+docs), i, vectors)

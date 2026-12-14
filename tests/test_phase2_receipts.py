@@ -1,5 +1,13 @@
 import pytest
 
+from scripts.phase2_compare import cosine
+
+
+@pytest.mark.parametrize("bad", [[0, 0], [True, 0], [1], [float("nan"), 0], [float("inf"), 0]])
+def test_invalid_embedding_cannot_win_by_sort_order(bad):
+    with pytest.raises(ValueError):
+        cosine([1, 0], bad)
+
 from scripts.phase2_holdout import check_reserved, check_sheet, model_receipt, ranking
 from scripts.phase2_multifield import cases
 
