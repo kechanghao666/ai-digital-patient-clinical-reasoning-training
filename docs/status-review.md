@@ -2,7 +2,7 @@
 
 [12 月 14 日后续复测与 20 批任务台账](evidence/2026-12-14-close/README.md)记录问诊、平台容量、模型、多机构演练与版本回退。此前结果保留。
 
-**2026-12-14 当前复核（文档 HEAD `2c004cc`；已测应用代码 `f7b5847`；官方交付副本 `2a476d7`）。** 全量 pytest 1221 项、前端 typecheck、临时目录构建、OpenAPI 路由核对和 `git diff --check` 均通过；受跟踪的 `web/dist` 未覆盖。`a4ec35a`、`f7b5847` 分别拆出学生练习配对和反馈 API 路由，`2c004cc` 只更新文档。本地工作区在文档提交后干净。本地预览端口 8000 返回 200，health 报告 patient adapter 为 Nexent、问诊 single、反馈 compact。GitHub PR #1 仍 OPEN/CLEAN，head `bd26f5a`；本地分支较远端领先 34 个提交，按既定要求不推 GitHub。GitCode MR !254 仍 OPEN，head `e2638af`，API base 为 `a8ead3a`，实时远端 main 为 `b331161`；API 显示执行者没有 PUSH 权限，不能自行合入。详情和测量边界见[当前工程复核](evidence/2026-12-14-close/README.md)。第一阶段仍未通过正式验收，临床签审 0/25；第二阶段仍缺候选统一盲测及平台推理档回执；第三阶段尚有主入口职责迁移、真人任务观察与独立机构复建。
+**2026-12-14 工程复核。** 应用 `2deb9f2` 全量 pytest 1245 项通过；`9896b2c` 另加两项模型回执与空栏测试，专项通过。前端类型检查、隔离构建、师生联合 18/18 和双向恢复各 18 项通过。见[20 批台账和待办](evidence/2026-12-14-close/README.md)。官方 ModelEngine/AgentsHub `main` 是 `a8ead3a`，`b331161` 是个人 fork 的 `main`。同步前 MR !254 为 `e2638af`，六文件范围核对通过。GitHub 暂停推送，合入由主办方处理。
 
 **2026-12-14 更新。** [新版交付及未完成验收项](evidence/2026-12-14-release/README.md)以 9784826 为代码基线。新版工作台与独立异议路由已落地。下文较早批次保留作对照。
 
