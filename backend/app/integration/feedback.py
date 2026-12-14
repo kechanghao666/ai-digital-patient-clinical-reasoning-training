@@ -612,6 +612,7 @@ class FeedbackService:
         }
         if current.status != turn_states.SUBMITTED:
             self.turns.cancel(turn.turn_id, "no_feedback")
+            self.turns.record_boundary(turn.turn_id, "nexent_submission_missing", run.missing_submission_detail(calls))
             logger.warning(
                 "nexent_submission_missing role=feedback elapsed_ms=%d first_final_event_ms=%s tool_calls=%d successful_tool_calls=%d",
                 run.total_ms, run.first_final_event_ms, len(calls), sum(call["ok"] for call in calls),

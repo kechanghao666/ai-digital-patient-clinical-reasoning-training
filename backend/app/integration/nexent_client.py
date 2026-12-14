@@ -186,6 +186,18 @@ class NexentRun:
     # None when the run ended by the model stream completing instead.
     trusted_completion_ms: int | None = None
 
+    def missing_submission_detail(self, calls) -> str:
+        """Keep timings and attempt counts when the stream ended without a trusted result."""
+        return json.dumps({
+            "nexent_request_id": self.request_id,
+            "elapsed_ms": self.total_ms,
+            "first_event_ms": self.first_event_ms,
+            "first_final_event_ms": self.first_final_event_ms,
+            "attempt_summary": self.attempt_summary,
+            "tool_calls": len(calls),
+            "successful_tool_calls": sum(bool(call["ok"]) for call in calls),
+        }, separators=(",", ":"))
+
 
 class NexentClient:
     """Northbound SSE client. One run per call; tools make automatic retries unsafe.

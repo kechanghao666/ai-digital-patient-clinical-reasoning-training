@@ -282,3 +282,20 @@ def test_partial_history_is_not_missing_from_feedback(tmp_path, monkeypatch, cas
     history = next(x for x in feedback.json()["items"] if x["stage"] == "病史采集")
     assert direction in history["improvement"]
     assert hidden not in prompt + history["improvement"] + history["comment"]
+
+
+def test_compact_corrections_identify_structure_without_echoing_input():
+    from app.integration.tools import compact_item_error
+
+    rows = [dict(stage=stage, comment="private", improvement="private") for stage in FEEDBACK_STAGES]
+    assert compact_item_error(rows) is None
+    for bad, expected in [
+        (rows[:-1], "五项"),
+        ([None, *rows[1:]], "对象"),
+        ([dict(rows[0], private=1), *rows[1:]], "多余字段"),
+        ([{"stage": "private"}, *rows[1:]], "缺少字段"),
+        ([dict(rows[0], stage=["private"]), *rows[1:]], "以下环节"),
+        ([rows[1], *rows[1:]], "重复"),
+    ]:
+        problem = compact_item_error(bad)
+        assert expected in problem and "private" not in problem

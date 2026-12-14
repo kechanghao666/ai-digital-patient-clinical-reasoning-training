@@ -45,6 +45,29 @@ def sealed_transitions(state: SessionState, case: CaseDefinition) -> dict[str, l
     return rows
 
 
+def compact_item_error(items) -> str | None:
+    """Give actionable validation errors without copying any submitted data into the audit."""
+    expected = {"stage", "comment", "improvement"}
+    stages = "、".join(FEEDBACK_STAGES)
+    if not isinstance(items, list) or len(items) != len(FEEDBACK_STAGES):
+        return f"请一次提交五项列表，每个环节各一项（{stages}）"
+    seen = set()
+    for index, item in enumerate(items, 1):
+        if not isinstance(item, dict):
+            return f"第{index}项应为包含 stage、comment、improvement 的对象"
+        if missing := expected.difference(item):
+            return f"第{index}项缺少字段 " + "、".join(sorted(missing))
+        if set(item) != expected:
+            return f"第{index}项有多余字段，仅保留 stage、comment、improvement"
+        stage = item["stage"]
+        if not isinstance(stage, str) or stage not in FEEDBACK_STAGES:
+            return f"第{index}项 stage 应为以下环节之一（{stages}）"
+        if stage in seen:
+            return f"第{index}项 stage 重复，每个环节只写一次（{stages}）"
+        seen.add(stage)
+    return None
+
+
 def _fail(code: str, message: str) -> dict[str, Any]:
     return {"ok": False, "error": code, "message": message}
 
@@ -278,14 +301,9 @@ class TrustedToolService:
                 basis = feedback_stage_basis(self.knowledge, case)
                 if set(basis) != set(FEEDBACK_STAGES):
                     return _fail("basis_unavailable", "each stage requires applicable teaching basis")
-                if not isinstance(items, list) or len(items) != len(FEEDBACK_STAGES) or any(
-                    not isinstance(item, dict)
-                    or set(item) != {"stage", "comment", "improvement"}
-                    or not isinstance(item["stage"], str)
-                    or item["stage"] not in FEEDBACK_STAGES
-                    for item in items
-                ):
-                    return _fail("invalid_feedback", "compact items require stage, comment and improvement only")
+                problem = compact_item_error(items)
+                if problem:
+                    return _fail("invalid_feedback", problem)
                 transitions = sealed_transitions(state, case)
                 submission = [
                     {

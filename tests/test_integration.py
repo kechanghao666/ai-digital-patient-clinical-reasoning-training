@@ -301,6 +301,11 @@ def test_agent_that_skips_tools_can_retry_without_recording_and_token_dies(tmp_p
     response = env.ask(sid, "有高血压吗", "r1")
     assert response.status_code == 502
     assert env.stored_events(sid) == []
+    import sqlite3
+    with sqlite3.connect(env.settings.integration_db_path) as db:
+        raw, = db.execute("SELECT detail FROM turn_boundaries WHERE semantic='nexent_submission_missing'").fetchone()
+    assert "高血压" not in raw and seen["token"] not in raw
+    assert json.loads(raw)["tool_calls"] == 0
     late = env.service.submit_fact_selection(seen["token"], ["f_hx_htn"])
     assert late["ok"] is False and late["error"] == "turn_cancelled"
     env.agent = select("f_hx_htn")

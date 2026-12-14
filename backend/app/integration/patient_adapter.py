@@ -118,6 +118,7 @@ class NexentPatientAdapter:
             ids = list((current.submission or {}).get("fact_ids", []))
             return PatientSelection(fact_ids=ids, source="nexent", trace=trace)
         self.turns.cancel(turn.turn_id, "no_selection")
+        self.turns.record_boundary(turn.turn_id, "nexent_submission_missing", run.missing_submission_detail(calls))
         if current.cancel_reason == "state_changed":
             raise NexentError("state_changed", "Session changed during the model run")
         logger.warning(
