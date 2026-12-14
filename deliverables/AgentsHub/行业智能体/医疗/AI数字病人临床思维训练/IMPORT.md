@@ -45,7 +45,7 @@
 - 模型选 `spark-x2.5-1.7b`，病人角色输出预算 256 token。模型自定义请求参数为 `{"thinking":{"type":"disabled"}}`，迁移到不同编号的模型时应重绑该模型对应的覆盖项。
 - 不挂载教学知识库。
 - 必须设置 `allow_chat_metadata=true`。
-- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/nexent-integration.md)。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/nexent-integration.md)。
 
 ### 反馈智能体
 
@@ -78,6 +78,8 @@
 
 ## 参考文档
 
-- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/nexent-integration.md)
-- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/agent-config-draft.md)
-- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/deployment.md)
+- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/deployment.md)
+
+可选语音由产品后端本地推理。按[安装说明](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/voice.md)另装依赖和授权模型，未启用时仍支持文字。

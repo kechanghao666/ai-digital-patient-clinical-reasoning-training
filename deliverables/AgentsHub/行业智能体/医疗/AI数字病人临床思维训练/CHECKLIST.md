@@ -1,6 +1,10 @@
 # 独立实例复验清单
 
-**12 月 14 日当前工程基线**　[安装源码 `bd675e9`](https://gitcode.com/kechanghao/AgentsHub/tree/bd675e90e422d3d254ec6c6e16f76e698ae5d983) · [逐批结果](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/evidence/2026-12-14-close/README.md)。全量 pytest 1264 项通过，合成备份升级、回退各 18/18。新考核按开训配置生成反馈。连续问诊 20/20 为已暴露的模拟器工程回归，严格整事实主集 52/100、开发留出集 21/40。此前真实平台 O9 最近两批均为 15/15，O10 首次正确并按时显示、保存均为 24/24。临床签审、独立教学评测、目标实例回导和官方验收待完成。
+**12 月 14 日交付版本**　[安装源码 6e5cf21](https://gitcode.com/kechanghao/AgentsHub/tree/6e5cf21a7695a242ae96182f77503ee589e95c3d) · [逐项核对](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-14-final/README.md) · [五分钟教学演示](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-14-release/student-teacher.mp4) · [语音安装与许可](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/voice.md) · [可编辑转写图解](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-14-final/voice-demo.mp4)
+
+独立环境五例师生浏览器流程 90/90，全量 pytest 1302 项通过。运行中 Nexent 演示实例的 20 轮工程题与参考文本、保存、重放均一致。独立评审待抽题。严格整事实 52/100、21/40。语音四线程合成回读 20/20 完成、12 句逐字相同。新检查演进规则限合成演练。真实临床与教学验证、目标平台回导和官方验收待完成。
+
+### 历史记录
 
 **2026 年 12 月 14 日联调。** 新版工程及安装基线 [e779e38](https://gitcode.com/kechanghao/AgentsHub/tree/e779e38cb4ed839161911bed614cf5e27cd1a380) 含前端构建、[复测记录](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/README.md)和[五分钟师生演示](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/student-teacher.mp4)。视频用合成教学数据和规则模拟器。真实 Nexent 五例三轮 O9 首批 14/15，CASE-002 第二轮反馈 502，第二批 15/15 且五例方向一致。O10 首答正确且五秒内可见、正确保存且六十秒内完成均 24/24。平台档位实传、目标实例重新导入、临床与真人教学评审待验证。以下保留各批次原始结果。
 
@@ -91,7 +95,7 @@
 | ≥3 名学生与专家分项一致率 ≥85% | ❌ | 未开展 |
 | 明显错误决策触发率 100% | ❌ | 临床分支未最终审核 |
 
-见[持久配置后 O9/O10 证据](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前 O9/O10 批次](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。反馈导出回导及最终目标实例仍须复验。
+见[持久配置后 O9/O10 证据](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前 O9/O10 批次](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。反馈导出回导及最终目标实例仍须复验。
 
 ## 8. 已知缺失与开放项
 
