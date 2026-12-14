@@ -4,7 +4,7 @@
 
 [12 月 15 日 O9 九批实测](https://gitcode.com/kechanghao/AgentsHub/blob/b941ec16a6b30df16c6f48356805d6903df4f30b/docs/evidence/2026-12-15-feedback/README.md)：135 次首次运行完成 130 次，五批达到 O9 工程判定；修复后的第 8、9 批连续两批各 15/15、五例方向一致、零重试。所有失败保留在逐批数据中。
 
-全量 pytest 于 79a22ae 基线通过 1354 项；[复合问诊实测](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-15-dialogue/README.md)与[容器恢复演练](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/docker-recovery.md)均使用合成训练。使用独立师生账号在真实 Nexent 上执行五例各三轮。修复流式读取时限前两批分别完成 15/15 和 14/15，修复后连续两批各 15/15，零重试。教师原稿与封存证据已核对。[四批记录](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-review/README.md)保留失败与适用范围。此前 O10 固定八问三轮 24/24 达到时限。严格整事实主集 49/100，开发留出 21/40，语音合成样本逐句匹配 11/20。医学审核 0/25，正式师生评测、目标租户回导和官方验收待完成。
+全量 pytest 于 79a22ae 基线通过 1354 项；[复合问诊实测](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-15-dialogue/README.md)与[容器恢复演练](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/docker-recovery.md)均使用合成训练。使用独立师生账号在真实 Nexent 上执行五例各三轮。修复流式读取时限前两批分别完成 15/15 和 14/15，修复后连续两批各 15/15，零重试。教师原稿与封存证据已核对。[四批记录](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-review/README.md)保留失败与适用范围。此前 O10 固定八问三轮 24/24 达到时限。严格整事实主集 49/100，开发留出 21/40（[当前逐题报告](https://gitcode.com/kechanghao/AgentsHub/blob/0795a8a681badd834bbb601baf642cbb740473b1/docs/evidence/2026-12-15-dialogue-strict/README.md)），语音合成样本逐句匹配 11/20。医学审核 0/25，正式师生评测、目标租户回导和官方验收待完成。
 
 ### 历史记录
 
