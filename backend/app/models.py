@@ -242,6 +242,8 @@ class CaseDefinition(BaseModel):
             raise ValueError("treatment_id must be unique")
         treatment_ids_set = set(treatment_ids)
         treatment_triggers = {t.trigger for t in self.treatments}
+        if any(t.startswith(("order_exam:", "missing_exam:")) for t in treatment_triggers):
+            raise ValueError("treatment triggers must not shadow exam anchors")
         action_keys = {action.value for action in ActionKind}
         if action_keys & (treatment_ids_set | treatment_triggers | set(rule_ids)):
             raise ValueError("treatment ids, triggers and rule ids must not shadow action names")
@@ -256,9 +258,18 @@ class CaseDefinition(BaseModel):
                 raise ValueError(f"rule {rule.rule_id} must have an anchor event")
             if rule.delay_minutes < 0:
                 raise ValueError(f"rule {rule.rule_id} has an invalid delay")
-            if rule.delay_anchor_exam is None and rule.delay_minutes:
+            kind, sep, exam_id = rule.anchor_event.partition(":")
+            exam_trigger = sep and kind in {"missing_exam", "order_exam"}
+            if exam_trigger:
+                if rule.delay_anchor_exam is not None:
+                    raise ValueError(f"rule {rule.rule_id} has conflicting exam anchors")
+                if not any(e.exam_id == exam_id and e.configured for e in self.exams):
+                    raise ValueError(f"rule {rule.rule_id} requires a configured exam")
+                if (kind == "missing_exam") != (rule.delay_minutes > 0):
+                    raise ValueError(f"rule {rule.rule_id} requires a positive omission deadline or immediate order")
+            if not exam_trigger and rule.delay_anchor_exam is None and rule.delay_minutes:
                 raise ValueError(f"rule {rule.rule_id} requires a delay_anchor_exam for delayed execution")
-            if rule.delay_anchor_exam is None and rule.anchor_event not in treatment_triggers:
+            if not exam_trigger and rule.delay_anchor_exam is None and rule.anchor_event not in treatment_triggers:
                 raise ValueError(f"rule {rule.rule_id} references an unreachable treatment trigger")
             if rule.delay_anchor_exam is None and rule.delay_exclusion_treatments:
                 raise ValueError(f"rule {rule.rule_id} uses delayed exclusions without a delay anchor")

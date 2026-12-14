@@ -98,49 +98,31 @@ class StateMachine:
                 newly_ready.append(order.exam_id)
         return newly_ready
 
-    def _apply_delayed_rules(self, state: SessionState) -> tuple[str | None, list[str]]:
+    def _apply_rules(self, state: SessionState, trigger: str | None = None) -> tuple[str | None, list[str]]:
+        """A clock tick (None) or one confirmed action may produce one transition, in case order."""
         for rule in self._case(state).rules:
-            if rule.delay_anchor_exam is None or rule.from_state != state.clinical_state:
+            if rule.from_state != state.clinical_state:
                 continue
-            for order in state.orders:
-                if order.exam_id != rule.delay_anchor_exam or order.state != ExamState.READY:
+            if trigger is not None:
+                if rule.delay_anchor_exam is not None or rule.anchor_event != trigger:
                     continue
-                if state.sim_time_minutes < order.return_sim_time + rule.delay_minutes:
+            elif rule.anchor_event.startswith("missing_exam:"):
+                exam_id = rule.anchor_event.partition(":")[2]
+                if state.sim_time_minutes < rule.delay_minutes or any(o.exam_id == exam_id for o in state.orders):
                     continue
-                if not rule.repeatable and any(event.rule_id == rule.rule_id for event in state.events):
+            elif rule.delay_anchor_exam is not None:
+                if not any(o.exam_id == rule.delay_anchor_exam and o.state == ExamState.READY
+                           and state.sim_time_minutes >= o.return_sim_time + rule.delay_minutes for o in state.orders):
                     continue
-                if any(self._event_matches_exclusion(state, event, exclusion)
-                       for event in state.events for exclusion in rule.exclusions):
+                if any(e.action == ActionKind.EXECUTE_TREATMENT and e.executed
+                       and e.payload.get("treatment_id") in rule.delay_exclusion_treatments for e in state.events):
                     continue
-                if any(
-                    event.action == ActionKind.EXECUTE_TREATMENT
-                    and event.payload.get("treatment_id") in rule.delay_exclusion_treatments
-                    and event.executed
-                    for event in state.events
-                ):
-                    continue
-                state.clinical_state = rule.effect.to_state
-                revealed_fact_ids: list[str] = []
-                for fact_id in rule.effect.new_fact_ids:
-                    if fact_id not in state.disclosed_fact_ids:
-                        state.disclosed_fact_ids.append(fact_id)
-                    revealed_fact_ids.append(fact_id)
-                return rule.rule_id, revealed_fact_ids
-        return None, []
-
-    def _apply_rules(self, state: SessionState, trigger: str) -> tuple[str | None, list[str]]:
-        for rule in self._case(state).rules:
-            if rule.delay_anchor_exam is not None:
-                continue
-            if rule.from_state != state.clinical_state or rule.anchor_event != trigger:
+            else:
                 continue
             if not rule.repeatable and any(event.rule_id == rule.rule_id for event in state.events):
                 continue
-            if any(
-                self._event_matches_exclusion(state, event, exclusion)
-                for event in state.events
-                for exclusion in rule.exclusions
-            ):
+            if any(self._event_matches_exclusion(state, event, exclusion)
+                   for event in state.events for exclusion in rule.exclusions):
                 continue
             state.clinical_state = rule.effect.to_state
             for fact_id in rule.effect.new_fact_ids:
@@ -295,12 +277,16 @@ class StateMachine:
                 order.result = exam_result
                 response["state"] = order.state.value
                 response["ready_exam_ids"] = [exam_id]
+            rule_id, revealed_fact_ids = self._apply_rules(state, f"order_exam:{exam_id}")
+            if rule_id:
+                response.update(clinical_state=state.clinical_state.value,
+                                clinical_updates=self._record_clinical_updates(state, rule_id, revealed_fact_ids))
         elif action == ActionKind.WAIT:
             minutes = int(payload.get("minutes", 0))
             if minutes < 0 or minutes > 240:
                 raise ValueError("wait minutes must be between 0 and 240")
             ready = self._advance(state, minutes)
-            rule_id, revealed_fact_ids = self._apply_delayed_rules(state)
+            rule_id, revealed_fact_ids = self._apply_rules(state)
             update_texts = self._record_clinical_updates(state, rule_id, revealed_fact_ids)
             response = {
                 "advanced_minutes": minutes,
