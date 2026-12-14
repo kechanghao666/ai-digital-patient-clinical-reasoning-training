@@ -1,0 +1,154 @@
+{
+  "kind": "exposed-synthetic-engineering-regression-not-expert",
+  "sessions": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turns": [
+        [
+          "胸口疼从什么时候开始的？",
+          [
+            "f_cc#a1"
+          ]
+        ],
+        [
+          "那会儿在干什么？",
+          [
+            "f_pain_onset#a1"
+          ]
+        ],
+        [
+          "每天大概抽几根烟？",
+          [
+            "f_hx_smoke#a2"
+          ]
+        ],
+        [
+          "您抽烟有多少年啦？",
+          [
+            "f_hx_smoke#a1"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turns": [
+        [
+          "恶心吗，有没有吐过？",
+          [
+            "f_gi#a1",
+            "f_gi#a2"
+          ]
+        ],
+        [
+          "饭还能吃得下吗？",
+          [
+            "f_gi#a3"
+          ]
+        ],
+        [
+          "有没有开过刀？",
+          [
+            "f_hx#a2"
+          ]
+        ],
+        [
+          "您多大了，做哪行的？",
+          [
+            "f_identity#a2",
+            "f_identity#a3"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turns": [
+        [
+          "说话是不是有点不清楚？",
+          [
+            "f_cc#a1"
+          ]
+        ],
+        [
+          "发作时是早上几点啊？",
+          [
+            "f_onset_time#a1"
+          ]
+        ],
+        [
+          "右手还能握住东西吗？",
+          [
+            "f_symptom_detail#a1"
+          ]
+        ],
+        [
+          "最近有外伤吗？",
+          [
+            "f_anticoag#a3"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turns": [
+        [
+          "您活动以后喘不喘？",
+          [
+            "f_dyspnea#a1"
+          ]
+        ],
+        [
+          "歇一会儿会好些吗？",
+          [
+            "f_dyspnea#a2"
+          ]
+        ],
+        [
+          "体温最高量到几度？",
+          [
+            "f_fever_detail#a1"
+          ]
+        ],
+        [
+          "除了发烧，有寒战吗？",
+          [
+            "f_fever_detail#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turns": [
+        [
+          "你嘴里干不干？",
+          []
+        ],
+        [
+          "这两天吐了多少回？",
+          []
+        ],
+        [
+          "平时抽烟、喝酒吗？",
+          [
+            "f_personal#a1",
+            "f_personal#a2"
+          ]
+        ],
+        [
+          "近期瘦了几斤？",
+          [
+            "f_general#a1"
+          ]
+        ]
+      ]
+    }
+  ]
+}

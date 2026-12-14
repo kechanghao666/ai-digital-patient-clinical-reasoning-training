@@ -556,3 +556,21 @@ def test_dry_mouth_does_not_disclose_or_credit_drinking_history(tmp_path, monkey
     result = api.repository.get(sid, "demo-cfg").events[-1].result
     assert result["answer_atom_ids"] == ["f_polyuria#a1"]
     assert "喝很多水" in result["answer"]
+
+
+@pytest.mark.parametrize("case_id, first, second, expected", [
+    ("CAP-001", "最高体温多少度？", "除了发烧还会发冷吗？", ["f_fever_detail#a1", "f_fever_detail#a2"]),
+    ("CAP-001", "走动后喘气吗？", "歇一会儿好些吗？", ["f_dyspnea#a1", "f_dyspnea#a2"]),
+    ("STROKE-001", "发作时是早上几点？", "时间您记得清楚吗？", ["f_onset_time#a1", "f_onset_time#a3"]),
+])
+def test_narrow_followup_discloses_only_asked_detail(tmp_path, monkeypatch, case_id, first, second, expected):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start(case_id)
+    for i, question in enumerate((first, second)):
+        response = _post_question(api, sid, f"narrow-{i}", question)
+        assert response.status_code == 200
+        event = api.repository.get(sid, "demo-cfg").events[-1]
+        assert event.result["answer_atom_ids"] == [expected[i]]
+        assert event.result["answer"] == response.json()["answer"]
+        if i == 0:
+            assert not event.fact_ids_revealed

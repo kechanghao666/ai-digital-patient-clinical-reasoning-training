@@ -164,11 +164,25 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
             return bool(re.search(r"包|根", content))
     if "prior_care" in topics and re.search(r"谁陪|陪.{0,2}来|跟谁来", question) and fact.field == "就诊经过":
         return "陪" in content
-    if topics == {"fever"} and fact.field == "发热":
-        if re.search(r"怕冷|畏寒|寒战", question) and not re.search(r"烧|体温|发热", question):
-            return bool(re.search(r"冷|寒", content))
-        if "体温" in question and _TEMPERATURE_VALUE.search(content):
-            return True
+    # Clock time and how certain the patient is are separate pieces of history.
+    if "onset" in topics and fact.field == "起病时间":
+        certainty = r"记得|记不|记清|确定|肯定|清楚吗"
+        if re.fullmatch(r"(?:我)?(?:(?:还)?记得(?:很)?清楚|记不清(?:楚)?|不确定)(?:了)?", content):
+            # An explicit request for precision includes the patient's confidence.
+            return bool(re.search(certainty + r"|具体|确切|准确", question))
+        if topics == {"onset"} and re.search(certainty, question) and not re.search(
+            r"几点|何时|什么时候|多久|哪天|多长时间", question
+        ):
+            return False
+    if "fever" in topics and fact.field == "发热":
+        chills = r"怕冷|畏寒|寒战|打寒颤|发冷"
+        asks_chills = bool(re.search(chills, question))
+        asks_temperature = bool(re.search(r"体温|最高|多少度|几度|温度", question))
+        if asks_chills or asks_temperature:
+            if re.search(chills, content):
+                return asks_chills
+            if _TEMPERATURE_VALUE.search(content):
+                return asks_temperature
     if topics == {"neuro"}:
         if re.search(r"说话|口齿", question) and not re.search(r"手|脚|腿|胳膊|嘴歪", question):
             return bool(re.search(r"说话|口齿", content))
