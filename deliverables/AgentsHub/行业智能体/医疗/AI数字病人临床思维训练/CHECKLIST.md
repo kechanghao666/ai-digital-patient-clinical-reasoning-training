@@ -1,8 +1,8 @@
 # 独立实例复验清单
 
-**12 月 14 日工程复核版**　[安装源码 6cba938](https://gitcode.com/kechanghao/AgentsHub/tree/6cba938722014e2a43c56bc4d7cad4aba115091d) · [逐项核对](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-final/README.md) · [五分钟教学演示](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-release/student-teacher.mp4) · [语音安装与许可](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/voice.md) · [可编辑转写图解](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-final/voice-demo.mp4)
+**12 月 14 日工程复核版**　[安装源码 16ba24c](https://gitcode.com/kechanghao/AgentsHub/tree/16ba24c1d73e087b1a487ec9e68c445bfab6fdde) · [逐项核对](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-14-final/README.md) · [五分钟教学演示](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-14-release/student-teacher.mp4) · [语音安装与许可](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/voice.md) · [可编辑转写图解](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-14-final/voice-demo.mp4)
 
-当前源码全量 pytest 1308 项通过（279.26 秒）；五例师生浏览器流程另有 90/90 工程记录。最新真实 Nexent O9 追加批次 14/15，CASE-003 一次应用 HTTP 502，无可信事件提交，未通过。O10 固定八问三轮 24/24 首答正确且保存回读一致，首正文 P95 3.744 秒；严格整事实主集 50/100、已用于开发的留出集 21/40，不作独立验收。Whisper 合成语音转写逐字准确 10/20，必须人工校对；高并发流程完成率与识别准确率分开统计。医学审核 0/25，真实临床/教学评测、目标租户回导和官方验收待完成。
+全量 pytest 1333 项通过。使用独立师生账号在真实 Nexent 上执行五例各三轮。修复流式读取时限前两批分别完成 15/15 和 14/15，修复后连续两批各 15/15，零重试。教师原稿与封存证据已核对。[四批记录](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-14-review/README.md)保留失败与适用范围。此前 O10 固定八问三轮 24/24 达到时限。严格整事实主集 49/100，开发留出 21/40，语音合成样本逐句匹配 11/20。医学审核 0/25，正式师生评测、目标租户回导和官方验收待完成。
 
 ### 历史记录
 
@@ -89,13 +89,13 @@
 | 指标 | 当前状态 | 说明 |
 |---|---|---|
 | 首个有效正文 ≤5 秒 | 12 月 14 日追加批次 24/24 | 首次正确，首正文 P50/P95 为 2623/3744 ms，最慢 4140 ms。型号和推理档未随回执记录。 |
-| 完整且正确保存 ≤60 秒 | 12 月 14 日追加批次 24/24 | 完整回答并保存回读 P50/P95 为 2633/3758 ms，最大 4172 ms；见[追加验收记录](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-acceptance/README.md)。 |
-| 五例各三轮结论方向一致 | 最新追加批次未通过 | 最新批次 14/15，CASE-003 问诊 HTTP 502，详见[12 月 14 日追加验收](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-acceptance/README.md)。此前五批的 10、0、13、15、15 次仍按批次保留；两次 15/15 不抵销新失败。 |
+| 完整且正确保存 ≤60 秒 | 12 月 14 日追加批次 24/24 | 完整回答并保存回读 P50/P95 为 2633/3758 ms，最大 4172 ms；见[追加验收记录](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-14-acceptance/README.md)。 |
+| 五例各三轮结论方向一致 | 工程复测通过 | [独立账号四批复核](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-14-review/o9-account-runs.json)，修复后连续两批各 15/15。此前 CASE-003 问诊 502 与 CASE-002 反馈 504 保留。 |
 | 20 轮问答一致率 ≥95% | ❌ | 未开展独立盲测/专家评审 |
 | ≥3 名学生与专家分项一致率 ≥85% | ❌ | 未开展 |
 | 明显错误决策触发率 100% | ❌ | 临床分支未最终审核 |
 
-见[12 月 14 日最新 O9/O10 追加结果](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-acceptance/README.md)、[持久配置后历史批次](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前历史批次](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。反馈导出回导及最终目标实例仍须复验。
+见[12 月 14 日历史 O9/O10 追加结果](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-14-acceptance/README.md)、[持久配置后历史批次](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前历史批次](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/16ba24c1d73e087b1a487ec9e68c445bfab6fdde/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。反馈导出回导及最终目标实例仍须复验。
 
 ## 8. 已知缺失与开放项
 
