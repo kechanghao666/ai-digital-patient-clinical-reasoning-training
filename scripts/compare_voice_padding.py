@@ -30,6 +30,8 @@ def sample(i):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--token-limit", action="store_true",
+                        help="Compare default vs 10 tokens/s at default padding")
     args = parser.parse_args()
     if args.output.exists() or voice.ASR == voice.LEGACY_ASR:
         parser.error("Need new output path and Whisper models")
@@ -37,7 +39,9 @@ def main():
     encoder, decoder, tokens = [str(folder / f) for f in voice.ASR_FILES]
     models = {n: sherpa_onnx.OfflineRecognizer.from_whisper(
         encoder=encoder, decoder=decoder, tokens=tokens, language="zh", num_threads=3, tail_paddings=n)
-        for n in (-1, 100)}
+        for n in ((-1,) if args.token_limit else (-1, 100))}
+    if args.token_limit:
+        models["10tps"] = models[-1]
     rows = []
     for i, reference in enumerate(QUESTIONS):
         pcm = sample(i)
@@ -46,6 +50,10 @@ def main():
         for n in (list(models) if i % 2 else reversed(models)):
             model = models[n]
             stream = model.create_stream()
+            if n == "10tps":
+                stream.set_option("max_tokens_per_second", "10")
+                if stream.get_option("max_tokens_per_second") != "10":
+                    raise ValueError("Whisper stream did not retain the requested limit")
             stream.accept_waveform(voice.SAMPLE_RATE, samples)
             model.decode_stream(stream)
             text = voice.simplified_chinese().convert(stream.result.text.strip())
@@ -55,7 +63,8 @@ def main():
     summary = {str(n): dict(exact=sum(r[str(n)]["edits"] == 0 for r in rows),
                             edits=sum(r[str(n)]["edits"] for r in rows)) for n in models}
     with args.output.open("x", encoding="utf8") as out:
-        json.dump(dict(synthetic=True, chars=sum(map(len, QUESTIONS)), summary=summary, rows=rows),
+        json.dump(dict(synthetic=True, comparison="token_limit" if args.token_limit else "padding",
+                       chars=sum(map(len, QUESTIONS)), summary=summary, rows=rows),
                   out, ensure_ascii=False, indent=2)
     print(summary)
 
