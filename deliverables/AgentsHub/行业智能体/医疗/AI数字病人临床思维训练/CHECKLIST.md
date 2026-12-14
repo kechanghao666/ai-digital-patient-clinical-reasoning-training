@@ -1,6 +1,6 @@
 # 独立实例复验清单
 
-**12 月 14 日追加复测**　[安装源码 5471873](https://gitcode.com/kechanghao/AgentsHub/tree/5471873cfc43fe97ff7057caa1a88dd324e4249a) · [逐批结果](https://gitcode.com/kechanghao/AgentsHub/blob/5471873cfc43fe97ff7057caa1a88dd324e4249a/docs/evidence/2026-12-14-close/README.md)。Nexent 会话容量调整后，24 问首次正确、五秒内可见且六十秒内保存均通过。带班级的五例三轮复测依次完成 13、15、15 次，每批 15 次。后两批均五例方向一致，先前的容量和超时失败另列。医学审核、正式教学和目标实例验收待完成。
+**12 月 14 日当前工程基线**　[安装源码 `2a476d7`](https://gitcode.com/kechanghao/AgentsHub/tree/2a476d79a5a8771091be5c1cfe8d803b501e4603) · [逐批结果](https://gitcode.com/kechanghao/AgentsHub/blob/2a476d79a5a8771091be5c1cfe8d803b501e4603/docs/evidence/2026-12-14-close/README.md)。当前基线全量 pytest 1221 项通过，前端 typecheck 通过；前端构建沿用已归档的通过记录。O10 五例 24 问首次正确、五秒内显示且六十秒内保存均 24/24。O9 五个独立批次完成 10、0、13、15、15 轮，最后两批均 15/15 且五例方向一致，所有历史失败保留。GitCode MR !254 仍 open，当前源 head 为 `e2638af`；官方 API 显示执行者没有合入权限。医学审核、正式教学、目标实例回导及官方合入验收待完成。
 
 **2026 年 12 月 14 日联调。** 新版工程及安装基线 [e779e38](https://gitcode.com/kechanghao/AgentsHub/tree/e779e38cb4ed839161911bed614cf5e27cd1a380) 含前端构建、[复测记录](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/README.md)和[五分钟师生演示](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/student-teacher.mp4)。视频用合成教学数据和规则模拟器。真实 Nexent 五例三轮 O9 首批 14/15，CASE-002 第二轮反馈 502，第二批 15/15 且五例方向一致。O10 首答正确且五秒内可见、正确保存且六十秒内完成均 24/24。平台档位实传、目标实例重新导入、临床与真人教学评审待验证。以下保留各批次原始结果。
 
@@ -91,7 +91,7 @@
 | ≥3 名学生与专家分项一致率 ≥85% | ❌ | 未开展 |
 | 明显错误决策触发率 100% | ❌ | 临床分支未最终审核 |
 
-见[持久配置后 O9/O10 证据](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/codex/feedback-protocol-fix/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前 O9/O10 批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/codex/feedback-protocol-fix/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。反馈导出回导及最终目标实例仍须复验。
+见[持久配置后 O9/O10 证据](https://gitcode.com/kechanghao/AgentsHub/blob/2a476d79a5a8771091be5c1cfe8d803b501e4603/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前 O9/O10 批次](https://gitcode.com/kechanghao/AgentsHub/blob/2a476d79a5a8771091be5c1cfe8d803b501e4603/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/2a476d79a5a8771091be5c1cfe8d803b501e4603/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。反馈导出回导及最终目标实例仍须复验。
 
 ## 8. 已知缺失与开放项
 
