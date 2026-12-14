@@ -26,7 +26,7 @@ uv pip install --python .venv/Scripts/python.exe -r requirements-voice.txt
 
 用 `scripts/setup_voice.py --sample local-only/voice/new-question.wav` 可生成新的合成问题音频。对独立的开发模式模拟器启用 demo 身份和 CASE-001，设置 `VOICE_TEST_URL` 指向该服务，执行 `node web/e2e/voice.mjs local-only/voice/new-question.wav`。需要 Edge 及 web 开发依赖。
 
-本机 Edge 虚拟麦克风、真实 ASR 和 TTS、模拟器问诊通过。覆盖校对前零事件、编辑取消倒计时、连续发送和重新收音、停止及重听、切页释放麦克风、拒绝权限后文字可用。另在本机 Nexent single/compact 演示实例用合成身份执行一轮，转写后将问题校对为“你哪里不舒服？”，保存一条问诊事件，患者回复“我两个小时前突然开始胸痛。”，响应与回读一致并成功播放。真实麦克风、方言、诊疗术语准确率及多人并发性能尚未评测。
+本机 Edge 虚拟麦克风、真实 ASR 和 TTS、模拟器问诊通过。覆盖校对前零事件、编辑取消倒计时、连续发送和重新收音、停止及重听、切页释放麦克风、拒绝权限后文字可用。另在本机 Nexent single/compact 演示实例用合成身份执行一轮，转写后将问题校对为“你哪里不舒服？”，保存一条问诊事件，患者回复“我两个小时前突然开始胸痛。”，响应与回读一致并成功播放。后续合成术语和四线程测试见下。真人麦克风、方言和真实班级负载待验证。
 
 ## 语音回归与容量
 
