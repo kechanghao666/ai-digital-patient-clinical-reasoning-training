@@ -1,8 +1,8 @@
 # AI数字病人临床思维训练
 
-**12 月 14 日交付版本**　[安装源码 6e5cf21](https://gitcode.com/kechanghao/AgentsHub/tree/6e5cf21a7695a242ae96182f77503ee589e95c3d) · [逐项核对](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-14-final/README.md) · [五分钟教学演示](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-14-release/student-teacher.mp4) · [语音安装与许可](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/voice.md) · [可编辑转写图解](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-12-14-final/voice-demo.mp4)
+**12 月 14 日工程复核版**　[安装源码 6cba938](https://gitcode.com/kechanghao/AgentsHub/tree/6cba938722014e2a43c56bc4d7cad4aba115091d) · [逐项核对](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-final/README.md) · [五分钟教学演示](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-release/student-teacher.mp4) · [语音安装与许可](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/voice.md) · [可编辑转写图解](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-12-14-final/voice-demo.mp4)
 
-独立环境五例师生浏览器流程 90/90，全量 pytest 1302 项通过。运行中 Nexent 演示实例的 20 轮工程题与参考文本、保存、重放均一致。独立评审待抽题。严格整事实 52/100、21/40。语音四线程合成回读 20/20 完成、12 句逐字相同。新检查演进规则限合成演练。真实临床与教学验证、目标平台回导和官方验收待完成。
+当前源码全量 pytest 1308 项通过（复跑 279.26 秒）；五例师生浏览器流程另有 90/90 工程记录。最新真实 Nexent O9 追加批次 14/15，CASE-003 一次应用 HTTP 502，无可信事件提交，未通过。O10 固定八问三轮 24/24 首答正确且保存回读一致，首正文 P95 3.744 秒；严格整事实主集 50/100、已用于开发的留出集 21/40，不作为独立验收。Whisper 语音转写合成集逐字准确 10/20，必须人工校对；高并发流程完成率与识别准确率分开统计。医学审核 0/25，真实临床/教学评测、目标租户回导和官方验收待完成。
 
 ### 历史记录
 
@@ -24,17 +24,17 @@
 | [IMPORT.md](IMPORT.md) | 模型、MCP、知识库映射和操作步骤。 |
 | [CHECKLIST.md](CHECKLIST.md) | 复现实测、指标与评审待办。 |
 
-Nexent v2.8.4。病人使用讯飞星火 Spark X2.5-1.7B，显式关闭深度思考，单次调用可信提交工具。反馈使用 Spark X2.6-4B。两个角色均无自定义 Skill。病人只接收服务端授权的本轮候选，不挂载教学知识库。反馈角色具备三个反馈 MCP 工具和平台知识库检索能力，运行时使用 compact 协议；本次验证仅向反馈角色绑定本项目教学依据库。
+Nexent v2.8.4。随包角色配置记录的病人模型为 Spark X2.5-1.7B、反馈模型为 Spark X2.6-4B；这不是最终型号选型结论。最新 O9/O10 回执没有记录实际模型型号和推理档，目标租户型号绑定、三档出站参数、双用户隔离及统一对话型号仍待平台管理员核验。病人只接收服务端授权的本轮候选，不挂载教学知识库。反馈角色具备三个反馈 MCP 工具和平台知识库检索能力，运行时使用 compact 协议；本次验证仅向反馈角色绑定本项目教学依据库。
 
-1. 从[配套开源工程](https://gitcode.com/kechanghao/AgentsHub/tree/6e5cf21a7695a242ae96182f77503ee589e95c3d)检出固定版本 `6e5cf21a7695a242ae96182f77503ee589e95c3d`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
+1. 从[配套开源工程](https://gitcode.com/kechanghao/AgentsHub/tree/6cba938722014e2a43c56bc4d7cad4aba115091d)检出固定版本 `6cba938722014e2a43c56bc4d7cad4aba115091d`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
 2. 按 [IMPORT.md](IMPORT.md) 配置真实模式、鉴权 MCP、模型与知识库。分别导入、核对并发布两个角色。产品后端设置 `NEXENT_PATIENT_PROTOCOL=single`、`NEXENT_FEEDBACK_PROTOCOL=compact`，角色名填写目标平台实际发布的内部名称。
 3. 从产品根目录启动 `python -m backend.app.mcp_server` 和 `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`。两进程共用本次训练的数据目录和可信回合库。教师建班布置任务，学生完成并封存训练，教师在反馈复核页面可查看模型草稿。模型超时或提交不合规时，页面保留失败状态。
 
 ## 证据与披露
 
-[使用手册](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/user-guide.md) · [部署与账号](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/deployment.md) · [3 分 40 秒模拟器演示](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/evidence/2026-11-29-delivery-review/simulator-workflow.mp4) · [AtomGit 工程记录](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development)
+[使用手册](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/user-guide.md) · [部署与账号](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/deployment.md) · [3 分 40 秒模拟器演示](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/evidence/2026-11-29-delivery-review/simulator-workflow.mp4) · [AtomGit 工程记录](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development)
 
-病例和教学轨迹均为合成数据。病例与依据为教学草稿，专业评审及真人学生抽检仍待进行。项目采用 MIT 许可；模型由服务方提供，仓库不分发模型权重。Codex 用于工程实现、模拟测试与文档整理。依赖、模型与内容来源详见[第三方资源及 AI 使用披露](https://gitcode.com/kechanghao/AgentsHub/blob/6e5cf21a7695a242ae96182f77503ee589e95c3d/docs/third-party-and-ai-disclosure.md)。
+病例和教学轨迹均为合成数据。病例与依据为教学草稿，专业评审及真人学生抽检仍待进行。项目采用 MIT 许可；模型由服务方提供，仓库不分发模型权重。Codex 用于工程实现、模拟测试与文档整理。依赖、模型与内容来源详见[第三方资源及 AI 使用披露](https://gitcode.com/kechanghao/AgentsHub/blob/6cba938722014e2a43c56bc4d7cad4aba115091d/docs/third-party-and-ai-disclosure.md)。
 
 2026 年 12 月 8 日历史批次，五个合成病例连续三批共 24 次从学生点击到有效正文为 1.73–4.43 秒。[该批问诊记录](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/016a868e28f0a3988d53a224edad8493e8c04f29/docs/evidence/2026-12-08-patient-latency/README.md)与后续批次分开计数。2026 年 12 月 10 日晚间复测，首个有效正文 ≤5 秒为 9/24，完整且正确保存 ≤60 秒为 24/24；五例各三轮训练均完成且教师能读取原稿，结论方向一致 4/5。首字与重复稳定性仍待达标。[12 月 10 日复测](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)单列应用基线、分母与失败情况。
 
