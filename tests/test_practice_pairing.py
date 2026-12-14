@@ -225,3 +225,45 @@ def test_comparison_rows_marks_not_comparable_for_different_rubrics():
     assert "疼痛从哪里开始" not in descriptions  # APPY 描述为「转移性右下腹痛…」等，不与 STEMI 同名
     assert all("不可比" in row["reason"] for row in result["not_comparable_items"])
     assert "不可比" in result["notice"]
+
+
+@pytest.mark.parametrize("file", sorted((ROOT / "evaluation/practice_drafts").glob("CASE-*.json")),
+                         ids=lambda path: path.stem)
+def test_synthetic_pair_import_publish_and_resume(env, file):
+    """Only the isolated test store can transition these synthetic drafts."""
+    api, teacher, student = env["api"], env["teacher"], env["student"]
+    draft = CaseDefinition.model_validate_json(file.read_text(encoding="utf8"))
+    source = api.store.get(draft.source_case_id, draft.source_version)
+    if draft.subspecialty_code not in {"03.04", "04.01"}:
+        activate_synthetic_qualification(main.ACCOUNTS, "teacher-a", draft.department_code,
+                                         draft.subspecialty_code)
+    first = api.client.post(f"/api/sessions?case_id={source.public_id}", headers=student).json()["session_id"]
+    prefix = f"/api/sessions/{first}"
+    assert api.client.post(prefix + "/seal", headers=student, json={"request_id": "seal"}).is_success
+    case_url = f"/api/teacher/cases/{draft.case_id}"
+    saved = api.client.put(case_url, headers=teacher, json=draft.model_dump(mode="json"))
+    assert saved.status_code == 200, saved.text
+    version = case_url + f"/versions/{saved.json()['version']}"
+    for step in ("validate", "submit-review"):
+        response = api.client.post(f"{version}/{step}", headers=teacher)
+        assert response.status_code == 200, response.text
+    assert all(not row["pair"] for row in api.client.get(
+        prefix + "/practice-targets", headers=student).json()["targets"])
+    published = api.client.post(version + "/publish", headers=teacher,
+                                json={"review_date": "2026-12-08", "confirm_medical_review": True})
+    assert published.status_code == 200, published.text
+    targets = api.client.get(prefix + "/practice-targets", headers=student).json()["targets"]
+    target = next(row for row in targets if row["pair"])
+    pair = target["pair"]
+    assert pair["public_id"] == draft.public_id and pair["match_evidence"]
+    params = dict(item_id=target["item_id"], public_id=draft.public_id, version=pair["version"])
+    child = api.client.post(prefix + "/practice", headers=student, params=params,
+                            json={"request_id": "start"}).json()["session_id"]
+    stored = api.store.get(draft.case_id, pair["version"])
+    api.store.save_draft(stored.model_copy(update={"title": "未发布的后续编辑"}), "fixture")
+    detail = api.client.get(f"/api/sessions/{child}", headers=student).json()["case"]
+    assert detail["version"] == pair["version"] and detail["title"] == draft.title
+    assert api.client.post(f"/api/sessions/{child}/seal", headers=student,
+                           json={"request_id": "seal"}).is_success
+    comparison = api.client.get(prefix + "/practice-comparison", headers=student, params={"other": child})
+    assert comparison.status_code == 200 and comparison.json()["comparable_items"]
