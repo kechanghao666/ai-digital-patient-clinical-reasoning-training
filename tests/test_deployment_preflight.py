@@ -15,7 +15,8 @@ def valid_environment(tmp_path):
 
 def test_preflight_accepts_production_shape_without_echoing_secret_values(tmp_path):
     results = check_environment(valid_environment(tmp_path))
-    assert all(item["ok"] for item in results if item["level"] == "error")
+    assert all(item["ok"] for item in results)
+    assert not (tmp_path / "data").exists()
     assert "secret-api-value" not in repr(results)
     assert "secret-mcp-value" not in repr(results)
 
@@ -24,7 +25,7 @@ def test_preflight_detects_simulator_demo_auth_and_invalid_endpoints(tmp_path):
     env = valid_environment(tmp_path)
     env.update(APP_ENV="development", APP_AUTH_MODE="demo", NEXENT_MODE="simulator",
                NEXENT_BASE_URL="https://user:password@example.test/nb/v1", MCP_PORT="99999")
-    failed = {item["name"] for item in check_environment(env)}
+    failed = {item["name"] for item in check_environment(env) if not item["ok"]}
     assert {"app_environment", "authentication", "model_mode", "nexent_base_url", "mcp_listener"} <= failed
 
 
@@ -36,6 +37,28 @@ def test_preflight_rejects_partial_optional_configuration_and_invalid_profiles(t
     assert not results["optional_embedding"]["ok"]
     assert not results["effort_profiles"]["ok"]
     assert results["optional_embedding"]["level"] == "warning"
+
+
+def test_preflight_rejects_development_default_demo_and_numeric_aliases(tmp_path):
+    env = valid_environment(tmp_path)
+    env.pop("APP_AUTH_MODE")
+    env.update(APP_ENV="development", NEXENT_SPARK_NONE_ID="01", NEXENT_SPARK_HIGH_ID="1",
+               NEXENT_BASE_URL="http://host:99999")
+    results = check_environment(env, strict_production=False)
+    assert {check["name"] for check in results if check["level"] == "error"} == {
+        "authentication", "effort_profiles", "nexent_base_url"}
+
+
+def test_preflight_checks_backup_layout_and_knowledge_manifest_without_initialising(tmp_path):
+    env = valid_environment(tmp_path)
+    env.update(KNOWLEDGE_DIR=str(tmp_path))
+    for relative in ("app.db", "accounts.db", "nested/integration.db"):
+        env["INTEGRATION_DB_PATH"] = str(tmp_path / "data" / relative)
+        assert {c["name"] for c in check_environment(env) if not c["ok"]} == {
+            "integration_database", "knowledge_directory"}
+    env.update(INTEGRATION_DB_PATH=str(tmp_path / "separate" / "integration.db"), KNOWLEDGE_DIR="knowledge")
+    assert all(c["ok"] for c in check_environment(env))
+    assert not list(tmp_path.iterdir())
 
 
 def test_health_check_distinguishes_live_simulator_from_nexent(monkeypatch):
@@ -59,6 +82,8 @@ def test_health_check_distinguishes_live_simulator_from_nexent(monkeypatch):
     result = check_health("http://127.0.0.1:8000/health")
     assert not result["ok"]
     assert "alive" in result["detail"]
+    for body in (b"[]", b"null", b'{"status":"ok","patient_adapter":"nexent","patient_agent":42,"feedback_agent":"f"}'):
+        assert not check_health("http://127.0.0.1:8000/health")["ok"]
 
 
 def test_health_check_accepts_nexent_business_configuration(monkeypatch):

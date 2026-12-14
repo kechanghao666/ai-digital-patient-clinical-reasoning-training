@@ -26,7 +26,7 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True)
         checks.append({"name": name, "ok": bool(ok), "level": level if not ok else "ok", "detail": detail})
 
     app_env = env.get("APP_ENV", "production").strip().lower()
-    auth_mode = env.get("APP_AUTH_MODE", "local").strip().lower()
+    auth_mode = env.get("APP_AUTH_MODE", "demo" if app_env == "development" else "local")
     add("app_environment", app_env == "production" or (not strict_production and app_env == "development"),
         "production required" if strict_production else "development accepted for this preflight")
     add("authentication", auth_mode == "local", "local account authentication required; demo identity is not allowed")
@@ -38,6 +38,7 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True)
         parsed = urlsplit(base_url)
         safe_url = (parsed.scheme in {"http", "https"} and bool(parsed.hostname) and not parsed.username
                     and not parsed.password and not parsed.query and not parsed.fragment
+                    and parsed.port != 0 and not any(c.isspace() for c in base_url)
                     and not re.search(r"/nb/v1/?$", parsed.path))
     except ValueError:
         safe_url = False
@@ -46,24 +47,21 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True)
     add("nexent_api_key", bool(env.get("NEXENT_API_KEY", "").strip()), "configured" if env.get("NEXENT_API_KEY", "").strip() else "missing")
     patient_protocol = env.get("NEXENT_PATIENT_PROTOCOL", "dual").strip().lower() or "dual"
     add("patient_protocol", patient_protocol in {"single", "dual"}, "single or dual")
-    patient_agent = (env.get("NEXENT_PATIENT_AGENT_SINGLE", "").strip()
-                     if patient_protocol == "single" else env.get("NEXENT_PATIENT_AGENT", "").strip())
-    if not patient_agent:
-        patient_agent = env.get("NEXENT_PATIENT_AGENT", "").strip()
+    patient_agent = env.get("NEXENT_PATIENT_AGENT", env.get("NEXENT_AGENT_NAME", "")).strip()
+    if patient_protocol == "single":
+        patient_agent = env.get("NEXENT_PATIENT_AGENT_SINGLE", "").strip() or patient_agent
     add("patient_agent", bool(patient_agent), "published patient agent name required")
     feedback_protocol = env.get("NEXENT_FEEDBACK_PROTOCOL", "review_tool").strip()
     add("feedback_protocol", feedback_protocol in {"review_tool", "compact"}, "review_tool or compact")
     add("feedback_agent", bool(env.get("NEXENT_FEEDBACK_AGENT", "").strip()),
         "published feedback agent name required")
 
-    try:
-        token_length = len(env.get("MCP_SERVICE_TOKEN", ""))
-        add("mcp_service_token", token_length >= 16, "at least 16 characters; value is never displayed")
-    except TypeError:
-        add("mcp_service_token", False, "invalid token value")
+    token = env.get("MCP_SERVICE_TOKEN", "")
+    add("mcp_service_token", len(token.strip()) >= 16 and token == token.strip(),
+        "at least 16 characters without surrounding whitespace; value is never displayed")
     try:
         port = int(env.get("MCP_PORT", "8765"))
-        transport = env.get("MCP_TRANSPORT", "streamable-http").strip()
+        transport = env.get("MCP_TRANSPORT", "streamable-http")
         add("mcp_listener", 1 <= port <= 65535 and bool(env.get("MCP_HOST", "127.0.0.1").strip())
             and transport in {"streamable-http", "sse"},
             "host and TCP port must be configured")
@@ -77,7 +75,7 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True)
     positive: dict[str, float] = {}
     for key, default in positive_fields.items():
         try:
-            value = float(env.get(key, default))
+            value = float(env.get(key, "").strip() or default)
             valid = value > 0 and value < float("inf")
             add(key, valid, "finite positive seconds")
             if valid:
@@ -91,12 +89,19 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True)
     data_dir = resolved_path(env.get("APP_DATA_DIR", ""), ROOT / "backend/data")
     integration_db = resolved_path(env.get("INTEGRATION_DB_PATH", ""), data_dir / "integration.db")
     knowledge_dir = resolved_path(env.get("KNOWLEDGE_DIR", ""), ROOT / "knowledge")
-    data_ok = not data_dir.exists() or data_dir.is_dir()
-    db_ok = integration_db != data_dir and (not integration_db.exists() or integration_db.is_file())
-    knowledge_ok = knowledge_dir.is_dir()
+    def directory_possible(path: Path) -> bool:
+        return all(not part.exists() or part.is_dir() for part in (path, *path.parents))
+
+    data_ok = directory_possible(data_dir)
+    db_ok = (env.get("INTEGRATION_DB_PATH") != "" and directory_possible(integration_db.parent)
+             and (not integration_db.exists() or integration_db.is_file())
+             and data_dir != integration_db and not data_dir.is_relative_to(integration_db)
+             and (not integration_db.is_relative_to(data_dir) or integration_db == data_dir / "integration.db"))
+    knowledge_ok = (env.get("KNOWLEDGE_DIR") != ""
+                    and (knowledge_dir / "teaching_basis" / "manifest.json").is_file())
     add("data_directory", data_ok, "path shape is valid; no files were created or changed")
-    add("integration_database", db_ok, "path shape is valid and does not point to the data directory itself")
-    add("knowledge_directory", knowledge_ok, "configured knowledge directory must exist")
+    add("integration_database", db_ok, "use integration.db within APP_DATA_DIR or a separate file outside it")
+    add("knowledge_directory", knowledge_ok, "knowledge directory must contain teaching_basis/manifest.json")
 
     optional_groups = {
         "embedding": ("EMBEDDING_BASE_URL", "EMBEDDING_API_KEY", "EMBEDDING_MODEL"),
@@ -107,10 +112,13 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True)
         populated = sum(bool(env.get(field, "").strip()) for field in fields)
         add(f"optional_{feature}", populated in {0, len(fields)},
             "disabled or all three endpoint, credential and model fields configured", "warning")
-    effort_ids = [env.get(f"NEXENT_SPARK_{name}_ID", "").strip() for name in ("NONE", "LOW", "HIGH")]
-    selected = [value for value in effort_ids if value]
-    valid_ids = all(value.isdecimal() and int(value) > 0 for value in selected) and len(set(selected)) == len(selected)
-    add("effort_profiles", valid_ids, "configured model IDs must be distinct positive integers", "warning")
+    effort_ids = [env.get(f"NEXENT_SPARK_{name}_ID", "") for name in ("NONE", "LOW", "HIGH")]
+    try:
+        selected = [int(value) for value in effort_ids if value]
+        valid_ids = all(value > 0 for value in selected) and len(set(selected)) == len(selected)
+    except ValueError:
+        valid_ids = False
+    add("effort_profiles", valid_ids, "configured model IDs must be distinct positive integers")
     return checks
 
 
@@ -120,8 +128,9 @@ def check_health(url: str) -> dict:
             if response.status != 200:
                 return {"name": "live_health", "ok": False, "level": "error", "detail": "health endpoint did not return HTTP 200"}
             body = json.loads(response.read(65536))
-        ok = (body.get("status") == "ok" and body.get("patient_adapter") == "nexent"
-              and bool(body.get("patient_agent")) and bool(body.get("feedback_agent")))
+        ok = (isinstance(body, dict) and body.get("status") == "ok" and body.get("patient_adapter") == "nexent"
+              and all(isinstance(body.get(key), str) and body[key].strip()
+                      for key in ("patient_agent", "feedback_agent")))
         return {"name": "live_health", "ok": ok, "level": "ok" if ok else "error",
                 "detail": "running API reports Nexent mode and both agent names" if ok else
                 "health endpoint is alive but does not report the configured Nexent business path"}
