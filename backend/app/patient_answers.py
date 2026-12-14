@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 
 from .disclosure import (
-    DISEASE_ALIASES, REST_RELIEF, asks_about_rest_only, detect_intents, focused_history_topic, normalize,
+    DISEASE_ALIASES, REST_RELIEF, asks_about_rest_only, detect_intents, focused_history_topic, independent_history_questions, normalize,
 )
 from .models import Fact
 
@@ -324,6 +324,12 @@ def select_answer_fragments(
     already_answered_atom_ids: set[str] | None = None,
 ) -> list[FactFragment]:
     """Project adapter-selected facts to source atoms asked on this turn."""
+    parts = independent_history_questions(question)
+    if parts:
+        # Keep the adapter's selection and de-duplicate overlapping source atoms.
+        selected = {f.atom_id: f for part in parts
+                    for f in select_answer_fragments(part, candidates, already_answered_atom_ids)}
+        return list(selected.values())
     opening, intents, _ = detect_intents(question)
     answered = already_answered_atom_ids or set()
     result: list[FactFragment] = []

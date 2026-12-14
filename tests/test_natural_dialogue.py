@@ -574,3 +574,21 @@ def test_narrow_followup_discloses_only_asked_detail(tmp_path, monkeypatch, case
         assert event.result["answer"] == response.json()["answer"]
         if i == 0:
             assert not event.fact_ids_revealed
+
+
+@pytest.mark.parametrize("case_id, question, expected", [
+    ("STEMI-001", "每天抽几包烟，喝酒吗？", {"f_hx_smoke#a2", "f_alcohol#a1"}),
+    ("STEMI-001", "有没有吐，出汗吗？", {"f_accompany#a1", "f_accompany#a3"}),
+    ("STEMI-001", "出汗吗？有没有吐？", {"f_accompany#a1", "f_accompany#a3"}),
+    ("STROKE-001", "说话清楚吗，有房颤吗？", {"f_cc#a1", "f_hx_af#a1"}),
+    ("STROKE-001", "有房颤吗？说话清楚吗？", {"f_cc#a1", "f_hx_af#a1"}),
+])
+def test_independent_questions_keep_their_own_scope(tmp_path, monkeypatch, case_id, question, expected):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start(case_id)
+    first = _post_question(api, sid, "together", question).json()
+    replay = _post_question(api, sid, "together", question).json()
+    events = api.repository.get(sid, "demo-cfg").events
+    assert len(events) == 1
+    assert first["answer"] == replay["answer"] == events[0].result["answer"]
+    assert set(events[0].result["answer_atom_ids"]) == expected

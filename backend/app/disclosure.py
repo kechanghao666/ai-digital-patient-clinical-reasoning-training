@@ -445,6 +445,21 @@ DETAIL_QUERIES = tuple(
 )
 
 
+def independent_history_questions(question: str) -> list[str]:
+    """Separate self-contained topics without splitting shared subjects or modifiers."""
+    parts = [part.strip() for part in re.split(r"[，,？?；;。]+", question) if part.strip()]
+    if len(parts) < 2 or len(parts) > 5:
+        return []
+    independent = {"smoking", "alcohol", "nausea", "sweat", "neuro", "named_disease"}
+    seen = set()
+    for part in parts:
+        _, intents, _ = detect_intents(part)
+        if len(intents) != 1 or intents[0] not in independent or intents[0] in seen or social_intent(part):
+            return []
+        seen.add(intents[0])
+    return parts
+
+
 def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tuple[list[Fact], str]:
     """Authorize facts for one student question and label the turn.
 
@@ -490,6 +505,11 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         social == "diagnosis_request" and set(intents) <= {"named_disease"}
     ):
         return [], "social"
+    parts = independent_history_questions(question)
+    if parts:
+        # Route each subject before combining so that one topic cannot suppress another.
+        allowed = {f.fact_id for part in parts for f in classify_turn(state, part, visible)[0]}
+        return [f for f in visible if f.fact_id in allowed], "fact" if allowed else "unconfigured"
     siblings = SIBLING_HEALTH.fullmatch(query)
     if siblings:
         subjects = sibling_terms(siblings[1])
