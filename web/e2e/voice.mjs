@@ -48,14 +48,17 @@ try {
   await page.goto(base + "/#/training/" + sid);
   try {
     await button("重新连接语音").click();
-    await page.route("**/voice/transcribe", route => route.fulfill({json:{text:"有教物过敏吗"}}), {times:1});
+    await page.route("**/voice/transcribe", route => route.fulfill({json:{text:"有教物过敏吗，服用华法灵吗"}}), {times:1});
     await button("连续对话").click();
     await recorded();
     await page.waitForTimeout(3300);
     assert.equal((await events()).length, 0);
-    assert.equal(await draft.inputValue(), "有教物过敏吗");
+    assert.equal(await draft.inputValue(), "有教物过敏吗，服用华法灵吗");
+    await button("将“华法灵”改为“华法林”").click();
+    assert.equal(await draft.inputValue(), "有教物过敏吗，服用华法林吗");
     await button("将“教物过敏”改为“药物过敏”").click();
-    assert.equal(await draft.inputValue(), "有药物过敏吗");
+    assert.equal(await draft.inputValue(), "有药物过敏吗，服用华法林吗");
+    assert.equal((await events()).length, 0);
     await released();
     await page.route("**/voice/transcribe", route => route.fulfill({
       status: 503, contentType: "application/json", body: JSON.stringify({detail:"语音处理失败，可继续文字问诊"}),

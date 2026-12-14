@@ -6,7 +6,8 @@ type Phase = "idle" | "opening" | "recording" | "decoding" | "checking" | "loadi
 type Options = { question: string; edit: (text: string) => void; send: () => void; busy: boolean };
 
 const dictationTerms = [
-  ["心房暂动", "心房颤动"], ["滑法灵", "华法林"], ["教物过敏", "药物过敏"],
+  ["心房暂动", "心房颤动"], ["滑法灵", "华法林"], ["华法灵", "华法林"], ["教物过敏", "药物过敏"],
+  ["教辨次数", "小便次数"], ["咳嗽又没有谈", "咳嗽有没有痰"],
   ["右下附", "右下腹"], ["已倒数停", "胰岛素停"],
 ] as const;
 
@@ -230,8 +231,13 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
     <span role="status" className="small muted">{notice}</span>
     {suggestion && options && <button type="button" className="btn btn-link btn-sm"
       disabled={options.busy} onClick={() => {
-        options.edit(options.question.replace(suggestion[0], suggestion[1]));
-        stop("已修改，请校对后发送");
+        const corrected = options.question.replace(suggestion[0], suggestion[1]);
+        options.edit(corrected);
+        if (dictationTerms.some(([heard]) => corrected.includes(heard))) {
+          setNotice("还有疑似转写错误，请继续校对");
+        } else {
+          stop("已修改，请校对后发送");
+        }
       }}>
       将“{suggestion[0]}”改为“{suggestion[1]}”
     </button>}
