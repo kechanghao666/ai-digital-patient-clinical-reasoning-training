@@ -426,6 +426,7 @@ def _write(path: Path, data: Any) -> None:
 
 
 def _formal_errors(reports: list[dict], merged: list[dict]) -> list[str]:
+    from scripts.o9_evidence import evidence_problems
     from backend.app.case_store import CaseStore
     from backend.app.scoring import STEWARDSHIP_ITEM
 
@@ -470,6 +471,8 @@ def _formal_errors(reports: list[dict], merged: list[dict]) -> list[str]:
             teacher = (run.get("feedback") or {}).get("teacher") or {}
             if not valid_original(teacher, sid, plan["require_feedback_source"]):
                 errors.add(f"{label}:teacher_original_unconfirmed")
+            elif run.get("status") == "complete":
+                errors.update(f"{label}:{reason}" for reason in evidence_problems(run))
     return sorted(errors)
 
 

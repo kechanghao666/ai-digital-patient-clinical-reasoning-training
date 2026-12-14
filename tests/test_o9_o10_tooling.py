@@ -514,10 +514,23 @@ def test_o9_formal_gate_rejects_reused_sessions_drift_and_incomplete_originals(t
                        input_sha256=_input_digest(target, digest))
             run["feedback"]["teacher"].update(session_id=sid, original={
                 "source": "nexent", "items": _feedback_all()})
+            run.update(seal_seq=1, events=[{"seq": 1, "action": "ask"}])
+            run["feedback"]["teacher"].update(
+                score_snapshot={"session_id": sid, "seal_seq": 1, "items": copy.deepcopy(run["score_items"])},
+                events=[{"seq": 1, "action": "ask", "event_id": "event-1"}])
             runs.append(run)
         report["cases"].append(dict(target, runs=runs))
     assert _summarize([report], tmp_path)["formal_o9_pass"]
     a, b, c = report["cases"][0]["runs"]
+    drift = copy.deepcopy(report)
+    x, y, z = drift["cases"][0]["runs"]
+    x["feedback"]["teacher"]["original"]["items"][0]["evidence_event_ids"] = ["another-session"]
+    y["feedback"]["teacher"]["score_snapshot"]["items"][0]["score"] = 0
+    z["feedback"]["teacher"]["original_evidence_conflicts"] = [{"stage": "病史采集"}]
+    checked = _summarize([drift], tmp_path)
+    assert not checked["formal_o9_pass"]
+    assert {e.split(":")[-1] for e in checked["formal_errors"]} >= {
+        "feedback_reference_mismatch", "score_snapshot_mismatch", "original_evidence_conflict"}
     b["session_id"] = a["session_id"]
     c["input_sha256"] = "other"
     a["feedback"]["teacher"]["original"]["items"].pop()
