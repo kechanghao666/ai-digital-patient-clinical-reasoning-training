@@ -1,0 +1,1545 @@
+{
+  "title": "真实 Nexent 平台合成学员评分演练",
+  "executed_date": "2026-12-15",
+  "classification": "engineering_evidence_synthetic_participants_not_official_student_expert_evaluation",
+  "environment": {
+    "base_url": "http://127.0.0.1:8000",
+    "health_status": "ok",
+    "patient_adapter": "nexent",
+    "patient_protocol": "single",
+    "feedback_protocol": "compact",
+    "patient_agent": "clinical_patient_17b_lowlatency",
+    "feedback_agent": "clinical_reasoning_release_feedback",
+    "case": "CASE-001",
+    "case_version": 3,
+    "plan_file": "evaluation/o9_three_runs_plan_20261209.json",
+    "plan_sha256": "9b134adad64fbe3a39a2a5e46c7a69c70454d1f0ad017b90e237d75e64b20e37"
+  },
+  "participants": [
+    {
+      "synthetic_participant_id": "SYN-S01",
+      "demo_owner_id": "demo-score-syn-01",
+      "case": "CASE-001",
+      "case_version": 3,
+      "source_report": "local-only/score-live-synthetic-20261215/student-01-run/CASE-001.json",
+      "source_sha256": "a8ce9388a1cc9be2a91e5cd988a5f97cd300645a6994f85813189a5e7e39951d",
+      "attempts": [
+        {
+          "run_id": "CASE-001#attempt-1",
+          "session_ref_sha256": "5966c42b5f08cc50f652a70edcf46334cedc8841ffeaa6a0c12eada85338b522",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "2e639093-8d98-428f-9ca7-fe953d4544b8"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "04bdf696-9a71-450c-ab25-ce28a7f326c5"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "45429314-5a56-4042-a405-786bb985d471"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "1e697474-bf7d-46e6-a2e0-44c20517eb58"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "5465e772-1d8e-4862-939e-bf4a2944e6b7"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "1e697474-bf7d-46e6-a2e0-44c20517eb58",
+                    "5465e772-1d8e-4862-939e-bf4a2944e6b7"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "2e639093-8d98-428f-9ca7-fe953d4544b8",
+                    "45429314-5a56-4042-a405-786bb985d471"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "45429314-5a56-4042-a405-786bb985d471",
+                    "b0d5b50b-cc15-403b-907e-0a60659759ae"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "ee77592a-ba2a-4168-9d45-93e7263fa7e3"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "a88cc441-3ace-4c6f-8c1c-5072dbfa3d5c"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "e4678522-e521-4123-9347-3b9d58f882c4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "未提供教师令牌/教师身份，反馈原文按学生端待复核状态记录"
+        },
+        {
+          "run_id": "CASE-001#attempt-2",
+          "session_ref_sha256": "45a5923ae7cb54767d7795feebfd495dfc40f37a4d7691f6613a3c13f3930393",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "c7c3d702-2f48-4aef-9bc0-01362ebf3288"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "133a1368-902c-4635-9c6e-b75502a5c554"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "bdb6394b-7a72-47d6-af3c-c379d4ce5b74"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "20a50c26-9972-45e3-a578-d1374912cab3"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "ad500b97-de89-4679-a46a-b94784342ac0"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "20a50c26-9972-45e3-a578-d1374912cab3",
+                    "ad500b97-de89-4679-a46a-b94784342ac0"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "c7c3d702-2f48-4aef-9bc0-01362ebf3288",
+                    "bdb6394b-7a72-47d6-af3c-c379d4ce5b74"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "bdb6394b-7a72-47d6-af3c-c379d4ce5b74",
+                    "5af24bda-5695-47c5-a9bd-12dcde35d9f7"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "dc67a525-9087-4773-a016-6cf2425d6f53"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "8e830cfd-0741-4f3e-83ea-f1636fe05608"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "68142d39-509c-4c08-9336-0cbc70ac6cee"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "未提供教师令牌/教师身份，反馈原文按学生端待复核状态记录"
+        },
+        {
+          "run_id": "CASE-001#attempt-3",
+          "session_ref_sha256": "b560e561aa829ab98327a3040d807383cb328188ed79466e0d868d8dd2374323",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "e4723f11-078e-4f9c-a607-533e28ddc413"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "d971039a-0d71-43d7-b4d3-7837e3ad5dfb"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "5325a19f-c13c-40ef-a7ce-986447995a5f"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "90f7beae-02b7-409f-9f53-4df6e3574da9"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "b637d24c-40c8-4ca0-9f0d-61f93ad60703"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "90f7beae-02b7-409f-9f53-4df6e3574da9",
+                    "b637d24c-40c8-4ca0-9f0d-61f93ad60703"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "e4723f11-078e-4f9c-a607-533e28ddc413",
+                    "5325a19f-c13c-40ef-a7ce-986447995a5f"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "5325a19f-c13c-40ef-a7ce-986447995a5f",
+                    "70ba1aad-284c-4c98-967a-005126b399ee"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "f3adfb5f-ed1a-4354-b547-540d627de750"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "134450b9-bbeb-46b2-be29-e72e55ede81b"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "0d3bbbaf-eede-4db6-a377-11793d86a635"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "未提供教师令牌/教师身份，反馈原文按学生端待复核状态记录"
+        }
+      ]
+    },
+    {
+      "synthetic_participant_id": "SYN-S02",
+      "demo_owner_id": "demo-score-syn-02",
+      "case": "CASE-001",
+      "case_version": 3,
+      "source_report": "local-only/score-live-synthetic-20261215/student-02-run/CASE-001.json",
+      "source_sha256": "7f1e2e4670b4177544480ca00a99440056ad1b1b8b0ffd14afcc7292f2f6ed84",
+      "attempts": [
+        {
+          "run_id": "CASE-001#attempt-1",
+          "session_ref_sha256": "10a61636629ea757d82cb3f04047a8149e024ace4e3ee45657bdafab09a08d6f",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "053bf8b3-ee04-4629-b533-3131b7c5a1bc"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "8802ef26-d4e2-4211-af69-9c6094f482a8"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "8b17447c-c8ea-4e51-a7ae-2d5d78eb6bdc"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "6cce6de9-ca16-45e4-a75b-fb5c5b98861f"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "56ca6bb2-6609-4972-8f6d-02dd0f8a0bcc"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "6cce6de9-ca16-45e4-a75b-fb5c5b98861f",
+                    "56ca6bb2-6609-4972-8f6d-02dd0f8a0bcc"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "053bf8b3-ee04-4629-b533-3131b7c5a1bc",
+                    "8b17447c-c8ea-4e51-a7ae-2d5d78eb6bdc"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "8b17447c-c8ea-4e51-a7ae-2d5d78eb6bdc",
+                    "78d0ff3c-4d2f-4e23-b657-b9b0600e6dd7"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "1a3cb5cb-60b3-42b7-8c0c-4e4d37017678"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "eca1f9fd-e616-4a8e-af0a-5336eec16cc0"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "2f4e399f-7701-4a1a-8251-cb9255d75824"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "教师复核接口不可读（权限或归属不匹配）"
+        },
+        {
+          "run_id": "CASE-001#attempt-2",
+          "session_ref_sha256": "2ecc5d55e4b2985ca6aee3db92db08a4e8a4081317558b8b63c573c68a77fcb9",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "d70c54f5-34a1-4089-a89e-d02a5879d505"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "b2e02c15-8139-4b43-83de-be781cc5bd43"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "c9774a6b-b644-4d72-b671-1660b2f399da"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "86cf220c-68b0-495d-aea1-817fbbf3948b"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "75827258-13fa-4e9b-94b3-25b9309e31bb"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "86cf220c-68b0-495d-aea1-817fbbf3948b",
+                    "75827258-13fa-4e9b-94b3-25b9309e31bb"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "d70c54f5-34a1-4089-a89e-d02a5879d505",
+                    "c9774a6b-b644-4d72-b671-1660b2f399da"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "c9774a6b-b644-4d72-b671-1660b2f399da",
+                    "7f0467d7-9be5-4a56-925b-0a9ac8982431"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "b34b3cef-717d-4e02-99ff-c06b0d13a4b9"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "af1d959a-229e-4d3e-a635-04adf73251da"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "eacd6ce2-235f-43bb-b4c2-9038474cd55e"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "教师复核接口不可读（权限或归属不匹配）"
+        },
+        {
+          "run_id": "CASE-001#attempt-3",
+          "session_ref_sha256": "3feae973df56f1888087d49dc12d82901aa0e9fedd7e2dab191f2efed89c097c",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "e20069ac-4207-494d-9897-0249d16bb777"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "4609682f-56de-4845-8ad7-5fbdd491d49f"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "763da1e2-bdcc-4cac-9f37-d5bf3f1643f2"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "0fd286e6-d0f2-40d8-b699-3f2e57e45a30"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "b604309e-9d19-41c3-b720-b20249cf4922"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "0fd286e6-d0f2-40d8-b699-3f2e57e45a30",
+                    "b604309e-9d19-41c3-b720-b20249cf4922"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "e20069ac-4207-494d-9897-0249d16bb777",
+                    "763da1e2-bdcc-4cac-9f37-d5bf3f1643f2"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "763da1e2-bdcc-4cac-9f37-d5bf3f1643f2",
+                    "f8bfb4e4-0f1e-4024-9018-561b96752265"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "58bd472a-af20-4dc4-ad42-08a14ef952e1"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "39e98020-fa7a-410e-a95e-c25e1ae8e789"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "60194bd3-ad81-4112-96b3-4935395fac12"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "教师复核接口不可读（权限或归属不匹配）"
+        }
+      ]
+    },
+    {
+      "synthetic_participant_id": "SYN-S03",
+      "demo_owner_id": "demo-score-syn-03",
+      "case": "CASE-001",
+      "case_version": 3,
+      "source_report": "local-only/score-live-synthetic-20261215/student-03-run/CASE-001.json",
+      "source_sha256": "60aec8401c3005bea674983b076ead90c6a592e9f2cc6cf51f4d979b43a0a3a0",
+      "attempts": [
+        {
+          "run_id": "CASE-001#attempt-1",
+          "session_ref_sha256": "2056213a7d612b9c14943a1525c48162c83aed8e8721315df10eed5c0ba0d121",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "1d876dcd-5660-4398-8cfc-0dc1a08210e8"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "bfb1f7c8-6df3-4536-bf8d-ad24ba4163fc"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "64dc48c4-5ba3-457e-97a1-fd2dbf4be920"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "60ad632a-8787-4d48-aafb-a3292a8d8744"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "362d7608-e281-4115-b3be-da9eea6f1a51"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "60ad632a-8787-4d48-aafb-a3292a8d8744",
+                    "362d7608-e281-4115-b3be-da9eea6f1a51"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "1d876dcd-5660-4398-8cfc-0dc1a08210e8",
+                    "64dc48c4-5ba3-457e-97a1-fd2dbf4be920"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "64dc48c4-5ba3-457e-97a1-fd2dbf4be920",
+                    "e965171c-a029-4dd4-8cbd-e62308f20738"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "ae3dd088-5e92-4380-9e02-fd7a06aec8c0"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "595d2b68-54da-49a7-8e25-d58404be7998"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "36f56a39-ffa8-4f8c-81e5-a3cb0b229c74"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "教师复核接口不可读（权限或归属不匹配）"
+        },
+        {
+          "run_id": "CASE-001#attempt-2",
+          "session_ref_sha256": "67feebf5e2fe4638433b809002507ba0ab78c25e9454ce8580e89160c514ea18",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "7ff23c4b-9280-4168-8448-d8cec6d9ccc7"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "8d039cb1-ec9c-49bb-8a04-3ef08047a052"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "ca849473-7cdc-41e7-80bb-1404f0cc0995"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "8c31d819-8ec6-48d4-83bf-60338f286063"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "42db2404-2d11-44f0-b5c2-b3c2b82cd100"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "8c31d819-8ec6-48d4-83bf-60338f286063",
+                    "42db2404-2d11-44f0-b5c2-b3c2b82cd100"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "7ff23c4b-9280-4168-8448-d8cec6d9ccc7",
+                    "ca849473-7cdc-41e7-80bb-1404f0cc0995"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "ca849473-7cdc-41e7-80bb-1404f0cc0995",
+                    "02e10142-0db1-40e6-be89-f47508b4a7db"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "eaa18394-8218-42e5-b316-db7a3b66a6fe"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "a37662f4-b856-4962-b6ec-f9c88c614dee"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "cbf24a1b-f80f-4dc0-bf58-a0cb5674753b"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "教师复核接口不可读（权限或归属不匹配）"
+        },
+        {
+          "run_id": "CASE-001#attempt-3",
+          "session_ref_sha256": "856937493f0b3a0e9543ec46eaac81080de3d887d626de2248184e89b5d655e2",
+          "status": "complete",
+          "case_version": 3,
+          "score": 14.0,
+          "max_score": 14.0,
+          "stages": [
+            {
+              "stage": "病史采集",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "f_pain_character",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "e0afaa55-9cbe-48dc-880f-740473be7159"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_radiation",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "68e1b72b-2df5-4f06-9f52-050daecb44bc"
+                  ]
+                },
+                {
+                  "item_id": "f_pain_onset",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "5d2165ef-4590-4697-b522-7e10c62c2e92"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "检查选择",
+              "score": 4.0,
+              "max_score": 4.0,
+              "items": [
+                {
+                  "item_id": "ex_ecg",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "bf4c311a-f5fd-4ee2-95d8-4d174490203a"
+                  ]
+                },
+                {
+                  "item_id": "ex_troponin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "5ea372cc-9e00-4685-acc3-af73b6e37ae7"
+                  ]
+                },
+                {
+                  "item_id": "exam_stewardship",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "bf4c311a-f5fd-4ee2-95d8-4d174490203a",
+                    "5ea372cc-9e00-4685-acc3-af73b6e37ae7"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "鉴别诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "aortic_dissection",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "e0afaa55-9cbe-48dc-880f-740473be7159",
+                    "5d2165ef-4590-4697-b522-7e10c62c2e92"
+                  ]
+                },
+                {
+                  "item_id": "pulmonary_embolism",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "5d2165ef-4590-4697-b522-7e10c62c2e92",
+                    "768aa054-13c6-471f-8975-832721cd90c3"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "诊断",
+              "score": 2.0,
+              "max_score": 2.0,
+              "items": [
+                {
+                  "item_id": "stemi",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "080d4c90-c3cc-4813-8264-9b96cbec05d0"
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "治疗",
+              "score": 3.0,
+              "max_score": 3.0,
+              "items": [
+                {
+                  "item_id": "aspirin",
+                  "score": 1.0,
+                  "max_score": 1.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "827bf384-2088-4659-a2f8-3cd5e0975cdc"
+                  ]
+                },
+                {
+                  "item_id": "reperfusion_pathway",
+                  "score": 2.0,
+                  "max_score": 2.0,
+                  "direction": "hit",
+                  "evidence_event_ids": [
+                    "cf90e9c8-90fc-4da5-9d4f-8b1a1fce0b62"
+                  ]
+                }
+              ]
+            }
+          ],
+          "score_items_count": 11,
+          "all_items_have_evidence": true,
+          "feedback_source": "nexent",
+          "teacher_readback_available": false,
+          "teacher_readback_reason": "教师复核接口不可读（权限或归属不匹配）"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "synthetic_participants": 3,
+    "training_sessions": 9,
+    "sessions_complete": 9,
+    "sessions_failed": 0,
+    "all_patient_and_feedback_sources_nexent": true,
+    "system_total_score_distribution": [
+      "14.0/14.0"
+    ],
+    "overall_system_score": {
+      "earned": 126.0,
+      "possible": 126.0
+    },
+    "per_run_stage_scores": [
+      {
+        "stage": "病史采集",
+        "score": 3.0,
+        "max_score": 3.0,
+        "runs_with_same_score": 9,
+        "runs_total": 9
+      },
+      {
+        "stage": "检查选择",
+        "score": 4.0,
+        "max_score": 4.0,
+        "runs_with_same_score": 9,
+        "runs_total": 9
+      },
+      {
+        "stage": "鉴别诊断",
+        "score": 2.0,
+        "max_score": 2.0,
+        "runs_with_same_score": 9,
+        "runs_total": 9
+      },
+      {
+        "stage": "诊断",
+        "score": 2.0,
+        "max_score": 2.0,
+        "runs_with_same_score": 9,
+        "runs_total": 9
+      },
+      {
+        "stage": "治疗",
+        "score": 3.0,
+        "max_score": 3.0,
+        "runs_with_same_score": 9,
+        "runs_total": 9
+      }
+    ],
+    "all_score_item_directions_identical": true,
+    "human_student_count": 0,
+    "independent_teacher_score_count": 0,
+    "official_agreement_rate": null,
+    "official_threshold_met": false,
+    "teacher_review_readback_count": 0,
+    "score_item_direction_sets": {
+      "aortic_dissection": [
+        "hit"
+      ],
+      "aspirin": [
+        "hit"
+      ],
+      "ex_ecg": [
+        "hit"
+      ],
+      "ex_troponin": [
+        "hit"
+      ],
+      "exam_stewardship": [
+        "hit"
+      ],
+      "f_pain_character": [
+        "hit"
+      ],
+      "f_pain_onset": [
+        "hit"
+      ],
+      "f_pain_radiation": [
+        "hit"
+      ],
+      "pulmonary_embolism": [
+        "hit"
+      ],
+      "reperfusion_pathway": [
+        "hit"
+      ],
+      "stemi": [
+        "hit"
+      ]
+    },
+    "score_item_count": 11
+  },
+  "interpretation": [
+    "9/9 API sessions completed on the configured real Nexent patient and feedback adapters; scoring came from the project rules engine.",
+    "All 9 scripted ideal-path trajectories received 14/14. This describes the frozen scripted test path only and does not estimate real student performance or scoring agreement.",
+    "The three identities are synthetic demo identities. No human student participated and no teacher independently scored a trajectory.",
+    "This is not the official ≥3-student / ≥85% teacher comparison. Keep the official evaluation form blank."
+  ],
+  "raw_reports_local_only": [
+    {
+      "path": "local-only/score-live-synthetic-20261215/student-01-run/CASE-001.json",
+      "sha256": "a8ce9388a1cc9be2a91e5cd988a5f97cd300645a6994f85813189a5e7e39951d"
+    },
+    {
+      "path": "local-only/score-live-synthetic-20261215/student-02-run/CASE-001.json",
+      "sha256": "7f1e2e4670b4177544480ca00a99440056ad1b1b8b0ffd14afcc7292f2f6ed84"
+    },
+    {
+      "path": "local-only/score-live-synthetic-20261215/student-03-run/CASE-001.json",
+      "sha256": "60aec8401c3005bea674983b076ead90c6a592e9f2cc6cf51f4d979b43a0a3a0"
+    }
+  ],
+  "o9_run_summaries_local_only": [
+    {
+      "path": "local-only/score-live-synthetic-20261215/student-01-run/summary.json",
+      "sha256": "4730d8ab7f7cc01279da9090224e582566187d5860b3daa990f5bd8997798663"
+    },
+    {
+      "path": "local-only/score-live-synthetic-20261215/student-02-run/summary.json",
+      "sha256": "bb3eb2ced4f99af3b12f0c3a8e94337ae905454d6902855e86fbb2de5938f205"
+    },
+    {
+      "path": "local-only/score-live-synthetic-20261215/student-03-run/summary.json",
+      "sha256": "d2507f40362ea6eec13bbc81b74bdea5fe6986ea0d2c50125d33bdc385c75f27"
+    }
+  ]
+}
