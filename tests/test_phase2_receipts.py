@@ -1,6 +1,17 @@
 import pytest
 
-from scripts.phase2_compare import cosine
+from scripts.phase2_compare import cosine, rerank_indices
+
+
+@pytest.mark.parametrize("index,score", [(False, 1), (0.0, 1), (0, True), (0, float("nan")), (0, float("inf"))])
+def test_invalid_rerank_receipts_cannot_win(index, score):
+    with pytest.raises(ValueError):
+        rerank_indices({"results": [{"index": index, "relevance_score": score}]}, 1)
+
+
+def test_rerank_ties_keep_input_order_even_for_shuffled_receipts():
+    response = {"data": [{"index": i, "relevance_score": int(i == 1)} for i in (2, 0, 1)]}
+    assert rerank_indices(response, 3) == [1, 0, 2]
 
 
 @pytest.mark.parametrize("bad", [[0, 0], [True, 0], [1], [float("nan"), 0], [float("inf"), 0]])

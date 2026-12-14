@@ -27,6 +27,22 @@ QUESTIONS = [
 STAGES = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"]
 
 
+def ordered_rows(rows, count):
+    if (not isinstance(rows, list) or len(rows) != count
+            or any(not isinstance(row, dict) or type(row.get("index")) is not int for row in rows)
+            or {row["index"] for row in rows} != set(range(count))):
+        raise ValueError("invalid response indices")
+    return sorted(rows, key=lambda row: row["index"])
+
+
+def rerank_indices(response, count):
+    rows = ordered_rows(response.get("results", response.get("data")), count)
+    if any(type(row.get("relevance_score")) not in (int, float)
+           or not math.isfinite(row["relevance_score"]) for row in rows):
+        raise ValueError("invalid relevance score")
+    return [row["index"] for row in sorted(rows, key=lambda row: -row["relevance_score"])]
+
+
 def cosine(a, b):
     if not a or len(a) != len(b) or any(
         type(x) not in (int, float) or not math.isfinite(x) for vector in (a, b) for x in vector
@@ -113,9 +129,7 @@ def main():
                 rank = order.index(1 if i == 0 else 0)+1
                 return dict(correct=rank == 1, rank=rank, ndcg=1/math.log2(rank+1))
             def vectors(o):
-                data = sorted(o["data"], key=lambda a: a["index"])
-                if [a["index"] for a in data] != [0, 1, 2]:
-                    raise ValueError("incomplete vectors")
+                data = ordered_rows(o["data"], 3)
                 q, *v = [a["embedding"] for a in data]
                 def sim(j):
                     return cosine(q, v[j])
@@ -123,8 +137,7 @@ def main():
             trial("embedding", i, rep, dict(model="xop3qwen8bembedding", input=[query]+docs),
                   "/v2/embeddings", vectors)
             trial("rerank", i, rep, dict(model="xop3qwen8breranker", query=query, documents=docs),
-                  "/v2/rerank", lambda o: ranking([a["index"] for a in sorted(
-                      o.get("results", o.get("data")), key=lambda a:-a["relevance_score"])]))
+                  "/v2/rerank", lambda o: ranking(rerank_indices(o, 2)))
 
     for effort in ("none", "low", "high"):
         for rep in range(2):

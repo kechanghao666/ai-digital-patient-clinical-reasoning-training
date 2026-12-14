@@ -13,9 +13,9 @@ import httpx
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 if __package__:
-    from .phase2_compare import HOST, OCR, cosine, model_receipt
+    from .phase2_compare import HOST, OCR, cosine, model_receipt, ordered_rows, rerank_indices
 else:
-    from phase2_compare import HOST, OCR, cosine, model_receipt
+    from phase2_compare import HOST, OCR, cosine, model_receipt, ordered_rows, rerank_indices
 
 
 def checklist(index, font, blurred=False):
@@ -137,9 +137,7 @@ def main():
                    "甲病例第二版血氧趋势", "乙病例第二版进食情况"]
     for i, query in enumerate(queries):
         def vectors(obj):
-            data = sorted(obj["data"], key=lambda r: r["index"])
-            if [d["index"] for d in data] != list(range(6)):
-                raise ValueError("incomplete vectors")
+            data = ordered_rows(obj["data"], 6)
             q, *v = [d["embedding"] for d in data]
             def similarity(j):
                 return cosine(q, v[j])
@@ -151,9 +149,7 @@ def main():
             continue
         order = before["order"]
         def rerank(obj):
-            indices = [r["index"] for r in sorted(obj.get("results", obj.get("data")),
-                                                  key=lambda r: -r["relevance_score"])]
-            ranking(indices, 0)
+            indices = rerank_indices(obj, len(order))
             return ranking([order[j] for j in indices], i)
         run("/v2/rerank", dict(model="xop3qwen8breranker", query=query,
                                documents=[docs[j] for j in order]), i, rerank)
