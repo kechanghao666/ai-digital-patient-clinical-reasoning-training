@@ -5,9 +5,16 @@ import type { TrainingEvent } from "../types";
 type Phase = "idle" | "opening" | "recording" | "decoding" | "checking" | "loading" | "playing";
 type Options = { question: string; edit: (text: string) => void; send: () => void; busy: boolean };
 
+const dictationTerms = [
+  ["心房暂动", "心房颤动"], ["滑法灵", "华法林"], ["教物过敏", "药物过敏"],
+  ["右下附", "右下腹"], ["已倒数停", "胰岛素停"],
+] as const;
+
 export function useVoice(sessionId: string, sealed: boolean, options?: Options) {
   const base = `/api/sessions/${enc(sessionId)}/voice`;
   const [support, setSupport] = useState({ asr: false, tts: false });
+  const [probeFailed, setProbeFailed] = useState(false);
+  const [probeAttempt, setProbeAttempt] = useState(0);
   const [phase, setPhase] = useState<Phase>("idle");
   const [notice, setNotice] = useState("");
   const [continuous, setContinuous] = useState(false);
@@ -52,7 +59,9 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
     setRead(false);
     voiceOn.current = false;
     stop();
-    get<typeof support>(base).then((v) => { if (!disposed) setSupport(v); }).catch(() => {});
+    setProbeFailed(false);
+    get<typeof support>(base).then((v) => { if (!disposed) setSupport(v); })
+      .catch(() => { if (!disposed) setProbeFailed(true); });
     const hide = () => { if (document.hidden) endConversation(); };
     document.addEventListener("visibilitychange", hide);
     window.addEventListener("pagehide", endConversation);
@@ -64,7 +73,7 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
       document.removeEventListener("visibilitychange", hide);
       window.removeEventListener("pagehide", endConversation);
     };
-  }, [base, sealed]);
+  }, [base, sealed, probeAttempt]);
 
   function later(signal: AbortSignal, fn: () => void, ms: number) {
     const id = window.setTimeout(() => { if (!signal.aborted) fn(); }, ms);
@@ -117,6 +126,13 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
       if (!text?.trim()) return stop("没听清，请重说");
       const draft = current.current.question + text.trim();
       current.current.edit(draft);
+      if (dictationTerms.some(([heard]) => draft.includes(heard))) {
+        loop.current = false;
+        setContinuous(false);
+        setPhase("checking");
+        setNotice("疑似转写错误，已暂停发送");
+        return;
+      }
       if (!loop.current) return stop("转写已填入问诊框，请校对后发送");
       setPhase("checking");
       setNotice("3 秒后自动发送，编辑文字可暂停");
@@ -194,7 +210,13 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
   }
 
   const capturing = ["opening", "recording", "decoding"].includes(phase);
-  const controls = (support.asr || support.tts) && (!sealed || phase !== "idle" || notice) && <div className="voice-row">
+  const suggestion = phase === "checking" && options && !sealed
+    ? dictationTerms.find(([heard]) => options.question.includes(heard)) : undefined;
+  const controls = probeFailed ? <div className="voice-row">
+    <span role="status">语音服务连接失败</span>
+    <button type="button" className="btn btn-sm" disabled={options?.busy}
+      onClick={() => setProbeAttempt(n => n + 1)}>重新连接语音</button>
+  </div> : (support.asr || support.tts) && (!sealed || phase !== "idle" || notice) && <div className="voice-row">
     {!sealed && support.asr && (phase === "recording"
       ? <button className="btn btn-sm" type="button" onClick={() => finish.current()}>结束录音</button>
       : <button className="btn btn-sm" type="button" disabled={options?.busy || capturing} onClick={() => listen(false)}>语音输入</button>)}
@@ -206,6 +228,13 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
     {(phase !== "idle" || continuous) && <button className="btn btn-sm" type="button" onClick={endConversation}>
       {continuous ? "结束对话" : capturing ? "取消录音" : "停止播放"}</button>}
     <span role="status" className="small muted">{notice}</span>
+    {suggestion && options && <button type="button" className="btn btn-link btn-sm"
+      disabled={options.busy} onClick={() => {
+        options.edit(options.question.replace(suggestion[0], suggestion[1]));
+        stop("已修改，请校对后发送");
+      }}>
+      将“{suggestion[0]}”改为“{suggestion[1]}”
+    </button>}
   </div>;
   return { controls, capturing, stop, play,
     beforeSend: () => {

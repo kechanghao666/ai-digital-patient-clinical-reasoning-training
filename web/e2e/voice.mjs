@@ -44,8 +44,19 @@ try {
   const recorded = () => page.waitForFunction(() => document.querySelector('[aria-label="问诊内容"]')?.value.length > 0);
   const playing = () => page.getByText("患者正在回答", { exact:true }).waitFor();
   const released = async () => assert(await page.evaluate(() => window.tracks.every(t => t.readyState === "ended")));
+  await page.route("**/voice", route => route.fulfill({status:503,json:{detail:"offline"}}), {times:1});
   await page.goto(base + "/#/training/" + sid);
   try {
+    await button("重新连接语音").click();
+    await page.route("**/voice/transcribe", route => route.fulfill({json:{text:"有教物过敏吗"}}), {times:1});
+    await button("连续对话").click();
+    await recorded();
+    await page.waitForTimeout(3300);
+    assert.equal((await events()).length, 0);
+    assert.equal(await draft.inputValue(), "有教物过敏吗");
+    await button("将“教物过敏”改为“药物过敏”").click();
+    assert.equal(await draft.inputValue(), "有药物过敏吗");
+    await released();
     await page.route("**/voice/transcribe", route => route.fulfill({
       status: 503, contentType: "application/json", body: JSON.stringify({detail:"语音处理失败，可继续文字问诊"}),
     }), {times: 1});
