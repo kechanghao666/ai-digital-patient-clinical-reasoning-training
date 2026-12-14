@@ -13,7 +13,7 @@
    - `NEXENT_BASE_URL`
    - `NEXENT_API_KEY`
    - `NEXENT_PATIENT_PROTOCOL=single`、`NEXENT_PATIENT_AGENT`（已发布的内部名；若环境设置了 `NEXENT_PATIENT_AGENT_SINGLE`，同步指向该角色）
-   - `NEXENT_FEEDBACK_AGENT`
+   - `NEXENT_FEEDBACK_AGENT`、`NEXENT_FEEDBACK_PROTOCOL=compact`
    - `MCP_SERVICE_TOKEN`
 
 ## 步骤 1：部署并注册自定义 MCP
@@ -45,7 +45,7 @@
 - 模型选 `spark-x2.5-1.7b`，病人角色输出预算 256 token。模型自定义请求参数为 `{"thinking":{"type":"disabled"}}`，迁移到不同编号的模型时应重绑该模型对应的覆盖项。
 - 不挂载教学知识库。
 - 必须设置 `allow_chat_metadata=true`。
-- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/ae18eb7f1d37095b8379591be481c8bb4844a0a9/docs/nexent-integration.md)。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/nexent-integration.md)。
 
 ### 反馈智能体
 
@@ -73,11 +73,11 @@
 2. 导入脱敏后的 `agent.json`（病人）和 `feedback/agent.json`（反馈）。
 3. 逐项核对模型 ID、工具归属、知识库挂载和 `allow_chat_metadata`。对照扫描到的 `search_teaching_basis` 签名验证 `stage`：该参数可选，按环节检索时传字符串，没有环节时省略。整理平台导出副本时，若参数摘要同时含 `anyOf` 字符串/空值和顶层 `type: string`，删除冲突的顶层 `type` 并保留 `anyOf` 与空值默认值；不要显式传 `null`。
 4. 重新发布两个智能体。
-5. 配置后端环境变量指向新实例智能体名称，启动 API。
+5. 后端环境变量指向新实例智能体。生产配置使用 `APP_ENV=production` 和 `APP_AUTH_MODE=local`，在相同进程环境运行 `python scripts/deployment_preflight.py`，确认必填项通过后启动 API。可加 `--health-url http://127.0.0.1:8000/health` 核对运行服务。预检不调用模型，五例实测另行记录。
 6. 运行五病例完整闭环（见 `CHECKLIST.md`）。
 
 ## 参考文档
 
-- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/ae18eb7f1d37095b8379591be481c8bb4844a0a9/docs/nexent-integration.md)
-- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/ae18eb7f1d37095b8379591be481c8bb4844a0a9/docs/agent-config-draft.md)
-- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/ae18eb7f1d37095b8379591be481c8bb4844a0a9/docs/deployment.md)
+- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/deployment.md)

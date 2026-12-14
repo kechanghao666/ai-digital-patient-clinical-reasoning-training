@@ -1,6 +1,6 @@
 # 独立实例复验清单
 
-**12 月 14 日当前工程基线**　[安装源码 `ae18eb7`](https://gitcode.com/kechanghao/AgentsHub/tree/ae18eb7f1d37095b8379591be481c8bb4844a0a9) · [逐批结果](https://gitcode.com/kechanghao/AgentsHub/blob/ae18eb7f1d37095b8379591be481c8bb4844a0a9/docs/evidence/2026-12-14-close/README.md)。当前固定工程基线 `ae18eb7`，全量 pytest 1258 项通过；前端 typecheck 通过，`web/dist` 保持原字节。部署预检为只读配置检查。20/20 连续问诊是已暴露模拟器工程回归，不是独立盲测。O9/O10 真实平台结果与历史失败逐项保留。医学审核、真人评测、平台出站回执、目标实例回导及官方最终验收尚未完成。
+**12 月 14 日当前工程基线**　[安装源码 `bd675e9`](https://gitcode.com/kechanghao/AgentsHub/tree/bd675e90e422d3d254ec6c6e16f76e698ae5d983) · [逐批结果](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/evidence/2026-12-14-close/README.md)。全量 pytest 1264 项通过，合成备份升级、回退各 18/18。新考核按开训配置生成反馈。连续问诊 20/20 为已暴露的模拟器工程回归，严格整事实主集 52/100、开发留出集 21/40。此前真实平台 O9 最近两批均为 15/15，O10 首次正确并按时显示、保存均为 24/24。临床签审、独立教学评测、目标实例回导和官方验收待完成。
 
 **2026 年 12 月 14 日联调。** 新版工程及安装基线 [e779e38](https://gitcode.com/kechanghao/AgentsHub/tree/e779e38cb4ed839161911bed614cf5e27cd1a380) 含前端构建、[复测记录](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/README.md)和[五分钟师生演示](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/student-teacher.mp4)。视频用合成教学数据和规则模拟器。真实 Nexent 五例三轮 O9 首批 14/15，CASE-002 第二轮反馈 502，第二批 15/15 且五例方向一致。O10 首答正确且五秒内可见、正确保存且六十秒内完成均 24/24。平台档位实传、目标实例重新导入、临床与真人教学评审待验证。以下保留各批次原始结果。
 
@@ -84,18 +84,18 @@
 
 | 指标 | 当前状态 | 说明 |
 |---|---|---|
-| 首个有效正文 ≤5 秒 | 持久配置后 release-24：24/24 | 2026-12-13，首次回答正确且达时；首正文 P50/P95 为 1951.5/3379.9 ms。型号 ID/推理档未从平台回执取得。 |
-| 完整且正确保存 ≤60 秒 | 持久配置后 release-24：24/24 | 2026-12-13，显示结果与保存事件一致；失败及重试均为 0。 |
-| 五例各三轮结论方向一致 | 持久配置后最新批次未通过 | 15 轮中 13 轮完整、2 轮失败，只有 3/5 病例方向一致；CASE-003 问诊 502、CASE-005 反馈 504。配置变更前的 15/15 O9 成功批次另存，不替代本批。 |
+| 首个有效正文 ≤5 秒 | 12 月 14 日实测 24/24 | 首次正确，首正文 P50/P95 为 2001.05/2617 ms，最慢 3277.1 ms。实际型号和推理档待平台核验。 |
+| 完整且正确保存 ≤60 秒 | 12 月 14 日实测 24/24 | 显示结果与保存记录一致。 |
+| 五例各三轮结论方向一致 | 12 月 14 日末两批均 15/15 | 五批各 15 轮，依次完成 10、0、13、15、15 轮。末两批各 5/5 病例方向一致。12 月 13 日持久配置后批次为 13/15，失败记录单列。 |
 | 20 轮问答一致率 ≥95% | ❌ | 未开展独立盲测/专家评审 |
 | ≥3 名学生与专家分项一致率 ≥85% | ❌ | 未开展 |
 | 明显错误决策触发率 100% | ❌ | 临床分支未最终审核 |
 
-见[持久配置后 O9/O10 证据](https://gitcode.com/kechanghao/AgentsHub/blob/ae18eb7f1d37095b8379591be481c8bb4844a0a9/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前 O9/O10 批次](https://gitcode.com/kechanghao/AgentsHub/blob/ae18eb7f1d37095b8379591be481c8bb4844a0a9/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/ae18eb7f1d37095b8379591be481c8bb4844a0a9/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。反馈导出回导及最终目标实例仍须复验。
+见[持久配置后 O9/O10 证据](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前 O9/O10 批次](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/bd675e90e422d3d254ec6c6e16f76e698ae5d983/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。反馈导出回导及最终目标实例仍须复验。
 
 ## 8. 已知缺失与开放项
 
 - 12 月 8 日的两份公开导出已在同机独立实例重绑、发布并完成五例复测。当前反馈导出修正了 `search_teaching_basis.stage` 参数，需要在目标实例重新验证。异机冷部署与评审现场抽样仍待执行。
 - 已获模型调用授权。本批次使用真实模型完成同实例回导、师生复验与单问测量。
-- 医学审核、临床分支、教学歧义（CAP 4 评分差异 + 10 待审场景）待裁决。
+- 25 个环节尚待临床签审。110 次组合事实场景中有 8 项评分差异和 10 项教学歧义待裁定。
 - 学生/专家真实评测、上游 PR 合入与验收申请按活动流程办理。
