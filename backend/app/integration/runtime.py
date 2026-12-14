@@ -87,7 +87,8 @@ class IntegrationRuntime:
         client = None
         if self.settings.uses_nexent and self._transport is not None:
             client = NexentClient(self.settings, self._transport)
-        return FeedbackService(self.settings, self.turns, self.feedback_store, self.knowledge, client)
+        return FeedbackService(self.settings, self.turns, self.feedback_store, self.knowledge, client,
+                               conditions=self.assessment_conditions)
 
     def patient_adapter(self) -> PatientAdapter:
         settings = self.settings

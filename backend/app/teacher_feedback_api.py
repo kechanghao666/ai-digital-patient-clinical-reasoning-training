@@ -184,7 +184,7 @@ def build_router(
                             "treatment": state.treatment_submission},
             "case_notes": state.case_notes,
             "original": original, "reviews": reviews,
-            "reasoning_efforts": runtime.settings.efforts(),
+            "reasoning_efforts": runtime.feedback_service.available_efforts(session_id),
             "current_revision": reviews[-1]["revision"] if reviews else 0,
             "validation_error": checked if isinstance(checked, str) else None,
             "original_validation_error": original_check if isinstance(original_check, str) else None,
@@ -212,6 +212,8 @@ def build_router(
         try:
             runtime.feedback_service.get_or_generate(state, case, request.request_id, request.reasoning_effort)
         except FeedbackUnavailable as exc:
+            if exc.kind == "conflict":
+                raise HTTPException(status_code=409, detail=str(exc)) from exc
             raise HTTPException(status_code=504 if exc.kind == "timeout" else 502, detail=str(exc)) from exc
         return {"available": True}
 

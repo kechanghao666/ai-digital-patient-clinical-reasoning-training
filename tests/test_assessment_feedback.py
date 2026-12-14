@@ -226,6 +226,7 @@ def test_same_case_ab_freezes_per_student_and_per_version(env, monkeypatch):
     started = first.json()
     assert started["resumed"] is False
     sid_jia = started["session_id"]
+    assert main.RUNTIME.assessment_conditions.get(sid_jia)["assessment_mode"] == "exam"
     detail_a = api.client.get(f"/api/sessions/{sid_jia}", headers=jia_hdr).json()
     conditions_a = detail_a["assessment"]
     assert conditions_a["recorded"] is True

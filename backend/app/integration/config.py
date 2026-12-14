@@ -121,6 +121,12 @@ class IntegrationSettings:
     def uses_nexent(self) -> bool:
         return self.mode == "nexent"
 
+    @property
+    def effective_patient_agent(self) -> str:
+        if self.patient_protocol == "single" and self.patient_agent_single:
+            return self.patient_agent_single
+        return self.patient_agent_name
+
     def default_effort(self) -> str | None:
         return "none" if "none" in self.efforts() else None
 

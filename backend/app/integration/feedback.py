@@ -11,6 +11,7 @@ from threading import RLock
 from typing import Any, Iterator
 
 from ..adapters import diagnosis_leak_terms
+from ..assessment_conditions import AssessmentConditionsStore, model_descriptor_from_settings
 from ..models import ActionKind, CaseDefinition, SessionState
 from ..scoring import student_score_snapshot
 from ..storage import ConcurrentUpdateError, SessionRepository
@@ -418,18 +419,33 @@ class FeedbackService:
         store: FeedbackStore,
         knowledge: KnowledgeStore,
         client: NexentClient | None = None,
+        conditions: AssessmentConditionsStore | None = None,
     ):
         self.settings = settings
         self.turns = turns
         self.store = store
         self.knowledge = knowledge
         self._client = client
+        self.conditions = conditions
         self._locks: dict[str, RLock] = defaultdict(RLock)
 
     def client(self) -> NexentClient:
         if self._client is None:
             self._client = NexentClient(self.settings)
         return self._client
+
+    def _exam_model(self, session_id: str) -> dict | None:
+        conditions = self.conditions.get(session_id) if self.conditions else None
+        if not conditions or conditions.get("assessment_mode") != "exam":
+            return None
+        return conditions["model"]
+
+    def available_efforts(self, session_id: str) -> list[str]:
+        levels = self.settings.efforts()
+        frozen = self._exam_model(session_id)
+        if frozen is None:
+            return levels
+        return [level for level in levels if level == frozen.get("default_effort")]
 
     def get_or_generate(self, state: SessionState, case: CaseDefinition, request_id: str,
                         effort: str | None = None) -> dict[str, Any]:
@@ -439,6 +455,14 @@ class FeedbackService:
             existing = self.store.effective(state.session_id, state.owner_id)
             if existing:
                 return existing
+            frozen = self._exam_model(state.session_id)
+            if frozen is not None:
+                current = model_descriptor_from_settings(self.settings)
+                keys = ("mode", "feedback_agent_name", "feedback_protocol", "default_effort", "default_model_id")
+                if any(frozen.get(key) != current[key] for key in keys):
+                    raise FeedbackUnavailable("conflict", "考核反馈配置已变化，请联系教师恢复开训配置")
+                if effort is not None and effort != frozen.get("default_effort"):
+                    raise FeedbackUnavailable("conflict", "考核反馈须使用开训时固定的推理档")
             if self.settings.uses_nexent:
                 items, source, trace = self._from_nexent(
                     state, case, request_id, effort or self.settings.default_effort())

@@ -30,6 +30,8 @@ def build_router(get_state: Callable[[str, str], SessionState],
             stored = runtime.feedback_service.get_or_generate(state, case, request.request_id)
             return public_feedback(stored, state, case, runtime)
         except FeedbackUnavailable as exc:
+            if exc.kind == "conflict":
+                raise HTTPException(status_code=409, detail=str(exc)) from exc
             status = 504 if exc.kind == "timeout" else 502
             raise HTTPException(status_code=status, detail=str(exc)) from exc
 

@@ -84,6 +84,7 @@ def conditions_for_new_session(state: SessionState, case: CaseDefinition,
         "rubric_fingerprint": rubric_fingerprint(case),
         "rubric_digest": rubric_digest(case),
         "hint_policy": hint_policy,
+        "assessment_mode": (assignment or {}).get("assessment_mode") or "practice",
         "model": model_descriptor,
     }
 
@@ -96,7 +97,7 @@ def model_descriptor_from_settings(settings) -> dict[str, Any]:
     """
     return {
         "mode": settings.mode,
-        "patient_agent_name": settings.patient_agent_name,
+        "patient_agent_name": settings.effective_patient_agent,
         "feedback_agent_name": settings.feedback_agent_name,
         "patient_protocol": settings.patient_protocol,
         "feedback_protocol": settings.feedback_protocol,

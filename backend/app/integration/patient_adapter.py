@@ -43,14 +43,12 @@ class NexentPatientAdapter:
             mode=self.settings.mode,
         )
         if self.settings.patient_protocol == "single":
-            agent_name = self.settings.patient_agent_single or self.settings.patient_agent_name
             query = _build_single_query(request.question, token, request.candidates)
         else:
-            agent_name = self.settings.patient_agent_name
             query = _build_query(request.question, token)
         try:
             run = self.client.run(
-                agent_name=agent_name,
+                agent_name=self.settings.effective_patient_agent,
                 query=query,
                 metadata={"turn_token": token, "role": "patient"},
                 audit_metadata={"turn_id": turn.turn_id, "request_id": turn.turn_id,

@@ -65,6 +65,65 @@ def test_default_profile_and_exam_drift(tmp_path, monkeypatch):
     assert len(env.runs) == 1
 
 
+@pytest.mark.parametrize("protocol, override, expected", [
+    ("single", "single-patient", "single-patient"),
+    ("single", "", "digital_patient"),
+    ("dual", "ignored", "digital_patient"),
+])
+def test_exam_agent_matches_actual_request_and_health(tmp_path, monkeypatch, protocol, override, expected):
+    env = Env(tmp_path, monkeypatch, select("f_hx_htn"))
+    settings = replace(env.settings, mode="nexent", patient_protocol=protocol, patient_agent_single=override)
+    runtime = IntegrationRuntime(settings, httpx.MockTransport(env._handle))
+    monkeypatch.setattr(main, "RUNTIME", runtime)
+    sid = env.new_session()
+    frozen = main.model_descriptor_from_settings(settings)
+    assert frozen["patient_agent_name"] == env.client.get("/health").json()["patient_agent"] == expected
+    monkeypatch.setattr(runtime.assessment_conditions, "get",
+                        lambda _: {"hint_policy": "denied", "model": frozen})
+    assert env.ask(sid, "有高血压吗？", "original").status_code == 200
+    assert env.runs[0]["agent_name"] == expected
+    if protocol == "single":
+        monkeypatch.setattr(runtime, "settings", replace(settings, patient_agent_single="changed"))
+        assert env.ask(sid, "有高血压吗？", "new").status_code == 409
+        assert env.ask(sid, "有高血压吗？", "original").status_code == 200
+        assert len(env.runs) == 1
+
+
+def test_exam_feedback_pins_role_and_profile_until_saved(tmp_path, monkeypatch):
+    env = Env(tmp_path, monkeypatch, mode="simulator")
+    sid = _play_and_seal(env)
+    bind_demo_class(tmp_path, monkeypatch, ["teacher-demo"], ["demo-integration"])
+    settings = replace(env.settings, mode="nexent", effort_profiles=(("none", 41), ("high", 42)))
+    frozen = main.model_descriptor_from_settings(settings)
+
+    def install(current):
+        runtime = IntegrationRuntime(current, httpx.MockTransport(env._handle))
+        monkeypatch.setattr(main, "RUNTIME", runtime)
+        monkeypatch.setattr(runtime.assessment_conditions, "get",
+                            lambda _: {"assessment_mode": "exam", "model": frozen})
+
+    student_path = f"/api/sessions/{sid}/feedback"
+    teacher_path = f"/api/teacher/feedback/{sid}"
+    teacher = {"X-Owner-Id": "teacher-demo"}
+    body = {"owner_id": "demo-integration", "request_id": "generate", "reasoning_effort": "none"}
+    for changed in (replace(settings, feedback_agent_name="other"),
+                    replace(settings, effort_profiles=(("none", 45), ("high", 42)))):
+        install(changed)
+        assert env.client.post(student_path, headers=env.headers, json={"request_id": "f"}).status_code == 409
+        assert env.client.post(teacher_path + "/generate", headers=teacher, json=body).status_code == 409
+    install(settings)
+    assert env.client.get(teacher_path + "?owner_id=demo-integration",
+                          headers=teacher).json()["reasoning_efforts"] == ["none"]
+    assert env.client.post(teacher_path + "/generate", headers=teacher,
+                           json=dict(body, reasoning_effort="high")).status_code == 409
+    assert not env.runs
+    env.agent = feedback_agent()
+    assert env.client.post(teacher_path + "/generate", headers=teacher, json=body).status_code == 200
+    install(replace(settings, feedback_agent_name="changed-after-save"))
+    assert env.client.post(student_path, headers=env.headers, json={"request_id": "f"}).status_code == 200
+    assert [run["model_id"] for run in env.runs] == [41]
+
+
 def test_teacher_generation_once(tmp_path, monkeypatch):
     env = Env(tmp_path, monkeypatch, mode="simulator")
     sid = _play_and_seal(env)

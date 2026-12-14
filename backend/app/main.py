@@ -429,17 +429,12 @@ def safe_state(state: SessionState) -> dict[str, Any]:
 @app.get("/health")
 def health() -> dict:
     settings = RUNTIME.settings
-    patient_agent = (
-        (settings.patient_agent_single or settings.patient_agent_name)
-        if settings.patient_protocol == "single"
-        else settings.patient_agent_name
-    )
     return {
         "status": "ok",
         "patient_adapter": settings.mode,
         "patient_protocol": settings.patient_protocol,
         "feedback_protocol": settings.feedback_protocol,
-        "patient_agent": patient_agent,
+        "patient_agent": settings.effective_patient_agent,
         "feedback_agent": settings.feedback_agent_name,
     }
 
