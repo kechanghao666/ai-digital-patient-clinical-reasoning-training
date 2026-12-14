@@ -1,0 +1,319 @@
+{
+  "synthetic": true,
+  "voice": {
+    "synthetic": true,
+    "chars": 156,
+    "summary": {
+      "100": {
+        "exact": 3,
+        "edits": 57
+      },
+      "-1": {
+        "exact": 11,
+        "edits": 23
+      }
+    },
+    "rows": [
+      {
+        "100": {
+          "text": "你哪里不舒服?",
+          "edits": 0
+        },
+        "reference": "你哪里不舒服",
+        "sha256": "152a8dacf5d2bb0d2b5bbe29ac8f7666051f65c7a6cd06b03d60cd625644a203",
+        "-1": {
+          "text": "你哪里不舒服?",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "这种情况持续多久了",
+          "edits": 0
+        },
+        "reference": "这种情况持续多久了",
+        "sha256": "11f1152439ba1e0789049b8deaeb17c1ce4c1365dd40fe122f4eb0a707a1dffe",
+        "-1": {
+          "text": "这种情况持续多久了",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "胸痛的是后出汗麻",
+          "edits": 3
+        },
+        "reference": "胸痛的时候出汗吗",
+        "sha256": "16e5a8299ed3b90a9aa20a850c9d7e63b053860a536106c48fc1ab0709b57f34",
+        "-1": {
+          "text": "胸痛的是后出汗麻",
+          "edits": 3
+        }
+      },
+      {
+        "100": {
+          "text": "休息后能缓解吗?休息后能",
+          "edits": 4
+        },
+        "reference": "休息后能缓解吗",
+        "sha256": "f0210661d108882d226273df0c4bc8fda3bf675b9946bc868a4154d9a369618a",
+        "-1": {
+          "text": "休息后能缓解吗",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "疼痛会转一道右下腹麻疼",
+          "edits": 4
+        },
+        "reference": "疼痛会转移到右下腹吗",
+        "sha256": "663564b737415ff8a57c9e56686bbf02fa933f58a52c907895672ec9bfb6e44d",
+        "-1": {
+          "text": "疼痛会转一道右下附麻",
+          "edits": 4
+        }
+      },
+      {
+        "100": {
+          "text": "有没有恶心呕吐?有没有恶",
+          "edits": 4
+        },
+        "reference": "有没有恶心呕吐",
+        "sha256": "428e9ce59f95f48c7cbea0e5ac4005d7cca7e0a7f1f9bcd27e84bc9efe4a2972",
+        "-1": {
+          "text": "有没有恶心呕吐",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "左尾睡得好吗?左尾",
+          "edits": 4
+        },
+        "reference": "昨晚睡得好吗",
+        "sha256": "7d2175863d648eb59c2168e135fcc33b4df7b9ef4f70ae37792171b068b30b29",
+        "-1": {
+          "text": "左尾睡得好吗",
+          "edits": 2
+        }
+      },
+      {
+        "100": {
+          "text": "以前做过手术吗?以前做过手",
+          "edits": 5
+        },
+        "reference": "以前做过手术吗",
+        "sha256": "4e8026757b45105f5a122b9e79f2a1118b570b0a215cb73be29807bb5d236ce7",
+        "-1": {
+          "text": "以前做过手术吗?",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "今天即点开始说话不清楚",
+          "edits": 1
+        },
+        "reference": "今天几点开始说话不清楚",
+        "sha256": "737b3b09bad5eae93bb20bb98d65248896e454fcce1a381b4b34ef1d5aca73b7",
+        "-1": {
+          "text": "今天即点开始说话不清楚",
+          "edits": 1
+        }
+      },
+      {
+        "100": {
+          "text": "有没有心房震动?",
+          "edits": 1
+        },
+        "reference": "有没有心房颤动",
+        "sha256": "f337595693d95abc45c22f6a5e43a60575da39c98d50225465bbad3ae5d00d60",
+        "-1": {
+          "text": "有没有心房颤动?",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "吃过抗凝药埋",
+          "edits": 1
+        },
+        "reference": "吃过抗凝药吗",
+        "sha256": "41bb39e748d437519055ddfcb5b3298d0d3bf22f95c680b97ae6359bffd9bfca",
+        "-1": {
+          "text": "吃过抗凝药吗?",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "有没有服用华法灵?",
+          "edits": 1
+        },
+        "reference": "有没有服用华法林",
+        "sha256": "ab432018ea4ce3c884e153cbe11a2de2bd35febbee08b93afeb896b05230387a",
+        "-1": {
+          "text": "又没有服用华法灵",
+          "edits": 2
+        }
+      },
+      {
+        "100": {
+          "text": "最高体温是多少度?最高体",
+          "edits": 3
+        },
+        "reference": "最高体温是多少度",
+        "sha256": "881f56fd532dc7bd249a5d105d899ccf4ca7f194251e9194d10d43e3001c96d0",
+        "-1": {
+          "text": "最高体温是多少度",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "走路的时候会气短吗?",
+          "edits": 0
+        },
+        "reference": "走路的时候会气短吗",
+        "sha256": "ef78d188975c5f6a1ed7a1137dde1526e9628ecf54eacd30471e887a33f434c2",
+        "-1": {
+          "text": "走路的时候会气短吗",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "河手有没有谈?",
+          "edits": 3
+        },
+        "reference": "咳嗽有没有痰",
+        "sha256": "b93295b55ab6ffbe503a8ec7cdc61046b048a34416558ca508428ab15ec2dc83",
+        "-1": {
+          "text": "河手有没有弹",
+          "edits": 3
+        }
+      },
+      {
+        "100": {
+          "text": "有没有慢性支气管延?",
+          "edits": 1
+        },
+        "reference": "有没有慢性支气管炎",
+        "sha256": "6db18a1b3f18a6e741a70bd2c3372ccecaa3aed1a305f8142e44a7378d925286",
+        "-1": {
+          "text": "有没有慢性支气管炎?",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "最近是不是喝水特别多?最近是不是喝水特别多?最近是不是",
+          "edits": 15
+        },
+        "reference": "最近是不是喝水特别多",
+        "sha256": "ae6c0911a1ebfad81292e15a4996143c191139b6ada629c64c2ebb79836f24e8",
+        "-1": {
+          "text": "最近是不是喝水特别多?",
+          "edits": 0
+        }
+      },
+      {
+        "100": {
+          "text": "狡辩次数登家了吗?",
+          "edits": 4
+        },
+        "reference": "小便次数增加了吗",
+        "sha256": "c63c17a2b0d4efafaa0a7b2fdc7ffe20747297020e3d6d47c0aa1b51bc8bc921",
+        "-1": {
+          "text": "教辨次数登家了吗",
+          "edits": 4
+        }
+      },
+      {
+        "100": {
+          "text": "已岛树停了几天",
+          "edits": 2
+        },
+        "reference": "胰岛素停了几天",
+        "sha256": "7f3b37d80293cb93e1ece1966608436b6a7e7fa824768f8fcc72795e5b0aebd6",
+        "-1": {
+          "text": "已倒数停了几天",
+          "edits": 3
+        }
+      },
+      {
+        "100": {
+          "text": "有没有教物过敏?",
+          "edits": 1
+        },
+        "reference": "有没有药物过敏",
+        "sha256": "c6269a97e068139116897f2a5d0b7112c4c5432e39898ca21fe85ddb21fc12ff",
+        "-1": {
+          "text": "有没有教物过敏?",
+          "edits": 1
+        }
+      }
+    ]
+  },
+  "frontend": {
+    "baseline": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 37,
+        "load_and_fill": 115,
+        "send_click": 33,
+        "answer": 4,
+        "tab": 46,
+        "seal_click": 56,
+        "review": 207
+      },
+      "short_session_ms": 497,
+      "appeal_ms": 344
+    },
+    "current": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 41,
+        "load_and_fill": 102,
+        "send_click": 360,
+        "answer": 3,
+        "tab": 45,
+        "seal_click": 48,
+        "review": 183
+      },
+      "short_session_ms": 782,
+      "appeal_ms": 381
+    }
+  },
+  "dialogue": {
+    "CASE-001": {
+      "通过": 15,
+      "同主题其他事实，核对标注": 1,
+      "部分命中": 12
+    },
+    "CASE-002": {
+      "通过": 17,
+      "部分命中": 10,
+      "未配置该细节，核对标注": 1
+    },
+    "CASE-003": {
+      "通过": 15,
+      "部分命中": 11,
+      "未配置该细节，核对标注": 1,
+      "同主题其他事实，核对标注": 1
+    },
+    "CASE-004": {
+      "通过": 10,
+      "部分命中": 17,
+      "未配置该细节，核对标注": 1
+    },
+    "CASE-005": {
+      "通过": 14,
+      "部分命中": 12,
+      "未配置该细节，核对标注": 2
+    }
+  }
+}
