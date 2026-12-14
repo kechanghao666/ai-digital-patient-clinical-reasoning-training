@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.phase2_holdout import check_sheet, model_receipt, ranking
+from scripts.phase2_holdout import check_reserved, check_sheet, model_receipt, ranking
 from scripts.phase2_multifield import cases
 
 
@@ -10,6 +10,10 @@ def test_empty_cells_reject_invented_text_even_without_numbers():
     assert not check_sheet(text.replace("血钾", "血钾 正常"), 2)["empty"]
     assert not check_sheet(text.replace("心率", "心率 七十"), 2)["pulse"]
     assert not check_sheet(text + "血钾 4", 2)["empty"]
+    reserved = "血糖|6.25||mmol/L\n心率||79|次/分\n血氧|93|98|%"
+    assert all(check_reserved(reserved, 0).values())
+    assert not check_reserved(reserved.replace("血糖|6.25|", "血糖||6.25|"), 0)["血糖"]
+    assert not check_reserved(reserved.replace("血糖|6.25|", "血糖|6.25|正常"), 0)["血糖"]
 
 
 def test_unconfirmed_model_or_duplicate_rank_is_not_evidence():
