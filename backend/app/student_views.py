@@ -1,0 +1,131 @@
+"""Student-facing case, event and examination projections."""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from . import exam_catalog
+from .models import ActionKind, CaseDefinition, ExamState
+from .student_submissions import _safe_differential, _safe_treatment
+
+
+def _patient_profile(case: CaseDefinition) -> dict[str, Any]:
+    """Age and sex already stated in the public target population; nothing hidden is derived."""
+    match = re.search(r"(\d{1,3})岁(男|女)", case.target_population or "")
+    return {"age": int(match.group(1)) if match else None, "sex": match.group(2) if match else None}
+
+
+def safe_case(case: CaseDefinition) -> dict[str, Any]:
+    return {
+        "public_id": case.public_id,
+        "version": case.version,
+        "title": case.title,
+        "specialty": case.specialty,
+        "chief_complaint": case.chief_complaint,
+        "review_status": case.review_status.value,
+        "patient": _patient_profile(case),
+    }
+
+
+def safe_options(case: CaseDefinition) -> dict[str, Any]:
+    """Fixed, case-configured choices for the student UI; no hidden or scoring data."""
+    # The same hospital-wide catalogue for every case: the menu itself never hints at the answer.
+    return {
+        "exams": [
+            {"exam_id": item["catalog_id"], "name": item["name"], "category": item["category"],
+             "cost": item["cost"], "minutes": item["minutes"], "baseline": item["baseline"]}
+            for item in exam_catalog.public_catalog(case)
+        ],
+        "treatments": [{"treatment_id": t.treatment_id, "name": t.name} for t in case.treatments],
+        "differentials": [
+            {"candidate_id": o.candidate_id, "label": o.label} for o in case.differential_options
+        ],
+    }
+
+
+def safe_event(event, case: CaseDefinition | None = None) -> dict[str, Any]:
+    result = event.result if isinstance(event.result, dict) else {}
+    public_result = {
+        key: value
+        for key, value in result.items()
+        if key in {
+            "answer", "submitted", "planned", "executed", "state",
+            "clinical_state", "advanced_minutes", "clinical_updates",
+        }
+    }
+    if "ready_exam_ids" in result:
+        public_result["exam_results"] = _ready_exam_results(result, case) if case else []
+    if event.action == ActionKind.SUBMIT_DIAGNOSIS:
+        public_result["diagnosis"] = str(event.payload.get("diagnosis", ""))
+    elif event.action == ActionKind.SUBMIT_DIFFERENTIAL:
+        public_result["candidates"] = _safe_differential(event.payload.get("candidates", []))
+    elif event.action in {ActionKind.PLAN_TREATMENT, ActionKind.EXECUTE_TREATMENT}:
+        public_result["treatment"] = _safe_treatment(event.payload)
+    return {
+        "event_id": event.event_id,
+        "request_id": event.request_id,
+        "seq": event.seq,
+        "action": event.action.value,
+        "intent": event.intent,
+        "result": public_result,
+        "sim_time": event.sim_time,
+        "state_after": {
+            key: value
+            for key, value in event.state_after.items()
+            if key in {"workflow", "clinical_state", "sim_time_minutes"}
+        },
+    }
+
+
+def _exam_name(case: CaseDefinition, exam_id: str) -> str:
+    exam = next((e for e in case.exams if e.exam_id == exam_id), None)
+    if exam is not None:
+        return exam.standard_name
+    entry = exam_catalog.find(exam_id)
+    return entry.name if entry else "未命名检查"
+
+
+def _exam_meta(case: CaseDefinition, exam_id: str) -> tuple[str, int, str | None]:
+    """Category, cost and catalogue id for an order, matching the student catalogue by name or alias."""
+    name = _exam_name(case, exam_id)
+    entry = exam_catalog.find(exam_id) or exam_catalog.entry_for_name(name)
+    return (entry.category, entry.cost, entry.catalog_id) if entry else ("其他", 100, None)
+
+
+def _ready_exam_results(response: dict[str, Any], case: CaseDefinition) -> list[dict[str, Any]]:
+    results = []
+    for exam_id in response.get("ready_exam_ids", []):
+        exam = next((e for e in case.exams if e.exam_id == exam_id), None)
+        results.append({"name": _exam_name(case, exam_id),
+                        "result": exam.result if exam is not None else exam_catalog.GENERIC_RESULT})
+    return results
+
+
+def safe_action_response(response: dict[str, Any], case: CaseDefinition) -> dict[str, Any]:
+    result = {
+        key: value
+        for key, value in response.items()
+        if key in {
+            "submitted", "planned", "executed", "state", "clinical_state",
+            "advanced_minutes", "clinical_updates", "sealed", "seal_seq",
+        }
+    }
+    if "ready_exam_ids" in response:
+        result["exam_results"] = _ready_exam_results(response, case)
+        result["ready_exam_names"] = [_exam_name(case, exam_id) for exam_id in response["ready_exam_ids"]]
+    return result
+
+
+def _order_classification(case: CaseDefinition, order) -> str | None:
+    if order.state == ExamState.NOT_CONFIGURED:
+        return "not_provided"
+    if order.state != ExamState.READY:
+        return None
+    if not any(exam.exam_id == order.exam_id for exam in case.exams):
+        return "not_provided"
+    result = (order.result or "").strip()
+    if result in {"正常", "正常范围", "未见明显异常"}:
+        return "normal"
+    if result in {"明显升高", "明显降低"} or result.endswith(("（偏低）", "（偏高）")):
+        return "abnormal"
+    return "undeterminable"
