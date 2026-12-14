@@ -16,6 +16,7 @@ from .assessment_conditions import (
 )
 from . import exam_catalog
 from .case_store import CaseStore
+from .student_submissions import _safe_differential, _safe_treatment, safe_submissions
 from .department_catalog import map_legacy_specialty
 from .department_config import (
     DepartmentConfigError,
@@ -282,56 +283,6 @@ def safe_event(event, case: CaseDefinition | None = None) -> dict[str, Any]:
             for key, value in event.state_after.items()
             if key in {"workflow", "clinical_state", "sim_time_minutes"}
         },
-    }
-
-
-def _safe_differential(candidates: Any) -> list[dict[str, Any]]:
-    if not isinstance(candidates, list):
-        return []
-    safe = []
-    for candidate in candidates:
-        if not isinstance(candidate, dict):
-            continue
-        safe.append(
-            {
-                "candidate_id": str(candidate.get("candidate_id", "")),
-                "supporting_evidence": [
-                    str(value) for value in candidate.get("supporting_evidence", [])
-                    if isinstance(value, str)
-                ],
-                "opposing_evidence": [
-                    str(value) for value in candidate.get("opposing_evidence", [])
-                    if isinstance(value, str)
-                ],
-                "evidence_event_ids": [
-                    str(value) for value in candidate.get("evidence_event_ids", [])
-                    if isinstance(value, str)
-                ],
-            }
-        )
-    return safe
-
-
-def _safe_treatment(payload: Any) -> dict[str, Any]:
-    if not isinstance(payload, dict):
-        return {}
-    parameters = payload.get("parameters", {})
-    return {
-        "treatment_id": str(payload.get("treatment_id", "")),
-        "parameters": parameters if isinstance(parameters, dict) else {},
-        "confirm_execution": bool(payload.get("confirm_execution", False)),
-    }
-
-
-def safe_submissions(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
-    treatment = _safe_treatment(state.treatment_submission)
-    if treatment.get("treatment_id"):
-        names = {t.treatment_id: t.name for t in case.treatments}
-        treatment["treatment_name"] = names.get(treatment["treatment_id"], treatment["treatment_id"])
-    return {
-        "diagnosis": (state.diagnosis_submission or {}).get("diagnosis"),
-        "differential": _safe_differential((state.differential_submission or {}).get("candidates", [])),
-        "treatment": treatment if treatment.get("treatment_id") else None,
     }
 
 
