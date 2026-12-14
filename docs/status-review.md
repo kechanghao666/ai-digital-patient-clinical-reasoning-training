@@ -2,7 +2,7 @@
 
 [12 月 14 日后续复测与 20 批任务台账](evidence/2026-12-14-close/README.md)记录问诊、平台容量、模型、多机构演练与版本回退。此前结果保留。
 
-**2026-12-14 后续复核。** 连续问诊追问边界已修复；最终提交 `def1087` 全量 pytest 1253 项、问诊及模型评测定向回归 94 项通过。20/20 是已暴露工程回归，不是独立盲测。Nexent 型号候选批次当前无 `PHASE2_API_KEY`；临床、校方和机构事项需相应责任方。见[详细台账](evidence/2026-12-14-close/README.md)。
+**2026-12-14 后续复核。** 连续问诊追问边界已修复；新增只读部署预检和 5 项测试后，全量 pytest 1258 项通过。20/20 是已暴露工程回归，不是独立盲测。当前 shell 无 `PHASE2_API_KEY` 或 Nexent 调用环境；临床、校方和机构事项需相应责任方。见[详细台账](evidence/2026-12-14-close/README.md)。
 
 **2026-12-14 首轮工程复核（后续记录已更新）。** 应用 `2deb9f2` 全量 pytest 1245 项通过；`9896b2c` 另加两项模型回执与空栏测试，专项通过。前端类型检查、隔离构建、师生联合 18/18 和双向恢复各 18 项通过。见[20 批台账和待办](evidence/2026-12-14-close/README.md)。官方 ModelEngine/AgentsHub `main` 是 `a8ead3a`，`b331161` 是个人 fork 的 `main`。同步前 MR !254 为 `e2638af`，六文件范围核对通过。GitHub 暂停推送，合入由主办方处理。
 
@@ -31,6 +31,8 @@
 **本轮复核范围。** 工程分支 `codex/feedback-protocol-fix` 与 AtomGit `topic1/development` 当前均为 `bd26f5a2e3163cd9cc74662fef611e9b03eda969`；GitHub 对该提交的两条流水线中 tests/web/dependency-audit 均成功，PR #1 仍 open、merge state CLEAN。全量 pytest **1175 passed**（O9/O10 代码之前的全量基线），前端 typecheck/build 通过，官方交付包验证器 `offline_verified=true`。持久配置后 O9/O10 原始记录复算均退出 0；O9 正式判定未通过，O10 通过。正式三表有效问答、完整学生、有效错误决策仍为 0；医学审核 0/25，五例版本仍为草稿。未把合成工程样本计入正式评审。
 
 **平台与磁盘。** 当前 D 盘可用约 150 GB，Elasticsearch 与 Nexent Northbound healthy，Northbound 运行态读回 `MAX_CONVERSATIONS_PER_USER=2000`。工程开发服务器 `127.0.0.1:8006/health` 当前是 `patient_adapter=simulator` 且真实 agent 名为空；本轮真实测试由专用脚本在新隔离数据目录启动真实 Nexent 模式。没有清理生产会话、索引或失败批次。
+
+**部署预检。** 新增只读 `scripts/deployment_preflight.py`，可在 API/MCP 目标进程环境提前检查生产认证、Nexent agent、MCP token、数据路径和可选模型配置，并独立查询 `/health`。当前命令 shell 无平台凭据，环境自检报缺项；本机 `127.0.0.1:8000/health` 单独返回 Nexent 模式及 agent 名，表明服务与命令 shell 使用不同配置，不能据此宣称本轮完成了真实模型业务调用。使用方法见[部署手册](deployment.md)。
 
 **按依赖排序的剩余工作（12 月 14 日最新复核）：**
 

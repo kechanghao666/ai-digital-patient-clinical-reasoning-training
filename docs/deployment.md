@@ -52,6 +52,20 @@ $env:INTEGRATION_DB_PATH = Join-Path $env:TEMP 'ai-digital-patient-runtime\integ
 
 `APP_DATA_DIR`包含`app.db`和`teacher_cases/`，默认集成记录在同目录`integration.db`。不设置时兼容原目录`backend/data`。相对路径始终从仓库根目录解析。显式`INTEGRATION_DB_PATH`优先于默认路径，API与MCP必须指向同一业务目录和同一集成库；知识目录亦须一致。
 
+真实平台启动前可运行只读配置预检。它只输出配置是否存在或格式有效，不显示密钥、不创建目录或数据库，也不调用模型；可选 `/health` 检查单独读取运行服务状态。请在与 API/MCP 相同的受保护进程环境中运行，shell 环境和已运行服务的配置可能不同。HTTP 200 或 `/health` 显示 Nexent 只证明运行路径配置为该模式，不代替模型工具调用、学生训练和反馈落库实测。
+
+```powershell
+# 在受保护的 production 服务环境中执行；不会修改任何数据。
+& .\.venv\Scripts\python.exe scripts\deployment_preflight.py
+
+# 开发环境配置演练显式放宽 APP_ENV 检查，并独立读取 health。
+& .\.venv\Scripts\python.exe scripts\deployment_preflight.py `
+  --allow-development `
+  --health-url http://127.0.0.1:8000/health
+```
+
+可选检索/OCR 服务须完整填写端点、凭据及型号，或全部留空；推理档 ID（如设置）须为不重复的正整数。工具不会读取 `.env` 文件，仅读取调用进程已提供的环境变量。
+
 环境变量在进程启动时生效，修改后须重启对应服务。示例`.env`不会自动加载。更换`APP_DATA_DIR`只是使用另一个目录，不会迁移、清空或覆盖旧训练。保留旧目录及原封存记录。当前备份工具只支持所有写入者停止后的离线备份；虽逐库使用 SQLite backup API，但**不提供或声称在线热备份**，也不能用简单文件复制代替。操作步骤和边界见下文。不要直接把旧格式数据库改名覆盖当前库。
 
 测试启动时自动选择临时存储，样本复跑每组也使用独立数据库。真实平台演练仍应显式配置专用`APP_DATA_DIR`，不以测试隔离代替部署隔离。
