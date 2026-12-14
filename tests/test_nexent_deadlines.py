@@ -86,6 +86,16 @@ def platform(mode="stall", drive=None, slow_stop=False, stall_s=0.9):
         assert not thread.is_alive()
 
 
+def test_quiet_interval_after_first_event_uses_remaining_total_budget(tmp_path):
+    with platform("stall", stall_s=0.85) as (url, records, stop_called, _):
+        client = NexentClient(settings_for(tmp_path, nexent_base_url=url,
+                                           total_timeout_s=3, first_event_timeout_s=0.55))
+        result = client.run(agent_name="feedback", query="q")
+        assert result.first_event_ms < 550
+        assert result.first_final_event_ms >= 850
+        assert not stop_called.is_set() and len(records) == 1
+
+
 @pytest.mark.parametrize("mode", ["headers", "stall", "trickle"])
 def test_total_deadline_interrupts_real_socket_waits(tmp_path, mode, caplog, monkeypatch):
     with platform(mode, slow_stop=True) as (url, records, stop_called, _):

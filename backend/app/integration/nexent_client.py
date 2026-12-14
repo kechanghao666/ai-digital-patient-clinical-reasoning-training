@@ -283,7 +283,9 @@ class NexentClient:
             err.request_id = correlation_id
             return err
 
-        async with self._client(self.settings.first_event_timeout_s) as client:
+        # The first-event timer below expires once the stream starts. HTTPX applies
+        # read timeouts to every chunk, including quiet periods during generation.
+        async with self._client(self.settings.total_timeout_s) as client:
             client_ready_ms = int((time.monotonic() - started) * 1000)
             try:
                 if time.monotonic() >= work_deadline:
