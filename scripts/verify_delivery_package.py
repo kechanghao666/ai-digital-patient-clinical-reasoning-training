@@ -59,7 +59,7 @@ def verify(directory: Path) -> dict:
             problems.append(f'missing: {name}')
     for path in sorted(directory.rglob('*')):
         name = path.relative_to(directory).as_posix()
-        if path.is_symlink() or (not path.is_dir() and path.suffix.lower() not in {'.json', '.md'}):
+        if path.is_symlink() or (not path.is_dir() and name not in REQUIRED + EXPORTS):
             problems.append(f'unreviewed file type or link: {name}')
             continue
         if path.is_dir():

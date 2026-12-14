@@ -114,3 +114,11 @@ def test_feedback_stage_schema_rejects_conflicting_top_level_type(package):
     result = verify(package)
     assert not result['offline_verified']
     assert result['exports']['feedback/agent.json'] == 'invalid'
+
+
+@pytest.mark.parametrize("name", ["draft.md", "feedback/backup.json"])
+def test_extra_notes_and_exports_block_publication(package, name):
+    (package / name).write_text("{}", encoding="utf8")
+    result = verify(package)
+    assert not result["offline_verified"]
+    assert name in str(result["problems"])
