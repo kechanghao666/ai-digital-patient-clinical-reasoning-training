@@ -51,3 +51,37 @@ def test_voice_unavailable_invalid_and_silent_input(tmp_path, monkeypatch):
         res = api.client.post(url + "/transcribe", headers=headers, content=bytes(size))
         assert res.status_code == expected
     assert not api.state(sid)["events"]
+
+
+def test_voice_queue_rejects_overload_and_recovers_after_timeout_and_failure():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    import pytest
+    from fastapi import HTTPException
+
+    entered, release = Event(), Event()
+
+    def stalled():
+        entered.set()
+        assert release.wait(5)
+        raise ValueError("synthetic model failure")
+
+    queue = voice.InferenceQueue(2, 0.05)
+    with ThreadPoolExecutor(1) as pool:
+        job = pool.submit(queue.run, stalled)
+        try:
+            assert entered.wait(2)
+            with pytest.raises(HTTPException) as timed_out:
+                queue.run(lambda: pytest.fail("timed-out job ran"))
+            assert timed_out.value.status_code == 429
+            queue.limit = 1
+            with pytest.raises(HTTPException) as full:
+                queue.run(lambda: pytest.fail("overflow job ran"))
+            assert full.value.status_code == 429
+        finally:
+            release.set()
+        with pytest.raises(HTTPException) as failed:
+            job.result()
+        assert failed.value.status_code == 503
+    assert queue.run(lambda: "recovered") == "recovered"

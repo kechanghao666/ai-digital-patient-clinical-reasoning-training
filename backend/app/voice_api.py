@@ -5,6 +5,7 @@ import io
 import os
 import threading
 import wave
+from collections import deque
 from functools import lru_cache
 from importlib.util import find_spec
 from pathlib import Path
@@ -18,7 +19,37 @@ ASR = "sherpa-onnx-paraformer-zh-small-2024-03-09"
 TTS = "kokoro-int8-multi-lang-v1_1"
 SAMPLE_RATE = 16000
 MAX_BYTES = 30 * SAMPLE_RATE * 2
-_locks = {"asr": threading.Lock(), "tts": threading.Lock()}
+
+
+class InferenceQueue:
+    """One model call at a time. Count the active call towards the queue limit."""
+
+    def __init__(self, limit, wait_seconds):
+        self.limit = limit
+        self.wait_seconds = wait_seconds
+        self.condition = threading.Condition()
+        self.tickets = deque()
+
+    def run(self, fn, *args):
+        ticket = object()
+        with self.condition:
+            if len(self.tickets) >= self.limit:
+                raise HTTPException(429, "语音服务忙，请稍后重试")
+            self.tickets.append(ticket)
+            if not self.condition.wait_for(lambda: self.tickets[0] is ticket, timeout=self.wait_seconds):
+                self.tickets.remove(ticket)
+                raise HTTPException(429, "语音服务忙，请稍后重试")
+        try:
+            return fn(*args)
+        except Exception as exc:
+            raise HTTPException(503, "语音处理失败，可继续文字问诊") from exc
+        finally:
+            with self.condition:
+                self.tickets.popleft()
+                self.condition.notify_all()
+
+
+_queues = {"asr": InferenceQueue(8, 2), "tts": InferenceQueue(4, 20)}
 
 
 def model_root():
@@ -92,15 +123,7 @@ def synthesize(answer, profile, clinical_state=None):
 
 
 def infer(kind, fn, *args):
-    lock = _locks[kind]
-    if not lock.acquire(timeout=2):
-        raise HTTPException(429, "语音服务忙，请稍后重试")
-    try:
-        return fn(*args)
-    except Exception as exc:
-        raise HTTPException(503, "语音处理失败，可继续文字问诊") from exc
-    finally:
-        lock.release()
+    return _queues[kind].run(fn, *args)
 
 
 def build_router(get_state, current_owner, get_profile):

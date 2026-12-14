@@ -27,3 +27,13 @@ uv pip install --python .venv/Scripts/python.exe -r requirements-voice.txt
 用 `scripts/setup_voice.py --sample local-only/voice/new-question.wav` 可生成新的合成问题音频。对独立的开发模式模拟器启用 demo 身份和 CASE-001，设置 `VOICE_TEST_URL` 指向该服务，执行 `node web/e2e/voice.mjs local-only/voice/new-question.wav`。需要 Edge 及 web 开发依赖。
 
 本机 Edge 虚拟麦克风、真实 ASR 和 TTS、模拟器问诊通过。覆盖校对前零事件、编辑取消倒计时、连续发送和重新收音、停止及重听、切页释放麦克风、拒绝权限后文字可用。另在本机 Nexent single/compact 演示实例用合成身份执行一轮，转写后将问题校对为“你哪里不舒服？”，保存一条问诊事件，患者回复“我两个小时前突然开始胸痛。”，响应与回读一致并成功播放。真实麦克风、方言、诊疗术语准确率及多人并发性能尚未评测。
+
+## 语音回归与容量
+
+[语音截图](evidence/2026-12-14-final/voice.png) · [24 秒配音图解](evidence/2026-12-14-final/voice-demo.mp4) · [首批明细](evidence/2026-12-14-final/voice.json) · [复测明细](evidence/2026-12-14-final/voice-fifo.json)
+
+模拟器浏览器加入了转写请求返回 503 的用例。输入框保留原草稿，训练记录仍为空，重新录音校对后可以提交。连续模式保留 3 秒，药物、数字和否定词宜逐字校对后手动发送。
+
+复验使用 `python scripts/eval_voice.py local-only/voice-new.json`。以四种合成声音轮流读 20 句固定问题，识别结果去掉标点和空白后计算编辑距离。单机单进程测试计入模型排队和首次加载，未计网络和播放时间。首次四线程 15 次合成排队超时，5/20 完成。现在单进程合成最多容纳 4 项，识别最多 8 项，均含正在运行的 1 项。按到达顺序执行，合成等待最多 20 秒，识别等待最多 2 秒。超限返回 429，可继续使用文字或稍后重试。
+
+复测串行 20/20 完成，逐句全对 13/20，字错率 9/156。四线程 20/20 完成，逐句全对 12/20，字错率 12/156。四线程合成 P95 10564.34 毫秒，识别 P95 45.85 毫秒。合成音频逐次生成，样本包括“药物”误转“效物”，不能替代现场真人录音或证明两批识别质量有变化。服务须重启才会加载新队列。

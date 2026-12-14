@@ -1,5 +1,6 @@
 // Use only a disposable simulator instance and a Mandarin WAV followed by 2s of silence.
 import { chromium } from "playwright-core";
+import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 
@@ -11,6 +12,8 @@ const headers = { "X-Owner-Id": ownerId };
 const sid = (await (await fetch(base + "/api/sessions?case_id=CASE-001", { method: "POST", headers })).json()).session_id;
 assert(sid);
 const events = async () => (await (await fetch(base + "/api/sessions/" + sid, { headers })).json()).state.events;
+const out = process.argv[3];
+if (out) mkdirSync(out);
 const browser = await chromium.launch({
   channel: process.env.VOICE_BROWSER || "msedge",
   args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--use-file-for-fake-audio-capture=" + path],
@@ -33,6 +36,9 @@ try {
       return stream;
     };
   }, ownerId);
+  const shot = async name => {
+    if (out) await page.screenshot({path: resolve(out, name + ".png")});
+  };
   const button = name => page.getByRole("button", { name, exact: true });
   const draft = page.getByLabel("问诊内容");
   const recorded = () => page.waitForFunction(() => document.querySelector('[aria-label="问诊内容"]')?.value.length > 0);
@@ -40,19 +46,33 @@ try {
   const released = async () => assert(await page.evaluate(() => window.tracks.every(t => t.readyState === "ended")));
   await page.goto(base + "/#/training/" + sid);
   try {
+    await page.route("**/voice/transcribe", route => route.fulfill({
+      status: 503, contentType: "application/json", body: JSON.stringify({detail:"语音处理失败，可继续文字问诊"}),
+    }), {times: 1});
+    await draft.fill("保留草稿");
+    await button("语音输入").click();
+    await page.getByText(/语音处理失败/).waitFor();
+    await released();
+    assert.equal(await draft.inputValue(), "保留草稿");
+    assert.equal((await events()).length, 0);
+    await draft.fill("");
     await button("语音输入").click();
     await recorded();
     await released();
     console.log("transcript", await draft.inputValue());
     assert.match(await draft.inputValue(), /不舒服|持续多久/);
     assert.equal((await events()).length, 0);
+    await shot("transcript");
     await draft.fill("您胸痛多久了？");
+    await shot("corrected");
     await button("发送").click();
     await playing();
+    await shot("playing");
     assert.equal((await events())[0].intent, "您胸痛多久了？");
     await button("停止播放").click();
     await button("连续对话").click();
     await recorded();
+    await shot("countdown");
     await draft.fill("手动修订");
     await page.waitForTimeout(3300);
     assert.equal((await events()).length, 1);
