@@ -9,6 +9,7 @@ never invented.
 """
 import argparse
 import json
+import math
 import os
 import sqlite3
 import sys
@@ -21,6 +22,24 @@ from app.integration.turns import read_stats
 from app.turn_budget import TurnBudgetError, budget_status, read_budget
 
 
+def check_limits(stats, max_cancelled, max_tool_failure_rate, max_p95_ms):
+    calls = stats["tool_calls_total"]
+    observed = {
+        "cancelled": stats["by_status"].get("cancelled", 0) if stats["turns_total"] else None,
+        "tool_failure_rate": stats["tool_calls_failed"] / calls if calls else None,
+        "p95_ms": stats["turn_completion"]["p95_ms"],
+    }
+    limits = {"cancelled": max_cancelled, "tool_failure_rate": max_tool_failure_rate, "p95_ms": max_p95_ms}
+    checks = {}
+    for key, limit in limits.items():
+        if limit is None:
+            continue
+        value = observed[key]
+        status = "unknown" if value is None else "exceeded" if value > limit else "ok"
+        checks[key] = dict(limit=limit, observed=value, status=status)
+    return checks
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="打印可信回合与工具调用的观测统计（只读）")
     parser.add_argument("--db", default=os.getenv("INTEGRATION_DB_PATH"),
@@ -31,7 +50,16 @@ def main() -> None:
     parser.add_argument("--date-to", help="结束 UTC 日期（YYYY-MM-DD，含当天）")
     parser.add_argument("--accounts-db", default=None,
                         help="账号库路径（默认取 APP_DATA_DIR/accounts.db），用于读取每日回合预算")
+    parser.add_argument("--max-cancelled", type=int, help="取消回合数上限")
+    parser.add_argument("--max-tool-failure-rate", type=float, help="工具失败率上限，0 到 1")
+    parser.add_argument("--max-p95-ms", type=float, help="可信回合完成 P95 毫秒上限")
     args = parser.parse_args()
+    if args.max_cancelled is not None and args.max_cancelled < 0:
+        parser.error("取消回合数上限不得为负")
+    if args.max_tool_failure_rate is not None and not 0 <= args.max_tool_failure_rate <= 1:
+        parser.error("工具失败率上限必须在 0 到 1 之间")
+    if args.max_p95_ms is not None and (not math.isfinite(args.max_p95_ms) or args.max_p95_ms < 0):
+        parser.error("P95 上限必须是非负有限值")
     if not args.db:
         parser.error("需要 --db 或设置 INTEGRATION_DB_PATH")
     try:
@@ -64,7 +92,14 @@ def main() -> None:
             payload["budget_note"] = "预算配置不可用"
         if budget is not None:
             payload["budget"] = budget
+    checks = check_limits(payload["stats"], args.max_cancelled, args.max_tool_failure_rate, args.max_p95_ms)
+    if checks:
+        payload["checks"] = checks
     print(json.dumps(payload, ensure_ascii=False, indent=2))
+    if any(row["status"] == "exceeded" for row in checks.values()):
+        sys.exit(3)
+    if any(row["status"] == "unknown" for row in checks.values()):
+        sys.exit(4)
 
 
 if __name__ == "__main__":

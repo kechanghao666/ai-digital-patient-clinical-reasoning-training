@@ -301,6 +301,18 @@ def test_cli_turn_budget_round_trip(tmp_path, monkeypatch, capsys):
     assert json.loads(capsys.readouterr().out)["configured"] is False
 
 
+def test_turn_alerts_keep_empty_windows_unknown_and_do_not_round_failures_away():
+    from scripts.turn_stats import check_limits
+    stats = {"turns_total": 0, "by_status": {}, "tool_calls_total": 0,
+             "tool_calls_failed": 0, "turn_completion": {"p95_ms": None}}
+    assert {r["status"] for r in check_limits(stats, 0, 0, 100).values()} == {"unknown"}
+    stats.update(turns_total=50, by_status={"cancelled": 1}, tool_calls_total=30000,
+                 tool_calls_failed=1, turn_completion={"p95_ms": 100})
+    checks = check_limits(stats, 0, 0, 100)
+    assert checks["tool_failure_rate"]["status"] == checks["cancelled"]["status"] == "exceeded"
+    assert checks["p95_ms"]["status"] == "ok"
+
+
 def test_cli_budget_ignores_analysis_filters(tmp_path, monkeypatch, capsys):
     import json
     sys.path.insert(0, str(ROOT / "scripts"))
