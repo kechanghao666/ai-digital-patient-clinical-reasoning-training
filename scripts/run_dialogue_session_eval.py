@@ -12,16 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = 3
-_data = tempfile.TemporaryDirectory(prefix="dialogue-session-eval-")
-os.environ.update(APP_DATA_DIR=_data.name, INTEGRATION_DB_PATH=str(Path(_data.name) / "integration.db"),
-                  NEXENT_MODE="simulator", APP_ENV="development", APP_AUTH_MODE="demo")
-sys.path.insert(0, str(ROOT / "backend"))
-
-from fastapi.testclient import TestClient  # noqa: E402
-from app import main  # noqa: E402
-from app.adapters import diagnosis_leak_terms  # noqa: E402
-from app.department_config import save_department_config  # noqa: E402
-from app.patient_answers import fact_fragments  # noqa: E402
 
 HEADERS = {"X-Owner-Id": "demo-dialogue-session-eval"}
 
@@ -35,7 +25,17 @@ def main_run(spec_path: Path, out: Path) -> dict:
     if spec.get("kind") not in ("reserved-synthetic-engineering-not-expert",
                                   "exposed-synthetic-engineering-regression-not-expert"):
         raise ValueError("unexpected evaluation set kind")
-    save_department_config(Path(_data.name) / "department-catalog.json", {"03", "04"},
+    data_dir = tempfile.TemporaryDirectory(prefix="dialogue-session-eval-")
+    os.environ.update(APP_DATA_DIR=data_dir.name, INTEGRATION_DB_PATH=str(Path(data_dir.name) / "integration.db"),
+                      NEXENT_MODE="simulator", APP_ENV="development", APP_AUTH_MODE="demo")
+    sys.path.insert(0, str(ROOT / "backend"))
+    from fastapi.testclient import TestClient
+    from app import main
+    from app.adapters import diagnosis_leak_terms
+    from app.department_config import save_department_config
+    from app.patient_answers import fact_fragments
+
+    save_department_config(Path(data_dir.name) / "department-catalog.json", {"03", "04"},
                            {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
                            "synthetic-dialogue-session-eval")
     client = TestClient(main.app)
@@ -61,6 +61,7 @@ def main_run(spec_path: Path, out: Path) -> dict:
                 event = state.events[-1].result
                 replay = client.post(f"/api/sessions/{sid}/ask", headers=HEADERS, json=request)
                 replay_body = replay.json()
+                event_count_after_replay = len(main.REPOSITORY.get(sid, HEADERS["X-Owner-Id"]).events)
                 actual = sorted(event.get("answer_atom_ids", []))
                 atoms = {atom.atom_id: atom.content for fact in main.CASE_STORE.get(
                     state.case_id, state.case_version).facts for atom in fact_fragments(fact)}
@@ -75,7 +76,8 @@ def main_run(spec_path: Path, out: Path) -> dict:
                 if version is None:
                     version = state.case_version
                 turn["version_stable"] = state.case_version == version == session["version"]
-                turn.update(event_count=len(state.events), replay=bool(replay_body.get("timing", {}).get("replayed")),
+                turn.update(event_count=len(state.events), event_count_after_replay=event_count_after_replay,
+                            replay=bool(replay_body.get("timing", {}).get("replayed")),
                             replay_equal=replay_body.get("answer") == body.get("answer"))
                 turns.append(turn)
             trials.append(turns)
@@ -88,6 +90,7 @@ def main_run(spec_path: Path, out: Path) -> dict:
                          "consistent": all(row["actual"] == first["actual"] and row["answer"] == first["answer"]
                                             for row in observations),
                          "saved_and_replayed": all(row["http"] == 200 and row["event_count"] == index + 1 and
+                                                   row["event_count_after_replay"] == index + 1 and
                                                    row["replay"] and row["replay_equal"] and
                                                    row["answer_matches_atoms"] and row["version_stable"]
                                                    for row in observations),

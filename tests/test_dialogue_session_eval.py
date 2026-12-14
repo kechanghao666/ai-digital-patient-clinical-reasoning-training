@@ -1,8 +1,11 @@
 import json
+import importlib
+import os
 import re
 from pathlib import Path
 
 from scripts.run_dialogue_session_eval import answer_matches_atoms
+import scripts.run_dialogue_session_eval as evaluator
 from app.case_store import CaseStore
 from app.patient_answers import fact_fragments
 
@@ -29,3 +32,10 @@ def test_fact_free_unknown_answer_is_valid_without_fabricated_atom():
     assert answer_matches_atoms([], "这个我没太注意，说不好。", {})
     assert answer_matches_atoms(["f_gi#a1"], "恶心呕吐。", {"f_gi#a1": "恶心呕吐"})
     assert not answer_matches_atoms(["f_gi#a1"], "恶心呕吐。", {"f_gi#a1": "肚子隐隐作痛"})
+
+
+def test_importing_evaluator_does_not_change_runtime_environment():
+    keys = ("APP_DATA_DIR", "INTEGRATION_DB_PATH", "NEXENT_MODE", "APP_ENV", "APP_AUTH_MODE")
+    before = {key: os.environ.get(key) for key in keys}
+    importlib.reload(evaluator)
+    assert {key: os.environ.get(key) for key in keys} == before

@@ -25,3 +25,5 @@ def test_reserved_multifield_set_contains_four_patient_and_four_feedback_cases()
     assert len(rows) == 8
     assert [row[0] for row in rows] == ["patient"] * 4 + ["feedback"] * 4
     assert all(expected for _, _, expected in rows)
+    with pytest.raises(ValueError, match="open extraction"):
+        list(cases(True, reserved=True))

@@ -24,6 +24,8 @@ STAGES = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"]
 
 
 def cases(structured, reserved=False):
+    if structured and reserved:
+        raise ValueError("the reserved case set currently defines only open extraction")
     history, questions = HISTORY, QUESTIONS
     scores_list = ([0, 1, 2, 2, 1], [2, 2, 0, 1, 2], [2] * 5, [1, 2, 1, 2, 0])
     if reserved:
