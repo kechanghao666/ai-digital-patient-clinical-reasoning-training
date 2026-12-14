@@ -143,6 +143,16 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
             return "冬天" in content and "咳" in content
         if re.search(r"胸(?:口)?(?:发)?闷", question) and not re.search(r"痛|疼", question):
             return fact.field == "既往发作" and "闷" in content
+    # A named symptom can be the subject of a relief question, not a second request.
+    if topics == {"breath", "modifiers"} and re.fullmatch(
+        r"(?:请问)?(?:您|你)?休息(?:时|后|以后)(?:气短|喘气?|呼吸困难)"
+        r"(?:有没有|会不会|会|能)?(?:好一点|好些|缓解|减轻)(?:了)?(?:吗|呢)?", _clean(question)
+    ):
+        return REST_RELIEF.search(content) is not None and bool(re.search(r"气短|喘|呼吸困难", fact.content))
+    if "modifiers" in topics and re.search(r"一阵一阵|阵发|间断", question) and not re.search(
+        r"加重|缓解|活动|走路|休息|姿势|好一点|减轻|更疼|更痛|咳嗽", question
+    ) and fact.field == "缓解因素":
+        return bool(re.search(r"持续|阵发|间断|一阵一阵", content))
     if topics == {"exposure"} and "外地" in question and not re.search(r"接触|家人|禽|动物", question):
         return "外地" in content
     if topics == {"nausea"} and "吐" in question and not re.search(r"恶心|反胃|想吐", question):
