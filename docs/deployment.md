@@ -4,6 +4,10 @@
 
 本指南面向单 API 进程、本机教学演练。主界面是 React，FastAPI 同源托管 `web/dist/`；`frontend/` 是兼容的旧 Streamlit 前端，不是当前主界面的启动入口。项目提供[独立账号与角色权限](local-accounts.md)。真实 Nexent 联调与本地模拟分别验收。
 
+## 复建并核验师生流程
+
+请保留仓库内的 `docs/evidence/comprehensive-review-20261127/SIM-01-trace.json` 至 `SIM-05-trace.json`。同机独立复建在 2026 年 12 月 14 日以 Python 3.11、锁文件、独立前端目录和 Edge 跑通五例。安装 Node 开发依赖并完成构建后，在根目录执行 `python web/e2e/demo.py local-only/fresh-005 --case CASE-005`，其他病例可用 CASE-001 到 CASE-004 和各自的新输出目录。脚本创建隔离的本地账号、合成班级和模拟器。以进程退出码、isolation.json 内的 browser_exit_code 及 run.json 各步骤为准。参见[五例复建明细](evidence/2026-12-14-final/rebuild.json)。
+
 ## 安装
 
 使用 Python 3.11，并在仓库根目录通过锁文件安装后端依赖。Windows PowerShell：

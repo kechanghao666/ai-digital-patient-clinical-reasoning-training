@@ -283,9 +283,15 @@ try {
   await login(TEACHER, process.env.TEACHER_PW);
   await page.getByRole("heading", { name: "班级与任务" }).waitFor();
   await page.goto(BASE + "/#/teacher/todo");
-  await page.locator(".todo-table tbody tr").first().waitFor();
+  // This isolated class has one training, no appeal and local rules feedback.
+  const expectedReview = score.status === "needs_review";
+  const pendingRows = page.locator(".todo-table tbody tr");
+  if (expectedReview) await pendingRows.filter({ hasText: publicCase }).first().waitFor();
+  else await page.getByText("当前没有需要处理的事项。", { exact: true }).waitFor();
   await shot("09a-teacher-todo");
-  await step("教师待办中心汇总真实复核事项", await page.locator(".todo-metrics .metric-card").count() === 4);
+  const counts = await page.locator(".todo-metrics .metric-card strong").allTextContents();
+  await step("教师待办中心汇总真实复核事项", counts.join(",") === (expectedReview ? "1,0,1,0" : "0,0,0,0")
+    && await pendingRows.count() === Number(expectedReview));
   await page.goto(BASE + "/#/teacher/classes");
   await page.getByRole("heading", { name: "班级与任务" }).waitFor();
   await page.getByRole("button", { name: "管理" }).first().click();
