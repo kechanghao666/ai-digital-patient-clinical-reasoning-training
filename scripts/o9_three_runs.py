@@ -468,12 +468,7 @@ def _formal_errors(reports: list[dict], merged: list[dict]) -> list[str]:
                            or not 0 <= i["score"] <= i["max_score"] for i in items)):
                 errors.add(f"{label}:rubric_mismatch")
             teacher = (run.get("feedback") or {}).get("teacher") or {}
-            original = teacher.get("original") or {}
-            feedback = original.get("items") or []
-            if (teacher.get("session_id") != sid or original.get("source") != plan["require_feedback_source"]
-                    or teacher.get("original_validation_error") or len(feedback) != len(STAGES)
-                    or {item.get("stage") for item in feedback} != set(STAGES)
-                    or not all(str(item.get("comment") or "").strip() for item in feedback)):
+            if not valid_original(teacher, sid, plan["require_feedback_source"]):
                 errors.add(f"{label}:teacher_original_unconfirmed")
     return sorted(errors)
 
@@ -504,6 +499,30 @@ def _summarize(reports: list[dict[str, Any]], out: Path) -> dict[str, Any]:
     _write(out / "summary.json", summary)
     (out / "report.md").write_text(render_o9_markdown(summary), encoding="utf-8")
     return summary
+
+
+def valid_original(teacher, sid, source):
+    if not isinstance(teacher, dict) or teacher.get("session_id") != sid or teacher.get("original_validation_error"):
+        return False
+    original = teacher.get("original")
+    if not isinstance(original, dict) or original.get("source") != source:
+        return False
+    rows = original.get("items")
+    return (isinstance(rows, list) and len(rows) == len(STAGES)
+            and all(isinstance(row, dict) and isinstance(row.get("stage"), str)
+                    and isinstance(row.get("comment"), str) and row["comment"].strip() for row in rows)
+            and {row["stage"] for row in rows} == set(STAGES))
+
+
+def check_teacher_access(api, owner, session_id, source):
+    from urllib.parse import quote, urlencode
+    if api is None or not session_id.strip():
+        raise StageFailure("preflight", "需要教师身份及已生成反馈的样本训练")
+    path = "/api/teacher/feedback/" + quote(session_id, safe="")
+    result = api.call("GET", path + "?" + urlencode({"owner_id": owner}), stage="preflight")
+    if not valid_original(result, session_id, source):
+        raise StageFailure("preflight", "未能确认同一学生的五环节教师反馈原稿")
+    return {"teacher_original_readable": True}
 
 
 def main() -> int:
@@ -537,6 +556,7 @@ def main() -> int:
                         help="可选：预检强制要求服务端 /health.feedback_agent 为正式反馈角色名")
     parser.add_argument("--preflight-only", action="store_true",
                         help="只检查 /health、病例版本和认证，不创建训练")
+    parser.add_argument("--verify-teacher-session", help="先读回本班该学生既有五环节反馈原稿，失败则不创建训练")
     parser.add_argument("--summarize", nargs="*", type=Path,
                         help="只汇总已有报告 JSON，不访问网络")
     args = parser.parse_args()
@@ -610,6 +630,9 @@ def main() -> int:
                     raise StageFailure("preflight", "无法从 /api/auth/me 取得学生账号编号")
             else:
                 student_owner_id = args.owner_id
+            if args.verify_teacher_session is not None:
+                report["preflight"].update(check_teacher_access(
+                    teacher_api, student_owner_id, args.verify_teacher_session, plan["require_feedback_source"]))
             api.requests.clear()
         except StageFailure as exc:
             report["preflight"] = {"error": exc.as_report()}

@@ -21,6 +21,24 @@ from scripts.o9_o10_reporting import (
 from scripts.o9_three_runs import StageFailure, _preflight, _run_case, _summarize
 
 ROOT = Path(__file__).parents[1]
+
+
+def test_teacher_preflight_checks_original_before_any_training():
+    from scripts.o9_three_runs import check_teacher_access
+    from unittest.mock import Mock
+    api = Mock()
+    rows = [{"stage": s, "comment": "原稿"} for s in STAGES]
+    api.call.return_value = {"session_id": "sample", "original": {"source": "nexent", "items": rows}}
+    assert check_teacher_access(api, "u&1", "sample", "nexent") == {"teacher_original_readable": True}
+    api.call.assert_called_once_with("GET", "/api/teacher/feedback/sample?owner_id=u%261", stage="preflight")
+    for invalid in (rows[:-1], rows[:-1] + rows[:1], rows[:-1] + [dict(rows[-1], comment=" ")]):
+        api.call.return_value["original"]["items"] = invalid
+        with pytest.raises(StageFailure):
+            check_teacher_access(api, "u", "sample", "nexent")
+    with pytest.raises(StageFailure):
+        check_teacher_access(None, "u", "sample", "nexent")
+
+
 O9_PLAN = ROOT / "evaluation" / "o9_three_runs_plan_20261209.json"
 O10_PLAN = ROOT / "evaluation" / "o10_latency_plan_20261209.json"
 
