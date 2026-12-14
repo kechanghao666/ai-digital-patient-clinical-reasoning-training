@@ -1,6 +1,6 @@
 # 项目现状复盘
 
-**2026-12-15 当前状态。** 工程仓库 `codex/feedback-protocol-fix` 已将本轮收尾记录推送到 GitCode `topic1/development`，服务端 hook 通过；GitHub 继续按用户要求暂停推送。官方 `ModelEngine/AgentsHub` 的 `main` 为 `a8ead3a02b82618fb50aacd25bf0051bb81260cf`，MR !254 head 为 `387571398c0fe40d135603002c686270e8c5b07f`，相对 main 恰含规定的六个交付文件，六个文件与过程仓库交付目录的 Git blob 全部一致。MR 尚未进入 main；评论解决状态尚未取得可读回执。全量 pytest 已在本轮当前工作树复跑 **1354 passed，296.20 秒**；代码基线为 `79a22ae`，此后只有文档与交付记录更新。
+**2026-12-15 当前状态。** 工程仓库 `codex/feedback-protocol-fix` 已将本轮收尾记录推送到 GitCode `topic1/development`，服务端 hook 通过；GitHub 继续按用户要求暂停推送。官方 `ModelEngine/AgentsHub` 的 `main` 为 `a8ead3a02b82618fb50aacd25bf0051bb81260cf`，MR !254 head 为 `387571398c0fe40d135603002c686270e8c5b07f`，相对 main 恰含规定的六个交付文件，六个文件与过程仓库交付目录的 Git blob 全部一致。12 月 15 日 03:35（+08:00）已将 MR 描述更新为最终交付候选；GitCode API 回读为 open、mergeable，尚未合入，评论列表仍只有 12 月 8 日的四条机器人评论，没有后续维护者结论。全量 pytest 已在本轮当前工作树复跑 **1354 passed，296.20 秒**；代码基线为 `79a22ae`，此后只有文档与交付记录更新。
 
 课题 1 的软件、结构化病例、模拟数据、评测/测试材料、部署和使用说明、设计说明、演示视频、LICENSE/CHANGELOG/披露文件已在过程仓库。O9 九批原始总计 130/135；修复版本批 8、9 连续完成 30/30、方向一致，证据核验 30/30。独立问答盲评、真实学生评分比较、临床审核、现场抽测及 MR 合入/最终验收仍开放。
 
