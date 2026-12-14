@@ -1,5 +1,7 @@
 # 第三方资源与AI工具披露
 
+2026-12-14 增加可选的 sherpa-onnx、Paraformer、Kokoro 语音功能。模型来源、许可与使用范围见[语音模块说明](voice.md)。Codex 用于集成、测试和文档编写。
+
 ## 2026-12-13 许可复核增补
 
 本轮按锁定版本补查了两个当前安装条目。Python `fastmcp-slim==4.1.6` 的已安装元数据声明 `Apache-2.0`；GitHub 上游 [tag `v4.1.6`](https://github.com/PrefectHQ/fastmcp/tree/v4.1.6) 指向 commit `1302563111a0e72176174cdb5ac19838cb0687c3`，其 `LICENSE` 已逐字节复制到 [`docs/third-party-notices/fastmcp-slim-4.1.6-LICENSE`](third-party-notices/fastmcp-slim-4.1.6-LICENSE)，SHA-256 为 `43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1`。npm 锁定的 `esbuild==0.28.2` 与 Windows 二进制包 `@esbuild/win32-x64==0.28.2` 声明 MIT；二进制包根目录未重复附许可证，使用同版本 esbuild 包的 `LICENSE.md`，SHA-256 `b40ec5bae7cbb34fa5b1c09521fa3cd52d5fad7adfed74932a2010d3612a681`。esbuild 是构建依赖，不进入前端运行时 bundle。

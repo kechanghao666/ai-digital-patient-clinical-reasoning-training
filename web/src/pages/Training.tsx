@@ -1,3 +1,4 @@
+import { useVoice } from "./Voice";
 import { Monitor } from "./PatientMonitor";
 import { useEffect, useRef, useState } from "react";
 import { ApiError, enc, get, mutate, type Identity } from "../api";
@@ -258,9 +259,12 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
     } catch { /* storage may be unavailable in restricted contexts */ }
   }, [draftKey, question, sealed]);
   const ordered = state.events.filter((e) => e.action === "order_exam");
+  const edit = (text: string) => { setQuestion(text); setAskError(null); };
+  const voice = useVoice(sessionId, sealed, { question, edit, busy: busy !== null, send: () => ask() });
   const ask = () => {
     const q = question.trim();
-    if (!q) return;
+    if (!q || sealed || busy || voice.capturing) return;
+    voice.beforeSend();
     setAskError(null);
     setLatency(null);
     run("ask", async () => {
@@ -276,6 +280,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
         // turn reached the server and must not claim it was not recorded. Anything we did parse is the
         // server's own verdict.
         if (!isActive(sessionId)) return;
+        voice.stop();
         const api = e instanceof ApiError ? e : null;
         setAskError(api && api.status !== 0
           ? { reason: api.message, unconfirmed: false }
@@ -286,6 +291,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
       // A late completion for another training is dropped and must not refresh that training over this one.
       if (!onSavedAsk(sessionId, saved.event)) return;
       setLatency(performance.now() - t);
+      void voice.play(saved.event, true);
       setQuestion((current) => current.trim() === q ? "" : current);
       setRefreshFailed(false);
       const refreshed = await reload();
@@ -306,7 +312,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
         </div>}
         <div className="dialog-log" ref={log} aria-live="polite">
           {state.events.length === 0 && <div className="empty">尚无记录。{!coverage.hint_denied && "从患者的主诉问起。"}</div>}
-          {state.events.map((e) => <Line key={e.event_id} event={e} examName={e.action === "order_exam" ? state.orders[ordered.indexOf(e)]?.exam_name : undefined} />)}
+          {state.events.map((e) => <Line key={e.event_id} event={e} replay={voice.replay(e)} examName={e.action === "order_exam" ? state.orders[ordered.indexOf(e)]?.exam_name : undefined} />)}
           {busy === "ask" && latency === null && <div className="turn patient"><span className="who">患者</span><span className="text faint">…</span></div>}
         </div>
         {askError && <Msg tone="warn">{askError.unconfirmed
@@ -319,10 +325,11 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
             <option value="">默认</option>
             {data.reasoning_efforts.map(v => <option key={v} value={v}>{v === "none" ? "关闭" : v === "low" ? "低" : "高"}</option>)}
           </select></label>}
+        {voice.controls}
         <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(); }}>
-          <input className="input" placeholder={sealed ? "已提交，只读" : "输入问诊内容，回车发送"} value={question} disabled={sealed}
-            onChange={(e) => { setQuestion(e.target.value); setAskError(null); }} aria-label="问诊内容" autoComplete="off" />
-          <button className="btn btn-primary" style={{ height: 34 }} disabled={sealed || !question.trim() || busy !== null}>发送</button>
+          <input className="input" placeholder={sealed ? "已提交，只读" : "输入问诊内容，回车发送"} value={question} disabled={sealed || voice.capturing}
+            onChange={(e) => { voice.stop(); edit(e.target.value); }} aria-label="问诊内容" autoComplete="off" />
+          <button className="btn btn-primary" style={{ height: 34 }} disabled={sealed || voice.capturing || !question.trim() || busy !== null}>发送</button>
         </form>
       </section>
       <div className="stack">
@@ -374,12 +381,12 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   );
 }
 
-function Line({ event: e, examName }: { event: TrainingEvent; examName?: string }) {
+function Line({ event: e, examName, replay }: { event: TrainingEvent; replay: React.ReactNode; examName?: string }) {
   if (e.action === "ask") {
     const answer = e.result.answer || "";
     return <>
       <div className="turn doctor"><span className="who">医生</span><span>{e.intent}<span className="meta">#{e.seq}　{e.sim_time}分</span></span></div>
-      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who">患者</span><span className="text">{answer}</span></div>
+      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who">患者{replay}</span><span className="text">{answer}</span></div>
     </>;
   }
   const lines: [string, boolean?][] = [];

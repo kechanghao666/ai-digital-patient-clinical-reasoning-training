@@ -35,6 +35,7 @@ from .models import (
 from .scoring import score_session
 from .training_api import build_router as build_training_router
 from .ask_api import build_router as build_ask_router
+from .voice_api import build_router as build_voice_router
 from .student_score_api import build_router as build_student_score_router
 from .practice_api import build_router as build_practice_router
 from .student_feedback_api import build_router as build_student_feedback_router
@@ -504,6 +505,9 @@ app.include_router(build_training_router(
     department_enabled=lambda case: _department_enabled(case, _department_config()),
     session_hint_policy=_session_hint_policy, safe_case=safe_case, safe_options=safe_options,
     safe_state=safe_state, safe_event=safe_event, safe_action_response=safe_action_response,
+))
+app.include_router(build_voice_router(
+    get_state, current_owner, lambda state: _patient_profile(CASE_STORE.get(state.case_id, state.case_version)),
 ))
 app.include_router(build_ask_router(
     get_state, lambda: CASE_STORE, lambda: REPOSITORY, lambda: MACHINE, lambda: RUNTIME,

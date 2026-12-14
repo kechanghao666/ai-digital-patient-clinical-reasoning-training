@@ -1,0 +1,219 @@
+import { useEffect, useRef, useState } from "react";
+import { ApiError, enc, get, voiceRequest } from "../api";
+import type { TrainingEvent } from "../types";
+
+type Phase = "idle" | "opening" | "recording" | "decoding" | "checking" | "loading" | "playing";
+type Options = { question: string; edit: (text: string) => void; send: () => void; busy: boolean };
+
+export function useVoice(sessionId: string, sealed: boolean, options?: Options) {
+  const base = `/api/sessions/${enc(sessionId)}/voice`;
+  const [support, setSupport] = useState({ asr: false, tts: false });
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [notice, setNotice] = useState("");
+  const [continuous, setContinuous] = useState(false);
+  const [read, setRead] = useState(false);
+  const current = useRef(options);
+  current.current = options;
+  const loop = useRef(false);
+  const voiceOn = useRef(false);
+  const operation = useRef<AbortController | null>(null);
+  const finish = useRef<() => void>(() => {});
+  const active = useRef(false);
+
+  function begin() {
+    operation.current?.abort();
+    const next = new AbortController();
+    operation.current = next;
+    return next.signal;
+  }
+  function stop(message = "") {
+    operation.current?.abort();
+    loop.current = false;
+    setContinuous(false);
+    setPhase("idle");
+    setNotice(message);
+  }
+  function endConversation() {
+    if (loop.current) {
+      voiceOn.current = false;
+      setRead(false);
+    }
+    stop();
+  }
+  function toggleRead(on: boolean) {
+    voiceOn.current = on;
+    setRead(on);
+    if (!on) stop();
+  }
+  useEffect(() => {
+    active.current = true;
+    let disposed = false;
+    setSupport({ asr: false, tts: false });
+    setRead(false);
+    voiceOn.current = false;
+    stop();
+    get<typeof support>(base).then((v) => { if (!disposed) setSupport(v); }).catch(() => {});
+    const hide = () => { if (document.hidden) endConversation(); };
+    document.addEventListener("visibilitychange", hide);
+    window.addEventListener("pagehide", endConversation);
+    return () => {
+      active.current = false;
+      disposed = true;
+      operation.current?.abort();
+      loop.current = false;
+      document.removeEventListener("visibilitychange", hide);
+      window.removeEventListener("pagehide", endConversation);
+    };
+  }, [base, sealed]);
+
+  function later(signal: AbortSignal, fn: () => void, ms: number) {
+    const id = window.setTimeout(() => { if (!signal.aborted) fn(); }, ms);
+    signal.addEventListener("abort", () => clearTimeout(id), { once: true });
+    return id;
+  }
+
+  async function play(event: TrainingEvent, auto = false) {
+    if (!active.current || document.hidden || !event.result.answer || (auto && !voiceOn.current)) return;
+    if (!auto) stop();
+    const signal = begin();
+    setPhase("loading");
+    setNotice("正在合成患者语音…");
+    const timer = later(signal, () => stop("语音合成超时，可稍后重听"), 45000);
+    try {
+      const response = await voiceRequest(base + "/answers/" + enc(event.event_id), signal);
+      const blob = await response.blob();
+      if (signal.aborted) return;
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      signal.addEventListener("abort", () => {
+        audio.onended = audio.onerror = null;
+        audio.pause();
+        URL.revokeObjectURL(url);
+      }, { once: true });
+      audio.onerror = () => stop("播放失败，可点重听");
+      audio.onended = () => {
+        if (loop.current && !current.current?.question && !current.current?.busy) void listen(true);
+        else stop();
+      };
+      await audio.play();
+      if (signal.aborted) return;
+      clearTimeout(timer);
+      setPhase("playing");
+      setNotice("患者正在回答");
+    } catch (err) {
+      if (!signal.aborted) stop(err instanceof ApiError ? err.message : "无法自动播放，请点重听");
+    }
+  }
+
+  async function recognize(pcm: Int16Array<ArrayBuffer>, signal: AbortSignal) {
+    setPhase("decoding");
+    setNotice("正在转写…");
+    const timer = later(signal, () => stop("转写超时，可重试或输入文字"), 20000);
+    try {
+      const response = await voiceRequest(base + "/transcribe", signal, pcm);
+      const { text } = await response.json();
+      if (signal.aborted || !current.current) return;
+      clearTimeout(timer);
+      if (!text?.trim()) return stop("没听清，请重说");
+      const draft = current.current.question + text.trim();
+      current.current.edit(draft);
+      if (!loop.current) return stop("转写已填入问诊框，请校对后发送");
+      setPhase("checking");
+      setNotice("3 秒后自动发送，编辑文字可暂停");
+      later(signal, () => {
+        const latest = current.current;
+        if (!latest || latest.busy || latest.question !== draft || document.hidden) return stop("已暂停，请校对后发送");
+        setPhase("idle");
+        setNotice("等待患者回答");
+        latest.send();
+      }, 3000);
+    } catch (err) {
+      if (!signal.aborted) stop(err instanceof ApiError ? err.message : "转写失败，请重试或输入文字");
+    }
+  }
+
+  async function listen(repeat: boolean) {
+    if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) return stop("请使用支持麦克风的浏览器，通过 HTTPS 或本机地址访问");
+    const signal = begin();
+    loop.current = repeat;
+    setContinuous(repeat);
+    if (support.tts) toggleRead(true);
+    setPhase("opening");
+    setNotice("请允许使用麦克风");
+    try {
+      const context = new AudioContext({ sampleRate: 16000 });
+      let mic: MediaStream | undefined;
+      let node: AudioWorkletNode | undefined;
+      const release = () => {
+        mic?.getTracks().forEach(track => track.stop());
+        node?.port.close();
+        node?.disconnect();
+        if (context.state !== "closed") void context.close();
+      };
+      signal.addEventListener("abort", release, { once: true });
+      await context.resume();
+      await context.audioWorklet.addModule("/assets/voice-worklet.js");
+      if (signal.aborted) return;
+      mic = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+      if (signal.aborted) return release();
+      node = new AudioWorkletNode(context, "clinic-recorder");
+      context.createMediaStreamSource(mic).connect(node).connect(context.destination);
+      const pcm = new Int16Array(16000 * 30);
+      let size = 0, voiced = 0, quiet = 0, done = false;
+      setPhase("recording");
+      setNotice(repeat ? "正在听，停顿后转写，3 秒后自动发送" : "正在听，结束后可校对文字");
+      const deadline = later(signal, () => finish.current(), 30000);
+      finish.current = () => {
+        if (done || signal.aborted) return;
+        done = true;
+        clearTimeout(deadline);
+        release();
+        if (voiced < 2) return stop("没听清，请靠近麦克风重说");
+        if (repeat && quiet < 12) {
+          loop.current = false;
+          setContinuous(false);
+        }
+        void recognize(pcm.slice(0, size), signal);
+      };
+      mic.getAudioTracks()[0].onended = () => { if (!signal.aborted && !done) stop("麦克风已断开"); };
+      node.port.onmessage = ({ data }: MessageEvent<Int16Array>) => {
+        if (signal.aborted || done) return;
+        const chunk = data.subarray(0, pcm.length - size);
+        pcm.set(chunk, size);
+        size += chunk.length;
+        const power = chunk.reduce((sum, v) => sum + v * v, 0) / chunk.length;
+        if (power > 300 ** 2) { voiced++; quiet = 0; } else quiet++;
+        if (size === pcm.length || (voiced >= 2 && quiet >= 12)) finish.current();
+        else if (voiced < 2 && size >= 16000 * 8) stop("未检测到说话，已关闭麦克风");
+      };
+    } catch (err) {
+      if (!signal.aborted) stop(err instanceof DOMException && err.name === "NotAllowedError"
+        ? "麦克风权限未开启，可在浏览器网站设置中允许或改用文字"
+        : "无法启动录音，请检查麦克风或改用文字");
+    }
+  }
+
+  const capturing = ["opening", "recording", "decoding"].includes(phase);
+  const controls = (support.asr || support.tts) && (!sealed || phase !== "idle" || notice) && <div className="voice-row">
+    {!sealed && support.asr && (phase === "recording"
+      ? <button className="btn btn-sm" type="button" onClick={() => finish.current()}>结束录音</button>
+      : <button className="btn btn-sm" type="button" disabled={options?.busy || capturing} onClick={() => listen(false)}>语音输入</button>)}
+    {!sealed && support.asr && support.tts && !continuous && <button type="button" className="btn btn-sm"
+      title="说完后留 3 秒校对，自动发送并在患者回答后继续听"
+      disabled={!!options?.question || options?.busy || capturing} onClick={() => listen(true)}>连续对话</button>}
+    {support.tts && !sealed && !continuous && !capturing && <label className="small"><input type="checkbox" checked={read}
+      onChange={e => toggleRead(e.target.checked)} /> 朗读回答</label>}
+    {(phase !== "idle" || continuous) && <button className="btn btn-sm" type="button" onClick={endConversation}>
+      {continuous ? "结束对话" : capturing ? "取消录音" : "停止播放"}</button>}
+    <span role="status" className="small muted">{notice}</span>
+  </div>;
+  return { controls, capturing, stop, play,
+    beforeSend: () => {
+      if (loop.current) { operation.current?.abort(); setPhase("idle"); setNotice("等待患者回答"); }
+      else stop();
+    },
+    replay: (event: TrainingEvent) => support.tts && event.action === "ask" && event.result.answer
+      ? <button type="button" className="btn btn-link btn-sm" disabled={capturing || options?.busy}
+          aria-label={`重听第 ${event.seq} 条患者回答`} onClick={() => play(event)}>重听</button> : null,
+  };
+}

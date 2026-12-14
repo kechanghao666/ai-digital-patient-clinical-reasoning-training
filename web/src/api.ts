@@ -59,6 +59,17 @@ export async function request<T = any>(method: string, path: string, body?: unkn
   return data as T;
 }
 
+export async function voiceRequest(url: string, signal: AbortSignal, audio?: Int16Array<ArrayBuffer>) {
+  const h = headers();
+  if (audio) h["Content-Type"] = "audio/pcm";
+  const res = await fetch(url, { method: audio ? "POST" : "GET", headers: h, body: audio, signal, cache: "no-store" });
+  if (!res.ok) {
+    if (res.status === 401 && identity?.mode === "local") setIdentity(null);
+    throw new ApiError(res.status, describe(res.status, await res.json().catch(() => null)));
+  }
+  return res;
+}
+
 export const get = <T = any>(path: string) => request<T>("GET", path);
 
 /** GET that maps 404 to null (e.g. feedback not generated yet). */

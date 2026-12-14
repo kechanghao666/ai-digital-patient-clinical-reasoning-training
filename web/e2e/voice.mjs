@@ -1,0 +1,94 @@
+// Use only a disposable simulator instance and a Mandarin WAV followed by 2s of silence.
+import { chromium } from "playwright-core";
+import { resolve } from "node:path";
+import assert from "node:assert/strict";
+
+const base = process.env.VOICE_TEST_URL || "http://127.0.0.1:8173";
+const path = resolve(process.argv[2]);
+assert.equal((await (await fetch(base + "/health")).json()).patient_adapter, "simulator");
+const ownerId = "demo-voice-" + Date.now();
+const headers = { "X-Owner-Id": ownerId };
+const sid = (await (await fetch(base + "/api/sessions?case_id=CASE-001", { method: "POST", headers })).json()).session_id;
+assert(sid);
+const events = async () => (await (await fetch(base + "/api/sessions/" + sid, { headers })).json()).state.events;
+const browser = await chromium.launch({
+  channel: process.env.VOICE_BROWSER || "msedge",
+  args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--use-file-for-fake-audio-capture=" + path],
+});
+try {
+  const page = await browser.newPage({ viewport: {width: 390,height: 840} });
+  page.setDefaultTimeout(30000);
+  const errors = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  page.on("response", res => { if (res.url().includes("/voice/")) console.log(res.status(), res.headers()["content-type"]); });
+  await page.addInitScript(ownerId => {
+    sessionStorage.setItem("clinic.identity", JSON.stringify({
+      mode: "demo", ownerId, user: { id: ownerId, username: "demo", display_name: "合成学生", role: "student" },
+    }));
+    const open = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    window.tracks = [];
+    navigator.mediaDevices.getUserMedia = async (...args) => {
+      const stream = await open(...args);
+      window.tracks.push(...stream.getTracks());
+      return stream;
+    };
+  }, ownerId);
+  const button = name => page.getByRole("button", { name, exact: true });
+  const draft = page.getByLabel("问诊内容");
+  const recorded = () => page.waitForFunction(() => document.querySelector('[aria-label="问诊内容"]')?.value.length > 0);
+  const playing = () => page.getByText("患者正在回答", { exact:true }).waitFor();
+  const released = async () => assert(await page.evaluate(() => window.tracks.every(t => t.readyState === "ended")));
+  await page.goto(base + "/#/training/" + sid);
+  try {
+    await button("语音输入").click();
+    await recorded();
+    await released();
+    console.log("transcript", await draft.inputValue());
+    assert.match(await draft.inputValue(), /不舒服|持续多久/);
+    assert.equal((await events()).length, 0);
+    await draft.fill("您胸痛多久了？");
+    await button("发送").click();
+    await playing();
+    assert.equal((await events())[0].intent, "您胸痛多久了？");
+    await button("停止播放").click();
+    await button("连续对话").click();
+    await recorded();
+    await draft.fill("手动修订");
+    await page.waitForTimeout(3300);
+    assert.equal((await events()).length, 1);
+    await draft.fill("");
+    await button("连续对话").click();
+    await recorded();
+    await playing();
+    await button("结束录音").waitFor();
+    await button("结束对话").click();
+    await released();
+    assert.equal((await events()).length, 2);
+    await page.getByRole("tab", {name:/评分与复盘/}).click();
+    await page.getByRole("button", {name:/重听第/}).first().click();
+    await playing();
+    await button("停止播放").click();
+    assert.equal((await events()).length, 2);
+    await page.getByRole("tab", {name:/问诊与检查/}).click();
+    await button("语音输入").click();
+    await button("结束录音").waitFor();
+    await page.getByRole("tab", {name:/病历与诊断/}).click();
+    await released();
+    await page.evaluate(() => {
+      navigator.mediaDevices.getUserMedia = async () => { throw new DOMException("blocked", "NotAllowedError"); };
+    });
+    await page.getByRole("tab", {name:/问诊与检查/}).click();
+    await button("语音输入").click();
+    await page.getByText(/麦克风权限未开启/).waitFor();
+    await draft.fill("可以继续文字问诊");
+    assert(await button("发送").isEnabled());
+    assert.equal((await events()).length, 2);
+    assert.deepEqual(errors, []);
+    console.log("PASS voice draft, manual correction, auto-send cancellation, auto-resume, stop, replay, exit");
+  } catch (e) {
+    console.log(errors, await page.locator(".voice-row").allTextContents());
+    throw e;
+  }
+} finally {
+  await browser.close();
+}

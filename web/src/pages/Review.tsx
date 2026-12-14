@@ -1,3 +1,4 @@
+import { useVoice } from "./Voice";
 import { ACTION, ComparisonView, type PracticeComparison } from "./PracticeComparison";
 import { useMemo, useState } from "react";
 import { enc, get, getOptional, mutate, type Identity } from "../api";
@@ -284,6 +285,7 @@ function FeedbackView({ feedback }: { feedback: Feedback }) {
 }
 
 export function Replay({ data }: { data: SessionDetail }) {
+  const voice = useVoice(data.state.session_id, true);
   const [filter, setFilter] = useState("");
   const labels = useMemo(() => ({
     ddx: Object.fromEntries(data.options.differentials.map((d) => [d.candidate_id, d.label])),
@@ -299,19 +301,20 @@ export function Replay({ data }: { data: SessionDetail }) {
         <option value="">全部操作（{data.state.events.length}）</option>
         {kinds.map((k) => <option key={k} value={k}>{ACTION[k] || k}</option>)}
       </select>
-      <div className="timeline">{events.map((e) => <Item key={e.event_id} event={e} labels={labels}
+      {voice.controls}
+      <div className="timeline">{events.map((e) => <Item key={e.event_id} replay={voice.replay(e)} event={e} labels={labels}
         examName={e.action === "order_exam" ? data.state.orders[ordered.indexOf(e)]?.exam_name : undefined} />)}</div>
     </div>
   );
 }
 
-function Item({ event: e, labels, examName }: { event: TrainingEvent; labels: { ddx: Record<string, string>; tx: Record<string, string> }; examName?: string }) {
+function Item({ event: e, labels, examName, replay }: { event: TrainingEvent; replay: React.ReactNode; labels: { ddx: Record<string, string>; tx: Record<string, string> }; examName?: string }) {
   const r = e.result;
   return (
     <div className="item">
       <div className="when">#{e.seq}　{e.sim_time}分</div>
       <div className="stack" style={{ gap: 1 }}>
-        {e.action === "ask" ? <><span><span className="faint">问 </span>{e.intent}</span><span className="muted"><span className="faint">答 </span>{r.answer}</span></>
+        {e.action === "ask" ? <><span><span className="faint">问 </span>{e.intent}</span><span className="muted"><span className="faint">答 </span>{r.answer}{replay}</span></>
           : <b style={{ fontWeight: 600 }}>{ACTION[e.action] || e.action}{examName ? `：${examName}` : ""}</b>}
         {r.advanced_minutes !== undefined && <span className="muted">推进 {r.advanced_minutes} 分钟</span>}
         {(r.exam_results || []).map((x, i) => <span key={i}>{x.name}：<span className="muted">{x.result}</span></span>)}
