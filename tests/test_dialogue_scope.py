@@ -11,6 +11,37 @@ from test_cases_config import Api
 from test_integration import settings_for
 
 SPEC = Path(__file__).parents[1] / "evaluation/dialogue_scope_20261214.json"
+
+
+@pytest.mark.parametrize("case,question,expected", [
+    ("CASE-003", "胸口疼不疼", "没有胸痛。"),
+    ("CASE-004", "有没有拉肚子", "没有拉肚子。"),
+    ("CASE-005", "头晕不晕", "没有头晕。"),
+])
+def test_negative_list_reveals_only_requested_symptom(tmp_path, monkeypatch, case, question, expected):
+    api = Api(tmp_path, monkeypatch)
+    monkeypatch.setattr(main, "RUNTIME", IntegrationRuntime(settings_for(tmp_path, mode="simulator")))
+    sid = api.start(case)
+    path = f"/api/sessions/{sid}/ask"
+    payload = {"question": question, "request_id": "negative-item-01"}
+    for _ in range(2):
+        assert api.client.post(path, headers=api.headers, json=payload).json()["answer"] == expected
+    events = api.repository.get(sid, "demo-cfg").events
+    assert len(events) == 1 and len(events[0].result["answer_atom_ids"]) == 1
+    assert not events[0].payload.get("matched_fact_ids")
+
+
+def test_grouped_negative_legacy_and_family_scope():
+    from app.patient_answers import atom_keys, select_answer_fragments
+    from app.models import Fact
+    fact = Fact.model_construct(fact_id="f_neg", field="伴随症状", content="没有头痛头晕", disclosure_triggers=["头痛", "头晕"])
+    keys = [f.atom_id for f in fact_fragments(fact)]
+    assert keys == ["f_neg#a1.1", "f_neg#a1.2"]
+    assert all("f_neg#a1" in atom_keys(key) for key in keys)
+    assert not select_answer_fragments("你妈妈有没有头痛？", [fact])
+    assert [f.atom_id for f in select_answer_fragments("有没有头痛头晕？", [fact])] == keys
+
+
 SESSIONS = json.loads(SPEC.read_text(encoding="utf8"))["sessions"]
 
 

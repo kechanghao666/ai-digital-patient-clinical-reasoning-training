@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import time
 from typing import Callable
 
@@ -12,7 +13,7 @@ from .disclosure import classify_turn, non_fact_reply
 from .integration.nexent_client import NexentError
 from .integration.runtime import IntegrationRuntime
 from .models import ActionKind, AskRequest, SessionState
-from .patient_answers import FactFragment, fact_fragments
+from .patient_answers import FactFragment, atom_keys, fact_fragments
 from .state_machine import StateMachine
 from .storage import ConcurrentUpdateError, SessionRepository
 
@@ -89,6 +90,12 @@ def build_router(get_state: Callable[[str, str], SessionState],
             try:
                 selection = runtime.patient_adapter().select_facts(turn_request)
             except NexentError as exc:
+                logging.getLogger(__name__).warning(
+                    "patient_selection_failed kind=%s upstream_http=%s transport=%s "
+                    "events=%d first_ms=%s elapsed_ms=%s persisted=false",
+                    exc.kind, exc.http_status, exc.transport_error_type,
+                    sum(exc.event_types.values()), exc.first_event_ms, exc.elapsed_ms,
+                )
                 raise _nexent_http_error(exc) from exc
             except RuntimeError as exc:
                 raise HTTPException(status_code=502, detail="患者适配器暂不可用") from exc
@@ -122,7 +129,10 @@ def build_router(get_state: Callable[[str, str], SessionState],
         }
         final_fact_ids = [
             fact_id for fact_id in selected_fact_ids
-            if atoms_by_fact.get(fact_id) and atoms_by_fact[fact_id].issubset(learned_atoms)
+            if atoms_by_fact.get(fact_id) and all(
+                atom_keys(key) & learned_atoms
+                for key in atoms_by_fact[fact_id]
+            )
         ]
         state.disclosed_fact_ids.extend(
             fact_id for fact_id in final_fact_ids if fact_id not in state.disclosed_fact_ids

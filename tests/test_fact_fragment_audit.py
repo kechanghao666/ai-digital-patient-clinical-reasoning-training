@@ -27,7 +27,10 @@ def test_fragment_inventory_scope_matches_the_audit():
     assert len({case.case_id for case in cases}) == 5
     assert len(fragments) == 144
     assert sum(1 for value in fragments.values() if len(value) > 1) == 121
-    assert sum(len(value) for value in fragments.values()) == 323
+    # 2026-12-14: grouped negative symptoms are independent answers.
+    assert sum(len({f.atom_id.partition("#a")[2].split(".")[0] for f in value})
+               for value in fragments.values()) == 323
+    assert sum(len(value) for value in fragments.values()) == 330
 
 
 def test_allergy_compound_facts_keep_their_two_topic_atoms():

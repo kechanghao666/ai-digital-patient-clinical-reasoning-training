@@ -86,6 +86,24 @@ def _split_clause(clause: str, triggers: list[str], field: str) -> list[str]:
     return expanded
 
 
+_GROUPED_NEGATIVES = {
+    "没有胸痛、胸闷、心慌": ("胸痛", "胸闷", "心慌"),
+    "没有恶心呕吐、拉肚子": ("恶心", "呕吐", "拉肚子"),
+    "没有头痛头晕": ("头痛", "头晕"),
+    "没有心慌、头痛头晕": ("心慌", "头痛", "头晕"),
+}
+_SYMPTOM_QUERY = {
+    "胸痛": r"胸(?:口|部)?(?:痛|疼)",
+    "胸闷": r"胸(?:口|部)?(?:发)?闷",
+    "心慌": r"心慌|心悸",
+    "恶心": r"恶心|反胃|想吐",
+    "呕吐": r"呕吐|(?<!想)吐",
+    "拉肚子": r"腹泻|拉肚子|拉稀",
+    "头痛": r"头痛|头疼",
+    "头晕": r"头晕|头昏|晕眩",
+}
+
+
 def fact_fragments(fact: Fact) -> list[FactFragment]:
     """Split a stored fact into deterministic, source-derived answer atoms."""
     clauses = [part.strip(_PUNCTUATION) for part in _BOUNDARY.split(fact.content) if part.strip(_PUNCTUATION)]
@@ -104,8 +122,21 @@ def fact_fragments(fact: Fact) -> list[FactFragment]:
             cleaned = _CONNECTOR.sub("", piece).strip()
             if cleaned:
                 atoms.append((cleaned, subject_scope))
-    return [FactFragment(fact.fact_id, f"{fact.fact_id}#a{index + 1}", atom, subject)
-            for index, (atom, subject) in enumerate(atoms)]
+    fragments = []
+    for index, (atom, subject) in enumerate(atoms, 1):
+        key = f"{fact.fact_id}#a{index}"
+        # Keep the numbering of following clauses and recognize legacy parent IDs.
+        if atom in _GROUPED_NEGATIVES:
+            for n, symptom in enumerate(_GROUPED_NEGATIVES[atom], 1):
+                fragments.append(FactFragment(fact.fact_id, f"{key}.{n}", "没有" + symptom, subject))
+        else:
+            fragments.append(FactFragment(fact.fact_id, key, atom, subject))
+    return fragments
+
+
+def atom_keys(key: str) -> set[str]:
+    """A pre-split event disclosed the entire group, never the reverse."""
+    return {key, key.rsplit(".", 1)[0]} if "." in key.partition("#a")[2] else {key}
 
 
 def _family_topic_matches(question: str, fragment: FactFragment, fact: Fact) -> bool:
@@ -129,6 +160,10 @@ def _family_topic_matches(question: str, fragment: FactFragment, fact: Fact) -> 
 
 
 def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact, *, continuing_topic: bool = False) -> bool:
+    if "." in fragment.atom_id.partition("#a")[2]:
+        return not _FAMILY_SUBJECT.search(question) and bool(
+            re.search(_SYMPTOM_QUERY[fragment.content[2:]], question)
+        )
     from .disclosure import SIBLING_HEALTH, _clean, sibling_terms
     siblings = SIBLING_HEALTH.fullmatch(_clean(question))
     if siblings:
@@ -292,7 +327,9 @@ def select_answer_fragments(
             result.extend(fragments)
             continue
         if not intents:
-            result.extend(fragment for fragment in fragments if fragment.atom_id not in answered)
+            result.extend(fragment for fragment in fragments if atom_keys(fragment.atom_id).isdisjoint(answered)
+                          and ("." not in fragment.atom_id.partition("#a")[2]
+                               or fragment_matches_question(question, fragment, fact)))
             continue
         matched = [fragment for fragment in fragments if fragment_matches_question(question, fragment, fact)]
         if matched:

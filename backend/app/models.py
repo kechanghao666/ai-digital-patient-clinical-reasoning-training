@@ -295,10 +295,10 @@ class CaseDefinition(BaseModel):
                     raise ValueError("required_atom_ids is only valid for ask_event rubrics")
                 if len(rubric.required_atom_ids) != len(set(rubric.required_atom_ids)):
                     raise ValueError(f"rubric {rubric.item_id} repeats a required atom")
-                from .patient_answers import fact_fragments
+                from .patient_answers import atom_keys, fact_fragments
 
                 declared_fact = next(fact for fact in self.facts if fact.fact_id == rubric.item_id)
-                atom_ids = {fragment.atom_id for fragment in fact_fragments(declared_fact)}
+                atom_ids = {key for f in fact_fragments(declared_fact) for key in atom_keys(f.atom_id)}
                 missing = set(rubric.required_atom_ids) - atom_ids
                 if missing:
                     raise ValueError(f"rubric {rubric.item_id} requires unknown atoms: {sorted(missing)}")

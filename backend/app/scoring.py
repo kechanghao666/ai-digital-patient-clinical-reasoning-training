@@ -340,7 +340,10 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
         reason = "未找到满足时点和证据类型的事件"
         if rubric.evidence_type == "ask_event":
             if rubric.required_atom_ids:
-                required = set(rubric.required_atom_ids)
+                from .patient_answers import atom_keys, fact_fragments
+                fact = next(f for f in case.facts if f.fact_id == rubric.item_id)
+                required = {f.atom_id for f in fact_fragments(fact)
+                            if atom_keys(f.atom_id).intersection(rubric.required_atom_ids)}
                 evidence, covered = [], set()
                 for event in events:
                     if event.action != ActionKind.ASK:
@@ -349,7 +352,7 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                     # Pre-atom events recorded full disclosure only; an explicit empty atom list is not legacy.
                     if "answer_atom_ids" not in event.result and rubric.item_id in event.payload.get("matched_fact_ids", []):
                         answered = required
-                    gained = (required & answered) - covered
+                    gained = {key for key in required - covered if atom_keys(key) & answered}
                     if gained:
                         evidence.append(event.event_id)
                         covered |= gained
