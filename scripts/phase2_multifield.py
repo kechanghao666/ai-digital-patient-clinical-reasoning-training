@@ -9,9 +9,9 @@ import time
 import httpx
 
 if __package__:
-    from .phase2_compare import CHAT, HOST
+    from .phase2_compare import CHAT, HOST, model_receipt
 else:
-    from phase2_compare import CHAT, HOST
+    from phase2_compare import CHAT, HOST, model_receipt
 
 QUESTIONS = [
     ("气短在什么时候出现，休息能否缓解？", ["活动后", "好一点"]),
@@ -69,8 +69,14 @@ def trial(client, job):
         row["http"] = resp.status_code
         resp.raise_for_status()
         obj = resp.json()
-        row["model_match"] = obj.get("model") == model
+        row.update(model_receipt(obj, model))
+        row["model_match"] = row["model_echo"]
         row["complete"] = obj.get("status") == "completed"
+        if not row["model_match"]:
+            return row
+        if not row["complete"]:
+            row["error"] = "incomplete_response"
+            return row
         content = "".join(c["text"] for m in obj["output"] if m["type"] == "message"
                           for c in m["content"] if c["type"] == "output_text")
         row["synthetic_answer"] = content[:240]
@@ -78,7 +84,8 @@ def trial(client, job):
         row["correct"] = row["model_match"] and row["complete"] and row["exact"]
     except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as exc:
         row["error"] = type(exc).__name__
-    row["ms"] = round((time.monotonic() - start) * 1000)
+    finally:
+        row["ms"] = round((time.monotonic() - start) * 1000)
     return row
 
 
@@ -99,10 +106,18 @@ if __name__ == "__main__":
         for effort in efforts[offset:] + efforts[:offset]:
             for model in models[i % len(models):] + models[:i % len(models)]:
                 jobs.append((i, *case, model, effort))
-    headers = {"Authorization": "Bearer " + os.environ["PHASE2_API_KEY"]}
+    key = os.getenv("PHASE2_API_KEY", "").strip()
+    if not key:
+        parser.error("PHASE2_API_KEY is required for the direct model comparison")
+    headers = {"Authorization": "Bearer " + key}
+    errors = 0
     with args.output.open("x", encoding="utf8") as out, httpx.Client(
             base_url=HOST, headers=headers, timeout=30, trust_env=False) as client, ThreadPoolExecutor(2) as pool:
         for result in pool.map(lambda job: trial(client, job), jobs):
             result["structured"] = args.structured
             result["reserved"] = args.reserved
+            errors += int("error" in result)
             print(json.dumps(result), file=out, flush=True)
+    print(json.dumps({"attempted": len(jobs), "errors": errors}))
+    if errors:
+        raise SystemExit(1)

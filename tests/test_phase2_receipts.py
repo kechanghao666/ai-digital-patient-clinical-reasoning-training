@@ -20,7 +20,24 @@ def test_invalid_embedding_cannot_win_by_sort_order(bad):
         cosine([1, 0], bad)
 
 from scripts.phase2_holdout import check_reserved, check_sheet, model_receipt, ranking
-from scripts.phase2_multifield import cases
+from scripts.phase2_multifield import cases, trial
+
+
+@pytest.mark.parametrize("receipt,expected_error", [
+    ({"status": "completed"}, "missing_model"),
+    ({"model": "other", "status": "completed"}, "model_mismatch"),
+    ({"model": "expected", "status": "incomplete"}, "incomplete_response"),
+    ({"model": "expected", "status": "completed"}, None),
+])
+def test_multifield_requires_completed_receipt_even_when_answer_matches(receipt, expected_error):
+    import httpx
+    message = {"type": "message", "content": [{"type": "output_text", "text": "[]"}]}
+    transport = httpx.MockTransport(lambda req: httpx.Response(200, json={**receipt, "output": [message]}))
+    with httpx.Client(base_url="https://example.invalid", transport=transport) as client:
+        row = trial(client, (0, "feedback", "synthetic", [], "expected", "none"))
+    assert row.get("error") == expected_error
+    assert row["correct"] == (expected_error is None)
+    assert row["ms"] >= 0
 
 
 def test_empty_cells_reject_invented_text_even_without_numbers():
