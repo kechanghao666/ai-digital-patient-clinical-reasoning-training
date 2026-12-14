@@ -6,6 +6,22 @@ from .models import ActionKind, DiagnosisSpec, Fact, ScoreItem, ScoreSnapshot, S
 _PUNCTUATION = str.maketrans({",": "，", ":": "：", ";": "；", "?": "？", "(": "（", ")": "）"})
 
 
+# Only use authored labels for known versioned items. A missing answer is never a hint.
+_HISTORY_DIMENSIONS = {
+    ("CAP-001", 2, "f_dyspnea"): {"f_dyspnea#a1": "活动时是否气短", "f_dyspnea#a2": "休息时气短是否缓解"},
+    ("CAP-001", 2, "f_hx"): {"f_hx#a1": "吸烟史", "f_hx#a2": "基础病史", "f_hx#a3": "药物过敏史"},
+    ("DKA-001", 2, "f_gi"): {"f_gi#a1": "恶心呕吐情况", "f_gi#a2": "腹痛情况"},
+}
+
+
+def _history_dimensions(case, item_id, covered, required):
+    labels = _HISTORY_DIMENSIONS.get((case.case_id, case.version, item_id))
+    if not labels or labels.keys() != required:
+        return None
+    return ("、".join(label for key, label in labels.items() if key in covered),
+            "、".join(label for key, label in labels.items() if key not in covered))
+
+
 def _atom_gap_detail(case, rubric_item_id: str, covered: set[str], required: set[str]) -> str:
     from .patient_answers import fact_fragments
     fact = next((f for f in case.facts if f.fact_id == rubric_item_id), None)
@@ -18,6 +34,9 @@ def _atom_gap_detail(case, rubric_item_id: str, covered: set[str], required: set
     # Name the follow-up question without disclosing the unelicited patient answer.
     gap = ("休息时气短是否缓解" if case.case_id == "CAP-001" and case.version in (1, 2)
            and missing == {"f_dyspnea#a2"} else f"{len(missing)} 项待追问信息")
+    dimensions = _history_dimensions(case, rubric_item_id, covered, required)
+    if dimensions:
+        gap = dimensions[1]
     return f"（已取得：{'、'.join(obtained)}；仍缺：{gap}）"
 
 
@@ -41,6 +60,9 @@ def _atom_follow_up(case, rubric_item_id: str, covered: set[str], required: set[
     and which dimension to ask next, never the patient's still-hidden answer. Cases without
     an explicit mapping fall back to the atom-gap detail in the reason (no invented wording).
     """
+    dimensions = _history_dimensions(case, rubric_item_id, covered, required)
+    if dimensions and all(dimensions):
+        return f"{dimensions[0]}已取得，仍需追问{dimensions[1]}"
     mapping = _ATOM_FOLLOW_UPS.get((case.case_id, case.version, rubric_item_id))
     if not mapping:
         return None

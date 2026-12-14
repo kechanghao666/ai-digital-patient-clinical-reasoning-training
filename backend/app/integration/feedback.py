@@ -306,7 +306,8 @@ def teaching_gap(item, rubric_item, case: CaseDefinition | None = None) -> str:
         action = rubric_item.description
     if "复核" in (item.reason or ""):
         status = "待教师判断"
-    elif item.score > 0:
+    elif item.score > 0 or (item.stage == "病史采集" and item.evidence_event_ids
+                            and rubric_item is not None and rubric_item.required_atom_ids):
         status = "部分完成"
     else:
         status = _GAP_LABELS.get(item.stage, "未找到记录")

@@ -247,3 +247,38 @@ def test_compact_query_omits_filtered_records_without_asserting_them_missing(tmp
     assert "心肌梗死" not in query and "stemi" not in query.casefold()
     # the evidence block itself carries no result values for the unreturned order
     assert '"相关已回报检查":[]' in query.replace(" ", "")
+
+
+@pytest.mark.parametrize("case_id,questions,key,obtained,missing,hidden", [
+    ("CASE-004", ["有没有气短？"], "f_dyspnea", "活动时是否气短", "休息时气短是否缓解", "休息时好一点"),
+    ("CASE-004", ["吸烟吗？"], "f_hx", "吸烟史", "基础病史、药物过敏史", "慢性支气管炎"),
+    ("CASE-004", ["吸烟吗？", "有没有药物过敏？"], "f_hx", "吸烟史、药物过敏史", "基础病史", "慢性支气管炎"),
+    ("CASE-005", ["肚子痛吗？"], "f_gi", "腹痛情况", "恶心呕吐情况", "吃不下东西"),
+    ("CASE-005", ["有没有恶心呕吐？"], "f_gi", "恶心呕吐情况", "腹痛情况", "隐隐作痛"),
+])
+def test_partial_history_is_not_missing_from_feedback(tmp_path, monkeypatch, case_id, questions,
+                                                      key, obtained, missing, hidden):
+    from app.integration.feedback import FeedbackService, teaching_gap
+    from test_cases_config import Api
+
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start(case_id)
+    ids = [api.ask(sid, q) for q in questions]
+    api.seal_and_score(sid)
+    state = api.repository.get(sid, "demo-cfg")
+    case = api.store.get(state.case_id, state.case_version)
+    score = next(x for x in state.score_snapshot.items if x.item_id == key)
+    rubric = next(x for x in case.rubric if x.item_id == key)
+    assert score.score == 0 and score.evidence_event_ids == ids
+    assert teaching_gap(score, rubric, case).endswith("部分完成")
+    assert missing in score.reason
+    direction = f"{obtained}已取得，仍需追问{missing}"
+    assert direction in score.improvement
+    prompt = FeedbackService(None, None, None, None)._compact_query(state, case)
+    assert direction in prompt
+    feedback = api.client.post(f"/api/sessions/{sid}/feedback", headers=api.headers,
+                               json={"request_id": "partial-history"})
+    assert feedback.status_code == 200, feedback.text
+    history = next(x for x in feedback.json()["items"] if x["stage"] == "病史采集")
+    assert direction in history["improvement"]
+    assert hidden not in prompt + history["improvement"] + history["comment"]
