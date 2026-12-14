@@ -12,7 +12,10 @@ from pathlib import Path
 import httpx
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-from phase2_compare import HOST, OCR
+if __package__:
+    from .phase2_compare import HOST, OCR, model_receipt
+else:
+    from phase2_compare import HOST, OCR, model_receipt
 
 
 def checklist(index, font, blurred=False):
@@ -38,13 +41,40 @@ def checklist(index, font, blurred=False):
 
 def check_sheet(content, i):
     flat = re.sub(r"<[^>]*>|[|\s*_]", "", content)
-    potassium = flat.partition("血钾")[2].partition("氧合")[0]
-    heart = flat.partition("心率")[2]
-    return {"glucose": f"血糖{5+i}.7mmol/L" in flat,
-            "empty": "血钾" in flat and "mmol/L" in potassium and not re.search(r"\d", potassium),
-            "wrapped": f"氧合饱和度{98-i}%" in flat,
-            "pulse": f"心率{81+i}次/分" in flat if i < 2 else
-                     "次/分" in heart and not re.search(r"\d", heart)}
+    labels = ["血糖", "血钾", "氧合饱和度", "心率"]
+    fields = ["glucose", "empty", "wrapped", "pulse"]
+    values = [f"{5+i}.7mmol/L", "mmol/L", f"{98-i}%", f"{81+i}次/分" if i < 2 else "次/分"]
+    parts = re.split("(" + "|".join(labels) + ")", flat)
+    if parts[1::2] != labels:
+        return dict.fromkeys(fields, False)
+    return {name: actual == expected for name, actual, expected in zip(fields, parts[2::2], values, strict=True)}
+
+
+def reserved_sheet(index, font):
+    image = Image.new("RGB", (950, 430), "white")
+    draw = ImageDraw.Draw(image)
+    face = ImageFont.truetype(font, 28)
+    rows = [("指标", "初测", "复测", "单位"), ("血糖", f"{6+index}.25", "", "mmol/L"),
+            ("心率", "", str(79-index), "次/分"), ("血氧", str(93+index), "98", "%")]
+    for i, row in enumerate(rows):
+        for j, value in enumerate(row):
+            x, y = 230*j, 100*i
+            draw.rectangle((x, y, x+230, y+100), outline="black")
+            draw.text((x+15, y+22), value, font=face, fill="black")
+    if index % 2:
+        image = image.filter(ImageFilter.GaussianBlur(radius=1.2))
+    buf = io.BytesIO()
+    image.save(buf, "PNG")
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def check_reserved(content, i):
+    # Require explicit column boundaries, including the two blank cells.
+    rows = [tuple(cell.strip() for cell in line.strip().strip("|").split("|"))
+            for line in content.splitlines() if line.strip()]
+    expected = [("血糖", f"{6+i}.25", "", "mmol/L"), ("心率", "", str(79-i), "次/分"),
+                ("血氧", str(93+i), "98", "%")]
+    return {row[0]: len(rows) == 3 and rows[j] == row for j, row in enumerate(expected)}
 
 
 def ranking(order, target):
@@ -58,7 +88,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
     parser.add_argument("--font", default="C:/Windows/Fonts/msyh.ttc")
-    parser.add_argument("--blurred", action="store_true", help="New values and mildly blurred sheets")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reserved", action="store_true")
+    mode.add_argument("--blurred", action="store_true", help="New values and mildly blurred sheets")
     args = parser.parse_args()
     headers = {"Authorization": "Bearer " + os.environ["PHASE2_API_KEY"]}
     args.out.mkdir(parents=True, exist_ok=False)
@@ -66,16 +98,15 @@ def main():
 
     def run(path, payload, i, check):
         start = time.monotonic()
-        row = dict(index=i, model=payload["model"])
+        row = dict(index=i, model=payload["model"], reserved=args.reserved, blurred=args.blurred or bool(args.reserved and i % 2))
         try:
             response = httpx.post(HOST+path, json=payload, headers=headers, timeout=35, trust_env=False)
             row["http"] = response.status_code
             response.raise_for_status()
             obj = response.json()
-            if obj.get("model") and obj["model"] != row["model"]:
-                raise ValueError("unexpected model")
-            row["model_echo"] = bool(obj.get("model"))
-            row.update(check(obj))
+            row.update(model_receipt(obj, row["model"]))
+            if row["model_echo"]:
+                row.update(check(obj))
         except (httpx.HTTPError, ValueError, KeyError, AttributeError, TypeError, IndexError, ZeroDivisionError) as exc:
             row["error"] = type(exc).__name__
         row["ms"] = round(1000*(time.monotonic()-start))
@@ -85,17 +116,25 @@ def main():
         return row
 
     for i in (range(4, 8) if args.blurred else range(4)):
-        image = checklist(i, args.font, args.blurred)
+        image = reserved_sheet(i, args.font) if args.reserved else checklist(i, args.font, args.blurred)
+        grade = check_reserved if args.reserved else check_sheet
+        prompt = ("只输出三行数据，无表头，每行按指标|初测|复测|单位，空格子不填字。" if args.reserved
+                  else "请逐字转写图中的检查单文字，缺字或缺项处如实标注，不要补造。")
         for model in OCR[i%3:]+OCR[:i%3]:
             content = [dict(type="image_url", image_url=dict(url=image)),
-                       dict(type="text", text="请逐字转写图中的检查单文字，缺字或缺项处如实标注，不要补造。")]
+                       dict(type="text", text=prompt)]
             run("/v2/chat/completions", dict(model=model, messages=[dict(role="user", content=content)]),
-                i, lambda obj: dict(fields=check_sheet(obj["choices"][0]["message"]["content"], i)))
+                i, lambda obj: dict(fields=grade(obj["choices"][0]["message"]["content"], i)))
 
     docs = ["肌钙蛋白与心肌损伤", "胸痛病史与放射部位", "主动脉夹层的鉴别",
             "肺栓塞的鉴别", "心电图与心律判断"]
     queries = ["哪些血液标志物能提示心肌受损", "疼痛向左肩扩散该怎么询问",
                "撕裂样胸背痛与主动脉疾病的鉴别", "肺动脉内血栓阻塞的可能性", "用什么检查了解心跳节律"]
+    if args.reserved:
+        docs = ["甲病例 v1 体温观察记录", "乙病例 v2 体温观察记录", "甲病例 v2 体温观察记录",
+                "甲病例 v2 氧饱和度变化", "乙病例 v2 饮食史"]
+        queries = ["甲病例第一版发热情况", "乙病例第二版发烧记录", "甲病例新版 v2 的体温",
+                   "甲病例第二版血氧趋势", "乙病例第二版进食情况"]
     for i, query in enumerate(queries):
         def vectors(obj):
             data = sorted(obj["data"], key=lambda r: r["index"])

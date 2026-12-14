@@ -27,6 +27,15 @@ QUESTIONS = [
 STAGES = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"]
 
 
+def model_receipt(obj, requested):
+    returned = obj.get("model")
+    if not returned:
+        return {"model_echo": False, "error": "missing_model"}
+    if returned != requested:
+        return {"model_echo": False, "error": "model_mismatch"}
+    return {"model_echo": True}
+
+
 def sheet(i, font):
     image = Image.new("RGB", (800, 380), "white")
     draw = ImageDraw.Draw(image)
@@ -63,9 +72,10 @@ def main():
             obj = r.json()
             row.update(returned_model=obj.get("model"), tokens=(obj.get("usage") or {}).get("total_tokens"))
             row.update(check(obj))
-            if obj.get("model") and obj["model"] != row["model"]:
-                row.update(correct=False, error="model_mismatch")
-        except (httpx.HTTPError, ValueError, TypeError, IndexError, KeyError, AttributeError) as exc:
+            row.update(model_receipt(obj, row["model"]))
+            if not row["model_echo"]:
+                row["correct"] = False
+        except (httpx.HTTPError, ValueError, TypeError, IndexError, KeyError, AttributeError, ZeroDivisionError) as exc:
             row["error"] = type(exc).__name__
         row["ms"] = round((time.perf_counter()-start)*1000)
         rows.append(row)
@@ -78,7 +88,7 @@ def main():
             def fields(o):
                 s = "".join(o["choices"][0]["message"]["content"].split())
                 flags = ["心率"+str(75+i)+"次/分" in s, "时间10:3"+str(i) in s,
-                         "血钾" in s and not any(c.isdigit() for c in s.split("血钾")[-1])]
+                         s.count("血钾") == 1 and not s.partition("血钾")[2].strip("_|")]
                 return dict(correct=all(flags), fields=flags)
             for model in OCR[rep:] + OCR[:rep]:
                 trial("ocr", i, rep, dict(model=model, messages=[dict(role="user", content=[
@@ -87,10 +97,15 @@ def main():
             docs = ["心肌损伤标志物肌钙蛋白", "心电图评估心律"]
             query = "查看心律的检查" if i == 0 else "检测心肌损伤标志物"
             def ranking(order):
+                if sorted(order) != [0, 1]:
+                    raise ValueError("invalid candidate permutation")
                 rank = order.index(1 if i == 0 else 0)+1
                 return dict(correct=rank == 1, rank=rank, ndcg=1/math.log2(rank+1))
             def vectors(o):
-                q, *v = [a["embedding"] for a in sorted(o["data"], key=lambda a:a["index"])]
+                data = sorted(o["data"], key=lambda a: a["index"])
+                if [a["index"] for a in data] != [0, 1, 2]:
+                    raise ValueError("incomplete vectors")
+                q, *v = [a["embedding"] for a in data]
                 def sim(j):
                     return sum(a*b for a,b in zip(q,v[j],strict=True))/(math.hypot(*q)*math.hypot(*v[j]))
                 return ranking(sorted(range(2), key=sim, reverse=True))
