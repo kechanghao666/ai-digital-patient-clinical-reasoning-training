@@ -1,0 +1,59 @@
+{
+  "kind": "exposed-synthetic-engineering-regression-not-expert",
+  "sessions": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turns": [
+        [
+          "每天抽几包烟，喝酒吗？",
+          [
+            "f_hx_smoke#a2",
+            "f_alcohol#a1"
+          ]
+        ],
+        [
+          "有没有吐，出汗吗？",
+          [
+            "f_accompany#a1",
+            "f_accompany#a3"
+          ]
+        ],
+        [
+          "出汗吗？有没有吐？",
+          [
+            "f_accompany#a1",
+            "f_accompany#a3"
+          ]
+        ],
+        [
+          "有没有恶心和呕吐？",
+          [
+            "f_accompany#a2",
+            "f_accompany#a3"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turns": [
+        [
+          "说话清楚吗，有房颤吗？",
+          [
+            "f_cc#a1",
+            "f_hx_af#a1"
+          ]
+        ],
+        [
+          "有房颤吗？说话清楚吗？",
+          [
+            "f_cc#a1",
+            "f_hx_af#a1"
+          ]
+        ]
+      ]
+    }
+  ]
+}

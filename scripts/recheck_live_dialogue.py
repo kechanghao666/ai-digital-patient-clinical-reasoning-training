@@ -12,12 +12,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="run_dialogue_session_eval results.json")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--set", type=Path, default=Path(__file__).resolve().parents[1] /
+                        "evaluation/dialogue_reserved_20261214.json")
     args = parser.parse_args()
     expected = json.loads(args.reference.read_text(encoding="utf8"))
-    plan = json.loads((Path(__file__).resolve().parents[1] / "evaluation/dialogue_reserved_20261214.json")
-                      .read_text(encoding="utf8"))
-    assert [(s["case"], s["version"], q, atoms) for s in plan["sessions"] for q, atoms in s["turns"]] == [
-        (r["case"], r["version"], r["question"], r["expected"]) for r in expected["rows"]]
+    plan = json.loads(args.set.read_text(encoding="utf8"))
+    if not expected["rows"] or not all(r["exact"] and r["consistent"] and r["saved_and_replayed"]
+                                       and not r["leaked_terms"] for r in expected["rows"]):
+        parser.error("reference must pass the local session checks")
+    if [(s["case"], s["version"], i, q, sorted(atoms)) for s in plan["sessions"]
+            for i, (q, atoms) in enumerate(s["turns"], 1)] != [
+            (r["case"], r["version"], r["turn"], r["question"], r["expected"]) for r in expected["rows"]]:
+        parser.error("reference does not match the selected questions, versions or expected atoms")
     rows = []
     with httpx.Client(base_url="http://127.0.0.1:8000", timeout=65, trust_env=False,
                       headers={"X-Owner-Id": "demo-live-" + uuid.uuid4().hex[:12]}) as client:
