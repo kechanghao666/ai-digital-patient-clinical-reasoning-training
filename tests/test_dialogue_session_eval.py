@@ -37,5 +37,7 @@ def test_fact_free_unknown_answer_is_valid_without_fabricated_atom():
 def test_importing_evaluator_does_not_change_runtime_environment():
     keys = ("APP_DATA_DIR", "INTEGRATION_DB_PATH", "NEXENT_MODE", "APP_ENV", "APP_AUTH_MODE")
     before = {key: os.environ.get(key) for key in keys}
+    from scripts import run_dialogue_eval
+    importlib.reload(run_dialogue_eval)
     importlib.reload(evaluator)
     assert {key: os.environ.get(key) for key in keys} == before

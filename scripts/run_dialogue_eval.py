@@ -25,25 +25,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = 3
-_data = tempfile.TemporaryDirectory(prefix="dialogue-eval-")
-os.environ.update(APP_DATA_DIR=_data.name, INTEGRATION_DB_PATH=str(Path(_data.name) / "integration.db"),
-                  NEXENT_MODE="simulator", APP_ENV="development", APP_AUTH_MODE="demo")
-sys.path.insert(0, str(ROOT / "backend"))
-
-from fastapi.testclient import TestClient  # noqa: E402
-
-from app import main  # noqa: E402
-from app.department_config import save_department_config  # noqa: E402
-from app.adapters import diagnosis_leak_terms  # noqa: E402
-from app.patient_answers import fact_fragments  # noqa: E402
 
 HEADERS = {"X-Owner-Id": "demo-dialogue-eval"}
-save_department_config(Path(_data.name) / "department-catalog.json", {"03", "04"},
-                       {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
-                       "synthetic-dialogue-eval")
 
 
 def judge(item, fact_ids, answer, case):
+    from app.adapters import diagnosis_leak_terms
+
     expected, optional = set(item.get("expected", [])), set(item.get("optional", []))
     got = set(fact_ids)
     leaked_terms = sorted(term for term in diagnosis_leak_terms(case) if term and term in answer.lower())
@@ -56,7 +44,27 @@ def judge(item, fact_ids, answer, case):
 
 
 def main_run(out: Path, spec_path: Path = ROOT / "evaluation/dialogue_eval_set.json") -> dict:
+    if __name__ != "__main__":
+        # A caller may have already imported app.main with a live repository.
+        import subprocess
+        subprocess.run([sys.executable, "-X", "utf8", __file__, str(out), "--set", str(spec_path)],
+                       check=True, stdout=subprocess.DEVNULL)
+        return json.loads((out / "results.json").read_text(encoding="utf-8"))["summary"]
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    _data = tempfile.TemporaryDirectory(prefix="dialogue-eval-")
+    os.environ.update(APP_DATA_DIR=_data.name, INTEGRATION_DB_PATH=str(Path(_data.name) / "integration.db"),
+                      NEXENT_MODE="simulator", APP_ENV="development", APP_AUTH_MODE="demo")
+    sys.path.insert(0, str(ROOT / "backend"))
+
+    from fastapi.testclient import TestClient
+
+    from app import main
+    from app.department_config import save_department_config
+    from app.patient_answers import fact_fragments
+
+    save_department_config(Path(_data.name) / "department-catalog.json", {"03", "04"},
+                           {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
+                           "synthetic-dialogue-eval")
     client = TestClient(main.app)
     rows = []
     for index, item in enumerate(spec["items"]):

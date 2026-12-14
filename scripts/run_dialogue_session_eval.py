@@ -21,6 +21,12 @@ def answer_matches_atoms(actual: list[str], answer: str, atoms: dict[str, str]) 
 
 
 def main_run(spec_path: Path, out: Path) -> dict:
+    if __name__ != "__main__":
+        # Keep the temporary database and simulator settings in a fresh process.
+        import subprocess
+        subprocess.run([sys.executable, "-X", "utf8", __file__, str(out), "--set", str(spec_path)],
+                       check=True, stdout=subprocess.DEVNULL)
+        return json.loads((out / "results.json").read_text(encoding="utf8"))
     spec = json.loads(spec_path.read_text(encoding="utf8"))
     if spec.get("kind") not in ("reserved-synthetic-engineering-not-expert",
                                   "exposed-synthetic-engineering-regression-not-expert"):
