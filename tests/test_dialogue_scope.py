@@ -15,6 +15,9 @@ SPEC = Path(__file__).parents[1] / "evaluation/dialogue_scope_20261214.json"
 
 @pytest.mark.parametrize("case,question,expected", [
     ("CASE-003", "胸口疼不疼", "没有胸痛。"),
+    ("CASE-001", "有没有发烧", "没有发烧。"),
+    ("CASE-002", "有没有咳嗽", "没有咳嗽。"),
+    ("CASE-003", "有没有咳嗽", "没有咳嗽。"),
     ("CASE-004", "有没有拉肚子", "没有拉肚子。"),
     ("CASE-005", "头晕不晕", "没有头晕。"),
 ])
@@ -29,6 +32,21 @@ def test_negative_list_reveals_only_requested_symptom(tmp_path, monkeypatch, cas
     events = api.repository.get(sid, "demo-cfg").events
     assert len(events) == 1 and len(events[0].result["answer_atom_ids"]) == 1
     assert not events[0].payload.get("matched_fact_ids")
+
+
+def test_cross_group_negative_only_completes_after_followup(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    monkeypatch.setattr(main, "RUNTIME", IntegrationRuntime(settings_for(tmp_path, mode="simulator")))
+    sid = api.start("CASE-002")
+    for i, (question, expected) in enumerate([
+        ("有没有心慌胸闷", "没有胸闷，没有心慌。"),
+        ("有没有咳嗽头晕", "没有咳嗽，没有头晕。"),
+    ]):
+        reply = api.client.post(f"/api/sessions/{sid}/ask", headers=api.headers,
+                                json={"question": question, "request_id": f"negative-cross-{i}"})
+        assert reply.json()["answer"] == expected
+        event = api.repository.get(sid, "demo-cfg").events[-1]
+        assert ("f_ros" in event.payload.get("matched_fact_ids", [])) == bool(i)
 
 
 def test_grouped_negative_legacy_and_family_scope():

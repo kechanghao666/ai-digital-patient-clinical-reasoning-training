@@ -30,7 +30,7 @@ def test_fragment_inventory_scope_matches_the_audit():
     # 2026-12-14: grouped negative symptoms are independent answers.
     assert sum(len({f.atom_id.partition("#a")[2].split(".")[0] for f in value})
                for value in fragments.values()) == 323
-    assert sum(len(value) for value in fragments.values()) == 330
+    assert sum(len(value) for value in fragments.values()) == 335
 
 
 def test_allergy_compound_facts_keep_their_two_topic_atoms():
