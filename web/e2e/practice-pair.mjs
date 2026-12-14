@@ -76,6 +76,7 @@ try {
     }
   }
   if (metrics.baseline) await useBaseline();
+  if (process.env.PAIR_REDUCED === "1") await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(BASE + "/#/login");
   if (Boolean(await page.locator(".login-header").count()) === metrics.baseline)
     throw new Error("Unexpected frontend version");
@@ -87,17 +88,32 @@ try {
   // 第一次训练：偏题问诊 → 失分。会话经学生 API 令牌创建，页面继续训练。
   const studentHeaders = await apiLogin("pair_student", password);
   const start = performance.now();
+  let last = start;
+  metrics.motion = process.env.PAIR_REDUCED === "1" ? "reduce" : "default";
+  metrics.stages_ms = {};
+  const mark = name => {
+    const now = performance.now();
+    metrics.stages_ms[name] = Math.round(now - last);
+    last = now;
+  };
   const first = await fetch(`${BASE}/api/sessions?case_id=CASE-002`, { method: "POST", headers: studentHeaders });
   step("学生开始第一次训练（偏题问诊）", first.ok);
   const firstSid = (await first.json()).session_id;
+  mark("start");
 
   await page.goto(`${BASE}/#/training/${firstSid}`);
   await page.getByLabel("问诊内容").fill("今天天气怎么样？");
+  mark("load_and_fill");
   await page.getByRole("button", { name: "发送" }).click();
+  mark("send_click");
   await page.locator(".turn.patient .text").first().waitFor();
+  mark("answer");
   await page.getByRole("tab", { name: "处置与提交" }).click();
+  mark("tab");
   await page.getByRole("button", { name: "提交并评分" }).click();
+  mark("seal_click");
   await page.getByRole("heading", { name: "临床思维评分" }).waitFor();
+  mark("review");
   metrics.short_session_ms = Math.round(performance.now() - start);
   step("第一次训练封存并生成评分");
 

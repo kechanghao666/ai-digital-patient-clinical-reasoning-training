@@ -1,0 +1,217 @@
+{
+  "simulator": true,
+  "rows": [
+    {
+      "group": "old",
+      "checks": 9,
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 36,
+        "load_and_fill": 72,
+        "send_click": 52,
+        "answer": 3,
+        "tab": 38,
+        "seal_click": 41,
+        "review": 183
+      },
+      "short_session_ms": 424,
+      "appeal_ms": 320
+    },
+    {
+      "group": "default",
+      "checks": 11,
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 44,
+        "load_and_fill": 101,
+        "send_click": 1041,
+        "answer": 3,
+        "tab": 204,
+        "seal_click": 27,
+        "review": 192
+      },
+      "short_session_ms": 1613,
+      "appeal_ms": 331
+    },
+    {
+      "group": "reduce",
+      "checks": 9,
+      "baseline": false,
+      "motion": "reduce",
+      "stages_ms": {
+        "start": 24,
+        "load_and_fill": 62,
+        "send_click": 97,
+        "answer": 3,
+        "tab": 90,
+        "seal_click": 24,
+        "review": 197
+      },
+      "short_session_ms": 497,
+      "appeal_ms": 316
+    },
+    {
+      "group": "default",
+      "checks": 11,
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 31,
+        "load_and_fill": 69,
+        "send_click": 100,
+        "answer": 3,
+        "tab": 857,
+        "seal_click": 24,
+        "review": 277
+      },
+      "short_session_ms": 1362,
+      "appeal_ms": 331
+    },
+    {
+      "group": "reduce",
+      "checks": 9,
+      "baseline": false,
+      "motion": "reduce",
+      "stages_ms": {
+        "start": 29,
+        "load_and_fill": 71,
+        "send_click": 100,
+        "answer": 3,
+        "tab": 92,
+        "seal_click": 35,
+        "review": 195
+      },
+      "short_session_ms": 524,
+      "appeal_ms": 333
+    },
+    {
+      "group": "old",
+      "checks": 9,
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 26,
+        "load_and_fill": 69,
+        "send_click": 48,
+        "answer": 3,
+        "tab": 26,
+        "seal_click": 44,
+        "review": 193
+      },
+      "short_session_ms": 408,
+      "appeal_ms": 347
+    },
+    {
+      "group": "reduce",
+      "checks": 9,
+      "baseline": false,
+      "motion": "reduce",
+      "stages_ms": {
+        "start": 28,
+        "load_and_fill": 64,
+        "send_click": 89,
+        "answer": 2,
+        "tab": 83,
+        "seal_click": 36,
+        "review": 195
+      },
+      "short_session_ms": 497,
+      "appeal_ms": 442
+    },
+    {
+      "group": "old",
+      "checks": 9,
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 25,
+        "load_and_fill": 61,
+        "send_click": 40,
+        "answer": 3,
+        "tab": 37,
+        "seal_click": 39,
+        "review": 185
+      },
+      "short_session_ms": 390,
+      "appeal_ms": 334
+    },
+    {
+      "group": "default",
+      "checks": 11,
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 29,
+        "load_and_fill": 79,
+        "send_click": 1001,
+        "answer": 3,
+        "tab": 44,
+        "seal_click": 26,
+        "review": 187
+      },
+      "short_session_ms": 1369,
+      "appeal_ms": 332
+    },
+    {
+      "group": "fixed",
+      "checks": 11,
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 39,
+        "load_and_fill": 75,
+        "send_click": 90,
+        "answer": 2,
+        "tab": 120,
+        "seal_click": 26,
+        "review": 196
+      },
+      "short_session_ms": 549,
+      "appeal_ms": 349
+    },
+    {
+      "group": "fixed",
+      "checks": 11,
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 36,
+        "load_and_fill": 77,
+        "send_click": 26,
+        "answer": 3,
+        "tab": 122,
+        "seal_click": 33,
+        "review": 193
+      },
+      "short_session_ms": 489,
+      "appeal_ms": 348
+    },
+    {
+      "group": "fixed",
+      "checks": 11,
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 35,
+        "load_and_fill": 70,
+        "send_click": 32,
+        "answer": 3,
+        "tab": 116,
+        "seal_click": 23,
+        "review": 197
+      },
+      "short_session_ms": 474,
+      "appeal_ms": 346
+    },
+    {
+      "group": "joint",
+      "checks": 18
+    }
+  ],
+  "css_sha256": {
+    "new": "3184b40c550da401395d2a34edc49565cea9912c3d91facaf4fb0f0d593d2c2f",
+    "fixed": "3aa6ab5fcf81db05715e8602c56fb7a6ea702c88d582ba6d28a492897155f21b"
+  }
+}

@@ -45,7 +45,8 @@ def main() -> int:
     ] if p and Path(p).is_file()), None)
     if not node or not browser:
         raise RuntimeError("Install Node and Edge/Chrome, or set CHROME to an installed browser")
-    if not (ROOT / "web/dist/index.html").is_file():
+    dist = Path(os.environ.get("DEMO_WEB_DIST") or ROOT / "web/dist").resolve()
+    if not (dist / "index.html").is_file():
         raise RuntimeError("Build the frontend first: cd web; npm ci; npm run build")
     ffmpeg = shutil.which("ffmpeg") if args.record else None
     if args.record and not ffmpeg:
@@ -60,7 +61,7 @@ def main() -> int:
                     ["git", "status", "--porcelain"], cwd=ROOT, text=True).splitlines() if not line.startswith("?? ")]),
                 "untracked_files": [line[3:] for line in subprocess.check_output(
                     ["git", "status", "--porcelain"], cwd=ROOT, text=True).splitlines() if line.startswith("?? ")],
-                "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in
+                "source_sha256": {name: hashlib.sha256(((dist / name[9:]) if name.startswith("web/dist/") else ROOT / name).read_bytes()).hexdigest() for name in
                                   ("web/e2e/demo.py", probe, "web/e2e/o10a_stack.py",
                                    "web/dist/index.html", "web/dist/assets/main.js")},
                 "environment": {
@@ -88,7 +89,7 @@ def main() -> int:
         password = secrets.token_urlsafe(24)
         os.environ.update(APP_ENV="development", APP_AUTH_MODE="local", NEXENT_MODE="simulator",
                           APP_DATA_DIR=data, INTEGRATION_DB_PATH=str(Path(data) / "integration.db"),
-                          KNOWLEDGE_DIR=str(ROOT / "knowledge"), WEB_DIST_DIR=str(ROOT / "web/dist"))
+                          KNOWLEDGE_DIR=str(ROOT / "knowledge"), WEB_DIST_DIR=str(dist))
         if args.record:
             manifest = json.loads((ROOT / "web/node_modules/playwright-core/browsers.json").read_text("utf-8"))
             revision = next(item["revision"] for item in manifest["browsers"] if item["name"] == "ffmpeg")

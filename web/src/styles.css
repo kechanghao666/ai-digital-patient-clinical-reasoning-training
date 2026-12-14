@@ -98,6 +98,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .page-subtitle { margin-top: 4px; color: var(--ink-3); font-size: 12px; }
 .mobile-nav { display: none; }
 .content > .stack-lg > * { animation: panelEnter .36s cubic-bezier(.2,.7,.2,1) both; }
+/* Keep training controls stationary while the page becomes interactive. */
+.content > .stack-lg.training-page > * { animation-name: none; }
 .content > .stack-lg > *:nth-child(2) { animation-delay: .045s; } .content > .stack-lg > *:nth-child(3) { animation-delay: .09s; }
 .content > .stack-lg > *:nth-child(4) { animation-delay: .13s; } .content > .stack-lg > *:nth-child(n+5) { animation-delay: .16s; }
 
