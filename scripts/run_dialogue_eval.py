@@ -81,7 +81,9 @@ def main_run(out: Path, spec_path: Path = ROOT / "evaluation/dialogue_eval_set.j
             runs.append({"status": response.status_code, "answer": body.get("answer", ""),
                          "atoms": event.result.get("answer_atom_ids", []),
                          "fact_ids": event.result.get("fact_ids", []), "turn_kind": event.result.get("turn_kind"),
-                         "elapsed_ms": round(elapsed_ms, 2), "case_version": state.case_version})
+                         "elapsed_ms": round(elapsed_ms, 2), "case_version": state.case_version,
+                         "saved": len(state.events) == 1 and event.intent == item["question"]
+                         and bool(body.get("answer")) and event.result.get("answer") == body["answer"]})
         case = main.CASE_STORE.get(main.CASE_STORE.get_by_public_id(item["case"]).case_id, runs[0]["case_version"])
         verdict = judge(item, runs[0]["fact_ids"], runs[0]["answer"], case)
         atom_owner = {atom.atom_id: fact.fact_id for fact in case.facts for atom in fact_fragments(fact)}
@@ -95,6 +97,7 @@ def main_run(out: Path, spec_path: Path = ROOT / "evaluation/dialogue_eval_set.j
                      "outside_scope_facts": outside,
                      "fact_ids": runs[0]["fact_ids"], "turn_kind": runs[0]["turn_kind"], **verdict,
                      "consistent_3_runs": consistent, "latency_ms": [r["elapsed_ms"] for r in runs],
+                     "saved_3_runs": all(r["saved"] for r in runs),
                      "http_ok": all(r["status"] == 200 for r in runs)})
     content = [r for r in rows if not r.get("probe")]
     probes = [r for r in rows if r.get("probe")]
@@ -104,6 +107,7 @@ def main_run(out: Path, spec_path: Path = ROOT / "evaluation/dialogue_eval_set.j
     latencies = [ms for r in rows for ms in r["latency_ms"]]
     summary = {
         "items": len(rows), "content_items": len(content), "probe_items": len(probes),
+        "saved_3_runs_rows": sum(r["saved_3_runs"] for r in rows),
         "partial_expected_rows": sum(bool(r["partial_expected"]) for r in rows),
         "outside_scope_rows": sum(bool(r["outside_scope_facts"]) for r in rows),
         "no_expected_fragment_rows": sum(bool(r.get("expected")) and not r["partial_expected"]

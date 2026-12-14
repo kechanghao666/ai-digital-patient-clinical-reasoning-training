@@ -542,3 +542,17 @@ def test_sibling_question_routes_to_recorded_brother(tmp_path, monkeypatch):
     sid = api.start("STROKE-001")
     response = _post_question(api, sid, "family-brother", "兄弟姐妹身体怎么样？")
     assert response.json()["answer"] == "我哥哥前几年也中过风。"
+
+
+def test_dry_mouth_does_not_disclose_or_credit_drinking_history(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start("CASE-005")
+    for question in ("嘴巴干吗？", "最近有没有口干？", "您嘴里发干吗？"):
+        api.ask(sid, question)
+        result = api.repository.get(sid, "demo-cfg").events[-1].result
+        assert result["answer"] == non_fact_reply(question, "unconfigured")
+        assert not result.get("answer_atom_ids") and not result.get("fact_ids")
+    api.ask(sid, "每天喝多少水？")
+    result = api.repository.get(sid, "demo-cfg").events[-1].result
+    assert result["answer_atom_ids"] == ["f_polyuria#a1"]
+    assert "喝很多水" in result["answer"]
