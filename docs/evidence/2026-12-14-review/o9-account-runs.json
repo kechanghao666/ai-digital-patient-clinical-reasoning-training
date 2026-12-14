@@ -1,0 +1,292 @@
+{
+  "before": [
+    {
+      "kind": "o9-three-independent-runs-summary",
+      "formal_o9_pass": true,
+      "totals": {
+        "cases": 5,
+        "cases_consistent": 5,
+        "runs_required": 15,
+        "runs_completed": 15,
+        "runs_failed": 0,
+        "retries": 0
+      },
+      "cases": [
+        {
+          "public_id": "CASE-001",
+          "case_version_plan": 3,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-002",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-003",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-004",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-005",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        }
+      ],
+      "report_sha256": "f65c499471d00dcacf4eed1638d14f4fbb7d3424e170194cc0dcc92b912148f8",
+      "unique_sessions": 15,
+      "post_ms": [
+        7095.35,
+        9418.14,
+        7539.38,
+        12528.89,
+        32850.14,
+        7165.71,
+        12175.19,
+        6953.66,
+        8567.34,
+        10000.97,
+        7622.28,
+        10735.51,
+        32633.21,
+        9503.23,
+        13365.63
+      ],
+      "teacher_reads": 15,
+      "failed": []
+    },
+    {
+      "kind": "o9-three-independent-runs-summary",
+      "formal_o9_pass": false,
+      "totals": {
+        "cases": 5,
+        "cases_consistent": 4,
+        "runs_required": 15,
+        "runs_completed": 14,
+        "runs_failed": 1,
+        "retries": 0
+      },
+      "cases": [
+        {
+          "public_id": "CASE-001",
+          "case_version_plan": 3,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-002",
+          "case_version_plan": 2,
+          "completed_runs": 2,
+          "failed_runs": 1,
+          "consistent": false
+        },
+        {
+          "public_id": "CASE-003",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-004",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-005",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        }
+      ],
+      "report_sha256": "9d61a4ddafc395d6e4fcf57c75a8300cfbcb13bb0f85eb3e2a85e0223054e083",
+      "unique_sessions": 15,
+      "post_ms": [
+        6138.21,
+        7564.78,
+        7545.09,
+        7686.22,
+        20772.85,
+        30860.12,
+        9011.48,
+        6305.63,
+        6725.61,
+        8616.19,
+        8800.72,
+        7373.84,
+        7508.82,
+        6955.37,
+        8642.19
+      ],
+      "teacher_reads": 14,
+      "failed": [
+        {
+          "case": "CASE-002#attempt-2",
+          "stage": "feedback",
+          "status": 504
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "kind": "o9-three-independent-runs-summary",
+      "formal_o9_pass": true,
+      "totals": {
+        "cases": 5,
+        "cases_consistent": 5,
+        "runs_required": 15,
+        "runs_completed": 15,
+        "runs_failed": 0,
+        "retries": 0
+      },
+      "cases": [
+        {
+          "public_id": "CASE-001",
+          "case_version_plan": 3,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-002",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-003",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-004",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-005",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        }
+      ],
+      "report_sha256": "90f5d6354459dcfcb02519b0d4f63ed94f2716fdd4c5e136316e2d9aa952d861",
+      "unique_sessions": 15,
+      "post_ms": [
+        6533.92,
+        6859.04,
+        7374.84,
+        8060.26,
+        8845.99,
+        15108.54,
+        10747.48,
+        8983.79,
+        7235.72,
+        7592.18,
+        7249.46,
+        7536.28,
+        10261.55,
+        9840.62,
+        7537.97
+      ],
+      "teacher_reads": 15,
+      "failed": []
+    },
+    {
+      "kind": "o9-three-independent-runs-summary",
+      "formal_o9_pass": true,
+      "totals": {
+        "cases": 5,
+        "cases_consistent": 5,
+        "runs_required": 15,
+        "runs_completed": 15,
+        "runs_failed": 0,
+        "retries": 0
+      },
+      "cases": [
+        {
+          "public_id": "CASE-001",
+          "case_version_plan": 3,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-002",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-003",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-004",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        },
+        {
+          "public_id": "CASE-005",
+          "case_version_plan": 2,
+          "completed_runs": 3,
+          "failed_runs": 0,
+          "consistent": true
+        }
+      ],
+      "report_sha256": "f6ff67b1ad35a4db622dbc6a5e7d971a3b45ad26506dff16a20ec5d1e062c587",
+      "unique_sessions": 15,
+      "post_ms": [
+        13896.78,
+        18917.83,
+        7503.4,
+        8205.1,
+        8186.55,
+        8226.42,
+        7301.7,
+        7993.26,
+        8628.27,
+        9171.12,
+        7257.63,
+        7586.85,
+        6353.06,
+        7633.59,
+        7597.83
+      ],
+      "teacher_reads": 15,
+      "failed": []
+    }
+  ]
+}

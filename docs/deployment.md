@@ -1,5 +1,7 @@
 # 从零启动与隔离复现
 
+Nexent 的 `NEXENT_FIRST_EVENT_TIMEOUT_S` 默认 20 秒，限制从请求开始到首个可解析事件的时间。后续流式读取使用 `NEXENT_TOTAL_TIMEOUT_S` 所限定的剩余时间，默认总预算 55 秒，包含结束请求的预留时间。首事件可能只有控制信息。学生看到首个有效正文的五秒指标仍按浏览器计时。
+
 需要中文转写与患者朗读时，在基础依赖安装完成后按[语音模块安装与验证](voice.md)配置。
 
 本指南面向单 API 进程、本机教学演练。主界面是 React，FastAPI 同源托管 `web/dist/`；`frontend/` 是兼容的旧 Streamlit 前端，不是当前主界面的启动入口。项目提供[独立账号与角色权限](local-accounts.md)。真实 Nexent 联调与本地模拟分别验收。
