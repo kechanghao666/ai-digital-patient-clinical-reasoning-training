@@ -1,0 +1,698 @@
+{
+  "dist_sha256": {
+    "index.html": "c8bd58f34af9ec551e8a9594d6caac26bcd844377ab386fbc4da614d607c1cc8",
+    "assets/main.css": "5df939e677a79ca76cb9b05979bb17229dd59d376889ae2ed7ad67cd7c9af15c",
+    "assets/main.js": "78ca6e7fd6ade4baf5909e666c61427d7e6bdc4b810cf3db6ab38cd4a87bc120",
+    "assets/main.js.LEGAL.txt": "7dff61d0cd5b7cff2403db6cf5c586b1218c9e663784caeda7fd06916c997d46",
+    "assets/third-party-licenses.txt": "1e4ccdf1f7efed8b6cb914560993cfabb89984fa16ff52902255559ecbb7a158",
+    "assets/voice-worklet.js": "b1871853f72c8c30fe089386ddcc4b7f86d7716d6ea603250558d36e42c75f17"
+  },
+  "demo": [
+    {
+      "name": "登录页与合规提示",
+      "ok": true
+    },
+    {
+      "name": "教师建班并导入学生，获得一次性初始密码",
+      "ok": true
+    },
+    {
+      "name": "布置训练任务",
+      "ok": true
+    },
+    {
+      "name": "首次登录强制改密后进入我的任务",
+      "ok": true
+    },
+    {
+      "name": "学生训练首页展示真实任务与统计",
+      "ok": true
+    },
+    {
+      "name": "问诊 10 轮全部得到回答",
+      "ok": true
+    },
+    {
+      "name": "检查从全院目录选择，不预先给出答案",
+      "ok": true
+    },
+    {
+      "name": "开单、推进时间、结果回报；未配置检查显示病例未提供结果",
+      "ok": true
+    },
+    {
+      "name": "病历、鉴别与诊断提交",
+      "ok": true
+    },
+    {
+      "name": "提交后评分、扣分说明与反馈；多余检查被指出",
+      "ok": true
+    },
+    {
+      "name": "教师待办中心汇总真实复核事项",
+      "ok": true
+    },
+    {
+      "name": "班级完成情况显示学生成绩",
+      "ok": true
+    },
+    {
+      "name": "从学情进入评分复核；初始裁定合计与原分一致",
+      "ok": true
+    },
+    {
+      "name": "教师评分裁定独立保存且保留原分",
+      "ok": true
+    },
+    {
+      "name": "教师反馈复核独立保存并发布",
+      "ok": true
+    },
+    {
+      "name": "病例管理可打开病例",
+      "ok": true
+    },
+    {
+      "name": "学生从任务经训练记录和复盘两步读回发布反馈",
+      "ok": true
+    },
+    {
+      "name": "无前端脚本错误",
+      "ok": true
+    }
+  ],
+  "pair": [
+    {
+      "name": "隔离环境发布合成配对病例",
+      "ok": true
+    },
+    {
+      "name": "学生开始第一次训练（偏题问诊）",
+      "ok": true
+    },
+    {
+      "name": "第一次训练封存并生成评分",
+      "ok": true
+    },
+    {
+      "name": "练习目标带配对病例与同能力依据",
+      "ok": true
+    },
+    {
+      "name": "配对训练封存",
+      "ok": true
+    },
+    {
+      "name": "对照显示可比与不可比项（可比含起病时间问诊）",
+      "ok": true
+    },
+    {
+      "name": "同教师空班无该异议，原班处理后返回并清空",
+      "ok": true
+    },
+    {
+      "name": "学生重读原训练和异议裁定版本",
+      "ok": true
+    },
+    {
+      "name": "无前端脚本错误",
+      "ok": true
+    }
+  ],
+  "teacher": [
+    {
+      "name": "原图已加载",
+      "ok": true
+    },
+    {
+      "name": "超长校对不能追加",
+      "ok": true
+    },
+    {
+      "name": "确认前未写入",
+      "ok": true
+    },
+    {
+      "name": "保留原文及空栏",
+      "ok": true
+    },
+    {
+      "name": "有数据：观测面板显示记录回合数",
+      "ok": true
+    },
+    {
+      "name": "分列封存原分和零分裁定",
+      "ok": true
+    },
+    {
+      "name": "只看待复核时排除已裁定训练",
+      "ok": true
+    },
+    {
+      "name": "刷新后观测面板仍显示数据",
+      "ok": true
+    },
+    {
+      "name": "切换观测范围等待期间隐藏旧统计及预算",
+      "ok": true
+    },
+    {
+      "name": "病例筛选不消除自有班级预算告警",
+      "ok": true
+    },
+    {
+      "name": "历史日期筛选不消除今日预算告警",
+      "ok": true
+    },
+    {
+      "name": "未知预算不显示未达上限",
+      "ok": true
+    },
+    {
+      "name": "导出预览显示 1 条去标识化记录",
+      "ok": true
+    },
+    {
+      "name": "导出下载生成 JSON 文件",
+      "ok": true
+    },
+    {
+      "name": "下载内容不含身份/自由文本",
+      "ok": true
+    },
+    {
+      "name": "下载字段与预览相同",
+      "ok": true
+    },
+    {
+      "name": "切换班级清除旧下载",
+      "ok": true
+    },
+    {
+      "name": "旧班级迟到响应不恢复下载",
+      "ok": true
+    },
+    {
+      "name": "导出失败不提供下载",
+      "ok": true
+    },
+    {
+      "name": "接口故障显示统计暂不可用",
+      "ok": true
+    },
+    {
+      "name": "接口故障隐藏旧预算",
+      "ok": true
+    },
+    {
+      "name": "重试后恢复数据",
+      "ok": true
+    },
+    {
+      "name": "班级统计失败不展示旧班级明细",
+      "ok": true
+    },
+    {
+      "name": "班级统计重试恢复",
+      "ok": true
+    },
+    {
+      "name": "CASE-003 逐项裁定说明及新增来源",
+      "ok": true
+    },
+    {
+      "name": "CASE-004 逐项裁定说明及新增来源",
+      "ok": true
+    },
+    {
+      "name": "CASE-005 逐项裁定说明及新增来源",
+      "ok": true
+    },
+    {
+      "name": "CASE-002 逐项裁定说明及新增来源",
+      "ok": true
+    },
+    {
+      "name": "APPY v2 证据计数与诊断候选一致",
+      "ok": true
+    },
+    {
+      "name": "APPY v1 不继承 v2 依据",
+      "ok": true
+    },
+    {
+      "name": "待核验资质不能发布",
+      "ok": true
+    },
+    {
+      "name": "匹配有效资质允许确认发布",
+      "ok": true
+    },
+    {
+      "name": "读取失败时旧有效资质不能继续发布",
+      "ok": true
+    },
+    {
+      "name": "合成审核发布请求成功",
+      "ok": true
+    },
+    {
+      "name": "发布审计展示绑定身份",
+      "ok": true
+    },
+    {
+      "name": "查看停训影响清单",
+      "ok": true
+    },
+    {
+      "name": "取消预览后仍可停训",
+      "ok": true
+    },
+    {
+      "name": "已发布病例可保存新版本草稿",
+      "ok": true
+    },
+    {
+      "name": "教师界面显示版本内容差异",
+      "ok": true
+    },
+    {
+      "name": "教师界面将历史版本回退为新草稿",
+      "ok": true
+    },
+    {
+      "name": "回退草稿审计事件可见",
+      "ok": true
+    },
+    {
+      "name": "页面旧资质不能绕过服务端撤销",
+      "ok": true
+    },
+    {
+      "name": "刷新后撤销状态禁止发布",
+      "ok": true
+    },
+    {
+      "name": "可创建分组",
+      "ok": true
+    },
+    {
+      "name": "学生可加入分组",
+      "ok": true
+    },
+    {
+      "name": "可从布置表单保存任务模板",
+      "ok": true
+    },
+    {
+      "name": "模板可批量布置到其他自有班级",
+      "ok": true
+    },
+    {
+      "name": "跨班复制对已有同病例任务的班级幂等跳过",
+      "ok": true
+    },
+    {
+      "name": "可按分组布置任务并显示完成分母",
+      "ok": true
+    },
+    {
+      "name": "组外学生在分组任务列显示不适用",
+      "ok": true
+    },
+    {
+      "name": "CSV 明示当前分组并区分组外学生",
+      "ok": true
+    },
+    {
+      "name": "有进行中任务的分组不能删除",
+      "ok": true
+    },
+    {
+      "name": "撤回任务后分组可删除",
+      "ok": true
+    },
+    {
+      "name": "可创建学期",
+      "ok": true
+    },
+    {
+      "name": "可创建课程并归属学期",
+      "ok": true
+    },
+    {
+      "name": "历史快照分列原分与裁定",
+      "ok": true
+    },
+    {
+      "name": "再次打开读取原学期",
+      "ok": true
+    },
+    {
+      "name": "快照视口 1440 无页面横向溢出",
+      "ok": true
+    },
+    {
+      "name": "快照视口 390 无页面横向溢出",
+      "ok": true
+    },
+    {
+      "name": "班级可关联到课程并回显",
+      "ok": true
+    },
+    {
+      "name": "同一课程复用对已有同病例任务幂等跳过",
+      "ok": true
+    },
+    {
+      "name": "仍关联班级的课程不能删除",
+      "ok": true
+    },
+    {
+      "name": "春季课程复用到秋季空班：新建 1 项",
+      "ok": true
+    },
+    {
+      "name": "春季课程复用到秋季空班：跳过已有 1 项",
+      "ok": true
+    },
+    {
+      "name": "无数据：空班级教师显示暂无",
+      "ok": true
+    },
+    {
+      "name": "无前端脚本错误",
+      "ok": true
+    },
+    {
+      "name": "服务退出且临时数据清理",
+      "ok": true
+    }
+  ],
+  "firstAsk": [
+    {
+      "name": "场景执行完成",
+      "scenario": "refresh-gate",
+      "ok": false
+    },
+    {
+      "name": "场景执行完成",
+      "scenario": "refresh-failure",
+      "ok": false
+    },
+    {
+      "name": "场景执行完成",
+      "scenario": "post-failure",
+      "ok": false
+    },
+    {
+      "name": "场景执行完成",
+      "scenario": "request-replay",
+      "ok": false
+    },
+    {
+      "name": "场景执行完成",
+      "scenario": "session-switch",
+      "ok": false
+    },
+    {
+      "name": "无未捕获前端脚本错误",
+      "scenario": "browser",
+      "ok": true
+    }
+  ],
+  "ask": [
+    {
+      "name": "POST 已保存且响应读取成功",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "GET 放行前展示与 POST event 一致的问答",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "即时展示不提前改变监护与问诊结构状态",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "刷新成功后问答不重复",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "服务端仅保存一个本轮事件",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "刷新失败前已显示服务端确认的回答",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "刷新返回失败",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "只提示重新读取且不要求重发",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "刷新失败后已确认回答仍保留",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "重新读取只发 GET 且刷新后不重复",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "200% 内容缩放时键盘焦点可到达可见的发送按钮",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "POST 失败保留原输入",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "POST 失败页面无新增问答",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "POST 失败服务端无新增事件",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "原样键盘重试后显示唯一持久回答",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "响应丢失后保留输入且尚未展示未确认文本",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "首次请求其实已在服务端保存一次",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放响应在 GET 放行前显示既有事件",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放复用请求编号与事件",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放及刷新后 DOM 不重复",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放及刷新后服务端不重复",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放未再次调用本机病人替身",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "A 的迟到回答不进入 B 页面",
+      "scenario": "session-switch",
+      "ok": true
+    },
+    {
+      "name": "A 的迟到完成不清空 B 的草稿",
+      "scenario": "session-switch",
+      "ok": true
+    },
+    {
+      "name": "A/B 服务端写入归属正确",
+      "scenario": "session-switch",
+      "ok": true
+    },
+    {
+      "name": "迟到 A 完成不再发起会覆盖 B 的 A 刷新",
+      "scenario": "session-switch",
+      "ok": true
+    },
+    {
+      "name": "无未捕获前端脚本错误",
+      "scenario": "browser",
+      "ok": true
+    }
+  ],
+  "repeatAsk": [
+    {
+      "name": "POST 已保存且响应读取成功",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "GET 放行前展示与 POST event 一致的问答",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "即时展示不提前改变监护与问诊结构状态",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "刷新成功后问答不重复",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "服务端仅保存一个本轮事件",
+      "scenario": "refresh-gate",
+      "ok": true
+    },
+    {
+      "name": "刷新失败前已显示服务端确认的回答",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "刷新返回失败",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "只提示重新读取且不要求重发",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "刷新失败后已确认回答仍保留",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "重新读取只发 GET 且刷新后不重复",
+      "scenario": "refresh-failure",
+      "ok": true
+    },
+    {
+      "name": "200% 内容缩放时键盘焦点可到达可见的发送按钮",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "POST 失败保留原输入",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "POST 失败页面无新增问答",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "POST 失败服务端无新增事件",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "原样键盘重试后显示唯一持久回答",
+      "scenario": "post-failure",
+      "ok": true
+    },
+    {
+      "name": "响应丢失后保留输入且尚未展示未确认文本",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "首次请求其实已在服务端保存一次",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放响应在 GET 放行前显示既有事件",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放复用请求编号与事件",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放及刷新后 DOM 不重复",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放及刷新后服务端不重复",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "重放未再次调用本机病人替身",
+      "scenario": "request-replay",
+      "ok": true
+    },
+    {
+      "name": "A 的迟到回答不进入 B 页面",
+      "scenario": "session-switch",
+      "ok": true
+    },
+    {
+      "name": "A 的迟到完成不清空 B 的草稿",
+      "scenario": "session-switch",
+      "ok": true
+    },
+    {
+      "name": "A/B 服务端写入归属正确",
+      "scenario": "session-switch",
+      "ok": true
+    },
+    {
+      "name": "迟到 A 完成不再发起会覆盖 B 的 A 刷新",
+      "scenario": "session-switch",
+      "ok": true
+    },
+    {
+      "name": "无未捕获前端脚本错误",
+      "scenario": "browser",
+      "ok": true
+    }
+  ]
+}

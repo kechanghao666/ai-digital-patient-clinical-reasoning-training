@@ -26,7 +26,7 @@ const REFRESH_NOTICE = "回答已保存并显示，但训练记录重新读取�
 if (process.env.OUT) mkdirSync(OUT); // Require a fresh output directory; never overwrite evidence.
 
 const evidence = {
-  base_commit: process.env.BASE_COMMIT || "7295952",
+  base_commit: process.env.BASE_COMMIT || null,
   model_policy: "zero real model calls; loopback fake Nexent and trusted MCP only",
   case_id: "CASE-001 (synthetic teaching case)",
   checks: [], scenarios: {}, page_errors: [],
@@ -62,7 +62,7 @@ function startStack() {
     const timer = setTimeout(() => { child.kill(); reject(new Error(`stack not ready\n${output}`)); }, 90000);
     child.stdout.on("data", (chunk) => {
       output += chunk.toString();
-      const match = output.match(/READY (\S+) (\S+)/);
+      const match = output.match(/READY (\S+) (\S+)\s/);
       if (match && !ready) {
         ready = true;
         clearTimeout(timer);
@@ -170,7 +170,7 @@ async function scenario(name, fn) {
   try {
     await fn(evidence.scenarios[name].sequence);
   } catch (error) {
-    check(name, "场景执行完成", false, String(error).split("\n")[0]);
+    check(name, "场景执行完成", false, String(error.cause ?? error).split("\n")[0]);
   }
 }
 
