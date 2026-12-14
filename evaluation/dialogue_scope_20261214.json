@@ -1,0 +1,155 @@
+{
+  "kind": "synthetic-engineering-predeclared-not-expert",
+  "sessions": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turns": [
+        [
+          "您今年多少岁了呀？",
+          [
+            "f_identity#a2"
+          ]
+        ],
+        [
+          "一天大概抽几包烟呢？",
+          [
+            "f_hx_smoke#a2"
+          ]
+        ],
+        [
+          "对药物有没有过敏？",
+          [
+            "f_allergy#a1"
+          ]
+        ],
+        [
+          "一天大概抽几包烟呢？",
+          [
+            "f_hx_smoke#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turns": [
+        [
+          "您有没有做过手术呀？",
+          [
+            "f_hx#a2"
+          ]
+        ],
+        [
+          "之前做没做过手术，有没有药物过敏？",
+          [
+            "f_hx#a2",
+            "f_hx#a3"
+          ]
+        ],
+        [
+          "这次有没有呕吐呀？",
+          [
+            "f_gi#a2"
+          ]
+        ],
+        [
+          "那您怕冷吗？",
+          []
+        ]
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turns": [
+        [
+          "最近有没有外伤呢？",
+          [
+            "f_anticoag#a3"
+          ]
+        ],
+        [
+          "最近有没有手术和外伤？",
+          [
+            "f_anticoag#a2",
+            "f_anticoag#a3"
+          ]
+        ],
+        [
+          "您平时有没有吃抗凝药呢？",
+          [
+            "f_anticoag#a1"
+          ]
+        ],
+        [
+          "您哥哥身体怎么样呢？",
+          [
+            "f_family#a1"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turns": [
+        [
+          "活动以后会气短吗？",
+          [
+            "f_dyspnea#a1"
+          ]
+        ],
+        [
+          "休息后气短好一点吗？",
+          [
+            "f_dyspnea#a2"
+          ]
+        ],
+        [
+          "最近去过外地吗？",
+          [
+            "f_exposure#a2"
+          ]
+        ],
+        [
+          "最高体温多少度，有寒战吗？",
+          [
+            "f_fever_detail#a1",
+            "f_fever_detail#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turns": [
+        [
+          "这几天肚子疼不疼？",
+          [
+            "f_gi#a2"
+          ]
+        ],
+        [
+          "你一共吐了几次？",
+          []
+        ],
+        [
+          "您今年多大，是做什么工作的？",
+          [
+            "f_identity#a2",
+            "f_identity#a3"
+          ]
+        ],
+        [
+          "有没有药物过敏呀？",
+          [
+            "f_allergy#a1"
+          ]
+        ]
+      ]
+    }
+  ]
+}
