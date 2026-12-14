@@ -3,24 +3,16 @@ from __future__ import annotations
 import os
 import sqlite3
 import re
-import time
 from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from .adapters import (
-    PatientSelection,
-    PatientTurnRequest,
-    authorized_answer_or_fallback,
-    diagnosis_leak_terms,
-    render_selected_answer,
-)
+from .adapters import authorized_answer_or_fallback
 from .assessment_conditions import (
     conditions_for_new_session,
     model_descriptor_from_settings,
-    project_conditions,
 )
 from . import exam_catalog
 from .case_store import CaseStore
@@ -30,28 +22,20 @@ from .department_config import (
     config_path_for_case_store,
     load_department_config,
 )
-from .disclosure import classify_turn, non_fact_reply
-from .history_coverage import history_coverage
-from .patient_answers import FactFragment, fact_fragments
 from .integration.config import data_directory
-from .integration.nexent_client import NexentError
 from .integration.runtime import IntegrationRuntime
 from .integration.turns import read_stats
 from .turn_budget import read_budget as read_turn_budget
 from .models import (
     ActionKind,
-    ActionRequest,
-    AskRequest,
     CaseDefinition,
-    DifferentialRequest,
-    DiagnosisRequest,
     ExamState,
-    SealRequest,
-    ScoreSnapshot,
     SessionState,
-    TreatmentRequest,
 )
-from .scoring import score_session, student_score_snapshot
+from .scoring import score_session
+from .training_api import build_router as build_training_router
+from .ask_api import build_router as build_ask_router
+from .student_score_api import build_router as build_student_score_router
 from .practice_api import build_router as build_practice_router
 from .student_feedback_api import build_router as build_student_feedback_router
 from .student_appeal_api import build_router as build_appeal_router
@@ -64,7 +48,7 @@ from .teacher_export_api import build_router as build_export_router
 from .export import ExportAudit
 from .roster import build_router as build_roster_router, roster_for
 from .state_machine import StateMachine
-from .storage import ConcurrentUpdateError, SessionRepository
+from .storage import SessionRepository
 from .accounts import AccountStore, auth_mode, build_router as build_auth_router
 
 
@@ -442,16 +426,6 @@ def safe_state(state: SessionState) -> dict[str, Any]:
     }
 
 
-def _nexent_http_error(exc: NexentError) -> HTTPException:
-    if exc.kind == "state_changed":
-        return HTTPException(status_code=409, detail="训练状态已更新，请刷新后重试")
-    if exc.kind == "timeout":
-        return HTTPException(status_code=504, detail="患者智能体响应超时，本次提问未记录，可用原请求重试")
-    if exc.kind == "conflict":
-        return HTTPException(status_code=429, detail="患者智能体繁忙，本次提问未记录，请稍后重试")
-    return HTTPException(status_code=502, detail="患者智能体暂不可用，本次提问未记录")
-
-
 @app.get("/health")
 def health() -> dict:
     settings = RUNTIME.settings
@@ -513,56 +487,6 @@ def student_department_catalog(_: str = Depends(current_owner)) -> dict:
     return {**catalog, "configured": config.configured}
 
 
-@app.post("/api/sessions")
-def create_session(case_id: str, owner_id: str = Depends(current_owner)) -> dict:
-    try:
-        case = CASE_STORE.resolve_for_student(case_id, include_unpublished=_development())
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail="病例不存在") from exc
-    if RUNTIME.case_training.is_stopped(case.case_id, case.version):
-        # Resolve the newest published version first, then refuse. Do not fall back to an older
-        # published version of the same public id.
-        raise HTTPException(status_code=409, detail="该病例版本已停止接受新训练，请联系教师重新选版")
-    if not _department_enabled(case, _department_config()):
-        raise HTTPException(status_code=409, detail="该病例所属科室或亚专科未启用，暂不可开始新训练")
-    state = SessionState(owner_id=owner_id, case_id=case.case_id, case_version=case.version)
-    REPOSITORY.create(state)
-    return {
-        "session_id": state.session_id,
-        "case": safe_case(case),
-        "options": safe_options(case),
-        "state": safe_state(state),
-    }
-
-
-@app.get("/api/sessions")
-def list_sessions(owner_id: str = Depends(current_owner)) -> list[dict]:
-    result = []
-    for state in REPOSITORY.list_for_owner(owner_id):
-        case = CASE_STORE.get(state.case_id, state.case_version)
-        feedback = RUNTIME.feedback_store.effective(state.session_id, owner_id) if state.sealed else None
-        feedback_status = (
-            "none" if feedback is None
-            else "pending_teacher_review" if feedback.get("source") == "nexent"
-            else "teacher_reviewed" if feedback.get("source") == "teacher_review"
-            else "local_rules"
-        )
-        result.append(
-            {
-                "session_id": state.session_id,
-                "case": safe_case(case),
-                "sealed": state.sealed,
-                "sim_time_minutes": state.sim_time_minutes,
-                "event_count": len(state.events),
-                "summary_id": state.session_id[:8],
-                "practice_origin": state.practice_origin, "practice_item": state.practice_item,
-                "score_status": state.score_snapshot.status if state.score_snapshot else None,
-                "feedback_status": feedback_status,
-            }
-        )
-    return result
-
-
 def _session_hint_policy(state: SessionState) -> str:
     """The hint policy this training opened with, from the frozen record.
 
@@ -579,279 +503,22 @@ def _session_hint_policy(state: SessionState) -> str:
     return _hint_policy_of_task(_assignment_of_session(state))
 
 
-def _coverage_for_session(state: SessionState, hint_policy: str | None = None) -> dict[str, Any]:
-    """History-structure coverage with hints stripped when the training denies hints.
-
-    Withhold the checklist during the exam and expose it in the sealed review.
-    """
-    coverage = history_coverage(state.events)
-    if state.sealed or (hint_policy or _session_hint_policy(state)) != "denied":
-        return coverage
-    coverage = dict(coverage)
-    coverage["domains"] = []
-    coverage["hpi_elements"] = []
-    coverage["hint_denied"] = True
-    coverage["notice"] = "正式考核口径：问诊结构提示已按开训条件在服务端关闭。"
-    return coverage
-
-
-@app.get("/api/sessions/{session_id}")
-def session_detail(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
-    state = get_state(session_id, owner_id)
-    case = CASE_STORE.get(state.case_id, state.case_version)
-    policy = _session_hint_policy(state)
-    return {"state": safe_state(state), "case": safe_case(case), "options": safe_options(case),
-            "history_coverage": _coverage_for_session(state, policy),
-            "reasoning_efforts": [] if policy == "denied" else RUNTIME.settings.efforts(),
-            "assessment": project_conditions(RUNTIME.assessment_conditions.get(state.session_id),
-                                             audience="student", sealed=state.sealed,
-                                             hint_denied=policy == "denied")}
-
-
-@app.post("/api/sessions/{session_id}/ask")
-def ask(session_id: str, request: AskRequest, owner_id: str = Depends(current_owner)) -> dict:
-    started = time.monotonic()
-    # Monotonic stage stamps for this request, all in the API process on one clock. These mark when
-    # this handler reached a point, not when an upstream event happened: "adapter_returned" is when
-    # the patient adapter returned (after the model run and turn finalize), NOT when the model's
-    # selection committed. MCP samples around commit use its own wall clock; turn_calls.at is a later audit sample.
-    stage_ms: dict[str, int] = {"request_entry": 0}
-
-    def mark(stage: str) -> None:
-        stage_ms[stage] = int((time.monotonic() - started) * 1000)
-
-    state = get_state(session_id, owner_id)
-    case = CASE_STORE.get(state.case_id, state.case_version)
-    visible, turn_kind = classify_turn(state, request.question, case.facts)
-    mark("classified")
-    before = state.model_copy(deep=True)
-    try:
-        result = MACHINE._check_request(state, request.request_id, {"action": "ask", "question": request.question})
-    except ValueError as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
-    if result is not None:
-        event = next(event for event in state.events if event.request_id == request.request_id)
-        if event.result.get("requested_effort") != request.reasoning_effort:
-            raise HTTPException(status_code=409, detail="同一问诊请求不能更换推理档")
-        return {"answer": event.result.get("answer", ""), "event": safe_event(event, case),
-                "timing": {"replayed": True, "answer_validated_ms": None,
-                           "api_ready_ms": int((time.monotonic() - started) * 1000)}}
-    if state.sealed:
-        raise HTTPException(status_code=409, detail="session is sealed")
-    if request.reasoning_effort is not None and (
-        request.reasoning_effort not in RUNTIME.settings.efforts() or _session_hint_policy(state) == "denied"
-    ):
-        raise HTTPException(status_code=422, detail="当前训练不支持此推理档")
-    if visible:
-        if _session_hint_policy(state) == "denied":
-            frozen = (RUNTIME.assessment_conditions.get(state.session_id) or {}).get("model") or {}
-            if "default_model_id" in frozen and frozen != model_descriptor_from_settings(RUNTIME.settings):
-                raise HTTPException(status_code=409, detail="考核模型配置已变化，请联系教师恢复开训配置")
-        turn_request = PatientTurnRequest(
-            reasoning_effort=request.reasoning_effort or RUNTIME.settings.default_effort(),
-            owner_id=state.owner_id,
-            session_id=state.session_id,
-            case_id=state.case_id,
-            case_version=state.case_version,
-            request_id=request.request_id,
-            state_version=state.state_version,
-            question=request.question,
-            candidates=tuple(visible),
-        )
-        try:
-            selection = RUNTIME.patient_adapter().select_facts(turn_request)
-        except NexentError as exc:
-            raise _nexent_http_error(exc) from exc
-        except RuntimeError as exc:
-            raise HTTPException(status_code=502, detail="患者适配器暂不可用") from exc
-    else:
-        selection = PatientSelection(fact_ids=[], source="local_no_candidates")
-    mark("adapter_returned")
-    prior_answer_atoms = {
-        atom_id
-        for previous_event in state.events
-        if previous_event.action == ActionKind.ASK
-        for atom_id in previous_event.result.get("answer_atom_ids", [])
-    }
-    selected, rendered = render_selected_answer(
-        visible, selection.fact_ids, request.question, prior_answer_atoms
-    )
-    if not visible:
-        # Fixed, fact-free reply (greeting, diagnosis request, or an unrecorded detail).
-        rendered = non_fact_reply(request.question, turn_kind) or rendered
-    answer, selected_fact_ids, was_fallback = authorized_answer_or_fallback(rendered, selected, case)
-    answer_validated_ms = int((time.monotonic() - started) * 1000)
-    mark("validated")
-    selection.trace["answer_validated_ms"] = answer_validated_ms
-    was_fallback = was_fallback or (bool(visible) and not selected)
-    answer_atom_ids = [
-        fragment.atom_id for fragment in selected if isinstance(fragment, FactFragment)
-    ] if not was_fallback else []
-    learned_atoms = prior_answer_atoms | set(answer_atom_ids)
-    atoms_by_fact = {
-        fact.fact_id: {fragment.atom_id for fragment in fact_fragments(fact)}
-        for fact in case.facts
-    }
-    final_fact_ids = [
-        fact_id for fact_id in selected_fact_ids
-        if atoms_by_fact.get(fact_id) and atoms_by_fact[fact_id].issubset(learned_atoms)
-    ]
-    state.disclosed_fact_ids.extend(
-        fact_id for fact_id in final_fact_ids if fact_id not in state.disclosed_fact_ids
-    )
-    event = MACHINE._append(
-        state,
-        request.request_id,
-        ActionKind.ASK,
-        {"question": request.question, "matched_fact_ids": final_fact_ids, "fallback": was_fallback},
-        {
-            "answer": answer,
-            "fact_ids": final_fact_ids,
-            "answer_atom_ids": answer_atom_ids,
-            "fallback": was_fallback,
-            "turn_kind": turn_kind if answer_atom_ids or not visible else "fallback",
-            "adapter": {"source": selection.source, "trace": selection.trace},
-            "requested_effort": request.reasoning_effort,
-            "server_stage_ms": stage_ms,
-        },
-        intent=request.question,
-        fact_ids=final_fact_ids,
-        before={
-            "workflow": before.workflow.value,
-            "clinical_state": before.clinical_state.value,
-            "sim_time_minutes": before.sim_time_minutes,
-            "state_version": before.state_version,
-        },
-    )
-    try:
-        REPOSITORY.save(state, expected_version=before.state_version)
-    except ConcurrentUpdateError as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
-    mark("saved")
-    return {
-        "answer": answer,
-        "event": safe_event(event, case),
-        "disclosed_fact_count": len(final_fact_ids),
-        "timing": {"replayed": False, "answer_validated_ms": answer_validated_ms,
-                   "api_ready_ms": int((time.monotonic() - started) * 1000),
-                   "stages": stage_ms},
-    }
-
-
-@app.post("/api/sessions/{session_id}/action")
-def action(session_id: str, request: ActionRequest, owner_id: str = Depends(current_owner)) -> dict:
-    state = get_state(session_id, owner_id)
-    case = CASE_STORE.get(state.case_id, state.case_version)
-    try:
-        result = MACHINE.apply(state, request.request_id, request.action, request.payload)
-    except (KeyError, ValueError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except ConcurrentUpdateError as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
-    return {
-        "response": safe_action_response(result.response, case),
-        "event": safe_event(result.event, case),
-        "state": safe_state(state),
-    }
-
-
-@app.post("/api/sessions/{session_id}/differential")
-def differential(session_id: str, request: DifferentialRequest, owner_id: str = Depends(current_owner)) -> dict:
-    state = get_state(session_id, owner_id)
-    return action(
-        session_id,
-        ActionRequest(
-            request_id=request.request_id,
-            action=ActionKind.SUBMIT_DIFFERENTIAL,
-            payload={"candidates": [candidate.model_dump() for candidate in request.candidates]},
-        ),
-        owner_id,
-    )
-
-
-@app.post("/api/sessions/{session_id}/diagnosis")
-def diagnosis(session_id: str, request: DiagnosisRequest, owner_id: str = Depends(current_owner)) -> dict:
-    state = get_state(session_id, owner_id)
-    return action(
-        session_id,
-        ActionRequest(
-            request_id=request.request_id,
-            action=ActionKind.SUBMIT_DIAGNOSIS,
-            payload={"diagnosis": request.diagnosis},
-        ),
-        owner_id,
-    )
-
-
-@app.post("/api/sessions/{session_id}/treatment")
-def treatment(session_id: str, request: TreatmentRequest, owner_id: str = Depends(current_owner)) -> dict:
-    state = get_state(session_id, owner_id)
-    return action(
-        session_id,
-        ActionRequest(
-            request_id=request.request_id,
-            action=ActionKind.EXECUTE_TREATMENT if request.confirm_execution else ActionKind.PLAN_TREATMENT,
-            payload={
-                "treatment_id": request.treatment_id,
-                "parameters": request.parameters,
-                "confirm_execution": request.confirm_execution,
-            },
-        ),
-        owner_id,
-    )
-
-
-@app.post("/api/sessions/{session_id}/seal")
-def seal(session_id: str, request: SealRequest, owner_id: str = Depends(current_owner)) -> dict:
-    state = get_state(session_id, owner_id)
-    try:
-        result = MACHINE.apply(state, request.request_id, ActionKind.SEAL, {})
-    except (KeyError, ValueError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except ConcurrentUpdateError as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
-    case = CASE_STORE.get(state.case_id, state.case_version)
-    return {
-        "state": safe_state(state),
-        "event": safe_event(result.event, case),
-        "request_id": request.request_id,
-    }
-
-
-@app.get("/api/sessions/{session_id}/score")
-def score(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
-    state = get_state(session_id, owner_id)
-    if not state.sealed:
-        raise HTTPException(status_code=409, detail="提交训练后才能评分")
-    case = CASE_STORE.get(state.case_id, state.case_version)
-    snapshot = state.score_snapshot or score_session(state, case)
-    payload = student_score_snapshot(snapshot, case).model_dump(mode="json")
-    # Attach the rubric wording for display (practice targets, appeal picks); stored snapshots
-    # keep their original shape and are not rewritten.
-    protected = diagnosis_leak_terms(case)
-    descriptions = {item.item_id: item.description for item in case.rubric
-                    if not any(term in "".join(item.description.casefold().split()) for term in protected)}
-    for item in payload["items"]:
-        item["description"] = descriptions.get(item["item_id"], item["stage"])
-    return payload
-
-
-@app.get("/api/sessions/{session_id}/score-review")
-def score_review(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
-    state = get_state(session_id, owner_id)
-    if not state.sealed:
-        raise HTTPException(status_code=409, detail="提交训练后才能查看评分裁定")
-    reviews = RUNTIME.score_reviews.list(session_id, owner_id)
-    if not reviews:
-        raise HTTPException(status_code=404, detail="尚无教师评分裁定")
-    latest = reviews[-1]
-    case = CASE_STORE.get(state.case_id, state.case_version)
-    snapshot = ScoreSnapshot.model_validate(latest["snapshot"])
-    return {"revision": latest["revision"], "created_at": latest["created_at"],
-            "reviewed_score": student_score_snapshot(snapshot, case).model_dump(mode="json"),
-            "notice": "教师裁定为独立的教学复核结果；原规则评分与反馈保留，不属于医学审核或正式评测。"}
-
-
+app.include_router(build_training_router(
+    get_state, lambda: CASE_STORE, lambda: REPOSITORY, lambda: MACHINE, lambda: RUNTIME,
+    current_owner, development=_development,
+    department_enabled=lambda case: _department_enabled(case, _department_config()),
+    session_hint_policy=_session_hint_policy, safe_case=safe_case, safe_options=safe_options,
+    safe_state=safe_state, safe_event=safe_event, safe_action_response=safe_action_response,
+))
+app.include_router(build_ask_router(
+    get_state, lambda: CASE_STORE, lambda: REPOSITORY, lambda: MACHINE, lambda: RUNTIME,
+    current_owner, _session_hint_policy, safe_event,
+    lambda *args: authorized_answer_or_fallback(*args),
+))
+app.include_router(build_student_score_router(
+    get_state, lambda: CASE_STORE, lambda: RUNTIME, current_owner,
+    lambda state, case: score_session(state, case),
+))
 app.include_router(build_appeal_router(get_state, lambda: CASE_STORE, lambda: RUNTIME, current_owner))
 app.include_router(build_practice_router(get_state, lambda: CASE_STORE, lambda: REPOSITORY,
                                          lambda: RUNTIME, current_owner, _department_config,

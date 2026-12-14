@@ -8,7 +8,8 @@ from uuid import NAMESPACE_URL, uuid5
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from .case_store import CaseStore
-from .department_config import DepartmentConfigError
+from .integration.runtime import IntegrationRuntime
+from .department_config import DepartmentConfig
 from .models import CaseDefinition, ReviewStatus, SealRequest, SessionState
 from .practice_pairing import practice_recommendations, practice_report
 from .scoring import score_session
@@ -19,17 +20,23 @@ def build_router(
     get_state: Callable[[str, str], SessionState],
     get_case_store: Callable[[], CaseStore],
     get_repository: Callable[[], SessionRepository],
-    get_runtime: Callable[[], object],
+    get_runtime: Callable[[], IntegrationRuntime],
     current_owner: Callable[..., str],
-    department_config: Callable[[], object],
-    department_enabled: Callable[[CaseDefinition, object], bool],
+    department_config: Callable[[], DepartmentConfig],
+    department_enabled: Callable[[CaseDefinition, DepartmentConfig], bool],
 ) -> APIRouter:
     """Build routes using the application-owned stores and authorization dependency."""
     router = APIRouter()
 
     @router.get("/api/sessions/{session_id}/practice-targets")
     def practice_targets(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
-        """Recommend a different published case only when capability evidence matches."""
+        """Targeted re-practice targets for the student's own sealed training.
+
+        For each lost item, a *different* published, available case that trains the same capability is
+        offered only with explicit matching evidence (identical rubric wording, or same history fact
+        field plus a shared learning goal). Same-subspecialty is a candidate filter, never the reason.
+        Items without a pair report a gap instead of a same-case re-run.
+        """
         state = get_state(session_id, owner_id)
         if not state.sealed:
             raise HTTPException(status_code=409, detail="提交训练后才能查看练习目标")
@@ -37,10 +44,7 @@ def build_router(
         runtime = get_runtime()
         case = case_store.get(state.case_id, state.case_version)
         snapshot = state.score_snapshot or score_session(state, case)
-        try:
-            config = department_config()
-        except DepartmentConfigError as exc:
-            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        config = department_config()
 
         def available(other: CaseDefinition) -> bool:
             return (other.review_status == ReviewStatus.PUBLISHED
@@ -54,7 +58,7 @@ def build_router(
     @router.post("/api/sessions/{session_id}/practice")
     def start_practice(session_id: str, item_id: str, public_id: str, version: int,
                        request: SealRequest, owner_id: str = Depends(current_owner)) -> dict:
-        """Start an idempotent child training for a currently valid practice target."""
+        # Reuse the child training after a lost response or concurrent retry.
         repository = get_repository()
         child_id = str(uuid5(NAMESPACE_URL, repository.hash_payload(
             [owner_id, session_id, item_id, public_id, version, request.request_id])))
@@ -82,7 +86,11 @@ def build_router(
     @router.get("/api/sessions/{session_id}/practice-comparison")
     def practice_comparison(session_id: str, other: str = Query(min_length=8),
                             owner_id: str = Depends(current_owner)) -> dict:
-        """Compare two sealed trainings by matching rubric wording."""
+        """Line up this sealed training with the follow-up practice training of the same student.
+
+        Only identically-worded rubric items are compared; differing rubrics are listed as not
+        comparable. Both trainings must belong to the requesting student and be sealed.
+        """
         state = get_state(session_id, owner_id)
         other_state = get_state(other, owner_id)
         if not state.sealed or not other_state.sealed:

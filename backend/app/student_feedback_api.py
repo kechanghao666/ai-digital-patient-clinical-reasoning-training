@@ -7,19 +7,20 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from .adapters import diagnosis_leak_terms
 from .case_store import CaseStore
+from .integration.runtime import IntegrationRuntime
 from .integration.feedback import FeedbackUnavailable
 from .integration.tools import validate_feedback_record
 from .models import CaseDefinition, SealRequest, SessionState
 
 
 def build_router(get_state: Callable[[str, str], SessionState],
-                 get_case_store: Callable[[], CaseStore], get_runtime: Callable[[], object],
+                 get_case_store: Callable[[], CaseStore], get_runtime: Callable[[], IntegrationRuntime],
                  current_owner: Callable[..., str]) -> APIRouter:
     router = APIRouter()
 
     @router.post("/api/sessions/{session_id}/feedback")
-    def generate_feedback(session_id: str, request: SealRequest,
-                         owner_id: str = Depends(current_owner)) -> dict:
+    def feedback(session_id: str, request: SealRequest,
+                 owner_id: str = Depends(current_owner)) -> dict:
         state = get_state(session_id, owner_id)
         if not state.sealed:
             raise HTTPException(status_code=409, detail="提交训练后才能生成反馈")
@@ -48,7 +49,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
 
 
 def public_feedback(stored: dict[str, Any], state: SessionState, case: CaseDefinition,
-                    runtime: object) -> dict[str, Any]:
+                    runtime: IntegrationRuntime) -> dict[str, Any]:
     """Validate and redact a stored feedback record for the student view."""
     checked = validate_feedback_record(stored, state, case, runtime.knowledge)
     if isinstance(checked, str):
