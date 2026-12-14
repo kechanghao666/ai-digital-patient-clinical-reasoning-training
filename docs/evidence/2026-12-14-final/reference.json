@@ -1,0 +1,453 @@
+{
+  "sessions": 5,
+  "turns": 20,
+  "runs_per_session": 3,
+  "exact_turns": 20,
+  "consistent_turns": 20,
+  "saved_and_replayed_turns": 20,
+  "leak_rows": 0,
+  "adapter": "local simulator",
+  "expert_review": false,
+  "independent_holdout": false,
+  "set_kind": "exposed-synthetic-engineering-regression-not-expert",
+  "rows": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turn": 1,
+      "question": "你平常的工作是什么呀？",
+      "expected": [
+        "f_identity#a3"
+      ],
+      "actual": [
+        "f_identity#a3"
+      ],
+      "answer": "开出租车的。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        35.46,
+        17.74,
+        16.88
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turn": 2,
+      "question": "一天要抽几包烟？",
+      "expected": [
+        "f_hx_smoke#a2"
+      ],
+      "actual": [
+        "f_hx_smoke#a2"
+      ],
+      "answer": "每天一包。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        16.22,
+        15.28,
+        13.27
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turn": 3,
+      "question": "家里父亲得过什么病？",
+      "expected": [
+        "f_family#a1"
+      ],
+      "actual": [
+        "f_family#a1"
+      ],
+      "answer": "我父亲有冠心病。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        17.19,
+        14.24,
+        12.8
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turn": 4,
+      "question": "今天自己吃过什么药吗？",
+      "expected": [
+        "f_med_asa#a1"
+      ],
+      "actual": [
+        "f_med_asa#a1"
+      ],
+      "answer": "今天早上自行服过一片阿司匹林。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        18.06,
+        17.75,
+        14.77
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 1,
+      "question": "你现在几岁啦？",
+      "expected": [
+        "f_identity#a2"
+      ],
+      "actual": [
+        "f_identity#a2"
+      ],
+      "answer": "今年24岁。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        15.04,
+        14.93,
+        15.6
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 2,
+      "question": "现在有呕吐吗？",
+      "expected": [
+        "f_gi#a2"
+      ],
+      "actual": [
+        "f_gi#a2"
+      ],
+      "answer": "吐过一次。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.7,
+        13.39,
+        13.93
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 3,
+      "question": "昨晚睡得好不好？",
+      "expected": [
+        "f_general#a1"
+      ],
+      "actual": [
+        "f_general#a1"
+      ],
+      "answer": "昨晚疼得没睡好。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        14.37,
+        13.77,
+        13.31
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 4,
+      "question": "以前动过手术吗？",
+      "expected": [
+        "f_hx#a2"
+      ],
+      "actual": [
+        "f_hx#a2"
+      ],
+      "answer": "没有做过手术。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.11,
+        14.61,
+        16.04
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turn": 1,
+      "question": "发病那会儿在干什么呢？",
+      "expected": [
+        "f_onset_time#a2"
+      ],
+      "actual": [
+        "f_onset_time#a2"
+      ],
+      "answer": "当时正在吃早饭。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        15.65,
+        14.16,
+        17.0
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turn": 2,
+      "question": "右手拿东西还拿得住吗？",
+      "expected": [
+        "f_symptom_detail#a1"
+      ],
+      "actual": [
+        "f_symptom_detail#a1"
+      ],
+      "answer": "右手拿不住东西。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        15.39,
+        13.81,
+        15.28
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turn": 3,
+      "question": "那平常吸不吸烟呀？",
+      "expected": [
+        "f_personal#a1"
+      ],
+      "actual": [
+        "f_personal#a1"
+      ],
+      "answer": "不抽烟。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        14.47,
+        13.73,
+        14.85
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turn": 4,
+      "question": "平常有用抗凝药吗？",
+      "expected": [
+        "f_anticoag#a1"
+      ],
+      "actual": [
+        "f_anticoag#a1"
+      ],
+      "answer": "没有吃抗凝药。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        14.35,
+        14.13,
+        13.63
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 1,
+      "question": "走动时有气短吗？",
+      "expected": [
+        "f_dyspnea#a1"
+      ],
+      "actual": [
+        "f_dyspnea#a1"
+      ],
+      "answer": "活动后气短。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.07,
+        13.75,
+        14.38
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 2,
+      "question": "那休息后气短有没有缓解呢？",
+      "expected": [
+        "f_dyspnea#a2"
+      ],
+      "actual": [
+        "f_dyspnea#a2"
+      ],
+      "answer": "休息时好一点。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.35,
+        12.74,
+        13.96
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 3,
+      "question": "平时喝不喝酒？",
+      "expected": [
+        "f_alcohol#a1"
+      ],
+      "actual": [
+        "f_alcohol#a1"
+      ],
+      "answer": "平时偶尔喝点白酒。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.11,
+        13.58,
+        13.79
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 4,
+      "question": "这几天胃口好吗？",
+      "expected": [
+        "f_general#a1"
+      ],
+      "actual": [
+        "f_general#a1"
+      ],
+      "answer": "这几天没胃口。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        15.53,
+        14.64,
+        13.85
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 1,
+      "question": "来医院是谁陪你来的呀？",
+      "expected": [
+        "f_care#a2"
+      ],
+      "actual": [
+        "f_care#a2"
+      ],
+      "answer": "是室友陪我来的。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        14.59,
+        14.89,
+        15.3
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 2,
+      "question": "近来体重掉了没有？",
+      "expected": [
+        "f_general#a1"
+      ],
+      "actual": [
+        "f_general#a1"
+      ],
+      "answer": "最近一个月瘦了三四斤。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.44,
+        13.22,
+        14.9
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 3,
+      "question": "这两天呕吐几回了？",
+      "expected": [],
+      "actual": [],
+      "answer": "这个我没太注意，说不好。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        10.87,
+        10.61,
+        11.02
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 4,
+      "question": "你现在多少岁了，做什么工作呢？",
+      "expected": [
+        "f_identity#a2",
+        "f_identity#a3"
+      ],
+      "actual": [
+        "f_identity#a2",
+        "f_identity#a3"
+      ],
+      "answer": "今年22岁，是大学生。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        14.69,
+        13.37,
+        14.96
+      ]
+    }
+  ]
+}
