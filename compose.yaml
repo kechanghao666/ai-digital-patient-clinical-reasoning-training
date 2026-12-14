@@ -1,0 +1,10 @@
+services:
+  clinical:
+    build: .
+    ports:
+      - "127.0.0.1:8180:8000"
+    volumes:
+      - clinical-data:/srv/data
+    restart: unless-stopped
+volumes:
+  clinical-data:
