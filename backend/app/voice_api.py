@@ -15,7 +15,9 @@ from starlette.concurrency import run_in_threadpool
 
 from .models import ActionKind
 
-ASR = "sherpa-onnx-paraformer-zh-small-2024-03-09"
+LEGACY_ASR = "sherpa-onnx-paraformer-zh-small-2024-03-09"
+ASR = LEGACY_ASR if os.getenv("VOICE_ASR") == "paraformer" else "sherpa-onnx-whisper-small"
+ASR_FILES = ("small-encoder.int8.onnx", "small-decoder.int8.onnx", "small-tokens.txt")
 TTS = "kokoro-int8-multi-lang-v1_1"
 SAMPLE_RATE = 16000
 MAX_BYTES = 30 * SAMPLE_RATE * 2
@@ -62,10 +64,11 @@ def model_root():
 
 def available(name):
     folder = model_root() / name
-    files = ["tokens.txt", "model.int8.onnx"]
+    files = list(ASR_FILES) if name == ASR and name != LEGACY_ASR else ["tokens.txt", "model.int8.onnx"]
     if name == TTS:
         files.extend(["voices.bin", "lexicon-zh.txt", "number-zh.fst"])
     return (os.getenv("VOICE_ENABLED", "1") != "0" and find_spec("sherpa_onnx") is not None
+            and (name != ASR or name == LEGACY_ASR or find_spec("opencc") is not None)
             and all((folder / f).is_file() for f in files))
 
 
@@ -73,8 +76,12 @@ def available(name):
 def recognizer(folder):
     import sherpa_onnx as sherpa
 
-    return sherpa.OfflineRecognizer.from_paraformer(
-        paraformer=str(folder / "model.int8.onnx"), tokens=str(folder / "tokens.txt"), num_threads=2)
+    if folder.name == LEGACY_ASR:
+        return sherpa.OfflineRecognizer.from_paraformer(
+            paraformer=str(folder / "model.int8.onnx"), tokens=str(folder / "tokens.txt"), num_threads=2)
+    encoder, decoder, tokens = (str(folder / file) for file in ASR_FILES)
+    return sherpa.OfflineRecognizer.from_whisper(
+        encoder=encoder, decoder=decoder, tokens=tokens, language="zh", num_threads=3)
 
 
 @lru_cache(maxsize=1)
@@ -90,6 +97,13 @@ def synthesizer(folder):
     return sherpa.OfflineTts(config)
 
 
+@lru_cache(maxsize=1)
+def simplified_chinese():
+    from opencc import OpenCC
+
+    return OpenCC("t2s")
+
+
 def transcribe(pcm):
     import numpy as np
 
@@ -100,7 +114,8 @@ def transcribe(pcm):
     stream = model.create_stream()
     stream.accept_waveform(SAMPLE_RATE, audio)
     model.decode_stream(stream)
-    return stream.result.text.strip()
+    text = stream.result.text.strip()
+    return text if ASR == LEGACY_ASR else simplified_chinese().convert(text)
 
 
 def synthesize(answer, profile, clinical_state=None):

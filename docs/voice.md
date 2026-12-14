@@ -13,14 +13,16 @@ uv pip install --python .venv/Scripts/python.exe -r requirements-voice.txt
 .\.venv\Scripts\python.exe scripts/setup_voice.py
 ```
 
-脚本从 [sherpa-onnx 发布页](https://github.com/k2-fsa/sherpa-onnx/releases) 获取两个压缩包，合计约 225 MB，核验 SHA-256 后提取运行文件。也可提前将两个同名归档放在模型目录。已有解压目录保留，脚本最后用合成中文问题做识别回读。模型默认保存在被 Git 忽略的 `local-only/voice`。可用 `VOICE_MODEL_DIR` 指定模型根目录，Windows 建议用纯英文路径。按[部署手册](deployment.md)从项目根目录启动或重启 API 并刷新页面。访问本机地址或 HTTPS。可用 `VOICE_ENABLED=0` 关闭。缺少模型时保留文字问诊。
+脚本从 [sherpa-onnx 发布页](https://github.com/k2-fsa/sherpa-onnx/releases) 获取两个压缩包，合计约 800 MB，核验 SHA-256 后提取运行文件。也可提前将两个同名归档放在模型目录。已有解压目录保留。旧版用户请先更新 requirements-voice.txt 中的依赖并重跑安装脚本，脚本最后用合成中文问题做识别回读。模型默认保存在被 Git 忽略的 `local-only/voice`。可用 `VOICE_MODEL_DIR` 指定模型根目录，Windows 建议用纯英文路径。按[部署手册](deployment.md)从项目根目录启动或重启 API 并刷新页面。访问本机地址或 HTTPS。可用 `VOICE_ENABLED=0` 关闭。缺少模型时保留文字问诊。
 
 ## 数据和模型
 
 - 录音经同源接口发送给项目后端，用本地 CPU 识别。每次请求只接收 16 kHz 单声道 PCM16，服务不保存音频文件。转写草稿沿用原有会话存储，提交文字沿用原有 Nexent 问诊权限、请求编号、封存及评分。只在学生确认或连续模式倒计时完成后提问。
 - 播放端点只接受本人训练的已保存问诊事件编号。按公开年龄、性别选择声音及语速，按该事件记录的病情状态微调语速。重听重新合成，不改变分数或病情。没有克隆真人声音，不模拟特定病理声音。
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4 使用 Apache-2.0。对比 Vosk、faster-whisper、CosyVoice 的项目能力后，选用同一推理库分别运行识别与合成，便于复用 Python 服务并独立开关。未进行跨项目中文医学准确率排名。
-- 中文识别使用 [Paraformer small 2024-03-09](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models)，其 README 指向 [上游模型](https://www.modelscope.cn/models/crazyant/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-onnx/summary)。归档未附独立权重许可，公开分发前需核实授权。语音合成使用 [Kokoro int8 v1.1 中文](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)，包内 LICENSE 为 Apache-2.0，音色编号依据[上游说明](https://github.com/k2-fsa/sherpa-onnx/pull/1942)。仓库不包含模型权重或学生音频。
+- 新安装使用 [Whisper Small 多语种](https://github.com/openai/whisper#license) 的 [sherpa-onnx int8 转换包](https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2)，指定中文，文本经 OpenCC t2s 转为简体。[原模型 MIT 许可](third-party-notices/whisper-LICENSE)及 [OpenCC Python 版 Apache-2.0 许可](third-party-notices/opencc-python-reimplemented-LICENSE)随附。运行脚本按归档 SHA-256 校验，仓库不分发权重。
+- 旧版 [Paraformer](https://www.modelscope.cn/models/crazyant/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-onnx/summary) 的权重授权仍未确认。只有自行确认使用授权并已安装本地文件的部署者才可显式设置 `VOICE_ASR=paraformer` 复用旧模型。脚本不再下载该模型。
+- 语音合成使用 [Kokoro int8 v1.1 中文](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)，包内 LICENSE 为 Apache-2.0，音色编号依据[上游说明](https://github.com/k2-fsa/sherpa-onnx/pull/1942)。仓库不包含模型权重或学生音频。
 
 ## 2026 年 12 月 14 日验证
 
@@ -37,3 +39,9 @@ uv pip install --python .venv/Scripts/python.exe -r requirements-voice.txt
 复验使用 `python scripts/eval_voice.py local-only/voice-new.json`。以四种合成声音轮流读 20 句固定问题，识别结果去掉标点和空白后计算编辑距离。单机单进程测试计入模型排队和首次加载，未计网络和播放时间。首次四线程 15 次合成排队超时，5/20 完成。现在单进程合成最多容纳 4 项，识别最多 8 项，均含正在运行的 1 项。按到达顺序执行，合成等待最多 20 秒，识别等待最多 2 秒。超限返回 429，可继续使用文字或稍后重试。
 
 复测串行 20/20 完成，逐句全对 13/20，字错率 9/156。四线程 20/20 完成，逐句全对 12/20，字错率 12/156。四线程合成 P95 10564.34 毫秒，识别 P95 45.85 毫秒。合成音频逐次生成，样本包括“药物”误转“效物”，不能替代现场真人录音或证明两批识别质量有变化。服务须重启才会加载新队列。
+
+## 12 月 14 日交付版语音复测
+
+[Whisper 原始回读](evidence/2026-12-14-acceptance/whisper-raw.json) 串行与四线程分别有 7、5 句逐字相同。[简体转换复测](evidence/2026-12-14-acceptance/whisper-simplified.json) 两批均完成 20/20，逐字相同均为 10/20，编辑距离分别为 20/156、24/156。两次独立合成，未隔离文字转换以外的差异。旧模型相同题集分别为 13/20 和 12/20。选用 Whisper 是基于上游明确的权重许可。本批语音准确性仍有下降，尤其注意药名和同音词。建议使用手动校对模式。
+
+[虚拟麦克风与可编辑文本](evidence/2026-12-14-acceptance/transcript.png) 在 Edge 复验通过，覆盖转写失败保留草稿、校对、取消自动发送、连续收音、播放、权限拒绝和退出。音频来自合成问题。真人麦克风和方言需另测。

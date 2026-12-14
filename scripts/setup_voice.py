@@ -10,8 +10,8 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = [
-    ("asr", "sherpa-onnx-paraformer-zh-small-2024-03-09",
-     "da92b3db5218c5be53aad53e57d1b6e63e7fc98a0e054fbdd6dbe18e9c6b1450"),
+    ("asr", "sherpa-onnx-whisper-small",
+     "486a46afbb7ba798507190ffe02fea2dd726049af212e774537efac6afb210a6"),
     ("tts", "kokoro-int8-multi-lang-v1_1",
      "259c9c8bc906d6078e4e0570421885dabb68b539c2f970fcbb890a58eeaf3e9c"),
 ]
@@ -34,9 +34,9 @@ def install(base, kind, name, digest):
         with archive.open("rb") as file:
             if hashlib.file_digest(file, "sha256").hexdigest() != digest:
                 raise ValueError(f"Archive checksum mismatch: {filename}")
-        required = {"tokens.txt", "model.int8.onnx", "README.md"}
-        if kind == "tts":
-            required.update({"voices.bin", "lexicon-zh.txt", "number-zh.fst", "LICENSE"})
+        required = ({"small-encoder.int8.onnx", "small-decoder.int8.onnx", "small-tokens.txt"}
+                    if kind == "asr" else {"tokens.txt", "model.int8.onnx", "README.md", "voices.bin",
+                                           "lexicon-zh.txt", "number-zh.fst", "LICENSE"})
         folder = temp / name
         folder.mkdir()
         with tarfile.open(archive, "r|bz2") as tar:
@@ -87,5 +87,9 @@ if __name__ == "__main__":
     base = Path(os.getenv("VOICE_MODEL_DIR") or ROOT / "local-only" / "voice")
     base.mkdir(parents=True, exist_ok=True)
     for model in MODELS:
+        if model[0] == "asr" and os.getenv("VOICE_ASR") == "paraformer":
+            if not (base / "sherpa-onnx-paraformer-zh-small-2024-03-09").is_dir():
+                parser.error("Provide your licensed Paraformer files or unset VOICE_ASR for Whisper")
+            continue
         install(base, *model)
     smoke_test(args.sample)

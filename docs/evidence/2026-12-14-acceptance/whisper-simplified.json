@@ -1,0 +1,489 @@
+{
+  "synthetic": true,
+  "tts": "kokoro-int8-multi-lang-v1_1",
+  "asr": "sherpa-onnx-whisper-small",
+  "batches": [
+    {
+      "summary": {
+        "workers": 1,
+        "completed": 20,
+        "attempted": 20,
+        "exact": 10,
+        "reference_chars": 156,
+        "edits": 20,
+        "cer_completed": 0.1282051282051282,
+        "tts_ms": {
+          "50": 2664.35,
+          "95": 3940.42
+        },
+        "asr_ms": {
+          "50": 822.43,
+          "95": 1293.79
+        }
+      },
+      "rows": [
+        {
+          "reference": "你哪里不舒服",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 3851.64,
+          "asr_ms": 2145.92,
+          "text": "你哪里不舒服?",
+          "edits": 0
+        },
+        {
+          "reference": "这种情况持续多久了",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 2387.55,
+          "asr_ms": 796.49,
+          "text": "这种情况持续多久了",
+          "edits": 0
+        },
+        {
+          "reference": "胸痛的时候出汗吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 2684.58,
+          "asr_ms": 787.51,
+          "text": "胸痛的是后出汗吗",
+          "edits": 2
+        },
+        {
+          "reference": "休息后能缓解吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 2811.33,
+          "asr_ms": 955.82,
+          "text": "休息后能缓解吗",
+          "edits": 0
+        },
+        {
+          "reference": "疼痛会转移到右下腹吗",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 3940.42,
+          "asr_ms": 1293.79,
+          "text": "疼痛会转一道右下腹麻",
+          "edits": 3
+        },
+        {
+          "reference": "有没有恶心呕吐",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 2664.35,
+          "asr_ms": 993.83,
+          "text": "又没有恶心呕吐",
+          "edits": 1
+        },
+        {
+          "reference": "昨晚睡得好吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 2511.93,
+          "asr_ms": 655.36,
+          "text": "昨晚睡得好吗",
+          "edits": 0
+        },
+        {
+          "reference": "以前做过手术吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 2986.61,
+          "asr_ms": 981.63,
+          "text": "以前做过手术吗?",
+          "edits": 0
+        },
+        {
+          "reference": "今天几点开始说话不清楚",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 3974.7,
+          "asr_ms": 948.13,
+          "text": "今天急点开始说话不清楚",
+          "edits": 1
+        },
+        {
+          "reference": "有没有心房颤动",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 2164.18,
+          "asr_ms": 804.45,
+          "text": "有没有心房暂动?",
+          "edits": 1
+        },
+        {
+          "reference": "吃过抗凝药吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 2896.1,
+          "asr_ms": 822.43,
+          "text": "吃过抗凝药吗",
+          "edits": 0
+        },
+        {
+          "reference": "有没有服用华法林",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 2596.83,
+          "asr_ms": 1083.41,
+          "text": "又没有服用滑法灵",
+          "edits": 3
+        },
+        {
+          "reference": "最高体温是多少度",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 3408.59,
+          "asr_ms": 947.63,
+          "text": "最高体温是多少度",
+          "edits": 0
+        },
+        {
+          "reference": "走路的时候会气短吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 2725.65,
+          "asr_ms": 805.57,
+          "text": "走路的时候会气短吗",
+          "edits": 0
+        },
+        {
+          "reference": "咳嗽有没有痰",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 2382.41,
+          "asr_ms": 697.54,
+          "text": "咳嗽有没有弹",
+          "edits": 1
+        },
+        {
+          "reference": "有没有慢性支气管炎",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 2555.45,
+          "asr_ms": 1024.34,
+          "text": "有没有慢性支气管炎?",
+          "edits": 0
+        },
+        {
+          "reference": "最近是不是喝水特别多",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 3536.02,
+          "asr_ms": 703.28,
+          "text": "最近是不是喝水特别多?",
+          "edits": 0
+        },
+        {
+          "reference": "小便次数增加了吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 2122.43,
+          "asr_ms": 835.85,
+          "text": "教辨次数登家了吗",
+          "edits": 4
+        },
+        {
+          "reference": "胰岛素停了几天",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 2487.98,
+          "asr_ms": 694.62,
+          "text": "已倒数停了几天",
+          "edits": 3
+        },
+        {
+          "reference": "有没有药物过敏",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 2356.86,
+          "asr_ms": 721.91,
+          "text": "有没有教物过敏?",
+          "edits": 1
+        }
+      ]
+    },
+    {
+      "summary": {
+        "workers": 4,
+        "completed": 20,
+        "attempted": 20,
+        "exact": 10,
+        "reference_chars": 156,
+        "edits": 24,
+        "cer_completed": 0.15384615384615385,
+        "tts_ms": {
+          "50": 9172.24,
+          "95": 9859.07
+        },
+        "asr_ms": {
+          "50": 863.49,
+          "95": 981.01
+        }
+      },
+      "rows": [
+        {
+          "reference": "你哪里不舒服",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 2154.06,
+          "asr_ms": 786.87,
+          "text": "你哪里不舒服?",
+          "edits": 0
+        },
+        {
+          "reference": "这种情况持续多久了",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 4632.73,
+          "asr_ms": 981.01,
+          "text": "这种情况持续多久了",
+          "edits": 0
+        },
+        {
+          "reference": "胸痛的时候出汗吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 7520.24,
+          "asr_ms": 975.31,
+          "text": "胸痛的是后出汗麻",
+          "edits": 3
+        },
+        {
+          "reference": "休息后能缓解吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 9947.75,
+          "asr_ms": 885.29,
+          "text": "休息后能缓解吗",
+          "edits": 0
+        },
+        {
+          "reference": "疼痛会转移到右下腹吗",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 9859.07,
+          "asr_ms": 1160.33,
+          "text": "疼痛会转一道右下附麻",
+          "edits": 4
+        },
+        {
+          "reference": "有没有恶心呕吐",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 9396.16,
+          "asr_ms": 838.75,
+          "text": "有没有恶心呕吐",
+          "edits": 0
+        },
+        {
+          "reference": "昨晚睡得好吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 8945.52,
+          "asr_ms": 757.16,
+          "text": "昨晚睡得好吗",
+          "edits": 0
+        },
+        {
+          "reference": "以前做过手术吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 8988.46,
+          "asr_ms": 801.54,
+          "text": "以前做过手术吗?",
+          "edits": 0
+        },
+        {
+          "reference": "今天几点开始说话不清楚",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 8899.86,
+          "asr_ms": 924.04,
+          "text": "今天即点开始说话不清楚。",
+          "edits": 1
+        },
+        {
+          "reference": "有没有心房颤动",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 9169.66,
+          "asr_ms": 791.26,
+          "text": "有没有心房暂动?",
+          "edits": 1
+        },
+        {
+          "reference": "吃过抗凝药吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 9304.2,
+          "asr_ms": 933.52,
+          "text": "吃过抗凝药吗?",
+          "edits": 0
+        },
+        {
+          "reference": "有没有服用华法林",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 9325.99,
+          "asr_ms": 934.96,
+          "text": "又没有服用滑法灵",
+          "edits": 3
+        },
+        {
+          "reference": "最高体温是多少度",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 8842.83,
+          "asr_ms": 863.49,
+          "text": "最高体温是多少度",
+          "edits": 0
+        },
+        {
+          "reference": "走路的时候会气短吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 9256.52,
+          "asr_ms": 900.74,
+          "text": "走路的时候会气短吗",
+          "edits": 0
+        },
+        {
+          "reference": "咳嗽有没有痰",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 9130.91,
+          "asr_ms": 721.26,
+          "text": "何俗有没有台",
+          "edits": 3
+        },
+        {
+          "reference": "有没有慢性支气管炎",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 9237.58,
+          "asr_ms": 914.71,
+          "text": "又没有慢性支气管炎",
+          "edits": 1
+        },
+        {
+          "reference": "最近是不是喝水特别多",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 9616.29,
+          "asr_ms": 824.49,
+          "text": "最近是不是喝水特别多?",
+          "edits": 0
+        },
+        {
+          "reference": "小便次数增加了吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 9434.45,
+          "asr_ms": 889.92,
+          "text": "教辨次数登家了吗",
+          "edits": 4
+        },
+        {
+          "reference": "胰岛素停了几天",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 9797.37,
+          "asr_ms": 854.27,
+          "text": "已倒数停了几天",
+          "edits": 3
+        },
+        {
+          "reference": "有没有药物过敏",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 9172.24,
+          "asr_ms": 651.33,
+          "text": "有没有教物过敏?",
+          "edits": 1
+        }
+      ]
+    }
+  ]
+}
