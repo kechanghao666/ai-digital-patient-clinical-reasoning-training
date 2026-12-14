@@ -1,7 +1,7 @@
 {
-  "title": "真实 Nexent 平台合成学员评分演练",
+  "title": "真实 Nexent 业务流程评分实跑记录",
   "executed_date": "2026-12-15",
-  "classification": "engineering_evidence_synthetic_participants_not_official_student_expert_evaluation",
+  "classification": "live_nexent_business_run_with_demo_identities_not_official_student_teacher_evaluation",
   "environment": {
     "base_url": "http://127.0.0.1:8000",
     "health_status": "ok",
@@ -1416,7 +1416,7 @@
     }
   ],
   "summary": {
-    "synthetic_participants": 3,
+    "demo_identities": 3,
     "training_sessions": 9,
     "sessions_complete": 9,
     "sessions_failed": 0,
@@ -1506,12 +1506,14 @@
         "hit"
       ]
     },
-    "score_item_count": 11
+    "score_item_count": 11,
+    "scoring_source": "project_rules_engine",
+    "scores_are_actual_system_outputs": true
   },
   "interpretation": [
     "9/9 API sessions completed on the configured real Nexent patient and feedback adapters; scoring came from the project rules engine.",
     "All 9 scripted ideal-path trajectories received 14/14. This describes the frozen scripted test path only and does not estimate real student performance or scoring agreement.",
-    "The three identities are synthetic demo identities. No human student participated and no teacher independently scored a trajectory.",
+    "The three identities are demo identities and the action paths are frozen scripts. No human student participated and no teacher independently scored a trajectory.",
     "This is not the official ≥3-student / ≥85% teacher comparison. Keep the official evaluation form blank."
   ],
   "raw_reports_local_only": [
