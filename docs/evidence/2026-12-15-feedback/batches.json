@@ -1,0 +1,439 @@
+[
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": false,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 4,
+      "runs_required": 15,
+      "runs_completed": 14,
+      "runs_failed": 1,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 2,
+        "failed_runs": 1,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      }
+    ],
+    "evidence_verified": 14,
+    "failures": [
+      {
+        "run": "CASE-003#attempt-1",
+        "kind": "patient",
+        "reason": "no_selection",
+        "calls": []
+      }
+    ]
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": true,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      }
+    ],
+    "evidence_verified": 15,
+    "failures": []
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": false,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 3,
+      "runs_required": 15,
+      "runs_completed": 12,
+      "runs_failed": 3,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 2,
+        "failed_runs": 1,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 1,
+        "failed_runs": 2,
+        "consistent": false
+      }
+    ],
+    "evidence_verified": 12,
+    "failures": [
+      {
+        "run": "CASE-002#attempt-2",
+        "kind": "patient",
+        "reason": "no_selection",
+        "calls": []
+      },
+      {
+        "run": "CASE-005#attempt-1",
+        "kind": "feedback",
+        "reason": "run_failed",
+        "calls": [],
+        "timing": {
+          "elapsed_ms": 54796,
+          "first_event_ms": 217,
+          "attempt_summary": {
+            "total": 3,
+            "begin": 2,
+            "rollback": 1,
+            "commit": 0,
+            "unknown": 0
+          }
+        }
+      },
+      {
+        "run": "CASE-005#attempt-3",
+        "kind": "feedback",
+        "reason": "run_failed",
+        "calls": [
+          {
+            "tool": "submit_feedback",
+            "ok": false
+          },
+          {
+            "tool": "submit_feedback",
+            "ok": false
+          },
+          {
+            "tool": "submit_feedback",
+            "ok": false
+          }
+        ],
+        "timing": {
+          "elapsed_ms": 54890,
+          "first_event_ms": 217,
+          "attempt_summary": {
+            "total": 7,
+            "begin": 4,
+            "rollback": 0,
+            "commit": 3,
+            "unknown": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": true,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      }
+    ],
+    "evidence_verified": 15,
+    "failures": []
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": false,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 4,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      }
+    ],
+    "evidence_verified": 15,
+    "failures": []
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": true,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      }
+    ],
+    "evidence_verified": 15,
+    "failures": []
+  },
+  {
+    "kind": "o9-three-independent-runs-summary",
+    "formal_o9_pass": false,
+    "totals": {
+      "cases": 5,
+      "cases_consistent": 4,
+      "runs_required": 15,
+      "runs_completed": 14,
+      "runs_failed": 1,
+      "retries": 0
+    },
+    "cases": [
+      {
+        "public_id": "CASE-001",
+        "case_version_plan": 3,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-002",
+        "case_version_plan": 2,
+        "completed_runs": 2,
+        "failed_runs": 1,
+        "consistent": false
+      },
+      {
+        "public_id": "CASE-003",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-004",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      },
+      {
+        "public_id": "CASE-005",
+        "case_version_plan": 2,
+        "completed_runs": 3,
+        "failed_runs": 0,
+        "consistent": true
+      }
+    ],
+    "evidence_verified": 14,
+    "failures": [
+      {
+        "run": "CASE-002#attempt-1",
+        "kind": "patient",
+        "reason": "no_selection",
+        "calls": [],
+        "timing": {
+          "elapsed_ms": 4547,
+          "first_event_ms": 203,
+          "first_final_event_ms": 4547,
+          "attempt_summary": {
+            "total": 6,
+            "begin": 3,
+            "rollback": 1,
+            "commit": 2,
+            "unknown": 0
+          }
+        }
+      }
+    ]
+  }
+]
