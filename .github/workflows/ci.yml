@@ -45,7 +45,7 @@ jobs:
       - name: Reproduce the teacher and student simulator demo
         run: |
           CHROME="$(command -v google-chrome)" python e2e/demo.py "$RUNNER_TEMP/patient-demo"
-          jq -e '.isolated_data and .temporary_data_removed and .real_model_calls == 0 and .checks_passed == 13 and .checks_total == 13' "$RUNNER_TEMP/patient-demo/isolation.json"
+          jq -e '.isolated_data and .temporary_data_removed and .real_model_calls == 0 and .browser_exit_code == 0 and .checks_passed == .checks_total and .checks_total >= 18' "$RUNNER_TEMP/patient-demo/isolation.json"
 
   dependency-audit:
     runs-on: ubuntu-latest
