@@ -592,3 +592,22 @@ def test_independent_questions_keep_their_own_scope(tmp_path, monkeypatch, case_
     assert len(events) == 1
     assert first["answer"] == replay["answer"] == events[0].result["answer"]
     assert set(events[0].result["answer_atom_ids"]) == expected
+
+
+@pytest.mark.parametrize("question,expected", [
+    ("放射到哪里", ["f_pain_radiation"]),
+    ("后背疼吗", ["f_back"]),
+    ("背痛吗", ["f_back"]),
+    ("疼痛会传到哪里，后背疼不疼？", ["f_pain_radiation", "f_back"]),
+])
+def test_radiation_does_not_offer_unasked_back_pain(tmp_path, monkeypatch, question, expected):
+    assert ids("STEMI-001", question, 3) == expected
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start("STEMI-001")
+    api.ask(sid, question)
+    event = api.repository.get(sid, "demo-cfg").events[-1]
+    assert event.result["answer_atom_ids"] == [f"{key}#a1" for key in expected]
+    assert ("左肩" in event.result["answer"]) == ("f_pain_radiation" in expected)
+    assert ("后背" in event.result["answer"]) == ("f_back" in expected)
+    row = item(api.seal_and_score(sid), "f_pain_radiation")
+    assert row["score"] == int("f_pain_radiation" in expected)
