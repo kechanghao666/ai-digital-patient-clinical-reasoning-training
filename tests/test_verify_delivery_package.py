@@ -122,3 +122,22 @@ def test_extra_notes_and_exports_block_publication(package, name):
     result = verify(package)
     assert not result["offline_verified"]
     assert name in str(result["problems"])
+
+
+def test_mcp_example_matches_live_tool_discovery():
+    import asyncio
+    from app.mcp_server import build_mcp
+
+    example = json.loads((DELIVERABLES / "mcps/mcp-config.example.json").read_text(encoding="utf8"))
+    # Discovery does not execute tools or require credentials or a running service.
+    tools = asyncio.run(build_mcp(None).list_tools())
+    assert {item["name"]: item["inputs"] for item in example["tools"]} == {
+        tool.name: tool.parameters for tool in tools
+    }
+    for name in EXPORTS:
+        data = json.loads((DELIVERABLES / name).read_text(encoding="utf8"))
+        agent = data["agent_info"][str(data["agent_id"])]
+        for tool in agent["tools"]:
+            if tool["source"] == "mcp":
+                assert tool["usage"] == example["name"]
+        assert [server["mcp_server_name"] for server in data["mcp_info"]] == [example["name"]]

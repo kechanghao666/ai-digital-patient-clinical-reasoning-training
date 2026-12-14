@@ -9,23 +9,117 @@
   "tools": [
     {
       "name": "get_turn_context",
-      "description": "读取本回合的学生提问和系统已授权、可用于回答的候选事实。"
+      "description": "读取本回合的学生提问和系统已授权、可用于回答的候选事实。",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "turn_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "turn_token"
+        ],
+        "type": "object"
+      }
     },
     {
       "name": "submit_fact_selection",
-      "description": "提交本回合用于回答学生的事实ID列表（只能来自服务端授权的本轮候选，可为空）。"
+      "description": "提交本回合用于回答学生的事实ID列表（只能来自服务端授权的本轮候选，可为空）。",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "turn_token": {
+            "type": "string"
+          },
+          "fact_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "turn_token",
+          "fact_ids"
+        ],
+        "type": "object"
+      }
     },
     {
       "name": "get_sealed_review",
-      "description": "封存后反馈专用：读取已封存训练的评分快照、事件摘要和学生提交内容。分数只读。"
+      "description": "封存后反馈专用：读取已封存训练的评分快照、事件摘要和学生提交内容。分数只读。",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "turn_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "turn_token"
+        ],
+        "type": "object"
+      }
     },
     {
       "name": "search_teaching_basis",
-      "description": "封存后反馈专用：检索教学依据条目。"
+      "description": "封存后反馈专用：检索教学依据条目。",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "turn_token": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "turn_token",
+          "query"
+        ],
+        "type": "object"
+      }
     },
     {
       "name": "submit_feedback",
-      "description": "封存后反馈专用：提交分环节的评语与改进建议。"
+      "description": "封存后反馈专用：提交分环节的评语与改进建议。",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "turn_token": {
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "use_stage_basis": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "turn_token",
+          "items"
+        ],
+        "type": "object"
+      }
     }
   ]
 }

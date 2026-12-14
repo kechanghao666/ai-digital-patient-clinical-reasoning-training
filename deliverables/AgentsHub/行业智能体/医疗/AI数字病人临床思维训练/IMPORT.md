@@ -2,6 +2,10 @@
 
 本包已包含从来源平台导出的两个角色。部署者完成步骤 1–3 后，直接按步骤 5 导入本包内的工作副本。步骤 4 供发布者在角色配置变更后重新制作公开包时使用。
 
+## 核对工具参数
+
+在目标平台将服务注册为 `digital_patient_trusted`，按服务地址发现工具。对照 [注册示例](mcps/mcp-config.example.json) 的 `tools[].inputs` 检查五份 JSON Schema。示例用于核对服务发现结果。导入角色后核对来源名和实际启用工具，single 病人仅启用 submit_fact_selection。反馈检索的 stage 可以省略或为 null，提交反馈的 use_stage_basis 缺省为 false。若工具未绑定，先修正注册名并重新扫描，再重新绑定和发布角色。
+
 ## 前置条件
 
 1. 可访问的目标 Nexent 实例及版本号（记录于 `CHECKLIST.md`）。
