@@ -987,12 +987,12 @@ def test_turn_store_tokens_do_not_cross_sessions(tmp_path, monkeypatch):
 
 
 # -------------------------------------------------------------------------- feedback chain
-def _play_and_seal(env: Env) -> str:
+def _play_and_seal(env: Env, *, wait_minutes=5) -> str:
     sid = env.new_session()
     assert env.ask(sid, "疼痛是什么性质", "q1").status_code == 200
     for rid, action, payload in (
         ("o1", "order_exam", {"exam_id": "ex_ecg"}),
-        ("w1", "wait", {"minutes": 5}),
+        ("w1", "wait", {"minutes": wait_minutes}),
         ("d1", "submit_diagnosis", {"diagnosis": "STEMI"}),
         ("t1", "execute_treatment", {"treatment_id": "reperfusion_pathway", "confirm_execution": True}),
     ):
@@ -1353,14 +1353,16 @@ def test_second_specialty_uses_the_same_trusted_chain(tmp_path, monkeypatch):
     assert session.events[0].result["adapter"]["source"] == "nexent"
 
 
-def test_compact_feedback_binds_sealed_references_without_model_ids(tmp_path, monkeypatch):
+@pytest.mark.parametrize("delayed", [False, True])
+def test_compact_feedback_binds_sealed_references_without_model_ids(tmp_path, monkeypatch, delayed):
     env = Env(tmp_path, monkeypatch, agent=select("f_pain_character"), feedback_protocol="compact")
-    sid = _play_and_seal(env)
+    sid = _play_and_seal(env, wait_minutes=65 if delayed else 5)
     original = env.repository.get(sid, env.headers["X-Owner-Id"])
     case = CaseStore(ROOT / "cases").get(original.case_id, original.case_version)
 
     def agent(_, body, service):
         assert "use_stage_basis=True" in body["query"]
+        assert ("治疗处置未及时执行" in body["query"]) == delayed
         normalized_query = "".join(body["query"].casefold().split())
         assert all(term not in normalized_query for term in diagnosis_leak_terms(case))
         assert all(stage in body["query"] for stage in FEEDBACK_STAGES)
@@ -1390,6 +1392,9 @@ def test_compact_feedback_binds_sealed_references_without_model_ids(tmp_path, mo
             event_id for score in original.score_snapshot.items if score.stage == item["stage"]
             for event_id in score.evidence_event_ids
         }
+        if delayed and item["stage"] == "治疗":
+            assert original.events[2].rule_id
+            expected.add(original.events[2].event_id)
         assert set(item["evidence_event_ids"]) == expected
     assert env.client.get(endpoint, headers=env.headers).json() == result
     assert env.client.post(endpoint, headers=env.headers, json={"request_id": "compact"}).json() == result

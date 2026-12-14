@@ -74,6 +74,25 @@ def test_synthetic_transitions(case_id, scenario, tmp_path, monkeypatch):
     assert student["clinical_updates"] == ["合成演练 " + key for _, key, _ in expected]
     assert student["clinical_state"] == ("stabilized" if scenario == "late" else "deteriorating" if expected else "initial")
 
+    response = api.client.post(f"/api/sessions/{sid}/feedback", headers=api.headers,
+                               json={"request_id": "feedback"})
+    assert response.status_code == 200, response.text
+    feedback = {row["stage"]: row for row in response.json()["items"]}
+    for stage in ("检查选择", "治疗"):
+        assert "治疗处置未及时执行" not in feedback[stage]["comment"]
+    for event in saved.events:
+        if not event.rule_id:
+            continue
+        stage = "检查选择" if event.rule_id in {"omission", "wrong_exam"} else "治疗"
+        other_stage = "治疗" if stage == "检查选择" else "检查选择"
+        assert event.event_id in feedback[stage]["evidence_event_ids"]
+        assert f"事件 #{event.seq}（模拟 {event.sim_time} 分钟）" in feedback[stage]["comment"]
+        assert event.rule_id in feedback[stage]["comment"]
+        assert event.rule_id not in feedback[other_stage]["comment"]
+    if scenario == "late":
+        assert "稳定" in feedback["治疗"]["comment"]
+
+
 
 @pytest.mark.parametrize("anchor,minutes", [("missing_exam:ex_us", 0), ("order_exam:ex_us", 1),
                                             ("missing_exam:absent", 2), ("order_exam:absent", 0)])

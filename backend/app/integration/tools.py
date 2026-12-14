@@ -6,7 +6,7 @@ from typing import Any, Callable
 
 from ..adapters import diagnosis_leak_terms
 from ..case_store import CaseStore
-from ..models import ActionKind, CaseDefinition, Event, SessionState
+from ..models import ActionKind, CaseDefinition, ClinicalState, Event, SessionState
 from ..scoring import student_score_snapshot
 from ..storage import SessionRepository
 from . import turns as turn_states
@@ -18,6 +18,31 @@ FEEDBACK_STAGES = ("病史采集", "检查选择", "鉴别诊断", "诊断", "�
 MAX_COMMENT = 600
 MAX_IMPROVEMENT = 300
 FORBIDDEN_MARKERS = ("sentinel", "traceback", "api_key", "turn_token", "secret")
+
+
+def sealed_transitions(state: SessionState, case: CaseDefinition) -> dict[str, list[tuple[Event, str]]]:
+    """Route only recorded transitions using the rules of this session's frozen case."""
+    rows: dict[str, list[tuple[Event, str]]] = {"检查选择": [], "治疗": []}
+    rules = {r.rule_id: r for r in case.rules}
+    for event in state.events[:state.seal_seq or 0]:
+        rule = rules.get(event.rule_id)
+        if rule is None:
+            continue
+        stage = "治疗"
+        if rule.anchor_event.startswith("missing_exam:"):
+            stage, label = "检查选择", "规定时间内未开立检查"
+        elif rule.anchor_event.startswith("order_exam:"):
+            stage, label = "检查选择", "开立检查"
+        elif rule.delay_anchor_exam and rule.delay_exclusion_treatments:
+            label = "错误环节：治疗处置未及时执行"
+        elif rule.delay_anchor_exam:
+            label = "检查回报后达到模拟时限"
+        else:
+            label = "确认执行处置"
+        if rule.effect.to_state == ClinicalState.STABILIZED:
+            label += "，模拟病情转为稳定"
+        rows[stage].append((event, label))
+    return rows
 
 
 def _fail(code: str, message: str) -> dict[str, Any]:
@@ -261,6 +286,7 @@ class TrustedToolService:
                     for item in items
                 ):
                     return _fail("invalid_feedback", "compact items require stage, comment and improvement only")
+                transitions = sealed_transitions(state, case)
                 submission = [
                     {
                         **item,
@@ -268,7 +294,7 @@ class TrustedToolService:
                         "evidence_event_ids": [
                             event_id for score in snapshot.items if score.stage == item["stage"]
                             for event_id in score.evidence_event_ids
-                        ],
+                        ] + [event.event_id for event, _ in transitions.get(item["stage"], [])],
                     }
                     for item in items
                 ]

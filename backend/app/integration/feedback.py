@@ -19,7 +19,7 @@ from . import turns as turn_states
 from .config import IntegrationSettings
 from .knowledge import KnowledgeStore
 from .nexent_client import NexentClient, NexentError
-from .tools import FEEDBACK_STAGES, validate_feedback_items
+from .tools import FEEDBACK_STAGES, sealed_transitions, validate_feedback_items
 from .turns import TurnStore
 
 
@@ -500,6 +500,14 @@ class FeedbackService:
                         entry["已取得与待追问"] = item.improvement
                 entries.append(entry)
             stage_summary[stage] = entries
+        records = treatment_evidence(state, case)
+        transitions = [
+            {"环节": stage, "事件序号": event.seq, "模拟分钟": event.sim_time, "记录": label}
+            for stage, events in sealed_transitions(state, case).items()
+            for event, label in events
+        ]
+        if transitions:
+            records["病情演进"] = transitions
         return (
             "训练已封存。以下各环节依次列出分项得分与满分；未满分项附注一条封存评分能够证明的教学动作缺口，"
             "格式为「教学动作：状态」。缺口只说明记录缺失、部分完成或待教师判断，"
@@ -512,7 +520,7 @@ class FeedbackService:
             "不得把未见执行记录写成执行过，也不得写成执行得太晚；评语只陈述已回报与执行状态的事实，"
             "不得断言病情变化由未执行处置导致。治疗环节评语按「相关已回报检查→执行状态」陈述；"
             "没有相关已回报检查时只说明执行状态。"
-            + json.dumps({"环节": stage_summary, "封存记录": treatment_evidence(state, case)},
+            + json.dumps({"环节": stage_summary, "封存记录": records},
                          ensure_ascii=False, separators=(",", ":"))
             + "以上 JSON 已包含本轮所需的全部封存评分、缺口与治疗记录。"
             "请勿调用 get_sealed_review、search_teaching_basis 或知识库检索；"
@@ -626,7 +634,7 @@ class FeedbackService:
         snapshot = student_score_snapshot(snapshot, case)
         seal_seq = state.seal_seq or 0
         valid_events = {e.event_id for e in state.events[:seal_seq]}
-        rule_events = [e for e in state.events[:seal_seq] if e.rule_id]
+        transitions = sealed_transitions(state, case)
         rule_messages = {rule.rule_id: rule.effect.message for rule in case.rules}
         rubric = {r.item_id: r for r in case.rubric}
         items: list[dict[str, Any]] = []
@@ -636,12 +644,13 @@ class FeedbackService:
             total = sum(i.max_score for i in stage_items)
             misses = [i for i in stage_items if not i.hit]
             lines = [f"本环节得分 {got:g}/{total:g}。"]
-            if stage == "治疗" and rule_events:
+            rule_events = transitions.get(stage, [])
+            if rule_events:
                 notices = "；".join(
-                    f"事件 #{event.seq}（模拟 {event.sim_time} 分钟）：{rule_messages.get(event.rule_id or '', '已触发病情演进规则').rstrip('。')}"
-                    for event in rule_events
+                    f"事件 #{event.seq}（模拟 {event.sim_time} 分钟）：{label}，{rule_messages.get(event.rule_id or '', '已触发病情演进规则').rstrip('。')}"
+                    for event, label in rule_events
                 )
-                lines.insert(0, f"训练记录显示已触发病情演进：{notices}。错误环节：治疗处置未及时执行。")
+                lines.insert(0, f"训练记录显示已触发病情演进：{notices}。")
             for entry in stage_items:
                 desc = ("诊断结论" if stage == "诊断" else rubric[entry.item_id].description) if entry.item_id in rubric else stage
                 lines.append(f"{'已完成' if entry.hit else '未完成'}：{desc}（{entry.reason}）")
@@ -653,8 +662,7 @@ class FeedbackService:
                 else "保持当前做法，并在回放中复核时间点。"
             )
             evidence = [e for i in stage_items for e in i.evidence_event_ids if e in valid_events]
-            if stage == "治疗":
-                evidence.extend(event.event_id for event in rule_events)
+            evidence.extend(event.event_id for event, _ in rule_events)
             items.append(
                 {
                     "stage": stage,
