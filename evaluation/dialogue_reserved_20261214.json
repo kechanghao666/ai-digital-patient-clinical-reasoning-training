@@ -1,5 +1,5 @@
 {
-  "kind": "reserved-synthetic-engineering-not-expert",
+  "kind": "exposed-synthetic-engineering-regression-not-expert",
   "sessions": [
     {
       "case": "CASE-001",

@@ -52,3 +52,15 @@ def test_narrow_question_does_not_add_nearby_details(tmp_path, monkeypatch, case
     sid = api.start(case_id)
     api.ask(sid, question)
     assert api.repository.get(sid, "demo-cfg").events[-1].result["answer_atom_ids"] == expected
+
+
+def test_followup_rest_relief_does_not_repeat_previous_activity_symptom(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    monkeypatch.setattr(main, "RUNTIME", IntegrationRuntime(settings_for(tmp_path, mode="simulator")))
+    sid = api.start("CASE-004")
+    api.ask(sid, "活动以后会气短吗？")
+    api.ask(sid, "那休息后气短有没有缓解呢？")
+    state = api.repository.get(sid, "demo-cfg")
+    event = state.events[-1]
+    assert event.result["answer_atom_ids"] == ["f_dyspnea#a2"]
+    assert event.result["answer"] == "休息时好一点。"

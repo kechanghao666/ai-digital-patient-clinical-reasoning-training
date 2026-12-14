@@ -435,7 +435,7 @@ def sibling_terms(subject: str) -> tuple[str, ...]:
 
 
 DETAIL_QUERIES = tuple(
-    (re.compile(r"(?:那|请问)?(?:您|你)?(?:最近|这几天)?(?:" + query + r")(?:了|的)?(?:吗|呢|啊)?"), re.compile(content))
+    (re.compile(r"(?:那|请问)?(?:您|你)?(?:最近|这几天|这两天)?(?:" + query + r")(?:了|的)?(?:吗|呢|啊)?"), re.compile(content))
     for query, content in (
         (r"(?:有没有|会不会|有无)?(?:怕冷|畏寒|发冷|寒战|打寒颤)", r"怕冷|畏寒|发冷|寒战|打寒颤"),
         (r"(?:一共|总共|总计)?(?:呕吐|吐)(?:了|过)?(?:几|多少)(?:次|回)", r"吐.{0,5}(?:次|回)|没(?:有)?(?:呕吐|吐)"),

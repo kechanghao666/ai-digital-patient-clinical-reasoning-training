@@ -145,7 +145,7 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
             return fact.field == "既往发作" and "闷" in content
     # A named symptom can be the subject of a relief question, not a second request.
     if topics == {"breath", "modifiers"} and re.fullmatch(
-        r"(?:请问)?(?:您|你)?休息(?:时|后|以后)(?:气短|喘气?|呼吸困难)"
+        r"(?:那|请问|那请问)?(?:您|你)?休息(?:时|后|以后)(?:气短|喘气?|呼吸困难)"
         r"(?:有没有|会不会|会|能)?(?:好一点|好些|缓解|减轻)(?:了)?(?:吗|呢)?", _clean(question)
     ):
         return REST_RELIEF.search(content) is not None and bool(re.search(r"气短|喘|呼吸困难", fact.content))

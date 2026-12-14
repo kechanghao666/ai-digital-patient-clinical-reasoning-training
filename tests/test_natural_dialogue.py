@@ -520,6 +520,7 @@ def test_fever_severity_question_still_discloses_requested_temperature_and_chill
     ("APPY-001", "这几天有没有畏寒？"),
     ("STROKE-001", "您姐妹的身体怎么样？"),
     ("DKA-001", "呕吐了多少次？"),
+    ("DKA-001", "这两天呕吐几回了？"),
     ("CAP-001", "平躺时会不会气短？"),
 ])
 def test_unspecified_detail_does_not_award_nearby_fact(tmp_path, monkeypatch, case_id, question):

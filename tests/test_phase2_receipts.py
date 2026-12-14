@@ -1,6 +1,7 @@
 import pytest
 
 from scripts.phase2_holdout import check_sheet, model_receipt, ranking
+from scripts.phase2_multifield import cases
 
 
 def test_empty_cells_reject_invented_text_even_without_numbers():
@@ -17,3 +18,10 @@ def test_unconfirmed_model_or_duplicate_rank_is_not_evidence():
     assert model_receipt({"model": "x"}, "x") == {"model_echo": True}
     with pytest.raises(ValueError):
         ranking([0, 0, 1, 2, 3], 0)
+
+
+def test_reserved_multifield_set_contains_four_patient_and_four_feedback_cases():
+    rows = list(cases(False, reserved=True))
+    assert len(rows) == 8
+    assert [row[0] for row in rows] == ["patient"] * 4 + ["feedback"] * 4
+    assert all(expected for _, _, expected in rows)

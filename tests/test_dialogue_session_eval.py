@@ -1,0 +1,31 @@
+import json
+import re
+from pathlib import Path
+
+from scripts.run_dialogue_session_eval import answer_matches_atoms
+from app.case_store import CaseStore
+from app.patient_answers import fact_fragments
+
+
+ROOT = Path(__file__).parents[1]
+
+
+def test_predeclared_sessions_have_fixed_versions_and_valid_atom_shape():
+    spec = json.loads((ROOT / "evaluation/dialogue_reserved_20261214.json").read_text(encoding="utf8"))
+    assert spec["kind"] == "exposed-synthetic-engineering-regression-not-expert"
+    assert len(spec["sessions"]) == 5
+    assert sum(len(session["turns"]) for session in spec["sessions"]) == 20
+    cases = {"CASE-001": "STEMI-001", "CASE-002": "APPY-001", "CASE-003": "STROKE-001",
+             "CASE-004": "CAP-001", "CASE-005": "DKA-001"}
+    store = CaseStore(ROOT / "cases")
+    for session in spec["sessions"]:
+        case = store.get(cases[session["case"]], session["version"])
+        valid = {atom.atom_id for fact in case.facts for atom in fact_fragments(fact)}
+        assert all(re.fullmatch(r"f_[a-z0-9_]+#a[1-9][0-9]*", atom) and atom in valid
+                   for _, atoms in session["turns"] for atom in atoms)
+
+
+def test_fact_free_unknown_answer_is_valid_without_fabricated_atom():
+    assert answer_matches_atoms([], "这个我没太注意，说不好。", {})
+    assert answer_matches_atoms(["f_gi#a1"], "恶心呕吐。", {"f_gi#a1": "恶心呕吐"})
+    assert not answer_matches_atoms(["f_gi#a1"], "恶心呕吐。", {"f_gi#a1": "肚子隐隐作痛"})

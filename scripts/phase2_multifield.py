@@ -8,7 +8,10 @@ import time
 
 import httpx
 
-from phase2_compare import CHAT, HOST
+if __package__:
+    from .phase2_compare import CHAT, HOST
+else:
+    from phase2_compare import CHAT, HOST
 
 QUESTIONS = [
     ("气短在什么时候出现，休息能否缓解？", ["活动后", "好一点"]),
