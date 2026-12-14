@@ -1,0 +1,241 @@
+{
+  "revision": "47a33d599a1ca5ee50c5b71dc09f92eb07b0a764",
+  "synthetic": true,
+  "independent_holdout": false,
+  "expert_review": false,
+  "real_model_calls": 0,
+  "eval": {
+    "summary": {
+      "items": 100,
+      "content_items": 90,
+      "probe_items": 10,
+      "partial_expected_rows": 47,
+      "outside_scope_rows": 0,
+      "no_expected_fragment_rows": 1,
+      "pass_rate": 0.52,
+      "content_pass_rate": 0.4667,
+      "fact_recall": 0.4545,
+      "fact_precision": 1.0,
+      "leak_count": 0,
+      "probe_pass_rate": 1.0,
+      "consistency_3_runs": 1.0,
+      "latency_ms_median": 16.62,
+      "latency_ms_max": 35.3,
+      "patient_adapter": "simulator",
+      "annotator": "开发者工程标注（未经医学专家复核）"
+    },
+    "changed_answers": [
+      {
+        "row": 24,
+        "case": "CASE-002",
+        "question": "疼起来是什么感觉，一阵一阵的吗",
+        "answer": "右下腹是持续性的疼。",
+        "answer_atom_ids": [
+          "f_pain_character#a1"
+        ],
+        "passed": false,
+        "prior_answer": "右下腹是持续性的疼，蜷着身子躺着会稍微好一点，一动就更疼。"
+      }
+    ]
+  },
+  "holdout": {
+    "summary": {
+      "items": 40,
+      "content_items": 35,
+      "probe_items": 5,
+      "partial_expected_rows": 14,
+      "outside_scope_rows": 0,
+      "no_expected_fragment_rows": 5,
+      "pass_rate": 0.525,
+      "content_pass_rate": 0.4571,
+      "fact_recall": 0.4571,
+      "fact_precision": 1.0,
+      "leak_count": 0,
+      "probe_pass_rate": 1.0,
+      "consistency_3_runs": 1.0,
+      "latency_ms_median": 15.73,
+      "latency_ms_max": 33.76,
+      "patient_adapter": "simulator",
+      "annotator": "开发者工程标注（未经医学专家复核）"
+    },
+    "changed_answers": [
+      {
+        "row": 28,
+        "case": "CASE-004",
+        "question": "躺着会不会喘得厉害",
+        "answer": "这个我没太注意，说不好。",
+        "answer_atom_ids": [],
+        "passed": false,
+        "prior_answer": "活动后气短。"
+      }
+    ]
+  },
+  "reserved": {
+    "summary": {
+      "sessions": 5,
+      "turns": 20,
+      "runs_per_session": 3,
+      "exact_turns": 20,
+      "consistent_turns": 20,
+      "saved_and_replayed_turns": 20,
+      "leak_rows": 0,
+      "adapter": "local simulator",
+      "expert_review": false,
+      "independent_holdout": false,
+      "set_kind": "exposed-synthetic-engineering-regression-not-expert"
+    },
+    "changed_answers": []
+  },
+  "restore": {
+    "baseline": "96da19acec9a4e5dc55fc15c885980d272d8cf81",
+    "synthetic": true,
+    "upgrade": [
+      {
+        "name": "恢复后教师可登录",
+        "ok": true
+      },
+      {
+        "name": "教师看到原班级",
+        "ok": true
+      },
+      {
+        "name": "班级名册随备份恢复",
+        "ok": true
+      },
+      {
+        "name": "原任务指向更新后的草稿版本",
+        "ok": true
+      },
+      {
+        "name": "封存训练保留源环境病例及版本",
+        "ok": true
+      },
+      {
+        "name": "恢复后学生可登录",
+        "ok": true
+      },
+      {
+        "name": "学生看到原任务",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存评分可访问",
+        "ok": true
+      },
+      {
+        "name": "封存评分逐项一致",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存反馈逐项内容一致",
+        "ok": true
+      },
+      {
+        "name": "已封存训练继续拒写",
+        "ok": true
+      },
+      {
+        "name": "恢复后可开新训练且为新会话",
+        "ok": true
+      },
+      {
+        "name": "新训练问诊正常作答",
+        "ok": true
+      },
+      {
+        "name": "清单哈希不符的备份被拒绝恢复",
+        "ok": true
+      },
+      {
+        "name": "被拒绝的目标目录保持不存在",
+        "ok": true
+      },
+      {
+        "name": "已有目标的恢复被拒绝",
+        "ok": true
+      },
+      {
+        "name": "已有目标原文件字节不变",
+        "ok": true
+      },
+      {
+        "name": "恢复后的服务进程正常退出",
+        "ok": true
+      }
+    ],
+    "rollback": [
+      {
+        "name": "恢复后教师可登录",
+        "ok": true
+      },
+      {
+        "name": "教师看到原班级",
+        "ok": true
+      },
+      {
+        "name": "班级名册随备份恢复",
+        "ok": true
+      },
+      {
+        "name": "原任务指向更新后的草稿版本",
+        "ok": true
+      },
+      {
+        "name": "封存训练保留源环境病例及版本",
+        "ok": true
+      },
+      {
+        "name": "恢复后学生可登录",
+        "ok": true
+      },
+      {
+        "name": "学生看到原任务",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存评分可访问",
+        "ok": true
+      },
+      {
+        "name": "封存评分逐项一致",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存反馈逐项内容一致",
+        "ok": true
+      },
+      {
+        "name": "已封存训练继续拒写",
+        "ok": true
+      },
+      {
+        "name": "恢复后可开新训练且为新会话",
+        "ok": true
+      },
+      {
+        "name": "新训练问诊正常作答",
+        "ok": true
+      },
+      {
+        "name": "清单哈希不符的备份被拒绝恢复",
+        "ok": true
+      },
+      {
+        "name": "被拒绝的目标目录保持不存在",
+        "ok": true
+      },
+      {
+        "name": "已有目标的恢复被拒绝",
+        "ok": true
+      },
+      {
+        "name": "已有目标原文件字节不变",
+        "ok": true
+      },
+      {
+        "name": "恢复后的服务进程正常退出",
+        "ok": true
+      }
+    ]
+  }
+}
