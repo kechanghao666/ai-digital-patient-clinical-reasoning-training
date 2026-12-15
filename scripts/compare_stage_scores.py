@@ -52,8 +52,11 @@ def compare(teacher, system, tolerance):
     if not a or a.keys() != b.keys():
         raise ValueError("两表必须按匿名编号、版本、轨迹、环节一一对应")
     rows = []
+    traces = {}
     for key, row in a.items():
         student, case, trace, stage = key
+        if traces.setdefault(trace, (student, case)) != (student, case):
+            raise ValueError("同一训练轨迹不能归属于多个学生或病例版本")
         x, y = number(row["专家独立原分"]), number(b[key]["系统原分"])
         if max(x, y) > limits.get((case, stage), -1):
             raise ValueError("版本、环节或分数范围错误")
@@ -78,5 +81,8 @@ if __name__ == "__main__":
         writer = csv.DictWriter(out, fieldnames=STUDENT_HEADER)
         writer.writeheader()
         writer.writerows(rows)
+    agreed = sum(row["是否一致"] == "是" for row in rows)
     print(json.dumps({"students": summary["complete_students"], "rows": len(rows),
-                      "agreed": sum(row["是否一致"] == "是" for row in rows)}, ensure_ascii=False))
+                      "agreed": agreed, "agreement_percent": round(100 * agreed / len(rows), 2),
+                      "at_least_3_students": summary["complete_students"] >= 3,
+                      "at_least_85_percent": 100 * agreed >= 85 * len(rows)}, ensure_ascii=False))
