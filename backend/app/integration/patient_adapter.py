@@ -7,7 +7,7 @@ import time
 from ..adapters import PatientSelection, PatientTurnRequest
 from ..patient_answers import render_fragments, select_answer_fragments
 from .config import IntegrationSettings
-from .nexent_client import NexentClient, NexentError
+from .nexent_client import NexentClient, NexentError, NexentRun
 from . import turns as turn_states
 from .turns import TurnStore
 
@@ -47,6 +47,15 @@ class NexentPatientAdapter:
             query = _build_single_query(request.question, token, request.candidates)
         else:
             query = _build_query(request.question, token)
+        def retry_empty_selection(first: NexentRun) -> bool:
+            current = self.turns.get(turn.turn_id)
+            if (current.status != turn_states.OPEN or current.expires_at <= time.time() + 1
+                    or self.turns.calls(turn.turn_id)):
+                return False
+            self.turns.record_boundary(turn.turn_id, "nexent_empty_selection_retry",
+                                       first.missing_submission_detail([]))
+            return True
+
         try:
             run = self.client.run(
                 agent_name=self.settings.effective_patient_agent,
@@ -55,6 +64,7 @@ class NexentPatientAdapter:
                 audit_metadata={"turn_id": turn.turn_id, "request_id": turn.turn_id,
                                 "requested_effort": request.reasoning_effort},
                 idempotency_key=f"{turn.turn_id}",
+                retry_empty_selection=retry_empty_selection if self.settings.patient_protocol == "single" else None,
                 trusted_completion=lambda: self.turns.get(turn.turn_id).status == turn_states.SUBMITTED,
             )
         except NexentError as exc:
@@ -103,6 +113,7 @@ class NexentPatientAdapter:
             "trusted_completion": run.trusted_completion,
             "trusted_completion_ms": run.trusted_completion_ms,
             "workspace_retry_ms": run.workspace_retry_ms,
+            "selection_retry_ms": run.selection_retry_ms,
             "tool_calls": [{"tool": c["tool"], "ok": c["ok"], "at": c["at"]} for c in calls],
             "boundaries": [
                 {

@@ -76,7 +76,8 @@ def settings_for(tmp_path: Path, **overrides) -> IntegrationSettings:
 class Env:
     """Scripted Nexent fake plus an API client wired to temporary stores."""
 
-    def __init__(self, tmp_path: Path, monkeypatch, agent=None, mode: str = "nexent", feedback_protocol: str = "review_tool"):
+    def __init__(self, tmp_path: Path, monkeypatch, agent=None, mode: str = "nexent", feedback_protocol: str = "review_tool",
+                 patient_protocol: str = "dual"):
         self.runs: list[dict] = []
         self.stops: list[str] = []
         self.requests: list[httpx.Request] = []
@@ -86,7 +87,8 @@ class Env:
         monkeypatch.setenv("APP_ENV", "development")
         monkeypatch.setattr(main, "REPOSITORY", self.repository)
         monkeypatch.setattr(main, "MACHINE", StateMachine(cases, self.repository))
-        self.settings = settings_for(tmp_path, mode=mode, feedback_protocol=feedback_protocol)
+        self.settings = settings_for(tmp_path, mode=mode, feedback_protocol=feedback_protocol,
+                                     patient_protocol=patient_protocol, first_event_timeout_s=3.0 if patient_protocol == "single" else 1.0)
         self.runtime = IntegrationRuntime(self.settings, httpx.MockTransport(self._handle))
         monkeypatch.setattr(main, "RUNTIME", self.runtime)
         self.service = TrustedToolService(
@@ -314,6 +316,39 @@ def test_agent_that_skips_tools_can_retry_without_recording_and_token_dies(tmp_p
     replay = env.ask(sid, "有高血压吗", "r1")
     assert replay.json()["event"]["event_id"] == retry.json()["event"]["event_id"]
     assert len(env.stored_events(sid)) == 1
+
+
+@pytest.mark.parametrize("outcome", ["recovers", "twice", "rejected_tool", "no_rollback", "submitted"])
+def test_single_patient_recovery_is_bounded_and_requires_empty_turn(tmp_path, monkeypatch, outcome):
+    posts = []
+
+    def agent(request, body, service):
+        token = token_of(body)
+        posts.append((request.headers["Idempotency-Key"], token))
+        if outcome == "submitted" or (outcome == "recovers" and len(posts) == 2):
+            assert service.submit_fact_selection(token, ["f_hx_htn"])["ok"]
+        if outcome == "rejected_tool":
+            assert not service.submit_fact_selection(token, ["f_hx_smoke"])["ok"]
+        if outcome == "no_rollback":
+            return ok_response("不可信文本")
+        return httpx.Response(200, content=sse(
+            {"type": "model_attempt_control", "phase": "begin"},
+            {"type": "model_attempt_control", "phase": "rollback"},
+            {"type": "final_answer", "content": "不可信文本"},
+        ))
+
+    env = Env(tmp_path, monkeypatch, agent, patient_protocol="single")
+    sid = env.new_session()
+    response = env.ask(sid, "有高血压吗", "r1")
+    if outcome in {"recovers", "submitted"}:
+        assert response.status_code == 200 and response.json()["answer"] == "有高血压10年。"
+        assert ("selection_retry_ms" in response.json()["timing"]["stages"]) == (outcome == "recovers")
+        assert env.ask(sid, "有高血压吗", "r1").status_code == 200
+        assert len(env.stored_events(sid)) == 1
+    else:
+        assert response.status_code == 502 and not env.stored_events(sid)
+    assert len(posts) == (2 if outcome in {"recovers", "twice"} else 1)
+    assert len(set(posts)) == 1
 
 
 def test_timeout_registers_nothing_and_late_tool_calls_are_rejected(tmp_path, monkeypatch):

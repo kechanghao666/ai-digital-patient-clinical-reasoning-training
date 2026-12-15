@@ -87,6 +87,7 @@ try {
         if (stages) {
           row.adapter_ms = stages.adapter_returned - stages.classified;
           row.workspace_retry_ms = stages.workspace_retry_ms;
+          row.selection_retry_ms = stages.selection_retry_ms;
           row.persist_ms = stages.saved - stages.validated;
         }
         await page.waitForFunction(() => window.reply, null, {timeout:65000});
@@ -101,7 +102,7 @@ try {
         row.verified_ms = await page.evaluate(()=>Math.round(performance.now()-window.started));
         if (row.first_ms <= plan.thresholds.first_visible_ms &&
             row.verified_ms <= plan.thresholds.complete_response_ms && row.saved && row.correct &&
-            row.workspace_retry_ms == null) passed++;
+            row.workspace_retry_ms == null && row.selection_retry_ms == null) passed++;
       } catch (error) { row.failure = error.name; }
       appendFileSync(resolve(out,"results.jsonl"), JSON.stringify(row)+"\n");
       console.log(row.case,repeat,row.http,row.first_ms,row.correct,row.saved);

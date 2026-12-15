@@ -186,6 +186,7 @@ class NexentRun:
     # None when the run ended by the model stream completing instead.
     trusted_completion_ms: int | None = None
     workspace_retry_ms: int | None = None
+    selection_retry_ms: int | None = None
 
     def missing_submission_detail(self, calls) -> str:
         """Keep timings and attempt counts when the stream ended without a trusted result."""
@@ -229,6 +230,7 @@ class NexentClient:
         trusted_completion: Callable[[], bool] | None = None,
         preserve_submission_on_stream_failure: bool = False,
         feedback_unstarted: Callable[[], bool] | None = None,
+        retry_empty_selection: Callable[[NexentRun], bool] | None = None,
     ) -> NexentRun:
         started = time.monotonic()
 
@@ -241,7 +243,7 @@ class NexentClient:
             ))
 
         try:
-            return attempt()
+            result = attempt()
         except NexentError as exc:
             role = (metadata or {}).get("role")
             # Nexent can fail to initialise its workdir before the first model
@@ -260,8 +262,24 @@ class NexentClient:
                 raise
             failed_ms = exc.elapsed_ms
             logger.warning("nexent_%s_workdir_retry first_failure_ms=%s", role, failed_ms)
-        result = attempt()
-        result.workspace_retry_ms = failed_ms
+            result = attempt()
+            result.workspace_retry_ms = failed_ms
+            return result
+
+        # A completed stream can contain a rolled-back action and only prose.
+        # Never accept that prose. Allow just one recovery under the original
+        # turn and deadlines, after checking the authoritative MCP register.
+        if (retry_empty_selection and (metadata or {}).get("role") == "patient"
+                and idempotency_key and conversation_id is None
+                and not result.trusted_completion and result.first_final_event_ms is not None
+                and result.attempt_summary["rollback"] > 0
+                and time.monotonic() - started < min(self.settings.first_event_timeout_s,
+                                                       self.settings.total_timeout_s) - 1
+                and trusted_completion and not trusted_completion()
+                and retry_empty_selection(result)):
+            failed_ms = result.total_ms
+            result = attempt()
+            result.selection_retry_ms = failed_ms
         return result
 
     async def _run(
