@@ -52,7 +52,7 @@ SPECIALTY_RUNS = {
         delay=("ex_ct_head", 15, 60, "stroke_pathway"),
     ),
     "CASE-004": dict(
-        asks={"fever": "发热多少度，有没有寒战", "cough": "咳嗽咳痰吗", "dys": "活动后有没有气短，休息后会不会好一点", "hx": "吸烟多少年，有没有慢性支气管炎和药物过敏"},
+        asks={"fever": "发热多少度，有没有寒战", "cough": "咳嗽咳痰吗？有没有胸痛？", "dys": "活动后有没有气短，休息后会不会好一点", "hx": "吸烟多少年，有没有慢性支气管炎和药物过敏"},
         orders=["ex_cxr", "ex_cbc", "ex_spo2"],
         wait=30,
         ddx=[

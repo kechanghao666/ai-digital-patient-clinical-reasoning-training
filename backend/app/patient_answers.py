@@ -197,6 +197,9 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
         r"(?:请问)?(?:您|你)?咳嗽?(?:时|的时候|起来)?(?:胸口|胸部)?(?:会不会|会|有没有)?(?:疼|痛)(?:吗|不疼|不痛)?", _clean(question)
     ):
         return bool(re.search(r"疼|痛", content))
+    # Cough can describe what provokes chest pain without being the symptom asked about.
+    if fact.field == "咳嗽咳痰" and "cough" in topics and re.search(r"胸(?:口|部)?(?:疼|痛)", content):
+        return "chest_pain" in topics or bool(re.search(r"胸(?:口|部)?(?:会不会|会|有没有|是否会)(?:痛|疼)", question))
     if fact.field == "咳嗽咳痰" and re.search(r"痰.{0,5}(?:颜色|什么色)", question) and not re.search(
         r"痛|疼|伴随|其他", question
     ):

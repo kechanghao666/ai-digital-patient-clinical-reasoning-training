@@ -391,6 +391,37 @@ def test_rest_followup_without_one_clear_symptom_asks_for_clarification(prior, t
     assert event.result["turn_kind"] == "clarify_topic" and not event.result["answer_atom_ids"]
 
 
+@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("follow_up", [False, True])
+def test_cap_cough_does_not_disclose_or_credit_unasked_chest_pain(version, follow_up, tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    state = SessionState(owner_id="demo-cfg", case_id="CAP-001", case_version=version)
+    api.repository.create(state)
+    sid = state.session_id
+    for question in ["咳嗽咳痰吗？", "咳嗽有痰吗？"]:
+        api.ask(sid, question)
+        event = api.repository.get(sid, "demo-cfg").events[-1]
+        assert event.result["answer"] == "咳黄绿色的痰。"
+        assert event.result["answer_atom_ids"] == ["f_cough#a1"]
+        assert "f_cough" not in event.payload["matched_fact_ids"]
+    if follow_up:
+        api.ask(sid, "有没有胸痛？")
+        event = api.repository.get(sid, "demo-cfg").events[-1]
+        assert event.result["answer_atom_ids"] == ["f_cough#a2"]
+        assert "右侧胸口痛" in event.result["answer"]
+    assert score_item(api.seal_and_score(sid), "f_cough")["hit"] == follow_up
+
+
+def test_cap_cough_with_unrelated_pain_does_not_reveal_chest_pain(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start("CAP-001")
+    api.ask(sid, "咳嗽、头痛吗？")
+    event = api.repository.get(sid, "demo-cfg").events[-1]
+    assert "f_cough#a1" in event.result["answer_atom_ids"]
+    assert "f_cough#a2" not in event.result["answer_atom_ids"]
+    assert "胸口" not in event.result["answer"]
+
+
 def test_sealed_score_snapshot_is_returned_unchanged(tmp_path, monkeypatch):
     from app import main
 
