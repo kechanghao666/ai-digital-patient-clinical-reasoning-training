@@ -9,6 +9,7 @@ legacy compatibility, and the single query's one-action boundary.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import time
 
@@ -90,3 +91,18 @@ def test_single_query_has_one_action_boundary_and_compact_payload():
     assert 'fact_ids=["候选ID"]' in query
     assert "到闭合代码标签立即结束本条回复" in query
     assert "严禁同轮拼接完成标签" in query
+
+
+@pytest.mark.parametrize(("question", "expected"), [
+    ("咳嗽有痰吗？", {"f_cough": "咳黄绿色的痰。"}),
+    ("有没有胸痛？", {"f_cough": "咳得厉害时右侧胸口痛。"}),
+    ("咳嗽、头痛吗？", {"f_cough": "咳黄绿色的痰。", "f_ros": "没有头痛。"}),
+    ("咳嗽咳痰吗？有没有胸痛？", {"f_cough": "咳黄绿色的痰，咳得厉害时右侧胸口痛。"}),
+])
+def test_single_query_limits_compound_facts_to_asked_symptoms(question, expected):
+    facts = (
+        _fact("f_cough", "咳嗽咳痰", "咳黄绿色的痰，咳得厉害时右侧胸口痛。"),
+        _fact("f_ros", "系统回顾", "没有心慌、头痛头晕，也没有恶心呕吐、拉肚子，小便正常。"),
+    )
+    payload = json.loads(_build_single_query(question, "test", facts).splitlines()[1])
+    assert {item["id"]: item["text"] for item in payload["candidates"]} == expected
