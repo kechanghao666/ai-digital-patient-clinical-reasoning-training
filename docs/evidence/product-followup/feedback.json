@@ -1,0 +1,7310 @@
+{
+  "summary": {
+    "o9": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0,
+      "consistent": true,
+      "failures": [],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 6984,
+          "first_event_ms": 312,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 7390,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 9360,
+          "first_event_ms": 235,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 6969,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 7203,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 7000,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 6358,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 7719,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 6811,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 7219,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 8109,
+          "first_event_ms": 186,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 6405,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-1",
+          "total_ms": 7171,
+          "first_event_ms": 250,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-2",
+          "total_ms": 32781,
+          "first_event_ms": 235,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 7921,
+          "first_event_ms": 218,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "o9b": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0,
+      "consistent": true,
+      "failures": [],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 6532,
+          "first_event_ms": 235,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 12092,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 7110,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 10139,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 14171,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 9171,
+          "first_event_ms": 186,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 7219,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 6735,
+          "first_event_ms": 250,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 7890,
+          "first_event_ms": 234,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 6813,
+          "first_event_ms": 204,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 6389,
+          "first_event_ms": 139,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 8937,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-1",
+          "total_ms": 6187,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-2",
+          "total_ms": 7203,
+          "first_event_ms": 250,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 15969,
+          "first_event_ms": 157,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "o9modules": {
+      "cases": 5,
+      "cases_consistent": 3,
+      "runs_required": 15,
+      "runs_completed": 11,
+      "runs_failed": 4,
+      "retries": 0,
+      "consistent": false,
+      "failures": [
+        {
+          "stage": "ask",
+          "http_status": 502,
+          "elapsed_ms": 119.98,
+          "label": "ask:dys",
+          "run": "CASE-004#attempt-3",
+          "upstream": {
+            "kind": "unavailable",
+            "http_status": 500,
+            "first_event_ms": null,
+            "elapsed_ms": 108,
+            "attempt_summary": {
+              "total": 0,
+              "begin": 0,
+              "rollback": 0,
+              "commit": 0,
+              "unknown": 0
+            }
+          },
+          "workdir_error": false
+        },
+        {
+          "stage": "ask",
+          "http_status": 502,
+          "elapsed_ms": 106.41,
+          "label": "ask:poly",
+          "run": "CASE-005#attempt-1",
+          "upstream": {
+            "kind": "unavailable",
+            "http_status": 500,
+            "first_event_ms": null,
+            "elapsed_ms": 77,
+            "attempt_summary": {
+              "total": 0,
+              "begin": 0,
+              "rollback": 0,
+              "commit": 0,
+              "unknown": 0
+            }
+          },
+          "workdir_error": false
+        },
+        {
+          "stage": "ask",
+          "http_status": 502,
+          "elapsed_ms": 83.87,
+          "label": "ask:poly",
+          "run": "CASE-005#attempt-2",
+          "upstream": {
+            "kind": "unavailable",
+            "http_status": 500,
+            "first_event_ms": null,
+            "elapsed_ms": 62,
+            "attempt_summary": {
+              "total": 0,
+              "begin": 0,
+              "rollback": 0,
+              "commit": 0,
+              "unknown": 0
+            }
+          },
+          "workdir_error": false
+        },
+        {
+          "stage": "ask",
+          "http_status": 502,
+          "elapsed_ms": 87.87,
+          "label": "ask:poly",
+          "run": "CASE-005#attempt-3",
+          "upstream": {
+            "kind": "unavailable",
+            "http_status": 500,
+            "first_event_ms": null,
+            "elapsed_ms": 62,
+            "attempt_summary": {
+              "total": 0,
+              "begin": 0,
+              "rollback": 0,
+              "commit": 0,
+              "unknown": 0
+            }
+          },
+          "workdir_error": false
+        }
+      ],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 7030,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 6985,
+          "first_event_ms": 188,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 15405,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 18312,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 6639,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 6843,
+          "first_event_ms": 170,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 7078,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 10000,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 7405,
+          "first_event_ms": 186,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 8062,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 6405,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "capacityA": {
+      "cases": 5,
+      "cases_consistent": 4,
+      "runs_required": 15,
+      "runs_completed": 14,
+      "runs_failed": 1,
+      "retries": 0,
+      "consistent": false,
+      "failures": [
+        {
+          "stage": "feedback",
+          "http_status": 502,
+          "elapsed_ms": 332.2,
+          "label": null,
+          "run": "CASE-002#attempt-2",
+          "upstream": {
+            "kind": "rejected",
+            "http_status": 200,
+            "first_event_ms": 187,
+            "elapsed_ms": 296,
+            "attempt_summary": {
+              "total": 0,
+              "begin": 0,
+              "rollback": 0,
+              "commit": 0,
+              "unknown": 0
+            }
+          },
+          "workdir_error": true
+        }
+      ],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 7500,
+          "first_event_ms": 157,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 7405,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 7265,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 7780,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 16686,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 30672,
+          "first_event_ms": 157,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 10890,
+          "first_event_ms": 281,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 7921,
+          "first_event_ms": 202,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 6015,
+          "first_event_ms": 219,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 6859,
+          "first_event_ms": 139,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 6969,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-1",
+          "total_ms": 7546,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-2",
+          "total_ms": 7219,
+          "first_event_ms": 219,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 9578,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "capacityB": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0,
+      "consistent": true,
+      "failures": [],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 7375,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 7171,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 10750,
+          "first_event_ms": 141,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 11297,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 6547,
+          "first_event_ms": 250,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 5640,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 8500,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 7922,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 7812,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 53780,
+          "first_event_ms": 170,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 6875,
+          "first_event_ms": 204,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 6780,
+          "first_event_ms": 170,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-1",
+          "total_ms": 7734,
+          "first_event_ms": 170,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-2",
+          "total_ms": 7171,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 10014,
+          "first_event_ms": 170,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "capacityC": {
+      "cases": 5,
+      "cases_consistent": 4,
+      "runs_required": 15,
+      "runs_completed": 14,
+      "runs_failed": 1,
+      "retries": 0,
+      "consistent": false,
+      "failures": [
+        {
+          "stage": "feedback",
+          "http_status": 504,
+          "elapsed_ms": 54800.16,
+          "label": null,
+          "run": "CASE-005#attempt-2",
+          "upstream": {
+            "kind": "timeout",
+            "http_status": 200,
+            "first_event_ms": 157,
+            "elapsed_ms": 54782,
+            "attempt_summary": {
+              "total": 1,
+              "begin": 1,
+              "rollback": 0,
+              "commit": 0,
+              "unknown": 0
+            }
+          },
+          "workdir_error": false
+        }
+      ],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 6858,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 6859,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 6155,
+          "first_event_ms": 202,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 6750,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 6906,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 17328,
+          "first_event_ms": 170,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 6500,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 7952,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 7765,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 10718,
+          "first_event_ms": 218,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 8937,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 6655,
+          "first_event_ms": 172,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-1",
+          "total_ms": 5859,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 14719,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "postfix": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0,
+      "consistent": true,
+      "failures": [],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 7172,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 8469,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 8547,
+          "first_event_ms": 172,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 7906,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 6437,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 7859,
+          "first_event_ms": 139,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 6984,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 25545,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 9375,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 7485,
+          "first_event_ms": 235,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 7140,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 6405,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-1",
+          "total_ms": 6719,
+          "first_event_ms": 157,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-2",
+          "total_ms": 7234,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 7062,
+          "first_event_ms": 218,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "postfixB": {
+      "cases": 5,
+      "cases_consistent": 4,
+      "runs_required": 15,
+      "runs_completed": 13,
+      "runs_failed": 2,
+      "retries": 0,
+      "consistent": false,
+      "failures": [
+        {
+          "stage": "ask",
+          "http_status": 502,
+          "elapsed_ms": 4945.11,
+          "label": "ask:ins",
+          "run": "CASE-005#attempt-1",
+          "missing_submission": {
+            "elapsed_ms": 4938,
+            "first_event_ms": 140,
+            "first_final_event_ms": 4922,
+            "attempt_summary": {
+              "total": 6,
+              "begin": 3,
+              "rollback": 1,
+              "commit": 2,
+              "unknown": 0
+            },
+            "tool_calls": 0,
+            "successful_tool_calls": 0
+          },
+          "workdir_error": false
+        },
+        {
+          "stage": "ask",
+          "http_status": 502,
+          "elapsed_ms": 4599.26,
+          "label": "ask:hx",
+          "run": "CASE-005#attempt-2",
+          "missing_submission": {
+            "elapsed_ms": 4577,
+            "first_event_ms": 202,
+            "first_final_event_ms": 4577,
+            "attempt_summary": {
+              "total": 6,
+              "begin": 3,
+              "rollback": 1,
+              "commit": 2,
+              "unknown": 0
+            },
+            "tool_calls": 0,
+            "successful_tool_calls": 0
+          },
+          "workdir_error": false
+        }
+      ],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 7609,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 7328,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 7514,
+          "first_event_ms": 172,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 6640,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 7734,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 7750,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 6359,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 10172,
+          "first_event_ms": 328,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 15985,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 14764,
+          "first_event_ms": 202,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 6282,
+          "first_event_ms": 219,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 6889,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 10280,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "selectionA": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0,
+      "consistent": true,
+      "failures": [],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 8218,
+          "first_event_ms": 264,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 32077,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 6921,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 7172,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 7405,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 7546,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 7187,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 7750,
+          "first_event_ms": 170,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 5905,
+          "first_event_ms": 187,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 6438,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 6655,
+          "first_event_ms": 233,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 7344,
+          "first_event_ms": 234,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-1",
+          "total_ms": 6719,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-2",
+          "total_ms": 27030,
+          "first_event_ms": 218,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 7062,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    },
+    "selectionB": {
+      "cases": 5,
+      "cases_consistent": 5,
+      "runs_required": 15,
+      "runs_completed": 15,
+      "runs_failed": 0,
+      "retries": 0,
+      "consistent": true,
+      "failures": [],
+      "feedback_trace": [
+        {
+          "run": "CASE-001#attempt-1",
+          "total_ms": 8593,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-2",
+          "total_ms": 6250,
+          "first_event_ms": 170,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-001#attempt-3",
+          "total_ms": 11405,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-1",
+          "total_ms": 6094,
+          "first_event_ms": 141,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-2",
+          "total_ms": 7061,
+          "first_event_ms": 139,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-002#attempt-3",
+          "total_ms": 27344,
+          "first_event_ms": 155,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-1",
+          "total_ms": 6811,
+          "first_event_ms": 140,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-2",
+          "total_ms": 12438,
+          "first_event_ms": 172,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-003#attempt-3",
+          "total_ms": 6953,
+          "first_event_ms": 156,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-1",
+          "total_ms": 6953,
+          "first_event_ms": 172,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-2",
+          "total_ms": 20594,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-004#attempt-3",
+          "total_ms": 6813,
+          "first_event_ms": 203,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-1",
+          "total_ms": 7577,
+          "first_event_ms": 171,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-2",
+          "total_ms": 6250,
+          "first_event_ms": 186,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        },
+        {
+          "run": "CASE-005#attempt-3",
+          "total_ms": 9375,
+          "first_event_ms": 202,
+          "trusted_completion": true,
+          "workspace_retry_ms": null,
+          "requested_effort": null,
+          "requested_model_id": null
+        }
+      ],
+      "patient_workspace_retries": [],
+      "selection_retries": []
+    }
+  },
+  "completed": [
+    {
+      "batch": "o9",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9b",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "incomplete",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "o9modules",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "incomplete",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "incomplete",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "incomplete",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityA",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityB",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-1",
+      "status": "incomplete",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "capacityC",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "incomplete",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfix",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "postfixB",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "incomplete",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionA",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-001",
+      "version": 3,
+      "run": "CASE-001#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-002",
+      "version": 2,
+      "run": "CASE-002#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-003",
+      "version": 2,
+      "run": "CASE-003#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-004",
+      "version": 2,
+      "run": "CASE-004#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [
+            "f_cough"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [
+            "acute_bronchitis"
+          ],
+          "direction": "补缺",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-1",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-2",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    },
+    {
+      "batch": "selectionB",
+      "case": "CASE-005",
+      "version": 2,
+      "run": "CASE-005#attempt-3",
+      "status": "consistent",
+      "source": "nexent",
+      "directions": [
+        {
+          "stage": "病史采集",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "检查选择",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "鉴别诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "诊断",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        },
+        {
+          "stage": "治疗",
+          "missed_item_ids": [],
+          "direction": "保持",
+          "feedback_available": true
+        }
+      ]
+    }
+  ]
+}

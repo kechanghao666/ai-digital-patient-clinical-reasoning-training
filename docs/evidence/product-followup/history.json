@@ -1,0 +1,1506 @@
+{
+  "initial": [
+    {
+      "case": "CASE-001",
+      "question": "您平日靠啥工作谋生？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-001",
+      "question": "一天您得抽几包烟？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-001",
+      "question": "那抽了几年了呀？",
+      "status": 200,
+      "passed": false,
+      "answer": "我不太确定您的问题，能否换一种方式询问？",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "您之前开过刀没，有没有药物过敏呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术，没有药物过敏。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-002",
+      "question": "最近犯恶心不？胃口咋样？",
+      "status": 200,
+      "passed": true,
+      "answer": "有恶心，食欲很差。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-003",
+      "question": "平时有没有房颤呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 16
+    },
+    {
+      "case": "CASE-003",
+      "question": "抗凝药您吃着没？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-003",
+      "question": "有没有出血史呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有出血病史。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "活动时您会不会气促？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "那歇会儿能好些吗？",
+      "status": 200,
+      "passed": false,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "咳漱的时候有痰没？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "它是什么颜色的？",
+      "status": 200,
+      "passed": false,
+      "answer": "我不太确定您的问题，能否换一种方式询问？",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "这两天嘴巴干老想喝水吗？小便多吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "胰岛素有断过吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "有药物过敏不？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有药物过敏。",
+      "saved": true,
+      "ms": 15
+    }
+  ],
+  "after": [
+    {
+      "case": "CASE-001",
+      "question": "您平日靠啥工作谋生？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-001",
+      "question": "一天您得抽几包烟？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-001",
+      "question": "那抽了几年了呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "您之前开过刀没，有没有药物过敏呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术，没有药物过敏。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-002",
+      "question": "最近犯恶心不？胃口咋样？",
+      "status": 200,
+      "passed": true,
+      "answer": "有恶心，食欲很差。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-003",
+      "question": "平时有没有房颤呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-003",
+      "question": "抗凝药您吃着没？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-003",
+      "question": "有没有出血史呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有出血病史。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "活动时您会不会气促？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-004",
+      "question": "那歇会儿能好些吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "咳漱的时候有痰没？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "它是什么颜色的？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-005",
+      "question": "这两天嘴巴干老想喝水吗？小便多吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "胰岛素有断过吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "有药物过敏不？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有药物过敏。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "real": [
+    {
+      "case": "CASE-001",
+      "question": "您平日靠啥工作谋生？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 3140
+    },
+    {
+      "case": "CASE-001",
+      "question": "一天您得抽几包烟？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 3875
+    },
+    {
+      "case": "CASE-001",
+      "question": "那抽了几年了呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 2703
+    },
+    {
+      "case": "CASE-002",
+      "question": "您之前开过刀没，有没有药物过敏呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术，没有药物过敏。",
+      "saved": true,
+      "ms": 2750
+    },
+    {
+      "case": "CASE-002",
+      "question": "最近犯恶心不？胃口咋样？",
+      "status": 200,
+      "passed": true,
+      "answer": "有恶心，食欲很差。",
+      "saved": true,
+      "ms": 2906
+    },
+    {
+      "case": "CASE-003",
+      "question": "平时有没有房颤呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 1717
+    },
+    {
+      "case": "CASE-003",
+      "question": "抗凝药您吃着没？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 2218
+    },
+    {
+      "case": "CASE-003",
+      "question": "有没有出血史呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有出血病史。",
+      "saved": true,
+      "ms": 1844
+    },
+    {
+      "case": "CASE-004",
+      "question": "活动时您会不会气促？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 1859
+    },
+    {
+      "case": "CASE-004",
+      "question": "那歇会儿能好些吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 1780
+    },
+    {
+      "case": "CASE-004",
+      "question": "咳漱的时候有痰没？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1765
+    },
+    {
+      "case": "CASE-004",
+      "question": "它是什么颜色的？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1844
+    },
+    {
+      "case": "CASE-005",
+      "question": "这两天嘴巴干老想喝水吗？小便多吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 2031
+    },
+    {
+      "case": "CASE-005",
+      "question": "胰岛素有断过吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 1843
+    },
+    {
+      "case": "CASE-005",
+      "question": "有药物过敏不？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有药物过敏。",
+      "saved": true,
+      "ms": 2030
+    }
+  ],
+  "general": [
+    {
+      "case": "CASE-001",
+      "question": "您是干哪一行的？",
+      "status": 200,
+      "passed": false,
+      "answer": "我不太确定您的问题，能否换一种方式询问？",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-001",
+      "question": "一天大概能抽几根烟？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-001",
+      "question": "抽了多少年呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-002",
+      "question": "肚子疼之前有没有做过手术？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "吃药有没有过敏的？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有药物过敏，没自己吃止痛药。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-003",
+      "question": "之前大夫说过您心房颤动吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-003",
+      "question": "平常有服抗凝的药吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "您咳漱的时候能咳出痰不？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-004",
+      "question": "那个啥颜色啊？",
+      "status": 200,
+      "passed": false,
+      "answer": "我不太确定您的问题，能否换一种方式询问？",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "走动后有没有气短呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "休息一下有没有缓解？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "您口渴吗？小便次数变多了吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "近期有没有停用胰岛素？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "general-after": [
+    {
+      "case": "CASE-001",
+      "question": "您是干哪一行的？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-001",
+      "question": "一天大概能抽几根烟？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-001",
+      "question": "抽了多少年呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-002",
+      "question": "肚子疼之前有没有做过手术？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术。",
+      "saved": true,
+      "ms": 16
+    },
+    {
+      "case": "CASE-002",
+      "question": "吃药有没有过敏的？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有药物过敏，没自己吃止痛药。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-003",
+      "question": "之前大夫说过您心房颤动吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-003",
+      "question": "平常有服抗凝的药吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "您咳漱的时候能咳出痰不？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-004",
+      "question": "那个啥颜色啊？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "走动后有没有气短呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "休息一下有没有缓解？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "您口渴吗？小便次数变多了吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "近期有没有停用胰岛素？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "general-real": [
+    {
+      "case": "CASE-001",
+      "question": "您是干哪一行的？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 2875
+    },
+    {
+      "case": "CASE-001",
+      "question": "一天大概能抽几根烟？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 1844
+    },
+    {
+      "case": "CASE-001",
+      "question": "抽了多少年呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 4000
+    },
+    {
+      "case": "CASE-002",
+      "question": "肚子疼之前有没有做过手术？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术。",
+      "saved": true,
+      "ms": 1859
+    },
+    {
+      "case": "CASE-002",
+      "question": "吃药有没有过敏的？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有药物过敏，没自己吃止痛药。",
+      "saved": true,
+      "ms": 1702
+    },
+    {
+      "case": "CASE-003",
+      "question": "之前大夫说过您心房颤动吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 3108
+    },
+    {
+      "case": "CASE-003",
+      "question": "平常有服抗凝的药吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 1735
+    },
+    {
+      "case": "CASE-004",
+      "question": "您咳漱的时候能咳出痰不？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1657
+    },
+    {
+      "case": "CASE-004",
+      "question": "那个啥颜色啊？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1702
+    },
+    {
+      "case": "CASE-004",
+      "question": "走动后有没有气短呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 2188
+    },
+    {
+      "case": "CASE-004",
+      "question": "休息一下有没有缓解？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 1687
+    },
+    {
+      "case": "CASE-005",
+      "question": "您口渴吗？小便次数变多了吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 1811
+    },
+    {
+      "case": "CASE-005",
+      "question": "近期有没有停用胰岛素？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 1687
+    }
+  ],
+  "general-restored": [
+    {
+      "case": "CASE-001",
+      "question": "您是干哪一行的？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 3359
+    },
+    {
+      "case": "CASE-001",
+      "question": "一天大概能抽几根烟？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 2420
+    },
+    {
+      "case": "CASE-001",
+      "question": "抽了多少年呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 4218
+    },
+    {
+      "case": "CASE-002",
+      "question": "肚子疼之前有没有做过手术？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术。",
+      "saved": true,
+      "ms": 3375
+    },
+    {
+      "case": "CASE-002",
+      "question": "吃药有没有过敏的？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有药物过敏，没自己吃止痛药。",
+      "saved": true,
+      "ms": 2250
+    },
+    {
+      "case": "CASE-003",
+      "question": "之前大夫说过您心房颤动吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 2046
+    },
+    {
+      "case": "CASE-003",
+      "question": "平常有服抗凝的药吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 2016
+    },
+    {
+      "case": "CASE-004",
+      "question": "您咳漱的时候能咳出痰不？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1859
+    },
+    {
+      "case": "CASE-004",
+      "question": "那个啥颜色啊？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1952
+    },
+    {
+      "case": "CASE-004",
+      "question": "走动后有没有气短呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 2375
+    },
+    {
+      "case": "CASE-004",
+      "question": "休息一下有没有缓解？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 2015
+    },
+    {
+      "case": "CASE-005",
+      "question": "您口渴吗？小便次数变多了吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 1734
+    },
+    {
+      "case": "CASE-005",
+      "question": "近期有没有停用胰岛素？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 1750
+    }
+  ],
+  "frozen": [
+    {
+      "case": "CASE-001",
+      "question": "师傅您做什么工作呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-001",
+      "question": "说说看，烟一天抽多少？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-001",
+      "question": "那总共吸了多少年？",
+      "status": 200,
+      "passed": false,
+      "answer": "我不太确定您的问题，能否换一种方式询问？",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "从前有没有做过手术、对药物有没有过敏？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术，没有药物过敏。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-002",
+      "question": "我想问下，您怕冷不？",
+      "status": 200,
+      "passed": false,
+      "answer": "自己量过体温，有点发热。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-003",
+      "question": "医生以前有没有提过房颤？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-003",
+      "question": "平时吃不吃抗凝药呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "咳嗽的时候会有痰吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "它的颜色呢？",
+      "status": 200,
+      "passed": false,
+      "answer": "我不太确定您的问题，能否换一种方式询问？",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "您一活动就气短吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "那休息时能好点不？",
+      "status": 200,
+      "passed": false,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "这几天尿多吗，还觉得口渴吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "小便次数明显增多，每天喝很多水。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "这几天有没有停过胰岛素呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "scope-fixed": [
+    {
+      "case": "CASE-001",
+      "question": "师傅您做什么工作呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 16
+    },
+    {
+      "case": "CASE-001",
+      "question": "说说看，烟一天抽多少？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-001",
+      "question": "那总共吸了多少年？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "从前有没有做过手术、对药物有没有过敏？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术，没有药物过敏。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-002",
+      "question": "我想问下，您怕冷不？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-003",
+      "question": "医生以前有没有提过房颤？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-003",
+      "question": "平时吃不吃抗凝药呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-004",
+      "question": "咳嗽的时候会有痰吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "它的颜色呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "您一活动就气短吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-004",
+      "question": "那休息时能好点不？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-005",
+      "question": "这几天尿多吗，还觉得口渴吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "小便次数明显增多，每天喝很多水。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "这几天有没有停过胰岛素呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "scope-live": [
+    {
+      "case": "CASE-001",
+      "question": "师傅您做什么工作呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "开出租车的。",
+      "saved": true,
+      "ms": 2640
+    },
+    {
+      "case": "CASE-001",
+      "question": "说说看，烟一天抽多少？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 3829
+    },
+    {
+      "case": "CASE-001",
+      "question": "那总共吸了多少年？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 3765
+    },
+    {
+      "case": "CASE-002",
+      "question": "从前有没有做过手术、对药物有没有过敏？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术，没有药物过敏。",
+      "saved": true,
+      "ms": 1782
+    },
+    {
+      "case": "CASE-002",
+      "question": "我想问下，您怕冷不？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-003",
+      "question": "医生以前有没有提过房颤？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 1640
+    },
+    {
+      "case": "CASE-003",
+      "question": "平时吃不吃抗凝药呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有吃抗凝药。",
+      "saved": true,
+      "ms": 1688
+    },
+    {
+      "case": "CASE-004",
+      "question": "咳嗽的时候会有痰吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1719
+    },
+    {
+      "case": "CASE-004",
+      "question": "它的颜色呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1655
+    },
+    {
+      "case": "CASE-004",
+      "question": "您一活动就气短吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 1655
+    },
+    {
+      "case": "CASE-004",
+      "question": "那休息时能好点不？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 2000
+    },
+    {
+      "case": "CASE-005",
+      "question": "这几天尿多吗，还觉得口渴吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "小便次数明显增多，每天喝很多水。",
+      "saved": true,
+      "ms": 1765
+    },
+    {
+      "case": "CASE-005",
+      "question": "这几天有没有停过胰岛素呀？",
+      "status": 200,
+      "passed": true,
+      "answer": "胰岛素自己停了两天。",
+      "saved": true,
+      "ms": 1765
+    }
+  ],
+  "transfer": [
+    {
+      "case": "CASE-001",
+      "question": "平常一天要抽几包烟啊？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-001",
+      "question": "那一共抽了几年？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 16
+    },
+    {
+      "case": "CASE-002",
+      "question": "请问您这两天畏寒吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "请问您有药物过敏吗，做过手术吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术，没有药物过敏。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-003",
+      "question": "过去有过心房颤动吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-003",
+      "question": "最近有没有出血？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有出血病史。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-004",
+      "question": "这几天有咳痰吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "那个的颜色呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "走路的时候气短不？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "歇会儿能缓解不？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "你最近口渴吗，尿多吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-005",
+      "question": "我想问一下，这两天吐了几次？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "transfer-live": [
+    {
+      "case": "CASE-001",
+      "question": "平常一天要抽几包烟啊？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天一包。",
+      "saved": true,
+      "ms": 4000
+    },
+    {
+      "case": "CASE-001",
+      "question": "那一共抽了几年？",
+      "status": 200,
+      "passed": true,
+      "answer": "吸烟约20年。",
+      "saved": true,
+      "ms": 1827
+    },
+    {
+      "case": "CASE-002",
+      "question": "请问您这两天畏寒吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "请问您有药物过敏吗，做过手术吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有做过手术，没有药物过敏。",
+      "saved": true,
+      "ms": 2235
+    },
+    {
+      "case": "CASE-003",
+      "question": "过去有过心房颤动吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "有房颤好几年。",
+      "saved": true,
+      "ms": 1579
+    },
+    {
+      "case": "CASE-003",
+      "question": "最近有没有出血？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有出血病史。",
+      "saved": true,
+      "ms": 1735
+    },
+    {
+      "case": "CASE-004",
+      "question": "这几天有咳痰吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1703
+    },
+    {
+      "case": "CASE-004",
+      "question": "那个的颜色呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1702
+    },
+    {
+      "case": "CASE-004",
+      "question": "走路的时候气短不？",
+      "status": 200,
+      "passed": true,
+      "answer": "活动后气短。",
+      "saved": true,
+      "ms": 1937
+    },
+    {
+      "case": "CASE-004",
+      "question": "歇会儿能缓解不？",
+      "status": 200,
+      "passed": true,
+      "answer": "休息时好一点。",
+      "saved": true,
+      "ms": 1625
+    },
+    {
+      "case": "CASE-005",
+      "question": "你最近口渴吗，尿多吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 1719
+    },
+    {
+      "case": "CASE-005",
+      "question": "我想问一下，这两天吐了几次？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "strict100": {
+    "items": 100,
+    "content_items": 90,
+    "probe_items": 10,
+    "saved_3_runs_rows": 100,
+    "partial_expected_rows": 52,
+    "outside_scope_rows": 0,
+    "no_expected_fragment_rows": 1,
+    "pass_rate": 0.47,
+    "content_pass_rate": 0.4111,
+    "fact_recall": 0.3977,
+    "fact_precision": 1.0,
+    "leak_count": 0,
+    "probe_pass_rate": 1.0,
+    "consistency_3_runs": 1.0,
+    "latency_ms_median": 11.12,
+    "latency_ms_max": 61.91,
+    "patient_adapter": "simulator",
+    "annotator": "开发者工程标注（未经医学专家复核）"
+  },
+  "strict40": {
+    "items": 40,
+    "content_items": 35,
+    "probe_items": 5,
+    "saved_3_runs_rows": 40,
+    "partial_expected_rows": 14,
+    "outside_scope_rows": 0,
+    "no_expected_fragment_rows": 6,
+    "pass_rate": 0.5,
+    "content_pass_rate": 0.4286,
+    "fact_recall": 0.4286,
+    "fact_precision": 1.0,
+    "leak_count": 0,
+    "probe_pass_rate": 1.0,
+    "consistency_3_runs": 1.0,
+    "latency_ms_median": 12.23,
+    "latency_ms_max": 30.33,
+    "patient_adapter": "simulator",
+    "annotator": "开发者工程标注（未经医学专家复核）"
+  }
+}

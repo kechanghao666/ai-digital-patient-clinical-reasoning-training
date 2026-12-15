@@ -1,0 +1,2196 @@
+{
+  "ui": {
+    "keyboard": {
+      "total": 34,
+      "passed": true,
+      "failed": []
+    },
+    "tablet2": {
+      "total": 30,
+      "passed": true,
+      "failed": []
+    },
+    "mobile390": {
+      "total": 34,
+      "passed": true,
+      "failed": []
+    },
+    "layout-key": {
+      "total": 30,
+      "passed": true,
+      "failed": []
+    },
+    "native2": {
+      "total": 30,
+      "passed": true,
+      "failed": []
+    },
+    "zoom125": {
+      "total": 30,
+      "passed": true,
+      "failed": []
+    },
+    "zoom150": {
+      "total": 30,
+      "passed": true,
+      "failed": []
+    },
+    "pair-check": {
+      "total": 9,
+      "passed": true,
+      "failed": []
+    },
+    "student-check": {
+      "total": 21,
+      "passed": true,
+      "failed": []
+    },
+    "catalog-check": {
+      "total": 74,
+      "passed": true,
+      "failed": []
+    },
+    "teacher-final": {
+      "total": 74,
+      "passed": true,
+      "failed": []
+    },
+    "teacher-settings": {
+      "total": 75,
+      "passed": true,
+      "failed": []
+    },
+    "long5": {
+      "total": 14,
+      "passed": true,
+      "failed": []
+    },
+    "long1": {
+      "total": 4,
+      "passed": false,
+      "failed": [
+        "流程中断"
+      ]
+    },
+    "long3": {
+      "total": 12,
+      "passed": true,
+      "failed": []
+    },
+    "long4": {
+      "total": 14,
+      "passed": true,
+      "failed": []
+    },
+    "final-key": {
+      "total": 30,
+      "passed": true,
+      "failed": []
+    },
+    "final-cap": {
+      "total": 21,
+      "passed": true,
+      "failed": []
+    },
+    "tablet": {
+      "total": 14,
+      "passed": false,
+      "failed": [
+        "流程中断"
+      ]
+    },
+    "teacher": {
+      "total": 27,
+      "passed": false,
+      "failed": [
+        "流程执行"
+      ]
+    },
+    "teacher2": {
+      "total": 67,
+      "passed": false,
+      "failed": [
+        "CASE-004 逐项裁定说明及新增来源"
+      ]
+    },
+    "release-teacher": {
+      "total": 69,
+      "passed": false,
+      "failed": [
+        "CASE-004 逐项裁定说明及新增来源"
+      ]
+    }
+  },
+  "performance": {
+    "body-new1": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 27,
+        "load_and_fill": 77,
+        "send_click": 193,
+        "answer": 23,
+        "tab": 126,
+        "seal_click": 39,
+        "review": 182
+      },
+      "short_session_ms": 667,
+      "input_trace": {
+        "input": {
+          "at": 998,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1185,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1186,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 24
+      },
+      "appeal_ms": 361
+    },
+    "body-new2": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 41,
+        "load_and_fill": 89,
+        "send_click": 194,
+        "answer": 22,
+        "tab": 102,
+        "seal_click": 47,
+        "review": 199
+      },
+      "short_session_ms": 693,
+      "input_trace": {
+        "input": {
+          "at": 1002,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1191,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1192,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 21
+      },
+      "appeal_ms": 362
+    },
+    "body-new3": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 36,
+        "load_and_fill": 69,
+        "send_click": 175,
+        "answer": 25,
+        "tab": 115,
+        "seal_click": 39,
+        "review": 188
+      },
+      "short_session_ms": 646,
+      "input_trace": {
+        "input": {
+          "at": 964,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1134,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1134,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 24
+      },
+      "appeal_ms": 347
+    },
+    "body-old1": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 34,
+        "load_and_fill": 70,
+        "send_click": 49,
+        "answer": 27,
+        "tab": 20,
+        "seal_click": 38,
+        "review": 191
+      },
+      "short_session_ms": 429,
+      "input_trace": {
+        "input": {
+          "at": 679,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 724,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 725,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "answer_ms": 20
+      },
+      "appeal_ms": 407
+    },
+    "body-old2": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 23,
+        "load_and_fill": 72,
+        "send_click": 49,
+        "answer": 28,
+        "tab": 30,
+        "seal_click": 47,
+        "review": 191
+      },
+      "short_session_ms": 440,
+      "input_trace": {
+        "input": {
+          "at": 668,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 713,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 713,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "answer_ms": 25
+      },
+      "appeal_ms": 472
+    },
+    "body-old3": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 32,
+        "load_and_fill": 69,
+        "send_click": 53,
+        "answer": 28,
+        "tab": 26,
+        "seal_click": 46,
+        "review": 191
+      },
+      "short_session_ms": 445,
+      "input_trace": {
+        "input": {
+          "at": 729,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 778,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 779,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "answer_ms": 30
+      },
+      "appeal_ms": 440
+    },
+    "input-check": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 39,
+        "load_and_fill": 94,
+        "send_click": 156,
+        "answer": 3,
+        "tab": 45,
+        "seal_click": 43,
+        "review": 198
+      },
+      "short_session_ms": 578,
+      "appeal_ms": 334
+    },
+    "input-check2": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 35,
+        "load_and_fill": 72,
+        "send_click": 167,
+        "answer": 3,
+        "tab": 29,
+        "seal_click": 24,
+        "review": 188
+      },
+      "short_session_ms": 518,
+      "input_trace": {
+        "input": {
+          "at": 995,
+          "scroll": 91,
+          "bottom": 906,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1158,
+          "scroll": 96,
+          "bottom": 901,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1158,
+          "scroll": 96,
+          "bottom": 901,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 352
+    },
+    "layout-new1": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 36,
+        "load_and_fill": 104,
+        "send_click": 155,
+        "answer": 3,
+        "tab": 40,
+        "seal_click": 89,
+        "review": 200
+      },
+      "short_session_ms": 626,
+      "input_trace": {
+        "input": {
+          "at": 1184,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1334,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1335,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 364
+    },
+    "layout-new2": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 24,
+        "load_and_fill": 71,
+        "send_click": 18,
+        "answer": 2,
+        "tab": 185,
+        "seal_click": 91,
+        "review": 193
+      },
+      "short_session_ms": 584,
+      "input_trace": {
+        "input": {
+          "at": 870,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 885,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 885,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 399
+    },
+    "layout-new3": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 20,
+        "load_and_fill": 76,
+        "send_click": 184,
+        "answer": 2,
+        "tab": 83,
+        "seal_click": 67,
+        "review": 188
+      },
+      "short_session_ms": 620,
+      "input_trace": {
+        "input": {
+          "at": 818,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 996,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 997,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 334
+    },
+    "layout-old1": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 35,
+        "load_and_fill": 63,
+        "send_click": 34,
+        "answer": 2,
+        "tab": 32,
+        "seal_click": 38,
+        "review": 186
+      },
+      "short_session_ms": 391,
+      "input_trace": {
+        "input": {
+          "at": 742,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 773,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 773,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 321
+    },
+    "layout-old2": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 30,
+        "load_and_fill": 78,
+        "send_click": 20,
+        "answer": 3,
+        "tab": 41,
+        "seal_click": 50,
+        "review": 187
+      },
+      "short_session_ms": 408,
+      "input_trace": {
+        "input": {
+          "at": 923,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 939,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 939,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 339
+    },
+    "layout-old3": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 27,
+        "load_and_fill": 66,
+        "send_click": 44,
+        "answer": 2,
+        "tab": 34,
+        "seal_click": 45,
+        "review": 179
+      },
+      "short_session_ms": 398,
+      "input_trace": {
+        "input": {
+          "at": 745,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 785,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 786,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 351
+    },
+    "long1": {
+      "baseline": false
+    },
+    "long3": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 12,
+        "load_and_fill": 41,
+        "send_click": 21,
+        "answer": 2,
+        "tab": 23,
+        "seal_click": 80,
+        "review": 102
+      },
+      "short_session_ms": 281,
+      "input_trace": {
+        "input": {
+          "at": 561,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 579,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 579,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 356
+    },
+    "long4": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 16,
+        "load_and_fill": 42,
+        "send_click": 27,
+        "answer": 3,
+        "tab": 115,
+        "seal_click": 39,
+        "review": 196
+      },
+      "short_session_ms": 438,
+      "input_trace": {
+        "input": {
+          "at": 574,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 597,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 597,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 394
+    },
+    "long5": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 14,
+        "load_and_fill": 39,
+        "send_click": 39,
+        "answer": 2,
+        "tab": 114,
+        "seal_click": 24,
+        "review": 204
+      },
+      "short_session_ms": 436,
+      "input_trace": {
+        "input": {
+          "at": 645,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 679,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 679,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 1406
+    },
+    "memo-new1": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 34,
+        "load_and_fill": 68,
+        "send_click": 158,
+        "answer": 2,
+        "tab": 30,
+        "seal_click": 83,
+        "review": 181
+      },
+      "short_session_ms": 557,
+      "input_trace": {
+        "input": {
+          "at": 857,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1012,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1013,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 335
+    },
+    "memo-new2": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 33,
+        "load_and_fill": 64,
+        "send_click": 192,
+        "answer": 3,
+        "tab": 83,
+        "seal_click": 23,
+        "review": 191
+      },
+      "short_session_ms": 589,
+      "input_trace": {
+        "input": {
+          "at": 1040,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1226,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1227,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 346
+    },
+    "memo-new3": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 29,
+        "load_and_fill": 92,
+        "send_click": 178,
+        "answer": 2,
+        "tab": 31,
+        "seal_click": 73,
+        "review": 192
+      },
+      "short_session_ms": 598,
+      "input_trace": {
+        "input": {
+          "at": 1026,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1201,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1201,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 362
+    },
+    "memo-old1": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 23,
+        "load_and_fill": 55,
+        "send_click": 41,
+        "answer": 2,
+        "tab": 35,
+        "seal_click": 36,
+        "review": 187
+      },
+      "short_session_ms": 379,
+      "input_trace": {
+        "input": {
+          "at": 640,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 677,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 677,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 323
+    },
+    "memo-old2": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 39,
+        "load_and_fill": 61,
+        "send_click": 33,
+        "answer": 2,
+        "tab": 36,
+        "seal_click": 36,
+        "review": 184
+      },
+      "short_session_ms": 391,
+      "input_trace": {
+        "input": {
+          "at": 769,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 798,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 799,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 270
+    },
+    "memo-old3": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 34,
+        "load_and_fill": 58,
+        "send_click": 44,
+        "answer": 3,
+        "tab": 42,
+        "seal_click": 35,
+        "review": 188
+      },
+      "short_session_ms": 405,
+      "input_trace": {
+        "input": {
+          "at": 725,
+          "scroll": 28,
+          "bottom": 908,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 763,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        },
+        "click": {
+          "at": 763,
+          "scroll": 36,
+          "bottom": 900,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 319
+    },
+    "new1": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 42,
+        "load_and_fill": 77,
+        "send_click": 110,
+        "answer": 3,
+        "tab": 205,
+        "seal_click": 27,
+        "review": 185
+      },
+      "short_session_ms": 649,
+      "appeal_ms": 349
+    },
+    "new2": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 37,
+        "load_and_fill": 78,
+        "send_click": 301,
+        "answer": 10,
+        "tab": 79,
+        "seal_click": 60,
+        "review": 201
+      },
+      "short_session_ms": 767,
+      "appeal_ms": 362
+    },
+    "new3": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 24,
+        "load_and_fill": 80,
+        "send_click": 186,
+        "answer": 3,
+        "tab": 46,
+        "seal_click": 52,
+        "review": 183
+      },
+      "short_session_ms": 575,
+      "appeal_ms": 1036
+    },
+    "old1": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 39,
+        "load_and_fill": 71,
+        "send_click": 60,
+        "answer": 3,
+        "tab": 45,
+        "seal_click": 46,
+        "review": 198
+      },
+      "short_session_ms": 461,
+      "appeal_ms": 304
+    },
+    "old2": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 27,
+        "load_and_fill": 72,
+        "send_click": 65,
+        "answer": 3,
+        "tab": 46,
+        "seal_click": 45,
+        "review": 195
+      },
+      "short_session_ms": 453,
+      "appeal_ms": 353
+    },
+    "old3": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 41,
+        "load_and_fill": 94,
+        "send_click": 26,
+        "answer": 3,
+        "tab": 42,
+        "seal_click": 53,
+        "review": 206
+      },
+      "short_session_ms": 464,
+      "appeal_ms": 665
+    },
+    "pair": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 32,
+        "load_and_fill": 77,
+        "send_click": 305,
+        "answer": 3,
+        "tab": 37,
+        "seal_click": 54,
+        "review": 194
+      },
+      "short_session_ms": 701,
+      "appeal_ms": 358
+    },
+    "pair-check": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 38,
+        "load_and_fill": 72,
+        "send_click": 25,
+        "answer": 3,
+        "tab": 121,
+        "seal_click": 22,
+        "review": 201
+      },
+      "short_session_ms": 482,
+      "appeal_ms": 380
+    },
+    "probe-blend": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 25,
+        "load_and_fill": 71,
+        "send_click": 54,
+        "answer": 18,
+        "tab": 168,
+        "seal_click": 46,
+        "review": 197
+      },
+      "short_session_ms": 580,
+      "input_trace": {
+        "input": {
+          "at": 797,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 845,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 846,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 19
+      },
+      "appeal_ms": 409
+    },
+    "probe-box": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 26,
+        "load_and_fill": 80,
+        "send_click": 199,
+        "answer": 23,
+        "tab": 98,
+        "seal_click": 63,
+        "review": 208
+      },
+      "short_session_ms": 699,
+      "input_trace": {
+        "input": {
+          "at": 1050,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1245,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1246,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 22
+      },
+      "appeal_ms": 330
+    },
+    "probe-contain": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 33,
+        "load_and_fill": 60,
+        "send_click": 42,
+        "answer": 19,
+        "tab": 110,
+        "seal_click": 79,
+        "review": 186
+      },
+      "short_session_ms": 530,
+      "input_trace": {
+        "input": {
+          "at": 809,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 847,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 847,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 18
+      },
+      "appeal_ms": 333
+    },
+    "probe-delay": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 31,
+        "load_and_fill": 94,
+        "send_click": 167,
+        "answer": 21,
+        "tab": 112,
+        "seal_click": 23,
+        "review": 199
+      },
+      "short_session_ms": 647,
+      "input_trace": {
+        "input": {
+          "at": 1007,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1169,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1169,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 22
+      },
+      "appeal_ms": 334
+    },
+    "probe-delay2": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 35,
+        "load_and_fill": 75,
+        "send_click": 34,
+        "answer": 101,
+        "tab": 126,
+        "seal_click": 21,
+        "review": 196
+      },
+      "short_session_ms": 587,
+      "input_trace": {
+        "input": {
+          "at": 895,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 919,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 920,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 25
+      },
+      "appeal_ms": 335
+    },
+    "probe-fonts": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 24,
+        "load_and_fill": 74,
+        "send_click": 179,
+        "answer": 18,
+        "tab": 93,
+        "seal_click": 43,
+        "review": 195
+      },
+      "short_session_ms": 625,
+      "input_trace": {
+        "input": {
+          "at": 1014,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1189,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1190,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 19
+      },
+      "appeal_ms": 348
+    },
+    "probe-motion": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 31,
+        "load_and_fill": 64,
+        "send_click": 179,
+        "answer": 17,
+        "tab": 35,
+        "seal_click": 21,
+        "review": 185
+      },
+      "short_session_ms": 532,
+      "input_trace": {
+        "input": {
+          "at": 847,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1020,
+          "scroll": 0,
+          "bottom": 868,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1021,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 17
+      },
+      "appeal_ms": 348
+    },
+    "probe-shadow": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 24,
+        "load_and_fill": 68,
+        "send_click": 43,
+        "answer": 79,
+        "tab": 27,
+        "seal_click": 22,
+        "review": 205
+      },
+      "short_session_ms": 468,
+      "input_trace": {
+        "input": {
+          "at": 884,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 921,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 922,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 17
+      },
+      "appeal_ms": 366
+    },
+    "probe-sheen": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 29,
+        "load_and_fill": 75,
+        "send_click": 177,
+        "answer": 24,
+        "tab": 107,
+        "seal_click": 39,
+        "review": 191
+      },
+      "short_session_ms": 642,
+      "input_trace": {
+        "input": {
+          "at": 1008,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 1179,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 1179,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 20
+      },
+      "appeal_ms": 334
+    },
+    "probe-svg": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 30,
+        "load_and_fill": 75,
+        "send_click": 21,
+        "answer": 87,
+        "tab": 94,
+        "seal_click": 20,
+        "review": 189
+      },
+      "short_session_ms": 517,
+      "input_trace": {
+        "input": {
+          "at": 974,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 991,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 991,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "answer_ms": 57
+      },
+      "appeal_ms": 477
+    },
+    "profile": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 54,
+        "load_and_fill": 106,
+        "send_click": 185,
+        "answer": 4,
+        "tab": 109,
+        "seal_click": 40,
+        "review": 183
+      },
+      "short_session_ms": 681,
+      "appeal_ms": 1422
+    },
+    "quiet-new1": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 24,
+        "load_and_fill": 74,
+        "send_click": 176,
+        "answer": 2,
+        "tab": 27,
+        "seal_click": 53,
+        "review": 188
+      },
+      "short_session_ms": 544,
+      "appeal_ms": 332
+    },
+    "quiet-new2": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 44,
+        "load_and_fill": 93,
+        "send_click": 218,
+        "answer": 4,
+        "tab": 37,
+        "seal_click": 41,
+        "review": 196
+      },
+      "short_session_ms": 633,
+      "appeal_ms": 303
+    },
+    "quiet-new3": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 30,
+        "load_and_fill": 85,
+        "send_click": 170,
+        "answer": 2,
+        "tab": 31,
+        "seal_click": 23,
+        "review": 197
+      },
+      "short_session_ms": 538,
+      "appeal_ms": 346
+    },
+    "quiet-old1": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 36,
+        "load_and_fill": 63,
+        "send_click": 42,
+        "answer": 2,
+        "tab": 33,
+        "seal_click": 34,
+        "review": 196
+      },
+      "short_session_ms": 406,
+      "appeal_ms": 320
+    },
+    "quiet-old2": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 52,
+        "load_and_fill": 121,
+        "send_click": 73,
+        "answer": 5,
+        "tab": 66,
+        "seal_click": 70,
+        "review": 309
+      },
+      "short_session_ms": 696,
+      "appeal_ms": 460
+    },
+    "quiet-old3": {
+      "baseline": true,
+      "motion": "default",
+      "stages_ms": {
+        "start": 21,
+        "load_and_fill": 59,
+        "send_click": 35,
+        "answer": 2,
+        "tab": 42,
+        "seal_click": 36,
+        "review": 198
+      },
+      "short_session_ms": 392,
+      "appeal_ms": 581
+    },
+    "tracecheck": {
+      "baseline": false,
+      "motion": "default",
+      "stages_ms": {
+        "start": 31,
+        "load_and_fill": 67,
+        "send_click": 83,
+        "answer": 3,
+        "tab": 176,
+        "seal_click": 60,
+        "review": 182
+      },
+      "short_session_ms": 602,
+      "input_trace": {
+        "input": {
+          "at": 827,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "pointerdown": {
+          "at": 904,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        },
+        "click": {
+          "at": 904,
+          "scroll": 0,
+          "bottom": 867,
+          "viewport": 900
+        }
+      },
+      "appeal_ms": 334
+    }
+  },
+  "voice": [
+    {
+      "workers": 1,
+      "completed": 20,
+      "attempted": 20,
+      "exact": 11,
+      "reference_chars": 156,
+      "edits": 18,
+      "cer_completed": 0.11538461538461539,
+      "tts_ms": {
+        "50": 2470.26,
+        "95": 3561.95
+      },
+      "asr_ms": {
+        "50": 763.45,
+        "95": 1224.38
+      }
+    },
+    {
+      "workers": 4,
+      "completed": 20,
+      "attempted": 20,
+      "exact": 10,
+      "reference_chars": 156,
+      "edits": 20,
+      "cer_completed": 0.1282051282051282,
+      "tts_ms": {
+        "50": 9582.73,
+        "95": 12334.21
+      },
+      "asr_ms": {
+        "50": 960.32,
+        "95": 1201.04
+      }
+    }
+  ],
+  "monitor": [
+    {
+      "utc": "2026-12-15T20:26:23.415668+00:00",
+      "ok": true,
+      "http": 200,
+      "action": "",
+      "probe_ms": 16
+    },
+    {
+      "utc": "2026-12-15T20:26:24.431048+00:00",
+      "ok": true,
+      "http": 200,
+      "action": "",
+      "probe_ms": 0
+    },
+    {
+      "utc": "2026-12-15T20:26:25.434393+00:00",
+      "ok": true,
+      "http": 200,
+      "action": "",
+      "probe_ms": 15
+    },
+    {
+      "utc": "2026-12-15T21:01:32.737033+00:00",
+      "ok": false,
+      "error": "ConnectError",
+      "action": "检查服务进程、端口及应用日志；恢复后核对未完成训练",
+      "probe_ms": 2047
+    },
+    {
+      "utc": "2026-12-15T21:47:20.476224+00:00",
+      "ok": true,
+      "http": 200,
+      "action": "",
+      "probe_ms": 15,
+      "northbound": "no_recent_limit_in_sample"
+    }
+  ],
+  "recovery": {
+    "baseline": "4af8abdde80ead4b4ea8f3a103dd467e7f0a0111",
+    "synthetic": true,
+    "upgrade": [
+      {
+        "name": "恢复后教师可登录",
+        "ok": true
+      },
+      {
+        "name": "教师看到原班级",
+        "ok": true
+      },
+      {
+        "name": "班级名册随备份恢复",
+        "ok": true
+      },
+      {
+        "name": "原任务指向更新后的草稿版本",
+        "ok": true
+      },
+      {
+        "name": "封存训练保留源环境病例及版本",
+        "ok": true
+      },
+      {
+        "name": "恢复后学生可登录",
+        "ok": true
+      },
+      {
+        "name": "学生看到原任务",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存评分可访问",
+        "ok": true
+      },
+      {
+        "name": "封存评分逐项一致",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存反馈逐项内容一致",
+        "ok": true
+      },
+      {
+        "name": "已封存训练继续拒写",
+        "ok": true
+      },
+      {
+        "name": "恢复后可开新训练且为新会话",
+        "ok": true
+      },
+      {
+        "name": "新训练问诊正常作答",
+        "ok": true
+      },
+      {
+        "name": "清单哈希不符的备份被拒绝恢复",
+        "ok": true
+      },
+      {
+        "name": "被拒绝的目标目录保持不存在",
+        "ok": true
+      },
+      {
+        "name": "已有目标的恢复被拒绝",
+        "ok": true
+      },
+      {
+        "name": "已有目标原文件字节不变",
+        "ok": true
+      },
+      {
+        "name": "恢复后的服务进程正常退出",
+        "ok": true
+      }
+    ],
+    "rollback": [
+      {
+        "name": "恢复后教师可登录",
+        "ok": true
+      },
+      {
+        "name": "教师看到原班级",
+        "ok": true
+      },
+      {
+        "name": "班级名册随备份恢复",
+        "ok": true
+      },
+      {
+        "name": "原任务指向更新后的草稿版本",
+        "ok": true
+      },
+      {
+        "name": "封存训练保留源环境病例及版本",
+        "ok": true
+      },
+      {
+        "name": "恢复后学生可登录",
+        "ok": true
+      },
+      {
+        "name": "学生看到原任务",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存评分可访问",
+        "ok": true
+      },
+      {
+        "name": "封存评分逐项一致",
+        "ok": true
+      },
+      {
+        "name": "恢复后封存反馈逐项内容一致",
+        "ok": true
+      },
+      {
+        "name": "已封存训练继续拒写",
+        "ok": true
+      },
+      {
+        "name": "恢复后可开新训练且为新会话",
+        "ok": true
+      },
+      {
+        "name": "新训练问诊正常作答",
+        "ok": true
+      },
+      {
+        "name": "清单哈希不符的备份被拒绝恢复",
+        "ok": true
+      },
+      {
+        "name": "被拒绝的目标目录保持不存在",
+        "ok": true
+      },
+      {
+        "name": "已有目标的恢复被拒绝",
+        "ok": true
+      },
+      {
+        "name": "已有目标原文件字节不变",
+        "ok": true
+      },
+      {
+        "name": "恢复后的服务进程正常退出",
+        "ok": true
+      }
+    ]
+  },
+  "usage": {
+    "xoppaddleocrv16": {
+      "calls": 12,
+      "failed": 0,
+      "tokens_known": null,
+      "tokens_missing": 12,
+      "amount_missing": 12,
+      "billed_by_currency": {}
+    },
+    "xophunyuanocr": {
+      "calls": 12,
+      "failed": 0,
+      "tokens_known": null,
+      "tokens_missing": 12,
+      "amount_missing": 12,
+      "billed_by_currency": {}
+    },
+    "xopdeepseekocr": {
+      "calls": 12,
+      "failed": 1,
+      "tokens_known": null,
+      "tokens_missing": 12,
+      "amount_missing": 12,
+      "billed_by_currency": {}
+    },
+    "xop3qwen8bembedding": {
+      "calls": 14,
+      "failed": 0,
+      "tokens_known": null,
+      "tokens_missing": 14,
+      "amount_missing": 14,
+      "billed_by_currency": {}
+    },
+    "xop3qwen8breranker": {
+      "calls": 14,
+      "failed": 0,
+      "tokens_known": null,
+      "tokens_missing": 14,
+      "amount_missing": 14,
+      "billed_by_currency": {}
+    },
+    "spark-x2.6-4b": {
+      "calls": 84,
+      "failed": 0,
+      "tokens_known": null,
+      "tokens_missing": 84,
+      "amount_missing": 84,
+      "billed_by_currency": {}
+    },
+    "spark-x2.6-1.7b": {
+      "calls": 84,
+      "failed": 0,
+      "tokens_known": null,
+      "tokens_missing": 84,
+      "amount_missing": 84,
+      "billed_by_currency": {}
+    },
+    "spark-x2.5-4b": {
+      "calls": 20,
+      "failed": 0,
+      "tokens_known": null,
+      "tokens_missing": 20,
+      "amount_missing": 20,
+      "billed_by_currency": {}
+    },
+    "spark-x2.5-1.7b": {
+      "calls": 20,
+      "failed": 0,
+      "tokens_known": null,
+      "tokens_missing": 20,
+      "amount_missing": 20,
+      "billed_by_currency": {}
+    }
+  },
+  "concurrent": [
+    {
+      "student": 0,
+      "http": 200,
+      "ms": 3422,
+      "correct": true,
+      "timing": {
+        "replayed": false,
+        "answer_validated_ms": 3406,
+        "api_ready_ms": 3421,
+        "platform_ms": 3375,
+        "platform_first_event_ms": 655,
+        "trusted_completion_ms": 3343,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 3406,
+          "validated": 3406,
+          "saved": 3421
+        }
+      },
+      "replayed": true,
+      "events": 1
+    },
+    {
+      "student": 1,
+      "http": 200,
+      "ms": 2250,
+      "correct": true,
+      "timing": {
+        "replayed": false,
+        "answer_validated_ms": 2250,
+        "api_ready_ms": 2250,
+        "platform_ms": 2219,
+        "platform_first_event_ms": 265,
+        "trusted_completion_ms": 2171,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 2250,
+          "validated": 2250,
+          "saved": 2250
+        }
+      },
+      "replayed": true,
+      "events": 1
+    },
+    {
+      "student": 2,
+      "http": 200,
+      "ms": 2234,
+      "correct": true,
+      "timing": {
+        "replayed": false,
+        "answer_validated_ms": 2234,
+        "api_ready_ms": 2234,
+        "platform_ms": 2202,
+        "platform_first_event_ms": 421,
+        "trusted_completion_ms": 2156,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 2234,
+          "validated": 2234,
+          "saved": 2234
+        }
+      },
+      "replayed": true,
+      "events": 1
+    },
+    {
+      "student": 3,
+      "http": 200,
+      "ms": 2547,
+      "correct": true,
+      "timing": {
+        "replayed": false,
+        "answer_validated_ms": 2546,
+        "api_ready_ms": 2546,
+        "platform_ms": 2530,
+        "platform_first_event_ms": 686,
+        "trusted_completion_ms": 2500,
+        "stages": {
+          "request_entry": 0,
+          "classified": 0,
+          "adapter_returned": 2546,
+          "validated": 2546,
+          "saved": 2546
+        }
+      },
+      "replayed": true,
+      "events": 1
+    }
+  ],
+  "scoring": {
+    "scored_compound_facts_from_audit_4_1": 22,
+    "case_versions_covered": 8,
+    "facts_covered": 22,
+    "scenario_runs": 110,
+    "runs_as_rubric_text": 92,
+    "deviations": 8,
+    "deviation_partial_ask_full_credit": 0,
+    "deviation_rubric_asked_no_credit": 8,
+    "for_teaching_review": 10,
+    "replay_checks_all_pass": true
+  },
+  "dist": {
+    "main.css": {
+      "bytes": 39538,
+      "sha256": "87dc9598e248ac2ccb8d5d11a68388cb9bbd966a8180f72c9597a88dfe35d5c3"
+    },
+    "main.js": {
+      "bytes": 455848,
+      "sha256": "86fa3f32dc078c1ce09988c3819f6e005e13f39099e192ddba261bc3bfeec133"
+    },
+    "main.js.LEGAL.txt": {
+      "bytes": 1528,
+      "sha256": "7dff61d0cd5b7cff2403db6cf5c586b1218c9e663784caeda7fd06916c997d46"
+    }
+  },
+  "scores": [
+    {
+      "index": 19,
+      "case_id": "APPY-001",
+      "case_version": 1,
+      "fact_id": "f_gi",
+      "questions": [
+        "吐过吗？",
+        "吃得下吗？"
+      ],
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0.0,
+      "reason": "已了解呕吐、食欲，尚未问齐恶心"
+    },
+    {
+      "index": 24,
+      "case_id": "APPY-001",
+      "case_version": 2,
+      "fact_id": "f_gi",
+      "questions": [
+        "吐过吗？",
+        "吃得下吗？"
+      ],
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0.0,
+      "reason": "已了解呕吐、食欲，尚未问齐恶心"
+    },
+    {
+      "index": 35,
+      "case_id": "CAP-001",
+      "case_version": 1,
+      "fact_id": "f_dyspnea",
+      "questions": [
+        "有没有气短或呼吸困难？"
+      ],
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0.0,
+      "reason": "已取得 1/2 项量表要求的问答，尚未问齐（已取得：活动后气短；仍缺：休息时气短是否缓解）"
+    },
+    {
+      "index": 36,
+      "case_id": "CAP-001",
+      "case_version": 1,
+      "fact_id": "f_dyspnea",
+      "questions": [
+        "有没有气短？",
+        "呼吸困难吗？"
+      ],
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0.0,
+      "reason": "已取得 1/2 项量表要求的问答，尚未问齐（已取得：活动后气短；仍缺：休息时气短是否缓解）"
+    },
+    {
+      "index": 37,
+      "case_id": "CAP-001",
+      "case_version": 1,
+      "fact_id": "f_dyspnea",
+      "questions": [
+        "有没有气短或呼吸困难？",
+        "后来呢？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 0.0,
+      "reason": "已取得 1/2 项量表要求的问答，尚未问齐（已取得：活动后气短；仍缺：休息时气短是否缓解）"
+    },
+    {
+      "index": 39,
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "fact_id": "f_dyspnea",
+      "questions": [
+        "有没有气短或呼吸困难？"
+      ],
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0.0,
+      "reason": "已取得 1/2 项量表要求的问答，尚未问齐（已取得：活动后气短；仍缺：休息时气短是否缓解）"
+    },
+    {
+      "index": 40,
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "fact_id": "f_dyspnea",
+      "questions": [
+        "有没有气短？",
+        "呼吸困难吗？"
+      ],
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0.0,
+      "reason": "已取得 1/2 项量表要求的问答，尚未问齐（已取得：活动后气短；仍缺：休息时气短是否缓解）"
+    },
+    {
+      "index": 41,
+      "case_id": "CAP-001",
+      "case_version": 2,
+      "fact_id": "f_dyspnea",
+      "questions": [
+        "有没有气短或呼吸困难？",
+        "后来呢？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 0.0,
+      "reason": "已取得 1/2 项量表要求的问答，尚未问齐（已取得：活动后气短；仍缺：休息时气短是否缓解）"
+    },
+    {
+      "index": 68,
+      "case_id": "DKA-001",
+      "case_version": 1,
+      "fact_id": "f_hx",
+      "questions": [
+        "有糖尿病吗？",
+        "胰岛素还在用吗？"
+      ],
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0.0,
+      "reason": "已了解糖尿病史，尚未问齐平时用药方案；近期用药中断已问到，与平时用药方案分开核对"
+    },
+    {
+      "index": 72,
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "fact_id": "f_hx",
+      "questions": [
+        "有糖尿病吗？",
+        "胰岛素还在用吗？"
+      ],
+      "verdict": "deviation_rubric_asked_no_credit",
+      "score": 0.0,
+      "reason": "已了解糖尿病史，尚未问齐平时用药方案；近期用药中断已问到，与平时用药方案分开核对"
+    },
+    {
+      "index": 78,
+      "case_id": "DKA-001",
+      "case_version": 1,
+      "fact_id": "f_insulin",
+      "questions": [
+        "有什么诱因吗？",
+        "有没有停药？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 2.0,
+      "reason": "已找到符合条件的事件证据"
+    },
+    {
+      "index": 84,
+      "case_id": "DKA-001",
+      "case_version": 2,
+      "fact_id": "f_insulin",
+      "questions": [
+        "有什么诱因吗？",
+        "有没有停药？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 2.0,
+      "reason": "已找到符合条件的事件证据"
+    },
+    {
+      "index": 87,
+      "case_id": "STROKE-001",
+      "case_version": 1,
+      "fact_id": "f_onset_time",
+      "questions": [
+        "什么时候发病的？",
+        "后来呢？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 2.0,
+      "reason": "已找到符合条件的事件证据"
+    },
+    {
+      "index": 91,
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "fact_id": "f_onset_time",
+      "questions": [
+        "什么时候发病的？",
+        "后来呢？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 2.0,
+      "reason": "已找到符合条件的事件证据"
+    },
+    {
+      "index": 95,
+      "case_id": "STROKE-001",
+      "case_version": 1,
+      "fact_id": "f_hx_af",
+      "questions": [
+        "有房颤吗？",
+        "后来呢？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 1.0,
+      "reason": "已找到符合条件的事件证据"
+    },
+    {
+      "index": 99,
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "fact_id": "f_hx_af",
+      "questions": [
+        "有房颤吗？",
+        "后来呢？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 1.0,
+      "reason": "已找到符合条件的事件证据"
+    },
+    {
+      "index": 105,
+      "case_id": "STROKE-001",
+      "case_version": 1,
+      "fact_id": "f_anticoag",
+      "questions": [
+        "有没有吃抗凝药？",
+        "有没有出血？",
+        "做过手术吗？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 0.0,
+      "reason": "已了解抗凝药、近期手术、出血病史，尚未问齐近期外伤"
+    },
+    {
+      "index": 110,
+      "case_id": "STROKE-001",
+      "case_version": 2,
+      "fact_id": "f_anticoag",
+      "questions": [
+        "有没有吃抗凝药？",
+        "有没有出血？",
+        "做过手术吗？"
+      ],
+      "verdict": "for_teaching_review",
+      "score": 0.0,
+      "reason": "已了解抗凝药、近期手术、出血病史，尚未问齐近期外伤"
+    }
+  ]
+}
