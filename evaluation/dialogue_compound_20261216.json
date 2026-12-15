@@ -1,0 +1,100 @@
+{
+  "kind": "exposed-synthetic-engineering-regression-not-expert",
+  "sessions": [
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turns": [
+        [
+          "反胃吗，胃口怎么样？",
+          [
+            "f_gi#a1",
+            "f_gi#a3"
+          ]
+        ],
+        [
+          "有没有腹泻，小便会疼吗？",
+          [
+            "f_bowel#a2",
+            "f_urine#a3"
+          ]
+        ],
+        [
+          "小便带血吗？",
+          [
+            "f_urine#a2"
+          ]
+        ],
+        [
+          "想吐吗，睡得好不好？",
+          [
+            "f_gi#a1",
+            "f_general#a1"
+          ]
+        ],
+        [
+          "吐了多少次，吃得下吗？",
+          [
+            "f_gi#a2",
+            "f_gi#a3"
+          ]
+        ],
+        [
+          "小便疼不疼，拉稀吗？",
+          [
+            "f_urine#a3",
+            "f_bowel#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turns": [
+        [
+          "痰什么颜色，有没有打寒颤？",
+          [
+            "f_cough#a1",
+            "f_fever_detail#a2"
+          ]
+        ],
+        [
+          "痰里带血丝吗，体温几度？",
+          [
+            "f_hemoptysis#a2",
+            "f_fever_detail#a1"
+          ]
+        ],
+        [
+          "咳嗽时胸口疼吗？",
+          [
+            "f_cough#a2"
+          ]
+        ],
+        [
+          "痰里带血丝吗？",
+          [
+            "f_hemoptysis#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turns": [
+        [
+          "口干吗，最近有没有瘦？",
+          [
+            "f_general#a1"
+          ]
+        ],
+        [
+          "吐了几次，有没有腹泻？",
+          []
+        ]
+      ]
+    }
+  ]
+}

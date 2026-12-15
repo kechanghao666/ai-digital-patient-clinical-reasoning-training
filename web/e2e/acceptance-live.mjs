@@ -82,6 +82,12 @@ try {
         row.http = response.status();
         assert.ok(response.ok());
         const answer = await response.json();
+        row.server_ms = answer.timing?.api_ready_ms;
+        const stages = answer.timing?.stages;
+        if (stages) {
+          row.adapter_ms = stages.adapter_returned - stages.classified;
+          row.persist_ms = stages.saved - stages.validated;
+        }
         await page.waitForFunction(() => window.reply, null, {timeout:65000});
         const visible = await page.evaluate(() => window.reply);
         row.first_ms = Math.round(visible.ms);

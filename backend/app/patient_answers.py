@@ -181,7 +181,7 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
     content = fragment.content
     if topics == {"urine"} and fact.field == "泌尿症状":
         pain = re.search(r"尿痛|(?:排尿|小便)(?:时|的时候)?(?:有没有|会不会|会)?(?:疼|痛)", question)
-        blood = re.search(r"血尿|尿血|尿.{0,3}血", question)
+        blood = re.search(r"血尿|(?:小便|尿).{0,3}血", question)
         if pain or blood:
             return bool((pain and "尿痛" in content) or (blood and "血尿" in content))
     if topics == {"bowel"} and fact.field == "排便" and re.search(r"拉肚子|腹泻|拉稀", question):
@@ -193,6 +193,10 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
             return False
         if fact.field == "咯血" and "血丝" in question and not re.search(r"咳血|咯血", question):
             return "血丝" in content
+    if fact.field == "咳嗽咳痰" and topics <= {"cough", "chest_pain"} and re.fullmatch(
+        r"(?:请问)?(?:您|你)?咳嗽?(?:时|的时候|起来)?(?:胸口|胸部)?(?:会不会|会|有没有)?(?:疼|痛)(?:吗|不疼|不痛)?", _clean(question)
+    ):
+        return bool(re.search(r"疼|痛", content))
     if fact.field == "咳嗽咳痰" and re.search(r"痰.{0,5}(?:颜色|什么色)", question) and not re.search(
         r"痛|疼|伴随|其他", question
     ):

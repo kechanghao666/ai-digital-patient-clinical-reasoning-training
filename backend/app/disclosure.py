@@ -468,10 +468,14 @@ def independent_history_questions(question: str) -> list[str]:
     parts = [part.strip() for part in re.split(r"[，,？?；;。、]+", question) if part.strip()]
     if len(parts) < 2 or len(parts) > 5:
         return []
-    independent = {"smoking", "alcohol", "nausea", "sweat", "neuro", "named_disease"}
+    independent = {"smoking", "alcohol", "nausea", "sweat", "neuro", "named_disease",
+                   "appetite", "bowel", "urine", "general", "fever", "thirst", "cough", "hemoptysis"}
     seen = set()
     for part in parts:
         _, intents, _ = detect_intents(part)
+        # “痰里有血丝” names the sputum, but only asks about blood.
+        if set(intents) == {"cough", "hemoptysis"}:
+            intents = ["hemoptysis"]
         if len(intents) != 1 or intents[0] not in independent or intents[0] in seen or social_intent(part):
             return []
         seen.add(intents[0])

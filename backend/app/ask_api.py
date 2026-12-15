@@ -51,9 +51,14 @@ def build_router(get_state: Callable[[str, str], SessionState],
         state = get_state(session_id, owner_id)
         runtime = get_runtime()
         case = get_case_store().get(state.case_id, state.case_version)
-        visible, turn_kind = classify_turn(state, request.question, case.facts)
-        mark("classified")
-        before = state.model_copy(deep=True)
+        # Only these scalar values are needed after appending. Copying the entire
+        # history (including platform traces) made every question pay for all prior turns.
+        before = {
+            "workflow": state.workflow.value,
+            "clinical_state": state.clinical_state.value,
+            "sim_time_minutes": state.sim_time_minutes,
+            "state_version": state.state_version,
+        }
         try:
             result = get_machine()._check_request(state, request.request_id, {"action": "ask", "question": request.question})
         except ValueError as exc:
@@ -67,6 +72,8 @@ def build_router(get_state: Callable[[str, str], SessionState],
                                "api_ready_ms": int((time.monotonic() - started) * 1000)}}
         if state.sealed:
             raise HTTPException(status_code=409, detail="session is sealed")
+        visible, turn_kind = classify_turn(state, request.question, case.facts)
+        mark("classified")
         if request.reasoning_effort is not None and (
             request.reasoning_effort not in runtime.settings.efforts() or hint_policy(state) == "denied"
         ):
@@ -125,7 +132,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         learned_atoms = prior_answer_atoms | set(answer_atom_ids)
         atoms_by_fact = {
             fact.fact_id: {fragment.atom_id for fragment in fact_fragments(fact)}
-            for fact in case.facts
+            for fact in visible if fact.fact_id in selected_fact_ids
         }
         final_fact_ids = [
             fact_id for fact_id in selected_fact_ids
@@ -154,15 +161,10 @@ def build_router(get_state: Callable[[str, str], SessionState],
             },
             intent=request.question,
             fact_ids=final_fact_ids,
-            before={
-                "workflow": before.workflow.value,
-                "clinical_state": before.clinical_state.value,
-                "sim_time_minutes": before.sim_time_minutes,
-                "state_version": before.state_version,
-            },
+            before=before,
         )
         try:
-            get_repository().save(state, expected_version=before.state_version)
+            get_repository().save(state, expected_version=before["state_version"])
         except ConcurrentUpdateError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         mark("saved")

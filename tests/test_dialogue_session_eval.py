@@ -13,6 +13,14 @@ from app.patient_answers import fact_fragments
 ROOT = Path(__file__).parents[1]
 
 
+def test_compound_questions_only_disclose_requested_details(tmp_path):
+    result = evaluator.main_run(ROOT / "evaluation/dialogue_compound_20261216.json",
+                                tmp_path / "compound", regression=True)
+    assert not [row for row in result["rows"] if not (
+        row["exact"] and row["consistent"] and row["saved_and_replayed"] and not row["leaked_terms"]
+    )]
+
+
 def test_predeclared_sessions_have_fixed_versions_and_valid_atom_shape():
     spec = json.loads((ROOT / "evaluation/dialogue_reserved_20261214.json").read_text(encoding="utf8"))
     assert spec["kind"] == "exposed-synthetic-engineering-regression-not-expert"
