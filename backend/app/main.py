@@ -1,29 +1,24 @@
 from __future__ import annotations
 
 import os
-import sqlite3
 from pathlib import Path
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from .adapters import authorized_answer_or_fallback
-from .assessment_conditions import (
-    conditions_for_new_session,
-    model_descriptor_from_settings,
-)
-from . import exam_catalog, library_api
+from .assessment_conditions import model_descriptor_from_settings
+from .identity import _development, identity_dependencies
+from .training_conditions import TrainingConditions
+from . import library_api
 from .case_store import CaseStore
-from .student_submissions import safe_submissions
 from .student_views import (
+    project_state,
     _patient_profile,
     safe_case,
     safe_options,
     safe_event,
-    _exam_name,
-    _exam_meta,
-    _ready_exam_results,
     safe_action_response,
     _order_classification,
 )
@@ -59,7 +54,7 @@ from .export import ExportAudit
 from .roster import build_router as build_roster_router, roster_for
 from .state_machine import StateMachine
 from .storage import SessionRepository
-from .accounts import AccountStore, auth_mode, build_router as build_auth_router
+from .accounts import AccountStore, build_router as build_auth_router
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -79,29 +74,6 @@ app.add_middleware(
 )
 
 
-def _account(authorization: str | None) -> dict:
-    user = ACCOUNTS.authenticate(authorization)
-    if user.get("must_change_password"):
-        raise HTTPException(status_code=403, detail="请先修改初始密码后再继续使用")
-    return user
-
-
-def current_owner(x_owner_id: str | None = Header(default=None), authorization: str | None = Header(default=None)) -> str:
-    if authorization is not None or auth_mode() == "local":
-        return _account(authorization)["id"]
-    if not x_owner_id:
-        raise HTTPException(status_code=401, detail="需要业务身份")
-    if os.getenv("APP_ENV", "production").lower() == "development" and (
-        x_owner_id.startswith("demo-") or x_owner_id.startswith("student-")
-    ):
-        return x_owner_id
-    raise HTTPException(status_code=401, detail="需要经验证的业务身份；本地自填身份仅在 APP_ENV=development 时可用")
-
-
-def _development() -> bool:
-    return os.getenv("APP_ENV", "production").lower() == "development"
-
-
 def _department_config():
     try:
         return load_department_config(config_path_for_case_store(CASE_STORE))
@@ -119,59 +91,8 @@ def _department_enabled(case: CaseDefinition, config) -> bool:
     return not subspecialty_code or subspecialty_code in config.enabled_subspecialties
 
 
-def current_teacher(x_owner_id: str | None = Header(default=None), authorization: str | None = Header(default=None)) -> str:
-    if authorization is not None or auth_mode() == "local":
-        user = _account(authorization)
-        if user["role"] != "teacher":
-            raise HTTPException(status_code=403, detail="需要教师角色")
-        return user["id"]
-    if not x_owner_id:
-        raise HTTPException(status_code=401, detail="需要业务身份")
-    if _development() and x_owner_id.startswith("teacher-"):
-        return x_owner_id
-    raise HTTPException(status_code=403, detail="需要教师角色；自填教师身份仅在本地演示模式可用")
-
-
-def _hint_policy_of_task(task: dict | None) -> str:
-    """Server-side hint policy for a training: formal exam ⇒ denied, always.
-
-    The check lives here (not only in the UI) so a direct API call cannot bypass it; the
-    frozen per-session record keeps the policy the training actually opened with.
-    """
-    mode = (task or {}).get("assessment_mode") or "practice"
-    if mode == "exam":
-        return "denied"
-    return (task or {}).get("hint_policy") or "allowed"
-
-
-def _freeze_assessment_conditions(state: SessionState, case: CaseDefinition | None,
-                                  task: dict | None) -> dict:
-    """Record the exam conditions once at first start; resumed trainings reuse the same row.
-
-    Idempotent by session: an existing row is returned untouched, so a retry after a lost
-    response cannot rewrite the recorded case/rubric/model.
-    """
-    existing = RUNTIME.assessment_conditions.get(state.session_id)
-    if existing is not None:
-        return existing
-    if case is None:
-        raise HTTPException(status_code=409, detail="训练引用的病例版本不可用，无法补记考核条件")
-    conditions = conditions_for_new_session(
-        state, case, task,
-        hint_policy=_hint_policy_of_task(task),
-        model_descriptor=model_descriptor_from_settings(RUNTIME.settings),
-    )
-    try:
-        RUNTIME.assessment_conditions.save(state.session_id, state.owner_id, conditions)
-    except ValueError:
-        raise HTTPException(status_code=409, detail="该训练已按不同考核条件开训，请联系教师") from None
-    return conditions
-
-
-def _find_frozen_session(assignment_id: str, owner_id: str) -> tuple[str, dict] | None:
-    """A start whose conditions committed but whose task link did not, for relinking."""
-    return RUNTIME.assessment_conditions.find_session(assignment_id, owner_id)
-
+current_owner, current_teacher = identity_dependencies(lambda: ACCOUNTS)
+conditions = TrainingConditions(lambda: RUNTIME, lambda: ACCOUNTS)
 
 app.include_router(build_auth_router(lambda: ACCOUNTS))
 app.include_router(build_teacher_router(lambda: CASE_STORE, current_teacher, lambda: RUNTIME.knowledge,
@@ -195,28 +116,8 @@ app.include_router(build_roster_router(lambda: roster_for(ACCOUNTS), lambda: ACC
                                        current_teacher, current_owner, _development,
                                        lambda case_id, version: RUNTIME.case_training.is_stopped(case_id, version),
                                        lambda case: _department_enabled(case, _department_config()),
-                                       _freeze_assessment_conditions,
-                                       _find_frozen_session))
-
-
-def _assignment_of_session(state: SessionState) -> dict | None:
-    """The assignment a training belongs to, via the existing link table (read-only).
-
-    Demo or legacy setups may not have created roster tables; that is not an error and must
-    not block session_detail. Only an existing link is evidence of an exam task.
-    """
-    try:
-        with ACCOUNTS.connect() as db:
-            row = db.execute(
-                "SELECT a.* FROM assignments a JOIN assignment_sessions s ON s.assignment_id=a.id "
-                "WHERE s.session_id=? AND s.account_id=?",
-                (state.session_id, state.owner_id),
-            ).fetchone()
-    except sqlite3.OperationalError as exc:
-        if str(exc) in {"no such table: assignments", "no such table: assignment_sessions"}:
-            return None
-        raise
-    return dict(row) if row else None
+                                       conditions.freeze_assessment_conditions,
+                                       conditions.find_frozen_session))
 
 
 def get_state(session_id: str, owner_id: str) -> SessionState:
@@ -226,44 +127,8 @@ def get_state(session_id: str, owner_id: str) -> SessionState:
         raise HTTPException(status_code=404, detail="会话不存在或无权访问") from exc
 
 
-
-
 def safe_state(state: SessionState) -> dict[str, Any]:
-    case = CASE_STORE.get(state.case_id, state.case_version)
-    metas = [_exam_meta(case, order.exam_id) for order in state.orders]
-    return {
-        "exam_cost_total": sum(meta[1] for meta in metas),
-        "session_id": state.session_id,
-        "workflow": state.workflow.value,
-        "clinical_state": state.clinical_state.value,
-        "sim_time_minutes": state.sim_time_minutes,
-        "case_notes": state.case_notes,
-        "submissions": safe_submissions(state, case),
-        "disclosed_fact_count": len(state.disclosed_fact_ids),
-        "clinical_updates": list(state.clinical_updates),
-        "orders": [
-            {
-                "state": order.state.value,
-                "exam_name": _exam_name(case, order.exam_id),
-                "category": meta[0],
-                "cost": meta[1],
-                "catalog_id": meta[2],
-                "ordered_sim_time": order.ordered_sim_time,
-                "sample_sim_time": order.sample_sim_time,
-                "return_sim_time": order.return_sim_time,
-                "result": (exam_catalog.GENERIC_RESULT if order.result == exam_catalog.LEGACY_GENERIC_RESULT
-                           and exam_catalog.find(order.exam_id) else order.result),
-                "classification": _order_classification(case, order),
-                "viewed": order.viewed,
-            }
-            for order, meta in zip(state.orders, metas)
-        ],
-        "events": [safe_event(event, case, sealed=state.sealed) for event in state.events],
-        "sealed": state.sealed,
-        "seal_seq": state.seal_seq,
-        "seal_sim_time": state.seal_sim_time,
-        "state_version": state.state_version,
-    }
+    return project_state(state, CASE_STORE.get(state.case_id, state.case_version))
 
 
 @app.get("/health")
@@ -293,27 +158,11 @@ app.include_router(library_api.build_router(
 ))
 
 
-def _session_hint_policy(state: SessionState) -> str:
-    """The hint policy this training opened with, from the frozen record.
-
-    A training without a frozen record (library or legacy sessions) reads as allowed: practice
-    is the repository's default mode, and inventing an exam policy for old data would be the
-    reverse fabrication. If the record is missing but the training is linked to a formal-exam
-    task, the task still governs: an interrupted conditions write must never open hints.
-    """
-    conditions = RUNTIME.assessment_conditions.get(state.session_id)
-    if conditions is not None and (conditions.get("hint_policy") or "allowed") == "denied":
-        return "denied"
-    # The task governs otherwise: a formal exam is denied even if a partial/legacy conditions
-    # row says allowed, and a practice task keeps its own allowed/denied choice.
-    return _hint_policy_of_task(_assignment_of_session(state))
-
-
 app.include_router(build_training_router(
     get_state, lambda: CASE_STORE, lambda: REPOSITORY, lambda: MACHINE, lambda: RUNTIME,
     current_owner, development=_development,
     department_enabled=lambda case: _department_enabled(case, _department_config()),
-    session_hint_policy=_session_hint_policy, safe_case=safe_case, safe_options=safe_options,
+    session_hint_policy=conditions.session_hint_policy, safe_case=safe_case, safe_options=safe_options,
     safe_state=safe_state, safe_event=safe_event, safe_action_response=safe_action_response,
 ))
 app.include_router(build_voice_router(
@@ -321,7 +170,7 @@ app.include_router(build_voice_router(
 ))
 app.include_router(build_ask_router(
     get_state, lambda: CASE_STORE, lambda: REPOSITORY, lambda: MACHINE, lambda: RUNTIME,
-    current_owner, _session_hint_policy, safe_event,
+    current_owner, conditions.session_hint_policy, safe_event,
     lambda *args: authorized_answer_or_fallback(*args),
 ))
 app.include_router(build_student_score_router(

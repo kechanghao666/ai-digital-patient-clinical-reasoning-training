@@ -1,11 +1,40 @@
 """Existing teaching fixtures only; no clinical cutoffs are inferred here."""
+import sqlite3
+from contextlib import closing
+
 import httpx
 import pytest
 
-from app.storage import SessionRepository
+from app.models import ActionKind
+from app.state_machine import StateMachine
+from app.storage import ConcurrentUpdateError, SessionRepository
 from app.integration.tools import FEEDBACK_STAGES
 from test_cases_config import Api
 from test_integration import Env, _play_and_seal, select, sse, token_of
+
+
+def test_failed_write_reopen_retry_and_stale_writer(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start("CASE-004")
+    path = tmp_path / "s.db"
+    original = api.repository.get(sid, "demo-cfg")
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("CREATE TRIGGER interrupt AFTER UPDATE ON sessions "
+                   "BEGIN SELECT RAISE(ABORT, 'interrupted write'); END")
+    with pytest.raises(sqlite3.IntegrityError, match="interrupted write"):
+        api.wait(sid, 5)
+    repo = SessionRepository(path)
+    assert repo.get(sid, "demo-cfg") == original
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("DROP TRIGGER interrupt")
+    for _ in range(2):
+        repo = SessionRepository(path)
+        StateMachine(api.store, repo).apply(repo.get(sid, "demo-cfg"), "r1", ActionKind.WAIT, {"minutes": 5})
+    with pytest.raises(ConcurrentUpdateError):
+        StateMachine(api.store, api.repository).apply(original, "late", ActionKind.WAIT, {"minutes": 7})
+    final = SessionRepository(path).get(sid, "demo-cfg")
+    assert final.sim_time_minutes == 5
+    assert [e.request_id for e in final.events if e.request_id in {"r1", "late"}] == ["r1"]
 
 
 @pytest.mark.parametrize("index", range(1, 6))

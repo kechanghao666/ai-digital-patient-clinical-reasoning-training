@@ -5,8 +5,8 @@ import re
 from typing import Any
 
 from . import exam_catalog
-from .models import ActionKind, CaseDefinition, ExamState
-from .student_submissions import _safe_differential, _safe_treatment
+from .models import ActionKind, CaseDefinition, ExamState, SessionState
+from .student_submissions import _safe_differential, _safe_treatment, safe_submissions
 
 
 def _patient_profile(case: CaseDefinition) -> dict[str, Any]:
@@ -133,3 +133,40 @@ def _order_classification(case: CaseDefinition, order) -> str | None:
     if result in {"明显升高", "明显降低"} or result.endswith(("（偏低）", "（偏高）")):
         return "abnormal"
     return "undeterminable"
+
+
+def project_state(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
+    metas = [_exam_meta(case, order.exam_id) for order in state.orders]
+    return {
+        "exam_cost_total": sum(meta[1] for meta in metas),
+        "session_id": state.session_id,
+        "workflow": state.workflow.value,
+        "clinical_state": state.clinical_state.value,
+        "sim_time_minutes": state.sim_time_minutes,
+        "case_notes": state.case_notes,
+        "submissions": safe_submissions(state, case),
+        "disclosed_fact_count": len(state.disclosed_fact_ids),
+        "clinical_updates": list(state.clinical_updates),
+        "orders": [
+            {
+                "state": order.state.value,
+                "exam_name": _exam_name(case, order.exam_id),
+                "category": meta[0],
+                "cost": meta[1],
+                "catalog_id": meta[2],
+                "ordered_sim_time": order.ordered_sim_time,
+                "sample_sim_time": order.sample_sim_time,
+                "return_sim_time": order.return_sim_time,
+                "result": (exam_catalog.GENERIC_RESULT if order.result == exam_catalog.LEGACY_GENERIC_RESULT
+                           and exam_catalog.find(order.exam_id) else order.result),
+                "classification": _order_classification(case, order),
+                "viewed": order.viewed,
+            }
+            for order, meta in zip(state.orders, metas)
+        ],
+        "events": [safe_event(event, case, sealed=state.sealed) for event in state.events],
+        "sealed": state.sealed,
+        "seal_seq": state.seal_seq,
+        "seal_sim_time": state.seal_sim_time,
+        "state_version": state.state_version,
+    }
