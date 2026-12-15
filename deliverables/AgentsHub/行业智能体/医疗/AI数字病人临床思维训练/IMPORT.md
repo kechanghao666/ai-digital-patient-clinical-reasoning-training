@@ -2,6 +2,8 @@
 
 本包已包含从来源平台导出的两个角色。部署者完成步骤 1–3 后，直接按步骤 5 导入本包内的工作副本。步骤 4 供发布者在角色配置变更后重新制作公开包时使用。
 
+安装代码固定为 [a7eafb3](https://gitcode.com/kechanghao/AgentsHub/tree/a7eafb3c54d29c2e4c8f1999da6cdb8dccee6128)。演示随包的五份合成草稿时，在隔离数据目录使用 `APP_ENV=development`，按部署手册配置账号认证。生产教学需使用已审核发布的版本。
+
 ## 核对工具参数
 
 在目标平台将服务注册为 `digital_patient_trusted`，按服务地址发现工具。对照 [注册示例](mcps/mcp-config.example.json) 的 `tools[].inputs` 检查五份 JSON Schema。示例用于核对服务发现结果。导入角色后核对来源名和实际启用工具，single 病人仅启用 submit_fact_selection。反馈检索的 stage 可以省略或为 null，提交反馈的 use_stage_basis 缺省为 false。若工具未绑定，先修正注册名并重新扫描，再重新绑定和发布角色。
@@ -27,7 +29,7 @@
    python3.11 -m venv .venv
    .venv/bin/python -m pip install --require-hashes -r requirements.lock
    ```
-2. 设置 `MCP_SERVICE_TOKEN`（≥16 字符）。
+2. 使用 Node.js 24 在 `web` 中运行 `npm ci`、`npm run build`，返回项目根目录。设置 `MCP_SERVICE_TOKEN`（≥16 字符）。
 3. 启动 MCP 服务：
    ```bash
    .venv/bin/python -m backend.app.mcp_server
@@ -49,7 +51,7 @@
 - 模型选 `spark-x2.5-1.7b`，病人角色输出预算 256 token。模型自定义请求参数为 `{"thinking":{"type":"disabled"}}`，迁移到不同编号的模型时应重绑该模型对应的覆盖项。
 - 不挂载教学知识库。
 - 必须设置 `allow_chat_metadata=true`。
-- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/f6ebd16809e2d5999102447254ecfb806e18365c/docs/nexent-integration.md)。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a7eafb3c54d29c2e4c8f1999da6cdb8dccee6128/docs/nexent-integration.md)。
 
 ### 反馈智能体
 
@@ -82,8 +84,8 @@
 
 ## 参考文档
 
-- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/f6ebd16809e2d5999102447254ecfb806e18365c/docs/nexent-integration.md)
-- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/f6ebd16809e2d5999102447254ecfb806e18365c/docs/agent-config-draft.md)
-- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/f6ebd16809e2d5999102447254ecfb806e18365c/docs/deployment.md)
+- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a7eafb3c54d29c2e4c8f1999da6cdb8dccee6128/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a7eafb3c54d29c2e4c8f1999da6cdb8dccee6128/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a7eafb3c54d29c2e4c8f1999da6cdb8dccee6128/docs/deployment.md)
 
-可选语音由产品后端本地推理。按[安装说明](https://gitcode.com/kechanghao/AgentsHub/blob/f6ebd16809e2d5999102447254ecfb806e18365c/docs/voice.md)另装依赖和授权模型，未启用时仍支持文字。
+可选语音由产品后端本地推理。按[安装说明](https://gitcode.com/kechanghao/AgentsHub/blob/a7eafb3c54d29c2e4c8f1999da6cdb8dccee6128/docs/voice.md)另装依赖和授权模型，未启用时仍支持文字。
