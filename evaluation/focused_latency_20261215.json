@@ -1,0 +1,7 @@
+{
+  "case": "CASE-002",
+  "question": "有没有腹泻？",
+  "previous": "排便基本正常，没有腹泻。",
+  "expected": "没有腹泻。",
+  "reason": "仅问腹泻，对应 APPY-001 v2 f_bowel#a2。保留原题集和首次逐字比较结果。"
+}

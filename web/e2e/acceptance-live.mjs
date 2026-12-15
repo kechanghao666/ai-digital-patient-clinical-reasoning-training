@@ -13,6 +13,14 @@ assert.equal(health.patient_adapter, "nexent");
 assert.equal(health.patient_protocol, "single");
 const plan = JSON.parse(readFileSync(new URL("../../evaluation/o10_latency_plan_20261209.json", import.meta.url)));
 const batch = plan.batches["release-24"];
+// Keep the December 9 text comparison available for longitudinal reporting.
+if (process.argv.includes("--focused-history")) {
+  const change = JSON.parse(readFileSync(new URL("../../evaluation/focused_latency_20261215.json", import.meta.url)));
+  const matches = batch.questions.filter(q => q.case === change.case && q.question === change.question);
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].expected, change.previous);
+  matches[0].expected = change.expected;
+}
 const out = resolve(process.argv[2]);
 mkdirSync(out);
 const ownerId = "demo-live-" + randomUUID().slice(0, 10);
@@ -77,6 +85,7 @@ try {
         await page.waitForFunction(() => window.reply, null, {timeout:65000});
         const visible = await page.evaluate(() => window.reply);
         row.first_ms = Math.round(visible.ms);
+        row.visible = visible.text;
         row.correct = visible.text === item.expected && answer.answer === item.expected;
         const detail = await (await fetch(url,{headers})).json();
         const events = detail.state.events.filter(e=>e.request_id===answer.event.request_id);
