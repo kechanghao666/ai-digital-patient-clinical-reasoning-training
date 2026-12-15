@@ -34,7 +34,8 @@ for name in ("live", "solo-live"):
 
 plan = read("../../../evaluation/o10_latency_plan_20261209.json")["batches"]["release-24"]
 focus = read("../../../evaluation/focused_latency_20261215.json")
-for name, n in (("latency", 23), ("latency2", 24), ("release24", 0)):
+for name, n in (("latency", 23), ("latency2", 24), ("release24", 0),
+                ("timing", 24), ("confirm", 24)):
     rows = lines(name + ".jsonl")
     assert len(rows) == 24
     good = []
@@ -55,9 +56,18 @@ for name, n in (("latency", 23), ("latency2", 24), ("release24", 0)):
 
 traces = read("platform-times.json")
 assert all(t["question"] == r["question"] and t["total_ms"] <= r["adapter_ms"] + 1
-           for t, r in zip(traces, rows, strict=True))
+           for t, r in zip(traces, lines("release24.jsonl"), strict=True))
 print("turns with rollback", sum(t["attempt_summary"]["rollback"] > 0 for t in traces))
 five = read("five.json")
 assert sorted(r["public_id"] for r in five) == [f"CASE-{i:03}" for i in range(1, 6)]
 assert all(r["status"] == "complete" and r["feedback"] == "nexent" and not r["failure"] for r in five)
 print("five live workflows verified")
+
+for name, count, passed, partial in (("main", 100, 47, 52), ("holdout", 40, 21, 13)):
+    rows = lines(name + ".jsonl")
+    assert len(rows) == count
+    assert all(r["http_ok"] and r["saved_3_runs"] and r["consistent_3_runs"] for r in rows)
+    assert not any(r["outside_scope_facts"] or r["leaked_terms"] or r["hidden_disclosed"] for r in rows)
+    assert sum(r["passed"] for r in rows) == passed
+    assert sum(bool(r["partial_expected"]) and not r["passed"] for r in rows) == partial
+    print(name, "strict", passed, "partial", partial, "no target", count - passed - partial)
