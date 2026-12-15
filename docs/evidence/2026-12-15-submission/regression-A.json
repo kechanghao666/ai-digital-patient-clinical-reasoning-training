@@ -1,0 +1,469 @@
+{
+  "sessions": 5,
+  "turns": 20,
+  "runs_per_session": 3,
+  "exact_turns": 20,
+  "consistent_turns": 20,
+  "saved_and_replayed_turns": 20,
+  "leak_rows": 0,
+  "adapter": "local simulator",
+  "expert_review": false,
+  "independent_holdout": false,
+  "set_kind": "reserved-synthetic-engineering-not-expert",
+  "rows": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turn": 1,
+      "question": "胸口疼起来是怎样一种感觉，像压榨吗？",
+      "expected": [
+        "f_pain_character#a1"
+      ],
+      "actual": [
+        "f_pain_character#a1"
+      ],
+      "answer": "胸痛像压榨一样。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        54.92,
+        24.37,
+        26.65
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turn": 2,
+      "question": "疼会往左肩或胳膊放射吗？",
+      "expected": [
+        "f_pain_radiation#a1"
+      ],
+      "actual": [
+        "f_pain_radiation#a1"
+      ],
+      "answer": "疼痛向左肩和左上肢放射。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        22.75,
+        26.37,
+        25.37
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turn": 3,
+      "question": "平常您每天抽几包烟，喝不喝酒？",
+      "expected": [
+        "f_alcohol#a1",
+        "f_hx_smoke#a2"
+      ],
+      "actual": [
+        "f_alcohol#a1",
+        "f_hx_smoke#a2"
+      ],
+      "answer": "每天一包，平时偶尔喝点酒。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        27.5,
+        26.91,
+        24.13
+      ]
+    },
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turn": 4,
+      "question": "再确认一下，每天抽几包烟？",
+      "expected": [
+        "f_hx_smoke#a2"
+      ],
+      "actual": [
+        "f_hx_smoke#a2"
+      ],
+      "answer": "每天一包。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        26.71,
+        26.24,
+        24.41
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 1,
+      "question": "肚子疼先在什么地方，后来往哪里转移？",
+      "expected": [
+        "f_pain_migration#a1",
+        "f_pain_migration#a2"
+      ],
+      "actual": [
+        "f_pain_migration#a1",
+        "f_pain_migration#a2"
+      ],
+      "answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        25.18,
+        25.89,
+        24.85
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 2,
+      "question": "您走路或咳嗽的时候会更疼吗？",
+      "expected": [
+        "f_pain_character#a2"
+      ],
+      "actual": [
+        "f_pain_character#a2"
+      ],
+      "answer": "走路或咳嗽时更明显。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        23.43,
+        25.3,
+        22.03
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 3,
+      "question": "这次总共吐了多少回？",
+      "expected": [
+        "f_gi#a2"
+      ],
+      "actual": [
+        "f_gi#a2"
+      ],
+      "answer": "吐过一次。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        26.17,
+        25.71,
+        27.39
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 4,
+      "question": "那有没有拉肚子呢？",
+      "expected": [
+        "f_bowel#a2"
+      ],
+      "actual": [
+        "f_bowel#a2"
+      ],
+      "answer": "没有腹泻。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        23.25,
+        23.41,
+        26.27
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turn": 1,
+      "question": "上午具体几点发病，时间记得清楚吗？",
+      "expected": [
+        "f_onset_time#a1",
+        "f_onset_time#a3"
+      ],
+      "actual": [
+        "f_onset_time#a1",
+        "f_onset_time#a3"
+      ],
+      "answer": "是上午9点半发生的，我记得很清楚。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        29.85,
+        25.5,
+        26.76
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turn": 2,
+      "question": "这次有明显头痛吗，有没有呕吐？",
+      "expected": [
+        "f_headache#a1",
+        "f_headache#a2"
+      ],
+      "actual": [
+        "f_headache#a1",
+        "f_headache#a2"
+      ],
+      "answer": "没有明显头痛，没有呕吐。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        25.87,
+        27.09,
+        24.42
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turn": 3,
+      "question": "以前得过房颤吗？",
+      "expected": [
+        "f_hx_af#a1"
+      ],
+      "actual": [
+        "f_hx_af#a1"
+      ],
+      "answer": "有房颤好几年。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        25.47,
+        27.07,
+        25.39
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turn": 4,
+      "question": "有没有服用抗凝药物呢？",
+      "expected": [
+        "f_anticoag#a1"
+      ],
+      "actual": [
+        "f_anticoag#a1"
+      ],
+      "answer": "没有吃抗凝药。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        25.69,
+        26.14,
+        27.47
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 1,
+      "question": "这几天最高体温多少度，有没有寒战？",
+      "expected": [
+        "f_fever_detail#a1",
+        "f_fever_detail#a2"
+      ],
+      "actual": [
+        "f_fever_detail#a1",
+        "f_fever_detail#a2"
+      ],
+      "answer": "最高体温39℃，有寒战。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        27.03,
+        26.5,
+        24.98
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 2,
+      "question": "您咳出来的痰是什么颜色的呢？",
+      "expected": [
+        "f_cough#a1"
+      ],
+      "actual": [
+        "f_cough#a1"
+      ],
+      "answer": "咳黄绿色的痰。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        24.55,
+        24.9,
+        22.34
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 3,
+      "question": "走动时感觉气短吗？",
+      "expected": [
+        "f_dyspnea#a1"
+      ],
+      "actual": [
+        "f_dyspnea#a1"
+      ],
+      "answer": "活动后气短。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        26.53,
+        28.55,
+        25.08
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 4,
+      "question": "那休息后能缓解吗？",
+      "expected": [
+        "f_dyspnea#a2"
+      ],
+      "actual": [
+        "f_dyspnea#a2"
+      ],
+      "answer": "休息时好一点。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        24.69,
+        23.54,
+        25.99
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 1,
+      "question": "以前确诊糖尿病多少年了？",
+      "expected": [
+        "f_hx#a1"
+      ],
+      "actual": [
+        "f_hx#a1"
+      ],
+      "answer": "确诊糖尿病3年。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        24.62,
+        25.16,
+        25.8
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 2,
+      "question": "您最近停用胰岛素有几天了？",
+      "expected": [
+        "f_insulin#a2"
+      ],
+      "actual": [
+        "f_insulin#a2"
+      ],
+      "answer": "胰岛素自己停了两天。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        24.15,
+        24.93,
+        24.37
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 3,
+      "question": "家里的血糖仪测出来读数多少？",
+      "expected": [
+        "f_home_glucose#a1",
+        "f_home_glucose#a2"
+      ],
+      "actual": [
+        "f_home_glucose#a1",
+        "f_home_glucose#a2"
+      ],
+      "answer": "家里的血糖仪这两天测了几次，都只显示“HI”。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        24.83,
+        26.14,
+        22.08
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 4,
+      "question": "您感觉呼吸比平常深还是快，有没有喘？",
+      "expected": [
+        "f_breath#a1",
+        "f_breath#a2"
+      ],
+      "actual": [
+        "f_breath#a1",
+        "f_breath#a2"
+      ],
+      "answer": "感觉呼吸又深又快，自己也觉得喘。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        24.72,
+        24.41,
+        25.85
+      ]
+    }
+  ]
+}

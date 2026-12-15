@@ -1,5 +1,7 @@
 # 从零启动与隔离复现
 
+**2026-12-15 [隔离复建记录](evidence/2026-12-15-submission/README.md)**　应用 5dba544，使用新 Python 环境和独立应用库，复用已配置的 Nexent 租户。
+
 运维人员可用 `python scripts/turn_stats.py --db <集成库> --max-cancelled 0 --max-tool-failure-rate 0 --max-p95-ms 55000` 做一次只读检查。三个上限均可单独设置，示例数值供演练。可按病例和 UTC 日期筛选。退出码 3 表示超过上限，4 表示没有足够观测且未发现超限，1 表示读库失败，2 表示参数错误。JSON 的 checks 逐项列明。取消回合包含工具调用前中断，工具失败率仅统计已记录调用，P95 仅统计有完成时间的回合。
 
 Nexent 的 `NEXENT_FIRST_EVENT_TIMEOUT_S` 默认 20 秒，限制从请求开始到首个可解析事件的时间。后续流式读取使用 `NEXENT_TOTAL_TIMEOUT_S` 所限定的剩余时间，默认总预算 55 秒，包含结束请求的预留时间。首事件可能只有控制信息。学生看到首个有效正文的五秒指标仍按浏览器计时。

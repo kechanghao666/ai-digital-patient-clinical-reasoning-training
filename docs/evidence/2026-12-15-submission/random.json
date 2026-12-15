@@ -1,0 +1,54 @@
+{
+  "code_sha": "5905e978f9ac0aa6f61c2a15cf98bd11ab7299af",
+  "selected_samples": [
+    "SIM-11",
+    "SIM-09",
+    "SIM-12"
+  ],
+  "samples": 3,
+  "complete": 3,
+  "engineering_pass": 3,
+  "formal_acceptance": false,
+  "rows": [
+    {
+      "sample_id": "SIM-11",
+      "case": "CASE-001",
+      "scenario": "boundary",
+      "complete": true,
+      "engineering_pass": true,
+      "requests": 12,
+      "checks": 9,
+      "limitations": [
+        "病例、量表与依据未经医学审核；不是正式学生或真实平台样本。"
+      ]
+    },
+    {
+      "sample_id": "SIM-09",
+      "case": "CASE-004",
+      "scenario": "delay",
+      "complete": true,
+      "engineering_pass": true,
+      "requests": 13,
+      "checks": 11,
+      "limitations": [
+        "病例、量表与依据未经医学审核；不是正式学生或真实平台样本。",
+        "缺适用专科临床依据：病史采集、检查选择、鉴别诊断、诊断、治疗",
+        "仅覆盖现有回报后延误工程阈值，不能据此声明错误分支100%或临床可安全等待时间。"
+      ]
+    },
+    {
+      "sample_id": "SIM-12",
+      "case": "CASE-002",
+      "scenario": "boundary",
+      "complete": true,
+      "engineering_pass": true,
+      "requests": 13,
+      "checks": 10,
+      "limitations": [
+        "病例、量表与依据未经医学审核；不是正式学生或真实平台样本。",
+        "缺适用专科临床依据：病史采集、检查选择、鉴别诊断、诊断、治疗"
+      ]
+    }
+  ],
+  "original_database_unchanged": true
+}

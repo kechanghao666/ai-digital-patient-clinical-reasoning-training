@@ -1,0 +1,96 @@
+{
+  "steps": [
+    {
+      "name": "登录页与合规提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师建班并导入学生，获得一次性初始密码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "布置训练任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首次登录强制改密后进入我的任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学生训练首页展示真实任务与统计",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "问诊 6 轮全部得到回答",
+      "ok": true,
+      "detail": "兜底 0"
+    },
+    {
+      "name": "检查从全院目录选择，不预先给出答案",
+      "ok": true,
+      "detail": "目录 46 项"
+    },
+    {
+      "name": "本病例的检查均已回报",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "病历、鉴别与诊断提交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同次封存训练的评分与五环节反馈可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师待办中心汇总真实复核事项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "班级完成情况显示学生成绩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "从学情进入评分复核；初始裁定合计与原分一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师评分裁定独立保存且保留原分",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "教师反馈复核独立保存并发布",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "病例管理可打开病例",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学生从任务经训练记录和复盘两步读回发布反馈",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无前端脚本错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console_errors": [],
+  "case": "CASE-003"
+}
