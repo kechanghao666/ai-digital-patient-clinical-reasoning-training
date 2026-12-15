@@ -2,7 +2,7 @@
 
 本包已包含从来源平台导出的两个角色。部署者完成步骤 1–3 后，直接按步骤 5 导入本包内的工作副本。步骤 4 供发布者在角色配置变更后重新制作公开包时使用。
 
-安装代码固定为 [f0dd894](https://gitcode.com/kechanghao/AgentsHub/tree/f0dd8945e2169386d17356e7136fda3997f79a8b)。演示随包的五份合成草稿时，在隔离数据目录使用 `APP_ENV=development`，按部署手册配置账号认证。生产教学需使用已审核发布的版本。
+安装代码固定为 [a19b0f2](https://gitcode.com/kechanghao/AgentsHub/tree/a19b0f2a34163cef79d55a90b021aada81d6b0d3)。演示随包的五份合成草稿时，在隔离数据目录使用 `APP_ENV=development`，按部署手册配置账号认证。生产教学需使用已审核发布的版本。
 
 ## 核对工具参数
 
@@ -51,7 +51,7 @@
 - 模型选 `spark-x2.5-1.7b`，病人角色输出预算 256 token。模型自定义请求参数为 `{"thinking":{"type":"disabled"}}`，迁移到不同编号的模型时应重绑该模型对应的覆盖项。
 - 不挂载教学知识库。
 - 必须设置 `allow_chat_metadata=true`。
-- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/f0dd8945e2169386d17356e7136fda3997f79a8b/docs/nexent-integration.md)。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/nexent-integration.md)。
 
 ### 反馈智能体
 
@@ -84,8 +84,8 @@
 
 ## 参考文档
 
-- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/f0dd8945e2169386d17356e7136fda3997f79a8b/docs/nexent-integration.md)
-- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/f0dd8945e2169386d17356e7136fda3997f79a8b/docs/agent-config-draft.md)
-- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/f0dd8945e2169386d17356e7136fda3997f79a8b/docs/deployment.md)
+- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/deployment.md)
 
-可选语音由产品后端本地推理。按[安装说明](https://gitcode.com/kechanghao/AgentsHub/blob/f0dd8945e2169386d17356e7136fda3997f79a8b/docs/voice.md)另装依赖和授权模型，未启用时仍支持文字。
+可选语音由产品后端本地推理。按[安装说明](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/voice.md)另装依赖和授权模型，未启用时仍支持文字。
