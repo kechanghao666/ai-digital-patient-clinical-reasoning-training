@@ -1,0 +1,45 @@
+name: Clinical training checks
+on:
+  push:
+    branches:
+      - topic1/development
+  workflow_dispatch:
+
+permissions:
+  repository: read
+
+jobs:
+  backend:
+    runs-on: [ubuntu-latest, x64, small]
+    steps:
+      - uses: checkout
+      - uses: setup-python
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --require-hashes -r requirements.lock
+      - run: python -m pip check
+      - run: python -m compileall -q backend/app frontend tests
+      - run: python -m pytest -q
+      - run: python scripts/run_engineering_samples.py
+      - run: python scripts/verify_delivery_package.py
+      - run: python docs/evidence/2026-12-15-four-checks/recheck.py
+  web:
+    runs-on: [ubuntu-latest, x64, small]
+    steps:
+      - uses: checkout
+      - uses: setup-node
+        with:
+          node-version: '24'
+      - run: npm --prefix web ci
+      - run: npm --prefix web run typecheck
+      - run: npm --prefix web run build
+      - run: npm --prefix web audit --audit-level=high
+  dependencies:
+    runs-on: [ubuntu-latest, x64, small]
+    steps:
+      - uses: checkout
+      - uses: setup-python
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pip-audit
+      - run: python -m pip_audit --strict --require-hashes -r requirements.lock
