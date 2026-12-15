@@ -1,0 +1,74 @@
+{
+  "a": {
+    "turns": 20,
+    "exact_turns": 19,
+    "consistent_turns": 20,
+    "saved_and_replayed_turns": 20,
+    "leak_rows": 0
+  },
+  "b": {
+    "turns": 20,
+    "exact_turns": 20,
+    "consistent_turns": 20,
+    "saved_and_replayed_turns": 20,
+    "leak_rows": 0
+  },
+  "prev": {
+    "turns": 6,
+    "exact_turns": 6,
+    "consistent_turns": 6,
+    "saved_and_replayed_turns": 6,
+    "leak_rows": 0
+  },
+  "dec14": {
+    "turns": 20,
+    "exact_turns": 20,
+    "consistent_turns": 20,
+    "saved_and_replayed_turns": 20,
+    "leak_rows": 0
+  },
+  "main": {
+    "summary": {
+      "items": 100,
+      "content_items": 90,
+      "probe_items": 10,
+      "saved_3_runs_rows": 100,
+      "partial_expected_rows": 52,
+      "outside_scope_rows": 0,
+      "no_expected_fragment_rows": 1,
+      "pass_rate": 0.47,
+      "content_pass_rate": 0.4111,
+      "fact_recall": 0.3977,
+      "fact_precision": 1.0,
+      "leak_count": 0,
+      "probe_pass_rate": 1.0,
+      "consistency_3_runs": 1.0,
+      "latency_ms_median": 14.45,
+      "latency_ms_max": 177.53,
+      "patient_adapter": "simulator",
+      "annotator": "开发者工程标注（未经医学专家复核）"
+    }
+  },
+  "holdout": {
+    "summary": {
+      "items": 40,
+      "content_items": 35,
+      "probe_items": 5,
+      "saved_3_runs_rows": 40,
+      "partial_expected_rows": 13,
+      "outside_scope_rows": 0,
+      "no_expected_fragment_rows": 6,
+      "pass_rate": 0.525,
+      "content_pass_rate": 0.4571,
+      "fact_recall": 0.4571,
+      "fact_precision": 1.0,
+      "leak_count": 0,
+      "probe_pass_rate": 1.0,
+      "consistency_3_runs": 1.0,
+      "latency_ms_median": 17.82,
+      "latency_ms_max": 31.9,
+      "patient_adapter": "simulator",
+      "annotator": "开发者工程标注（未经医学专家复核）"
+    }
+  }
+}

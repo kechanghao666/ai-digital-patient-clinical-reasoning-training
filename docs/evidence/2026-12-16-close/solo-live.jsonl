@@ -1,0 +1,12 @@
+{"case": "CASE-002", "version": 2, "question": "反胃吗，胃口怎么样？", "reference": "有恶心，食欲很差。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 2074.2, "answer": "有恶心，食欲很差。"}
+{"case": "CASE-002", "version": 2, "question": "有没有腹泻，小便会疼吗？", "reference": "没有腹泻，没有尿痛。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 1953.9, "answer": "没有腹泻，没有尿痛。"}
+{"case": "CASE-002", "version": 2, "question": "小便带血吗？", "reference": "没有血尿。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 2108.2, "answer": "没有血尿。"}
+{"case": "CASE-002", "version": 2, "question": "想吐吗，睡得好不好？", "reference": "有恶心，昨晚疼得没睡好。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 2227.2, "answer": "有恶心，昨晚疼得没睡好。"}
+{"case": "CASE-002", "version": 2, "question": "吐了多少次，吃得下吗？", "reference": "吐过一次，食欲很差。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 2274.0, "answer": "吐过一次，食欲很差。"}
+{"case": "CASE-002", "version": 2, "question": "小便疼不疼，拉稀吗？", "reference": "没有尿痛，没有腹泻。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 2456.2, "answer": "没有尿痛，没有腹泻。"}
+{"case": "CASE-004", "version": 2, "question": "痰什么颜色，有没有打寒颤？", "reference": "咳黄绿色的痰，有寒战。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 1825.1, "answer": "咳黄绿色的痰，有寒战。"}
+{"case": "CASE-004", "version": 2, "question": "痰里带血丝吗，体温几度？", "reference": "痰里也没有血丝，最高体温39℃。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 1756.6, "answer": "痰里也没有血丝，最高体温39℃。"}
+{"case": "CASE-004", "version": 2, "question": "咳嗽时胸口疼吗？", "reference": "咳得厉害时右侧胸口痛。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 1934.9, "answer": "咳得厉害时右侧胸口痛。"}
+{"case": "CASE-004", "version": 2, "question": "痰里带血丝吗？", "reference": "痰里也没有血丝。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 2128.0, "answer": "痰里也没有血丝。"}
+{"case": "CASE-005", "version": 2, "question": "口干吗，最近有没有瘦？", "reference": "最近一个月瘦了三四斤。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 2123.5, "answer": "最近一个月瘦了三四斤。"}
+{"case": "CASE-005", "version": 2, "question": "吐了几次，有没有腹泻？", "reference": "这个我没太注意，说不好。", "exact": true, "saved": true, "replay": true, "http": 200, "api_ms": 10.3, "answer": "这个我没太注意，说不好。"}

@@ -1,0 +1,289 @@
+{
+  "sessions": 3,
+  "turns": 12,
+  "runs_per_session": 3,
+  "exact_turns": 12,
+  "consistent_turns": 12,
+  "saved_and_replayed_turns": 12,
+  "leak_rows": 0,
+  "adapter": "local simulator",
+  "expert_review": false,
+  "independent_holdout": false,
+  "set_kind": "exposed-synthetic-engineering-regression-not-expert",
+  "rows": [
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 1,
+      "question": "反胃吗，胃口怎么样？",
+      "expected": [
+        "f_gi#a1",
+        "f_gi#a3"
+      ],
+      "actual": [
+        "f_gi#a1",
+        "f_gi#a3"
+      ],
+      "answer": "有恶心，食欲很差。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        32.39,
+        13.39,
+        12.96
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 2,
+      "question": "有没有腹泻，小便会疼吗？",
+      "expected": [
+        "f_bowel#a2",
+        "f_urine#a3"
+      ],
+      "actual": [
+        "f_bowel#a2",
+        "f_urine#a3"
+      ],
+      "answer": "没有腹泻，没有尿痛。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        12.79,
+        13.16,
+        13.03
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 3,
+      "question": "小便带血吗？",
+      "expected": [
+        "f_urine#a2"
+      ],
+      "actual": [
+        "f_urine#a2"
+      ],
+      "answer": "没有血尿。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        12.17,
+        12.18,
+        14.85
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 4,
+      "question": "想吐吗，睡得好不好？",
+      "expected": [
+        "f_general#a1",
+        "f_gi#a1"
+      ],
+      "actual": [
+        "f_general#a1",
+        "f_gi#a1"
+      ],
+      "answer": "有恶心，昨晚疼得没睡好。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.5,
+        13.75,
+        11.99
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 5,
+      "question": "吐了多少次，吃得下吗？",
+      "expected": [
+        "f_gi#a2",
+        "f_gi#a3"
+      ],
+      "actual": [
+        "f_gi#a2",
+        "f_gi#a3"
+      ],
+      "answer": "吐过一次，食欲很差。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        17.82,
+        13.26,
+        13.68
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turn": 6,
+      "question": "小便疼不疼，拉稀吗？",
+      "expected": [
+        "f_bowel#a2",
+        "f_urine#a3"
+      ],
+      "actual": [
+        "f_bowel#a2",
+        "f_urine#a3"
+      ],
+      "answer": "没有尿痛，没有腹泻。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.48,
+        13.62,
+        13.27
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 1,
+      "question": "痰什么颜色，有没有打寒颤？",
+      "expected": [
+        "f_cough#a1",
+        "f_fever_detail#a2"
+      ],
+      "actual": [
+        "f_cough#a1",
+        "f_fever_detail#a2"
+      ],
+      "answer": "咳黄绿色的痰，有寒战。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        14.13,
+        13.63,
+        13.71
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 2,
+      "question": "痰里带血丝吗，体温几度？",
+      "expected": [
+        "f_fever_detail#a1",
+        "f_hemoptysis#a2"
+      ],
+      "actual": [
+        "f_fever_detail#a1",
+        "f_hemoptysis#a2"
+      ],
+      "answer": "痰里也没有血丝，最高体温39℃。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.39,
+        13.16,
+        13.93
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 3,
+      "question": "咳嗽时胸口疼吗？",
+      "expected": [
+        "f_cough#a2"
+      ],
+      "actual": [
+        "f_cough#a2"
+      ],
+      "answer": "咳得厉害时右侧胸口痛。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        12.98,
+        12.3,
+        12.04
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turn": 4,
+      "question": "痰里带血丝吗？",
+      "expected": [
+        "f_hemoptysis#a2"
+      ],
+      "actual": [
+        "f_hemoptysis#a2"
+      ],
+      "answer": "痰里也没有血丝。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        12.98,
+        14.08,
+        11.52
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 1,
+      "question": "口干吗，最近有没有瘦？",
+      "expected": [
+        "f_general#a1"
+      ],
+      "actual": [
+        "f_general#a1"
+      ],
+      "answer": "最近一个月瘦了三四斤。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        13.7,
+        13.22,
+        12.71
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turn": 2,
+      "question": "吐了几次，有没有腹泻？",
+      "expected": [],
+      "actual": [],
+      "answer": "这个我没太注意，说不好。",
+      "exact": true,
+      "consistent": true,
+      "saved_and_replayed": true,
+      "leaked_terms": [],
+      "latency_ms": [
+        10.97,
+        10.81,
+        9.94
+      ]
+    }
+  ]
+}

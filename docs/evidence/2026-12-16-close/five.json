@@ -1,0 +1,326 @@
+[
+  {
+    "public_id": "CASE-001",
+    "case_version": 3,
+    "status": "complete",
+    "seal_seq": 11,
+    "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+    "steps": [
+      [
+        "ask:character",
+        1
+      ],
+      [
+        "ask:radiation",
+        2
+      ],
+      [
+        "ask:onset",
+        3
+      ],
+      [
+        "exam:ex_ecg",
+        4
+      ],
+      [
+        "exam:ex_troponin",
+        5
+      ],
+      [
+        "wait:30",
+        6
+      ],
+      [
+        "notes",
+        7
+      ],
+      [
+        "ddx",
+        8
+      ],
+      [
+        "diagnosis",
+        9
+      ],
+      [
+        "treatment:aspirin",
+        10
+      ],
+      [
+        "treatment:reperfusion_pathway",
+        11
+      ]
+    ],
+    "score": 14.0,
+    "feedback": "nexent",
+    "failure": null
+  },
+  {
+    "public_id": "CASE-002",
+    "case_version": 2,
+    "status": "complete",
+    "seal_seq": 14,
+    "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+    "steps": [
+      [
+        "ask:mig",
+        1
+      ],
+      [
+        "ask:onset",
+        2
+      ],
+      [
+        "ask:fever",
+        3
+      ],
+      [
+        "ask:gi",
+        4
+      ],
+      [
+        "ask:hx",
+        5
+      ],
+      [
+        "exam:ex_us",
+        6
+      ],
+      [
+        "exam:ex_cbc",
+        7
+      ],
+      [
+        "exam:ex_urine",
+        8
+      ],
+      [
+        "wait:45",
+        9
+      ],
+      [
+        "notes",
+        10
+      ],
+      [
+        "ddx",
+        11
+      ],
+      [
+        "diagnosis",
+        12
+      ],
+      [
+        "treatment:surgical_consult",
+        13
+      ],
+      [
+        "treatment:fluids_antibiotics",
+        14
+      ]
+    ],
+    "score": 17.0,
+    "feedback": "nexent",
+    "failure": null
+  },
+  {
+    "public_id": "CASE-003",
+    "case_version": 2,
+    "status": "complete",
+    "seal_seq": 15,
+    "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+    "steps": [
+      [
+        "ask:onset",
+        1
+      ],
+      [
+        "ask:sym",
+        2
+      ],
+      [
+        "ask:anti",
+        3
+      ],
+      [
+        "ask:af",
+        4
+      ],
+      [
+        "ask:htn",
+        5
+      ],
+      [
+        "ask:head",
+        6
+      ],
+      [
+        "exam:ex_ct_head",
+        7
+      ],
+      [
+        "exam:ex_glucose",
+        8
+      ],
+      [
+        "exam:ex_ecg",
+        9
+      ],
+      [
+        "wait:15",
+        10
+      ],
+      [
+        "notes",
+        11
+      ],
+      [
+        "ddx",
+        12
+      ],
+      [
+        "diagnosis",
+        13
+      ],
+      [
+        "treatment:stroke_pathway",
+        14
+      ],
+      [
+        "treatment:supportive_care",
+        15
+      ]
+    ],
+    "score": 17.0,
+    "feedback": "nexent",
+    "failure": null
+  },
+  {
+    "public_id": "CASE-004",
+    "case_version": 2,
+    "status": "complete",
+    "seal_seq": 13,
+    "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+    "steps": [
+      [
+        "ask:fever",
+        1
+      ],
+      [
+        "ask:cough",
+        2
+      ],
+      [
+        "ask:dys",
+        3
+      ],
+      [
+        "ask:hx",
+        4
+      ],
+      [
+        "exam:ex_cxr",
+        5
+      ],
+      [
+        "exam:ex_cbc",
+        6
+      ],
+      [
+        "exam:ex_spo2",
+        7
+      ],
+      [
+        "wait:30",
+        8
+      ],
+      [
+        "notes",
+        9
+      ],
+      [
+        "ddx",
+        10
+      ],
+      [
+        "diagnosis",
+        11
+      ],
+      [
+        "treatment:antibiotics",
+        12
+      ],
+      [
+        "treatment:oxygen_support",
+        13
+      ]
+    ],
+    "score": 16.0,
+    "feedback": "nexent",
+    "failure": null
+  },
+  {
+    "public_id": "CASE-005",
+    "case_version": 2,
+    "status": "complete",
+    "seal_seq": 13,
+    "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+    "steps": [
+      [
+        "ask:poly",
+        1
+      ],
+      [
+        "ask:gi",
+        2
+      ],
+      [
+        "ask:hx",
+        3
+      ],
+      [
+        "ask:ins",
+        4
+      ],
+      [
+        "exam:ex_glucose",
+        5
+      ],
+      [
+        "exam:ex_ketone",
+        6
+      ],
+      [
+        "exam:ex_abg",
+        7
+      ],
+      [
+        "wait:20",
+        8
+      ],
+      [
+        "notes",
+        9
+      ],
+      [
+        "ddx",
+        10
+      ],
+      [
+        "diagnosis",
+        11
+      ],
+      [
+        "treatment:fluids_insulin",
+        12
+      ],
+      [
+        "treatment:monitoring",
+        13
+      ]
+    ],
+    "score": 17.0,
+    "feedback": "nexent",
+    "failure": null
+  }
+]

@@ -1,0 +1,338 @@
+[
+  {
+    "question": "有高血压吗？",
+    "total_ms": 10077,
+    "trusted_completion_ms": 10014,
+    "first_event_ms": 389,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有糖尿病吗？",
+    "total_ms": 10828,
+    "trusted_completion_ms": 10781,
+    "first_event_ms": 234,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "以前做过手术吗？",
+    "total_ms": 8593,
+    "trusted_completion_ms": 8531,
+    "first_event_ms": 188,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "当时在干什么？",
+    "total_ms": 8718,
+    "trusted_completion_ms": 8640,
+    "first_event_ms": 328,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有没有腹泻？",
+    "total_ms": 5656,
+    "trusted_completion_ms": 5594,
+    "first_event_ms": 219,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有房颤吗？",
+    "total_ms": 12452,
+    "trusted_completion_ms": 12389,
+    "first_event_ms": 218,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "发热多少度，有没有寒战？",
+    "total_ms": 10672,
+    "trusted_completion_ms": 10610,
+    "first_event_ms": 235,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "既往有糖尿病吗？",
+    "total_ms": 46250,
+    "trusted_completion_ms": 46188,
+    "first_event_ms": 235,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 10,
+      "begin": 5,
+      "rollback": 4,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有高血压吗？",
+    "total_ms": 8000,
+    "trusted_completion_ms": 7936,
+    "first_event_ms": 264,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有糖尿病吗？",
+    "total_ms": 8203,
+    "trusted_completion_ms": 8125,
+    "first_event_ms": 235,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "以前做过手术吗？",
+    "total_ms": 9655,
+    "trusted_completion_ms": 9608,
+    "first_event_ms": 264,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "当时在干什么？",
+    "total_ms": 52640,
+    "trusted_completion_ms": 52609,
+    "first_event_ms": 202,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 10,
+      "begin": 5,
+      "rollback": 4,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有没有腹泻？",
+    "total_ms": 14547,
+    "trusted_completion_ms": 14515,
+    "first_event_ms": 188,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有房颤吗？",
+    "total_ms": 6406,
+    "trusted_completion_ms": 6343,
+    "first_event_ms": 234,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "发热多少度，有没有寒战？",
+    "total_ms": 9984,
+    "trusted_completion_ms": 9952,
+    "first_event_ms": 250,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "既往有糖尿病吗？",
+    "total_ms": 40422,
+    "trusted_completion_ms": 40375,
+    "first_event_ms": 218,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 8,
+      "begin": 4,
+      "rollback": 3,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有高血压吗？",
+    "total_ms": 11453,
+    "trusted_completion_ms": 11406,
+    "first_event_ms": 186,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有糖尿病吗？",
+    "total_ms": 20297,
+    "trusted_completion_ms": 20265,
+    "first_event_ms": 155,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 4,
+      "begin": 2,
+      "rollback": 1,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "以前做过手术吗？",
+    "total_ms": 16468,
+    "trusted_completion_ms": 16438,
+    "first_event_ms": 171,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 4,
+      "begin": 2,
+      "rollback": 1,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "当时在干什么？",
+    "total_ms": 15328,
+    "trusted_completion_ms": 15297,
+    "first_event_ms": 188,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 4,
+      "begin": 2,
+      "rollback": 1,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有没有腹泻？",
+    "total_ms": 5718,
+    "trusted_completion_ms": 5686,
+    "first_event_ms": 186,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "有房颤吗？",
+    "total_ms": 10125,
+    "trusted_completion_ms": 10093,
+    "first_event_ms": 171,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "发热多少度，有没有寒战？",
+    "total_ms": 10984,
+    "trusted_completion_ms": 10936,
+    "first_event_ms": 186,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  },
+  {
+    "question": "既往有糖尿病吗？",
+    "total_ms": 9686,
+    "trusted_completion_ms": 9640,
+    "first_event_ms": 202,
+    "workspace_retry_ms": null,
+    "attempt_summary": {
+      "total": 2,
+      "begin": 1,
+      "rollback": 0,
+      "commit": 1,
+      "unknown": 0
+    }
+  }
+]
