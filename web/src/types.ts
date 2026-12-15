@@ -3,7 +3,7 @@
 export interface CaseSummary {
   public_id: string; version: number; title: string; specialty: string;
   department_code: string | null; subspecialty_code: string | null;
-  chief_complaint: string; review_status: string;
+  chief_complaint: string; review_status: string; workload?: string; skills?: string[]; department_terms?: string[];
   patient?: { age: number | null; sex: string | null };
 }
 export interface SessionSummary {
@@ -65,7 +65,7 @@ export interface TodoEntry {
 export interface TrainingEvent {
   event_id: string; request_id: string; seq: number; action: string; intent: string | null; sim_time: number;
   result: {
-    answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
+    history_status?: string; answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
     exam_results?: { name: string; result: string | null }[]; clinical_updates?: string[]; diagnosis?: string;
     candidates?: DifferentialDraft[]; treatment?: { treatment_id: string; confirm_execution: boolean };
   };
@@ -241,11 +241,13 @@ export interface DepartmentCoverage {
     selectable_level_2_without_cases: number;
   };
   departments: {
+    construction_priority?: string; organization?: {name?:string};
     code: string; name: string; level: number; catalog_status: string;
     enabled: boolean; enabled_state: string;
     case_ids: string[]; case_count: number; version_count: number;
     has_cases: boolean; has_full_training_evidence: boolean; has_medical_review: boolean;
     subspecialties: {
+      construction_priority?: string; organization?: {name?:string; parent?:string};
       code: string; name: string; level: number; catalog_status: string;
       enabled: boolean; enabled_state: string;
       case_ids: string[]; case_count: number; version_count: number;
@@ -253,7 +255,7 @@ export interface DepartmentCoverage {
     }[];
   }[];
   reference_only: { code: string; name: string; kind: string; disposition: string }[];
-  unresolved: { item_key: string; name: string; status: string; disposition: string }[];
+  unresolved: { local_registration_code?:string; local_registration_source?:string; item_key: string; name: string; status: string; disposition: string }[];
   cases: DepartmentCoverageCase[];
 }
 export interface ScoreBasisSource {

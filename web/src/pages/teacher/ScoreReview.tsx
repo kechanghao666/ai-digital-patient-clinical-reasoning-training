@@ -49,8 +49,10 @@ export function Lookup({ params, onLoad, title }: { params: URLSearchParams; onL
   </form></Panel>;
 }
 
+import { useWorkload } from "./workload";
 export function ScoreReview({ params }: { params: URLSearchParams }) {
   const [record, setRecord] = useState<Record_ | null>(null);
+  useWorkload("评分复核", !!record);
   const [decisions, setDecisions] = useState<Decision[]>([]);
   const [selectedItem, setSelectedItem] = useState("");
   const [reason, setReason] = useState("");

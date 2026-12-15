@@ -173,6 +173,8 @@ interface SnapshotData {
     review: { revision: number; total_score: number; max_score: number } | null }[];
 }
 
+import { PolicyPreview } from "./PolicyPreview";
+
 function GradeSnapshots({ classId, course }: { classId: string; course?: CourseRow }) {
   const url = `/api/teacher/classes/${enc(classId)}/gradebook/snapshots`;
   const { data, error, reload } = useLoad(() => get<SnapshotMeta[]>(url), [url]);
@@ -340,6 +342,7 @@ function ClassDetail({ classId }: { classId: string }) {
         <button aria-pressed={tab === "students"} onClick={() => setTab("students")}>学生名单</button>
         <button aria-pressed={tab === "snapshots"} onClick={() => setTab("snapshots")}>成绩快照</button>
       </div>
+      {tab === "snapshots" && <Panel title="轮转、带教与补考预演"><PolicyPreview key={classId} classId={classId} groups={data.groups} tasks={data.assignments} members={data.members}/></Panel>}
       {tab === "snapshots" && <GradeSnapshots key={classId} classId={classId} course={courses?.find(c => c.id === data.course_id)} />}
 
       {tab === "tasks" && <>

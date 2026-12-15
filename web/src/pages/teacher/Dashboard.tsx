@@ -19,7 +19,7 @@ interface CaseRow {
   average_ratio: number | null; stage_ratios: Record<string, number | null>;
   frequently_lost: { item_id: string; stage: string; description: string; attempts: number; lost: number; loss_rate: number }[];
 }
-interface Data { overview: { trainings: number; students: number; sealed: number; needs_review: number; average_ratio: number | null }; cases: CaseRow[]; trainings: Training[]; notice: string; }
+interface Data { practice_progress?: {items: {stage:string; skill:string; students:number; pairs:number; before:number; after:number; improved:number}[]; incomparable:number}; overview: { trainings: number; students: number; sealed: number; needs_review: number; average_ratio: number | null }; cases: CaseRow[]; trainings: Training[]; notice: string; }
 interface Budget {
   daily_turn_limit: number; turns_today: number | null; exceeded: boolean | null; notice: string;
 }
@@ -45,6 +45,7 @@ const KIND_TAG: Record<TodoEntry["kind"], string> = {
   appeal: "学生异议", needs_review: "系统无法判定", feedback_pending: "反馈待发布",
 };
 
+import { workload } from "./workload";
 export function Dashboard({ params }: { params: URLSearchParams }) {
   const classId = params.get("class_id") || "";
   const local = getIdentity()?.mode === "local";
@@ -111,6 +112,13 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
           <button className="btn" onClick={() => { reload(); reloadObs(); reloadTodo(); }}>刷新</button>
         </div>
       </div>
+      {data.practice_progress && <details className="fold"><summary>同能力再练成效</summary><div className="stack">
+        <p>仅统计同一学生已封存的配对目标项，按每对原始分得分率平均；不可比 {data.practice_progress.incomparable} 对。</p>
+        {!data.practice_progress.items.length && <p>当前范围还没有可比较的再练记录。</p>}
+        {data.practice_progress.items.map(item=><div key={item.stage+item.skill}>
+          <b>{item.stage} · {item.skill}</b>　{item.students} 人，{item.pairs} 对，{pct(item.before)} → {pct(item.after)}，提升 {item.improved} 对
+        </div>)}
+      </div></details>}
       <div className="metric-grid teacher-overview-metrics">
         <button className="metric-card" onClick={() => setReviewOnly(false)}><span>训练总数</span><strong>{o.trainings}</strong><small>{o.students} 名学生参与</small></button>
         <button className="metric-card" onClick={() => setReviewOnly(false)}><span>已完成</span><strong>{o.sealed}</strong><small>已封存训练</small></button>
@@ -146,6 +154,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
         {([["训练次数", o.trainings], ["学生", o.students], ["已提交", o.sealed], ["待复核", o.needs_review], ["平均得分率", pct(o.average_ratio)]] as const).map(([k, v]) =>
           <div key={k}><div className="faint">{k}</div><div style={{ fontSize: 20, fontWeight: 600 }} className="num">{v}</div></div>)}
       </div></section>
+      <Panel title="我的教学用时估算"><p>{workload()}</p><small>本机当前账号累计。仅计前台相邻操作间隔，超过一分钟不计；不作为考勤。</small></Panel>
       <Panel title="模型调用观测" flush>
         <div className="panel-body" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
           <input className="input" style={{ width: 150 }} placeholder="病例编号（内部ID）" value={obsCase} aria-label="观测病例筛选"

@@ -109,7 +109,13 @@ try {
   ok("超长校对不能追加", await apply.isDisabled());
   await edit.fill("心率 75 次/分\n血钾：");
   ok("确认前未写入", await reason.inputValue() === "已有说明");
+  const archive = page.getByRole("button", {name:"确认后下载原图、原始识别与校对稿"});
+  ok("未确认不能导出校对记录", await archive.isDisabled());
   await apply.click();
+  const [ocrDownload] = await Promise.all([page.waitForEvent("download"), archive.click()]);
+  const ocrCopy = JSON.parse(await readFile(await ocrDownload.path(), "utf8"));
+  ok("校对记录分别保存原图、原文、确认稿", ocrCopy.original_data_url === await page.getByAltText("检查单原图").getAttribute("src") &&
+    ocrCopy.raw_text === "心率 78 次/分\n血钾：" && ocrCopy.confirmed_text === "心率 75 次/分\n血钾：");
   ok("保留原文及空栏", await reason.inputValue() === "已有说明\n检查单（教师核对）：心率 75 次/分\n血钾：" &&
     await page.getByText(/心率 78 次/).count() > 0);
   await context.unroute("**/api/teacher/feedback/probe?*");
@@ -253,15 +259,27 @@ try {
     stack.child.stdin.write(command + "\n");
   });
   await page.goto(stack.base + "/#/teacher/cases");
+  const catalog = page.locator("details").filter({has:page.getByText("地方登记编码参考（不自动启用）",{exact:true})});
+  await catalog.locator("summary").click();
+  ok("地方登记示例五项不作为全国目录", (await catalog.locator("a").allTextContents()).sort().join(",") === "07.07,14.01,14.02,14.03,14.04");
+  const priority = page.locator("details").filter({has:page.getByText("科室病例建设优先级", {exact:true})});
+  await priority.locator(":scope > summary").click();
+  ok("建设优先级覆盖参考一级科室", await priority.locator("details").count() === 34);
   const basis = heading("评分环节依据");
   for (const [number, located, candidates, slug] of [
-    ["003", 5, 7, "stroke"], ["004", 3, 9, "pneumonia"], ["005", 2, 10, null], ["002", 7, 6, null],
+    ["003", 5, 7, "stroke"], ["004", 4, 8, "pneumonia"], ["005", 2, 10, null], ["002", 7, 6, null],
   ]) {
     await page.locator("button.list-item").filter({hasText:"CASE-" + number}).filter({hasText:"v2"}).click();
     await basis.getByText(new RegExp(`已定位 ${located} / 候选 ${candidates}`)).waitFor();
     const links = basis.locator(`a[href="https://www.nhlbi.nih.gov/health/${slug}/diagnosis"]`);
     ok("CASE-" + number + " 逐项裁定说明及新增来源", await basis.getByText(/待裁定项/).count() === candidates
-       && (!slug || await links.count() === 1));
+       && (!slug || await links.count() === (number === "004" ? 3 : 1)));
+    if (number === "004") {
+      for (const id of ["ex_cbc", "f_hx", "community_acquired_pneumonia"]) {
+        const row = basis.locator("tbody tr").filter({has:page.getByText(id, {exact:true})});
+        ok(id + " 绑定肺炎诊断资料", await row.locator('a[href="https://www.nhlbi.nih.gov/health/pneumonia/diagnosis"]').count() === 1);
+      }
+    }
   }
   for (const [version, located, candidate] of [[2, 7, 6], [1, 0, 0]]) {
     await page.locator("button.list-item").filter({hasText:"CASE-002"}).filter({hasText:`v${version}`}).click();

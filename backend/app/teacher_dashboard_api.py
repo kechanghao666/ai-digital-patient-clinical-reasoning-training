@@ -18,6 +18,7 @@ from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .history_coverage import history_coverage
+from .learning_analysis import practice_progress
 from .integration.turns import empty_stats
 from .teacher_scope import teacher_member_ids
 
@@ -145,6 +146,7 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                   and history.get(state.session_id, {}) is not None]
         people = get_accounts().directory(state.owner_id for state in states)
         result = build_dashboard(states, get_cases().get, people, get_score_reviews)
+        result["practice_progress"] = practice_progress(states, get_cases().get)
         for training in result["trainings"]:
             training.update(history.get(training["session_id"], {}))
         return result
@@ -188,6 +190,7 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                 "assignment_id": link.get("assignment_id"), "assignment_title": link.get("assignment_title", ""),
                 "assignment_archived": link.get("assignment_archived", False),
                 "case_public_id": case.public_id, "case_version": case.version, "title": case.title,
+                "sealed_at": snapshot.generated_at.isoformat() if snapshot else None,
                 "sealed": state.sealed, "status": "已封存" if state.sealed else "进行中",
                 "score_status": snapshot.status if snapshot else None,
                 "total_score": snapshot.total_score if snapshot else None,

@@ -166,6 +166,11 @@ def test_practice_run_and_comparison_with_comparable_items(env):
     api.client.post(f"/api/sessions/{second}/ask", headers=student,
                     json={"request_id": "q1", "question": "胸痛是什么时候开始的？"})
     api.client.post(f"/api/sessions/{second}/seal", headers=student, json={"request_id": "s1"})
+    progress = api.client.get("/api/teacher/dashboard", headers=teacher).json()["practice_progress"]
+    assert len(progress["items"]) == 1
+    tracked = progress["items"][0]
+    assert tracked["skill"] == "询问起病时间和诱因" and tracked["pairs"] == tracked["students"] == 1
+    assert tracked["before"] == 0
     # 对照：可比项包含「询问起病时间和诱因」，其余列为不可比。
     response = api.client.get(f"/api/sessions/{first}/practice-comparison?other={second}",
                               headers=student)

@@ -68,6 +68,7 @@ function TrainingImpactList({ url, version }: { url: string; version: number }) 
   </div>;
 }
 
+import { useWorkload } from "./workload";
 export function CaseManager({ selected }: { selected?: string }) {
   const { data: versions, error, reload } = useLoad(() => get<Version[]>("/api/teacher/cases"), []);
   const { data: deptCatalog, error: deptCatalogError } = useLoad(() => get<DepartmentCatalog>("/api/teacher/department-catalog"), []);
@@ -76,6 +77,7 @@ export function CaseManager({ selected }: { selected?: string }) {
   const { data: qualifications, error: qualificationError, reload: reloadQualifications } = useLoad(() => get<Qualifications>("/api/teacher/reviewer-qualifications"), []);
   const [current, setCurrent] = useState<Version | null>(null);
   const [draft, setDraft] = useState<CaseJson | null>(null);
+  useWorkload("病例建设", !!draft);
   const [advanced, setAdvanced] = useState(false);
   const [jsonText, setJsonText] = useState<Record<string, string>>({});
   const [issues, setIssues] = useState<{ valid?: boolean; issues: Issue[] } | null>(null);
@@ -332,8 +334,23 @@ export function CaseManager({ selected }: { selected?: string }) {
               ))}
             </div>
           </details>
+          <details>
+            <summary>科室病例建设优先级</summary>
+            <p>按参考科目统计，院内调整的归属单独列示。优先为已启用且没有病例的科室建例。</p>
+            {departmentCoverage.departments.map(d => <details key={d.code}>
+              <summary>{d.code} {d.organization?.name || d.name} · {d.construction_priority || d.enabled_state}</summary>
+              {d.subspecialties.map(s => <p key={s.code}>{s.code} {s.organization?.name || s.name}
+                {s.organization?.parent && s.organization.parent !== d.code ? "（院内归属："+s.organization.parent+"）" : ""}
+                · {s.case_count} 例 · {s.construction_priority || s.enabled_state}</p>)}
+            </details>)}
+          </details>
+          <details>
+            <summary>地方登记编码参考（不自动启用）</summary>
+            {departmentCoverage.unresolved.map(s => <p key={s.item_key}>{s.name}　
+              {s.local_registration_code ? <a href={s.local_registration_source} target="_blank" rel="noreferrer">{s.local_registration_code}</a> : s.disposition}</p>)}
+          </details>
           <div className="faint">
-            {departmentCoverage.totals.coded_rows_verified} 个编码已核对，另 {departmentCoverage.totals.candidate_unresolved} 个候选项的统计归属待核；算术合计 {departmentCoverage.totals.arithmetic_total}，官方逐项确认未完成。详见 docs/科室病例覆盖清单.md。
+            {departmentCoverage.totals.coded_rows_verified} 个编码已核对，另 {departmentCoverage.totals.candidate_unresolved} 个候选项的统计归属待核；算术合计 {departmentCoverage.totals.arithmetic_total}，尚不能确认这些地方登记项是否计入全国总数。
           </div>
         </div>
       </Panel>}

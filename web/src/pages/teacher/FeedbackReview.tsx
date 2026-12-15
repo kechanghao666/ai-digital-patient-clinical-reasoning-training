@@ -45,8 +45,10 @@ interface BasisScope { case_id: string; case_version: number; stage: string | nu
 interface BasisSearchResponse { available: boolean; reason?: string; status?: string; notice?: string; scope?: BasisScope; results: BasisSearchResult[]; }
 interface RerankResponse { available: boolean; reranked: boolean; reason?: string; status?: string; notice?: string; scope?: BasisScope; results: RerankResult[]; original_order?: string[]; }
 
+import { useWorkload } from "./workload";
 export function FeedbackReview({ params }: { params: URLSearchParams }) {
   const [record, setRecord] = useState<FbRecord | null>(null);
+  useWorkload("反馈复核", !!record);
   const [generating, setGenerating] = useState(false);
   const [items, setItems] = useState<FbItem[]>([]);
   const [reason, setReason] = useState("");
@@ -465,6 +467,12 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
                 </div>
                 {ocrMsg && <Msg tone="warn">{ocrMsg}</Msg>}
                 {ocrDraft && <div className="stack" style={{ gap: 6 }}>
+                  <button type="button" className="btn" disabled={!applied} onClick={() => {
+                    const file = new Blob([JSON.stringify({original_data_url:ocrImage, raw_text:ocrDraft, confirmed_text:corrected},null,2)],{type:"application/json"});
+                    const link = document.createElement("a"); link.href = URL.createObjectURL(file);
+                    link.download = "检查单核对记录.json"; link.click();
+                    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+                  }}>确认后下载原图、原始识别与校对稿</button>
                   <div className="faint">原始识别文本，未经核对。请对照原图保留空栏。</div>
                   <img src={ocrImage} alt="检查单原图" style={{ width: "100%", height: "auto" }} />
                   <div className="small muted" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{ocrDraft}</div>
