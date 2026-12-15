@@ -1,0 +1,854 @@
+[
+  {
+    "case": "STEMI-001 v3",
+    "stage": "病史采集",
+    "item_id": "f_pain_character",
+    "description": "询问胸痛性质",
+    "weight": 1.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_chest_pain_history"
+    ],
+    "sources": [
+      "src_aha_acc_chest_pain_2021",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "病史采集",
+    "item_id": "f_pain_radiation",
+    "description": "询问疼痛放射",
+    "weight": 1.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_chest_pain_history"
+    ],
+    "sources": [
+      "src_aha_acc_chest_pain_2021",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "病史采集",
+    "item_id": "f_pain_onset",
+    "description": "询问起病时间和诱因",
+    "weight": 1.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_chest_pain_history"
+    ],
+    "sources": [
+      "src_aha_acc_chest_pain_2021",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "检查选择",
+    "item_id": "ex_ecg",
+    "description": "优先开立心电图",
+    "weight": 2.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_ecg_first"
+    ],
+    "sources": [
+      "src_aha_acc_chest_pain_2021",
+      "src_esc_acs_2023",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "检查选择",
+    "item_id": "ex_troponin",
+    "description": "开立肌钙蛋白",
+    "weight": 1.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_troponin_role"
+    ],
+    "sources": [
+      "src_esc_acs_2023",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "鉴别诊断",
+    "item_id": "aortic_dissection",
+    "description": "提供主动脉夹层的支持/反对证据",
+    "weight": 1.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_ddx_aortic_dissection"
+    ],
+    "sources": [
+      "src_acc_aha_aortic_2022",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "鉴别诊断",
+    "item_id": "pulmonary_embolism",
+    "description": "提供肺栓塞的支持/反对证据",
+    "weight": 1.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_ddx_pulmonary_embolism"
+    ],
+    "sources": [
+      "src_esc_pe_2019",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "诊断",
+    "item_id": "stemi",
+    "description": "提交急性ST段抬高型心肌梗死方向",
+    "weight": 2.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_stemi_ecg_criteria",
+      "kb_troponin_role"
+    ],
+    "sources": [
+      "src_csc_stemi_2019",
+      "src_esc_acs_2023",
+      "src_stemi_2025_acs",
+      "src_udmi_2018"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "治疗",
+    "item_id": "aspirin",
+    "description": "确认执行阿司匹林动作（适用条件待审核）",
+    "weight": 1.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_aspirin_consideration"
+    ],
+    "sources": [
+      "src_esc_acs_2023",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "STEMI-001 v3",
+    "stage": "治疗",
+    "item_id": "reperfusion_pathway",
+    "description": "确认启动再灌注路径",
+    "weight": 2.0,
+    "status": "existing_draft",
+    "basis_ids": [
+      "kb_reperfusion_timing"
+    ],
+    "sources": [
+      "src_csc_stemi_2019",
+      "src_esc_acs_2023",
+      "src_stemi_2025_acs"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_pain_migration",
+    "description": "询问疼痛部位及是否转移",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_appy_migration"
+    ],
+    "sources": [
+      "src_nsw_cin_2011"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_onset",
+    "description": "询问起病时间和诱因",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_appy_onset"
+    ],
+    "sources": [
+      "src_nsw_cin_2011",
+      "src_qld_pccm_2025"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_fever",
+    "description": "询问是否发热",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_appy_fever"
+    ],
+    "sources": [
+      "src_qld_pccm_2025"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_gi",
+    "description": "询问恶心呕吐和食欲",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_appy_gi"
+    ],
+    "sources": [
+      "src_qld_pccm_2025"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_hx",
+    "description": "询问既往史、手术史和过敏史",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_appy_hx"
+    ],
+    "sources": [
+      "src_nsw_ecat_abdominal"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_us",
+    "description": "开立腹部超声",
+    "weight": 2.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_appy_exam"
+    ],
+    "sources": [
+      "src_appy_wses_2025"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_cbc",
+    "description": "开立血常规",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_appy_cbc"
+    ],
+    "sources": [
+      "src_niddk_appy_2021",
+      "src_nsw_ecat_abdominal"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_urine",
+    "description": "开立尿常规以评估泌尿系统原因",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_appy_urine"
+    ],
+    "sources": [
+      "src_niddk_appy_2021",
+      "src_nsw_ecat_abdominal"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "鉴别诊断",
+    "item_id": "ureteral_stone",
+    "description": "提供输尿管结石的反对证据",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_appy_ddx"
+    ],
+    "sources": [
+      "src_appy_wses_2025"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "鉴别诊断",
+    "item_id": "gastroenteritis",
+    "description": "提供急性胃肠炎的支持与反对证据",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_appy_ddx"
+    ],
+    "sources": [
+      "src_appy_wses_2025"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "诊断",
+    "item_id": "acute_appendicitis",
+    "description": "提交急性阑尾炎",
+    "weight": 2.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_appy_diagnosis"
+    ],
+    "sources": [
+      "src_appy_wses_2025"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "治疗",
+    "item_id": "surgical_consult",
+    "description": "确认请普外科会诊并准备手术",
+    "weight": 2.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_appy_treatment"
+    ],
+    "sources": [
+      "src_appy_wses_2025"
+    ]
+  },
+  {
+    "case": "APPY-001 v2",
+    "stage": "治疗",
+    "item_id": "fluids_antibiotics",
+    "description": "确认禁食、补液并使用抗生素",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_appy_treatment"
+    ],
+    "sources": [
+      "src_appy_wses_2025"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_onset_time",
+    "description": "询问起病的具体时间",
+    "weight": 2.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_stroke_onset"
+    ],
+    "sources": [
+      "src_can_stroke_ed_2022",
+      "src_can_stroke_ems_2022"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_symptom_detail",
+    "description": "询问具体症状表现",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_stroke_f_symptom_detail"
+    ],
+    "sources": [
+      "src_nhlbi_stroke"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_anticoag",
+    "description": "询问抗凝药、出血和手术外伤史",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_stroke_anticoag"
+    ],
+    "sources": [
+      "src_can_stroke_ed_2022",
+      "src_stroke_aha_2026"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_hx_af",
+    "description": "询问房颤等心脏病史",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_stroke_history"
+    ],
+    "sources": [
+      "src_stroke_aha_2026"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_ct_head",
+    "description": "开立头颅CT平扫",
+    "weight": 2.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_stroke_ct_head"
+    ],
+    "sources": [
+      "src_stroke_aha_2026"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_glucose",
+    "description": "开立快速血糖以排除低血糖",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_stroke_glucose"
+    ],
+    "sources": [
+      "src_can_stroke_ed_2022",
+      "src_stroke_aha_2026"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_ecg",
+    "description": "开立心电图评估心律",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_stroke_ecg"
+    ],
+    "sources": [
+      "src_can_stroke_ed_2022",
+      "src_stroke_aha_2026"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "鉴别诊断",
+    "item_id": "intracerebral_hemorrhage",
+    "description": "提供脑出血的支持与反对证据",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_stroke_ddx"
+    ],
+    "sources": [
+      "src_stroke_aha_2026"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "鉴别诊断",
+    "item_id": "hypoglycemia",
+    "description": "提供低血糖的反对证据",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_stroke_ddx_hypoglycemia"
+    ],
+    "sources": [
+      "src_can_stroke_ed_2022"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "诊断",
+    "item_id": "acute_ischemic_stroke",
+    "description": "提交急性缺血性卒中",
+    "weight": 2.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_stroke_diagnosis"
+    ],
+    "sources": [
+      "src_stroke_aha_2026"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "治疗",
+    "item_id": "stroke_pathway",
+    "description": "确认启动卒中绿色通道并评估再灌注",
+    "weight": 2.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_stroke_pathway"
+    ],
+    "sources": [
+      "src_can_stroke_ed_2022"
+    ]
+  },
+  {
+    "case": "STROKE-001 v2",
+    "stage": "治疗",
+    "item_id": "supportive_care",
+    "description": "确认监护与支持治疗",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_stroke_treatment"
+    ],
+    "sources": [
+      "src_stroke_aha_2026"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_fever_detail",
+    "description": "询问发热程度和寒战",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_cap_history"
+    ],
+    "sources": [
+      "src_cap_ats_2025",
+      "src_cap_ats_idsa_2019"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_cough",
+    "description": "询问咳嗽、咳痰和胸痛",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_cap_history"
+    ],
+    "sources": [
+      "src_cap_ats_2025",
+      "src_cap_ats_idsa_2019"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_dyspnea",
+    "description": "询问气短和呼吸困难",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_cap_history"
+    ],
+    "sources": [
+      "src_cap_ats_2025",
+      "src_cap_ats_idsa_2019"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_hx",
+    "description": "询问吸烟史、基础病和过敏史",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_cap_history_f_hx"
+    ],
+    "sources": [
+      "src_nhlbi_pneumonia"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_cxr",
+    "description": "开立胸部X线",
+    "weight": 2.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_cap_cxr"
+    ],
+    "sources": [
+      "src_cap_idsa_ats_2007"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_cbc",
+    "description": "开立血常规评估感染",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_pneumonia_ex_cbc"
+    ],
+    "sources": [
+      "src_nhlbi_pneumonia"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_spo2",
+    "description": "测量血氧饱和度评估严重度",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_cap_spo2"
+    ],
+    "sources": [
+      "src_cap_idsa_ats_2007"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "鉴别诊断",
+    "item_id": "acute_bronchitis",
+    "description": "提供急性支气管炎的支持与反对证据",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_cap_ddx"
+    ],
+    "sources": [
+      "src_cap_ats_2025"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "鉴别诊断",
+    "item_id": "pulmonary_embolism",
+    "description": "提供肺栓塞的支持与反对证据",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_cap_ddx"
+    ],
+    "sources": [
+      "src_cap_ats_2025"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "诊断",
+    "item_id": "community_acquired_pneumonia",
+    "description": "提交社区获得性肺炎",
+    "weight": 2.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_cap_diagnosis"
+    ],
+    "sources": [
+      "src_cap_ats_2025",
+      "src_nhlbi_pneumonia"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "治疗",
+    "item_id": "antibiotics",
+    "description": "确认开始经验性抗感染治疗",
+    "weight": 2.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_cap_antibiotics"
+    ],
+    "sources": [
+      "src_nice_ng250"
+    ]
+  },
+  {
+    "case": "CAP-001 v2",
+    "stage": "治疗",
+    "item_id": "oxygen_support",
+    "description": "确认吸氧并监测血氧",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_cap_treatment"
+    ],
+    "sources": [
+      "src_cap_ats_2025"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_polyuria",
+    "description": "询问多饮多尿",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_history"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_gi",
+    "description": "询问恶心呕吐和腹痛",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_history"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_hx",
+    "description": "询问糖尿病史和用药",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_history"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "病史采集",
+    "item_id": "f_insulin",
+    "description": "询问诱因和胰岛素是否中断",
+    "weight": 2.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_history"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_glucose",
+    "description": "开立快速血糖",
+    "weight": 1.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_dka_glucose"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_ketone",
+    "description": "开立血酮体或尿酮体",
+    "weight": 2.0,
+    "status": "source_located",
+    "basis_ids": [
+      "sb_dka_ketone"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "检查选择",
+    "item_id": "ex_abg",
+    "description": "开立动脉血气分析评估酸碱状态",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_exam"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "鉴别诊断",
+    "item_id": "gastroenteritis",
+    "description": "提供急性胃肠炎的支持与反对证据",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_ddx"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "鉴别诊断",
+    "item_id": "hyperosmolar_state",
+    "description": "提供高渗高血糖状态的支持与反对证据",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_ddx"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "诊断",
+    "item_id": "diabetic_ketoacidosis",
+    "description": "提交糖尿病酮症酸中毒",
+    "weight": 2.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_diagnosis"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "治疗",
+    "item_id": "fluids_insulin",
+    "description": "确认补液并启动胰岛素治疗",
+    "weight": 2.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_treatment"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  },
+  {
+    "case": "DKA-001 v2",
+    "stage": "治疗",
+    "item_id": "monitoring",
+    "description": "确认转入监护并监测电解质",
+    "weight": 1.0,
+    "status": "candidate_literature",
+    "basis_ids": [
+      "sb_dka_treatment"
+    ],
+    "sources": [
+      "src_dka_2024"
+    ]
+  }
+]

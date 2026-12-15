@@ -86,7 +86,7 @@
       "title": "加拿大卒中最佳实践：急诊初评与管理",
       "version_or_date": "2022，第七版",
       "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
-      "locator": "第 4.1、4.4、4.5 节"
+      "locator": "第 4 节总推荐及第 4.1、4.2、4.4、4.5 节"
     },
     {
       "source_id": "src_can_stroke_ems_2022",
@@ -393,6 +393,39 @@
         "stages": [
           "诊断"
         ]
+      }
+    },
+    {
+      "basis_id": "sb_stroke_pathway",
+      "title": "疑似急性卒中的快速分诊和再灌注资格评估",
+      "source_ids": [
+        "src_can_stroke_ed_2022"
+      ],
+      "support": "加拿大卒中最佳实践第 4 节支持疑似卒中立即进入快速评估流程，并评估静脉溶栓或血管内治疗的适用性。启动流程和实施再灌注是不同动作。",
+      "conditions": "本例有突发言语含糊、单侧无力；主诉时长与患者口述有差异，不能直接据此判定治疗资格。",
+      "exceptions": "流程启动不应解释成必须先等影像结果。实际治疗另需影像、时间、禁忌等评估，不能从本项得分推定。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "两项合并计分及病例内时间描述需要教学复核。"
+      ],
+      "source_quality": "located",
+      "applies_to": {
+        "cases": [
+          "STROKE-001"
+        ],
+        "versions": {
+          "STROKE-001": [
+            2
+          ]
+        },
+        "stages": [
+          "治疗"
+        ],
+        "item_id": "stroke_pathway"
+      },
+      "located_references": {
+        "src_can_stroke_ed_2022": "急诊评估第 4 节开头推荐 1、2，§4.1 推荐 2–3（超急性卒中流程和快速评估），§4.2 推荐 2、4（考虑再灌注时的影像评估）。"
       }
     },
     {
@@ -1626,11 +1659,12 @@
         },
         "治疗": {
           "basis_ids": [
+            "sb_stroke_pathway",
             "sb_stroke_treatment"
           ],
           "items": {
             "stroke_pathway": [
-              "sb_stroke_treatment"
+              "sb_stroke_pathway"
             ],
             "supportive_care": [
               "sb_stroke_treatment"
@@ -1938,8 +1972,7 @@
           "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
         },
         "stroke_pathway": {
-          "teaching_setting": "待裁定项：核定启动通道及评估再灌注的操作证据，避免与已实施再灌注混淆。",
-          "support": "登记来源供核查。尚无足以验证该项完整评分条件的逐项依据。"
+          "teaching_setting": "本版按确认执行绿色通道和再灌注评估的组合动作计 2 分。该权重、仅计划不计分及模拟时间均为教学设定，不表示已经实施再灌注。"
         },
         "supportive_care": {
           "teaching_setting": "待裁定项：需确定监护与支持治疗分别可接受的证据，不能只用笼统指令代替。",

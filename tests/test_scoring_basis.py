@@ -64,8 +64,8 @@ def test_five_latest_cases_have_item_level_scoring_basis():
             assert data["summary"]["items_with_candidate_literature"] == 8
             assert data["summary"]["items_existing_draft"] == 0
         elif case_id == "STROKE-001":
-            assert data["summary"]["items_with_specific_location"] == 5
-            assert data["summary"]["items_with_candidate_literature"] == 7
+            assert data["summary"]["items_with_specific_location"] == 6
+            assert data["summary"]["items_with_candidate_literature"] == 6
             assert data["summary"]["items_existing_draft"] == 0
         elif case_id == "STEMI-001":
             assert data["summary"]["items_with_specific_location"] == 0
@@ -161,6 +161,7 @@ def test_stroke_sources_match_scoring_actions_and_keep_composite_pending():
         ("ex_ecg", "sb_stroke_ecg", "3.3"),
         ("f_symptom_detail", "sb_stroke_f_symptom_detail", "Medical history"),
         ("f_onset_time", "sb_stroke_onset", "3.2"),
+        ("stroke_pathway", "sb_stroke_pathway", "4.1"),
     ]:
         assert items[key]["status"] == "source_located"
         record = items[key]["basis"][0]
@@ -169,6 +170,9 @@ def test_stroke_sources_match_scoring_actions_and_keep_composite_pending():
         assert all(source["located_reference"] for source in record["sources"])
         assert record["clinical_review_status"] == "pending"
 
+    assert stages["治疗"]["status"] == "partial"
+    assert items["supportive_care"]["status"] == "candidate_literature"
+    assert "不表示已经实施" in items["stroke_pathway"]["basis"][0]["teaching_setting"]
     composite = items["f_anticoag"]
     assert composite["status"] == "candidate_literature"
     assert all(word in composite["basis"][0]["support"] for word in ("抗凝", "出血", "手术", "外伤"))
