@@ -1,5 +1,7 @@
 # 项目交付状态
 
+**工程分支补测**　[真实 Nexent 肺炎问诊](evidence/2026-12-16-nexent-followup/README.md)首次 4/6，候选片段修正后三轮合计 18/18，五专科封存及反馈 5/5。官方 PR 原安装版为 `a19b0f2`，下列旧批次结果按原版本保留。
+
 2026 年 12 月 16 日。[官方 PR #254](https://gitcode.com/ModelEngine/AgentsHub/pull/254) 的成果提交为 `c9ee96b`，固定安装版本 `a19b0f2`，待维护者合入。工程在 [AtomGit](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development) 和 [GitHub PR #1](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/pull/1) 同步维护。见[当前工程复核](test-report.md)、[官方办理](官方要求核对.md)、[产品扩展](产品扩展清单.md)与[现场步骤](acceptance-plan.md)。
 
 [提交前复核](evidence/2026-12-15-submission/README.md)记录了 5/5 例真实 Nexent 工程闭环、12/12 组工程样本和 18/18 步浏览器演练。问答两批首测各 18/20，修订后同题各 20/20，时延有过超时。合成评分演练和正式学生样本分开统计。[错误决策记录](evidence/2026-12-15-default-decisions/README.md)覆盖默认病例，15/15 触发并定位。

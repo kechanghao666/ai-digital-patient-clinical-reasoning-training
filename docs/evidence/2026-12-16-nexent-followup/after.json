@@ -1,0 +1,451 @@
+{
+  "case": "CASE-004",
+  "version": 2,
+  "patient_agent": "clinical_patient_17b_lowlatency",
+  "runs": [
+    {
+      "turns": [
+        {
+          "question": "咳嗽咳痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 2899,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        },
+        {
+          "question": "咳嗽有痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 1909,
+          "seq": 2,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 0.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽有痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 4249,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        },
+        {
+          "question": "有没有胸痛？",
+          "answer": "咳得厉害时右侧胸口痛。",
+          "atom_ids": [
+            "f_cough#a2"
+          ],
+          "elapsed_ms": 1814,
+          "seq": 2,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 1.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽咳痰吗？有没有胸痛？",
+          "answer": "咳黄绿色的痰，咳得厉害时右侧胸口痛。",
+          "atom_ids": [
+            "f_cough#a1",
+            "f_cough#a2"
+          ],
+          "elapsed_ms": 1944,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 1.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽、头痛吗？",
+          "answer": "咳黄绿色的痰，没有头痛。",
+          "atom_ids": [
+            "f_cough#a1",
+            "f_ros#a1.2"
+          ],
+          "elapsed_ms": 2083,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough",
+            "f_ros"
+          ],
+          "submitted_ids": [
+            "f_cough",
+            "f_ros"
+          ]
+        }
+      ],
+      "score": 0.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽咳痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 2025,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        },
+        {
+          "question": "咳嗽有痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 1805,
+          "seq": 2,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 0.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽有痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 3882,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        },
+        {
+          "question": "有没有胸痛？",
+          "answer": "咳得厉害时右侧胸口痛。",
+          "atom_ids": [
+            "f_cough#a2"
+          ],
+          "elapsed_ms": 2639,
+          "seq": 2,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 1.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽咳痰吗？有没有胸痛？",
+          "answer": "咳黄绿色的痰，咳得厉害时右侧胸口痛。",
+          "atom_ids": [
+            "f_cough#a1",
+            "f_cough#a2"
+          ],
+          "elapsed_ms": 1777,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 1.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽、头痛吗？",
+          "answer": "咳黄绿色的痰，没有头痛。",
+          "atom_ids": [
+            "f_cough#a1",
+            "f_ros#a1.2"
+          ],
+          "elapsed_ms": 1710,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough",
+            "f_ros"
+          ],
+          "submitted_ids": [
+            "f_cough",
+            "f_ros"
+          ]
+        }
+      ],
+      "score": 0.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽咳痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 3957,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        },
+        {
+          "question": "咳嗽有痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 3896,
+          "seq": 2,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 0.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽有痰吗？",
+          "answer": "咳黄绿色的痰。",
+          "atom_ids": [
+            "f_cough#a1"
+          ],
+          "elapsed_ms": 3735,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        },
+        {
+          "question": "有没有胸痛？",
+          "answer": "咳得厉害时右侧胸口痛。",
+          "atom_ids": [
+            "f_cough#a2"
+          ],
+          "elapsed_ms": 2273,
+          "seq": 2,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 1.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽咳痰吗？有没有胸痛？",
+          "answer": "咳黄绿色的痰，咳得厉害时右侧胸口痛。",
+          "atom_ids": [
+            "f_cough#a1",
+            "f_cough#a2"
+          ],
+          "elapsed_ms": 1773,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough"
+          ],
+          "submitted_ids": [
+            "f_cough"
+          ]
+        }
+      ],
+      "score": 1.0,
+      "max_score": 1.0
+    },
+    {
+      "turns": [
+        {
+          "question": "咳嗽、头痛吗？",
+          "answer": "咳黄绿色的痰，没有头痛。",
+          "atom_ids": [
+            "f_cough#a1",
+            "f_ros#a1.2"
+          ],
+          "elapsed_ms": 1680,
+          "seq": 1,
+          "matching": true,
+          "trusted_completion": true,
+          "tools": 1,
+          "platform_trace": true,
+          "idempotent": true,
+          "authorized_ids": [
+            "f_cough",
+            "f_ros"
+          ],
+          "submitted_ids": [
+            "f_cough",
+            "f_ros"
+          ]
+        }
+      ],
+      "score": 0.0,
+      "max_score": 1.0
+    }
+  ]
+}
