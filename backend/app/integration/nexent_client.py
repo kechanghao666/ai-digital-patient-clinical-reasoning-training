@@ -185,6 +185,7 @@ class NexentRun:
     # trusted local turn as submitted. MCP records separate wall-clock samples around commit.
     # None when the run ended by the model stream completing instead.
     trusted_completion_ms: int | None = None
+    workspace_retry_ms: int | None = None
 
     def missing_submission_detail(self, calls) -> str:
         """Keep timings and attempt counts when the stream ended without a trusted result."""
@@ -228,12 +229,36 @@ class NexentClient:
         trusted_completion: Callable[[], bool] | None = None,
         preserve_submission_on_stream_failure: bool = False,
     ) -> NexentRun:
-        return asyncio.run(self._run(
-            agent_name=agent_name, query=query, metadata=metadata, audit_metadata=audit_metadata,
-            idempotency_key=idempotency_key, conversation_id=conversation_id, started=time.monotonic(),
-            trusted_completion=trusted_completion,
-            preserve_submission_on_stream_failure=preserve_submission_on_stream_failure,
-        ))
+        started = time.monotonic()
+
+        def attempt() -> NexentRun:
+            return asyncio.run(self._run(
+                agent_name=agent_name, query=query, metadata=metadata, audit_metadata=audit_metadata,
+                idempotency_key=idempotency_key, conversation_id=conversation_id, started=started,
+                trusted_completion=trusted_completion,
+                preserve_submission_on_stream_failure=preserve_submission_on_stream_failure,
+            ))
+
+        try:
+            return attempt()
+        except NexentError as exc:
+            # Nexent can fail to initialise its workdir before the first model
+            # attempt. Reuse the same turn, idempotency key and absolute deadlines.
+            if not (
+                exc.kind == "rejected" and exc.http_status == 200
+                and exc.detail.startswith("content=Error in interaction: [Errno 2] No such file or directory: '/mnt/nexent/workdir/")
+                and (metadata or {}).get("role") == "patient" and idempotency_key
+                and conversation_id is None and not exc.attempt_controls
+                and not any(k.startswith(("execution", "model", "tool", "final")) for k in exc.event_types)
+                and time.monotonic() - started < min(1, self.settings.first_event_timeout_s)
+                and trusted_completion and not trusted_completion()
+            ):
+                raise
+            failed_ms = exc.elapsed_ms
+            logger.warning("nexent_patient_workdir_retry first_failure_ms=%s", failed_ms)
+        result = attempt()
+        result.workspace_retry_ms = failed_ms
+        return result
 
     async def _run(
         self, *, agent_name: str, query: str, metadata: dict[str, Any] | None,

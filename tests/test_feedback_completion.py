@@ -65,6 +65,36 @@ def test_feedback_execution_event_requires_trusted_valid_submission(tmp_path, mo
         assert stored is None
 
 
+@pytest.mark.parametrize("scenario", ["recovered", "persistent", "started", "submitted", "feedback"])
+def test_workdir_retry_only_before_patient_execution(tmp_path, scenario):
+    from app.integration.nexent_client import NexentClient, NexentError
+    from test_integration import settings_for
+
+    posts = []
+
+    async def handler(request):
+        posts.append(request.headers["Idempotency-Key"])
+        if scenario == "recovered" and len(posts) == 2:
+            return httpx.Response(200, content=sse({"type": "final_answer", "content": "ok"}))
+        prefix = sse({"type": "model_attempt_control", "phase": "begin"}) if scenario == "started" else b""
+        detail = "Error in interaction: [Errno 2] No such file or directory: '/mnt/nexent/workdir/demo/sample'"
+        return httpx.Response(200, content=prefix + sse({"type": "error", "content": detail}))
+
+    client = NexentClient(settings_for(tmp_path), httpx.MockTransport(handler))
+    role = "feedback" if scenario == "feedback" else "patient"
+
+    def run():
+        return client.run(agent_name=role, query="q", idempotency_key="one-turn",
+                          metadata={"role": role}, trusted_completion=lambda: scenario == "submitted")
+
+    if scenario == "recovered":
+        assert run().workspace_retry_ms is not None
+    else:
+        with pytest.raises(NexentError):
+            run()
+    assert posts == ["one-turn"] * (2 if scenario in {"recovered", "persistent"} else 1)
+
+
 def test_trusted_completion_stop_wait_is_bounded(tmp_path):
     from app.integration.nexent_client import NexentClient
     from test_integration import settings_for

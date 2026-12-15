@@ -101,6 +101,7 @@ class NexentPatientAdapter:
             "total_ms": run.total_ms,
             "trusted_completion": run.trusted_completion,
             "trusted_completion_ms": run.trusted_completion_ms,
+            "workspace_retry_ms": run.workspace_retry_ms,
             "tool_calls": [{"tool": c["tool"], "ok": c["ok"], "at": c["at"]} for c in calls],
             "boundaries": [
                 {

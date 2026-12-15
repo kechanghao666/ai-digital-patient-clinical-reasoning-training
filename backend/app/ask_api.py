@@ -109,6 +109,8 @@ def build_router(get_state: Callable[[str, str], SessionState],
         else:
             selection = PatientSelection(fact_ids=[], source="local_no_candidates")
         mark("adapter_returned")
+        if selection.trace.get("workspace_retry_ms") is not None:
+            stage_ms["workspace_retry_ms"] = selection.trace["workspace_retry_ms"]
         prior_answer_atoms = {
             atom_id
             for previous_event in state.events
