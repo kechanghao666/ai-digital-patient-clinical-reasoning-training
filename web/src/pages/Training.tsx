@@ -2,7 +2,7 @@ import { evidenceOption, useExamNames } from "./trainingEvents";
 import { preferredEffort, preferredMinutes, profileKey, waitOptions } from "../preferences";
 import { useVoice } from "./Voice";
 import { Monitor } from "./PatientMonitor";
-import { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, enc, get, mutate, type Identity } from "../api";
 import { navigate, setUnsavedGuard } from "../App";
 import type { DifferentialDraft, Order, SessionDetail, TrainingEvent } from "../types";
@@ -221,7 +221,7 @@ function nextArrival(orders: Order[]): { name: string; at: number } | null {
   return { name: next.exam_name, at: next.return_sim_time };
 }
 
-function ExamCatalog({ exams, active, disabled, onOrder }: {
+const ExamCatalog = memo(function ExamCatalog({ exams, active, disabled, onOrder }: {
   exams: CatalogExam[]; active: Set<string>; disabled: boolean; onOrder: (exam: CatalogExam) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -250,7 +250,7 @@ function ExamCatalog({ exams, active, disabled, onOrder }: {
       </div>
     </>
   );
-}
+});
 
 function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onSavedAsk }: {
   data: SessionDetail; sealed: boolean; busy: string | null; run: Run; reload: () => Promise<boolean | null>;
@@ -266,7 +266,8 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   const [askError, setAskError] = useState<{ reason: string; unconfirmed: boolean } | null>(null);
   const [refreshFailed, setRefreshFailed] = useState(false);
   const [minutes, setMinutes] = useState(preferredMinutes);
-  const active = new Set(state.orders.filter((o) => o.state === "pending" || o.state === "ready").map((o) => o.catalog_id || ""));
+  const active = useMemo(() => new Set(state.orders.filter((o) => o.state === "pending" || o.state === "ready").map((o) => o.catalog_id || "")), [state.orders]);
+  const orderExam = useCallback((e: CatalogExam) => act("order", "order_exam", { exam_id: e.exam_id }, `已开单：${e.name}`), [act]);
   const [latency, setLatency] = useState<number | null>(null);
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [state.events.length, busy]);
@@ -353,7 +354,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
       <div className="stack">
         <Panel title="检查申请" flush actions={<span className="faint">按需开立，费用与等待时间计入评分</span>}>
           <ExamCatalog exams={options.exams} active={active} disabled={sealed || busy !== null}
-            onOrder={(e) => act("order", "order_exam", { exam_id: e.exam_id }, `已开单：${e.name}`)} />
+            onOrder={orderExam} />
           <div className="wait-bar">
             <span className="small muted">等待</span>
             <select className="select" value={minutes} disabled={sealed} onChange={(e) => setMinutes(Number(e.target.value))} aria-label="等待分钟">

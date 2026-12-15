@@ -162,7 +162,7 @@ export function App() {
   else if (section === "trainings" && canTrain(identity)) page = <MyTrainings />;
   else if (section === "account" && identity.mode === "local") page = <Account identity={identity} />;
   else if (section === "teacher" && teacher) {
-    page = sub === "classes" && identity.mode === "local" ? <Classes classId={id} />
+    page = sub === "classes" && identity.mode === "local" ? <Classes classId={id} snapshots={route.params.get("tab") === "snapshots"} />
       : sub === "todo" && identity.mode === "local" ? <TodoCenter params={route.params} />
       : sub === "cases" ? <CaseManager key={route.params.toString()} selected={route.params.get("query") || undefined} />
       : sub === "feedback" ? <FeedbackReview key={route.params.toString()} params={route.params} />

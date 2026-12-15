@@ -70,6 +70,13 @@ export function Account({ identity }: { identity: Identity }) {
         {config && <p className="muted">{config.adapter} · {config.efforts.length ? "仅列出服务已配置档位" : "当前服务未开放自选档位"}。正式考核使用开训配置。</p>}
         <span role="status">{status}</span>
       </Panel>
+      {u.role === "teacher" && <Panel title="教学与系统配置">
+        <div className="stack">
+          <a href="#/teacher/classes?tab=snapshots">选择班级，预演轮转、带教、补考与成绩取值</a>
+          <a href="#/teacher/cases">查看科室启用范围及病例覆盖</a>
+          <p className="muted">机构管理员可在本机运维台管理科室、账号权限、模型档位和用量提醒。</p>
+        </div>
+      </Panel>}
       <Panel title="修改密码"><PasswordForm identity={identity} /></Panel>
     </div>
   );

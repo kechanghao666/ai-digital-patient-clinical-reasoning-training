@@ -21,11 +21,12 @@ interface TemplateRow { id: string; name: string; case_public_id: string; title:
   case: { title: string; available: boolean; unavailable_reason: string | null }; }
 interface BatchRow { class_id?: string; class_name?: string; case_public_id?: string; status: string; assignment_id?: string; count?: number; message?: string; }
 
-export function Classes({ classId }: { classId?: string }) {
-  return classId ? <ClassDetail key={classId} classId={classId} /> : <ClassList />;
+export function Classes({ classId, snapshots }: { classId?: string; snapshots: boolean }) {
+  return classId ? <ClassDetail key={`${classId}:${snapshots}`} classId={classId} snapshots={snapshots} /> : <ClassList snapshots={snapshots} />;
 }
 
-function ClassList() {
+function ClassList({ snapshots }: { snapshots: boolean }) {
+  const manage = (id: string) => navigate(`/teacher/classes/${enc(id)}${snapshots ? "?tab=snapshots" : ""}`);
   const { data, error, reload } = useLoad(() => get<ClassRow[]>("/api/teacher/classes"), []);
   const { data: semesters, reload: reloadSemesters } = useLoad(() => get<SemesterRow[]>("/api/teacher/semesters"), []);
   const { data: courses, reload: reloadCourses } = useLoad(() => get<CourseRow[]>("/api/teacher/courses"), []);
@@ -39,7 +40,7 @@ function ClassList() {
   if (error || !data) return <Loading error={error} onRetry={reload} />;
   const create = (e: FormEvent) => {
     e.preventDefault();
-    run("create", async () => { const c = await request<ClassRow>("POST", "/api/teacher/classes", { name }); setName(""); navigate(`/teacher/classes/${c.id}`); }, "班级已创建");
+    run("create", async () => { const c = await request<ClassRow>("POST", "/api/teacher/classes", { name }); setName(""); manage(c.id); }, "班级已创建");
   };
   const createSemester = () => run("term", async () => {
     await request("POST", "/api/teacher/semesters", { name: term.name, start_date: term.start || null, end_date: term.end || null });
@@ -71,7 +72,7 @@ function ClassList() {
             <tbody>{data.map((c) => (
               <tr key={c.id}><td style={{ fontWeight: 600 }}>{c.name}</td><td className="faint">{c.course_name || "—"}</td><td className="num">{c.students}</td><td className="num">{c.assignments}</td>
                 <td>{c.archived ? <span className="status">已归档</span> : <span className="status ok">使用中</span>}</td>
-                <td className="num"><button className="btn" onClick={() => navigate(`/teacher/classes/${c.id}`)}>管理</button></td></tr>))}</tbody></table>
+                <td className="num"><button className="btn" onClick={() => manage(c.id)}>管理</button></td></tr>))}</tbody></table>
         )}
       </section>
       <Panel title="学期与课程" flush>
@@ -215,14 +216,14 @@ function GradeSnapshots({ classId, course }: { classId: string; course?: CourseR
   </Panel>;
 }
 
-function ClassDetail({ classId }: { classId: string }) {
+function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boolean }) {
   const { data, error, reload } = useLoad(() => get<Detail>(`/api/teacher/classes/${enc(classId)}`), [classId]);
   const { data: cases } = useLoad(() => get<CaseSummary[]>("/api/cases"), []);
   const { data: deptCatalog } = useLoad(() => get<DepartmentCatalog>("/api/teacher/department-catalog"), []);
   const { data: allClasses } = useLoad(() => get<ClassRow[]>("/api/teacher/classes"), []);
   const { data: courses, reload: reloadCourses } = useLoad(() => get<CourseRow[]>("/api/teacher/courses"), []);
   const { data: templates, reload: reloadTemplates } = useLoad(() => get<TemplateRow[]>("/api/teacher/task-templates"), []);
-  const [tab, setTab] = useState<"tasks" | "students" | "snapshots">("tasks");
+  const [tab, setTab] = useState<"tasks" | "students" | "snapshots">(snapshots ? "snapshots" : "tasks");
   const [roster, setRoster] = useState("");
   const [issued, setIssued] = useState<Issued[] | null>(null);
   const [task, setTask] = useState({ case_public_id: "", due_date: "", note: "", group_id: "", assessment_mode: "practice" });

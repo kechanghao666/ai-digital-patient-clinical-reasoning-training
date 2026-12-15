@@ -370,9 +370,12 @@ try {
   await page.screenshot({ path: path.join(OUT, "reviewer-qualification.png"), fullPage: true });
 
   // ---- M3/M11: groups, task templates, batch assignment and cross-class copy
-  await page.goto(stack.base + "/#/teacher/classes");
+  await page.goto(stack.base + "/#/account");
+  await page.getByRole("link", { name: /选择班级，预演轮转/ }).click();
   await page.locator("tr", { has: page.getByText("面板班", { exact: true }) }).getByRole("button", { name: "管理" }).click();
   await page.getByRole("heading", { name: "面板班", exact: true }).waitFor();
+  await page.getByLabel("轮转科室与周期").waitFor();
+  ok("设置选择班级后直达教学方案", await page.getByRole("button", { name: "成绩快照" }).getAttribute("aria-pressed") === "true");
   await page.getByRole("button", { name: "学生名单" }).click();
   await page.getByLabel("分组名称").fill("第一组");
   await page.getByRole("button", { name: "新建分组" }).click();
