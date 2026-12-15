@@ -1,0 +1,313 @@
+{
+  "synthetic": true,
+  "tts": "kokoro-int8-multi-lang-v1_1",
+  "asr": "sherpa-onnx-whisper-small",
+  "batches": [
+    {
+      "summary": {
+        "workers": 1,
+        "completed": 12,
+        "attempted": 12,
+        "exact": 2,
+        "reference_chars": 115,
+        "edits": 33,
+        "cer_completed": 0.28695652173913044,
+        "tts_ms": {
+          "50": 2576.7,
+          "95": 3656.11
+        },
+        "asr_ms": {
+          "50": 746.47,
+          "95": 2056.78
+        }
+      },
+      "rows": [
+        {
+          "reference": "您以前没有用过青霉素吗",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 3656.11,
+          "asr_ms": 2056.78,
+          "text": "您以前没有用过青梅树吗?",
+          "edits": 2
+        },
+        {
+          "reference": "现在还在服用二甲双胍吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 2672.65,
+          "asr_ms": 866.16,
+          "text": "现在还在不用二甲双刮嘛",
+          "edits": 3
+        },
+        {
+          "reference": "上次有没有吃布洛芬",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 2877.53,
+          "asr_ms": 667.89,
+          "text": "上次有没有吃不落分",
+          "edits": 3
+        },
+        {
+          "reference": "已经停用阿司匹林了吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 2464.22,
+          "asr_ms": 826.55,
+          "text": "易经廷用阿斯匹林了吗",
+          "edits": 3
+        },
+        {
+          "reference": "是每天半片还是一片",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 2576.7,
+          "asr_ms": 661.91,
+          "text": "是每天半片还是一片",
+          "edits": 0
+        },
+        {
+          "reference": "每瓶是五百毫升吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 2152.97,
+          "asr_ms": 654.4,
+          "text": "Mapix是500毫升",
+          "edits": 9
+        },
+        {
+          "reference": "您说的是十毫克吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 2525.57,
+          "asr_ms": 742.11,
+          "text": "您说的是时好客吗?",
+          "edits": 3
+        },
+        {
+          "reference": "体温是三十八度五吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 2397.25,
+          "asr_ms": 746.47,
+          "text": "替温是38度5吗?",
+          "edits": 5
+        },
+        {
+          "reference": "每晚起夜两次还是三次",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 2790.13,
+          "asr_ms": 715.62,
+          "text": "每晚起业两次还是三次",
+          "edits": 1
+        },
+        {
+          "reference": "走两百米以后就会喘吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 2592.26,
+          "asr_ms": 848.55,
+          "text": "走200米以后就会喘吗",
+          "edits": 3
+        },
+        {
+          "reference": "休息十分钟后也不缓解吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 3381.16,
+          "asr_ms": 892.49,
+          "text": "休息十分钟后也不缓解吗?",
+          "edits": 0
+        },
+        {
+          "reference": "今天并没有咳血对吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 2372.4,
+          "asr_ms": 832.94,
+          "text": "今天并没有咳瘀对吗?",
+          "edits": 1
+        }
+      ]
+    },
+    {
+      "summary": {
+        "workers": 4,
+        "completed": 12,
+        "attempted": 12,
+        "exact": 2,
+        "reference_chars": 115,
+        "edits": 31,
+        "cer_completed": 0.26956521739130435,
+        "tts_ms": {
+          "50": 9717.61,
+          "95": 11103.15
+        },
+        "asr_ms": {
+          "50": 946.37,
+          "95": 1134.08
+        }
+      },
+      "rows": [
+        {
+          "reference": "您以前没有用过青霉素吗",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 2755.74,
+          "asr_ms": 946.37,
+          "text": "您以前没有用过青梅树吗?",
+          "edits": 2
+        },
+        {
+          "reference": "现在还在服用二甲双胍吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 5505.95,
+          "asr_ms": 978.73,
+          "text": "现在还在不用二甲双刮吗",
+          "edits": 2
+        },
+        {
+          "reference": "上次有没有吃布洛芬",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 8351.82,
+          "asr_ms": 808.44,
+          "text": "上次有没有吃不落分",
+          "edits": 3
+        },
+        {
+          "reference": "已经停用阿司匹林了吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 11103.15,
+          "asr_ms": 1132.07,
+          "text": "易经廷用阿斯匹林了吗?",
+          "edits": 3
+        },
+        {
+          "reference": "是每天半片还是一片",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 10218.09,
+          "asr_ms": 798.11,
+          "text": "是每天半片还是一片",
+          "edits": 0
+        },
+        {
+          "reference": "每瓶是五百毫升吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 9709.03,
+          "asr_ms": 798.16,
+          "text": "M平是500毫升吗",
+          "edits": 5
+        },
+        {
+          "reference": "您说的是十毫克吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 9717.61,
+          "asr_ms": 863.05,
+          "text": "您说的是时好客吗?",
+          "edits": 3
+        },
+        {
+          "reference": "体温是三十八度五吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 9200.47,
+          "asr_ms": 978.29,
+          "text": "替温是38度5吗?",
+          "edits": 5
+        },
+        {
+          "reference": "每晚起夜两次还是三次",
+          "profile": {
+            "sex": "女",
+            "age": 26
+          },
+          "tts_ms": 9920.96,
+          "asr_ms": 968.21,
+          "text": "每玩企业两次还是三次",
+          "edits": 3
+        },
+        {
+          "reference": "走两百米以后就会喘吗",
+          "profile": {
+            "sex": "男",
+            "age": 26
+          },
+          "tts_ms": 10321.21,
+          "asr_ms": 953.26,
+          "text": "走200米以后就会喘吗",
+          "edits": 3
+        },
+        {
+          "reference": "休息十分钟后也不缓解吗",
+          "profile": {
+            "sex": "女",
+            "age": 70
+          },
+          "tts_ms": 10924.76,
+          "asr_ms": 1134.08,
+          "text": "休息十分钟后也不缓解吗?",
+          "edits": 0
+        },
+        {
+          "reference": "今天并没有咳血对吗",
+          "profile": {
+            "sex": "男",
+            "age": 70
+          },
+          "tts_ms": 10901.92,
+          "asr_ms": 755.69,
+          "text": "今天并没有可血队吗?",
+          "edits": 2
+        }
+      ]
+    }
+  ]
+}

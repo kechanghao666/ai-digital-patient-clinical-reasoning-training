@@ -35,8 +35,7 @@ def distance(reference, observed):
     return row[-1]
 
 
-def one(i):
-    text = QUESTIONS[i]
+def one(i, text):
     profile = {"sex": ("女", "男")[i % 2], "age": (26, 70)[i // 2 % 2]}
     row = dict(reference=text, profile=profile)
     stage = "tts"
@@ -58,9 +57,9 @@ def one(i):
     return row
 
 
-def evaluate(workers):
+def evaluate(workers, questions=QUESTIONS):
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        rows = list(pool.map(one, range(len(QUESTIONS))))
+        rows = list(pool.map(one, range(len(questions)), questions))
     done = [r for r in rows if "edits" in r]
     total = sum(len(r["reference"]) for r in done)
     result = dict(workers=workers, completed=len(done), attempted=len(rows),
@@ -77,10 +76,17 @@ def evaluate(workers):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--questions", type=Path, help="UTF-8 JSON array of synthetic Mandarin prompts")
     args = parser.parse_args()
+    questions = json.loads(args.questions.read_text(encoding="utf8")) if args.questions else QUESTIONS
+    if (not isinstance(questions, list) or not questions or
+            not all(isinstance(q, str) and 0 < len(q.strip()) <= 160 for q in questions)):
+        parser.error("Expected a non-empty list of short questions")
+    if args.output.exists():
+        parser.error("Select a new output file")
     if not all(voice.available(m) for m in (voice.TTS, voice.ASR)):
         parser.error("Install optional models first")
-    report = dict(synthetic=True, tts=voice.TTS, asr=voice.ASR, batches=[evaluate(n) for n in [1, 4]])
+    report = dict(synthetic=True, tts=voice.TTS, asr=voice.ASR, batches=[evaluate(n, questions) for n in [1, 4]])
     with args.output.open("x", encoding="utf8") as file:
         json.dump(report, file, ensure_ascii=False, indent=2)
         file.write("\n")
