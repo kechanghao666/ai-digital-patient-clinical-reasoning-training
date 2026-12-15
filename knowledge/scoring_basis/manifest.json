@@ -150,6 +150,13 @@
       "version_or_date": "2023-05-26",
       "locator": "Medical history and physical exam，询问表现和起始时间的句子",
       "url": "https://www.nhlbi.nih.gov/health/stroke/diagnosis"
+    },
+    {
+      "source_id": "src_nice_ng250",
+      "title": "NICE NG250 · Pneumonia: diagnosis and management",
+      "version_or_date": "2025",
+      "locator": "Recommendations 1.5.1、1.5.3、1.6.1",
+      "url": "https://www.nice.org.uk/guidance/NG250/chapter/recommendations"
     }
   ],
   "existing_basis_sources": {
@@ -663,7 +670,7 @@
       "source_ids": [
         "src_dka_2024"
       ],
-      "support": "2024 共识第 4 节开头讨论监测，Potassium 段提示某些情况下需推迟胰岛素治疗。模拟病例缺少对应血钾结果，不能确认合并处置的前提。监测指标也不能单独证明应转入监护。两项均保留候选。",
+      "support": "2024 成人共识第 4 节 Potassium 明确血钾监测及低钾时推迟胰岛素的条件。组合按钮不证明两项处置均适时，且转入监护与监测电解质不等价。本例缺具体血钾，不自动判定时机或推定恢复。",
       "conditions": "仅适用于 DKA-001 v2；补液/胰岛素先后、血钾安全条件和监测频率待临床确认。",
       "exceptions": "低钾、无尿、儿童和妊娠场景未在本病例定义。",
       "review_status": "draft_unreviewed",
@@ -1289,6 +1296,39 @@
       "located_references": {
         "src_nhlbi_stroke": "Medical history and physical exam，询问表现和起始时间的句子"
       }
+    },
+    {
+      "basis_id": "sb_cap_antibiotics",
+      "title": "CAP-001 确诊后启动抗菌治疗",
+      "source_ids": [
+        "src_nice_ng250"
+      ],
+      "source_quality": "located",
+      "located_references": {
+        "src_nice_ng250": "1.5.1 确诊后启动及到院时间；1.5.3 疑似脓毒症；1.6.1 选药因素。"
+      },
+      "support": "确诊社区获得性肺炎后应尽快启动抗菌治疗。到院患者的时限从就诊起算，不能换算为本项目影像回报后的延误阈值。",
+      "conditions": "仅 CAP-001 v2 的 antibiotics 执行项；以已确诊为前提。不据此判定具体方案、权重或氧疗。",
+      "exceptions": "疑似脓毒症按相应路径；选药需结合严重度、既往抗菌药物及耐药情况。",
+      "review_status": "draft_unreviewed",
+      "clinical_review_status": "pending",
+      "pending_questions": [
+        "如何记录确诊时间、疑似脓毒症及其他替代路径？"
+      ],
+      "applies_to": {
+        "cases": [
+          "CAP-001"
+        ],
+        "versions": {
+          "CAP-001": [
+            2
+          ]
+        },
+        "stages": [
+          "治疗"
+        ],
+        "item_id": "antibiotics"
+      }
     }
   ],
   "case_versions": {
@@ -1604,11 +1644,12 @@
         },
         "治疗": {
           "basis_ids": [
+            "sb_cap_antibiotics",
             "sb_cap_treatment"
           ],
           "items": {
             "antibiotics": [
-              "sb_cap_treatment"
+              "sb_cap_antibiotics"
             ],
             "oxygen_support": [
               "sb_cap_treatment"

@@ -60,8 +60,8 @@ def test_five_latest_cases_have_item_level_scoring_basis():
             assert data["summary"]["items_with_candidate_literature"] == 10
             assert data["summary"]["items_existing_draft"] == 0
         elif case_id == "CAP-001":
-            assert data["summary"]["items_with_specific_location"] == 3
-            assert data["summary"]["items_with_candidate_literature"] == 9
+            assert data["summary"]["items_with_specific_location"] == 4
+            assert data["summary"]["items_with_candidate_literature"] == 8
             assert data["summary"]["items_existing_draft"] == 0
         elif case_id == "STROKE-001":
             assert data["summary"]["items_with_specific_location"] == 5
@@ -83,9 +83,9 @@ def test_five_latest_cases_have_item_level_scoring_basis():
 @pytest.mark.parametrize("case,located,basis_id,siblings,locator,located_count,candidate_count", [
     ("APPY-001", "ex_cbc", "sb_appy_cbc", ("ex_us",), "FBC", 7, 6),
     ("APPY-001", "ex_urine", "sb_appy_urine", ("ex_us",), "Urinalysis", 7, 6),
-    ("CAP-001", "ex_cbc", "sb_pneumonia_ex_cbc", (), "CBC", 3, 9),
-    ("CAP-001", "ex_cxr", "sb_cap_cxr", (), "第 9 条", 3, 9),
-    ("CAP-001", "ex_spo2", "sb_cap_spo2", (), "pulse oximetry", 3, 9),
+    ("CAP-001", "ex_cbc", "sb_pneumonia_ex_cbc", (), "CBC", 4, 8),
+    ("CAP-001", "ex_cxr", "sb_cap_cxr", (), "第 9 条", 4, 8),
+    ("CAP-001", "ex_spo2", "sb_cap_spo2", (), "pulse oximetry", 4, 8),
     ("DKA-001", "ex_ketone", "sb_dka_ketone", ("ex_abg",), "Clinical Presentation", 2, 10),
     ("DKA-001", "ex_glucose", "sb_dka_glucose", ("ex_abg",), "initial samples", 2, 10),
 ])
@@ -254,7 +254,8 @@ def test_cap_exam_item_does_not_borrow_foreign_located_entry(tmp_path):
     siblings = {item["item_id"]: item["status"] for stage in data["stages"] for item in stage["items"]}
     assert siblings["ex_cbc"] == "source_located"
     assert siblings["ex_spo2"] == "source_located"
-    assert data["summary"]["items_with_specific_location"] == 2
+    assert siblings["antibiotics"] == "source_located" and siblings["oxygen_support"] == "candidate_literature"
+    assert data["summary"]["items_with_specific_location"] == 3
 
 
 
