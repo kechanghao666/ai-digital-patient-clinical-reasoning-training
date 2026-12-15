@@ -1375,6 +1375,11 @@ def test_compact_feedback_binds_sealed_references_without_model_ids(tmp_path, mo
             {"stage": stage, "comment": "复核本环节记录。", "improvement": "补充可核对的依据。"}
             for stage in FEEDBACK_STAGES
         ]
+        if delayed:
+            treatment = next(item for item in items if item["stage"] == "治疗")
+            treatment["comment"] = "短" * 590 + "turn_token"
+            assert service.submit_feedback(token_of(body), items, True)["error"] == "invalid_feedback"
+            treatment["comment"] = "请复核。" * 150
         invalid = [dict(items[0], basis_ids=["bad"]), *items[1:]]
         assert service.submit_feedback(token_of(body), invalid, True)["error"] == "invalid_feedback"
         assert service.submit_feedback(token_of(body), items, True) == {"ok": True, "accepted_items": 5}
@@ -1399,6 +1404,7 @@ def test_compact_feedback_binds_sealed_references_without_model_ids(tmp_path, mo
         }
         if delayed and item["stage"] == "治疗":
             assert original.events[2].rule_id
+            assert "错误环节" in item["comment"] and len(item["comment"]) <= 600
             expected.add(original.events[2].event_id)
         assert set(item["evidence_event_ids"]) == expected
     assert env.client.get(endpoint, headers=env.headers).json() == result

@@ -312,7 +312,6 @@ class TrustedToolService:
                 submission = [
                     {
                         **item,
-                        "comment": _with_transition_evidence(item, transitions),
                         "basis_ids": [basis[item["stage"]]["basis_id"]],
                         "evidence_event_ids": [
                             event_id for score in snapshot.items if score.stage == item["stage"]
@@ -324,6 +323,13 @@ class TrustedToolService:
             problem = validate_feedback_items(submission, state, case, self.knowledge)
             if isinstance(problem, str):
                 return _fail("invalid_feedback", problem)
+            if use_stage_basis:
+                # Validate the complete model text first, even when the evidence will replace it.
+                enriched = [dict(item, comment=_with_transition_evidence(item, transitions))
+                            for item in problem]
+                problem = validate_feedback_items(enriched, state, case, self.knowledge)
+                if isinstance(problem, str):
+                    return _fail("invalid_feedback", problem)
             if not self.turns.submit(turn.turn_id, {"items": problem, "basis_snapshot": self.knowledge.snapshot(problem, case.case_id, case.version)}):
                 return _fail("turn_not_open", "feedback was already submitted or the turn closed")
             return {"ok": True, "accepted_items": len(problem)}
@@ -350,7 +356,10 @@ def _with_transition_evidence(item, transitions):
     notices = [f"事件 #{event.seq}（模拟 {event.sim_time} 分钟）：{label}。"
                for event, label in transitions.get(item["stage"], [])
                if label.startswith("错误环节") and label not in item["comment"]]
-    return "".join(notices) + item["comment"]
+    prefix = "".join(notices)
+    combined = prefix + item["comment"]
+    # Never cut a sentence mid-negation. Keep the recorded evidence and separate improvement.
+    return prefix if len(combined) > MAX_COMMENT else combined
 
 
 def validate_feedback_items(
