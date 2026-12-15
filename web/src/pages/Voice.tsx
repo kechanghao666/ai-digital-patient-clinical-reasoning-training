@@ -15,6 +15,9 @@ const dictationTerms = [
   ["右下附", "右下腹"], ["已倒数停", "胰岛素停"],
 ] as const;
 
+// A missing digit can still leave a unit in the transcript. Keep those turns manual too.
+const verifyDictation = /[0-9０-９]|[零〇一二三四五六七八九十百千万两半]+(?:点|分|天|年|克|片|次|度|瓶|支|粒|包|滴|小时|毫升|单位)|毫克|微克|毫升|毫摩尔|毫米汞柱|国际单位|(?:^|[^a-z])(?:mg|mcg|[μµu]g|ml|mmol|mmhg|iu)(?![a-z])|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林|青霉素|二甲双胍|头孢|硝酸甘油|布洛芬/i;
+
 export function useVoice(sessionId: string, sealed: boolean, options?: Options) {
   const base = `/api/sessions/${enc(sessionId)}/voice`;
   const [support, setSupport] = useState({ asr: false, tts: false });
@@ -138,7 +141,7 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
         setNotice("疑似转写错误，已暂停发送");
         return;
       }
-      if (/([0-9０-９]|[一二三四五六七八九十两半]+(?:点|分|天|年|克|片|次|度)|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林)/.test(draft)) {
+      if (verifyDictation.test(draft)) {
         loop.current = false;
         setContinuous(false);
         return stop("含数字、否定或用药信息，请确认原意后手动发送");
