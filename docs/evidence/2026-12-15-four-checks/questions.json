@@ -1,0 +1,142 @@
+[
+  {
+    "case": "CASE-001",
+    "version": 3,
+    "question": "胸痛是什么性质的？",
+    "ref_id": "f_pain_character",
+    "source": "胸痛像压榨一样。"
+  },
+  {
+    "case": "CASE-001",
+    "version": 3,
+    "question": "会放射到哪里？",
+    "ref_id": "f_pain_radiation",
+    "source": "疼痛向左肩和左上肢放射。"
+  },
+  {
+    "case": "CASE-001",
+    "version": 3,
+    "question": "有高血压吗，多少年了？",
+    "ref_id": "f_hx_htn",
+    "source": "有高血压10年。"
+  },
+  {
+    "case": "CASE-001",
+    "version": 3,
+    "question": "平时一天抽多少烟？",
+    "ref_id": "f_hx_smoke",
+    "source": "吸烟约20年，每天一包。"
+  },
+  {
+    "case": "CASE-002",
+    "version": 2,
+    "question": "肚子痛最初在什么部位，后来转移了吗？",
+    "ref_id": "f_pain_migration",
+    "source": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。"
+  },
+  {
+    "case": "CASE-002",
+    "version": 2,
+    "question": "走路或者咳嗽时会更痛吗？",
+    "ref_id": "f_pain_character",
+    "source": "右下腹是持续性的疼，走路或咳嗽时更明显。"
+  },
+  {
+    "case": "CASE-002",
+    "version": 2,
+    "question": "有没有腹泻？",
+    "ref_id": "f_bowel",
+    "source": "排便基本正常，没有腹泻。"
+  },
+  {
+    "case": "CASE-002",
+    "version": 2,
+    "question": "吐过几次？",
+    "ref_id": "f_gi",
+    "source": "有恶心，吐过一次，食欲很差。"
+  },
+  {
+    "case": "CASE-003",
+    "version": 2,
+    "question": "具体几点发病的？",
+    "ref_id": "f_onset_time",
+    "source": "是上午9点半发生的，当时正在吃早饭，我记得很清楚。"
+  },
+  {
+    "case": "CASE-003",
+    "version": 2,
+    "question": "这次有头痛或呕吐吗？",
+    "ref_id": "f_headache",
+    "source": "没有明显头痛，也没有呕吐。"
+  },
+  {
+    "case": "CASE-003",
+    "version": 2,
+    "question": "以前有没有房颤？",
+    "ref_id": "f_hx_af",
+    "source": "有房颤好几年，没有规律吃药。"
+  },
+  {
+    "case": "CASE-003",
+    "version": 2,
+    "question": "有糖尿病吗？",
+    "ref_id": "f_dm",
+    "source": "没有糖尿病，平时血糖正常。"
+  },
+  {
+    "case": "CASE-004",
+    "version": 2,
+    "question": "发烧最高多少度？",
+    "ref_id": "f_fever_detail",
+    "source": "最高体温39℃，还有寒战。"
+  },
+  {
+    "case": "CASE-004",
+    "version": 2,
+    "question": "咳的痰是什么颜色？",
+    "ref_id": "f_cough",
+    "source": "咳黄绿色的痰，咳得厉害时右侧胸口痛。"
+  },
+  {
+    "case": "CASE-004",
+    "version": 2,
+    "question": "活动后气短吗？休息时会好一点吗？",
+    "ref_id": "f_dyspnea",
+    "source": "活动后气短，休息时好一点。"
+  },
+  {
+    "case": "CASE-004",
+    "version": 2,
+    "question": "有没有咯血？",
+    "ref_id": "f_hemoptysis",
+    "source": "没有咯血，痰里也没有血丝。"
+  },
+  {
+    "case": "CASE-005",
+    "version": 2,
+    "question": "呼吸有什么变化？",
+    "ref_id": "f_breath",
+    "source": "感觉呼吸又深又快，自己也觉得喘。"
+  },
+  {
+    "case": "CASE-005",
+    "version": 2,
+    "question": "糖尿病有几年了？",
+    "ref_id": "f_hx",
+    "source": "确诊糖尿病3年，一直打胰岛素。"
+  },
+  {
+    "case": "CASE-005",
+    "version": 2,
+    "question": "最近有没有停用胰岛素，停了多久？",
+    "ref_id": "f_insulin",
+    "source": "三天前感冒发烧，胰岛素自己停了两天。"
+  },
+  {
+    "case": "CASE-005",
+    "version": 2,
+    "question": "家里测的血糖是多少？",
+    "ref_id": "f_home_glucose",
+    "source": "家里的血糖仪这两天测了几次，都只显示“HI”。"
+  }
+]

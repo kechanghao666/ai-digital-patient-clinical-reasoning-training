@@ -1,0 +1,74 @@
+[
+  {
+    "case": "STROKE-001",
+    "version": 3,
+    "scenario": "diversion",
+    "minute": 10,
+    "expected": "r_STROKE-001_diversion",
+    "observed": [
+      "r_STROKE-001_diversion"
+    ],
+    "replay": true,
+    "stage": "检查选择",
+    "seq": 3,
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 10 分钟）：错误环节：检查选择，先开立肿瘤标志物，截至模拟第10分钟仍未开立头颅CT平扫，本次合成演练中先选了肿瘤标志物，到模拟第10分钟仍未开立头颅CT平扫，触发模拟恶化。 本环节得分 0.75/5。 未完成：开立头颅CT平扫（未找到满足时点和证据类型的事件） 未完成：开立快速血糖以排除低血糖（未找到满足时点和证据类型的事件） 未完成：开立心电图评估心律（未找到满足时点和证据类型的事件） 未完成：检查选择（开立了与本病例无关的检查 1 项：肿瘤标志物（目录价合计约 300 元））",
+    "compact_template": "事件 #3（模拟 10 分钟）：错误环节：检查选择，先开立肿瘤标志物，截至模拟第10分钟仍未开立头颅CT平扫。请复核。"
+  },
+  {
+    "case": "STROKE-001",
+    "version": 3,
+    "scenario": "omission",
+    "minute": 10,
+    "expected": "r_STROKE-001_omission",
+    "observed": [
+      "r_STROKE-001_omission"
+    ],
+    "replay": true,
+    "stage": "检查选择",
+    "seq": 2,
+    "feedback": "训练记录显示已触发病情演进：事件 #2（模拟 10 分钟）：错误环节：检查选择，规定时间内未开立检查（头颅CT平扫），本次合成演练中，到模拟第10分钟仍未开立头颅CT平扫，触发模拟恶化。 本环节得分 0/5。 未完成：开立头颅CT平扫（未找到满足时点和证据类型的事件） 未完成：开立快速血糖以排除低血糖（未找到满足时点和证据类型的事件） 未完成：开立心电图评估心律（未找到满足时点和证据类型的事件） 未完成：检查选择（未开立任何检查（目录价合计约 0 元））",
+    "compact_template": "事件 #2（模拟 10 分钟）：错误环节：检查选择，规定时间内未开立检查（头颅CT平扫）。请复核。"
+  },
+  {
+    "case": "STROKE-001",
+    "version": 3,
+    "scenario": "delay",
+    "minute": 75,
+    "expected": "r_stroke_delay_fixture",
+    "observed": [
+      "r_stroke_delay_fixture"
+    ],
+    "replay": true,
+    "stage": "治疗",
+    "seq": 3,
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 75 分钟）：错误环节：治疗处置未及时执行，排除出血后延误卒中通道达到夹具阈值，触发病情加重。 本环节得分 0/3。 未完成：确认启动卒中绿色通道并评估再灌注（未找到满足时点和证据类型的事件） 未完成：确认监护与支持治疗（未找到满足时点和证据类型的事件）",
+    "compact_template": "事件 #3（模拟 75 分钟）：错误环节：治疗处置未及时执行。请复核。"
+  },
+  {
+    "case": "STROKE-001",
+    "version": 3,
+    "scenario": "corrected",
+    "minute": 10,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  },
+  {
+    "case": "STROKE-001",
+    "version": 3,
+    "scenario": "routine",
+    "minute": 10,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  },
+  {
+    "case": "STROKE-001",
+    "version": 3,
+    "scenario": "timely",
+    "minute": 75,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  }
+]

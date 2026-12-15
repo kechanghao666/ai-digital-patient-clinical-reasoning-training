@@ -1,0 +1,128 @@
+{
+  "actor": "AI-2",
+  "session": "2ce1dd65-9ed1-4a5d-b236-dce004b603f0",
+  "case": "CASE-002",
+  "version": 2,
+  "seal": 10,
+  "events": [
+    {
+      "event_id": "2f4674f0-a372-4160-a01b-96656d268226",
+      "seq": 1,
+      "intent": "哪里痛，有没有转移",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "exams": null
+    },
+    {
+      "event_id": "56b4f133-43bb-43bd-867a-671679f0e362",
+      "seq": 2,
+      "intent": "发热多少度",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "自己量过体温，37.8℃，有点发热。",
+      "exams": null
+    },
+    {
+      "event_id": "7b19d240-4c10-459e-9500-36576c3e2b79",
+      "seq": 3,
+      "intent": "有没有恶心呕吐，食欲怎么样",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "有恶心，吐过一次，食欲很差。",
+      "exams": null
+    },
+    {
+      "event_id": "ad86bc08-8de0-45f5-99e3-3b8d49d02e9d",
+      "seq": 4,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "82f6ef1c-1c60-4090-97d4-236c9474e9db",
+      "seq": 5,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "567096e7-2f57-4f6b-8620-2497b73f52aa",
+      "seq": 6,
+      "intent": null,
+      "action": "wait",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": [
+        {
+          "name": "腹部超声",
+          "result": "阑尾增粗并周围渗出"
+        },
+        {
+          "name": "血常规",
+          "result": "白细胞及中性粒细胞比例升高"
+        }
+      ]
+    },
+    {
+      "event_id": "da8f6bc1-4a9e-4d2b-ab38-e09fde4dee8e",
+      "seq": 7,
+      "intent": null,
+      "action": "update_notes",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "0da51504-b1f5-4105-9a06-0c367f242f85",
+      "seq": 8,
+      "intent": null,
+      "action": "submit_differential",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "e44a7f28-bfa1-4615-abb6-279ceca6d167",
+      "seq": 9,
+      "intent": null,
+      "action": "submit_diagnosis",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "7817e165-e8ef-4dff-82a7-91d269024811",
+      "seq": 10,
+      "intent": null,
+      "action": "execute_treatment",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "10f40c0e-6dbc-473d-9b04-a61b6b476f1e",
+      "seq": 11,
+      "intent": null,
+      "action": "seal",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    }
+  ]
+}

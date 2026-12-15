@@ -1,0 +1,172 @@
+{
+  "actor": "AI-1",
+  "session": "90ecfff2-228a-4700-ba4e-7affdbc2fff3",
+  "case": "CASE-002",
+  "version": 2,
+  "seal": 14,
+  "events": [
+    {
+      "event_id": "fd4f7ecb-35b0-434a-9fdc-04527df47085",
+      "seq": 1,
+      "intent": "哪里痛，有没有转移",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "exams": null
+    },
+    {
+      "event_id": "01f7b065-872a-413e-b326-5bff21299b95",
+      "seq": 2,
+      "intent": "什么时候开始的，有没有受伤或明显诱因",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "大约24小时前开始的，没有受伤，没有明显诱因。",
+      "exams": null
+    },
+    {
+      "event_id": "8aa8d84c-7961-4054-a021-c5ff84230e1a",
+      "seq": 3,
+      "intent": "发热多少度",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "自己量过体温，37.8℃，有点发热。",
+      "exams": null
+    },
+    {
+      "event_id": "41cabe9d-8c8b-44a6-90f7-0fd0a2287fba",
+      "seq": 4,
+      "intent": "有没有恶心呕吐，食欲怎么样",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "有恶心，吐过一次，食欲很差。",
+      "exams": null
+    },
+    {
+      "event_id": "c8c9ed54-6be8-4063-83a3-6ee70dca2c94",
+      "seq": 5,
+      "intent": "既往身体怎么样，有没有做过手术或药物过敏",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "既往体健，没有做过手术，没有药物过敏。",
+      "exams": null
+    },
+    {
+      "event_id": "2fcd87bc-4ca1-40d6-8f43-c4b32d603fac",
+      "seq": 6,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "25c0f7f4-d207-4f18-be9f-f8a8eb737116",
+      "seq": 7,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "6d2c4942-c4d0-4983-b4bc-8cbcc9d569cd",
+      "seq": 8,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "276a896f-2a11-4e3d-8a31-cc4c92884de5",
+      "seq": 9,
+      "intent": null,
+      "action": "wait",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": [
+        {
+          "name": "腹部超声",
+          "result": "阑尾增粗并周围渗出"
+        },
+        {
+          "name": "血常规",
+          "result": "白细胞及中性粒细胞比例升高"
+        },
+        {
+          "name": "尿常规",
+          "result": "未见红细胞"
+        }
+      ]
+    },
+    {
+      "event_id": "cb5c3d39-4048-428d-9813-80f8e6a07ab5",
+      "seq": 10,
+      "intent": null,
+      "action": "update_notes",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "82bf8cc1-c15c-4a08-b5c6-5d756c8c4581",
+      "seq": 11,
+      "intent": null,
+      "action": "submit_differential",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "dccaad0b-c5bb-4756-935b-2d67d61c05c8",
+      "seq": 12,
+      "intent": null,
+      "action": "submit_diagnosis",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "20a2fad1-c375-456a-959b-89c1ea0d9074",
+      "seq": 13,
+      "intent": null,
+      "action": "execute_treatment",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "6da3524d-601c-4361-bfea-23b7054352e8",
+      "seq": 14,
+      "intent": null,
+      "action": "execute_treatment",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "7fb76822-1c9e-44d8-97a0-a7f89ce18ba6",
+      "seq": 15,
+      "intent": null,
+      "action": "seal",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    }
+  ]
+}

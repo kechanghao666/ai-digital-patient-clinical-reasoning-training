@@ -1,0 +1,242 @@
+[
+  {
+    "session_id": "9428fddb-7f12-4365-ae3a-175e004f2042",
+    "source": "nexent",
+    "real_platform": true,
+    "stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "basis": [
+      [
+        "kb_chest_pain_history"
+      ],
+      [
+        "kb_troponin_role"
+      ],
+      [
+        "kb_ddx_pulmonary_embolism"
+      ],
+      [
+        "kb_stemi_ecg_criteria"
+      ],
+      [
+        "kb_aspirin_consideration"
+      ]
+    ],
+    "events": [
+      3,
+      2,
+      3,
+      1,
+      2
+    ],
+    "turns": [
+      [
+        "feedback",
+        "finalized",
+        1
+      ],
+      [
+        "patient",
+        "finalized",
+        3
+      ]
+    ]
+  },
+  {
+    "session_id": "a8398512-1bd4-4742-ac9a-3e9f08b39b5b",
+    "source": "nexent",
+    "real_platform": true,
+    "stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "basis": [
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ]
+    ],
+    "events": [
+      5,
+      3,
+      3,
+      1,
+      2
+    ],
+    "turns": [
+      [
+        "feedback",
+        "finalized",
+        1
+      ],
+      [
+        "patient",
+        "finalized",
+        5
+      ]
+    ]
+  },
+  {
+    "session_id": "e5287d96-e55b-4f78-a579-5bdbd46d4eac",
+    "source": "nexent",
+    "real_platform": true,
+    "stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "basis": [
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ]
+    ],
+    "events": [
+      4,
+      3,
+      2,
+      1,
+      2
+    ],
+    "turns": [
+      [
+        "feedback",
+        "finalized",
+        1
+      ],
+      [
+        "patient",
+        "finalized",
+        6
+      ]
+    ]
+  },
+  {
+    "session_id": "a6778760-b0bd-4fe6-bec4-3b771e553546",
+    "source": "nexent",
+    "real_platform": true,
+    "stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "basis": [
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ]
+    ],
+    "events": [
+      4,
+      3,
+      4,
+      1,
+      2
+    ],
+    "turns": [
+      [
+        "feedback",
+        "finalized",
+        1
+      ],
+      [
+        "patient",
+        "finalized",
+        4
+      ]
+    ]
+  },
+  {
+    "session_id": "e0f2c851-8cf4-4805-b6b2-a3214fc165b8",
+    "source": "nexent",
+    "real_platform": true,
+    "stages": [
+      "病史采集",
+      "检查选择",
+      "鉴别诊断",
+      "诊断",
+      "治疗"
+    ],
+    "basis": [
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ],
+      [
+        "kb_feedback_principles"
+      ]
+    ],
+    "events": [
+      4,
+      3,
+      2,
+      1,
+      2
+    ],
+    "turns": [
+      [
+        "feedback",
+        "finalized",
+        1
+      ],
+      [
+        "patient",
+        "finalized",
+        4
+      ]
+    ]
+  }
+]

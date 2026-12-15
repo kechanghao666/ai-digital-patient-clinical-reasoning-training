@@ -1,0 +1,51 @@
+[
+  {
+    "name": "clinical_patient_check_1215",
+    "id": 22,
+    "source_sha256": "783d56a2fae1147c63668afae5796baefcb3250c2da0fa48d00e1d65d144a298",
+    "version": 1,
+    "model_ids": [
+      7
+    ],
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "kb_count": 0,
+    "checks": {
+      "available": true,
+      "model": true,
+      "metadata": true,
+      "params": true,
+      "tools": true,
+      "kb": true,
+      "prompt": true,
+      "mcp": true
+    }
+  },
+  {
+    "name": "clinical_feedback_check_1215",
+    "id": 23,
+    "source_sha256": "d8ea2c800e6c61762675e8e5623b5eda3ea2eec68d17be92b26a3fdf2af534ee",
+    "version": 1,
+    "model_ids": [
+      4
+    ],
+    "tools": [
+      "submit_feedback",
+      "get_sealed_review",
+      "search_teaching_basis",
+      "knowledge_base_search"
+    ],
+    "kb_count": 1,
+    "checks": {
+      "available": true,
+      "model": true,
+      "metadata": true,
+      "params": true,
+      "tools": true,
+      "kb": true,
+      "prompt": true,
+      "mcp": true
+    }
+  }
+]

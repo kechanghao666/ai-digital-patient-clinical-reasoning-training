@@ -1,0 +1,74 @@
+[
+  {
+    "case": "STEMI-001",
+    "version": 4,
+    "scenario": "diversion",
+    "minute": 10,
+    "expected": "r_STEMI-001_diversion",
+    "observed": [
+      "r_STEMI-001_diversion"
+    ],
+    "replay": true,
+    "stage": "检查选择",
+    "seq": 3,
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 10 分钟）：错误环节：检查选择，先开立肿瘤标志物，截至模拟第10分钟仍未开立心电图，本次合成演练中先选了肿瘤标志物，到模拟第10分钟仍未开立心电图，触发模拟恶化。 本环节得分 0.75/4。 未完成：优先开立心电图（未找到满足时点和证据类型的事件） 未完成：开立肌钙蛋白（未找到满足时点和证据类型的事件） 未完成：检查选择（开立了与本病例无关的检查 1 项：肿瘤标志物（目录价合计约 300 元））",
+    "compact_template": "事件 #3（模拟 10 分钟）：错误环节：检查选择，先开立肿瘤标志物，截至模拟第10分钟仍未开立心电图。请复核。"
+  },
+  {
+    "case": "STEMI-001",
+    "version": 4,
+    "scenario": "omission",
+    "minute": 10,
+    "expected": "r_STEMI-001_omission",
+    "observed": [
+      "r_STEMI-001_omission"
+    ],
+    "replay": true,
+    "stage": "检查选择",
+    "seq": 2,
+    "feedback": "训练记录显示已触发病情演进：事件 #2（模拟 10 分钟）：错误环节：检查选择，规定时间内未开立检查（心电图），本次合成演练中，到模拟第10分钟仍未开立心电图，触发模拟恶化。 本环节得分 0/4。 未完成：优先开立心电图（未找到满足时点和证据类型的事件） 未完成：开立肌钙蛋白（未找到满足时点和证据类型的事件） 未完成：检查选择（未开立任何检查（目录价合计约 0 元））",
+    "compact_template": "事件 #2（模拟 10 分钟）：错误环节：检查选择，规定时间内未开立检查（心电图）。请复核。"
+  },
+  {
+    "case": "STEMI-001",
+    "version": 4,
+    "scenario": "delay",
+    "minute": 65,
+    "expected": "r_stemi_delay_fixture",
+    "observed": [
+      "r_stemi_delay_fixture"
+    ],
+    "replay": true,
+    "stage": "治疗",
+    "seq": 3,
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 65 分钟）：错误环节：治疗处置未及时执行，在心电图提示ST段抬高后延误再灌注达到夹具阈值，触发危急变化。 本环节得分 0/3。 未完成：确认执行阿司匹林动作（适用条件待审核）（未找到满足时点和证据类型的事件） 未完成：确认启动再灌注路径（未找到满足时点和证据类型的事件）",
+    "compact_template": "事件 #3（模拟 65 分钟）：错误环节：治疗处置未及时执行。请复核。"
+  },
+  {
+    "case": "STEMI-001",
+    "version": 4,
+    "scenario": "corrected",
+    "minute": 10,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  },
+  {
+    "case": "STEMI-001",
+    "version": 4,
+    "scenario": "routine",
+    "minute": 10,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  },
+  {
+    "case": "STEMI-001",
+    "version": 4,
+    "scenario": "timely",
+    "minute": 65,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  }
+]

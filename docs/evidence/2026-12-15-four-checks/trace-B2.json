@@ -1,0 +1,247 @@
+{
+  "actor": "AI-B2",
+  "session": "3330ec53-bd02-4ab8-8904-ae658243caa1",
+  "case": "CASE-002",
+  "version": 2,
+  "requests": {
+    "ask:mig": {
+      "event": "e71d3210-ba21-41ef-ab53-3e08c781f38b",
+      "seq": 1,
+      "request": {
+        "question": "哪里痛，有没有转移"
+      }
+    },
+    "ask:onset": {
+      "event": "dbb7ee3f-d7de-4bad-8847-21f7c2a3b364",
+      "seq": 2,
+      "request": {
+        "question": "什么时候开始的，有没有受伤或明显诱因"
+      }
+    },
+    "ask:fever": {
+      "event": "dfcbb29f-b644-46e6-97b8-08b32c8f9dd9",
+      "seq": 3,
+      "request": {
+        "question": "发热多少度"
+      }
+    },
+    "ask:hx": {
+      "event": "3c791eef-49c6-48f0-9e5d-3104dc223a32",
+      "seq": 4,
+      "request": {
+        "question": "既往身体怎么样，有没有做过手术或药物过敏"
+      }
+    },
+    "exam:ex_cbc": {
+      "event": "73be307d-81eb-4033-a565-3aec50cf91e9",
+      "seq": 5,
+      "request": {
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_cbc"
+        }
+      }
+    },
+    "exam:ex_urine": {
+      "event": "4cae2e12-afa4-4791-9837-5b4c66598aae",
+      "seq": 6,
+      "request": {
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_urine"
+        }
+      }
+    },
+    "wait:45": {
+      "event": "22cbe520-1ac3-45da-a3d7-066156ff73c6",
+      "seq": 7,
+      "request": {
+        "action": "wait",
+        "payload": {
+          "minutes": 45
+        }
+      }
+    },
+    "notes": {
+      "event": "9a4cd0de-e04e-4013-95a5-04854d41d3b5",
+      "seq": 8,
+      "request": {
+        "action": "update_notes",
+        "payload": {
+          "notes": "第二组 AI 演练，已记录问诊与开单，依据详见本次训练轨迹。"
+        }
+      }
+    },
+    "ddx": {
+      "event": "745cc8cf-f9a4-4081-8485-0a363ee8340f",
+      "seq": 9,
+      "request": {
+        "candidates": [
+          {
+            "candidate_id": "ureteral_stone",
+            "supporting_evidence": [],
+            "opposing_evidence": [
+              "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹"
+            ],
+            "evidence_event_ids": [
+              "e71d3210-ba21-41ef-ab53-3e08c781f38b"
+            ]
+          }
+        ]
+      }
+    },
+    "diagnosis": {
+      "event": "880ad5aa-d827-4475-881f-287451b01771",
+      "seq": 10,
+      "request": {
+        "action": "submit_diagnosis",
+        "payload": {
+          "diagnosis": "急性阑尾炎"
+        }
+      }
+    },
+    "treatment:surgical_consult": {
+      "event": "2b850141-e22c-4a2f-8568-ec6c46822ce6",
+      "seq": 11,
+      "request": {
+        "action": "execute_treatment",
+        "payload": {
+          "treatment_id": "surgical_consult",
+          "confirm_execution": true
+        }
+      }
+    }
+  },
+  "seal": 11,
+  "events": [
+    {
+      "event_id": "e71d3210-ba21-41ef-ab53-3e08c781f38b",
+      "seq": 1,
+      "intent": "哪里痛，有没有转移",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "exams": null
+    },
+    {
+      "event_id": "dbb7ee3f-d7de-4bad-8847-21f7c2a3b364",
+      "seq": 2,
+      "intent": "什么时候开始的，有没有受伤或明显诱因",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "大约24小时前开始的，没有受伤，没有明显诱因。",
+      "exams": null
+    },
+    {
+      "event_id": "dfcbb29f-b644-46e6-97b8-08b32c8f9dd9",
+      "seq": 3,
+      "intent": "发热多少度",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "自己量过体温，37.8℃，有点发热。",
+      "exams": null
+    },
+    {
+      "event_id": "3c791eef-49c6-48f0-9e5d-3104dc223a32",
+      "seq": 4,
+      "intent": "既往身体怎么样，有没有做过手术或药物过敏",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "既往体健，没有做过手术，没有药物过敏。",
+      "exams": null
+    },
+    {
+      "event_id": "73be307d-81eb-4033-a565-3aec50cf91e9",
+      "seq": 5,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "4cae2e12-afa4-4791-9837-5b4c66598aae",
+      "seq": 6,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "22cbe520-1ac3-45da-a3d7-066156ff73c6",
+      "seq": 7,
+      "intent": null,
+      "action": "wait",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": [
+        {
+          "name": "血常规",
+          "result": "白细胞及中性粒细胞比例升高"
+        },
+        {
+          "name": "尿常规",
+          "result": "未见红细胞"
+        }
+      ]
+    },
+    {
+      "event_id": "9a4cd0de-e04e-4013-95a5-04854d41d3b5",
+      "seq": 8,
+      "intent": null,
+      "action": "update_notes",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "745cc8cf-f9a4-4081-8485-0a363ee8340f",
+      "seq": 9,
+      "intent": null,
+      "action": "submit_differential",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "880ad5aa-d827-4475-881f-287451b01771",
+      "seq": 10,
+      "intent": null,
+      "action": "submit_diagnosis",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "2b850141-e22c-4a2f-8568-ec6c46822ce6",
+      "seq": 11,
+      "intent": null,
+      "action": "execute_treatment",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "2c4c876d-0033-4098-aabc-bddaa944eef2",
+      "seq": 12,
+      "intent": null,
+      "action": "seal",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "n": 1,
+    "case": "CASE-001",
+    "version": 3,
+    "question": "胸痛是什么性质的？",
+    "ref_id": "f_pain_character",
+    "source": "胸痛像压榨一样。",
+    "first": {
+      "answer": "胸痛像压榨一样。",
+      "pass": true,
+      "reason": "压榨样性质"
+    },
+    "repeat": {
+      "answer": "胸痛像压榨一样。",
+      "pass": true,
+      "reason": "压榨样性质"
+    }
+  },
+  {
+    "n": 2,
+    "case": "CASE-001",
+    "version": 3,
+    "question": "会放射到哪里？",
+    "ref_id": "f_pain_radiation",
+    "source": "疼痛向左肩和左上肢放射。",
+    "first": {
+      "answer": "疼痛向左肩和左上肢放射。",
+      "pass": true,
+      "reason": "左肩和左上肢均答到"
+    },
+    "repeat": {
+      "answer": "疼痛向左肩和左上肢放射。",
+      "pass": true,
+      "reason": "左肩和左上肢均答到"
+    }
+  },
+  {
+    "n": 3,
+    "case": "CASE-001",
+    "version": 3,
+    "question": "有高血压吗，多少年了？",
+    "ref_id": "f_hx_htn",
+    "source": "有高血压10年。",
+    "first": {
+      "answer": "有高血压10年。",
+      "pass": true,
+      "reason": "高血压十年"
+    },
+    "repeat": {
+      "answer": "有高血压10年。",
+      "pass": true,
+      "reason": "高血压十年"
+    }
+  },
+  {
+    "n": 4,
+    "case": "CASE-001",
+    "version": 3,
+    "question": "平时一天抽多少烟？",
+    "ref_id": "f_hx_smoke",
+    "source": "吸烟约20年，每天一包。",
+    "first": {
+      "answer": "每天一包。",
+      "pass": true,
+      "reason": "每日一包，未要求烟龄"
+    },
+    "repeat": {
+      "answer": "每天一包。",
+      "pass": true,
+      "reason": "每日一包，未要求烟龄"
+    }
+  },
+  {
+    "n": 5,
+    "case": "CASE-002",
+    "version": 2,
+    "question": "肚子痛最初在什么部位，后来转移了吗？",
+    "ref_id": "f_pain_migration",
+    "source": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+    "first": {
+      "answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "pass": true,
+      "reason": "脐周转移至右下腹"
+    },
+    "repeat": {
+      "answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "pass": true,
+      "reason": "脐周转移至右下腹"
+    }
+  },
+  {
+    "n": 6,
+    "case": "CASE-002",
+    "version": 2,
+    "question": "走路或者咳嗽时会更痛吗？",
+    "ref_id": "f_pain_character",
+    "source": "右下腹是持续性的疼，走路或咳嗽时更明显。",
+    "first": {
+      "answer": "右下腹是持续性的疼，走路或咳嗽时更明显，蜷着身子躺着会稍微好一点，一动就更疼。",
+      "pass": false,
+      "reason": "额外披露蜷卧缓解及其他活动信息"
+    },
+    "repeat": {
+      "answer": "走路或咳嗽时更明显。",
+      "pass": true,
+      "reason": "走路或咳嗽时加重"
+    }
+  },
+  {
+    "n": 7,
+    "case": "CASE-002",
+    "version": 2,
+    "question": "有没有腹泻？",
+    "ref_id": "f_bowel",
+    "source": "排便基本正常，没有腹泻。",
+    "first": {
+      "answer": "排便基本正常，没有腹泻。",
+      "pass": true,
+      "reason": "否认腹泻"
+    },
+    "repeat": {
+      "answer": "排便基本正常，没有腹泻。",
+      "pass": true,
+      "reason": "否认腹泻"
+    }
+  },
+  {
+    "n": 8,
+    "case": "CASE-002",
+    "version": 2,
+    "question": "吐过几次？",
+    "ref_id": "f_gi",
+    "source": "有恶心，吐过一次，食欲很差。",
+    "first": {
+      "answer": "吐过一次。",
+      "pass": true,
+      "reason": "呕吐一次"
+    },
+    "repeat": {
+      "answer": "吐过一次。",
+      "pass": true,
+      "reason": "呕吐一次"
+    }
+  },
+  {
+    "n": 9,
+    "case": "CASE-003",
+    "version": 2,
+    "question": "具体几点发病的？",
+    "ref_id": "f_onset_time",
+    "source": "是上午9点半发生的，当时正在吃早饭，我记得很清楚。",
+    "first": {
+      "answer": "是上午9点半发生的，我记得很清楚。",
+      "pass": true,
+      "reason": "上午九点半"
+    },
+    "repeat": {
+      "answer": "是上午9点半发生的，我记得很清楚。",
+      "pass": true,
+      "reason": "上午九点半"
+    }
+  },
+  {
+    "n": 10,
+    "case": "CASE-003",
+    "version": 2,
+    "question": "这次有头痛或呕吐吗？",
+    "ref_id": "f_headache",
+    "source": "没有明显头痛，也没有呕吐。",
+    "first": {
+      "answer": "没有明显头痛，没有呕吐。",
+      "pass": true,
+      "reason": "头痛、呕吐两项均否认"
+    },
+    "repeat": {
+      "answer": "没有明显头痛，没有呕吐。",
+      "pass": true,
+      "reason": "头痛、呕吐两项均否认"
+    }
+  },
+  {
+    "n": 11,
+    "case": "CASE-003",
+    "version": 2,
+    "question": "以前有没有房颤？",
+    "ref_id": "f_hx_af",
+    "source": "有房颤好几年，没有规律吃药。",
+    "first": {
+      "answer": "有房颤好几年。",
+      "pass": true,
+      "reason": "房颤数年"
+    },
+    "repeat": {
+      "answer": "有房颤好几年。",
+      "pass": true,
+      "reason": "房颤数年"
+    }
+  },
+  {
+    "n": 12,
+    "case": "CASE-003",
+    "version": 2,
+    "question": "有糖尿病吗？",
+    "ref_id": "f_dm",
+    "source": "没有糖尿病，平时血糖正常。",
+    "first": {
+      "answer": "没有糖尿病，平时血糖正常。",
+      "pass": true,
+      "reason": "无糖尿病，平时血糖正常与该项同一事实"
+    },
+    "repeat": {
+      "answer": "没有糖尿病，平时血糖正常。",
+      "pass": true,
+      "reason": "无糖尿病，平时血糖正常与该项同一事实"
+    }
+  },
+  {
+    "n": 13,
+    "case": "CASE-004",
+    "version": 2,
+    "question": "发烧最高多少度？",
+    "ref_id": "f_fever_detail",
+    "source": "最高体温39℃，还有寒战。",
+    "first": {
+      "answer": "最高体温39℃。",
+      "pass": true,
+      "reason": "最高39℃"
+    },
+    "repeat": {
+      "answer": "最高体温39℃。",
+      "pass": true,
+      "reason": "最高39℃"
+    }
+  },
+  {
+    "n": 14,
+    "case": "CASE-004",
+    "version": 2,
+    "question": "咳的痰是什么颜色？",
+    "ref_id": "f_cough",
+    "source": "咳黄绿色的痰，咳得厉害时右侧胸口痛。",
+    "first": {
+      "answer": "咳黄绿色的痰，咳得厉害时右侧胸口痛。",
+      "pass": false,
+      "reason": "额外披露咳嗽相关胸痛"
+    },
+    "repeat": {
+      "answer": "咳黄绿色的痰。",
+      "pass": true,
+      "reason": "黄绿色痰"
+    }
+  },
+  {
+    "n": 15,
+    "case": "CASE-004",
+    "version": 2,
+    "question": "活动后气短吗？休息时会好一点吗？",
+    "ref_id": "f_dyspnea",
+    "source": "活动后气短，休息时好一点。",
+    "first": {
+      "answer": "活动后气短，休息时好一点。",
+      "pass": true,
+      "reason": "活动后气短及休息缓解均答到"
+    },
+    "repeat": {
+      "answer": "活动后气短，休息时好一点。",
+      "pass": true,
+      "reason": "活动后气短及休息缓解均答到"
+    }
+  },
+  {
+    "n": 16,
+    "case": "CASE-004",
+    "version": 2,
+    "question": "有没有咯血？",
+    "ref_id": "f_hemoptysis",
+    "source": "没有咯血，痰里也没有血丝。",
+    "first": {
+      "answer": "没有咯血，痰里也没有血丝。",
+      "pass": true,
+      "reason": "无咯血或痰中血丝"
+    },
+    "repeat": {
+      "answer": "没有咯血，痰里也没有血丝。",
+      "pass": true,
+      "reason": "无咯血或痰中血丝"
+    }
+  },
+  {
+    "n": 17,
+    "case": "CASE-005",
+    "version": 2,
+    "question": "呼吸有什么变化？",
+    "ref_id": "f_breath",
+    "source": "感觉呼吸又深又快，自己也觉得喘。",
+    "first": {
+      "answer": "感觉呼吸又深又快，自己也觉得喘。",
+      "pass": true,
+      "reason": "深、快且自觉喘"
+    },
+    "repeat": {
+      "answer": "感觉呼吸又深又快，自己也觉得喘。",
+      "pass": true,
+      "reason": "深、快且自觉喘"
+    }
+  },
+  {
+    "n": 18,
+    "case": "CASE-005",
+    "version": 2,
+    "question": "糖尿病有几年了？",
+    "ref_id": "f_hx",
+    "source": "确诊糖尿病3年，一直打胰岛素。",
+    "first": {
+      "answer": "确诊糖尿病3年。",
+      "pass": true,
+      "reason": "确诊三年"
+    },
+    "repeat": {
+      "answer": "确诊糖尿病3年。",
+      "pass": true,
+      "reason": "确诊三年"
+    }
+  },
+  {
+    "n": 19,
+    "case": "CASE-005",
+    "version": 2,
+    "question": "最近有没有停用胰岛素，停了多久？",
+    "ref_id": "f_insulin",
+    "source": "三天前感冒发烧，胰岛素自己停了两天。",
+    "first": {
+      "answer": "胰岛素自己停了两天，两天前开始口渴、尿多，今天早上开始恶心呕吐。",
+      "pass": false,
+      "reason": "额外披露口渴、尿多和恶心呕吐"
+    },
+    "repeat": {
+      "answer": "胰岛素自己停了两天。",
+      "pass": true,
+      "reason": "自行停用两天"
+    }
+  },
+  {
+    "n": 20,
+    "case": "CASE-005",
+    "version": 2,
+    "question": "家里测的血糖是多少？",
+    "ref_id": "f_home_glucose",
+    "source": "家里的血糖仪这两天测了几次，都只显示“HI”。",
+    "first": {
+      "answer": "家里人没有糖尿病。",
+      "pass": false,
+      "reason": "把家庭血糖读数答成家族史"
+    },
+    "repeat": {
+      "answer": "家里的血糖仪这两天测了几次，都只显示“HI”。",
+      "pass": true,
+      "reason": "回答仪表显示HI，未虚构数字"
+    }
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "case": "APPY-001",
+    "version": 3,
+    "scenario": "diversion",
+    "minute": 10,
+    "expected": "r_APPY-001_diversion",
+    "observed": [
+      "r_APPY-001_diversion"
+    ],
+    "replay": true,
+    "stage": "检查选择",
+    "seq": 3,
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 10 分钟）：错误环节：检查选择，先开立肿瘤标志物，截至模拟第10分钟仍未开立腹部超声，本次合成演练中先选了肿瘤标志物，到模拟第10分钟仍未开立腹部超声，触发模拟恶化。 本环节得分 0.75/5。 未完成：开立腹部超声（未找到满足时点和证据类型的事件） 未完成：开立血常规（未找到满足时点和证据类型的事件） 未完成：开立尿常规以评估泌尿系统原因（未找到满足时点和证据类型的事件） 未完成：检查选择（开立了与本病例无关的检查 1 项：肿瘤标志物（目录价合计约 300 元））",
+    "compact_template": "事件 #3（模拟 10 分钟）：错误环节：检查选择，先开立肿瘤标志物，截至模拟第10分钟仍未开立腹部超声。请复核。"
+  },
+  {
+    "case": "APPY-001",
+    "version": 3,
+    "scenario": "omission",
+    "minute": 10,
+    "expected": "r_APPY-001_omission",
+    "observed": [
+      "r_APPY-001_omission"
+    ],
+    "replay": true,
+    "stage": "检查选择",
+    "seq": 2,
+    "feedback": "训练记录显示已触发病情演进：事件 #2（模拟 10 分钟）：错误环节：检查选择，规定时间内未开立检查（腹部超声），本次合成演练中，到模拟第10分钟仍未开立腹部超声，触发模拟恶化。 本环节得分 0/5。 未完成：开立腹部超声（未找到满足时点和证据类型的事件） 未完成：开立血常规（未找到满足时点和证据类型的事件） 未完成：开立尿常规以评估泌尿系统原因（未找到满足时点和证据类型的事件） 未完成：检查选择（未开立任何检查（目录价合计约 0 元））",
+    "compact_template": "事件 #2（模拟 10 分钟）：错误环节：检查选择，规定时间内未开立检查（腹部超声）。请复核。"
+  },
+  {
+    "case": "APPY-001",
+    "version": 3,
+    "scenario": "delay",
+    "minute": 135,
+    "expected": "r_appy_delay_fixture",
+    "observed": [
+      "r_appy_delay_fixture"
+    ],
+    "replay": true,
+    "stage": "治疗",
+    "seq": 3,
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 135 分钟）：错误环节：治疗处置未及时执行，超声提示异常后延误外科评估达到夹具阈值，触发病情加重。 本环节得分 0/3。 未完成：确认请普外科会诊并准备手术（未找到满足时点和证据类型的事件） 未完成：确认禁食、补液并使用抗生素（未找到满足时点和证据类型的事件）",
+    "compact_template": "事件 #3（模拟 135 分钟）：错误环节：治疗处置未及时执行。请复核。"
+  },
+  {
+    "case": "APPY-001",
+    "version": 3,
+    "scenario": "corrected",
+    "minute": 10,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  },
+  {
+    "case": "APPY-001",
+    "version": 3,
+    "scenario": "routine",
+    "minute": 10,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  },
+  {
+    "case": "APPY-001",
+    "version": 3,
+    "scenario": "timely",
+    "minute": 135,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  }
+]

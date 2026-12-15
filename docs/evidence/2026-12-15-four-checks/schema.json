@@ -1,0 +1,32 @@
+{
+  "problems": [],
+  "exports": {
+    "agent.json": "structure_checked",
+    "feedback/agent.json": "structure_checked"
+  },
+  "offline_verified": true,
+  "scope": "File checks cover root-role tool names, sources and chat metadata. Export provenance, live bindings, knowledge scope and target import require separate review.",
+  "requests": [
+    {
+      "file": "agent.json",
+      "sha256": "783d56a2fae1147c63668afae5796baefcb3250c2da0fa48d00e1d65d144a298",
+      "name": "clinical_patient_17b_lowlatency",
+      "tools": [
+        "submit_fact_selection"
+      ],
+      "max_steps": 2
+    },
+    {
+      "file": "feedback/agent.json",
+      "sha256": "d8ea2c800e6c61762675e8e5623b5eda3ea2eec68d17be92b26a3fdf2af534ee",
+      "name": "clinical_reasoning_release_feedback",
+      "tools": [
+        "submit_feedback",
+        "get_sealed_review",
+        "search_teaching_basis",
+        "KnowledgeBaseSearchTool"
+      ],
+      "max_steps": 14
+    }
+  ]
+}

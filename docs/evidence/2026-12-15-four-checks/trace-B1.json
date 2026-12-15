@@ -1,0 +1,260 @@
+{
+  "actor": "AI-B1",
+  "session": "6bbaf2cf-0548-4bfe-8973-95d5f2ee8282",
+  "case": "CASE-002",
+  "version": 2,
+  "requests": {
+    "ask:mig": {
+      "event": "9d3ce6f7-9a58-4d9b-8229-11727a099ff2",
+      "seq": 1,
+      "request": {
+        "question": "哪里痛，有没有转移"
+      }
+    },
+    "ask:onset": {
+      "event": "29e00955-03e5-4074-944c-1470a70d250c",
+      "seq": 2,
+      "request": {
+        "question": "什么时候开始的，有没有受伤或明显诱因"
+      }
+    },
+    "ask:fever": {
+      "event": "ecc97d7b-44c9-41e9-8c33-e15e4355c5b6",
+      "seq": 3,
+      "request": {
+        "question": "发热多少度"
+      }
+    },
+    "ask:gi": {
+      "event": "44cbcacb-3a5a-4dc9-ab19-e156f06e8fc9",
+      "seq": 4,
+      "request": {
+        "question": "有没有恶心呕吐，食欲怎么样"
+      }
+    },
+    "exam:ex_us": {
+      "event": "0bb7721c-e18f-4261-8554-b508d801c35b",
+      "seq": 5,
+      "request": {
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_us"
+        }
+      }
+    },
+    "exam:ex_urine": {
+      "event": "bf6ad0f7-c8fd-4e60-a467-186cd5cd6b17",
+      "seq": 6,
+      "request": {
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_urine"
+        }
+      }
+    },
+    "wait:45": {
+      "event": "d5ebe1f8-3e10-449f-93d7-3c2f8a2a62e9",
+      "seq": 7,
+      "request": {
+        "action": "wait",
+        "payload": {
+          "minutes": 45
+        }
+      }
+    },
+    "notes": {
+      "event": "09a8ec74-839e-4a98-af23-cfd9cfca79d5",
+      "seq": 8,
+      "request": {
+        "action": "update_notes",
+        "payload": {
+          "notes": "第二组 AI 演练，已记录问诊与开单，依据详见本次训练轨迹。"
+        }
+      }
+    },
+    "ddx": {
+      "event": "b59299a3-a285-4080-aae7-b9d808dcb76d",
+      "seq": 9,
+      "request": {
+        "candidates": [
+          {
+            "candidate_id": "ureteral_stone",
+            "supporting_evidence": [],
+            "opposing_evidence": [
+              "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹"
+            ],
+            "evidence_event_ids": [
+              "9d3ce6f7-9a58-4d9b-8229-11727a099ff2"
+            ]
+          },
+          {
+            "candidate_id": "gastroenteritis",
+            "supporting_evidence": [
+              "有恶心，吐过一次"
+            ],
+            "opposing_evidence": [
+              "阑尾增粗并周围渗出"
+            ],
+            "evidence_event_ids": [
+              "44cbcacb-3a5a-4dc9-ab19-e156f06e8fc9",
+              "d5ebe1f8-3e10-449f-93d7-3c2f8a2a62e9"
+            ]
+          }
+        ]
+      }
+    },
+    "diagnosis": {
+      "event": "3bf26121-43c0-4ed7-92ed-8993238a15a8",
+      "seq": 10,
+      "request": {
+        "action": "submit_diagnosis",
+        "payload": {
+          "diagnosis": "急性阑尾炎"
+        }
+      }
+    },
+    "treatment:fluids_antibiotics": {
+      "event": "89054c53-6a3a-4010-bff4-eba543a20ecb",
+      "seq": 11,
+      "request": {
+        "action": "execute_treatment",
+        "payload": {
+          "treatment_id": "fluids_antibiotics",
+          "confirm_execution": true
+        }
+      }
+    }
+  },
+  "seal": 11,
+  "events": [
+    {
+      "event_id": "9d3ce6f7-9a58-4d9b-8229-11727a099ff2",
+      "seq": 1,
+      "intent": "哪里痛，有没有转移",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "一开始是肚脐周围隐隐作痛，后来逐渐转移到右下腹。",
+      "exams": null
+    },
+    {
+      "event_id": "29e00955-03e5-4074-944c-1470a70d250c",
+      "seq": 2,
+      "intent": "什么时候开始的，有没有受伤或明显诱因",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "大约24小时前开始的，没有受伤，没有明显诱因。",
+      "exams": null
+    },
+    {
+      "event_id": "ecc97d7b-44c9-41e9-8c33-e15e4355c5b6",
+      "seq": 3,
+      "intent": "发热多少度",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "自己量过体温，37.8℃，有点发热。",
+      "exams": null
+    },
+    {
+      "event_id": "44cbcacb-3a5a-4dc9-ab19-e156f06e8fc9",
+      "seq": 4,
+      "intent": "有没有恶心呕吐，食欲怎么样",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "有恶心，吐过一次，食欲很差。",
+      "exams": null
+    },
+    {
+      "event_id": "0bb7721c-e18f-4261-8554-b508d801c35b",
+      "seq": 5,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "bf6ad0f7-c8fd-4e60-a467-186cd5cd6b17",
+      "seq": 6,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "d5ebe1f8-3e10-449f-93d7-3c2f8a2a62e9",
+      "seq": 7,
+      "intent": null,
+      "action": "wait",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": [
+        {
+          "name": "腹部超声",
+          "result": "阑尾增粗并周围渗出"
+        },
+        {
+          "name": "尿常规",
+          "result": "未见红细胞"
+        }
+      ]
+    },
+    {
+      "event_id": "09a8ec74-839e-4a98-af23-cfd9cfca79d5",
+      "seq": 8,
+      "intent": null,
+      "action": "update_notes",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "b59299a3-a285-4080-aae7-b9d808dcb76d",
+      "seq": 9,
+      "intent": null,
+      "action": "submit_differential",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "3bf26121-43c0-4ed7-92ed-8993238a15a8",
+      "seq": 10,
+      "intent": null,
+      "action": "submit_diagnosis",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "89054c53-6a3a-4010-bff4-eba543a20ecb",
+      "seq": 11,
+      "intent": null,
+      "action": "execute_treatment",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "ff40cd62-dd97-48b9-ab78-1e1fd35ba805",
+      "seq": 12,
+      "intent": null,
+      "action": "seal",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    }
+  ]
+}

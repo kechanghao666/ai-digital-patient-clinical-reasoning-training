@@ -1,0 +1,74 @@
+{
+  "actor": "AI-3",
+  "session": "414601c7-db0e-4642-a8cc-2571e5d6f4eb",
+  "case": "CASE-002",
+  "version": 2,
+  "seal": 5,
+  "events": [
+    {
+      "event_id": "2e7858c2-e408-49a8-a2cb-02b16d928f4f",
+      "seq": 1,
+      "intent": "发热多少度",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "自己量过体温，37.8℃，有点发热。",
+      "exams": null
+    },
+    {
+      "event_id": "2c06a695-04b7-4232-8180-40e2d7336147",
+      "seq": 2,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "74fcae4d-d81b-4f7a-a29e-7d8a3c414505",
+      "seq": 3,
+      "intent": null,
+      "action": "wait",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": [
+        {
+          "name": "血常规",
+          "result": "白细胞及中性粒细胞比例升高"
+        }
+      ]
+    },
+    {
+      "event_id": "f08a80f5-19d2-4ceb-bea8-17de26293531",
+      "seq": 4,
+      "intent": null,
+      "action": "update_notes",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "059ebd5f-a12f-4299-af22-c0de13067bfd",
+      "seq": 5,
+      "intent": null,
+      "action": "submit_diagnosis",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "8ea2bdc7-2c39-488f-9256-0a65780a70a5",
+      "seq": 6,
+      "intent": null,
+      "action": "seal",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    }
+  ]
+}

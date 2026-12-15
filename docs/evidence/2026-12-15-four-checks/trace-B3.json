@@ -1,0 +1,161 @@
+{
+  "actor": "AI-B3",
+  "session": "c3e80a10-ddd4-4410-9ce4-9d80cf5d644b",
+  "case": "CASE-002",
+  "version": 2,
+  "requests": {
+    "ask:onset": {
+      "event": "ed01cf3b-d1b5-41c0-8cd6-2e7800f0cc6b",
+      "seq": 1,
+      "request": {
+        "question": "什么时候开始的，有没有受伤或明显诱因"
+      }
+    },
+    "ask:gi": {
+      "event": "7ef4dfa2-6977-433d-9f24-12eac6b93464",
+      "seq": 2,
+      "request": {
+        "question": "有没有恶心呕吐，食欲怎么样"
+      }
+    },
+    "exam:ex_us": {
+      "event": "ebff259d-582f-4e01-835d-02a59115bb5e",
+      "seq": 3,
+      "request": {
+        "action": "order_exam",
+        "payload": {
+          "exam_id": "ex_us"
+        }
+      }
+    },
+    "wait:45": {
+      "event": "83619a4e-7793-449a-a66f-5e6d7ce15fad",
+      "seq": 4,
+      "request": {
+        "action": "wait",
+        "payload": {
+          "minutes": 45
+        }
+      }
+    },
+    "notes": {
+      "event": "68557727-76df-4e07-8a82-7adc383f6ffb",
+      "seq": 5,
+      "request": {
+        "action": "update_notes",
+        "payload": {
+          "notes": "第二组 AI 演练，已记录问诊与开单，依据详见本次训练轨迹。"
+        }
+      }
+    },
+    "diagnosis": {
+      "event": "03e2a5d2-aa49-458a-813c-a121bf9f48bb",
+      "seq": 6,
+      "request": {
+        "action": "submit_diagnosis",
+        "payload": {
+          "diagnosis": "急性胃肠炎"
+        }
+      }
+    },
+    "treatment:surgical_consult": {
+      "event": "209a4dd8-2ec8-4f6b-94c8-a610bf224f6d",
+      "seq": 7,
+      "request": {
+        "action": "execute_treatment",
+        "payload": {
+          "treatment_id": "surgical_consult",
+          "confirm_execution": true
+        }
+      }
+    }
+  },
+  "seal": 7,
+  "events": [
+    {
+      "event_id": "ed01cf3b-d1b5-41c0-8cd6-2e7800f0cc6b",
+      "seq": 1,
+      "intent": "什么时候开始的，有没有受伤或明显诱因",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "大约24小时前开始的，没有受伤，没有明显诱因。",
+      "exams": null
+    },
+    {
+      "event_id": "7ef4dfa2-6977-433d-9f24-12eac6b93464",
+      "seq": 2,
+      "intent": "有没有恶心呕吐，食欲怎么样",
+      "action": "ask",
+      "payload": null,
+      "sim_time": 0,
+      "answer": "有恶心，吐过一次，食欲很差。",
+      "exams": null
+    },
+    {
+      "event_id": "ebff259d-582f-4e01-835d-02a59115bb5e",
+      "seq": 3,
+      "intent": null,
+      "action": "order_exam",
+      "payload": null,
+      "sim_time": 0,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "83619a4e-7793-449a-a66f-5e6d7ce15fad",
+      "seq": 4,
+      "intent": null,
+      "action": "wait",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": [
+        {
+          "name": "腹部超声",
+          "result": "阑尾增粗并周围渗出"
+        }
+      ]
+    },
+    {
+      "event_id": "68557727-76df-4e07-8a82-7adc383f6ffb",
+      "seq": 5,
+      "intent": null,
+      "action": "update_notes",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "03e2a5d2-aa49-458a-813c-a121bf9f48bb",
+      "seq": 6,
+      "intent": null,
+      "action": "submit_diagnosis",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "209a4dd8-2ec8-4f6b-94c8-a610bf224f6d",
+      "seq": 7,
+      "intent": null,
+      "action": "execute_treatment",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    },
+    {
+      "event_id": "81861512-198f-462d-8566-3a2bf97de371",
+      "seq": 8,
+      "intent": null,
+      "action": "seal",
+      "payload": null,
+      "sim_time": 45,
+      "answer": null,
+      "exams": null
+    }
+  ]
+}

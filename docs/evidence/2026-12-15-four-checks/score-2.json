@@ -1,0 +1,183 @@
+{
+  "session_id": "2ce1dd65-9ed1-4a5d-b236-dce004b603f0",
+  "seal_seq": 10,
+  "total_score": 12.0,
+  "max_score": 17.0,
+  "status": "complete",
+  "items": [
+    {
+      "item_id": "f_pain_migration",
+      "stage": "病史采集",
+      "hit": true,
+      "score": 1.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [
+        "2f4674f0-a372-4160-a01b-96656d268226"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": "",
+      "description": "询问疼痛部位及是否转移"
+    },
+    {
+      "item_id": "f_onset",
+      "stage": "病史采集",
+      "hit": false,
+      "score": 0.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [],
+      "reason": "未找到满足时点和证据类型的事件",
+      "improvement": "建议询问：询问起病时间和诱因",
+      "description": "询问起病时间和诱因"
+    },
+    {
+      "item_id": "f_fever",
+      "stage": "病史采集",
+      "hit": true,
+      "score": 1.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [
+        "56b4f133-43bb-43bd-867a-671679f0e362"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": "",
+      "description": "询问是否发热"
+    },
+    {
+      "item_id": "f_gi",
+      "stage": "病史采集",
+      "hit": true,
+      "score": 1.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [
+        "7b19d240-4c10-459e-9500-36576c3e2b79"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": "",
+      "description": "询问恶心呕吐和食欲"
+    },
+    {
+      "item_id": "f_hx",
+      "stage": "病史采集",
+      "hit": false,
+      "score": 0.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [],
+      "reason": "未找到满足时点和证据类型的事件",
+      "improvement": "拟手术或用药前应询问既往史、手术史和过敏史。",
+      "description": "询问既往史、手术史和过敏史"
+    },
+    {
+      "item_id": "ex_us",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 2.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "ad86bc08-8de0-45f5-99e3-3b8d49d02e9d"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": "",
+      "description": "开立腹部超声"
+    },
+    {
+      "item_id": "ex_cbc",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 1.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [
+        "82f6ef1c-1c60-4090-97d4-236c9474e9db"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": "",
+      "description": "开立血常规"
+    },
+    {
+      "item_id": "ex_urine",
+      "stage": "检查选择",
+      "hit": false,
+      "score": 0.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [],
+      "reason": "未找到满足时点和证据类型的事件",
+      "improvement": "建议开立：开立尿常规以评估泌尿系统原因",
+      "description": "开立尿常规以评估泌尿系统原因"
+    },
+    {
+      "item_id": "ureteral_stone",
+      "stage": "鉴别诊断",
+      "hit": true,
+      "score": 1.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [
+        "2f4674f0-a372-4160-a01b-96656d268226"
+      ],
+      "reason": "已找到符合病例规则的支持/反对证据",
+      "improvement": "",
+      "description": "提供输尿管结石的反对证据"
+    },
+    {
+      "item_id": "gastroenteritis",
+      "stage": "鉴别诊断",
+      "hit": false,
+      "score": 0.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [],
+      "reason": "未提交该鉴别诊断候选",
+      "improvement": "建议把「提供急性胃肠炎的支持与反对证据」所指的候选纳入鉴别，并写明支持与反对证据。",
+      "description": "提供急性胃肠炎的支持与反对证据"
+    },
+    {
+      "item_id": "acute_appendicitis",
+      "stage": "诊断",
+      "hit": true,
+      "score": 2.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "e44a7f28-bfa1-4615-abb6-279ceca6d167"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": "",
+      "description": "诊断"
+    },
+    {
+      "item_id": "surgical_consult",
+      "stage": "治疗",
+      "hit": true,
+      "score": 2.0,
+      "max_score": 2.0,
+      "evidence_event_ids": [
+        "7817e165-e8ef-4dff-82a7-91d269024811"
+      ],
+      "reason": "已找到符合条件的事件证据",
+      "improvement": "",
+      "description": "确认请普外科会诊并准备手术"
+    },
+    {
+      "item_id": "fluids_antibiotics",
+      "stage": "治疗",
+      "hit": false,
+      "score": 0.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [],
+      "reason": "未找到满足时点和证据类型的事件",
+      "improvement": "需在确认后实际执行：确认禁食、补液并使用抗生素（仅计划不计入执行）",
+      "description": "确认禁食、补液并使用抗生素"
+    },
+    {
+      "item_id": "exam_stewardship",
+      "stage": "检查选择",
+      "hit": true,
+      "score": 1.0,
+      "max_score": 1.0,
+      "evidence_event_ids": [
+        "ad86bc08-8de0-45f5-99e3-3b8d49d02e9d",
+        "82f6ef1c-1c60-4090-97d4-236c9474e9db"
+      ],
+      "reason": "未开立与本病例无关的检查（常规基础检查不扣分）（目录价合计约 185 元）",
+      "improvement": "",
+      "description": "检查选择"
+    }
+  ],
+  "generated_at": "2026-12-15T06:25:31.049174Z"
+}
