@@ -117,6 +117,44 @@ def test_audit_read_of_missing_database_creates_nothing(tmp_path):
 
 # --- retention preview --------------------------------------------------------
 
+def test_operations_preview_is_scoped_and_audited(stores, monkeypatch):
+    from scripts.operations_console import retention_counts
+    folder = stores["accounts_db"].parent
+    monkeypatch.setenv("APP_DATA_DIR", str(folder))
+    monkeypatch.setenv("INTEGRATION_DB_PATH", str(stores["integration_db"]))
+    before = [stores[k].read_bytes() for k in ("app_db", "integration_db")]
+    counts = retention_counts(folder, 30, 30, 10)
+    assert counts["封存训练"] == counts["未封存训练"] == counts["已终止回合"] == 1
+    assert counts["成绩快照"] is None
+    assert before == [stores[k].read_bytes() for k in ("app_db", "integration_db")]
+    assert SensitiveAccessAudit(stores["accounts_db"]).recent()[-1]["action"] == "retention_preview"
+    monkeypatch.setenv("INTEGRATION_DB_PATH", str(folder.parent / "elsewhere.db"))
+    with pytest.raises(ValueError, match="机构目录以外"):
+        retention_counts(folder, 30, 30, 10)
+
+
+def test_operator_modifies_only_the_selected_institution(tmp_path, monkeypatch):
+    from app.accounts import AccountStore
+    from scripts.operations_console import change_account
+    a, b = tmp_path / "A", tmp_path / "B"
+    monkeypatch.delenv("INTEGRATION_DB_PATH", raising=False)
+    monkeypatch.setenv("APP_DATA_DIR", str(a))
+    institutions = []
+    for folder in (a, b):
+        folder.mkdir()
+        store = AccountStore(folder / "accounts.db")
+        store.create("student1", "TestOnly-2026!", "student", "合成学生")
+        institutions.append(store)
+    change_account(a, "student1", True)
+    with pytest.raises(ValueError, match="机构目录已变化"):
+        change_account(b, "student1", True)
+    assert [s.find("student1")["disabled"] for s in institutions] == [True, False]
+    assert [len(s.account_audit_log()) for s in institutions] == [1, 0]
+    monkeypatch.setenv("APP_DATA_DIR", str(b))
+    with pytest.raises(ValueError, match="机构目录已变化"):
+        change_account(a, "student1", False)
+
+
 def test_preview_counts_scope_and_deletes_nothing(stores):
     before = {name: Path(path).read_bytes() for name, path in stores.items()}
     result = preview_retention(stores["app_db"], stores["accounts_db"], stores["integration_db"],

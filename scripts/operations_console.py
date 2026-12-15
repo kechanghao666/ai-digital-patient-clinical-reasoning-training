@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
 from app.accounts import AccountStore
 from app.department_config import config_path_for_data_dir, load_department_config, save_department_config, _validate_config
 from app.integration.config import IntegrationSettings, data_directory
-from app.sensitive_access import purge_expired_logins
+from app.sensitive_access import SensitiveAccessAudit, preview_retention, purge_expired_logins
 from app.turn_budget import write_budget
 
 
@@ -58,6 +58,50 @@ def configuration():
                 ocr=s.ocr_model if s.ocr_enabled else None)
 
 
+def institution_stores(folder):
+    """Resolve again before each operation: a window belongs to exactly one instance."""
+    if folder != data_directory() or not folder.is_dir():
+        raise ValueError('机构目录已变化，请重新打开运维台')
+    stores = dict(app_db=folder / 'app.db', accounts_db=folder / 'accounts.db',
+                  integration_db=Path(os.getenv('INTEGRATION_DB_PATH') or folder / 'integration.db'))
+    paths = [*stores.values(), config_path_for_data_dir(folder)]
+    if any(not path.resolve().is_relative_to(folder) or
+           (path.exists() and (not path.is_file() or path.stat().st_nlink > 1)) for path in paths):
+        raise ValueError('发现机构目录以外或共享的文件，请核对当前机构数据路径')
+    if len({path.resolve() for path in paths}) != len(paths):
+        raise ValueError('机构数据文件不得复用同一路径')
+    return stores
+
+
+def change_account(folder, username, disabled):
+    db = institution_stores(folder)['accounts_db']
+    if not db.is_file() or not username.strip():
+        raise ValueError('请选择已初始化的机构并填写账号名')
+    store = AccountStore(db)
+    user = store.find(username)
+    if not user:
+        raise ValueError('账号不存在')
+    changed = store.set_disabled(user['id'], disabled, actor_id='local-ops', entry='cli')
+    return '已记录审计' if changed else '状态未变'
+
+
+def retention_counts(folder, sessions, turns, snapshots):
+    stores = institution_stores(folder)
+    if not stores['accounts_db'].is_file():
+        raise ValueError('请先初始化本机构账号库')
+    result = preview_retention(**stores, session_age_days=sessions, turn_age_days=turns,
+                               snapshot_age_days=snapshots)
+    SensitiveAccessAudit(stores['accounts_db']).append('retention_preview', 'local-ops',
+                                                      result['policy'], 'success')
+    summary = result['sessions']
+    return {
+        '封存训练': summary.get('sealed_over_age'), '未封存训练': summary.get('unsealed_over_age'),
+        '时间无法判断': summary.get('unparseable_timestamp'), '已终止回合': result['turns'].get('over_age'),
+        '成绩快照': result['gradebook_snapshots'].get('over_age'),
+        '过期登录': result['expired_login_sessions'], '到期尝试计数': result['expired_login_attempts'],
+    }
+
+
 def start(smoke=False):
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
@@ -67,7 +111,7 @@ def start(smoke=False):
     root.title('教学系统 · 本机运维')
     folder = data_directory()
     path = config_path_for_data_dir(folder)
-    db = folder / 'accounts.db'
+    db = institution_stores(folder)['accounts_db']
     ttk.Label(root, text=f'当前机构数据目录：{folder}').pack()
     tabs = ttk.Notebook(root)
     tabs.pack(fill='both', expand=True)
@@ -81,6 +125,7 @@ def start(smoke=False):
         def run():
             try:
                 if messagebox.askyesno('确认操作', f'{folder}\n{label}？'):
+                    institution_stores(folder)
                     messagebox.showinfo('已执行', str(callback()))
             except (ValueError, KeyError, OSError, sqlite3.Error) as exc:
                 messagebox.showerror('操作失败', str(exc))
@@ -113,14 +158,7 @@ def start(smoke=False):
     username.pack()
 
     def change(disabled):
-        if not db.is_file() or not username.get().strip():
-            raise ValueError('请选择已初始化的机构并填写账号名')
-        store = AccountStore(db)
-        user = store.find(username.get())
-        if not user:
-            raise ValueError('账号不存在')
-        changed = store.set_disabled(user['id'],disabled,actor_id='local-ops',entry='cli')
-        return '已记录审计' if changed else '状态未变'
+        return change_account(folder, username.get(), disabled)
     action(users,'停用填写的账号并结束其登录',lambda:change(True))
     action(users,'启用填写的账号',lambda:change(False))
     models = tab('模型配置与用量')
@@ -153,7 +191,25 @@ def start(smoke=False):
     limit.pack()
     action(models,'设置每日可信回合数提醒',lambda:write_budget(db,int(limit.get())))
     retention = tab('数据留存')
-    ttk.Label(retention,text='只执行账号库既有到期条件，不处理教学数据、已封存成绩或审计。').pack()
+    ttk.Label(retention, text='各填 1–3650 天，预览超过相应天数的数量。只写预览审计，不删除教学数据。').pack()
+    ages = []
+    for title in ('训练', '可信回合', '成绩快照'):
+        line = ttk.Frame(retention)
+        line.pack()
+        ttk.Label(line, text=title, width=14).pack(side='left')
+        entry = ttk.Entry(line, width=8)
+        entry.pack(side='left')
+        ages.append(entry)
+
+    def preview():
+        values = [e.get().strip() for e in ages]
+        if not all(v.isdecimal() and len(v) <= 4 for v in values):
+            raise ValueError('请分别填写训练、回合和成绩快照的留存天数')
+        counts = retention_counts(folder, *map(int, values))
+        return '\n'.join(f'{k}：{v if v is not None else "无对应数据表"}' for k, v in counts.items())
+
+    action(retention, '只预览并记录审计', preview)
+    ttk.Label(retention, text='以下清理仅依据账号库自身的到期时间，与上方天数无关。').pack()
     action(retention,'清理已过期登录及到期尝试计数',lambda:purge_expired_logins(db))
     if smoke:
         root.update_idletasks()
