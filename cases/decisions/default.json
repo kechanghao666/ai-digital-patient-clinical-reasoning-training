@@ -1,0 +1,11 @@
+{
+  "minutes": 10,
+  "diversion": "肿瘤标志物",
+  "cases": [
+    ["STEMI-001", 3, "ex_ecg"],
+    ["APPY-001", 2, "ex_us"],
+    ["STROKE-001", 2, "ex_ct_head"],
+    ["CAP-001", 2, "ex_cxr"],
+    ["DKA-001", 2, "ex_abg"]
+  ]
+}

@@ -9,7 +9,7 @@ from threading import RLock
 from typing import Callable, Iterable
 
 from .legacy import apply_legacy_profile
-from .models import CaseDefinition, ReviewStatus
+from .models import CaseDefinition, EvolutionRule, ReviewStatus, SessionState
 
 
 def _legacy_classification(specialty: str) -> tuple[str | None, str | None]:
@@ -43,6 +43,32 @@ def _check_identifiers(case: CaseDefinition, existing: Iterable[CaseDefinition])
             raise CaseStoreError("病例内部编号或公开编号与其他病例冲突，请使用不同编号")
 
 
+def _exam_decisions(directory: Path, cases: dict) -> dict[tuple[str, int], list[EvolutionRule]]:
+    """Versioned exercises for bundled cases only. Never modify authored case content."""
+    path = directory / "decisions" / "default.json"
+    if not path.is_file():
+        return {}
+    config = json.loads(path.read_text(encoding="utf-8"))
+    result = {}
+    for cid, version, anchor in config["cases"]:
+        case = cases[cid, version]
+        delay, = [r for r in case.rules if r.delay_anchor_exam == anchor]
+        if not config["diversion"] or (cid, version) in result:
+            raise CaseStoreError("检查决策配置缺少检查名或重复指定病例版本")
+        rules = []
+        for kind, exam in (("diversion", config["diversion"]), ("omission", None)):
+            rules.append(EvolutionRule(
+                rule_id=f"r_{cid}_{kind}", from_state="initial",
+                anchor_event=f"missing_exam:{anchor}", diversion_exam=exam,
+                delay_minutes=config["minutes"], exclusions=delay.delay_exclusion_treatments,
+                effect=dict(to_state="deteriorating", message="患者情况加重，请重新评估。"),
+            ))
+        # Validate exclusions, catalogue mapping and ids together with the existing rules.
+        CaseDefinition.model_validate({**case.model_dump(), "rules": case.rules + rules})
+        result[cid, version] = rules
+    return result
+
+
 class CaseStore:
     """Read-mostly case library.
 
@@ -69,6 +95,7 @@ class CaseStore:
                     raise CaseStoreError(f"duplicate fixture case version: {key}")
                 _check_identifiers(case, cases.values())
                 cases[key] = case
+            decisions = _exam_decisions(self.cases_dir, cases)
             if self.teacher_dir and self.teacher_dir.exists():
                 for path in sorted(self.teacher_dir.glob("*.json")):
                     case = load_case_file(path)
@@ -80,6 +107,14 @@ class CaseStore:
                     teacher_keys.add(key)
             self._cases = cases
             self._teacher_keys = teacher_keys
+            self._decisions = decisions
+
+    def new_session(self, case: CaseDefinition, owner_id: str, **options) -> SessionState:
+        key = (case.case_id, case.version)
+        with self._lock:
+            decisions = self._decisions.get(key, [])
+            return SessionState(owner_id=owner_id, case_id=case.case_id, case_version=case.version,
+                                exam_decisions=[r.model_copy(deep=True) for r in decisions], **options)
 
     # ------------------------------------------------------------------ lookup
     def get(self, case_id: str, version: int | None = None) -> CaseDefinition:

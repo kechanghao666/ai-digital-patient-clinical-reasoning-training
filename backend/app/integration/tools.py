@@ -23,7 +23,7 @@ FORBIDDEN_MARKERS = ("sentinel", "traceback", "api_key", "turn_token", "secret")
 def sealed_transitions(state: SessionState, case: CaseDefinition) -> dict[str, list[tuple[Event, str]]]:
     """Route only recorded transitions using the rules of this session's frozen case."""
     rows: dict[str, list[tuple[Event, str]]] = {"检查选择": [], "治疗": []}
-    rules = {r.rule_id: r for r in case.rules}
+    rules = {r.rule_id: r for r in state.evolution_rules(case)}
     for event in state.events[:state.seal_seq or 0]:
         rule = rules.get(event.rule_id)
         if rule is None:
@@ -34,7 +34,7 @@ def sealed_transitions(state: SessionState, case: CaseDefinition) -> dict[str, l
             required = next(e.standard_name for e in case.exams if e.exam_id == required_id)
             stage, label = "检查选择", f"错误环节：检查选择，规定时间内未开立检查（{required}）"
             if rule.diversion_exam:
-                label = f"错误环节：检查选择，先开立{rule.diversion_exam}，截至模拟第{rule.delay_minutes}分钟仍未开立{required}"
+                label = f"错误环节：检查选择，开立了{rule.diversion_exam}，截至模拟第{rule.delay_minutes}分钟仍未开立{required}"
         elif rule.anchor_event.startswith("order_exam:"):
             stage, label = "检查选择", "开立检查"
         elif rule.delay_anchor_exam and rule.delay_exclusion_treatments:

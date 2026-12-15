@@ -38,7 +38,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
             raise HTTPException(status_code=409, detail="该病例版本已停止接受新训练，请联系教师重新选版")
         if not department_enabled(case):
             raise HTTPException(status_code=409, detail="该病例所属科室或亚专科未启用，暂不可开始新训练")
-        state = SessionState(owner_id=owner_id, case_id=case.case_id, case_version=case.version)
+        state = get_case_store().new_session(case, owner_id)
         get_repository().create(state)
         return {
             "session_id": state.session_id,

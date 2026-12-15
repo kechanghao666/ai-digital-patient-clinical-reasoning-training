@@ -74,8 +74,8 @@ def build_router(
         case = get_case_store().resolve_for_student(public_id, include_unpublished=False)
         if case.version != version:
             raise HTTPException(409, "配对病例已有新版本，请刷新")
-        state = SessionState(session_id=child_id, owner_id=owner_id, case_id=case.case_id,
-                             case_version=version, practice_origin=session_id, practice_item=item_id)
+        state = get_case_store().new_session(case, owner_id, session_id=child_id,
+                                             practice_origin=session_id, practice_item=item_id)
         try:
             repository.create(state)
         except sqlite3.IntegrityError:

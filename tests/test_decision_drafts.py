@@ -23,13 +23,25 @@ def test_decision_drafts(tmp_path, monkeypatch, cid):
     assert case.version == prev.version + 1
     assert api.repository.get(sid0, "demo-cfg").case_version == prev.version
     assert api.store.get(cid, prev.version) == prev
+    run_scenarios(api, case, "DECISION_EVIDENCE_DIR")
+
+
+@pytest.mark.parametrize("cid", SCENARIOS)
+def test_default_exam_decisions(tmp_path, monkeypatch, cid):
+    api = Api(tmp_path, monkeypatch)
+    case = api.store.get(cid)
+    run_scenarios(api, case, "DEFAULT_DECISION_EVIDENCE_DIR")
+
+
+def run_scenarios(api, case, output_key):
+    cid = case.case_id
     delay = case.rules[0]
     key = delay.delay_anchor_exam
     exam = next(e for e in case.exams if e.exam_id == key)
     unrelated = entry_for_name("肿瘤标志物").catalog_id
     rows = []
     for scenario in ("diversion", "omission", "delay", "corrected", "routine", "timely"):
-        sid = api.start(cid)
+        sid = api.start(case.public_id)
         def order(code):
             return api.act(sid, "order_exam", {"exam_id": code})
 
@@ -65,6 +77,8 @@ def test_decision_drafts(tmp_path, monkeypatch, cid):
             event, = events
             assert event.sim_time == minutes
             assert api.state(sid)["clinical_updates"]
+            if scenario != "delay" and state.exam_decisions:
+                assert exam.standard_name not in str(api.state(sid)["clinical_updates"])
             response = api.client.post(url + "/feedback", headers=api.headers, json={"request_id": "feedback"})
             assert response.status_code == 200, response.text
             items = {item["stage"]: item for item in response.json()["items"]}
@@ -78,11 +92,28 @@ def test_decision_drafts(tmp_path, monkeypatch, cid):
                 assert "肿瘤标志物" in compact and exam.standard_name in compact
             row.update(stage=stage, seq=event.seq, feedback=items[stage]["comment"], compact_template=compact)
         rows.append(row)
-    if folder := os.getenv("DECISION_EVIDENCE_DIR"):
+    if folder := os.getenv(output_key):
         with (Path(folder) / (cid + ".json")).open("x", encoding="utf8") as out:
             json.dump(rows, out, ensure_ascii=False, indent=2)
     for invalid in (exam.standard_name, "不存在", "肾功能"):
         raw = case.model_dump()
+        raw["rules"] = [rule.model_dump() for rule in state.evolution_rules(case)]
         raw["rules"][1]["diversion_exam"] = invalid
         with pytest.raises(ValueError, match="non-routine"):
             CaseDefinition.model_validate(raw)
+
+
+def test_pre_upgrade_session_and_new_training_keep_their_rules(tmp_path, monkeypatch):
+    from app.models import SessionState
+    api = Api(tmp_path, monkeypatch)
+    case = api.store.get("APPY-001")
+    old = SessionState.model_validate({"case_id": case.case_id, "case_version": case.version,
+                                       "owner_id": "demo-cfg", "session_id": "before-upgrade"})
+    api.repository.create(old)
+    current = api.start(case.public_id)
+    assert api.store.new_session(api.store.get(case.case_id, 1), "demo-cfg").exam_decisions == []
+    api.store._decisions.clear()
+    for sid in [old.session_id, current]:
+        api.wait(sid, 11)
+    assert api.state(old.session_id)["clinical_state"] == "initial"
+    assert api.state(current)["clinical_state"] == "deteriorating"

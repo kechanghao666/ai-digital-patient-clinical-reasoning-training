@@ -394,6 +394,9 @@ class SessionState(BaseModel):
     owner_id: str
     case_id: str
     case_version: int
+    # Empty on sessions created before the built-in decision exercises shipped.
+    exam_decisions: list[EvolutionRule] = Field(default_factory=list)
+
     practice_origin: str | None = None
     practice_item: str | None = None
     workflow: Workflow = Workflow.HISTORY
@@ -413,6 +416,9 @@ class SessionState(BaseModel):
     treatment_submission: dict[str, Any] | None = None
     case_notes: str = ""
     score_snapshot: "ScoreSnapshot | None" = None
+
+    def evolution_rules(self, case: CaseDefinition) -> list[EvolutionRule]:
+        return case.rules + self.exam_decisions
 
 
 class ActionRequest(BaseModel):

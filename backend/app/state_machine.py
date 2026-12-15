@@ -100,7 +100,7 @@ class StateMachine:
 
     def _apply_rules(self, state: SessionState, trigger: str | None = None) -> tuple[str | None, list[str]]:
         """A clock tick (None) or one confirmed action may produce one transition, in case order."""
-        for rule in self._case(state).rules:
+        for rule in state.evolution_rules(self._case(state)):
             if rule.from_state != state.clinical_state:
                 continue
             if trigger is not None:
@@ -141,7 +141,7 @@ class StateMachine:
             return []
         updates = [fact.content for fact in self._facts(state, fact_ids)]
         if not updates:
-            updates = [next(rule.effect.message for rule in self._case(state).rules if rule.rule_id == rule_id)]
+            updates = [next(rule.effect.message for rule in state.evolution_rules(self._case(state)) if rule.rule_id == rule_id)]
         state.clinical_updates.extend(text for text in updates if text not in state.clinical_updates)
         return updates
 

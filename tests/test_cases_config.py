@@ -225,7 +225,9 @@ def test_delay_rule_is_bound_to_configured_exam_and_treatment(tmp_path, monkeypa
     other = api.start("CASE-002")
     api.act(other, "order_exam", {"exam_id": "ex_cbc"})
     api.act(other, "wait", {"minutes": 200})
-    assert api.state(other)["clinical_state"] == "initial"
+    # Waiting on CBC alone misses the required exam. This is not the treatment delay.
+    assert api.state(other)["clinical_state"] == "deteriorating"
+    assert api.repository.get(other, "demo-cfg").events[-1].rule_id == "r_APPY-001_omission"
     treated = api.start("CASE-002")
     api.act(treated, "order_exam", {"exam_id": "ex_us"})
     api.act(treated, "wait", {"minutes": 45})

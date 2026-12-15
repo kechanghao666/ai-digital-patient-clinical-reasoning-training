@@ -2,6 +2,7 @@
 !requirements.lock
 !backend/app/**/*.py
 !cases/*.json
+!cases/decisions/default.json
 !knowledge/**/*.json
 !knowledge/**/*.md
 !web/dist/**

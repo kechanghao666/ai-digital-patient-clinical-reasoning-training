@@ -1077,7 +1077,8 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                     except KeyError:
                         # The snapshot committed before the session write. Restore its original version.
                         recovered = SessionState(session_id=candidate_id, owner_id=owner_id,
-                                                 case_id=conditions["case_id"], case_version=conditions["case_version"])
+                                                 case_id=conditions["case_id"], case_version=conditions["case_version"],
+                                                 exam_decisions=conditions.get("exam_decisions", []))
                         get_repository().create(recovered)
                     db.execute("INSERT INTO assignment_sessions VALUES (?,?,?,?)",
                                (assignment_id, owner_id, recovered.session_id, time.time()))
@@ -1095,7 +1096,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                 raise HTTPException(409, "该病例版本已停止接受新训练，请联系教师重新选版")
             if is_department_enabled is not None and not is_department_enabled(case):
                 raise HTTPException(409, "该病例所属科室或亚专科未启用，暂不可开始新训练")
-            state = SessionState(owner_id=owner_id, case_id=case.case_id, case_version=case.version)
+            state = get_cases().new_session(case, owner_id)
             if freeze_assessment_conditions is not None:
                 freeze_assessment_conditions(state, case, task)
             get_repository().create(state)

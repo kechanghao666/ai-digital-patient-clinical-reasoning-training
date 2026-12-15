@@ -637,7 +637,7 @@ class FeedbackService:
         seal_seq = state.seal_seq or 0
         valid_events = {e.event_id for e in state.events[:seal_seq]}
         transitions = sealed_transitions(state, case)
-        rule_messages = {rule.rule_id: rule.effect.message for rule in case.rules}
+        rule_messages = {rule.rule_id: rule.effect.message for rule in state.evolution_rules(case)}
         rubric = {r.item_id: r for r in case.rubric}
         items: list[dict[str, Any]] = []
         for stage in FEEDBACK_STAGES:
