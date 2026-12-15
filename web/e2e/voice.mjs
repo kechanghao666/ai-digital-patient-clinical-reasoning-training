@@ -60,6 +60,16 @@ try {
     assert.equal(await draft.inputValue(), "有药物过敏吗，服用华法林吗");
     assert.equal((await events()).length, 0);
     await released();
+    await draft.fill("");
+    await page.route("**/voice/transcribe", route => route.fulfill({
+      json: {text:"昨天没打胰岛素，今天用了12单位吗"},
+    }), {times: 1});
+    await button("连续对话").click();
+    await page.getByText(/含数字、否定或用药信息/).waitFor();
+    await page.waitForTimeout(3200);
+    assert.equal(await draft.inputValue(), "昨天没打胰岛素，今天用了12单位吗");
+    assert.equal((await events()).length, 0);
+    await released();
     await page.route("**/voice/transcribe", route => route.fulfill({
       status: 503, contentType: "application/json", body: JSON.stringify({detail:"语音处理失败，可继续文字问诊"}),
     }), {times: 1});

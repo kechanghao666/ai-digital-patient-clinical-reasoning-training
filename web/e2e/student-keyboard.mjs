@@ -1,7 +1,6 @@
 import { chromium } from "playwright-core";
-import { spawn, execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -36,7 +35,7 @@ const waitMinutes = scenario.events.find(e => e.action === "wait").result.advanc
 const evidence = {
   mode: "simulator", auth: "local", public_case: publicCase, real_model_calls: 0,
   zoom: ZOOM === "native200"
-    ? { requested: "200%", method: "native browser page zoom via Edge Ctrl+Shift+= (OS SendKeys)", native_control_note: "measured before/after DPR and CSS viewport" }
+    ? { requested: "200%", method: "native browser page zoom via isolated tabs.setZoom", native_control_note: "measured before/after DPR and CSS viewport" }
     : scale > 1
     ? { requested: ZOOM + "%", method: "Chromium equivalent CSS viewport and DPR", native_control_note: "emulation mode" }
     : { requested: "100%", method: VIEWPORT_MODE === "desktop" ? "Chromium desktop baseline" : "Chromium simulated mobile viewport", native_control_note: "emulation mode" },
@@ -55,39 +54,39 @@ let browser;
 let context;
 let page;
 if (ZOOM === "native200") {
-  const port = 9400 + Math.floor(Math.random() * 400);
-  const profile = mkdtempSync(path.join(tmpdir(), "patient-kbd-edge-"));
-  const edge = spawn(process.env.CHROME, ["--remote-debugging-port=" + port, `--user-data-dir=${profile}`,
-    "--no-first-run", "--no-default-browser-check", "--window-size=1440,900", "about:blank"],
-  { detached: true, stdio: "ignore" });
-  edge.unref();
-  for (let attempt = 0; attempt < 60; attempt++) {
-    try {
-      const response = await fetch(`http://127.0.0.1:${port}/json/version`);
-      if (response.ok) break;
-    } catch { /* browser still starting */ }
-    await new Promise((resolve) => setTimeout(resolve, 250));
+  // Native page zoom, isolated profile, no desktop keystrokes.
+  const extension = mkdtempSync(path.join(tmpdir(), "patient-zoom-extension-"));
+  writeFileSync(path.join(extension, "manifest.json"), JSON.stringify({
+    manifest_version:3, name:"Isolated zoom test", version:"1.0", permissions:["tabs"],
+    background:{service_worker:"worker.js"},
+  }));
+  writeFileSync(path.join(extension, "worker.js"), "chrome.runtime.onInstalled.addListener(()=>{});");
+  try {
+    context = await chromium.launchPersistentContext("", {
+      executablePath:process.env.CHROME, viewport:null, headless:false,
+      args:["--window-size=1440,900", "--disable-extensions-except="+extension, "--load-extension="+extension],
+    });
+    page = context.pages()[0] || await context.newPage();
+    await page.goto(BASE+"/");
+    await page.getByRole("heading",{name:"登录"}).waitFor();
+    const metrics = () => page.evaluate(()=>({ dpr:devicePixelRatio,innerWidth,innerHeight }));
+    const before = await metrics();
+    const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker",{timeout:10000});
+    const factor = await worker.evaluate(async origin => {
+      const tab = (await chrome.tabs.query({})).find(t=>t.url?.startsWith(origin+"/"));
+      if (!tab) throw Error("Test tab missing");
+      await chrome.tabs.setZoom(tab.id, 2);
+      return chrome.tabs.getZoom(tab.id);
+    }, BASE);
+    await page.waitForFunction(dpr=>devicePixelRatio >= dpr * 1.95, before.dpr, {timeout:10000});
+    if (Math.abs(factor-2) > 0.01) throw Error("Native zoom failed");
+    evidence.zoom.native = {before, after:await metrics(), factor};
+    browser = {close:async()=>rmSync(extension,{recursive:true,force:true})};
+  } catch (error) {
+    await context?.close();
+    rmSync(extension,{recursive:true,force:true});
+    throw error;
   }
-  browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
-  context = browser.contexts()[0];
-  page = context.pages()[0] || await context.newPage();
-  await page.goto(BASE + "/");
-  await page.getByRole("heading", { name: "登录" }).waitFor();
-  await page.evaluate(() => { document.title = "KbdZoomProbe"; });
-  const before = await page.evaluate(() => ({ dpr: devicePixelRatio, innerWidth, innerHeight }));
-  const script = `
-Add-Type -AssemblyName System.Windows.Forms
-Add-Type -AssemblyName Microsoft.VisualBasic
-$p = Get-Process | Where-Object { $_.MainWindowTitle -like '*KbdZoomProbe*' } | Select-Object -First 1
-if (-not $p) { Write-Output 'NO_WINDOW'; exit 1 }
-$null = [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id)
-Start-Sleep -Milliseconds 500
-1..5 | ForEach-Object { [System.Windows.Forms.SendKeys]::SendWait('^+{=}'); Start-Sleep -Milliseconds 250 }
-`;
-  execFileSync("powershell", ["-NoProfile", "-Command", script], { encoding: "utf8", timeout: 20000 });
-  await page.waitForFunction(() => devicePixelRatio >= 1.9 && innerWidth < 900, null, { timeout: 15000 });
-  const after = await page.evaluate(() => ({ dpr: devicePixelRatio, innerWidth, innerHeight, visualViewportScale: visualViewport?.scale || null }));
-  evidence.zoom.native = { before, after };
 } else {
   browser = await chromium.launch({ executablePath: process.env.CHROME, args: ["--no-sandbox"] });
   const viewport = VIEWPORT_MODE === "desktop"
@@ -286,6 +285,8 @@ try {
   await tabTo(askInput, { max: 40, label: "问诊内容" });
 
   await page.keyboard.insertText(questions[0]);
+  await page.waitForFunction(q => document.querySelector('[aria-label="问诊内容"]')?.value === q, questions[0]);
+  await waitSendEnabled();
   let aborted = false;
   await page.route(`**/api/sessions/${sessionId}/ask`, async (route) => {
     if (!aborted && route.request().method() === "POST") {

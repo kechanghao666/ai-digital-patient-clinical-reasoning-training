@@ -1,3 +1,5 @@
+import { evidenceOption, useExamNames } from "./trainingEvents";
+import { preferredEffort, preference, profileKey } from "../preferences";
 import { useVoice } from "./Voice";
 import { Monitor } from "./PatientMonitor";
 import { useEffect, useRef, useState } from "react";
@@ -13,13 +15,6 @@ interface DdxDraft { support: string; oppose: string; events: string[]; }
 type Run = ReturnType<typeof useAction>["run"];
 const FALLBACK = "我不太确定您的问题，能否换一种方式询问？";
 const NOTE_TEMPLATE = "主诉：\n现病史：\n既往史：\n个人史/家族史：\n辅助检查：\n初步诊断：\n鉴别诊断：\n处理计划：";
-
-export function evidenceLabel(e: TrainingEvent): string {
-  if (e.action === "ask") return `#${e.seq} 问：${e.intent}`;
-  const exams = e.result.exam_results || [];
-  if (exams.length) return `#${e.seq} 回报：${exams.map((x) => x.name).join("、")}`;
-  return `#${e.seq} 病情变化`;
-}
 
 function drafts(detail: SessionDetail) {
   const saved = detail.state.submissions;
@@ -47,6 +42,9 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
   activeSession.current = sessionId;
   useEffect(() => { activeSession.current = sessionId; return () => { activeSession.current = ""; }; }, [sessionId]);
   const isActive = (askedSession: string) => activeSession.current === askedSession;
+  const recoveryKey = profileKey("work:" + sessionId);
+  const [recovery, setRecovery] = useState<ReturnType<typeof drafts> | null>(null);
+  const [storageError, setStorageError] = useState(false);
   const onSavedAsk = (askedSession: string, event: TrainingEvent) => {
     if (!isActive(askedSession)) return false;
     setData((current) => {
@@ -64,6 +62,14 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
     if (data && loadedFor !== data.state.session_id) {
       const d = drafts(data);
       setNotes(d.notes); setDiagnosis(d.diagnosis); setDdx(d.ddx);
+      try {
+        const raw = sessionStorage.getItem(recoveryKey);
+        const backup = raw ? JSON.parse(raw) : null;
+        const candidate = backup?.work;
+        setRecovery(!data.state.sealed && candidate && typeof candidate.notes === "string" && typeof candidate.diagnosis === "string"
+          && candidate.ddx && Object.values(candidate.ddx as Record<string,DdxDraft>).every(c => c && typeof c.support === "string" && typeof c.oppose === "string" && Array.isArray(c.events))
+          && JSON.stringify(candidate) !== JSON.stringify(d) ? candidate : null);
+      } catch { setStorageError(true); }
       setLoadedFor(data.state.session_id);
       setTab((t) => t ?? (data.state.sealed ? "review" : "intake"));
     }
@@ -76,6 +82,13 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
     diagnosis: !!saved && !sealed && diagnosis.trim() !== saved.diagnosis.trim(),
     ddx: !!saved && !sealed && key(ddx) !== key(saved.ddx),
   };
+  useEffect(() => {
+    if (!data || loadedFor !== sessionId || data.state.session_id !== sessionId || !recoveryKey || recovery) return;
+    try {
+      if (sealed || !(dirty.notes || dirty.diagnosis || dirty.ddx)) sessionStorage.removeItem(recoveryKey);
+      else sessionStorage.setItem(recoveryKey, JSON.stringify({ work: { notes, diagnosis, ddx } }));
+    } catch { setStorageError(true); }
+  }, [loadedFor, sessionId, recoveryKey, recovery, sealed, notes, diagnosis, ddx, dirty.notes, dirty.diagnosis, dirty.ddx]);
   const pending = [dirty.notes && "病历", dirty.ddx && "鉴别诊断", dirty.diagnosis && "诊断"].filter(Boolean) as string[];
   useEffect(() => {
     setUnsavedGuard(() => pending.length === 0 || window.confirm(`${pending.join("、")}尚未保存，确定离开？`));
@@ -91,11 +104,16 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
     run(k, async () => { await mutate(`${sessionId}:${action}`, "POST", `${base}/action`, { action, payload }); await reload(); }, ok);
   const evidence = state.events
     .filter((e) => e.action === "ask" || (e.result.exam_results || []).length || (e.result.clinical_updates || []).length)
-    .map((e) => ({ id: e.event_id, label: evidenceLabel(e) }));
+    .map(evidenceOption);
 
   return (
     <div className="stack-lg training-page">
       <div className="page-title"><div><h1>临床思维训练</h1><p className="page-subtitle">完成问诊、检查、诊断与处置，所有关键操作将形成可复核证据。</p></div><button className="btn" onClick={() => navigate("/trainings")}>训练记录</button></div>
+      {storageError && <Msg tone="warn">浏览器无法暂存草稿，请及时保存至训练记录。</Msg>}
+      {recovery && !sealed && <Msg tone="warn">本标签页有未保存草稿，恢复将替换当前编辑框，不会自动提交。
+        <button className="btn" onClick={() => {setNotes(recovery.notes); setDiagnosis(recovery.diagnosis); setDdx(recovery.ddx); setRecovery(null); setTab("reasoning");}}>恢复病历与诊断草稿</button>
+        <button className="btn" onClick={() => setRecovery(null)}>丢弃旧草稿</button>
+      </Msg>}
       <Monitor data={data} sealed={sealed} />
       {state.clinical_updates.map((u, i) => <div key={i} className="alert-line" role="alert">病情变化：{u}</div>)}
       {data.history_coverage.hint_denied && !sealed && (
@@ -240,14 +258,14 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   isActive: (askedSession: string) => boolean; onSavedAsk: (askedSession: string, event: TrainingEvent) => boolean;
 }) {
   const { state, options, history_coverage: coverage } = data;
-  const [effort, setEffort] = useState("");
+  const [effort, setEffort] = useState(() => preferredEffort(data.reasoning_efforts));
   const draftKey = `clinic.askDraft:${sessionId}`;
   const [question, setQuestion] = useState(() => {
     try { return sessionStorage.getItem(draftKey) || ""; } catch { return ""; }
   });
   const [askError, setAskError] = useState<{ reason: string; unconfirmed: boolean } | null>(null);
   const [refreshFailed, setRefreshFailed] = useState(false);
-  const [minutes, setMinutes] = useState(5);
+  const [minutes, setMinutes] = useState(() => [1, 5, 10, 15, 30].find(n => String(n) === preference("waitMinutes")) || 5);
   const active = new Set(state.orders.filter((o) => o.state === "pending" || o.state === "ready").map((o) => o.catalog_id || ""));
   const [latency, setLatency] = useState<number | null>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -258,7 +276,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
       else sessionStorage.setItem(draftKey, question);
     } catch { /* storage may be unavailable in restricted contexts */ }
   }, [draftKey, question, sealed]);
-  const ordered = state.events.filter((e) => e.action === "order_exam");
+  const examNames = useExamNames(state);
   const edit = (text: string) => { setQuestion(text); setAskError(null); };
   const voice = useVoice(sessionId, sealed, { question, edit, busy: busy !== null, send: () => ask() });
   const ask = () => {
@@ -312,7 +330,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
         </div>}
         <div className="dialog-log" ref={log} aria-live="polite">
           {state.events.length === 0 && <div className="empty">尚无记录。{!coverage.hint_denied && "从患者的主诉问起。"}</div>}
-          {state.events.map((e) => <Line key={e.event_id} event={e} replay={voice.replay(e)} examName={e.action === "order_exam" ? state.orders[ordered.indexOf(e)]?.exam_name : undefined} />)}
+          {state.events.map((e) => <Line key={e.event_id} event={e} replay={voice.replay(e)} examName={examNames.get(e.event_id)} />)}
           {busy === "ask" && latency === null && <div className="turn patient"><span className="who">患者</span><span className="text faint">…</span></div>}
         </div>
         {askError && <Msg tone="warn">{askError.unconfirmed

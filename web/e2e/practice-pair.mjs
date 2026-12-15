@@ -101,6 +101,16 @@ try {
   const firstSid = (await first.json()).session_id;
   mark("start");
 
+  await page.evaluate(() => {
+    window.inputTrace = {};
+    const track = event => {
+      const button = [...document.querySelectorAll("button")].find(b => b.textContent.trim() === "发送");
+      if (!button || window.inputTrace[event.type]) return;
+      window.inputTrace[event.type] = {at:Math.round(performance.now()), scroll:scrollY,
+        bottom: Math.round(button.getBoundingClientRect().bottom), viewport:innerHeight};
+    };
+    for (const event of ["input", "pointerdown", "click"]) addEventListener(event, track, true);
+  });
   await page.goto(`${BASE}/#/training/${firstSid}`);
   await page.getByLabel("问诊内容").fill("今天天气怎么样？");
   mark("load_and_fill");
@@ -115,6 +125,7 @@ try {
   await page.getByRole("heading", { name: "临床思维评分" }).waitFor();
   mark("review");
   metrics.short_session_ms = Math.round(performance.now() - start);
+  metrics.input_trace = await page.evaluate(() => window.inputTrace);
   step("第一次训练封存并生成评分");
 
   // 复盘页：优先练习目标显示配对病例与同能力依据。

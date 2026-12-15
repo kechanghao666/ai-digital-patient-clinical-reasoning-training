@@ -9,6 +9,8 @@ export function Library() {
   const { data, error, reload } = useLoad(() => get<CaseSummary[]>("/api/cases"), []);
   const { data: deptCatalog, error: deptCatalogError } = useLoad(() => get<DepartmentCatalog>("/api/department-catalog"), []);
   const [query, setQuery] = useState(() => new URLSearchParams(window.location.hash.split("?")[1] || "").get("query") || "");
+  const [skill, setSkill] = useState("");
+  const [level, setLevel] = useState("");
   const [department, setDepartment] = useState("");
   const [subspecialty, setSubspecialty] = useState("");
   const { busy, run } = useAction();
@@ -25,11 +27,12 @@ export function Library() {
 
   // 筛选后的病例列表
   const rows = useMemo(() => (data || [])
-    .filter((c) => !department || c.department_code === department ||
+    .filter(c => (!level || c.workload === level) && (!skill || c.skills?.includes(skill)))
+    .filter((c) => !department || (!c.subspecialty_code && c.department_code === department) ||
       (c.subspecialty_code && deptCatalog?.departments.find(d => d.code === department)?.subspecialties.some(s => s.code === c.subspecialty_code)))
     .filter((c) => !subspecialty || c.subspecialty_code === subspecialty)
-    .filter((c) => `${c.title}${c.public_id}${c.chief_complaint} ${c.specialty}`.toLowerCase().includes(query.trim().toLowerCase()))
-    .sort((a, b) => a.public_id.localeCompare(b.public_id)), [data, query, department, subspecialty, deptCatalog]);
+    .filter((c) => `${c.title}${c.public_id}${c.chief_complaint} ${c.specialty} ${c.department_terms?.join(" ") || ""}`.toLowerCase().includes(query.trim().toLowerCase()))
+    .sort((a, b) => a.public_id.localeCompare(b.public_id)), [data, query, department, subspecialty, deptCatalog, level, skill]);
 
   if (!data) return <Loading error={error} onRetry={reload} />;
   const start = (c: CaseSummary) => run(c.public_id, async () => {
@@ -51,6 +54,12 @@ export function Library() {
               {currentDept.subspecialties.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
             </select>
           )}
+          <select aria-label="训练难度" className="select" value={level} onChange={e=>setLevel(e.target.value)}>
+            <option value="">全部难度（按训练任务量）</option>{[...new Set(data.map(c=>c.workload))].filter(Boolean).map(v=><option key={v}>{v}</option>)}
+          </select>
+          <select aria-label="学习目标" className="select" value={skill} onChange={e=>setSkill(e.target.value)}>
+            <option value="">全部学习目标</option>{[...new Set(data.flatMap(c=>c.skills || []))].map(v=><option key={v}>{v}</option>)}
+          </select>
           <input className="input" style={{ width: 220 }} placeholder="搜索主诉、专科或编号" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索" />
         </div>
       </div>
@@ -65,16 +74,16 @@ export function Library() {
               <td style={{ fontWeight: 600 }}>{c.chief_complaint}</td>
               <td>{patientLine(c)}</td>
               <td>{c.specialty}</td>
-              <td className="muted">{c.title}</td>
+              <td className="muted">{c.title} <small>{c.workload}</small></td>
               <td>{c.review_status === "published" ? <span className="status ok">已审核</span> : <span className="status warn">教学草稿</span>}</td>
               <td className="num"><button className="btn btn-primary" disabled={busy !== null} onClick={() => start(c)}>{busy === c.public_id ? "创建中…" : "开始训练"}</button></td>
             </tr>))}</tbody>
         </table></div>
         {rows.length === 0 && <div className="empty" role="status">
           {!deptCatalog?.configured ? "请联系教师确认院校科室配置。" :
-            query.trim() ? "没有匹配的病例，请更换关键词或清除筛选。" :
+            query.trim() || level || skill ? "没有匹配的病例，请更换关键词或清除筛选。" :
             department ? "该科室暂时没有可训练病例，请选择其他科室。" : "暂时没有可训练病例，请联系教师。"}
-          {(department || query) && <button className="btn" onClick={() => { setDepartment(""); setSubspecialty(""); setQuery(""); }}>清除筛选</button>}
+          {(department || query || level || skill) && <button className="btn" onClick={() => { setDepartment(""); setSubspecialty(""); setQuery(""); setLevel(""); setSkill(""); }}>清除筛选</button>}
         </div>}
       </section>
     </div>

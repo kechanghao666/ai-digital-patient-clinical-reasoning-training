@@ -6,6 +6,10 @@ type Phase = "idle" | "opening" | "recording" | "decoding" | "checking" | "loadi
 type Options = { question: string; edit: (text: string) => void; send: () => void; busy: boolean };
 
 const dictationTerms = [
+  ["出汗麻", "出汗吗"], ["痛的是后", "痛的时候"], ["转一道右下", "转移到右下"], ["右下附麻", "右下腹吗"],
+  ["急点开始", "几点开始"], ["何俗有没有台", "咳嗽有没有痰"], ["咳嗽有没有谈", "咳嗽有没有痰"],
+  ["又没有慢性", "有没有慢性"], ["支气管盐", "支气管炎"],
+  ["即点开始", "几点开始"], ["次数登家", "次数增加"], ["又没有服用", "有没有服用"], ["阿斯匹林", "阿司匹林"],
   ["心房暂动", "心房颤动"], ["滑法灵", "华法林"], ["华法灵", "华法林"], ["教物过敏", "药物过敏"],
   ["教辨次数", "小便次数"], ["咳嗽又没有谈", "咳嗽有没有痰"],
   ["右下附", "右下腹"], ["已倒数停", "胰岛素停"],
@@ -133,6 +137,11 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
         setPhase("checking");
         setNotice("疑似转写错误，已暂停发送");
         return;
+      }
+      if (/([0-9０-９]|[一二三四五六七八九十两半]+(?:点|分|天|年|克|片|次|度)|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林)/.test(draft)) {
+        loop.current = false;
+        setContinuous(false);
+        return stop("含数字、否定或用药信息，请确认原意后手动发送");
       }
       if (!loop.current) return stop("转写已填入问诊框，请校对后发送");
       setPhase("checking");

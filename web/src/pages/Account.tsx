@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { ApiError, request, setIdentity, type Identity, type User } from "../api";
 import { Header, NOTICE } from "../App";
-import { Msg, Panel } from "../ui";
+import { Msg, Panel, useLoad } from "../ui";
+import { effortLabel, preference, remember } from "../preferences";
 
 function PasswordForm({ identity, onDone }: { identity: Identity; onDone?: () => void }) {
   const [current, setCurrent] = useState("");
@@ -39,6 +40,10 @@ function PasswordForm({ identity, onDone }: { identity: Identity; onDone?: () =>
 
 export function Account({ identity }: { identity: Identity }) {
   const u = identity.user;
+  const {data: config, error, reload} = useLoad(() => request<{efforts:string[], adapter:string}>("GET", "/api/training-options"), []);
+  const [minutes, setMinutes] = useState(preference("waitMinutes", "5"));
+  const [effort, setEffort] = useState(preference("patientEffort"));
+  const [status, setStatus] = useState("");
   return (
     <div className="stack-lg">
       <div className="page-title"><h1>账号设置</h1></div>
@@ -49,6 +54,21 @@ export function Account({ identity }: { identity: Identity }) {
           <dt>角色</dt><dd>{u.role === "teacher" ? "教师" : "学生"}</dd>
           <dt>账号编号</dt><dd className="mono">{u.id}</dd>
         </dl>
+      </Panel>
+      <Panel title="训练偏好（本机）">
+        <div className="row">
+          <label>默认推进分钟 <select className="select" value={minutes} onChange={e=>setMinutes(e.target.value)}>
+            {[1,5,10,15,30].map(n=><option key={n}>{n}</option>)}
+          </select></label>
+          <label>练习问诊推理强度 <select className="select" disabled={!config?.efforts.length}
+            value={config?.efforts.includes(effort) ? effort : ""} onChange={e=>setEffort(e.target.value)}>
+            <option value="">跟随服务默认</option>{config?.efforts.map(v=><option value={v} key={v}>{effortLabel(v)}</option>)}
+          </select></label>
+          <button className="btn" onClick={()=>setStatus(remember("waitMinutes", minutes) && (!config || remember("patientEffort", config.efforts.includes(effort) ? effort : "")) ? "已保存，下次进入训练生效" : "本机无法保存偏好")}>保存偏好</button>
+        </div>
+        {error && <button className="btn" onClick={reload}>重读训练配置</button>}
+        {config && <p className="muted">{config.adapter} · {config.efforts.length ? "仅列出服务已配置档位" : "当前服务未开放自选档位"}。正式考核使用开训配置。</p>}
+        <span role="status">{status}</span>
       </Panel>
       <Panel title="修改密码"><PasswordForm identity={identity} /></Panel>
     </div>

@@ -192,6 +192,16 @@ try {
 
   await page.getByRole("tab", { name: "病历与诊断" }).click();
   await page.getByRole("button", { name: "插入模板" }).click();
+  if (!RECORD) {
+    const longNote = "离线待保存的病历。".repeat(400);
+    await page.context().setOffline(true);
+    await page.getByLabel("病历记录").fill(longNote);
+    await page.waitForFunction(() => Object.values(sessionStorage).some(s=>s.includes("离线待保存的病历")));
+    await page.context().setOffline(false);
+    await page.reload();
+    await page.getByRole("button", {name:"恢复病历与诊断草稿"}).click();
+    await step("离线长病历刷新后明确恢复", await page.getByLabel("病历记录").inputValue() === longNote);
+  }
   await page.getByLabel("病历记录").fill(scenario ? [...answers, ...results].join("\n") : "主诉：突发胸痛2小时。\n现病史：休息时突发胸骨后压榨样疼痛，向左肩及左上肢放射，伴大汗、恶心。\n既往史：高血压10年，糖尿病5年，吸烟20年。\n辅助检查：心电图II/III/aVF导联ST段抬高；肌钙蛋白升高。\n初步诊断：急性下壁ST段抬高型心肌梗死。");
   await panel("病历记录").getByRole("button", { name: "保存" }).click();
   await settle();
@@ -298,6 +308,15 @@ try {
   await page.locator("td .status", { hasText: "%" }).first().waitFor();
   await shot("10-teacher-class-progress");
   await step("班级完成情况显示学生成绩");
+  const policyTab = page.getByRole("button", { name: "成绩快照", exact: true });
+  await policyTab.click();
+  await page.getByLabel("轮转科室与周期").fill("内科 2 周");
+  await page.getByLabel("带教教师").fill("合成带教");
+  await page.locator("label", {hasText:"允许补考次数"}).locator("..").locator("select").nth(1).selectOption({index:1});
+  await page.getByRole("button", { name: "保存模拟方案" }).click();
+  await page.getByText("方案已保存到本机").waitFor();
+  await page.getByText(/→.*%/).first().waitFor();
+  await step("班级取值预演读取封存成绩");
   await page.getByRole("button", { name: "本班学情" }).click();
   await page.getByRole("heading", { name: "学情统计" }).waitFor();
   await settle();

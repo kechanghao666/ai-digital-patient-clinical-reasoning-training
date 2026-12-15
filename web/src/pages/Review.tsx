@@ -1,3 +1,4 @@
+import { evidenceOption, useExamNames } from "./trainingEvents";
 import { useVoice } from "./Voice";
 import { ACTION, ComparisonView, type PracticeComparison } from "./PracticeComparison";
 import { useMemo, useState } from "react";
@@ -79,12 +80,7 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
   });
   const coverage = data.history_coverage;
   const evidenceOptions = data.state.events.slice(0, data.state.seal_seq ?? undefined)
-    .map((e) => ({
-      id: e.event_id,
-      label: e.action === "ask"
-        ? `#${e.seq} 问：${e.intent || ""}`
-        : `#${e.seq} ${e.action === "order_exam" ? "开单" : (e.result.exam_results || []).length ? "回报" : "记录"}`,
-    }));
+    .map(evidenceOption);
   const lost = score.items.filter((i) => i.score < i.max_score);
   // 优先练习目标：改由后端 practice-targets 按能力依据给出配对或缺口（见下方面板）。
   const submitAppeal = () => appealFor && run("appeal", async () => {
@@ -291,10 +287,10 @@ export function Replay({ data }: { data: SessionDetail }) {
     ddx: Object.fromEntries(data.options.differentials.map((d) => [d.candidate_id, d.label])),
     tx: Object.fromEntries(data.options.treatments.map((t) => [t.treatment_id, t.name])),
   }), [data]);
+  const examNames = useExamNames(data.state);
   if (!data.state.events.length) return <p className="small muted">尚无记录</p>;
   const kinds = [...new Set(data.state.events.map((e) => e.action))];
   const events = data.state.events.filter((e) => !filter || e.action === filter);
-  const ordered = data.state.events.filter((e) => e.action === "order_exam");
   return (
     <div className="stack">
       <select className="select" style={{ width: 160 }} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="筛选操作">
@@ -303,7 +299,7 @@ export function Replay({ data }: { data: SessionDetail }) {
       </select>
       {voice.controls}
       <div className="timeline">{events.map((e) => <Item key={e.event_id} replay={voice.replay(e)} event={e} labels={labels}
-        examName={e.action === "order_exam" ? data.state.orders[ordered.indexOf(e)]?.exam_name : undefined} />)}</div>
+        examName={examNames.get(e.event_id)} />)}</div>
     </div>
   );
 }
@@ -314,7 +310,7 @@ function Item({ event: e, labels, examName, replay }: { event: TrainingEvent; re
     <div className="item">
       <div className="when">#{e.seq}　{e.sim_time}分</div>
       <div className="stack" style={{ gap: 1 }}>
-        {e.action === "ask" ? <><span><span className="faint">问 </span>{e.intent}</span><span className="muted"><span className="faint">答 </span>{r.answer}{replay}</span></>
+        {e.action === "ask" ? <><span><span className="faint">问 </span>{e.intent}</span><span className="muted"><span className="faint">答 </span>{r.answer}{replay}{r.history_status && <small className="tag" title="仅描述该次问答涉及的病史片段，不代表量表得分">{r.history_status}</small>}</span></>
           : <b style={{ fontWeight: 600 }}>{ACTION[e.action] || e.action}{examName ? `：${examName}` : ""}</b>}
         {r.advanced_minutes !== undefined && <span className="muted">推进 {r.advanced_minutes} 分钟</span>}
         {(r.exam_results || []).map((x, i) => <span key={i}>{x.name}：<span className="muted">{x.result}</span></span>)}
