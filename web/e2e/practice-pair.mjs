@@ -88,6 +88,19 @@ try {
   // 第一次训练：偏题问诊 → 失分。会话经学生 API 令牌创建，页面继续训练。
   const studentHeaders = await apiLogin("pair_student", password);
   if (process.env.PAIR_RECOVERY === "1") {
+    await page.goto(BASE+"/#/account");
+    await page.getByLabel("默认推进分钟").selectOption("1");
+    await page.getByRole("button",{name:"保存偏好"}).click();
+    await page.getByText("已保存，下次进入训练生效").waitFor();
+    await page.goto(BASE+"/#/library");
+    await page.getByLabel("训练难度").selectOption("进阶");
+    await page.getByLabel("学习目标").selectOption("病史采集");
+    const rows = page.locator("table tbody tr");
+    const catalog = await checked(await fetch(BASE+"/api/cases",{headers:studentHeaders}));
+    const expectedIds = catalog.filter(c=>c.workload==="进阶" && c.skills.includes("病史采集")).map(c=>c.public_id).sort();
+    const actualIds = await rows.locator("td:first-child").allTextContents();
+    step("病例库组合筛选",expectedIds.length>0 && expectedIds.length < catalog.length &&
+      actualIds.map(t=>t.split(" ")[0]).sort().join()===expectedIds.join());
     const created = await checked(await fetch(BASE+"/api/sessions?case_id=CASE-002", {method:"POST",headers:studentHeaders}));
     const id = created.session_id;
     const training = BASE+"/#/training/"+id;
@@ -98,6 +111,7 @@ try {
     }
     await page.goto(training);
     await page.locator(".turn.patient").nth(79).waitFor();
+    step("推进时间与保存偏好一致",await page.getByLabel("等待分钟").inputValue()==="1");
     step("80 轮问诊逐条渲染", await page.locator(".turn.doctor").count()===80);
     await page.getByRole("tab",{name:"病历与诊断"}).click();
     const note="重登前的病历草稿。".repeat(400);

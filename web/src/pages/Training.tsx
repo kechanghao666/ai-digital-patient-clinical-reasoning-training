@@ -1,5 +1,5 @@
 import { evidenceOption, useExamNames } from "./trainingEvents";
-import { preferredEffort, preference, profileKey } from "../preferences";
+import { preferredEffort, preferredMinutes, profileKey, waitOptions } from "../preferences";
 import { useVoice } from "./Voice";
 import { Monitor } from "./PatientMonitor";
 import { useEffect, useRef, useState } from "react";
@@ -265,7 +265,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   });
   const [askError, setAskError] = useState<{ reason: string; unconfirmed: boolean } | null>(null);
   const [refreshFailed, setRefreshFailed] = useState(false);
-  const [minutes, setMinutes] = useState(() => [1, 5, 10, 15, 30].find(n => String(n) === preference("waitMinutes")) || 5);
+  const [minutes, setMinutes] = useState(preferredMinutes);
   const active = new Set(state.orders.filter((o) => o.state === "pending" || o.state === "ready").map((o) => o.catalog_id || ""));
   const [latency, setLatency] = useState<number | null>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -357,7 +357,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           <div className="wait-bar">
             <span className="small muted">等待</span>
             <select className="select" value={minutes} disabled={sealed} onChange={(e) => setMinutes(Number(e.target.value))} aria-label="等待分钟">
-              {[5, 10, 15, 30, 60, 120].map((m) => <option key={m} value={m}>{m} 分钟</option>)}
+              {waitOptions.map((m) => <option key={m} value={m}>{m} 分钟</option>)}
             </select>
             <button className="btn" disabled={sealed || busy !== null} onClick={() => act("wait", "wait", { minutes }, `时间推进 ${minutes} 分钟`)}>推进时间</button>
           </div>

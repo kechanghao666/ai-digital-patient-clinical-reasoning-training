@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ApiError, request, setIdentity, type Identity, type User } from "../api";
 import { Header, NOTICE } from "../App";
 import { Msg, Panel, useLoad } from "../ui";
-import { effortLabel, preference, remember } from "../preferences";
+import { effortLabel, preference, remember, waitOptions, preferredMinutes } from "../preferences";
 
 function PasswordForm({ identity, onDone }: { identity: Identity; onDone?: () => void }) {
   const [current, setCurrent] = useState("");
@@ -41,7 +41,7 @@ function PasswordForm({ identity, onDone }: { identity: Identity; onDone?: () =>
 export function Account({ identity }: { identity: Identity }) {
   const u = identity.user;
   const {data: config, error, reload} = useLoad(() => request<{efforts:string[], adapter:string}>("GET", "/api/training-options"), []);
-  const [minutes, setMinutes] = useState(preference("waitMinutes", "5"));
+  const [minutes, setMinutes] = useState(() => String(preferredMinutes()));
   const [effort, setEffort] = useState(preference("patientEffort"));
   const [status, setStatus] = useState("");
   return (
@@ -58,7 +58,7 @@ export function Account({ identity }: { identity: Identity }) {
       <Panel title="训练偏好（本机）">
         <div className="row">
           <label>默认推进分钟 <select className="select" value={minutes} onChange={e=>setMinutes(e.target.value)}>
-            {[1,5,10,15,30].map(n=><option key={n}>{n}</option>)}
+            {waitOptions.map(n=><option key={n}>{n}</option>)}
           </select></label>
           <label>练习问诊推理强度 <select className="select" disabled={!config?.efforts.length}
             value={config?.efforts.includes(effort) ? effort : ""} onChange={e=>setEffort(e.target.value)}>

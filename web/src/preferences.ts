@@ -11,7 +11,11 @@ export function remember(name: string, value: string) {
   try { const key = profileKey(name); if (!key) return false; localStorage.setItem(key, value); return true; }
   catch { return false; }
 }
-export const effortOptions = ["none", "low", "high"] as const;
+export const waitOptions = [1, 5, 10, 15, 30, 60, 120];
+export function preferredMinutes() {
+  const value = preference("waitMinutes");
+  return waitOptions.find(n => String(n) === value) ?? 5;
+}
 export const effortLabel = (v: string) => ({none: "关闭", low: "低", high: "高"}[v] || "默认");
 export function preferredEffort(available?: string[]) {
   const choice = preference("patientEffort");

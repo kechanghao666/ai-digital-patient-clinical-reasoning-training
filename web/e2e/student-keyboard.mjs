@@ -350,7 +350,7 @@ try {
   const waitSelect = page.getByLabel("等待分钟", { exact: true });
   const waitButton = page.getByRole("button", { name: "推进时间", exact: true });
   let remaining = waitMinutes;
-  const options = [5, 10, 15, 30, 60, 120];
+  const options = [1, 5, 10, 15, 30, 60, 120];
   for (const minutes of [60, 30, 15, 10, 5]) {
     if (remaining < minutes) continue;
     await tabTo(waitSelect, { max: 80, label: "等待分钟" });
