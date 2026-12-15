@@ -49,3 +49,13 @@ uv pip install --python .venv/Scripts/python.exe -r requirements-voice.txt
 [Whisper 原始回读](evidence/2026-12-14-acceptance/whisper-raw.json) 串行与四线程分别有 7、5 句逐字相同。[简体转换复测](evidence/2026-12-14-acceptance/whisper-simplified.json) 两批均完成 20/20，逐字相同均为 10/20，编辑距离分别为 20/156、24/156。两次独立合成，未隔离文字转换以外的差异。旧模型相同题集分别为 13/20 和 12/20。选用 Whisper 是基于上游明确的权重许可。本批语音准确性仍有下降，尤其注意药名和同音词。建议使用手动校对模式。
 
 [虚拟麦克风与可编辑文本](evidence/2026-12-14-acceptance/transcript.png) 在 Edge 复验通过，覆盖转写失败保留草稿、校对、取消自动发送、连续收音、播放、权限拒绝和退出。音频来自合成问题。真人麦克风和方言需另测。
+
+## 连续转写复核
+
+命中疑似医学词时提供逐个修改选项。命中数字、部分中文数量词、单位（包括只剩 mL 等单位的转写）、否定词或用药提示时暂停连续发送，由学生核对后手动发送。不能保证识别模型从未漏掉否定词。原始转写与校对后发送文本按不同口径评估。合成音频实测：[单线程和四线程结果](evidence/product-followup/checks.json)。
+
+[新增药名与数量题](../evaluation/voice_quantities.json)合成语音 [逐条回读](evidence/product-followup/voice-quantities.json)：单线程及四线程均完成 12 句，各有 2 句逐字匹配；编辑差异分别为 33/115、31/115。汉字数字与阿拉伯数字没有折合。已观察到“青霉素”转成“青梅树”、“十毫克”转成“时好客”，命中这些疑似误识别时停止连续发送，保留原文校对，不替用户决定剂量或停药含义。Edge 验证疑似剂量文本经过倒计时仍未提交。复测命令：
+
+~~~powershell
+python scripts/eval_voice.py local-only/voice-quantities-check.json --questions evaluation/voice_quantities.json
+~~~

@@ -170,3 +170,36 @@ SQLite backup API 对每个库分别产生可校验快照，完成 `PRAGMA integ
 浏览器合成师生流程 13/13；包含学生登录、病例入口、问诊、检查、封存评分和教师复核。合成教师另从 `STEMI-001@3` 复制合成草稿，保留来源并只产生 `draft_saved` 审计；未送医学审核或发布。停止 API、MCP 与所有写入者后，按上文 CLI 备份至新目录并恢复至另一个从未存在的目录。清单 7 项；恢复前后训练事件、封存评分、集成库、教师病例版本/来源/审计、科室当前/上一版配置一致；旧登录会话清零，旧 bearer 得到 401，新合成教师登录得到 200。缺少停机确认、损坏快照、非空目标均受控拒绝且不覆盖目标；专项测试另覆盖 staging 故障及未知上传目录拒绝。
 
 本轮实际记录、命令摘要及边界见[演练证据](evidence/2026-11-25-clean-copy-deployment.json)，专项和全量测试见[测试报告](test-report.md)。演练只在同一台 Windows 主机的临时克隆和合成数据上完成，不是异机部署、生产部署/恢复或在线热备份证明。未验证 Windows ACL、静态加密、异地保管、监控告警、RPO/RTO、保留轮转，也未运行真实模型或临床评审。
+
+## 机构管理、升级与故障恢复
+
+用与服务相同的启动环境执行下列命令。一个实例对应一个机构目录，同时核对 APP_DATA_DIR、INTEGRATION_DB_PATH、病例目录和端口。不同机构不得共用可写文件。运行管理台需要 Python 自带的 Tk 和桌面环境，无图形界面时继续使用原命令行工具。
+
+~~~powershell
+python scripts/operations_console.py --check
+python scripts/operations_console.py --smoke
+python scripts/operations_console.py
+python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --northbound --interval 30 --samples 0
+~~~
+
+先确认 local-only 目录存在。默认监测仅查本机健康接口，--live 另查 single/compact 协议。--northbound 需要本机 Docker 读取权限，仅检查 nexent-northbound 最近两倍采样间隔（至少 60 秒、最多 2000 行）的会话上限报错，不保留日志正文，不把多条消息当多个失败。日志不可用会报告 unknown；没有匹配也不代表模型端到端成功。0 表示持续到 Ctrl+C。每条记录含时间、HTTP 状态或错误类型和建议。账号页按当前机构账号名启停；停用同步结束该账号登录。留存操作仅删除已过期登录及到期尝试计数，审计同事务写入。教学记录和成绩不随登录清理。目录 JSON 中 organization 可按编码填写 name、aliases 和二级科目的 parent；启用二级时参考上级和映射上级都必须启用。教师从系统设置选班进入成绩快照预演教学方案。
+
+本机运维台使用一机构一实例。打开前及操作前检查数据库、科室配置在本机构目录内且路径互不重复；共享硬链接和目录外的集成库会被拒绝。服务允许单独指定集成库，若部署在外部路径，请继续使用明确指定库路径的命令行工具。切换机构要关闭旧窗口并按对应实例的环境重新启动。数据留存页分别填写训练、可信回合、成绩快照的天数（各 1–3650），预览只显示计数，先写访问审计。教学数据无预设清除期限。
+
+问诊 502 排查：若平台已有最终文本但记录为 nexent_submission_missing，检查同一回合的工具计数与 rollback。single 协议仅在出现回滚、无工具记录、回合仍开放且时限充足时按原编号恢复一次；nexent_empty_selection_retry 记录首次耗时，selection_retry_ms 标出恢复。若仍失败，请用原问题和请求编号重试。已提交的回答按原记录回读。不同于启动时的工作目录错误，此路径不接受模型正文作为患者答案。
+
+模型编号由本机运维台「模型配置与用量」导出为教学数据目录外的新 .env 文件，只导出非空的共用默认和关闭、低、高档四个正整数编号。用原 API 启动命令附加 --env-file <路径>，已有同名进程变量优先；留空不会撤销已有绑定。在同一部署环境核对有效值，重启后复测问诊、反馈和考核冻结。回退时去掉 --env-file 并恢复原环境。模型选择文件与租户授权、真实回执分开核对。
+
+若问诊集中出现 502、上游 500 且未收到首事件，查看 Northbound 是否报告 Conversation history limit reached，核对磁盘和实际会话需求。单独调整该服务 MAX_CONVERSATIONS_PER_USER，使用原 Compose 项目、相同镜像、挂载和环境文件。先核对 config --hash nexent-northbound 与运行配置相符，再仅改目标数值，执行 config --quiet、up -d --no-deps --pull never --no-build nexent-northbound。复核容器实际值、/nb/v1/health、真实问诊及封存反馈；回退时先确认使用量低于旧值。不得删除既有会话来通过测试。
+
+| 存取方 | 数据与兼容约束 |
+|---|---|
+| 身份、教学组织、预算与审计 | accounts.db；由账号、教学管理和预算模块读写。清理失败时登录与审计一起回滚。 |
+| 训练与评分 | app.db；由 SessionRepository 保存事件、病例版本、封存点及原始评分；任务关系由 accounts.db 的 assignment_sessions 关联。已开训按原版本回读。 |
+| 平台与复核 | integration.db 可单独指定；可信回合、反馈、异议与裁定由各自存储管理，分开保存封存原分与裁定版本。 |
+| 病例与组织 | teacher_cases 和 department-catalog.json；新版本另存，院内名称不覆盖病例原始编码。 |
+| 浏览器 | 本机偏好、活动用时、预演按账号保存。未保存病历仅限同标签页、同账号、同训练恢复，关闭标签可能丢失。 |
+
+升级前停写并按上文备份、校验，在独立目录恢复。运行 python scripts/verify_release_restore.py local-only/check-upgrade --baseline 4af8abd 可在新目录复现合成双向演练。比对班级、任务、封存成绩、未完成训练和复核版本。升级失败时先停写，保留新写入的数据，核对旧程序能否读取新副本后再切换；不以旧快照覆盖后来提交的记录。该演练不代表不同数据库具备跨库原子性。
+
+问诊出现 502 时先核对服务端 patient_selection_failed 的 kind 和上游 HTTP。auth/403 应核实角色和租户模型授权，切回获准的角色默认配置后复测。504 查超时阶段；网络中断先回读训练，未确认时用原请求标识重试。平台首事件时间不等于可见正文，也不等于模型纯推理时间。服务端 patient_timing 分列平台总耗时、首事件、可信完成和本地持久化。平台 HTTP 200 后的流内错误需核对 turn_boundaries 与 turn_calls。若仅工作目录初始化失败，single 问诊及 compact 反馈在首秒内、无模型或工具事件、未可信提交时可复用原回合与总时限重试一次。反馈另查回合仍开放且无工具调用；workspace_retry_ms 非空须单列为恢复。
