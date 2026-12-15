@@ -1,0 +1,162 @@
+{
+  "kind": "reserved-synthetic-engineering-not-expert",
+  "sessions": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turns": [
+        [
+          "胸口疼起来是怎样一种感觉，像压榨吗？",
+          [
+            "f_pain_character#a1"
+          ]
+        ],
+        [
+          "疼会往左肩或胳膊放射吗？",
+          [
+            "f_pain_radiation#a1"
+          ]
+        ],
+        [
+          "平常您每天抽几包烟，喝不喝酒？",
+          [
+            "f_hx_smoke#a2",
+            "f_alcohol#a1"
+          ]
+        ],
+        [
+          "再确认一下，每天抽几包烟？",
+          [
+            "f_hx_smoke#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turns": [
+        [
+          "肚子疼先在什么地方，后来往哪里转移？",
+          [
+            "f_pain_migration#a1",
+            "f_pain_migration#a2"
+          ]
+        ],
+        [
+          "您走路或咳嗽的时候会更疼吗？",
+          [
+            "f_pain_character#a2"
+          ]
+        ],
+        [
+          "这次总共吐了多少回？",
+          [
+            "f_gi#a2"
+          ]
+        ],
+        [
+          "那有没有拉肚子呢？",
+          [
+            "f_bowel#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turns": [
+        [
+          "上午具体几点发病，时间记得清楚吗？",
+          [
+            "f_onset_time#a1",
+            "f_onset_time#a3"
+          ]
+        ],
+        [
+          "这次有明显头痛吗，有没有呕吐？",
+          [
+            "f_headache#a1",
+            "f_headache#a2"
+          ]
+        ],
+        [
+          "以前得过房颤吗？",
+          [
+            "f_hx_af#a1"
+          ]
+        ],
+        [
+          "有没有服用抗凝药物呢？",
+          [
+            "f_anticoag#a1"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turns": [
+        [
+          "这几天最高体温多少度，有没有寒战？",
+          [
+            "f_fever_detail#a1",
+            "f_fever_detail#a2"
+          ]
+        ],
+        [
+          "您咳出来的痰是什么颜色的呢？",
+          [
+            "f_cough#a1"
+          ]
+        ],
+        [
+          "走动时感觉气短吗？",
+          [
+            "f_dyspnea#a1"
+          ]
+        ],
+        [
+          "那休息后能缓解吗？",
+          [
+            "f_dyspnea#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turns": [
+        [
+          "以前确诊糖尿病多少年了？",
+          [
+            "f_hx#a1"
+          ]
+        ],
+        [
+          "您最近停用胰岛素有几天了？",
+          [
+            "f_insulin#a2"
+          ]
+        ],
+        [
+          "家里的血糖仪测出来读数多少？",
+          [
+            "f_home_glucose#a1",
+            "f_home_glucose#a2"
+          ]
+        ],
+        [
+          "您感觉呼吸比平常深还是快，有没有喘？",
+          [
+            "f_breath#a1",
+            "f_breath#a2"
+          ]
+        ]
+      ]
+    }
+  ]
+}
