@@ -228,6 +228,7 @@ class NexentClient:
         conversation_id: int | None = None,
         trusted_completion: Callable[[], bool] | None = None,
         preserve_submission_on_stream_failure: bool = False,
+        feedback_unstarted: Callable[[], bool] | None = None,
     ) -> NexentRun:
         started = time.monotonic()
 
@@ -242,20 +243,23 @@ class NexentClient:
         try:
             return attempt()
         except NexentError as exc:
+            role = (metadata or {}).get("role")
             # Nexent can fail to initialise its workdir before the first model
             # attempt. Reuse the same turn, idempotency key and absolute deadlines.
             if not (
                 exc.kind == "rejected" and exc.http_status == 200
                 and exc.detail.startswith("content=Error in interaction: [Errno 2] No such file or directory: '/mnt/nexent/workdir/")
-                and (metadata or {}).get("role") == "patient" and idempotency_key
+                and idempotency_key
                 and conversation_id is None and not exc.attempt_controls
                 and not any(k.startswith(("execution", "model", "tool", "final")) for k in exc.event_types)
                 and time.monotonic() - started < min(1, self.settings.first_event_timeout_s)
                 and trusted_completion and not trusted_completion()
+                and (role == "patient" or (role == "feedback" and preserve_submission_on_stream_failure
+                                          and feedback_unstarted and feedback_unstarted()))
             ):
                 raise
             failed_ms = exc.elapsed_ms
-            logger.warning("nexent_patient_workdir_retry first_failure_ms=%s", failed_ms)
+            logger.warning("nexent_%s_workdir_retry first_failure_ms=%s", role, failed_ms)
         result = attempt()
         result.workspace_retry_ms = failed_ms
         return result

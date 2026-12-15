@@ -95,6 +95,41 @@ def test_workdir_retry_only_before_patient_execution(tmp_path, scenario):
     assert posts == ["one-turn"] * (2 if scenario in {"recovered", "persistent"} else 1)
 
 
+@pytest.mark.parametrize('failure', ['before_start', 'after_call', 'started', 'persistent', 'other'])
+def test_compact_feedback_retries_only_unstarted_workspace_error(tmp_path, monkeypatch, failure):
+    env = Env(tmp_path, monkeypatch, select('f_pain_character'), feedback_protocol='compact')
+    sid = _play_and_seal(env)
+    posts = []
+
+    def agent(request, body, service):
+        token = token_of(body)
+        posts.append((token, request.headers['Idempotency-Key']))
+        if failure == 'before_start' and len(posts) == 2:
+            items = [{'stage': s, 'comment': '请复核本环节得分。', 'improvement': '按条目补齐记录。'}
+                     for s in FEEDBACK_STAGES]
+            assert service.submit_feedback(token, items, True)['ok']
+            return httpx.Response(200, content=sse({'type': 'execution_logs'}))
+        if failure == 'after_call':
+            env.runtime.turns.record_call(token.split('.')[0], 'submit_feedback', ok=False, detail='invalid')
+        prefix = sse({'type': 'model_attempt_control', 'phase': 'begin'}) if failure == 'started' else b''
+        detail = "Error in interaction: [Errno 2] No such file or directory: '/mnt/nexent/workdir/demo/sample'"
+        return httpx.Response(200, content=prefix + sse({'type': 'error',
+                              'content': 'other error' if failure == 'other' else detail}))
+
+    env.agent = agent
+    endpoint = f'/api/sessions/{sid}/feedback'
+    result = env.client.post(endpoint, headers=env.headers, json={'request_id': 'recover'})
+    if failure == 'before_start':
+        assert result.status_code == 200
+        assert env.runtime.feedback_store.trace(sid, 'demo-integration')['workspace_retry_ms'] is not None
+        assert env.client.post(endpoint, headers=env.headers, json={'request_id': 'recover'}).json() == result.json()
+    else:
+        assert result.status_code == 502
+        assert env.runtime.feedback_store.get(sid, 'demo-integration') is None
+    assert len(set(posts)) == 1
+    assert len(posts) == (2 if failure in ('before_start', 'persistent') else 1)
+
+
 def test_trusted_completion_stop_wait_is_bounded(tmp_path):
     from app.integration.nexent_client import NexentClient
     from test_integration import settings_for

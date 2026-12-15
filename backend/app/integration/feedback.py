@@ -562,6 +562,8 @@ class FeedbackService:
                                 "requested_effort": effort},
                 idempotency_key=turn.turn_id,
                 preserve_submission_on_stream_failure=self.settings.feedback_protocol == "compact",
+                feedback_unstarted=lambda: (self.turns.get(turn.turn_id).status == turn_states.OPEN
+                                            and not self.turns.calls(turn.turn_id)),
                 trusted_completion=(
                     lambda: self.turns.get(turn.turn_id).status == turn_states.SUBMITTED
                 ) if self.settings.feedback_protocol == "compact" else None,
@@ -606,6 +608,7 @@ class FeedbackService:
             "first_event_ms": run.first_event_ms,
             "platform_first_event_ms": run.first_event_ms,
             "platform_first_final_event_ms": run.first_final_event_ms,
+            "workspace_retry_ms": run.workspace_retry_ms,
             "total_ms": run.total_ms,
             "trusted_completion": run.trusted_completion,
             "tool_calls": [{"tool": c["tool"], "ok": c["ok"]} for c in calls],
