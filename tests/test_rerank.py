@@ -91,6 +91,22 @@ def test_rerank_moves_the_planted_hit_to_first_and_keeps_readonly_guarantees(tmp
     assert before_scores == after_scores
 
 
+def test_version_change_excludes_old_material_before_vendor_call(tmp_path, monkeypatch):
+    from dataclasses import replace
+
+    runtime, client, calls, _ = install_rerank(tmp_path, monkeypatch)
+    session_id = seal_session(client)
+    entries = runtime.knowledge.entries
+    old = entries['kb_ecg_first']
+    entries['kb_ecg_first'] = replace(old, applies_to_versions={'STEMI-001': (1, 2)})
+    assert rerank(client, session_id, order=PREORDER).status_code == 422
+    assert not calls
+    body = rerank(client, session_id, query='心电图').json()
+    assert body['scope']['case_version'] == 3
+    assert [r['basis_id'] for r in body['results']] == ['kb_troponin_role']
+    assert calls[0]['documents'] == [entries['kb_troponin_role'].text]
+
+
 def test_rerank_without_explicit_order_uses_the_library_order(tmp_path, monkeypatch):
     runtime, client, calls, _ = install_rerank(tmp_path, monkeypatch)
     session_id = seal_session(client)

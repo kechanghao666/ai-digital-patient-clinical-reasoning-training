@@ -151,6 +151,23 @@ def test_search_reuses_vectors_across_queries_and_stages(tmp_path, monkeypatch):
     assert calls[2] == ["肌钙蛋白"]
 
 
+def test_cached_search_does_not_cross_versions(tmp_path, monkeypatch):
+    from dataclasses import replace
+    runtime, client, calls, _ = install(tmp_path, monkeypatch)
+    session_id = seal_session(client)
+    def lookup(q):
+        result = search(client, q, session_id, stage='检查选择').json()
+        assert result['available']
+        return [r['basis_id'] for r in result['results']]
+    assert 'kb_ecg_first' in lookup('心电图')
+    entries = runtime.knowledge.entries
+    entries['kb_ecg_first'] = replace(entries['kb_ecg_first'], applies_to_versions={'STEMI-001': (1, 2)})
+    assert 'kb_ecg_first' not in lookup('心电图')
+    assert lookup('住院报销窗口在哪里') == []
+    assert lookup('病史采集中的职业信息') == []
+    assert lookup('肌钙蛋白') == ['kb_troponin_role']
+
+
 def test_search_reports_no_reliable_match(tmp_path, monkeypatch):
     _, client, _, _ = install(tmp_path, monkeypatch)
     session_id = seal_session(client)
