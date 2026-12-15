@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from .case_store import CaseStore
+from .decision_review import review_pathway
 from .assessment_conditions import project_conditions
 from .integration.feedback import treatment_evidence_by_item
 from .integration.runtime import IntegrationRuntime
@@ -169,6 +170,7 @@ def build_router(get_repository: Callable[[], SessionRepository], get_cases: Cal
                                 "treatment": state.treatment_submission}, "case_notes": state.case_notes,
                 "basis_coverage": get_runtime().knowledge.coverage(case.case_id, case.version),
                 "treatment_evidence": treatment_evidence_by_item(state, case),
+                "decision_review": review_pathway(state, case),
                 "model_comments": model_comments}
 
     @router.post("/{session_id}")

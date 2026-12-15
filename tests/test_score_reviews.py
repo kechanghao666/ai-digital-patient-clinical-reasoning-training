@@ -51,6 +51,10 @@ def test_complete_disputed_score_can_be_reviewed_without_overwriting_original(tm
     before = state.model_dump_json()
     original = read(env, sid, state)
     assert original.status_code == 200, original.text
+    review = original.json()["decision_review"]
+    assert "无具体血钾值" in review["exception"]
+    assert review["evidence"][0]["event_id"] == state.events[0].event_id
+    assert "decision_review" not in env.client.get(f"/api/sessions/{sid}/score", headers=env.headers).json()
     payload = body(state, original.json()['original_score'], reason='本合成测试复核执行证据，原分独立保留。')
     path = f'/api/teacher/scores/{sid}'
     assert env.client.post(path, headers=TEACHER, json={**payload, 'reason': '  '}).status_code == 422

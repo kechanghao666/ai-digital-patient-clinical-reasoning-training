@@ -5,10 +5,54 @@ from pathlib import Path
 import pytest
 
 from app.exam_catalog import entry_for_name
+from app.decision_review import review_pathway
 from app.models import CaseDefinition
 from app.integration.tools import _with_transition_evidence, sealed_transitions
 from scripts.decision_drafts import prepare, SCENARIOS
 from test_cases_config import Api
+
+
+@pytest.mark.parametrize("cid,source", [
+    ("STEMI-001", "NG185"), ("STROKE-001", "NG128"), ("CAP-001", "NG250"),
+    ("APPY-001", "WSES"), ("DKA-001", "Potassium"),
+])
+def test_review_distinguishes_plan_from_late_action(tmp_path, monkeypatch, cid, source):
+    api = Api(tmp_path, monkeypatch)
+    case = api.store.get(cid)
+    delay, = case.rules
+    primary, = delay.delay_exclusion_treatments
+    adjunct = next(t.treatment_id for t in case.treatments if t.treatment_id != primary)
+    exam = next(e for e in case.exams if e.exam_id == delay.delay_anchor_exam)
+    for rescue in (True, False):
+        sid = api.start(cid)
+        api.act(sid, "order_exam", {"exam_id": exam.exam_id})
+        api.act(sid, "plan_treatment", {"treatment_id": primary})
+        api.act(sid, "execute_treatment", {"treatment_id": adjunct, "confirm_execution": True})
+        delayed = api.wait(sid, exam.return_after_minutes + delay.delay_minutes)
+        if rescue:
+            api.act(sid, "execute_treatment", {"treatment_id": primary, "confirm_execution": True})
+        api.seal_and_score(sid)
+        state = api.repository.get(sid, "demo-cfg")
+        before = state.model_dump_json()
+        review = review_pathway(state, case)
+        assert source in review["source"] and review["item_id"] == primary
+        assert any(e["event_id"] == delayed for e in review["evidence"])
+        assert ("已补做" in review["summary"]) == rescue
+        assert ("仅有计划" in review["summary"]) != rescue
+        assert state.model_dump_json() == before and state.clinical_state.value == "deteriorating"
+        assert review_pathway(state, api.store.get(cid, 1)) is None
+
+
+def test_stroke_pathway_before_ct_does_not_imply_thrombolysis(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start("STROKE-001")
+    api.act(sid, "execute_treatment", {"treatment_id": "stroke_pathway", "confirm_execution": True})
+    api.act(sid, "order_exam", {"exam_id": "ex_ct_head"})
+    api.wait(sid, 30)
+    api.seal_and_score(sid)
+    review = review_pathway(api.repository.get(sid, "demo-cfg"), api.store.get("STROKE-001"))
+    assert "执行前没有" in review["summary"] and "不等于已溶栓" in review["exception"]
+    assert len(review["evidence"]) == 2 and "模拟延误" not in review["summary"]
 
 
 @pytest.mark.parametrize("cid", SCENARIOS)

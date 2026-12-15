@@ -304,6 +304,14 @@ try {
   await shot("11-teacher-statistics", true);
   await page.getByRole("button", { name: "评分复核" }).first().click();
   await page.locator(".decision-form").first().waitFor();
+  if (!RECORD) {
+    await page.getByText("处置路径复核", { exact: true }).waitFor();
+    await page.getByRole("link", { name: /^查看依据：/ }).waitFor();
+    const action = page.getByRole("button", { name: /^#[0-9]+ · [0-9]+ 分 · / }).last();
+    const seq = (await action.innerText()).split(" · ")[0];
+    await action.click();
+    await step("处置路径复核可定位至封存事件", (await page.locator(".event-row.ev-located").innerText()).startsWith(seq + "　"));
+  }
   if (process.env.EXAM_DEMO === "1") {
     const conditions = page.locator("details.fold").filter({ hasText: "考核条件与实际模型配置" });
     await conditions.locator("summary").click();

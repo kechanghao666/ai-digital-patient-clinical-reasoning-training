@@ -21,6 +21,10 @@ interface Record_ {
   events: Digest[]; rubric: { item_id: string; description: string; stage: string }[];
   submissions: Record<string, unknown>; case_notes: string; basis_coverage: { missing_clinical_stages: string[] };
   treatment_evidence: Record<string, TreatmentEvidence>; model_comments: Record<string, string>;
+  decision_review?: {
+    item_id: string; summary: string; exception: string; source: string; url: string;
+    evidence: { event_id: string; seq: number; minute: number; label: string }[];
+  } | null;
 }
 interface Decision { item_id: string; score: number; reason: string; evidence_event_ids: string[]; }
 
@@ -86,6 +90,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
   const selectedIndex = decisions.findIndex((d) => d.item_id === selectedItem);
   const decision = selectedIndex >= 0 ? decisions[selectedIndex] : null;
   const original = record?.original_score.items.find((i) => i.item_id === selectedItem) || null;
+  const pathway = record?.decision_review;
 
   const locateEvidence = (itemId: string, ids: string[], index: number) => {
     if (!ids.length) return;
@@ -162,6 +167,17 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
           </Panel>
           {record.appeals.length > 0 && <Panel title="学生异议" actions={<span className={`status ${record.appeals.some((a) => a.status === "pending") ? "warn" : "ok"}`}>{record.appeals.some((a) => a.status === "pending") ? "待处理" : "已处理"}</span>}>
             <div className="appeal-list">{record.appeals.map((appeal) => <article key={appeal.appeal_id}><div className="spread"><strong>异议 #{appeal.appeal_id}</strong><span className="faint">{appeal.item_ids.join("、")}</span></div><p>{appeal.message}</p>{appeal.resolved_revision != null && <p>已由第 {appeal.resolved_revision} 版裁定处理</p>}{appeal.evidence_event_ids.length > 0 && <button className="btn" onClick={() => locateEvidence(appeal.item_ids[0], appeal.evidence_event_ids, 0)}>定位学生证据</button>}</article>)}</div>
+          </Panel>}
+          {pathway && <Panel title="处置路径复核" actions={<span className="tag">教学参考 · 不自动改分</span>}>
+            <div className="stack">
+              <p>{pathway.summary}</p>
+              <div className="row">{pathway.evidence.map(e => <button className="btn" key={e.event_id}
+                onClick={() => locateEvidence(pathway.item_id, [e.event_id], 0)}>
+                #{e.seq} · {e.minute} 分 · {e.label}
+              </button>)}</div>
+              <p>{pathway.exception}</p>
+              <a href={pathway.url} target="_blank" rel="noopener noreferrer">查看依据：{pathway.source}</a>
+            </div>
           </Panel>}
           <Panel title={`封存前事件（${record.events.length}）`} className="sealed-events-panel">
             <div className="stack sealed-events" id="sealed-events">{record.events.map((event) => <div key={event.event_id} id={`ev-${event.event_id}`} className={`event-row ${located?.eventId === event.event_id ? "ev-located" : ""}`}><strong>{digestLabel(event)}</strong>{event.answer && <p>答：{event.answer}</p>}{(event.exam_results as { name: string; result: string }[] | undefined)?.map((r) => <p key={r.name}>回报：{r.name}：{r.result}</p>)}{(event.clinical_updates as string[] | undefined)?.map((u) => <p className="warn-text" key={u}>{u}</p>)}</div>)}</div>
