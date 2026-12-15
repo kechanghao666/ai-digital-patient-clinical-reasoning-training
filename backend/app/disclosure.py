@@ -263,7 +263,7 @@ def social_intent(question: str) -> str | None:
 
 
 def asks_about_rest_only(question: str) -> bool:
-    text = _clean(question).removeprefix("请问").removeprefix("那").rstrip("吗呢么呀啊了")
+    text = _clean(question).removeprefix("请问").removeprefix("那").rstrip("吗呢么呀啊了不")
     return REST_RELIEF.fullmatch(text) is not None
 
 
@@ -453,7 +453,7 @@ def sibling_terms(subject: str) -> tuple[str, ...]:
 
 
 DETAIL_QUERIES = tuple(
-    (re.compile(r"(?:那|请问)?(?:您|你)?(?:最近|这几天|这两天)?(?:" + query + r")(?:了|的)?(?:吗|呢|啊)?"), re.compile(content))
+    (re.compile(r"(?:那|请问|我想问一?下|我问一下)?(?:您|你)?(?:最近|这几天|这两天)?(?:" + query + r")(?:了|的)?(?:吗|呢|啊|不)?"), re.compile(content))
     for query, content in (
         (r"(?:有没有|会不会|有无)?(?:怕冷|畏寒|发冷|寒战|打寒颤)", r"怕冷|畏寒|发冷|寒战|打寒颤"),
         (r"(?:有没有|会不会|有无|觉得|感觉)?(?:口|嘴巴?|嘴里|口腔)(?:发|很|特别)?干(?:燥|不干)?", r"口干|嘴巴?干|嘴里干|口腔干|口发干"),
@@ -490,9 +490,9 @@ def resolve_question(state: SessionState, question: str) -> str:
         return question
     query = re.sub(r"^那(?!个)", "", _clean(question)).rstrip("了呀啊呢吗的")
     answer = state.events[-1].result.get("answer", "")
-    if re.fullmatch(r"(?:您|你)?抽(?:了|过)?(?:几|多少)年", query) and re.search(r"烟|每天.{1,4}包", answer):
+    if re.fullmatch(r"(?:您|你)?(?:总共|一共)?(?:抽|吸)(?:了|过)?(?:几|多少)年", query) and re.search(r"烟|每天.{1,4}包", answer):
         return "吸烟几年"
-    if re.fullmatch(r"(?:它|这个|那个)?(?:是|有)?(?:什么|啥)颜色", query) and "痰" in answer and not re.search(r"无痰|没.{0,2}痰", answer):
+    if re.fullmatch(r"(?:(?:它|这个|那个)?(?:是|有)?(?:什么|啥)|(?:它|这个|那个)的)颜色", query) and "痰" in answer and not re.search(r"无痰|没.{0,2}痰", answer):
         return "痰是什么颜色"
     return question
 
