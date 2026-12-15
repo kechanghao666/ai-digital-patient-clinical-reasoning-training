@@ -1,12 +1,14 @@
 # AI数字病人临床思维训练
 
-**2026 年 12 月 15 日交付候选**　[安装源码 79a22ae](https://gitcode.com/kechanghao/AgentsHub/tree/79a22ae23a87cad127bdfa9e5d224bd47e7228af) · [O9 九批复核](https://gitcode.com/kechanghao/AgentsHub/blob/b941ec16a6b30df16c6f48356805d6903df4f30b/docs/evidence/2026-12-15-feedback/README.md) · [真实 Nexent 评分实跑](https://gitcode.com/kechanghao/AgentsHub/blob/545685d3165b4613b95ddfa72d001eb26a1bfdb8/docs/evidence/2026-12-15-score-live-synthetic/README.md) · [严格问诊评测](https://gitcode.com/kechanghao/AgentsHub/blob/0795a8a681badd834bbb601baf642cbb740473b1/docs/evidence/2026-12-15-dialogue-strict/README.md) · [五分钟教学演示](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-release/student-teacher.mp4)
+**2026 年 12 月 15 日交付候选**　[安装源码 f6ebd16](https://gitcode.com/kechanghao/AgentsHub/tree/f6ebd16809e2d5999102447254ecfb806e18365c) · [O9 九批复核](https://gitcode.com/kechanghao/AgentsHub/blob/b941ec16a6b30df16c6f48356805d6903df4f30b/docs/evidence/2026-12-15-feedback/README.md) · [真实 Nexent 评分实跑](https://gitcode.com/kechanghao/AgentsHub/blob/545685d3165b4613b95ddfa72d001eb26a1bfdb8/docs/evidence/2026-12-15-score-live-synthetic/README.md) · [严格问诊评测](https://gitcode.com/kechanghao/AgentsHub/blob/0795a8a681badd834bbb601baf642cbb740473b1/docs/evidence/2026-12-15-dialogue-strict/README.md) · [五分钟教学演示](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-release/student-teacher.mp4)
+
+**12 月 15 日四项复核**（[数据与复算](https://gitcode.com/kechanghao/AgentsHub/blob/7f89d77afe68c77cffa23a84b01a2fcefb47817c/docs/evidence/2026-12-15-four-checks/README.md)）：AI 对照设定首测 16/20、修复后原题 20/20；AI 模拟五环节评分两批分别 12/15、15/15。五例独立合成草稿的错误触发与定位 15/15，对照误触发 0/15。同机干净应用副本复用已配置的 Nexent 2.8.4 租户，重新导入两份公开包、核对 V1，五例真实问诊、封存和反馈 5/5。正式问答抽检、至少三名学生与教师独立评分、评审环境部署与现场抽样仍待完成。
 
 [12 月 15 日 O9 九批实测](https://gitcode.com/kechanghao/AgentsHub/blob/b941ec16a6b30df16c6f48356805d6903df4f30b/docs/evidence/2026-12-15-feedback/README.md)：135 次首次运行完成 130 次，五批达到 O9 工程判定；修复后的第 8、9 批连续两批各 15/15、五例方向一致、零重试。所有失败保留在逐批数据中。
 
 **12 月 15 日真实 Nexent 评分实跑：**真实病人/反馈适配器完成 CASE-001 v3 的 9 条实际训练轨迹，项目规则评分器均给出 14/14。三个身份、病例和动作路径为合成工程样本；这是真实系统对真实业务轨迹产生的评分，不是三名真人学生的成绩或师生一致率。详见[实跑报告](https://gitcode.com/kechanghao/AgentsHub/blob/545685d3165b4613b95ddfa72d001eb26a1bfdb8/docs/evidence/2026-12-15-score-live-synthetic/README.md)。
 
-全量 pytest 于 79a22ae 基线通过 1354 项；[复合问诊实测](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-15-dialogue/README.md)与[容器恢复演练](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/docker-recovery.md)均使用合成训练。使用独立师生账号在真实 Nexent 上执行五例各三轮。修复流式读取时限前两批分别完成 15/15 和 14/15，修复后连续两批各 15/15，零重试。教师原稿与封存证据已核对。[四批记录](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-review/README.md)保留失败与适用范围。此前 O10 固定八问三轮 24/24 达到时限。严格整事实主集 49/100，开发留出 21/40（[当前逐题报告](https://gitcode.com/kechanghao/AgentsHub/blob/0795a8a681badd834bbb601baf642cbb740473b1/docs/evidence/2026-12-15-dialogue-strict/README.md)），语音合成样本逐句匹配 11/20。医学审核 0/25，正式师生评测、目标租户回导和官方验收待完成。
+全量 pytest 于 f6ebd16 基线通过 1364 项；[复合问诊实测](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-15-dialogue/README.md)与[容器恢复演练](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/docker-recovery.md)均使用合成训练。使用独立师生账号在真实 Nexent 上执行五例各三轮。修复流式读取时限前两批分别完成 15/15 和 14/15，修复后连续两批各 15/15，零重试。教师原稿与封存证据已核对。[四批记录](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-review/README.md)保留失败与适用范围。此前 O10 固定八问三轮 24/24 达到时限。严格整事实主集 49/100，开发留出 21/40（[当前逐题报告](https://gitcode.com/kechanghao/AgentsHub/blob/0795a8a681badd834bbb601baf642cbb740473b1/docs/evidence/2026-12-15-dialogue-strict/README.md)），语音合成样本逐句匹配 11/20。医学审核 0/25，正式师生评测、目标租户回导和官方验收待完成。
 
 ### 历史记录
 
@@ -30,7 +32,7 @@
 
 Nexent v2.8.4。随包角色配置记录的病人模型为 Spark X2.5-1.7B、反馈模型为 Spark X2.6-4B；这不是最终型号选型结论。最新 O9/O10 回执没有记录实际模型型号和推理档，目标租户型号绑定、三档出站参数、双用户隔离及统一对话型号仍待平台管理员核验。病人只接收服务端授权的本轮候选，不挂载教学知识库。反馈角色具备三个反馈 MCP 工具和平台知识库检索能力，运行时使用 compact 协议；本次验证仅向反馈角色绑定本项目教学依据库。
 
-1. 从[配套开源工程](https://gitcode.com/kechanghao/AgentsHub/tree/434b15a70f6f58f824ecea7face6da64dcff4c8a)检出固定版本 `434b15a70f6f58f824ecea7face6da64dcff4c8a`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
+1. 从[配套开源工程](https://gitcode.com/kechanghao/AgentsHub/tree/f6ebd16809e2d5999102447254ecfb806e18365c)检出固定版本 `f6ebd16809e2d5999102447254ecfb806e18365c`。使用 Python 3.11 创建虚拟环境，运行 `python -m pip install --require-hashes -r requirements.lock`。前端使用 Node.js 24，在 `web` 目录运行 `npm ci`、`npm run build`。
 2. 按 [IMPORT.md](IMPORT.md) 配置真实模式、鉴权 MCP、模型与知识库。分别导入、核对并发布两个角色。产品后端设置 `NEXENT_PATIENT_PROTOCOL=single`、`NEXENT_FEEDBACK_PROTOCOL=compact`，角色名填写目标平台实际发布的内部名称。
 3. 从产品根目录启动 `python -m backend.app.mcp_server` 和 `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`。两进程共用本次训练的数据目录和可信回合库。教师建班布置任务，学生完成并封存训练，教师在反馈复核页面可查看模型草稿。模型超时或提交不合规时，页面保留失败状态。
 
