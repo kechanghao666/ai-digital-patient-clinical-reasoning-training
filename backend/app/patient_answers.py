@@ -180,7 +180,7 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
     topics = set(question_intents)
     content = fragment.content
     if topics == {"urine"} and fact.field == "泌尿症状":
-        pain = re.search(r"尿痛|(?:排尿|小便)(?:时|的时候)?(?:疼|痛)", question)
+        pain = re.search(r"尿痛|(?:排尿|小便)(?:时|的时候)?(?:有没有|会不会|会)?(?:疼|痛)", question)
         blood = re.search(r"血尿|尿血|尿.{0,3}血", question)
         if pain or blood:
             return bool((pain and "尿痛" in content) or (blood and "血尿" in content))
