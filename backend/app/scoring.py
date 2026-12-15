@@ -8,6 +8,8 @@ _PUNCTUATION = str.maketrans({",": "，", ":": "：", ";": "；", "?": "？", "(
 
 # Only use authored labels for known versioned items. A missing answer is never a hint.
 _HISTORY_DIMENSIONS = {
+    ("CAP-001", 1, "f_cough"): {"f_cough#a1": "咳嗽咳痰情况", "f_cough#a2": "是否伴有胸痛"},
+    ("CAP-001", 2, "f_cough"): {"f_cough#a1": "咳嗽咳痰情况", "f_cough#a2": "是否伴有胸痛"},
     ("CAP-001", 2, "f_dyspnea"): {"f_dyspnea#a1": "活动时是否气短", "f_dyspnea#a2": "休息时气短是否缓解"},
     ("CAP-001", 2, "f_hx"): {"f_hx#a1": "吸烟史", "f_hx#a2": "基础病史", "f_hx#a3": "药物过敏史"},
     ("DKA-001", 2, "f_gi"): {"f_gi#a1": "恶心呕吐情况", "f_gi#a2": "腹痛情况"},
@@ -395,6 +397,16 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                     and rubric.item_id in event.payload.get("matched_fact_ids", [])
                 ]
                 hit = bool(evidence)
+                # Legacy items still require whole-fact evidence. Explain a partial
+                # answer using authored dimensions without awarding partial credit.
+                labels = _HISTORY_DIMENSIONS.get((case.case_id, case.version, rubric.item_id))
+                if labels and not hit:
+                    covered = {atom for event in events if event.action == ActionKind.ASK
+                               for atom in event.result.get("answer_atom_ids", []) if atom in labels}
+                    if covered and covered != labels.keys():
+                        obtained, missing = _history_dimensions(case, rubric.item_id, covered, labels.keys())
+                        reason = f"已了解{obtained}，尚未问齐{missing}"
+                        improvement = f"请继续追问{missing}"
         elif rubric.evidence_type == "exam_order":
             matching_events = [
                 event.event_id

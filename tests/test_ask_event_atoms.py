@@ -409,7 +409,13 @@ def test_cap_cough_does_not_disclose_or_credit_unasked_chest_pain(version, follo
         event = api.repository.get(sid, "demo-cfg").events[-1]
         assert event.result["answer_atom_ids"] == ["f_cough#a2"]
         assert "右侧胸口痛" in event.result["answer"]
-    assert score_item(api.seal_and_score(sid), "f_cough")["hit"] == follow_up
+    item = score_item(api.seal_and_score(sid), "f_cough")
+    assert item["hit"] == follow_up
+    if not follow_up:
+        assert item["score"] == 0 and item["evidence_event_ids"] == []
+        assert "已了解咳嗽咳痰情况" in item["reason"]
+        assert "是否伴有胸痛" in item["improvement"]
+        assert "右侧" not in item["reason"] + item["improvement"]
 
 
 def test_cap_cough_with_unrelated_pain_does_not_reveal_chest_pain(tmp_path, monkeypatch):
