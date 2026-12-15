@@ -52,7 +52,7 @@ CLINICAL_INTENTS: tuple[tuple[str, re.Pattern[str], str], ...] = tuple(
     for name, pattern, canonical in (
         ("onset", r"什么时候|啥时候|几点|多久|多长时间|有?几天(了|前)|几个小时|几小时|多少天|起病|开始的|从什么|何时|哪天|记得(?:很)?清楚|记不清|时间.*(?:确定|记得)",
          "什么时候 多久 开始 时间 起病 几点"),
-        ("trigger", r"诱因|怎么引起|因为什么|什么原因|当时(在)?(干|做)|什么情况下|之前(?:在)?(?:干|做)(?!(?:没做)?过?(?:手术|检查))|发病(前|之前|时|的时候)|(在|正在)(干|做)什么|怎么(发生|出现|得)的",
+        ("trigger", r"诱因|怎么引起|因为什么|什么原因|当时(在)?(干|做)|什么情况下|之前(?:在)?(?:干|做)(?!(?:没做)?过?(?:手术|检查))|发病(前|之前|时(?!间)|的时候)|(在|正在)(干|做)什么|怎么(发生|出现|得)的",
          "诱因"),
         ("recent_infection", r"感冒|受凉|着凉", "感冒 受凉"),
         ("migration", r"(?:疼|痛)(?:的)?(?:地方|部位|位置).{0,5}(?:变|换|转移)", "部位 转移"),
@@ -73,7 +73,7 @@ CLINICAL_INTENTS: tuple[tuple[str, re.Pattern[str], str], ...] = tuple(
         ("nausea", r"有没有吐|恶心|想吐|呕吐|吐(了|过|没|吗|不)|反胃", "恶心 呕吐 吐"),
         ("appetite", r"食欲|胃口|吃(饭|东西)|吃(不|得)下|吃得怎么样|饮食", "食欲 胃口 吃饭 吃不下"),
         ("bowel", r"大便|拉肚子|腹泻|拉稀|排便|便秘|解手|大小便|黑便|便血", "大便 排便 腹泻"),
-        ("urine", r"小便|尿(多|少|频|急|痛|血|量|次数|怎么样|色)|撒尿|排尿|大小便|夜尿|尿尿", "小便 尿"),
+        ("urine", r"血尿|小便|尿(多|少|频|急|痛|血|量|次数|怎么样|色)|撒尿|排尿|大小便|夜尿|尿尿", "小便 尿"),
         ("breath", r"气短|气促|喘|憋|呼吸|上不来气|透不过气|胸闷", "呼吸 气短 喘 憋 胸闷"),
         ("palpitation", r"心慌|心悸|心跳", "心慌 心悸"),
         ("head", r"头(痛|疼|晕|昏)|眩晕", "头痛 头疼"),
@@ -83,7 +83,7 @@ CLINICAL_INTENTS: tuple[tuple[str, re.Pattern[str], str], ...] = tuple(
                            r"(?:作痛|疼不疼|痛不痛|疼|痛)", "腹痛 肚子疼 肚子痛"),
         ("cough", r"咳|痰", "咳嗽 痰 咳"),
         ("hemoptysis", r"咯血|咳血|痰\S{0,4}血|血丝", "咯血 痰中带血 血丝"),
-        ("neuro", r"无力|没力气|没劲儿?|麻木|发麻|手脚|嘴歪|口角|说话|口齿|看东西|视物|看不清|走路|"
+        ("neuro", r"嘴角歪|右腿|无力|没力气|没劲儿?|麻木|发麻|手脚|嘴歪|口角|说话|口齿|看东西|视物|看不清|走路|"
                   r"拿(东西|不住|得住|不动)|抬(起|不起)|使不上劲|动不了|(手|腿|胳膊)还?能",
          "无力 麻木 手脚 嘴歪 症状"),
         ("thirst", r"口渴|口干|喝.{0,4}水|多饮|嘴(巴|里)?干|渴不渴", "口渴 喝水 多饮"),
@@ -420,12 +420,23 @@ def focused_history_topic(question: str) -> str | None:
     if _CONTACT_FEVER.fullmatch(query):
         return "contact"
     if _COUGH_AGGRAVATION.fullmatch(query) or re.fullmatch(
-        r"(?:请问)?(?:走路|活动)(?:或(?:者)?|和|与)咳嗽(?:时|的时候)?(?:会不会|会|是否)?更(?:痛|疼)(?:吗|呢)?", query
+        r"(?:请问)?(?:您|你)?(?:走路|活动)(?:或(?:者)?|和|与)咳嗽(?:时|的时候)?(?:会不会|会|是否)?更(?:痛|疼)(?:吗|呢)?", query
     ):
         return "aggravation"
     if re.fullmatch(r"(?:请问)?(?:你|您)?(?:在)?家里?(?:自己)?(?:测|量)(?:过|的|了)?血糖(?:是|有)?(?:多少|多高|多少数值)(?:吗|呢)?", query):
         return "home_glucose"
-    if re.fullmatch(r"(?:你|您)?(?:最近|这几天)?(?:有没有|是否)?停(?:用|打)?胰岛素停(?:了|用)?(?:多久|几天|多长时间)(?:了|呢|吗)?", query):
+    if re.fullmatch(
+        r"(?:请问)?(?:你|您)?(?:在)?(?:家里?的?)?血糖仪(?:上|测出来|显示的)?(?:读数|数值)?"
+        r"(?:是|有|显示)?(?:多少|多高|什么)(?:吗|呢)?", query
+    ):
+        return "home_glucose"
+    if re.fullmatch(r"(?:请问)?(?:你|您)?(?:平时|以往|通常)(?:是|有|一直|会)?(?:打|注射|使用|用)胰岛素(?:吗|呢)?", query):
+        return "usual_insulin"
+    if re.fullmatch(
+        r"(?:请问)?(?:你|您)?(?:最近|这几天)?(?:有没有|是否)?"
+        r"(?:停(?:用|打)?胰岛素(?:停(?:了|用)?)?|胰岛素停(?:用|打)?)"
+        r"(?:了|有)?(?:多久|几天|多少天|多长时间)(?:了)?(?:呢|吗)?", query
+    ):
         return "medication_stop"
     return None
 
@@ -454,7 +465,7 @@ DETAIL_QUERIES = tuple(
 
 def independent_history_questions(question: str) -> list[str]:
     """Separate self-contained topics without splitting shared subjects or modifiers."""
-    parts = [part.strip() for part in re.split(r"[，,？?；;。]+", question) if part.strip()]
+    parts = [part.strip() for part in re.split(r"[，,？?；;。、]+", question) if part.strip()]
     if len(parts) < 2 or len(parts) > 5:
         return []
     independent = {"smoking", "alcohol", "nausea", "sweat", "neuro", "named_disease"}
@@ -528,12 +539,19 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         if pattern.fullmatch(query) and not any(evidence.search(f.content) for f in visible):
             return [], "unconfigured"
     topic = focused_history_topic(question)
+    if topic == "usual_insulin":
+        matches = [f for f in visible if f.field == "既往史" and "胰岛素" in f.content]
+        return matches, "fact" if matches else "unconfigured"
     if topic:
         # The symptom belongs to a contact, or describes a condition of the pain.
         field = {"contact": "流行病学史", "aggravation": "疼痛性质",
                  "home_glucose": "家测血糖", "medication_stop": "诱因与用药依从"}[topic]
         matches = [fact for fact in visible if fact.field == field]
         return (matches, "fact") if matches else ([], "unconfigured")
+    if set(intents) == {"neuro"} and re.search(r"右腿|嘴角歪", query) and not re.search(r"说话|口齿|左", query):
+        details = [f for f in visible if f.field == "症状细节"]
+        if details:
+            return details, "fact"
     if set(intents) == {"neuro"} and re.search(r"说话|口齿", query) and not re.search(r"手|脚|腿|胳膊|嘴歪", query):
         speech = [f for f in visible if f.field in ("主诉", "症状细节") and re.search(r"说话|口齿", f.content)]
         if speech:

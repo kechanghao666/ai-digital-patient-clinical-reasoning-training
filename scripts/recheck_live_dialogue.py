@@ -14,6 +14,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--set", type=Path, default=Path(__file__).resolve().parents[1] /
                         "evaluation/dialogue_reserved_20261214.json")
+    parser.add_argument("--port", type=int, default=8000, help="Local isolated Nexent demo port")
     args = parser.parse_args()
     expected = json.loads(args.reference.read_text(encoding="utf8"))
     plan = json.loads(args.set.read_text(encoding="utf8"))
@@ -25,7 +26,7 @@ def main():
             (r["case"], r["version"], r["turn"], r["question"], r["expected"]) for r in expected["rows"]]:
         parser.error("reference does not match the selected questions, versions or expected atoms")
     rows = []
-    with httpx.Client(base_url="http://127.0.0.1:8000", timeout=65, trust_env=False,
+    with httpx.Client(base_url=f"http://127.0.0.1:{args.port}", timeout=65, trust_env=False,
                       headers={"X-Owner-Id": "demo-live-" + uuid.uuid4().hex[:12]}) as client:
         health = client.get("/health").raise_for_status().json()
         assert health["patient_adapter"] == "nexent"

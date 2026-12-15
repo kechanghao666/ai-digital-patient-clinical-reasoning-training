@@ -179,6 +179,20 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
     _, question_intents, question_canonicals = detect_intents(question)
     topics = set(question_intents)
     content = fragment.content
+    if topics == {"urine"} and fact.field == "泌尿症状":
+        pain = re.search(r"尿痛|(?:排尿|小便)(?:时|的时候)?(?:疼|痛)", question)
+        blood = re.search(r"血尿|尿血|尿.{0,3}血", question)
+        if pain or blood:
+            return bool((pain and "尿痛" in content) or (blood and "血尿" in content))
+    if topics == {"bowel"} and fact.field == "排便" and re.search(r"拉肚子|腹泻|拉稀", question):
+        return bool(re.search(r"拉肚子|腹泻|拉稀", content))
+    if "hemoptysis" in topics and topics <= {"hemoptysis", "cough"} and not re.search(
+        r"颜色|什么色|咳嗽|痛|疼|多少", question
+    ):
+        if fact.field == "咳嗽咳痰":
+            return False
+        if fact.field == "咯血" and "血丝" in question and not re.search(r"咳血|咯血", question):
+            return "血丝" in content
     if fact.field == "咳嗽咳痰" and re.search(r"痰.{0,5}(?:颜色|什么色)", question) and not re.search(
         r"痛|疼|伴随|其他", question
     ):
@@ -229,6 +243,8 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
             if _TEMPERATURE_VALUE.search(content):
                 return asks_temperature
     if topics == {"neuro"}:
+        if fact.field == "症状细节" and re.search(r"右腿|嘴角歪", question):
+            return any(word in question and word in content for word in ("手", "腿", "嘴角", "口角"))
         if re.search(r"说话|口齿", question) and not re.search(r"手|脚|腿|胳膊|嘴歪", question):
             return bool(re.search(r"说话|口齿", content))
         if "手" in question and not re.search(r"腿|脚|走路|说话|口角|嘴歪", question):
@@ -256,6 +272,8 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
         return fact.field == "疼痛性质" and "咳嗽" in fragment.content
     if topic == "home_glucose":
         return fact.field == "家测血糖"
+    if topic == "usual_insulin":
+        return fact.field == "既往史" and "胰岛素" in content
     if topic == "medication_stop":
         return fact.field == "诱因与用药依从" and "胰岛素" in content and "停" in content
     if fact.field == "一般情况":

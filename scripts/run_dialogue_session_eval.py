@@ -20,11 +20,12 @@ def answer_matches_atoms(actual: list[str], answer: str, atoms: dict[str, str]) 
     return bool(answer.strip()) and all(atoms.get(key, "") and atoms[key] in answer for key in actual)
 
 
-def main_run(spec_path: Path, out: Path) -> dict:
+def main_run(spec_path: Path, out: Path, *, regression: bool = False) -> dict:
     if __name__ != "__main__":
         # Keep the temporary database and simulator settings in a fresh process.
         import subprocess
-        subprocess.run([sys.executable, "-X", "utf8", __file__, str(out), "--set", str(spec_path)],
+        subprocess.run([sys.executable, "-X", "utf8", __file__, str(out), "--set", str(spec_path),
+                        *(["--regression"] if regression else [])],
                        check=True, stdout=subprocess.DEVNULL)
         return json.loads((out / "results.json").read_text(encoding="utf8"))
     spec = json.loads(spec_path.read_text(encoding="utf8"))
@@ -109,7 +110,7 @@ def main_run(spec_path: Path, out: Path) -> dict:
                "saved_and_replayed_turns": sum(row["saved_and_replayed"] for row in rows),
                "leak_rows": sum(bool(row["leaked_terms"]) for row in rows),
                "adapter": "local simulator", "expert_review": False,
-               "independent_holdout": spec["kind"] == "reserved-synthetic-engineering-not-expert",
+               "independent_holdout": not regression and spec["kind"] == "reserved-synthetic-engineering-not-expert",
                "set_kind": spec["kind"], "rows": rows}
     (out / "results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf8")
     lines = ["# 连续问诊工程评测", "", "本地 simulator；非模型实测、非医学专家评测。每个连续会话从空训练开始，重复三轮。", "",
@@ -129,5 +130,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--set", type=Path, default=ROOT / "evaluation/dialogue_reserved_20261214.json")
+    parser.add_argument("--regression", action="store_true", help="Mark a rerun of exposed questions as regression")
     args = parser.parse_args()
-    print(json.dumps(main_run(args.set.resolve(), args.output.resolve()), ensure_ascii=False, indent=2))
+    print(json.dumps(main_run(args.set.resolve(), args.output.resolve(), regression=args.regression), ensure_ascii=False, indent=2))
