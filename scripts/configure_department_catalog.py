@@ -51,6 +51,7 @@ def main() -> int:
                 "configured": config.configured,
                 "enabled_departments": sorted(config.enabled_departments),
                 "enabled_subspecialties": sorted(config.enabled_subspecialties),
+                "organization": config.organization,
                 "updated_by": config.updated_by,
                 "updated_at": config.updated_at,
             }, ensure_ascii=False, indent=2))
@@ -60,7 +61,7 @@ def main() -> int:
             if not incoming.configured:
                 parser.error("导入文件不存在")
             config = save_department_config(path, set(incoming.enabled_departments),
-                                            set(incoming.enabled_subspecialties), getuser())
+                                            set(incoming.enabled_subspecialties), getuser(), organization=incoming.organization)
         elif args.restore_previous:
             config = restore_previous_department_config(path, getuser())
         else:

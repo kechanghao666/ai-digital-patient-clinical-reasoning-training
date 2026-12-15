@@ -629,6 +629,9 @@ def build_department_coverage(
         node["has_cases"] = bool(case_ids)
         node["has_full_training_evidence"] = bool(node["full_training_case_ids"])
         node["has_medical_review"] = bool(node["reviewed_case_ids"])
+        node["construction_priority"] = ("暂未启用" if not node["enabled"] else "优先建例" if not case_ids
+                                         else "补训练验证" if not node["has_full_training_evidence"] else "扩充配对病例")
+        node["organization"] = config.organization.get(node["code"], {})
         node["full_training_versions"] = [
             {"case_id": case_id, "version": version}
             for case_id, version in sorted(node["full_training_versions"])
@@ -712,7 +715,10 @@ def build_department_coverage(
     ]
 
     unresolved = [
-        {**item, "catalog_status": "unresolved", "selectable": False}
+        {**item, "catalog_status": "unresolved", "selectable": False,
+         "local_registration_code": {"小儿血液病专业": "07.07", "美容外科": "14.01", "美容牙科": "14.02",
+                                     "美容皮肤科": "14.03", "美容中医科": "14.04"}.get(item["name"]),
+         "local_registration_source": "https://xzspj.sjz.gov.cn/columns/82dab922-bb4f-4f11-a919-4ccf0f650e6a/202510/30/d4036ba0-5359-4f46-b77d-ab59d497fd89.html"}
         for item in UNRESOLVED_SOURCE_DETAILS
     ]
 

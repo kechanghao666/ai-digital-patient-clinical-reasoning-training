@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -31,6 +31,7 @@ class DepartmentConfig:
     configured: bool
     updated_by: str | None = None
     updated_at: str | None = None
+    organization: dict = field(default_factory=dict)
 
 
 def config_path_for_data_dir(data_dir: str | Path) -> Path:
@@ -67,6 +68,21 @@ def _validate_config(raw: Any) -> DepartmentConfig:
     if any(get_parent_department(code) not in departments for code in subspecialties):
         raise DepartmentConfigError("已启用的亚专科必须同时启用其父科室")
 
+    organization = raw.get("organization", {})
+    if not isinstance(organization, dict):
+        raise DepartmentConfigError("医院目录必须为按编码索引的对象")
+    for code, row in organization.items():
+        if code not in known_departments | known_subspecialties or not isinstance(row, dict) or set(row) - {"name", "aliases", "parent"}:
+            raise DepartmentConfigError("医院目录编码或属性无效")
+        aliases = row.get("aliases", [])
+        if not isinstance(aliases, list) or len(aliases) > 20 or not all(
+            isinstance(v, str) and v.strip() == v and 0 < len(v) <= 60 for v in [row.get("name", code), *aliases]
+        ) or len(set(aliases)) != len(aliases):
+            raise DepartmentConfigError("名称和别名应为非空短文本，别名不得重复")
+        if "parent" in row and (code not in known_subspecialties or not isinstance(row["parent"], str)
+                                or row["parent"] not in known_departments
+                                or (code in subspecialties and row["parent"] not in departments)):
+            raise DepartmentConfigError("本院上级须为有效一级科目，且随子科目同时启用")
     updated_by = raw.get("updated_by")
     updated_at = raw.get("updated_at")
     if not isinstance(updated_by, str) or not updated_by.strip():
@@ -77,6 +93,7 @@ def _validate_config(raw: Any) -> DepartmentConfig:
         enabled_departments=frozenset(departments),
         enabled_subspecialties=frozenset(subspecialties),
         configured=True,
+        organization=organization,
         updated_by=updated_by,
         updated_at=updated_at,
     )
@@ -138,11 +155,16 @@ def save_department_config(
     path: str | Path,
     enabled_departments: set[str],
     enabled_subspecialties: set[str],
-    operator: str,
+    operator: str, *, organization: dict | None = None,
 ) -> DepartmentConfig:
     """Atomically replace config, keeping the last valid content as a rollback file."""
     config_path = Path(path)
     payload = _validated_payload(enabled_departments, enabled_subspecialties, operator)
+    if organization is None and config_path.exists():
+        organization = load_department_config(config_path).organization
+    if organization:
+        payload["organization"] = organization
+        _validate_config(payload)
     serialized = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     if config_path.exists():
         try:

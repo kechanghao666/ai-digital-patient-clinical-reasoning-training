@@ -315,6 +315,17 @@ def test_missing_institution_config_fails_closed_and_round_trips_with_rollback(t
     assert restored.enabled_subspecialties == frozenset({"03.05"})
 
 
+def test_local_organization_has_valid_parents_and_can_be_restored(tmp_path):
+    path = tmp_path / "catalog.json"
+    org = {"03.05": {"name": "本院门诊", "aliases": ["专病"], "parent": "04"}}
+    save_department_config(path, {"03", "04"}, {"03.05"}, "admin", organization=org)
+    with pytest.raises(DepartmentConfigError):
+        save_department_config(path, {"03"}, {"03.05"}, "admin")
+    assert load_department_config(path).organization == org
+    save_department_config(path, {"03"}, {"03.05"}, "admin", organization={})
+    assert restore_previous_department_config(path, "admin").organization == org
+
+
 def test_department_config_rejects_unknown_and_orphan_subspecialty(tmp_path):
     path = tmp_path / "department-catalog.json"
     with pytest.raises(DepartmentConfigError, match="未收录编码"):

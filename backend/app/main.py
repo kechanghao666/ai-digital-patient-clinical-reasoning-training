@@ -13,7 +13,7 @@ from .assessment_conditions import (
     conditions_for_new_session,
     model_descriptor_from_settings,
 )
-from . import exam_catalog
+from . import exam_catalog, library_api
 from .case_store import CaseStore
 from .student_submissions import safe_submissions
 from .student_views import (
@@ -258,7 +258,7 @@ def safe_state(state: SessionState) -> dict[str, Any]:
             }
             for order, meta in zip(state.orders, metas)
         ],
-        "events": [safe_event(event, case) for event in state.events],
+        "events": [safe_event(event, case, sealed=state.sealed) for event in state.events],
         "sealed": state.sealed,
         "seal_seq": state.seal_seq,
         "seal_sim_time": state.seal_sim_time,
@@ -279,47 +279,18 @@ def health() -> dict:
     }
 
 
-@app.get("/api/cases")
-def list_cases(_: str = Depends(current_owner)) -> list[dict]:
-    config = _department_config()
-    listed = CASE_STORE.list_public(
+def _available_cases(config):
+    return CASE_STORE.list_public(
         include_unpublished=_development(),
-        available=lambda case: (
-            not RUNTIME.case_training.is_stopped(case.case_id, case.version)
-            and _department_enabled(case, config)
-        ),
-    )
-    for item in listed:
-        try:
-            item["patient"] = _patient_profile(CASE_STORE.resolve_for_student(item["public_id"], _development()))
-        except KeyError:
-            item["patient"] = {"age": None, "sex": None}
-    return listed
-
-
-@app.get("/api/department-catalog")
-def student_department_catalog(_: str = Depends(current_owner)) -> dict:
-    """仅返回已启用且有当前可训练病例的科室/亚专科。"""
-    from .department_catalog import catalog_for_student
-
-    config = _department_config()
-    listed = CASE_STORE.list_public(
-        include_unpublished=_development(),
-        available=lambda case: (
-            not RUNTIME.case_training.is_stopped(case.case_id, case.version)
-            and _department_enabled(case, config)
-        ),
+        available=lambda case: (not RUNTIME.case_training.is_stopped(case.case_id, case.version)
+                                and _department_enabled(case, config)),
     )
 
-    has_cases: set[tuple[str | None, str | None]] = set()
-    for item in listed:
-        dept = item.get("department_code")
-        subsp = item.get("subspecialty_code")
-        if dept or subsp:
-            has_cases.add((dept, subsp))
 
-    catalog = catalog_for_student(has_cases)
-    return {**catalog, "configured": config.configured}
+app.include_router(library_api.build_router(
+    current_owner, lambda: RUNTIME.settings, _department_config, _available_cases,
+    lambda public_id: CASE_STORE.resolve_for_student(public_id, _development()),
+))
 
 
 def _session_hint_policy(state: SessionState) -> str:
