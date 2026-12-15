@@ -214,6 +214,8 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
         return bool(re.search(r"持续|阵发|间断|一阵一阵", content))
     if topics == {"exposure"} and "外地" in question and not re.search(r"接触|家人|禽|动物", question):
         return "外地" in content
+    if topics == {"nausea"} and re.search(r"恶心|反胃|想吐", question) and not re.search(r"(?<!想)吐", question):
+        return bool(re.search(r"恶心|反胃|想吐", content))
     if topics == {"nausea"} and "吐" in question and not re.search(r"恶心|反胃|想吐", question):
         return "吐" in content
     if topics == {"general"} and "睡" in question and not re.search(r"体重|瘦|胖|精神|乏力", question):

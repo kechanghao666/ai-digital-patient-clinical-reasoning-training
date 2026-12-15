@@ -1,0 +1,158 @@
+{
+  "kind": "exposed-synthetic-engineering-regression-not-expert",
+  "sessions": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "turns": [
+        [
+          "胸口疼的时候是不是像压榨一样？",
+          [
+            "f_pain_character#a1"
+          ]
+        ],
+        [
+          "这疼痛有往左肩放射吗？",
+          [
+            "f_pain_radiation#a1"
+          ]
+        ],
+        [
+          "您抽烟有多少年了呢？",
+          [
+            "f_hx_smoke#a1"
+          ]
+        ],
+        [
+          "那每天要抽多少包烟？",
+          [
+            "f_hx_smoke#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "turns": [
+        [
+          "您有过恶心的感觉吗？",
+          [
+            "f_gi#a1"
+          ]
+        ],
+        [
+          "到现在吐了几次呢？",
+          [
+            "f_gi#a2"
+          ]
+        ],
+        [
+          "有没有出现过血尿呢？",
+          [
+            "f_urine#a2"
+          ]
+        ],
+        [
+          "还有尿痛吗？",
+          [
+            "f_urine#a3"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "turns": [
+        [
+          "您上午是几点开始的？",
+          [
+            "f_onset_time#a1"
+          ]
+        ],
+        [
+          "发病时正在干什么呢？",
+          [
+            "f_onset_time#a2"
+          ]
+        ],
+        [
+          "您对药物有过敏吗？",
+          [
+            "f_allergy#a1"
+          ]
+        ],
+        [
+          "有没有过明显的头痛和呕吐呢？",
+          [
+            "f_headache#a1",
+            "f_headache#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "turns": [
+        [
+          "您这次的体温最高多少度？",
+          [
+            "f_fever_detail#a1"
+          ]
+        ],
+        [
+          "发热的时候有没有寒战呢？",
+          [
+            "f_fever_detail#a2"
+          ]
+        ],
+        [
+          "您咳的痰是什么颜色呀？",
+          [
+            "f_cough#a1"
+          ]
+        ],
+        [
+          "有没有痰中带血丝的情况？",
+          [
+            "f_hemoptysis#a2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "turns": [
+        [
+          "请问您平时打胰岛素吗？",
+          [
+            "f_hx#a2"
+          ]
+        ],
+        [
+          "胰岛素停用了几天了？",
+          [
+            "f_insulin#a2"
+          ]
+        ],
+        [
+          "家里的血糖仪显示的数值是多少呢？",
+          [
+            "f_home_glucose#a1",
+            "f_home_glucose#a2"
+          ]
+        ],
+        [
+          "感觉呼吸深快，有没有喘呢？",
+          [
+            "f_breath#a1",
+            "f_breath#a2"
+          ]
+        ]
+      ]
+    }
+  ]
+}
