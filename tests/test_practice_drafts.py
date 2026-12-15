@@ -18,6 +18,12 @@ def test_pair_has_distinct_clue_and_same_training_goal(index):
     source = CaseStore(ROOT / "cases").get(draft.source_case_id, draft.source_version)
     assert draft.review_status == "draft" and not draft.reviewer
     assert not has_errors(check_case(draft, require_classification=True))
+    if index == 3:
+        code = "complaint_duration_mismatch"
+        assert any(i.code == code and i.level == "warning" for i in check_case(source))
+        assert not any(i.code == code for i in check_case(draft))
+        draft.chief_complaint = "突发言语含糊90分钟"
+        assert not any(i.code == code for i in check_case(draft))
     assert draft.public_id != source.public_id
     assert draft.learning_goals == source.learning_goals and draft.rubric == source.rubric
     assert any(a.content != b.content for a, b in zip(draft.facts, source.facts, strict=True))

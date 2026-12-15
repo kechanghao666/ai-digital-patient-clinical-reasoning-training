@@ -4,7 +4,7 @@
   "reviewer": null,
   "review_date": null,
   "sources": [
-    "同难度合成对照草稿，改变家族史，其余教学条件沿用来源版本。未经医学审核。"
+    "同难度合成对照草稿，改变家族史，主诉时长按患者开场口述统一，其余教学条件沿用来源版本。未经医学审核。"
   ],
   "case_id": "STROKE-102",
   "public_id": "CASE-103",
@@ -17,7 +17,7 @@
     "识别时间窗内的延误风险"
   ],
   "target_population": "本科临床医学教学，模拟68岁男性患者",
-  "chief_complaint": "突发言语含糊、右侧肢体无力1小时",
+  "chief_complaint": "突发言语含糊、右侧肢体无力1个半小时",
   "facts": [
     {
       "fact_id": "f_cc",

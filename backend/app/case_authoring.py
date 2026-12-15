@@ -7,7 +7,9 @@ human reviewer recorded at publication.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
+from decimal import Decimal
 
 from pydantic import ValidationError
 
@@ -38,6 +40,28 @@ def schema_errors(error: ValidationError) -> list[dict[str, str]]:
         }
         for item in error.errors()
     ]
+
+
+_DURATION = re.compile(
+    r"(?<![\d.一二两三四五六七八九十百零〇])(?:(\d+(?:\.\d+)?|[一二两三四五六七八九十])个?(半)?|(半)个?)(分钟|小时|天)"
+)
+
+
+def _single_duration(text: str) -> Decimal | None:
+    """Only compare unambiguous durations. Do not infer an onset from calendar times."""
+    matches = list(_DURATION.finditer(text))
+    if len(matches) != 1 or re.search(r"[~～至余约-]|左右|多(?:分钟|小时|天)|(?:分钟|小时|天)[多半]|到[\d一二两三四五六七八九十]", text):
+        return None
+    number, extra, half, unit = matches[0].groups()
+    if half:
+        count = Decimal("0.5")
+    elif number.isascii():
+        count = Decimal(number)
+    else:
+        count = Decimal("〇一二三四五六七八九十".index(number.replace("两", "二")))
+    if extra:
+        count += Decimal("0.5")
+    return count * {"分钟": 1, "小时": 60, "天": 1440}[unit]
 
 
 def check_case(
@@ -95,6 +119,15 @@ def check_case(
             level = "error" if classification_required else "warning"
             message = "发布前须选择亚专科" if classification_required else "建议设置亚专科编码"
             issues.append(Issue(level, "missing_subspecialty", message))
+
+    duration = _single_duration(case.chief_complaint)
+    if duration is not None:
+        for fact in case.facts:
+            if fact.field == "主诉" and fact.auto_volunteer:
+                spoken = _single_duration(fact.content)
+                if spoken is not None and duration != spoken:
+                    issues.append(Issue("warning", "complaint_duration_mismatch",
+                                        f"主诉时长和患者开场事实 {fact.fact_id} 不同，请核对症状及时间起点"))
 
     visible = {
         "标题": case.title,
