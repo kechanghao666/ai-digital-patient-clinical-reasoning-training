@@ -1,0 +1,74 @@
+[
+  {
+    "case": "CAP-001",
+    "version": 2,
+    "scenario": "diversion",
+    "minute": 10,
+    "expected": "r_CAP-001_diversion",
+    "observed": [
+      "r_CAP-001_diversion"
+    ],
+    "replay": true,
+    "stage": "检查选择",
+    "seq": 3,
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 10 分钟）：错误环节：检查选择，开立了肿瘤标志物，截至模拟第10分钟仍未开立胸部X线，患者情况加重，请重新评估。 本环节得分 0.75/5。 未完成：开立胸部X线（未找到满足时点和证据类型的事件） 未完成：开立血常规评估感染（未找到满足时点和证据类型的事件） 未完成：测量血氧饱和度评估严重度（未找到满足时点和证据类型的事件） 未完成：检查选择（开立了与本病例无关的检查 1 项：肿瘤标志物（目录价合计约 300 元））",
+    "compact_template": "事件 #3（模拟 10 分钟）：错误环节：检查选择，开立了肿瘤标志物，截至模拟第10分钟仍未开立胸部X线。请复核。"
+  },
+  {
+    "case": "CAP-001",
+    "version": 2,
+    "scenario": "omission",
+    "minute": 10,
+    "expected": "r_CAP-001_omission",
+    "observed": [
+      "r_CAP-001_omission"
+    ],
+    "replay": true,
+    "stage": "检查选择",
+    "seq": 2,
+    "feedback": "训练记录显示已触发病情演进：事件 #2（模拟 10 分钟）：错误环节：检查选择，规定时间内未开立检查（胸部X线），患者情况加重，请重新评估。 本环节得分 0/5。 未完成：开立胸部X线（未找到满足时点和证据类型的事件） 未完成：开立血常规评估感染（未找到满足时点和证据类型的事件） 未完成：测量血氧饱和度评估严重度（未找到满足时点和证据类型的事件） 未完成：检查选择（未开立任何检查（目录价合计约 0 元））",
+    "compact_template": "事件 #2（模拟 10 分钟）：错误环节：检查选择，规定时间内未开立检查（胸部X线）。请复核。"
+  },
+  {
+    "case": "CAP-001",
+    "version": 2,
+    "scenario": "delay",
+    "minute": 150,
+    "expected": "r_cap_delay_fixture",
+    "observed": [
+      "r_cap_delay_fixture"
+    ],
+    "replay": true,
+    "stage": "治疗",
+    "seq": 3,
+    "feedback": "训练记录显示已触发病情演进：事件 #3（模拟 150 分钟）：错误环节：治疗处置未及时执行，影像提示异常后延误抗感染达到夹具阈值，触发病情加重。 本环节得分 0/3。 未完成：确认开始经验性抗感染治疗（未找到满足时点和证据类型的事件） 未完成：确认吸氧并监测血氧（未找到满足时点和证据类型的事件）",
+    "compact_template": "事件 #3（模拟 150 分钟）：错误环节：治疗处置未及时执行。请复核。"
+  },
+  {
+    "case": "CAP-001",
+    "version": 2,
+    "scenario": "corrected",
+    "minute": 10,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  },
+  {
+    "case": "CAP-001",
+    "version": 2,
+    "scenario": "routine",
+    "minute": 10,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  },
+  {
+    "case": "CAP-001",
+    "version": 2,
+    "scenario": "timely",
+    "minute": 150,
+    "expected": null,
+    "observed": [],
+    "replay": true
+  }
+]
