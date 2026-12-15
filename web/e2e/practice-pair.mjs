@@ -169,18 +169,29 @@ try {
     window.inputTrace = {};
     const track = event => {
       const button = [...document.querySelectorAll("button")].find(b => b.textContent.trim() === "发送");
-      if (!button || window.inputTrace[event.type]) return;
+      if (!button || window.inputTrace[event.type] ||
+          (event.type !== "input" && !button.contains(event.target))) return;
       window.inputTrace[event.type] = {at:Math.round(performance.now()), scroll:scrollY,
         bottom: Math.round(button.getBoundingClientRect().bottom), viewport:innerHeight};
     };
     for (const event of ["input", "pointerdown", "click"]) addEventListener(event, track, true);
+    // Read the first real answer in the browser clock, excluding the pending ellipsis.
+    const observer = new MutationObserver(() => {
+      if (!window.inputTrace.click) return;
+      const reply = document.querySelector(".turn.patient .text")?.textContent?.trim();
+      if (!reply || /^[.…。]+$/.test(reply)) return;
+      window.inputTrace.answer_ms = Math.round(performance.now()) - window.inputTrace.click.at;
+      observer.disconnect();
+      for (const event of ["input", "pointerdown", "click"]) removeEventListener(event, track, true);
+    });
+    observer.observe(document.body, { childList:true, subtree:true, characterData:true });
   });
   await page.goto(`${BASE}/#/training/${firstSid}`);
   await page.getByLabel("问诊内容").fill("今天天气怎么样？");
   mark("load_and_fill");
   await page.getByRole("button", { name: "发送" }).click();
   mark("send_click");
-  await page.locator(".turn.patient .text").first().waitFor();
+  await page.waitForFunction(() => Number.isFinite(window.inputTrace.answer_ms));
   mark("answer");
   await page.getByRole("tab", { name: "处置与提交" }).click();
   mark("tab");
@@ -204,7 +215,7 @@ try {
   await page.getByLabel("问诊内容").waitFor();
   await page.getByLabel("问诊内容").fill("胸痛是什么时候开始的？");
   await page.getByRole("button", { name: "发送" }).click();
-  await page.locator(".turn.patient .text").first().waitFor();
+  await page.locator(".turn.patient .text").filter({hasText:/[^\s.…。]/}).first().waitFor();
   await page.getByRole("tab", { name: "处置与提交" }).click();
   await page.getByRole("button", { name: "提交并评分" }).click();
   await page.getByRole("heading", { name: "临床思维评分" }).waitFor();
