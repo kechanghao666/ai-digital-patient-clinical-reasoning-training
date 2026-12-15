@@ -30,7 +30,11 @@ def sealed_transitions(state: SessionState, case: CaseDefinition) -> dict[str, l
             continue
         stage = "治疗"
         if rule.anchor_event.startswith("missing_exam:"):
-            stage, label = "检查选择", "规定时间内未开立检查"
+            required_id = rule.anchor_event.partition(":")[2]
+            required = next(e.standard_name for e in case.exams if e.exam_id == required_id)
+            stage, label = "检查选择", f"错误环节：检查选择，规定时间内未开立检查（{required}）"
+            if rule.diversion_exam:
+                label = f"错误环节：检查选择，先开立{rule.diversion_exam}，截至模拟第{rule.delay_minutes}分钟仍未开立{required}"
         elif rule.anchor_event.startswith("order_exam:"):
             stage, label = "检查选择", "开立检查"
         elif rule.delay_anchor_exam and rule.delay_exclusion_treatments:
@@ -308,6 +312,7 @@ class TrustedToolService:
                 submission = [
                     {
                         **item,
+                        "comment": _with_transition_evidence(item, transitions),
                         "basis_ids": [basis[item["stage"]]["basis_id"]],
                         "evidence_event_ids": [
                             event_id for score in snapshot.items if score.stage == item["stage"]
@@ -338,6 +343,14 @@ def feedback_stage_basis(knowledge: KnowledgeStore, case: CaseDefinition, query:
                 "basis_id": entry.basis_id, "title": entry.title, "excerpt": entry.text[:90],
             }
     return candidates
+
+
+def _with_transition_evidence(item, transitions):
+    """Make the recorded decision visible even when compact model prose omits it."""
+    notices = [f"事件 #{event.seq}（模拟 {event.sim_time} 分钟）：{label}。"
+               for event, label in transitions.get(item["stage"], [])
+               if label.startswith("错误环节") and label not in item["comment"]]
+    return "".join(notices) + item["comment"]
 
 
 def validate_feedback_items(

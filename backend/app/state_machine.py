@@ -110,6 +110,11 @@ class StateMachine:
                 exam_id = rule.anchor_event.partition(":")[2]
                 if state.sim_time_minutes < rule.delay_minutes or any(o.exam_id == exam_id for o in state.orders):
                     continue
+                if rule.diversion_exam is not None:
+                    if not any(o.ordered_sim_time < rule.delay_minutes
+                               and (entry := exam_catalog.find(o.exam_id)) is not None
+                               and entry.name == rule.diversion_exam for o in state.orders):
+                        continue
             elif rule.delay_anchor_exam is not None:
                 if not any(o.exam_id == rule.delay_anchor_exam and o.state == ExamState.READY
                            and state.sim_time_minutes >= o.return_sim_time + rule.delay_minutes for o in state.orders):

@@ -148,6 +148,9 @@ class EvolutionRule(BaseModel):
     # unless one of the listed treatments has been executed.
     delay_anchor_exam: str | None = None
     delay_exclusion_treatments: list[str] = Field(default_factory=list)
+    # Optional catalogue name. Only a documented diversion while the required
+    # exam is still absent counts, never an extra order on its own.
+    diversion_exam: str | None = None
 
 
 class RubricItem(BaseModel):
@@ -260,6 +263,13 @@ class CaseDefinition(BaseModel):
                 raise ValueError(f"rule {rule.rule_id} has an invalid delay")
             kind, sep, exam_id = rule.anchor_event.partition(":")
             exam_trigger = sep and kind in {"missing_exam", "order_exam"}
+            if rule.diversion_exam is not None:
+                from . import exam_catalog
+                entry = exam_catalog.entry_for_name(rule.diversion_exam)
+                if (not exam_trigger or kind != "missing_exam" or not entry or entry.baseline
+                        or entry.name != rule.diversion_exam or exam_catalog.case_exam_for(self, entry)
+                        or any(entry.matches(name) for name in self.acceptable_exams)):
+                    raise ValueError(f"rule {rule.rule_id} requires a non-routine unrelated catalogue exam")
             if exam_trigger:
                 if rule.delay_anchor_exam is not None:
                     raise ValueError(f"rule {rule.rule_id} has conflicting exam anchors")
