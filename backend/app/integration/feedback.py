@@ -597,7 +597,7 @@ class FeedbackService:
             "real_platform": True,
             "nexent_request_id": run.request_id,
             "requested_effort": effort,
-            "requested_model_id": dict(self.settings.effort_profiles).get(effort),
+            "requested_model_id": self.settings.requested_model_id(effort),
             "turn_id": turn.turn_id,
             "conversation_id": run.conversation_id,
             "event_types": run.event_types,

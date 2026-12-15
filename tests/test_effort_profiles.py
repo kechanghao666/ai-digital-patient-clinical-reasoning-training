@@ -124,6 +124,20 @@ def test_exam_feedback_pins_role_and_profile_until_saved(tmp_path, monkeypatch):
     assert [run["model_id"] for run in env.runs] == [41]
 
 
+def test_shared_model_both_roles_without_inventing_effort(tmp_path, monkeypatch):
+    env = Env(tmp_path, monkeypatch, select("f_pain_character"))
+    shared = replace(env.settings, chat_model_id=7, effort_profiles=(("none", 11), ("high", 12)))
+    runtime = IntegrationRuntime(shared, httpx.MockTransport(env._handle))
+    monkeypatch.setattr(main, "RUNTIME", runtime)
+    sid = _play_and_seal(env)
+    env.agent = feedback_agent()
+    response = env.client.post(f"/api/sessions/{sid}/feedback", headers=env.headers, json={"request_id":"feedback"})
+    assert response.status_code == 200
+    assert [b["model_id"] for b in env.runs] == [7, 7]
+    assert all(b["meta_data"]["requested_effort"] is None for b in env.runs)
+    assert main.model_descriptor_from_settings(shared)["default_model_id"] == 7
+
+
 def test_teacher_generation_once(tmp_path, monkeypatch):
     env = Env(tmp_path, monkeypatch, mode="simulator")
     sid = _play_and_seal(env)

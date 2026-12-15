@@ -119,6 +119,9 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True)
     except ValueError:
         valid_ids = False
     add("effort_profiles", valid_ids, "configured model IDs must be distinct positive integers")
+    shared = env.get("NEXENT_CHAT_MODEL_ID", "")
+    add("chat_model", not shared or (shared.isascii() and shared.isdigit() and 0 < len(shared) < 20 and int(shared) > 0),
+        "optional shared default must be a positive tenant model ID")
     return checks
 
 

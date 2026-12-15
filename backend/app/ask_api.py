@@ -21,6 +21,8 @@ from .storage import ConcurrentUpdateError, SessionRepository
 def _nexent_http_error(exc: NexentError) -> HTTPException:
     if exc.kind == "state_changed":
         return HTTPException(status_code=409, detail="训练状态已更新，请刷新后重试")
+    if exc.kind == "auth":
+        return HTTPException(status_code=502, detail="问诊平台未授权本次调用，请联系管理员核对角色与模型配置。本次提问未记录。")
     if exc.kind == "timeout":
         return HTTPException(status_code=504, detail="患者智能体响应超时，本次提问未记录，可用原请求重试")
     if exc.kind == "conflict":
@@ -174,15 +176,17 @@ def build_router(get_state: Callable[[str, str], SessionState],
         except ConcurrentUpdateError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         mark("saved")
+        logging.getLogger(__name__).info(
+            "patient_timing platform_ms=%s first_event_ms=%s trusted_completion_ms=%s persist_ms=%s",
+            selection.trace.get("total_ms"), selection.trace.get("platform_first_event_ms"),
+            selection.trace.get("trusted_completion_ms"), stage_ms["saved"] - stage_ms["validated"],
+        )
         return {
             "answer": answer,
             "event": safe_event(event, case),
             "disclosed_fact_count": len(final_fact_ids),
             "timing": {"replayed": False, "answer_validated_ms": answer_validated_ms,
                        "api_ready_ms": int((time.monotonic() - started) * 1000),
-                       "platform_ms": selection.trace.get("total_ms"),
-                       "platform_first_event_ms": selection.trace.get("platform_first_event_ms"),
-                       "trusted_completion_ms": selection.trace.get("trusted_completion_ms"),
                        "stages": stage_ms},
         }
 

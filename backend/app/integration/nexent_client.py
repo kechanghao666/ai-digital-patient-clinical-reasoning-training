@@ -271,10 +271,11 @@ class NexentClient:
             raise NexentError("unavailable", "Nexent agent name is not configured")
         body: dict[str, Any] = {"agent_name": agent_name, "query": query, "final_answer_mode": "complete"}
         effort = (audit_metadata or {}).get("requested_effort")
-        if effort is not None:
-            if effort not in self.settings.efforts():
-                raise NexentError("unavailable", "Unconfigured reasoning profile")
-            body["model_id"] = dict(self.settings.effort_profiles)[effort]
+        requested_model = self.settings.requested_model_id(effort)
+        if effort is not None and requested_model is None:
+            raise NexentError("unavailable", "Unconfigured reasoning profile")
+        if requested_model is not None:
+            body["model_id"] = requested_model
         if metadata:
             body["metadata"] = metadata
         correlation_id = _safe_request_id((audit_metadata or {}).get("request_id"))

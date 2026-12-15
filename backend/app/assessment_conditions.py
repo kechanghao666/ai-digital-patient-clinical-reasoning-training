@@ -103,7 +103,7 @@ def model_descriptor_from_settings(settings) -> dict[str, Any]:
         "patient_protocol": settings.patient_protocol,
         "feedback_protocol": settings.feedback_protocol,
         "default_effort": settings.default_effort(),
-        "default_model_id": dict(settings.effort_profiles).get(settings.default_effort()),
+        "default_model_id": settings.requested_model_id(settings.default_effort()),
         # Explicitly not recorded: base urls, keys, tokens, any auth header.
     }
 

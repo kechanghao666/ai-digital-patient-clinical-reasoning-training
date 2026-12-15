@@ -89,7 +89,7 @@ class NexentPatientAdapter:
             "real_platform": True,
             "nexent_request_id": run.request_id,
             "requested_effort": request.reasoning_effort,
-            "requested_model_id": dict(self.settings.effort_profiles).get(request.reasoning_effort),
+            "requested_model_id": self.settings.requested_model_id(request.reasoning_effort),
             "turn_id": turn.turn_id,
             "request_id": turn.request_id,
             "conversation_id": run.conversation_id,

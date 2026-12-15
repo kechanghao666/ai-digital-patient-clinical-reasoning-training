@@ -63,6 +63,7 @@ class IntegrationSettings:
     ocr_model: str = ""
     # Each ID is a separately configured Nexent profile of the same Spark model.
     effort_profiles: tuple[tuple[str, int], ...] = ()
+    chat_model_id: int | None = None
 
     @classmethod
     def from_env(cls) -> "IntegrationSettings":
@@ -93,11 +94,14 @@ class IntegrationSettings:
             ocr_base_url=os.getenv("OCR_BASE_URL", "").strip().rstrip("/"),
             ocr_api_key=os.getenv("OCR_API_KEY", ""),
             ocr_model=os.getenv("OCR_MODEL", "").strip(),
+            chat_model_id=int(os.environ["NEXENT_CHAT_MODEL_ID"]) if os.getenv("NEXENT_CHAT_MODEL_ID") else None,
             effort_profiles=tuple((level, int(value)) for level in ("none", "low", "high")
                                   if (value := os.getenv("NEXENT_SPARK_" + level.upper() + "_ID"))),
         )
 
     def __post_init__(self):
+        if self.chat_model_id is not None and (type(self.chat_model_id) is not int or self.chat_model_id < 1):
+            raise ValueError("NEXENT_CHAT_MODEL_ID must be a positive tenant model ID")
         if self.effort_profiles and (
             len(dict(self.effort_profiles)) != len(self.effort_profiles)
             or len({i for _, i in self.effort_profiles}) != len(self.effort_profiles)
@@ -127,8 +131,13 @@ class IntegrationSettings:
             return self.patient_agent_single
         return self.patient_agent_name
 
+    def requested_model_id(self, effort: str | None) -> int | None:
+        if not self.uses_nexent:
+            return None
+        return self.chat_model_id if effort is None else dict(self.effort_profiles).get(effort)
+
     def default_effort(self) -> str | None:
-        return "none" if "none" in self.efforts() else None
+        return "none" if self.chat_model_id is None and "none" in self.efforts() else None
 
     def efforts(self) -> list[str]:
         return list(dict(self.effort_profiles)) if self.uses_nexent else []
