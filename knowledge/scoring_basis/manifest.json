@@ -86,7 +86,7 @@
       "title": "加拿大卒中最佳实践：急诊初评与管理",
       "version_or_date": "2022，第七版",
       "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
-      "locator": "第 4.1、4.4 节"
+      "locator": "第 4.1、4.4、4.5 节"
     },
     {
       "source_id": "src_can_stroke_ems_2022",
@@ -1367,7 +1367,7 @@
       "source_ids": [
         "src_can_stroke_ed_2022"
       ],
-      "support": "加拿大卒中最佳实践第 4.1 节要求初评血糖并及时处理低血糖。该动作不等于已有足够证据排除卒中，也不能证明定性报告的数值。",
+      "support": "加拿大卒中最佳实践第 4.5 节要求初评血糖并及时处理低血糖。该动作不等于已有足够证据排除卒中，也不能证明定性报告的数值。",
       "conditions": "仅限 STROKE-001 v2 的 hypoglycemia，不据此确定计分条件。",
       "exceptions": "少见病因、后循环卒中和特殊人群表现未在本病例定义。",
       "review_status": "draft_unreviewed",
@@ -1931,7 +1931,7 @@
         },
         "hypoglycemia": {
           "teaching_setting": "待裁定项：需确认模拟定性血糖回报作为反证的适用时间及是否要求定量结果。",
-          "support": "加拿大卒中最佳实践第 4.1 节要求初评血糖并及时处理低血糖。该动作不等于已有足够证据排除卒中，也不能证明定性报告的数值。"
+          "support": "加拿大卒中最佳实践第 4.5 节要求初评血糖并及时处理低血糖。该动作不等于已有足够证据排除卒中，也不能证明定性报告的数值。"
         },
         "acute_ischemic_stroke": {
           "teaching_setting": "待裁定项：需区分量表接受的诊断表述与影像、病程能实际支持的确定程度。",
