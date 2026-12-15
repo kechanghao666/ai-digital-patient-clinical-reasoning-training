@@ -41,6 +41,12 @@ def sealed_transitions(state: SessionState, case: CaseDefinition) -> dict[str, l
             label = "错误环节：治疗处置未及时执行"
         elif rule.delay_anchor_exam:
             label = "检查回报后达到模拟时限"
+        elif rule.anchor_event == "sim_wrong_done" and rule.effect.to_state == ClinicalState.DETERIORATING:
+            label = "错误环节：治疗处置，演练中终止必要评估"
+        elif rule.anchor_event == "sim_alternative_done":
+            label = "演练指定的例外路径"
+        elif rule.anchor_event == "sim_primary_done" and rule.from_state == ClinicalState.DETERIORATING:
+            label = "已补做主要处置，保留此前演练事件"
         else:
             label = "确认执行处置"
         if rule.effect.to_state == ClinicalState.STABILIZED:
