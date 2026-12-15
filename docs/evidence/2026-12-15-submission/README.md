@@ -38,7 +38,7 @@ python scripts/run_engineering_samples.py local-only/site-samples --sample SIM-1
 python web/e2e/demo.py local-only/site-case --case CASE-003
 ```
 
-真实平台按部署手册启用隔离的演练模式。执行 `node web/e2e/acceptance-live.mjs local-only/site-latency --focused-history`。去掉最后一个参数可复跑旧标准。教师用同版本量表独立核分后，按分表说明合并。保留失败、缺失和首次请求。
+真实平台按部署手册启用隔离的演练模式。执行 `node web/e2e/acceptance-live.mjs local-only/site-latency --focused-history`。去掉最后一个参数可复跑旧标准。教师按相同病例和量表评分，再与系统原分对照。可选用项目分表工具统计。保留失败、缺失和首次请求。
 
 ## 合入后申请草稿
 

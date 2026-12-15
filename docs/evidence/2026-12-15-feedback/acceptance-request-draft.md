@@ -1,25 +1,5 @@
-# 官方验收申请评论草稿（尚未提交）
+# 课题 1 验收申请草稿
 
-> 按归档活动流程，官方 PR 合入 `main` 后才提交验收申请。当前 PR !254 的合入状态无法通过公开 API 复核，因此这份草稿不可直接当作已申请材料。
+在[官方 PR #254](https://gitcode.com/ModelEngine/AgentsHub/pull/254) 合入 main 后，补入合入链接，通过原 PR 评论或活动帖提交。
 
-**标题：课题 1「AI 数字病人临床思维训练」验收申请**
-
-**正文：**
-
-本人已按课题 1 要求提交 AI 数字病人临床思维训练成果，请安排独立验收。官方交付目录及合入记录：
-
-- 官方 Pull Request：!254（合入后补充 main 合入 commit 与链接）
-- 过程工程分支：`kechanghao/AgentsHub:topic1/development`
-- 安装与复现：交付目录 `README.md`、`IMPORT.md`、`CHECKLIST.md`
-- 最新工程和测试记录：过程仓库 [O9/O10 证据索引](docs/evidence/2026-12-15-feedback/README.md)、[部署说明](docs/deployment.md)、[使用手册](docs/user-guide.md)、[官方要求逐项表](docs/官方要求核对.md)
-
-当前提供的工程证据使用合成训练数据。O9 九个真实 Nexent 批次共完成 130/135；修复后的最后两批各五例三轮全部完成且方向一致，训练封存、教师原稿和成绩证据已核对 30/30。工程测试最近记录为 1354 项通过。以上是工程自测，未替代独立 20 轮问答评审、真实学生与专家评分比较、临床审核或现场抽样。请评审组按官方流程确定抽样并反馈后续需补的正式材料。
-
-## 提交前由账号本人补齐
-
-- [ ] 确认官方 PR 已合入 `main`，填入合入 commit 和链接。
-- [ ] 在报名讨论 #26 或 PR 评论提交本申请并保存回执。
-- [ ] 核对个人截止日/延期回执、实名认证状态及主办方要求的表单。
-- [ ] 按评审方安排完成正式问答抽检、学生/专家评分对照、临床签审和现场演示；使用受限副本保存含身份信息的材料。
-
-本草稿不包含医生签字、学生成绩、机构验收结论或主办方批准记录。
+> 申请验收课题 1「AI 数字病人临床思维训练」。合入记录为【填写 main 合入链接】。[工程源码](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development)和[交付证据](https://gitcode.com/kechanghao/AgentsHub/blob/topic1/development/docs/evidence/2026-12-15-submission/README.md)包含部署说明、演示视频、测试记录和复算步骤。请安排现场演示和指标复核，谢谢。

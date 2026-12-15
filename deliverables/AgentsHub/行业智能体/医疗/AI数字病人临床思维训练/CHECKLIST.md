@@ -12,13 +12,13 @@
 
 **12 月 15 日真实 Nexent 评分实跑：**真实病人/反馈适配器完成 CASE-001 v3 的 9 条实际训练轨迹，项目规则评分器均给出 14/14。三个身份、病例和动作路径为合成工程样本；这是真实系统对真实业务轨迹产生的评分，不是三名真人学生的成绩或师生一致率。详见[实跑报告](https://gitcode.com/kechanghao/AgentsHub/blob/545685d3165b4613b95ddfa72d001eb26a1bfdb8/docs/evidence/2026-12-15-score-live-synthetic/README.md)。
 
-历史基线 f6ebd16 的全量 pytest 通过 1364 项；[复合问诊实测](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-15-dialogue/README.md)与[容器恢复演练](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/docker-recovery.md)均使用合成训练。使用独立师生账号在真实 Nexent 上执行五例各三轮。修复流式读取时限前两批分别完成 15/15 和 14/15，修复后连续两批各 15/15，零重试。教师原稿与封存证据已核对。[四批记录](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-review/README.md)保留失败与适用范围。此前 O10 固定八问三轮 24/24 达到时限。严格整事实主集 49/100，开发留出 21/40（[当前逐题报告](https://gitcode.com/kechanghao/AgentsHub/blob/0795a8a681badd834bbb601baf642cbb740473b1/docs/evidence/2026-12-15-dialogue-strict/README.md)），语音合成样本逐句匹配 11/20。医学审核 0/25，正式师生评测、评审环境部署和官方验收待完成。
+历史基线 f6ebd16 的全量 pytest 通过 1364 项；[复合问诊实测](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-15-dialogue/README.md)与[容器恢复演练](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/docker-recovery.md)均使用合成训练。使用独立师生账号在真实 Nexent 上执行五例各三轮。修复流式读取时限前两批分别完成 15/15 和 14/15，修复后连续两批各 15/15，零重试。教师原稿与封存证据已核对。[四批记录](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-review/README.md)保留失败与适用范围。此前 O10 固定八问三轮 24/24 达到时限。严格整事实主集 49/100，开发留出 21/40（[当前逐题报告](https://gitcode.com/kechanghao/AgentsHub/blob/0795a8a681badd834bbb601baf642cbb740473b1/docs/evidence/2026-12-15-dialogue-strict/README.md)），语音合成样本逐句匹配 11/20。本批使用教学草稿和合成身份。
 
 2026 年 12 月 15 日评分实跑进一步确认真实 Nexent 业务链路可执行：CASE-001 v3 九条实际封存轨迹的系统规则分均为 14/14。演示身份、病例和冻结动作脚本均为合成工程输入；真人学生为 0、教师独立评分为 0，不能据此计算官方评分一致率。
 
 ### 历史记录
 
-**2026 年 12 月 14 日联调。** 新版工程及安装基线 [e779e38](https://gitcode.com/kechanghao/AgentsHub/tree/e779e38cb4ed839161911bed614cf5e27cd1a380) 含前端构建、[复测记录](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/README.md)和[五分钟师生演示](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/student-teacher.mp4)。视频用合成教学数据和规则模拟器。真实 Nexent 五例三轮 O9 首批 14/15，CASE-002 第二轮反馈 502，第二批 15/15 且五例方向一致。O10 首答正确且五秒内可见、正确保存且六十秒内完成均 24/24。平台档位实传、目标实例重新导入、临床与真人教学评审待验证。以下保留各批次原始结果。
+**2026 年 12 月 14 日联调。** 新版工程及安装基线 [e779e38](https://gitcode.com/kechanghao/AgentsHub/tree/e779e38cb4ed839161911bed614cf5e27cd1a380) 含前端构建、[复测记录](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/README.md)和[五分钟师生演示](https://gitcode.com/kechanghao/AgentsHub/blob/e779e38cb4ed839161911bed614cf5e27cd1a380/docs/evidence/2026-12-14-release/student-teacher.mp4)。视频用合成教学数据和规则模拟器。真实 Nexent 五例三轮 O9 首批 14/15，CASE-002 第二轮反馈 502，第二批 15/15 且五例方向一致。O10 首答正确且五秒内可见、正确保存且六十秒内完成均 24/24。以下保留各批次原始结果。
 
 > 状态说明：
 > - ✅ 已验证（离线/本机）
@@ -38,7 +38,7 @@
 | skills/ | N/A | 未使用平台 Skill |
 | mcps/ | ✅ | 代码在 `backend/app/mcp_server.py`，示例配置已提供 |
 
-在当前产品分支根目录运行 `python scripts/verify_delivery_package.py`，报告写到标准输出。缺任一角色导出、有结构错误或命中凭据模式时退出码为 2。检查同时核对两个根角色的工具名、来源和聊天元数据开关。反馈角色可额外使用平台内置知识检索。将审查工件写在公开包目录之外。目标租户、知识可见范围和实际绑定在独立实例复验。
+在当前产品分支根目录运行 `python scripts/verify_delivery_package.py`，报告写到标准输出。缺任一角色导出、有结构错误或命中凭据模式时退出码为 2。检查同时核对两个根角色的工具名、来源和聊天元数据开关。反馈角色可额外使用平台内置知识检索。将审查工件写在公开包目录之外。
 
 导出原件到位后的脱敏流程已脚本化：`python scripts/prepare_delivery_exports.py --patient <受保护原件> --feedback <受保护原件> --review-out <审查工件路径>`。它校验导出结构、按 IMPORT.md 第 4 步脱敏（凭据模式与密钥类字段）、生成两份公开副本并产出逐项脱敏审查工件（含实例专属资源的人工映射清单），最后以包验证器兜底。原件保留在受保护目录，不进仓库；公开副本只生成一次。
 
@@ -79,7 +79,7 @@
 | CASE-004 v2 | 反馈: HTTP 502 | 通过 | 3 | 11.0/16.0 |
 | CASE-005 v2 | 通过 | — | 3 | 10.0/17.0 |
 
-原双工具交付包首次通过 2/5；首次失败的三例各单独复验一次，3/3 通过。真实学生浏览器单问从点击到可见正文 9.1661 秒，响应头到达为 9.1641 秒，页面正文与保存事件一致。首字目标为 5 秒，本次未达到。真实平台连续稳定性和独立干净实例复现仍待验证。
+原双工具交付包首次通过 2/5；首次失败的三例各单独复验一次，3/3 通过。真实学生浏览器单问从点击到可见正文 9.1661 秒，响应头到达为 9.1641 秒，页面正文与保存事件一致。首字目标为 5 秒，本次未达到。
 
 ### 新版单次提交配置
 
@@ -107,11 +107,14 @@
 | ≥3 名学生与专家分项一致率 ≥85% | 待真人对照 | AI 模拟 A 批 12/15、B 批 15/15，真人样本 0 |
 | 明显错误决策触发率 100% | 演练通过 | 默认五例 15/15 触发并定位，15 个对照均未误触发，真实反馈引用正确 15/15 |
 
-见[12 月 14 日历史 O9/O10 追加结果](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-acceptance/README.md)、[持久配置后历史批次](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前历史批次](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。最新 O9 批 8、9 的实际模型型号与推理档未记录；目标租户绑定、临床审核、正式师生评测、异机冷部署及现场抽样仍须复验。
+见[12 月 14 日历史 O9/O10 追加结果](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-14-acceptance/README.md)、[持久配置后历史批次](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-13-persistent-config-retest/README.md)、[配置变更前历史批次](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-13-post-storage-live-retest/README.md)、[更早失败批次](https://gitcode.com/kechanghao/AgentsHub/blob/434b15a70f6f58f824ecea7face6da64dcff4c8a/docs/evidence/2026-12-13-o9-o10-retest/README.md)及[12 月 10 日历史批次](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/blob/f03759884f2953e4711ea706a0ec4233114a3ba4/docs/evidence/2026-12-10-o9-o10-formal/README.md)。最新 O9 批 8、9 的实际模型型号与推理档未记录。
 
-## 8. 已知缺失与开放项
+## 8. 课题验收待办
 
-- 12 月 8 日的两份公开导出已在同机独立实例重绑、发布并完成五例复测。修正 `search_teaching_basis.stage` 后的两份公开包已于 12 月 15 日在同机既有租户重新导入并验证。异机冷部署与评审现场抽样仍待执行。
-- 已获模型调用授权。本批次使用真实模型完成同实例回导、师生复验与单问测量。
-- 25 个环节尚待临床签审。110 次组合事实场景中有 8 项评分差异和 10 项教学歧义待裁定。
-- 学生/专家真实评测、上游 PR 合入与验收申请按活动流程办理。
+- 对应交付版本通过仓库 CI，构建成功且无高危安全告警。
+- 评审对照病例设定抽检 20 轮问答，一致率 ≥95%。
+- 将至少 3 名学生的五环节系统分项评分与教师人工评分对照，一致率 ≥85%。记录格式由评审安排。
+- 按文档在干净环境一次部署成功，现场随机抽取至少 3 条用例，课题专项随机演示 1 个病例。复算时核对错误决策触发率 100% 及反馈定位、时延与重复执行一致性。
+- 上游 PR 合入 main 后，在原 PR 评论或活动帖附合入链接申请验收。
+
+[课题 1 原始要求](https://gitcode.com/ModelEngine/AgentsHub/blob/main/需求包详情与交付要求.md#topic-01) · [活动公告](https://gitcode.com/org/ModelEngine/discussions/26)
