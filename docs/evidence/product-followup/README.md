@@ -2,7 +2,7 @@
 
 [逐项台账](../../产品扩展清单.md) · [配置和恢复](../../deployment.md) · [模型登记](../../阶段二模型能力验收表.md) · [语音](../../voice.md) · [临床决策映射](../../clinical-decision-review.md)
 
-从 4af8abd 到 281cc95，检查用户列出的 33 项，18 项在本轮工程范围内完成，15 项仍部分完成。本地功能批次与官方成果文件分开。未将合成账号、合成音频、草稿或平台配置声明当作独立人员评判或供应商确认。下列测试按实际执行版本列示，早期证据不改写成最终版本实测。
+从 4af8abd 到 c6c83cc，检查用户列出的 33 项，18 项在本轮工程范围内完成，15 项仍部分完成。本地功能批次与官方成果文件分开。未将合成账号、合成音频、草稿或平台配置声明当作独立人员评判或供应商确认。下列测试按实际执行版本列示，早期证据不改写成最终版本实测。
 
 ## 患者回答和保存
 
@@ -14,6 +14,10 @@
 | 已用于开发的留出集 |20/40|14|6|40/40|0|
 
 [本轮逐题记录](strict.json)保留标注和来源片段，不按效果重写标签。七个无目标片段中，胸痛开始时间和言语含糊由主诉回答；家属发现时间未明确；怕冷、平卧喘、呕吐次数、口干没有可直接引用的事实。部分命中也需逐句看：职业、每日烟量可回答所问，不能因此同时披露全套身份、烟龄；回答食欲差不能证明吃过早饭，家人健康不能证明其他接触者都健康。保留原严格分母。
+
+[分句复核和留存事实](scope.json)：第 5 组从 3/10 提高至 10/10，第 6 组从 7/8 提高至 8/8。两组分别在真实平台配置下按原题验证，16 回合由 Nexent 完成可信提交，2 回合无可用事实，由本地回答不确定。复测均与持久化记录一致。修正了把接触者发热理解为患者自身发热、用活动后气短回答平卧问题、用饮水多回答口干、用恶心呕吐回答次数的问题。复合题只计实际回答的片段，不推算缺失细节。两组已用于开发，不是独立验收样本。
+
+c6c83cc 相关问诊、片段和评分回归 195 项通过。重跑 140 题各 3 次，与上方严格集逐题比对，回答和片段编号未改变；110 条组合评分复算分母与结果未变。下文全量、五例三轮及浏览器记录分别按对应版本统计。
 
 ## 问诊时延和反馈
 
@@ -33,8 +37,9 @@
 |modules24|24/24|1871|4056|4078|4095|
 |capacity24|24/24|1803|2253|4130|4148|
 |selection24|23/24|1742|2283|5939|5957|
+|detail24|24/24|1802.5|4126|4138|4159|
 
-shared4 单独指定共用编号后 24 次被上游拒绝（403，应用 502），已恢复分角色配置。此结果不解释其他日期所有 502 和 504。4 名合成用户并发的真实调用为 2234–3422 ms，重放后各一条事件。之前整体超时的历史批次仍保留，未证明长时间稳定性。
+detail24 为 c6c83cc 分句修复后复验，24 次首次正确、写入和回读均通过，无应用重试。shared4 单独指定共用编号后 24 次被上游拒绝（403，应用 502），已恢复分角色配置。此结果不解释其他日期所有 502 和 504。4 名合成用户并发的真实调用为 2234–3422 ms，重放后各一条事件。之前整体超时的历史批次仍保留，未证明长时间稳定性。
 
 [五例三轮及逐次反馈](feedback.json)按下表顺序保存首次结果，成功项区分五环节方向，失败项保留请求阶段及上游状态。工作目录重试列仅计可从已保存轨迹确认的内部恢复，顺序为问诊/反馈，另有脚本重试次数。早期反馈版本没有反馈重试路径。
 
@@ -101,6 +106,8 @@ python scripts/verify_delivery_package.py
 python scripts/verify_product_followup.py
 python scripts/eval_voice.py local-only/voice-quantities-check.json --questions evaluation/voice_quantities.json
 python scripts/check_focused_history.py local-only/transfer-check.jsonl --plan evaluation/history_transfer_v4.json
+python scripts/check_focused_history.py local-only/detail-check.jsonl --plan evaluation/history_scope_v5.json
+python scripts/check_focused_history.py local-only/detail-followup.jsonl --plan evaluation/history_scope_v6.json
 python scripts/run_dialogue_eval.py local-only/strict-main
 python scripts/run_dialogue_eval.py local-only/strict-holdout --set evaluation/dialogue_holdout_set.json
 python scripts/audit_compound_scores.py local-only/score-check.json
@@ -108,7 +115,7 @@ python scripts/verify_release_restore.py local-only/upgrade-check --baseline 4af
 python web/e2e/demo.py local-only/pair-check --practice-pair
 ~~~
 
-PAIR_RECOVERY=1 增加长问诊与重登；PAIR_BASELINE=1 时使用旧资源，不与前者叠加。真实测试使用单独的演示实例、可用平台和工具服务，确认角色及演示班关系后执行：
+后两组分句测试可加 --nexent-local，须使用新输出路径并在本机 8018 启动专用教学实例。PAIR_RECOVERY=1 增加长问诊与重登；PAIR_BASELINE=1 时使用旧资源，不与前者叠加。真实测试使用单独的演示实例、可用平台和工具服务，确认角色及演示班关系后执行：
 
 ~~~powershell
 python scripts/watch_training.py local-only/check-health.jsonl --port 8018 --live --northbound

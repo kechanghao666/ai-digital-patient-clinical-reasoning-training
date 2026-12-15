@@ -61,6 +61,29 @@ def feedback():
         print(f"五例 {name} 完整 {len(done)}/15，方向一致 {consistent}/5")
 
 
+def compound_history():
+    data = load("scope")
+    for version, names in [(5, ("before", "new", "live")), (6, ("first", "after", "live"))]:
+        plan = ROOT / f"evaluation/history_scope_v{version}.json"
+        expected = [(case, *turn) for case, turns in json.loads(plan.read_text(encoding="utf8"))
+                    for turn in turns]
+        for label in names:
+            name = f"scope{version}-{label}"
+            rows = data[name]
+            for row, (case, question, required, banned) in zip(rows, expected, strict=True):
+                check((row["case"], row["question"]) == (case, question), name)
+                passed = (row["status"] == 200 and row["saved"]
+                          and all(x in row["answer"] for x in required)
+                          and not any(x in row["answer"] for x in banned))
+                check(passed == row["passed"], name)
+                if label == "live":
+                    if row["source"] == "nexent":
+                        check(row["trusted"] and row["atoms"], name)
+                    else:
+                        check(row["source"] == "local_no_candidates" and not row["atoms"], name)
+            print(f"分句 {name} {sum(r['passed'] for r in rows)}/{len(rows)}")
+
+
 def voice():
     info = load("voice-quantities")
     questions = json.loads((ROOT / "evaluation/voice_quantities.json").read_text(encoding="utf8"))
@@ -80,4 +103,5 @@ def voice():
 if __name__ == "__main__":
     timing()
     feedback()
+    compound_history()
     voice()
