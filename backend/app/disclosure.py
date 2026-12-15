@@ -419,8 +419,14 @@ def focused_history_topic(question: str) -> str | None:
     query = _clean(question)
     if _CONTACT_FEVER.fullmatch(query):
         return "contact"
-    if _COUGH_AGGRAVATION.fullmatch(query):
+    if _COUGH_AGGRAVATION.fullmatch(query) or re.fullmatch(
+        r"(?:请问)?(?:走路|活动)(?:或(?:者)?|和|与)咳嗽(?:时|的时候)?(?:会不会|会|是否)?更(?:痛|疼)(?:吗|呢)?", query
+    ):
         return "aggravation"
+    if re.fullmatch(r"(?:请问)?(?:你|您)?(?:在)?家里?(?:自己)?(?:测|量)(?:过|的|了)?血糖(?:是|有)?(?:多少|多高|多少数值)(?:吗|呢)?", query):
+        return "home_glucose"
+    if re.fullmatch(r"(?:你|您)?(?:最近|这几天)?(?:有没有|是否)?停(?:用|打)?胰岛素停(?:了|用)?(?:多久|几天|多长时间)(?:了|呢|吗)?", query):
+        return "medication_stop"
     return None
 
 
@@ -524,7 +530,8 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
     topic = focused_history_topic(question)
     if topic:
         # The symptom belongs to a contact, or describes a condition of the pain.
-        field = "流行病学史" if topic == "contact" else "疼痛性质"
+        field = {"contact": "流行病学史", "aggravation": "疼痛性质",
+                 "home_glucose": "家测血糖", "medication_stop": "诱因与用药依从"}[topic]
         matches = [fact for fact in visible if fact.field == field]
         return (matches, "fact") if matches else ([], "unconfigured")
     if set(intents) == {"neuro"} and re.search(r"说话|口齿", query) and not re.search(r"手|脚|腿|胳膊|嘴歪", query):

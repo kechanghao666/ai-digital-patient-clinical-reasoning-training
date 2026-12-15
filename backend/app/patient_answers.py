@@ -179,6 +179,10 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
     _, question_intents, question_canonicals = detect_intents(question)
     topics = set(question_intents)
     content = fragment.content
+    if fact.field == "咳嗽咳痰" and re.search(r"痰.{0,5}(?:颜色|什么色)", question) and not re.search(
+        r"痛|疼|伴随|其他", question
+    ):
+        return "痰" in content and "色" in content
     if "prior_episode" in topics and not re.search(r"这次|现在|今天", question):
         if "冬天" in question and "咳" in question:
             return "冬天" in content and "咳" in content
@@ -250,6 +254,10 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
         return fact.field == "流行病学史" and bool(re.search(r"家里|家人|周围|身边", fragment.content))
     if topic == "aggravation":
         return fact.field == "疼痛性质" and "咳嗽" in fragment.content
+    if topic == "home_glucose":
+        return fact.field == "家测血糖"
+    if topic == "medication_stop":
+        return fact.field == "诱因与用药依从" and "胰岛素" in content and "停" in content
     if fact.field == "一般情况":
         if "age" in question_intents and re.search(r"[0-9]+岁", fragment.content):
             return True
