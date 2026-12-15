@@ -532,6 +532,23 @@ def test_unspecified_detail_does_not_award_nearby_fact(tmp_path, monkeypatch, ca
     assert not event.fact_ids_revealed and not event.result["answer_atom_ids"]
 
 
+@pytest.mark.parametrize("case_id, question, expected", [
+    ("CAP-001", "您有胸痛吗，周围有人发烧吗？", {"f_cough#a2", "f_exposure#a1"}),
+    ("CAP-001", "平卧以后会不会喘得更厉害？您咳嗽吗？", {"f_cough#a1"}),
+    ("DKA-001", "肚子疼吗，呕吐了多少次？", {"f_gi#a2"}),
+    ("DKA-001", "呕吐几次，肚子会不会痛？", {"f_gi#a2"}),
+    ("DKA-001", "嘴巴干不干，小便次数增加吗？", {"f_polyuria#a2"}),
+])
+def test_compound_detail_does_not_credit_other_atoms(tmp_path, monkeypatch, case_id, question, expected):
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start(case_id)
+    response = _post_question(api, sid, "compound-detail", question)
+    event = api.repository.get(sid, "demo-cfg").events[-1]
+    assert event.result["answer"] == response.json()["answer"]
+    assert set(event.result["answer_atom_ids"]) == expected
+    assert not event.fact_ids_revealed
+
+
 def test_known_frequency_and_mixed_question_are_not_suppressed():
     assert ids("APPY-001", "吐了几次？")
     assert ids("CAP-001", "发烧多少度，有没有怕冷？")

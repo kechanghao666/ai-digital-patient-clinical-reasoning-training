@@ -4,7 +4,8 @@ import re
 from dataclasses import dataclass
 
 from .disclosure import (
-    DISEASE_ALIASES, REST_RELIEF, asks_about_rest_only, detect_intents, focused_history_topic, independent_history_questions, normalize,
+    DISEASE_ALIASES, REST_RELIEF, asks_about_rest_only, detail_requirement, detect_intents,
+    focused_history_topic, independent_history_questions, normalize,
 )
 from .models import Fact
 
@@ -369,9 +370,12 @@ def select_answer_fragments(
         return list(selected.values())
     opening, intents, _ = detect_intents(question)
     answered = already_answered_atom_ids or set()
+    evidence = detail_requirement(question)
     result: list[FactFragment] = []
     for fact in candidates:
         fragments = fact_fragments(fact)
+        if evidence:
+            fragments = [fragment for fragment in fragments if evidence.search(fragment.content)]
         if opening:
             result.extend(fragments)
             continue

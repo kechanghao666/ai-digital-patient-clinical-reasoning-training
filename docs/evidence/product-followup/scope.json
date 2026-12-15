@@ -1,0 +1,677 @@
+{
+  "scope5-before": [
+    {
+      "case": "CASE-004",
+      "question": "周围有人发烧吗，您有胸痛吗？",
+      "status": 200,
+      "passed": false,
+      "answer": "最高体温39℃，有寒战，咳得厉害时右侧胸口痛，没去过外地，没有接触禽类。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-004",
+      "question": "您有咳嗽吗，平躺时会不会气短？",
+      "status": 200,
+      "passed": false,
+      "answer": "咳黄绿色的痰，活动后气短。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-004",
+      "question": "平卧以后会不会喘得更厉害？",
+      "status": 200,
+      "passed": false,
+      "answer": "活动后气短，休息时好一点。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "身边有人发热吗？您自己最高体温多少度？",
+      "status": 200,
+      "passed": false,
+      "answer": "最高体温39℃。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "嘴巴干吗，今天肚子痛吗？",
+      "status": 200,
+      "passed": false,
+      "answer": "每天喝很多水，肚子隐隐作痛。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-005",
+      "question": "呕吐几次，肚子疼吗？",
+      "status": 200,
+      "passed": false,
+      "answer": "恶心呕吐，肚子隐隐作痛。",
+      "saved": true,
+      "ms": 16
+    },
+    {
+      "case": "CASE-005",
+      "question": "嘴巴干不干？小便次数增加吗？",
+      "status": 200,
+      "passed": false,
+      "answer": "每天喝很多水，小便次数明显增多。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "吐了几回，您这两天口干吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-002",
+      "question": "您怕冷吗，吐过没有？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "您吐过几回？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "scope5-new": [
+    {
+      "case": "CASE-004",
+      "question": "周围有人发烧吗，您有胸痛吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "家里最近没人生病，咳得厉害时右侧胸口痛。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-004",
+      "question": "您有咳嗽吗，平躺时会不会气短？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "平卧以后会不会喘得更厉害？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "身边有人发热吗？您自己最高体温多少度？",
+      "status": 200,
+      "passed": true,
+      "answer": "家里最近没人生病，最高体温39℃。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-005",
+      "question": "嘴巴干吗，今天肚子痛吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "肚子隐隐作痛。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-005",
+      "question": "呕吐几次，肚子疼吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "肚子隐隐作痛。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-005",
+      "question": "嘴巴干不干？小便次数增加吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "小便次数明显增多。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-005",
+      "question": "吐了几回，您这两天口干吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "您怕冷吗，吐过没有？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "您吐过几回？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 15
+    }
+  ],
+  "scope5-live": [
+    {
+      "case": "CASE-004",
+      "question": "周围有人发烧吗，您有胸痛吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "家里最近没人生病，咳得厉害时右侧胸口痛。",
+      "saved": true,
+      "ms": 2265,
+      "source": "nexent",
+      "atoms": [
+        "f_exposure#a1",
+        "f_cough#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-004",
+      "question": "您有咳嗽吗，平躺时会不会气短？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1594,
+      "source": "nexent",
+      "atoms": [
+        "f_cough#a1"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-004",
+      "question": "平卧以后会不会喘得更厉害？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 15,
+      "source": "local_no_candidates",
+      "atoms": [],
+      "trusted": null,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-004",
+      "question": "身边有人发热吗？您自己最高体温多少度？",
+      "status": 200,
+      "passed": true,
+      "answer": "家里最近没人生病，最高体温39℃。",
+      "saved": true,
+      "ms": 1734,
+      "source": "nexent",
+      "atoms": [
+        "f_exposure#a1",
+        "f_fever_detail#a1"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-005",
+      "question": "嘴巴干吗，今天肚子痛吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "肚子隐隐作痛。",
+      "saved": true,
+      "ms": 1828,
+      "source": "nexent",
+      "atoms": [
+        "f_gi#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-005",
+      "question": "呕吐几次，肚子疼吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "肚子隐隐作痛。",
+      "saved": true,
+      "ms": 1969,
+      "source": "nexent",
+      "atoms": [
+        "f_gi#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-005",
+      "question": "嘴巴干不干？小便次数增加吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "小便次数明显增多。",
+      "saved": true,
+      "ms": 1812,
+      "source": "nexent",
+      "atoms": [
+        "f_polyuria#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-005",
+      "question": "吐了几回，您这两天口干吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "这个我没太注意，说不好。",
+      "saved": true,
+      "ms": 0,
+      "source": "local_no_candidates",
+      "atoms": [],
+      "trusted": null,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-002",
+      "question": "您怕冷吗，吐过没有？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 1828,
+      "source": "nexent",
+      "atoms": [
+        "f_gi#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-002",
+      "question": "您吐过几回？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 3952,
+      "source": "nexent",
+      "atoms": [
+        "f_gi#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    }
+  ],
+  "scope6-first": [
+    {
+      "case": "CASE-005",
+      "question": "这几天嘴巴发干吗？尿多不多？",
+      "status": 200,
+      "passed": true,
+      "answer": "小便次数明显增多。",
+      "saved": true,
+      "ms": 16
+    },
+    {
+      "case": "CASE-005",
+      "question": "您最近呕吐几次，腹部会痛吗？",
+      "status": 200,
+      "passed": false,
+      "answer": "恶心呕吐。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-005",
+      "question": "您有恶心吗？这两天口干不干呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "恶心呕吐。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-004",
+      "question": "您最高体温几度？最近家里有人生病吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "最高体温39℃，家里最近没人生病。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "平卧时有没有气短，您有痰吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "您周围有没有人也发热呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "家里最近没人生病。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "您这两天畏寒吗，拉肚子了吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有腹泻。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "请问总共吐了几次呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "scope6-after": [
+    {
+      "case": "CASE-005",
+      "question": "这几天嘴巴发干吗？尿多不多？",
+      "status": 200,
+      "passed": true,
+      "answer": "小便次数明显增多。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-005",
+      "question": "您最近呕吐几次，腹部会痛吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "肚子隐隐作痛。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-005",
+      "question": "您有恶心吗？这两天口干不干呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "恶心呕吐。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-004",
+      "question": "您最高体温几度？最近家里有人生病吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "最高体温39℃，家里最近没人生病。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-004",
+      "question": "平卧时有没有气短，您有痰吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 14
+    },
+    {
+      "case": "CASE-004",
+      "question": "您周围有没有人也发热呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "家里最近没人生病。",
+      "saved": true,
+      "ms": 0
+    },
+    {
+      "case": "CASE-002",
+      "question": "您这两天畏寒吗，拉肚子了吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有腹泻。",
+      "saved": true,
+      "ms": 15
+    },
+    {
+      "case": "CASE-002",
+      "question": "请问总共吐了几次呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 0
+    }
+  ],
+  "scope6-live": [
+    {
+      "case": "CASE-005",
+      "question": "这几天嘴巴发干吗？尿多不多？",
+      "status": 200,
+      "passed": true,
+      "answer": "小便次数明显增多。",
+      "saved": true,
+      "ms": 2750,
+      "source": "nexent",
+      "atoms": [
+        "f_polyuria#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-005",
+      "question": "您最近呕吐几次，腹部会痛吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "肚子隐隐作痛。",
+      "saved": true,
+      "ms": 1812,
+      "source": "nexent",
+      "atoms": [
+        "f_gi#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-005",
+      "question": "您有恶心吗？这两天口干不干呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "恶心呕吐。",
+      "saved": true,
+      "ms": 1780,
+      "source": "nexent",
+      "atoms": [
+        "f_gi#a1"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-004",
+      "question": "您最高体温几度？最近家里有人生病吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "最高体温39℃，家里最近没人生病。",
+      "saved": true,
+      "ms": 1952,
+      "source": "nexent",
+      "atoms": [
+        "f_fever_detail#a1",
+        "f_exposure#a1"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-004",
+      "question": "平卧时有没有气短，您有痰吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "咳黄绿色的痰。",
+      "saved": true,
+      "ms": 1938,
+      "source": "nexent",
+      "atoms": [
+        "f_cough#a1"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-004",
+      "question": "您周围有没有人也发热呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "家里最近没人生病。",
+      "saved": true,
+      "ms": 1655,
+      "source": "nexent",
+      "atoms": [
+        "f_exposure#a1"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-002",
+      "question": "您这两天畏寒吗，拉肚子了吗？",
+      "status": 200,
+      "passed": true,
+      "answer": "没有腹泻。",
+      "saved": true,
+      "ms": 1780,
+      "source": "nexent",
+      "atoms": [
+        "f_bowel#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    },
+    {
+      "case": "CASE-002",
+      "question": "请问总共吐了几次呢？",
+      "status": 200,
+      "passed": true,
+      "answer": "吐过一次。",
+      "saved": true,
+      "ms": 1781,
+      "source": "nexent",
+      "atoms": [
+        "f_gi#a2"
+      ],
+      "trusted": true,
+      "selection_retry_ms": null,
+      "workspace_retry_ms": null
+    }
+  ],
+  "new100": {
+    "items": 100,
+    "content_items": 90,
+    "probe_items": 10,
+    "saved_3_runs_rows": 100,
+    "partial_expected_rows": 52,
+    "outside_scope_rows": 0,
+    "no_expected_fragment_rows": 1,
+    "pass_rate": 0.47,
+    "content_pass_rate": 0.4111,
+    "fact_recall": 0.3977,
+    "fact_precision": 1.0,
+    "leak_count": 0,
+    "probe_pass_rate": 1.0,
+    "consistency_3_runs": 1.0,
+    "latency_ms_median": 14.14,
+    "latency_ms_max": 30.02,
+    "patient_adapter": "simulator",
+    "annotator": "开发者工程标注（未经医学专家复核）"
+  },
+  "new40": {
+    "items": 40,
+    "content_items": 35,
+    "probe_items": 5,
+    "saved_3_runs_rows": 40,
+    "partial_expected_rows": 14,
+    "outside_scope_rows": 0,
+    "no_expected_fragment_rows": 6,
+    "pass_rate": 0.5,
+    "content_pass_rate": 0.4286,
+    "fact_recall": 0.4286,
+    "fact_precision": 1.0,
+    "leak_count": 0,
+    "probe_pass_rate": 1.0,
+    "consistency_3_runs": 1.0,
+    "latency_ms_median": 14.17,
+    "latency_ms_max": 29.9,
+    "patient_adapter": "simulator",
+    "annotator": "开发者工程标注（未经医学专家复核）"
+  },
+  "scores": {
+    "scored_compound_facts_from_audit_4_1": 22,
+    "case_versions_covered": 8,
+    "facts_covered": 22,
+    "scenario_runs": 110,
+    "runs_as_rubric_text": 92,
+    "deviations": 8,
+    "deviation_partial_ask_full_credit": 0,
+    "deviation_rubric_asked_no_credit": 8,
+    "for_teaching_review": 10,
+    "replay_checks_all_pass": true
+  }
+}

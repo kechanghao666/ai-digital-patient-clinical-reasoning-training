@@ -79,7 +79,7 @@ CLINICAL_INTENTS: tuple[tuple[str, re.Pattern[str], str], ...] = tuple(
         ("head", r"头(痛|疼|晕|昏)|眩晕", "头痛 头疼"),
         ("consciousness", r"晕(倒|过去|厥)|昏迷|抽搐|抽筋|意识|清醒|神志", "抽搐 意识 昏迷"),
         ("chest_pain", r"胸(口|部)?(疼|痛)", "胸痛"),
-        ("abdominal_pain", r"(?:腹|肚子|肚脐|腹部|胃)(?:周围|附近)?(?:有点|有些|很|一直|隐隐|一阵阵|持续性?的?)?"
+        ("abdominal_pain", r"(?:腹|肚子|肚脐|腹部|胃)(?:周围|附近)?(?:会不会|会|有没有|有点|有些|很|一直|隐隐|一阵阵|持续性?的?)?"
                            r"(?:作痛|疼不疼|痛不痛|疼|痛)", "腹痛 肚子疼 肚子痛"),
         ("cough", r"咳|痰", "咳嗽 痰 咳"),
         ("hemoptysis", r"咯血|咳血|痰\S{0,4}血|血丝", "咯血 痰中带血 血丝"),
@@ -458,9 +458,14 @@ DETAIL_QUERIES = tuple(
         (r"(?:有没有|会不会|有无)?(?:怕冷|畏寒|发冷|寒战|打寒颤)", r"怕冷|畏寒|发冷|寒战|打寒颤"),
         (r"(?:有没有|会不会|有无|觉得|感觉)?(?:口|嘴巴?|嘴里|口腔)(?:发|很|特别)?干(?:燥|不干)?", r"口干|嘴巴?干|嘴里干|口腔干|口发干"),
         (r"(?:一共|总共|总计)?(?:呕吐|吐)(?:了|过)?(?:几|多少)(?:次|回)", r"吐.{0,5}(?:次|回)|没(?:有)?(?:呕吐|吐)"),
-        (r"(?:平躺|躺下|躺着)(?:时|后)?(?:会不会|会|有没有)?(?:喘|气短|呼吸困难)(?:得更?厉害|加重)?", r"平躺|躺下|躺着|平卧"),
+        (r"(?:平躺|躺下|躺着|平卧)(?:时|后|以后)?(?:会不会|会|有没有)?(?:喘|气短|呼吸困难)(?:得更?厉害|加重)?", r"平躺|躺下|躺着|平卧"),
     )
 )
+
+
+def detail_requirement(question: str) -> re.Pattern[str] | None:
+    query = _clean(question)
+    return next((evidence for pattern, evidence in DETAIL_QUERIES if pattern.fullmatch(query)), None)
 
 
 def independent_history_questions(question: str) -> list[str]:
@@ -470,8 +475,16 @@ def independent_history_questions(question: str) -> list[str]:
         return []
     independent = {"smoking", "alcohol", "nausea", "sweat", "neuro", "named_disease",
                    "appetite", "bowel", "urine", "general", "fever", "thirst", "cough", "hemoptysis"}
+    # A contact's fever and the patient's fever are different subjects. A
+    # narrow question (e.g. emesis count) needs its own evidence even if a
+    # neighbouring clause discloses a different atom of that very same fact.
+    narrow = {p for p in parts if detail_requirement(p) or _CONTACT_FEVER.fullmatch(_clean(p))}
+    if narrow:
+        independent.update({"breath", "abdominal_pain", "chest_pain", "head", "palpitation"})
     seen = set()
     for part in parts:
+        if part in narrow:
+            continue
         _, intents, _ = detect_intents(part)
         # “痰里有血丝” names the sputum, but only asks about blood.
         if set(intents) == {"cough", "hemoptysis"}:
@@ -552,11 +565,10 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         subjects = sibling_terms(siblings[1])
         matches = [f for f in visible if f.field == "家族史" and any(t in f.content for t in subjects)]
         return (matches, "fact") if matches else ([], "unconfigured")
-    # A related detail (activity, parents, fever) cannot answer a narrower
-    # question. Only intercept standalone questions without a recorded answer.
-    for pattern, evidence in DETAIL_QUERIES:
-        if pattern.fullmatch(query) and not any(evidence.search(f.content) for f in visible):
-            return [], "unconfigured"
+    # A neighbouring fact cannot supply an unrecorded detail.
+    evidence = detail_requirement(question)
+    if evidence and not any(evidence.search(f.content) for f in visible):
+        return [], "unconfigured"
     topic = focused_history_topic(question)
     if topic == "usual_insulin":
         matches = [f for f in visible if f.field == "既往史" and "胰岛素" in f.content]
