@@ -70,6 +70,14 @@ try {
     assert.equal(await draft.inputValue(), "昨天没打胰岛素，今天用了12单位吗");
     assert.equal((await events()).length, 0);
     await released();
+    await draft.fill("");
+    await page.route("**/voice/transcribe", route => route.fulfill({json:{text:"您说的是时好客吗"}}), {times:1});
+    await button("连续对话").click();
+    await page.getByText(/部分转写无法确认/).waitFor();
+    await page.waitForTimeout(3200);
+    assert.equal(await draft.inputValue(), "您说的是时好客吗");
+    assert.equal((await events()).length, 0);
+    await released();
     for (const text of ["是几 mL 呢", "之前用过青霉素吗", "今天是半支吗"]) {
       await draft.fill("");
       await page.route("**/voice/transcribe", route => route.fulfill({json:{text}}), {times:1});

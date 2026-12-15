@@ -13,6 +13,7 @@ const dictationTerms = [
   ["心房暂动", "心房颤动"], ["滑法灵", "华法林"], ["华法灵", "华法林"], ["教物过敏", "药物过敏"],
   ["教辨次数", "小便次数"], ["咳嗽又没有谈", "咳嗽有没有痰"],
   ["右下附", "右下腹"], ["已倒数停", "胰岛素停"],
+  ["青梅树", "青霉素"], ["二甲双刮", "二甲双胍"], ["吃不落分", "吃布洛芬"], ["替温", "体温"],
 ] as const;
 
 // A missing digit can still leave a unit in the transcript. Keep those turns manual too.
@@ -134,6 +135,12 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
       if (!text?.trim()) return stop("没听清，请重说");
       const draft = current.current.question + text.trim();
       current.current.edit(draft);
+      // Do not suggest a dose, a change of medication status or a polarity reversal.
+      if (/时好客|廷用|还在不用|可血队|咳瘀/.test(draft)) {
+        loop.current = false;
+        setContinuous(false);
+        return stop("部分转写无法确认，请核对数量、用药和原意后手动发送");
+      }
       if (dictationTerms.some(([heard]) => draft.includes(heard))) {
         loop.current = false;
         setContinuous(false);
