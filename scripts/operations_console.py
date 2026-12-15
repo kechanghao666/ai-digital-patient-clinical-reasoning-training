@@ -14,6 +14,37 @@ from app.sensitive_access import purge_expired_logins
 from app.turn_budget import write_budget
 
 
+MODEL_FIELDS = {
+    'NEXENT_CHAT_MODEL_ID': '双角色默认型号 ID',
+    'NEXENT_SPARK_NONE_ID': '关闭推理 ID',
+    'NEXENT_SPARK_LOW_ID': '低推理 ID',
+    'NEXENT_SPARK_HIGH_ID': '高推理 ID',
+}
+
+
+def model_profile(values):
+    """Non-secret, opt-in uvicorn env file. Never serialize the process environment."""
+    if set(values) != set(MODEL_FIELDS):
+        raise ValueError('只能导出四个模型编号字段')
+    rows = []
+    profiles = set()
+    for key, title in MODEL_FIELDS.items():
+        value = values[key].strip()
+        if not value:
+            continue
+        if not (value.isascii() and value.isdigit() and len(value) < 20 and int(value) > 0):
+            raise ValueError(f'{title} 需要正整数')
+        number = int(value)
+        if key.startswith('NEXENT_SPARK_'):
+            if number in profiles:
+                raise ValueError('各推理档须使用不同编号')
+            profiles.add(number)
+        rows.append(f'{key}={number}')
+    if not rows:
+        raise ValueError('未指定型号。恢复角色默认时请停用配置文件并清除对应环境变量。')
+    return '\n'.join(rows) + '\n'
+
+
 def configuration():
     s = IntegrationSettings.from_env()
     return dict(directory=str(data_directory()), adapter=s.mode,
@@ -29,7 +60,7 @@ def configuration():
 
 def start(smoke=False):
     import tkinter as tk
-    from tkinter import messagebox, ttk
+    from tkinter import filedialog, messagebox, ttk
     root = tk.Tk()
     if smoke:
         root.withdraw()
@@ -93,8 +124,31 @@ def start(smoke=False):
     action(users,'停用填写的账号并结束其登录',lambda:change(True))
     action(users,'启用填写的账号',lambda:change(False))
     models = tab('模型配置与用量')
-    ttk.Label(models,text='当前进程环境（不代表供应商回执）；模型绑定在部署环境中调整。').pack()
+    ttk.Label(models,text='当前进程环境，不代表供应商回执。留空的编号不导出。').pack()
     ttk.Label(models,text=json.dumps(configuration(), ensure_ascii=False,indent=2)).pack()
+    fields = {}
+    grid = ttk.Frame(models)
+    grid.pack()
+    for n, (key, title) in enumerate(MODEL_FIELDS.items()):
+        ttk.Label(grid, text=title).grid(row=n, column=0, sticky='w')
+        fields[key] = ttk.Entry(grid)
+        fields[key].insert(0, os.getenv(key, ''))
+        fields[key].grid(row=n, column=1)
+
+    def export_models():
+        content = model_profile({key: entry.get() for key, entry in fields.items()})
+        target = filedialog.asksaveasfilename(title='另存为新文件', defaultextension='.env')
+        if not target:
+            return '已取消，未写入'
+        dest = Path(target).resolve()
+        if dest.suffix != '.env' or dest.is_relative_to(folder):
+            raise ValueError('请在教学数据目录外另存新的 .env 文件')
+        with dest.open('x', encoding='ascii') as stream:
+            stream.write(content)
+        return '已导出。启动 API 时用 --env-file 指定；现有同名环境变量优先。'
+
+    action(models, '导出模型编号（重启时选用）', export_models)
+    ttk.Label(models, text='每日可信回合提醒阈值').pack()
     limit = ttk.Entry(models)
     limit.pack()
     action(models,'设置每日可信回合数提醒',lambda:write_budget(db,int(limit.get())))

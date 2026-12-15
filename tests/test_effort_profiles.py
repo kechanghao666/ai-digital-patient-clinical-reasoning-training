@@ -11,6 +11,32 @@ from test_integration import Env, select, feedback_agent, _play_and_seal
 from teacher_scope_helpers import bind_demo_class
 
 
+def test_exported_profile_reloads_without_secrets_and_honors_process_override(tmp_path, monkeypatch):
+    from dotenv import load_dotenv
+    from app.integration.config import IntegrationSettings
+    from scripts.operations_console import model_profile
+
+    values = dict(NEXENT_CHAT_MODEL_ID="17", NEXENT_SPARK_LOW_ID="42",
+                  NEXENT_SPARK_NONE_ID="", NEXENT_SPARK_HIGH_ID="44")
+    for key in values:
+        monkeypatch.setenv(key, "")
+        monkeypatch.delenv(key)
+    monkeypatch.setenv("NEXENT_MODE", "nexent")
+    monkeypatch.setenv("NEXENT_API_KEY", "synthetic-secret")
+    monkeypatch.setenv("NEXENT_SPARK_LOW_ID", "56")
+    path = tmp_path / "profile.env"
+    path.write_text(model_profile(values), encoding="ascii")
+    assert "synthetic-secret" not in path.read_text()
+    assert load_dotenv(path)
+    settings = IntegrationSettings.from_env()
+    assert settings.requested_model_id(None) == 17
+    assert settings.effort_profiles == (("low", 56), ("high", 44))
+    for extra in [dict(NEXENT_API_KEY="x"), dict(NEXENT_SPARK_HIGH_ID="042"),
+                  dict(NEXENT_CHAT_MODEL_ID="17\nOTHER=1")]:
+        with pytest.raises(ValueError):
+            model_profile({**values, **extra})
+
+
 def configure(env, monkeypatch):
     settings = replace(env.settings, mode="nexent", effort_profiles=(("low", 31), ("high", 32)))
     monkeypatch.setattr(main, "RUNTIME", IntegrationRuntime(settings, httpx.MockTransport(env._handle)))
