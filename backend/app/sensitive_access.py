@@ -7,7 +7,7 @@ every successful audit read is itself recorded here.
 
 The retention preview is a strictly read-only dry run over the three persistent stores. It reports
 what a future retention policy *would* consider removable; it never deletes anything, and deletion
-execution is not implemented in this release.
+of expired login records is a separate explicit operation.
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 ACTIONS = frozenset({
+    "expired_logins_removed",
     "retention_preview",     # a retention dry-run preview was computed
     "sensitive_audit_read",  # an audit log (this one, account, qualification, export) was read
     "turn_budget_updated",   # the daily trusted-turn budget was set or cleared by local operations
@@ -96,6 +97,23 @@ def record_audit_read(audit: SensitiveAccessAudit | None, log_name: str, actor_i
     if not audit.path.exists():
         return
     audit.append("sensitive_audit_read", actor_id, {"log": log_name, "limit": limit}, "success")
+
+
+def purge_expired_logins(accounts_db: Path) -> dict[str, int]:
+    """Operator only: apply the login store's own expiry policy atomically with its audit."""
+    now = datetime.now(timezone.utc)
+    with closing(sqlite3.connect(accounts_db.resolve().as_uri() + "?mode=rw", uri=True, timeout=10)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        cutoff = (now.timestamp(),)
+        counts = {
+            "sessions": db.execute("DELETE FROM login_sessions WHERE expires_at<=?", cutoff).rowcount,
+            "attempts": db.execute("DELETE FROM login_attempts WHERE reset_at<=?", cutoff).rowcount,
+        }
+        event = dict(action="expired_logins_removed", actor_id="local-ops", occurred_at=now.isoformat(),
+                     scope=counts, result="success", error="")
+        db.execute("CREATE TABLE IF NOT EXISTS sensitive_access_audit (id INTEGER PRIMARY KEY, event_json TEXT NOT NULL)")
+        db.execute("INSERT INTO sensitive_access_audit(event_json) VALUES (?)", (json.dumps(event),))
+    return counts
 
 
 def _iso_or_none(value: datetime | None) -> str | None:

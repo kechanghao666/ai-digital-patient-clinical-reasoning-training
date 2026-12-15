@@ -105,7 +105,7 @@ def test_audit_append_and_recent_are_ordered_and_validated(tmp_path):
         audit.append("retention_preview", "local-ops", {}, "happened")
     with pytest.raises(ValueError):
         audit.append("retention_preview", "  ", {}, "success")
-    assert set(ACTIONS) == {"retention_preview", "sensitive_audit_read", "turn_budget_updated"}
+    assert set(ACTIONS) == {"expired_logins_removed", "retention_preview", "sensitive_audit_read", "turn_budget_updated"}
 
 
 def test_audit_read_of_missing_database_creates_nothing(tmp_path):
