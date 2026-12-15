@@ -43,7 +43,7 @@ def safe_options(case: CaseDefinition) -> dict[str, Any]:
     }
 
 
-def safe_event(event, case: CaseDefinition | None = None) -> dict[str, Any]:
+def safe_event(event, case: CaseDefinition | None = None, *, sealed: bool = False) -> dict[str, Any]:
     result = event.result if isinstance(event.result, dict) else {}
     public_result = {
         key: value
@@ -53,6 +53,10 @@ def safe_event(event, case: CaseDefinition | None = None) -> dict[str, Any]:
             "clinical_state", "advanced_minutes", "clinical_updates",
         }
     }
+    if sealed and event.action == ActionKind.ASK and result.get("history_status") in {
+        "重复取得", "已问，未取得新事实", "已完整取得", "已部分取得",
+    }:
+        public_result["history_status"] = result["history_status"]
     if "ready_exam_ids" in result:
         public_result["exam_results"] = _ready_exam_results(result, case) if case else []
     if event.action == ActionKind.SUBMIT_DIAGNOSIS:

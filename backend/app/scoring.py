@@ -8,6 +8,11 @@ _PUNCTUATION = str.maketrans({",": "，", ":": "：", ";": "；", "?": "？", "(
 
 # Only use authored labels for known versioned items. A missing answer is never a hint.
 _HISTORY_DIMENSIONS = {
+    **{("APPY-001", v, "f_gi"): {"f_gi#a1": "恶心", "f_gi#a2": "呕吐", "f_gi#a3": "食欲"} for v in (1, 2)},
+    **{("STROKE-001", v, "f_anticoag"): {"f_anticoag#a1": "抗凝药", "f_anticoag#a2": "近期手术",
+                                      "f_anticoag#a3": "近期外伤", "f_anticoag#a4": "出血病史"} for v in (1, 2)},
+    **{("DKA-001", v, "f_hx"): {"f_hx#a1": "糖尿病史", "f_hx#a2": "平时用药方案"} for v in (1, 2)},
+    ("CAP-001", 1, "f_dyspnea"): {"f_dyspnea#a1": "活动时是否气短", "f_dyspnea#a2": "休息时气短是否缓解"},
     ("CAP-001", 1, "f_cough"): {"f_cough#a1": "咳嗽咳痰情况", "f_cough#a2": "是否伴有胸痛"},
     ("CAP-001", 2, "f_cough"): {"f_cough#a1": "咳嗽咳痰情况", "f_cough#a2": "是否伴有胸痛"},
     ("CAP-001", 2, "f_dyspnea"): {"f_dyspnea#a1": "活动时是否气短", "f_dyspnea#a2": "休息时气短是否缓解"},
@@ -407,6 +412,11 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                         obtained, missing = _history_dimensions(case, rubric.item_id, covered, labels.keys())
                         reason = f"已了解{obtained}，尚未问齐{missing}"
                         improvement = f"请继续追问{missing}"
+                        if case.case_id == "DKA-001" and rubric.item_id == "f_hx" and any(
+                            e.action == ActionKind.ASK and "f_insulin#a2" in e.result.get("answer_atom_ids", [])
+                            for e in events
+                        ):
+                            reason += "；近期用药中断已问到，与平时用药方案分开核对"
         elif rubric.evidence_type == "exam_order":
             matching_events = [
                 event.event_id

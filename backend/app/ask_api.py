@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from .case_store import CaseStore
 from .adapters import PatientSelection, PatientTurnRequest, render_selected_answer
 from .assessment_conditions import model_descriptor_from_settings
-from .disclosure import classify_turn, non_fact_reply
+from .disclosure import classify_turn, non_fact_reply, resolve_question
 from .integration.nexent_client import NexentError
 from .integration.runtime import IntegrationRuntime
 from .models import ActionKind, AskRequest, SessionState
@@ -72,7 +72,8 @@ def build_router(get_state: Callable[[str, str], SessionState],
                                "api_ready_ms": int((time.monotonic() - started) * 1000)}}
         if state.sealed:
             raise HTTPException(status_code=409, detail="session is sealed")
-        visible, turn_kind = classify_turn(state, request.question, case.facts)
+        question = resolve_question(state, request.question)
+        visible, turn_kind = classify_turn(state, question, case.facts)
         mark("classified")
         if request.reasoning_effort is not None and (
             request.reasoning_effort not in runtime.settings.efforts() or hint_policy(state) == "denied"
@@ -91,7 +92,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
                 case_version=state.case_version,
                 request_id=request.request_id,
                 state_version=state.state_version,
-                question=request.question,
+                question=question,
                 candidates=tuple(visible),
             )
             try:
@@ -118,7 +119,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
             for atom_id in previous_event.result.get("answer_atom_ids", [])
         }
         selected, rendered = render_selected_answer(
-            visible, selection.fact_ids, request.question, prior_answer_atoms
+            visible, selection.fact_ids, question, prior_answer_atoms
         )
         if not visible:
             # Fixed, fact-free reply (greeting, diagnosis request, or an unrecorded detail).
@@ -143,6 +144,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
                 for key in atoms_by_fact[fact_id]
             )
         ]
+        repeated = bool(answer_atom_ids) and set(answer_atom_ids) <= prior_answer_atoms
         state.disclosed_fact_ids.extend(
             fact_id for fact_id in final_fact_ids if fact_id not in state.disclosed_fact_ids
         )
@@ -155,6 +157,8 @@ def build_router(get_state: Callable[[str, str], SessionState],
                 "answer": answer,
                 "fact_ids": final_fact_ids,
                 "answer_atom_ids": answer_atom_ids,
+                "history_status": ("重复取得" if repeated else "已问，未取得新事实" if not answer_atom_ids
+                                   else "已完整取得" if set(final_fact_ids) == set(selected_fact_ids) else "已部分取得"),
                 "fallback": was_fallback,
                 "turn_kind": turn_kind if answer_atom_ids or not visible else "fallback",
                 "adapter": {"source": selection.source, "trace": selection.trace},
@@ -176,6 +180,9 @@ def build_router(get_state: Callable[[str, str], SessionState],
             "disclosed_fact_count": len(final_fact_ids),
             "timing": {"replayed": False, "answer_validated_ms": answer_validated_ms,
                        "api_ready_ms": int((time.monotonic() - started) * 1000),
+                       "platform_ms": selection.trace.get("total_ms"),
+                       "platform_first_event_ms": selection.trace.get("platform_first_event_ms"),
+                       "trusted_completion_ms": selection.trace.get("trusted_completion_ms"),
                        "stages": stage_ms},
         }
 

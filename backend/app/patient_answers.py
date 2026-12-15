@@ -227,6 +227,8 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
         return "吐" in content
     if topics == {"general"} and "睡" in question and not re.search(r"体重|瘦|胖|精神|乏力", question):
         return "睡" in content
+    if topics == {"smoking"} and re.search(r"(?:几|多少)年", question) and not re.search(r"包|根|每天|一天", question):
+        return "年" in content and "烟" in content
     if topics == {"smoking"} and re.search(r"几根|几包|多少|一天|每天", question) and "年" not in question:
         if any(unit in fact.content for unit in ("包", "根")):
             return bool(re.search(r"包|根", content))

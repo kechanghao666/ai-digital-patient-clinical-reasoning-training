@@ -83,6 +83,9 @@ try {
         assert.ok(response.ok());
         const answer = await response.json();
         row.server_ms = answer.timing?.api_ready_ms;
+        row.platform_ms = answer.timing?.platform_ms;
+        row.platform_first_event_ms = answer.timing?.platform_first_event_ms;
+        row.trusted_completion_ms = answer.timing?.trusted_completion_ms;
         const stages = answer.timing?.stages;
         if (stages) {
           row.adapter_ms = stages.adapter_returned - stages.classified;

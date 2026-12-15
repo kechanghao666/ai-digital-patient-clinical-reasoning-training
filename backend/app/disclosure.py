@@ -39,7 +39,7 @@ LOCATION_CANONICALS = "哪里疼 哪里痛 部位 位置 哪个地方".split()
 
 # A subjectless question about improvement at rest needs one identifiable prior symptom.
 REST_RELIEF = re.compile(
-    r"(?:休息|歇)(?:一下|一会儿?)?(?:以后|之后|后|时|的时候)?(?:症状)?(?:会不会|能不能|会|能|是否|有没有|有无)?"
+    r"(?:休息|歇)(?:一下|一?会儿?)?(?:以后|之后|后|时|的时候)?(?:症状)?(?:会不会|能不能|会|能|是否|有没有|有无)?"
     r"(?:有所|明显|稍微|没有|不)?(?:好转|好一点|好点|好些|缓解|减轻)"
 )
 
@@ -104,7 +104,7 @@ CLINICAL_INTENTS: tuple[tuple[str, re.Pattern[str], str], ...] = tuple(
         ("reproductive", r"月经|例假|大姨妈|怀孕|末次|经期|生育|孩子|结婚|婚育", "月经 婚育 怀孕"),
         ("age", r"多大|几岁|多少岁|年龄|年纪|岁数|贵庚|高寿", "年龄"),
         ("name", r"名字|叫什么|怎么称呼|贵姓|姓什么", "姓名"),
-        ("occupation", r"工作|职业|(?:做|干)(?:哪|什么)行|干什么的|做什么的|上班|退休", "职业"),
+        ("occupation", r"工作|职业|(?:做|干)(?:哪一?|什么)行|干什么的|做什么的|上班|退休", "职业"),
         ("prior_episode", r"以前\S{0,8}(有过(?!敏)|出现过|发生过|也|这样|这么|类似|这种)|第一次|类似\S{0,6}(情况|症状|时候)|"
                           r"这种情况|(这样|这么)\S{0,3}(疼|痛|难受)过",
          "发作史 以前有过"),
@@ -480,6 +480,21 @@ def independent_history_questions(question: str) -> list[str]:
             return []
         seen.add(intents[0])
     return parts
+
+
+def resolve_question(state: SessionState, question: str) -> str:
+    """Expand only an unambiguous, immediately preceding topic. Keep the event verbatim."""
+    question = question.replace("咳漱", "咳嗽").replace("咳数", "咳嗽").replace("气踹", "气喘")
+    prior = _last_answered_facts(state)
+    if not prior or len(prior) != 1:
+        return question
+    query = re.sub(r"^那(?!个)", "", _clean(question)).rstrip("了呀啊呢吗的")
+    answer = state.events[-1].result.get("answer", "")
+    if re.fullmatch(r"(?:您|你)?抽(?:了|过)?(?:几|多少)年", query) and re.search(r"烟|每天.{1,4}包", answer):
+        return "吸烟几年"
+    if re.fullmatch(r"(?:它|这个|那个)?(?:是|有)?(?:什么|啥)颜色", query) and "痰" in answer and not re.search(r"无痰|没.{0,2}痰", answer):
+        return "痰是什么颜色"
+    return question
 
 
 def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tuple[list[Fact], str]:
