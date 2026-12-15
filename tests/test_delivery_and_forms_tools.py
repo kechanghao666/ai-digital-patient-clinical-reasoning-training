@@ -799,3 +799,31 @@ def test_blank_planned_rows_are_not_reported_as_invalid(tmp_path, capsys):
     assert student["valid_rows"] == 0 and student["invalid_rows"] == []
     assert error["planned_rows"] == 3 and error["filled_rows"] == 0
     assert error["valid_rows"] == 0 and error["invalid_rows"] == []
+
+
+def test_compare_sealed_exam_full_credit_and_reject_overflow(tmp_path, monkeypatch):
+    from decimal import Decimal
+    from test_cases_config import Api
+
+    compare = _load("compare_stage_scores")
+    api = Api(tmp_path, monkeypatch)
+    sid = api.start("CASE-002")
+    for exam in ("ex_us", "ex_cbc", "ex_urine"):
+        api.act(sid, "order_exam", {"exam_id": exam})
+    score = api.seal_and_score(sid)
+    teacher, system = tmp_path / "teacher.csv", tmp_path / "system.csv"
+    with teacher.open("w", encoding="utf8", newline="") as a, system.open("w", encoding="utf8", newline="") as b:
+        ta, sb = csv.writer(a), csv.writer(b)
+        ta.writerow(compare.KEY + ["专家独立原分", "评审人", "日期"])
+        sb.writerow(compare.KEY + ["系统原分"])
+        for stage in compare.STAGES:
+            key = ["sample01", "APPY-001@2", sid, stage]
+            value = sum(i["score"] for i in score["items"] if i["stage"] == stage)
+            ta.writerow(key + [5 if stage == "检查选择" else 0, "fixture", "2026-12-16"])
+            sb.writerow(key + [value])
+    rows, _ = compare.compare(teacher, system, Decimal("0"))
+    exam = next(row for row in rows if row["评分环节"] == "检查选择")
+    assert exam["是否一致"] == "是"
+    teacher.write_text(teacher.read_text(encoding="utf8").replace("检查选择,5,", "检查选择,5.25,"), encoding="utf8")
+    with pytest.raises(ValueError, match="分数范围"):
+        compare.compare(teacher, system, Decimal("0"))

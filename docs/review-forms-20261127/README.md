@@ -6,6 +6,8 @@
 
 [教师表](teacher-blind.csv)和[系统表](system-blind.csv)分别记录同一次训练的五环节分数。前四列标识同一匿名学生、训练、病例版本和环节，顺序可不同。填写副本时保留原始成绩，含个人信息的材料仅在受限位置处理。
 
+填写“检查选择”时，按本次封存成绩的环节满分核对。当前五例在病例量表之外还包含 1 分“检查合理性”。未开单为 0 分，已开单从 1 分起，每项无关检查扣 0.25 分，最低 0 分。常规基础检查和病例允许的检查不扣分。请勿在系统已汇总的分数上重复加分。例如 APPY-001 第 2 版的检查项共 4 分，加合理性后满分 5 分。
+
 ```powershell
 python scripts/compare_stage_scores.py local-only/teacher.csv local-only/system.csv local-only/compare.csv --tolerance 0
 ```

@@ -47,6 +47,8 @@ def compare(teacher, system, tolerance):
         rubric = json.loads((ROOT / case["file"]).read_text(encoding="utf8"))["rubric"]
         for stage in STAGES:
             limits["@".join(pair), stage] = sum(number(str(item["weight"])) for item in rubric if item["stage"] == stage)
+        # score_session appends exam_stewardship outside the per-case rubric.
+        limits["@".join(pair), "检查选择"] += Decimal("1")
     a = load(teacher, ["专家独立原分", "评审人", "日期"])
     b = load(system, ["系统原分"])
     if not a or a.keys() != b.keys():
