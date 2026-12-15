@@ -115,8 +115,8 @@ export function Header({ identity, onLogout, route }: { identity?: Identity | nu
         {crumbs.map((item) => <span key={item}><Icon name="chevron" size={13}/>{item}</span>)}
       </nav>}
       {identity && <form className="global-search" onSubmit={search} role="search">
-        <Icon name="search" size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索病例或训练" aria-label="搜索病例或训练"/>
-        <kbd>↵</kbd>
+        <Icon name="search" size={17}/><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索病例" aria-label="搜索病例"/>
+        <button aria-label="提交病例搜索" disabled={!query.trim()} title="搜索病例">↵</button>
       </form>}
       <div className="header-spacer"/>
       <span className={`engine ${mode ? "online" : "offline"}`}><i/>{mode === "nexent" ? "Nexent 智能体" : mode === "simulator" ? "本地规则引擎" : "服务未连接"}</span>
@@ -159,7 +159,7 @@ export function App() {
   else if (section === "home" && identity.mode === "local" && !teacher) page = <StudentHome />;
   else if (section === "tasks" && identity.mode === "local") page = <Tasks />;
   else if (section === "library" && canTrain(identity)) page = <Library key={route.params.toString()} />;
-  else if (section === "trainings" && canTrain(identity)) page = <MyTrainings />;
+  else if (section === "trainings" && canTrain(identity)) page = <MyTrainings filter={route.params.get("filter")} />;
   else if (section === "account" && identity.mode === "local") page = <Account identity={identity} />;
   else if (section === "teacher" && teacher) {
     page = sub === "classes" && identity.mode === "local" ? <Classes classId={id} snapshots={route.params.get("tab") === "snapshots"} />

@@ -1,7 +1,7 @@
 import { evidenceOption, useExamNames } from "./trainingEvents";
 import { useVoice } from "./Voice";
 import { ACTION, ComparisonView, type PracticeComparison } from "./PracticeComparison";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import { enc, get, getOptional, mutate, type Identity } from "../api";
 import { navigate } from "../App";
 import type { Appeal, Coverage, ScoreSnapshot, SessionDetail, SessionSummary, TrainingEvent } from "../types";
@@ -60,6 +60,7 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
   const candidateOther = children.find((s) => s.session_id === selected) || children[0];
   const { busy, run } = useAction();
   const [generated, setGenerated] = useState<Feedback | null>(null);
+  const appealTrigger = useRef<HTMLButtonElement>(null);
   const [appealFor, setAppealFor] = useState<string | null>(null);
   const [appealText, setAppealText] = useState("");
   const [appealEvents, setAppealEvents] = useState<string[]>([]);
@@ -101,52 +102,56 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
         </div>
       </Panel>
       <Panel title="扣分点与改进建议" actions={<span className={`status ${feedbackTone}`}>{feedbackLabel}</span>} flush>
-        <div className="table-wrap"><table className="table">
+        <div className="table-wrap"><table className="table compact-list">
           <thead><tr><th>环节</th><th className="num">得分</th><th>说明</th><th>改进建议</th><th /></tr></thead>
           <tbody>{lost.map((i) => (
-            <tr key={i.item_id}>
-              <td style={{ whiteSpace: "nowrap" }}>{i.stage}</td>
-              <td className="num"><span className={`status ${i.score >= i.max_score ? "ok" : i.score > 0 ? "warn" : "bad"}`}>{fmt(i.score)}/{fmt(i.max_score)}</span></td>
-              <td>{i.reason}</td><td className="muted">{i.improvement || "—"}</td>
-              <td className="num" style={{ whiteSpace: "nowrap" }}>
+            <Fragment key={i.item_id}>
+            <tr className={appealFor === i.item_id ? "appeal-selected" : undefined}>
+              <td className="list-heading">{i.stage}</td>
+              <td className="num list-state"><span className={`status ${i.score >= i.max_score ? "ok" : i.score > 0 ? "warn" : "bad"}`}>{fmt(i.score)}/{fmt(i.max_score)}</span></td>
+              <td data-label="说明"><div>{i.description && i.description !== i.reason && <strong className="item-title">{i.description}</strong>}{i.reason}</div></td>
+              <td data-label="改进建议" className="muted">{i.improvement || "—"}</td>
+              <td className="num list-actions">
                 <button className="btn" disabled={busy !== null || !appealsData || pendingAppeal || appealFor !== null}
-                  onClick={() => { setAppealFor(i.item_id); setAppealText(""); setAppealEvents([...i.evidence_event_ids]); }}>提异议</button>
+                  aria-expanded={appealFor === i.item_id} onClick={(e) => { appealTrigger.current = e.currentTarget; setAppealFor(i.item_id); setAppealText(""); setAppealEvents([...i.evidence_event_ids]); }}>提异议</button>
               </td>
-            </tr>))}
+            </tr>
+            {appealFor === i.item_id && <tr className="appeal-form"><td colSpan={5}>
+              <div className="stack">
+                <div className="spread"><b>对「{i.description || appealFor}」提出异议</b>
+                  <button className="btn" onClick={() => { setAppealFor(null); requestAnimationFrame(() => appealTrigger.current?.focus()); }}>取消</button></div>
+                <label className="field"><span>异议说明（教师复核时可见）</span>
+                  <textarea autoFocus className="textarea" style={{ minHeight: 90 }} maxLength={1000} value={appealText}
+                    onChange={(e) => setAppealText(e.target.value)}
+                    placeholder="例如：我分两轮询问了气短和呼吸困难，请老师核对封存前的问答记录。" /></label>
+                <Pick label="引用证据（封存范围内的训练记录）" items={evidenceOptions} value={appealEvents}
+                  onChange={setAppealEvents} disabled={false} />
+                <div className="row">
+                  <span className="faint num">{appealText.length} / 1000</span>
+                  <button className="btn btn-primary" disabled={busy !== null || !appealText.trim()}
+                    onClick={submitAppeal}>提交异议</button>
+                  <span className="faint">提交后原封存评分保持不变；教师裁定后在本页显示结论。</span>
+                </div>
+              </div>
+            </td></tr>}
+            </Fragment>))}
           {lost.length === 0 && <tr><td colSpan={5} className="muted">本项训练无失分项。</td></tr>}
         </tbody></table></div>
-        {appealFor && (
-          <div className="stack" style={{ padding: "10px 16px" }}>
-            <div className="spread"><b>对失分项 {appealFor} 提出异议</b>
-              <button className="btn" onClick={() => setAppealFor(null)}>取消</button></div>
-            <label className="field"><span>异议说明（教师复核时可见）</span>
-              <textarea className="textarea" style={{ minHeight: 90 }} maxLength={1000} value={appealText}
-                onChange={(e) => setAppealText(e.target.value)}
-                placeholder="例如：我分两轮询问了气短和呼吸困难，请老师核对封存前的问答记录。" /></label>
-            <Pick label="引用证据（封存范围内的训练记录）" items={evidenceOptions} value={appealEvents}
-              onChange={setAppealEvents} disabled={false} />
-            <div className="row">
-              <button className="btn btn-primary" disabled={busy !== null || !appealText.trim()}
-                onClick={submitAppeal}>提交异议</button>
-              <span className="faint">提交后原封存评分保持不变；教师裁定后在本页显示结论。</span>
-            </div>
-          </div>
-        )}
         {pendingAppeal && <div style={{ padding: "0 16px 10px" }}><Msg tone="warn">
           已有待教师处理的异议（见下方「我的异议」），教师裁定前不能再提交新的异议。</Msg></div>}
       </Panel>
       {appealError && <Loading error={appealError} onRetry={reloadAppeals} />}
       {appeals.length > 0 && (
         <Panel title="我的异议" flush>
-          <div className="table-wrap"><table className="table">
+          <div className="table-wrap"><table className="table compact-list">
             <thead><tr><th className="num">#</th><th>涉及评分项</th><th>异议说明</th><th>证据</th><th>状态</th></tr></thead>
             <tbody>{appeals.map((a) => (
               <tr key={a.appeal_id}>
-                <td className="num">{a.appeal_id}</td>
-                <td className="mono">{a.item_ids.join("、")}</td>
-                <td>{a.message}</td>
-                <td className="num">{a.evidence_event_ids.length} 条</td>
-                <td>{a.status === "resolved"
+                <td className="num list-heading"><span className="narrow-only">异议 #</span>{a.appeal_id}</td>
+                <td data-label="涉及评分项">{a.item_ids.map(id => score.items.find(i => i.item_id === id)?.description || id).join("、")}</td>
+                <td data-label="异议说明">{a.message}</td>
+                <td className="num" data-label="证据">{a.evidence_event_ids.length} 条</td>
+                <td data-label="状态">{a.status === "resolved"
                   ? <><span className="status ok">已由教师裁定第 {a.resolved_revision} 版处理</span>
                       {a.decisions?.map((d) => <div key={d.item_id}>{d.item_id} {fmt(d.score)}/{fmt(d.max_score)}　{d.reason}</div>)}</>
                   : <span className="status warn">待教师处理</span>}</td>

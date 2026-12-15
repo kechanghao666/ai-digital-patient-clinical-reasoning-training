@@ -14,7 +14,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const clear = () => setItems([]);
     window.addEventListener("app:clear-toasts", clear);
-    return () => window.removeEventListener("app:clear-toasts", clear);
+    window.addEventListener("hashchange", clear);
+    return () => {
+      window.removeEventListener("app:clear-toasts", clear);
+      window.removeEventListener("hashchange", clear);
+    };
   }, []);
   return (
     <ToastContext.Provider value={push}>

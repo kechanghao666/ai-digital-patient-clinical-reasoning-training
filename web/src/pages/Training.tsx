@@ -2,7 +2,7 @@ import { evidenceOption, useExamNames } from "./trainingEvents";
 import { preferredEffort, preferredMinutes, profileKey, waitOptions } from "../preferences";
 import { useVoice } from "./Voice";
 import { Monitor } from "./PatientMonitor";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ApiError, enc, get, mutate, type Identity } from "../api";
 import { navigate, setUnsavedGuard } from "../App";
 import type { DifferentialDraft, Order, SessionDetail, TrainingEvent } from "../types";
@@ -227,18 +227,25 @@ const ExamCatalog = memo(function ExamCatalog({ exams, active, disabled, onOrder
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("全部");
   const categories = ["全部", ...Array.from(new Set(exams.map((e) => e.category)))];
-  const q = query.trim();
-  const shown = exams.filter((e) => (category === "全部" || e.category === category) && (!q || e.name.includes(q)));
+  const search = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const q = query.trim().toLowerCase();
+  useLayoutEffect(() => { list.current?.scrollTo(0, 0); }, [q, category]);
+  const shown = exams.filter((e) => (category === "全部" || e.category === category) && (!q || e.name.toLowerCase().includes(q)));
   return (
     <>
       <div className="catalog-tools">
-        <input className="input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`检索 ${exams.length} 项检查，如 血常规`} aria-label="检索检查" />
+        <input type="search" ref={search} className="input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`检索 ${exams.length} 项检查，如 血常规`} aria-label="检索检查" />
+        <span role="status" className="faint num">{shown.length} 项</span>
       </div>
       <div className="chips" role="group" aria-label="检查分类">
         {categories.map((c) => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}
       </div>
-      <div className="catalog-list">
-        {shown.length === 0 ? <div className="empty">没有匹配的检查，换个名称试试</div> : shown.map((e) => (
+      <div className="catalog-list" ref={list}>
+        {shown.length === 0 ? <div className="empty empty-action">
+          <p>当前分类下没有匹配的检查。</p>
+          <button className="btn" onClick={() => { setQuery(""); setCategory("全部"); search.current?.focus(); }}>清除筛选</button>
+        </div> : shown.map((e) => (
           <div key={e.exam_id} className="cat-row">
             <div style={{ minWidth: 0 }}><span className="cat-name">{e.name}</span><span className="cat-sub">{e.category}</span></div>
             <span className="cost">¥{e.cost}</span>
@@ -270,7 +277,25 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   const orderExam = useCallback((e: CatalogExam) => act("order", "order_exam", { exam_id: e.exam_id }, `已开单：${e.name}`), [act]);
   const [latency, setLatency] = useState<number | null>(null);
   const log = useRef<HTMLDivElement>(null);
-  useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [state.events.length, busy]);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const [readingHistory, setReadingHistory] = useState(false);
+  const scrollLatest = useCallback(() => {
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, []);
+  useLayoutEffect(() => {
+    const field = input.current;
+    if (!field) return;
+    field.style.height = "auto";
+    field.style.height = `${field.scrollHeight + 2}px`;
+  }, [question]);
+  useLayoutEffect(() => {
+    if (readingHistory || !log.current) return;
+    scrollLatest();
+    // The log can shrink when a long question wraps or voice controls appear.
+    const observer = new ResizeObserver(scrollLatest);
+    observer.observe(log.current);
+    return () => observer.disconnect();
+  }, [readingHistory, scrollLatest, state.events.length, busy]);
   useEffect(() => {
     try {
       if (sealed || !question) sessionStorage.removeItem(draftKey);
@@ -283,6 +308,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   const ask = () => {
     const q = question.trim();
     if (!q || sealed || busy || voice.capturing) return;
+    setReadingHistory(false);
     voice.beforeSend();
     setAskError(null);
     setLatency(null);
@@ -324,15 +350,21 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   return (
     <div className="work">
       <section className="panel dialog" aria-label="问诊记录">
-        <div className="panel-head"><h3>问诊</h3><span className="faint" title={latency !== null ? `应答 ${(latency / 1000).toFixed(1)} 秒` : undefined}>已问 {state.events.filter((e) => e.action === "ask").length} 项</span></div>
+        <div className="panel-head"><h3>问诊</h3>
+          <div className="row">
+            {readingHistory && <button className="btn btn-link" onClick={() => { scrollLatest(); log.current?.focus({ preventScroll: true }); }}>回到最新</button>}
+            <span className="faint num" title={latency !== null ? `应答 ${(latency / 1000).toFixed(1)} 秒` : undefined}>已问 {state.events.filter((e) => e.action === "ask").length} 次</span>
+          </div>
+        </div>
         {!coverage.hint_denied && <div className="coverage" title={coverage.notice}>
           <span>问诊结构 {coverage.covered}/{coverage.total}</span>
           {coverage.domains.map((d) => <span key={d.domain} className={d.asked ? "on" : "off"} title={d.asked ? "" : d.hint}>{d.label}</span>)}
         </div>}
-        <div className="dialog-log" ref={log} aria-live="polite">
+        <div className="dialog-log" ref={log} role="log" aria-label="对话与检查记录" tabIndex={0} aria-live="polite"
+          onScroll={({ currentTarget: el }) => setReadingHistory(el.scrollHeight - el.clientHeight - el.scrollTop > 32)}>
           {state.events.length === 0 && <div className="empty">尚无记录。{!coverage.hint_denied && "从患者的主诉问起。"}</div>}
           {state.events.map((e) => <Line key={e.event_id} event={e} replay={voice.replay(e)} examName={examNames.get(e.event_id)} />)}
-          {busy === "ask" && latency === null && <div className="turn patient"><span className="who">患者</span><span className="text faint">…</span></div>}
+          {busy === "ask" && latency === null && <div className="turn patient"><span className="who">患者</span><span className="text faint">正在回答…</span></div>}
         </div>
         {askError && <Msg tone="warn">{askError.unconfirmed
           ? "未收到本次提问的结果。输入已保留，请先原样重试以确认记录。"
@@ -346,9 +378,14 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           </select></label>}
         {voice.controls}
         <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(); }}>
-          <input className="input" placeholder={sealed ? "已提交，只读" : "输入问诊内容，回车发送"} value={question} disabled={sealed || voice.capturing}
+          <textarea ref={input} className="input" rows={1} enterKeyHint="send" placeholder={sealed ? "已提交，只读" : "输入问诊内容，回车发送"}
+            title="回车发送，Shift + 回车换行" onKeyDown={e => {
+              if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
+              e.preventDefault();
+              if (!e.repeat) ask();
+            }} value={question} disabled={sealed || voice.capturing}
             onChange={(e) => { voice.stop(); edit(e.target.value); }} aria-label="问诊内容" autoComplete="off" />
-          <button className="btn btn-primary" style={{ height: 34 }} disabled={sealed || voice.capturing || !question.trim() || busy !== null}>发送</button>
+          <button className="btn btn-primary" disabled={sealed || voice.capturing || !question.trim() || busy !== null}>发送</button>
         </form>
       </section>
       <div className="stack">
@@ -382,7 +419,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
             {state.orders.map((o, i) => {
               const verdict = o.classification ? CLASSIFICATION[o.classification] : null;
               return (
-                <div key={i} className={`order ${o.state}`}>
+                <div key={i} className={`order ${o.state} ${verdict?.tone || ""}`}>
                   <div className="spread"><b style={{ fontWeight: 600 }}>{o.exam_name}</b>
                     <span className={`status ${o.state === "ready" ? (verdict ? verdict.tone : "ok") : o.state === "pending" ? "warn" : "bad"}`}>
                       {o.state === "ready" ? (verdict ? verdict.label : ORDER_STATE.ready) : (ORDER_STATE[o.state] || o.state)}
@@ -404,7 +441,7 @@ function Line({ event: e, examName, replay }: { event: TrainingEvent; replay: Re
   if (e.action === "ask") {
     const answer = e.result.answer || "";
     return <>
-      <div className="turn doctor"><span className="who">医生</span><span>{e.intent}<span className="meta">#{e.seq}　{e.sim_time}分</span></span></div>
+      <div className="turn doctor"><span className="who">医生</span><span className="text">{e.intent}<span className="meta">#{e.seq}　{e.sim_time}分</span></span></div>
       <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who">患者{replay}</span><span className="text">{answer}</span></div>
     </>;
   }

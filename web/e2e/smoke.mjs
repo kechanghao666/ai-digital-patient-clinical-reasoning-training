@@ -155,6 +155,21 @@ try {
   await step(`问诊 ${questions.length} 轮全部得到回答`, answers.length === questions.length && fallbacks === 0, `兜底 ${fallbacks}`);
   const catalogSize = await page.locator(".cat-row").count();
   await step("检查从全院目录选择，不预先给出答案", catalogSize >= 40, `目录 ${catalogSize} 项`);
+  if (!RECORD && !scenario) {
+    const field = page.getByLabel("问诊内容");
+    await field.fill("症状什么时候开始？");
+    await field.press("Shift+Enter");
+    await field.pressSequentially("CT");
+    await step("换行保留草稿，不提前发送", (await field.inputValue()).includes("\nCT") && await page.locator(".turn.doctor").count() === questions.length);
+    await field.fill("");
+    await page.getByLabel("检索检查").fill("腹部ct");
+    await page.locator(".cat-name", { hasText: "腹部CT" }).first().waitFor();
+    await page.getByLabel("检索检查").fill("不存在的检查");
+    await page.getByRole("button", { name: "清除筛选" }).click();
+    await step("检查名称忽略大小写，清除筛选后恢复完整目录", await page.locator(".cat-row").count() === catalogSize);
+    await page.locator(".dialog-log").evaluate(el => { el.scrollTop = 0; });
+    await page.getByRole("button", { name: "回到最新" }).waitFor();
+  }
   // An unrelated, costly exam is ordered on purpose to exercise the stewardship deduction.
   const exams = scenario ? scenario.orders.map(o => opened.options.exams.find(e => e.exam_id === o.catalog_id).name) : ["心电图", "肌钙蛋白", "腹部CT"];
   for (const exam of exams) {
@@ -164,6 +179,15 @@ try {
     await row.locator(".done").waitFor();
   }
   await page.getByLabel("检索检查").fill("");
+  if (!RECORD && !scenario) {
+    const log = page.locator(".dialog-log");
+    await step("开单不打断历史阅读", await log.evaluate(el => el.scrollTop < 5));
+    await page.getByRole("button", { name: "回到最新" }).click();
+    await step("回到最新显示最近的检查", await log.evaluate(el => el.scrollHeight - el.scrollTop - el.clientHeight <= 2));
+    await log.scrollIntoViewIfNeeded();
+    await settle();
+    await shot("05a-conversation");
+  }
   Object.assign(sessionEvidence, { exam_orders: opened.options.exams.filter(e => exams.includes(e.name)).map(e => ({ exam_id: e.exam_id, name: e.name })) });
   let remaining = scenario ? scenario.events.find(e => e.action === "wait").result.advanced_minutes : 60;
   for (const minutes of [60, 30, 15, 10, 5]) {
@@ -286,6 +310,29 @@ try {
   await page.goto(BASE + "/#/tasks");
   await settle();
   await shot("09-tasks-390", true);
+  if (!RECORD && !scenario) {
+    await page.getByRole("button", { name: "查看已完成任务" }).click();
+    const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+      [...document.querySelectorAll(".compact-list")].every(table => table.parentElement.scrollWidth <= table.parentElement.clientWidth + 1));
+    await settle();
+    await shot("09b-completed-390");
+    await step("手机已完成任务可直接复盘", await fits());
+    await page.getByRole("button", { name: "查看复盘" }).click();
+    const appeal = page.getByRole("button", { name: "提异议" }).first();
+    await step("窄屏失分项标题与分数分列显示", await page.locator(".compact-list .list-state").first().evaluate(cell => {
+      const heading = cell.parentElement.querySelector(".list-heading").getBoundingClientRect();
+      const score = cell.getBoundingClientRect();
+      return heading.width > 0 && score.left >= heading.right && score.right <= innerWidth;
+    }));
+    await appeal.click();
+    const field = page.getByRole("textbox", { name: "异议说明（教师复核时可见）" });
+    await step("异议就地展开，焦点进入说明框", await fits() && await field.evaluate(el => el === document.activeElement));
+    await page.locator(".appeal-form").scrollIntoViewIfNeeded();
+    await shot("09c-appeal-390");
+    await page.locator(".appeal-form").getByRole("button", { name: "取消" }).click();
+    await settle();
+    await step("取消后焦点返回原失分项", await appeal.evaluate(el => el === document.activeElement));
+  }
   await page.setViewportSize({ width: 1440, height: 900 });
   await logout();
 
@@ -298,7 +345,18 @@ try {
   const pendingRows = page.locator(".todo-table tbody tr");
   if (expectedReview) await pendingRows.filter({ hasText: publicCase }).first().waitFor();
   else await page.getByText("当前没有需要处理的事项。", { exact: true }).waitFor();
+  await settle();
   await shot("09a-teacher-todo");
+  if (!RECORD && expectedReview) {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.getByLabel("搜索待办").fill("没有此学生");
+    await page.getByRole("button", { name: "清除搜索" }).click();
+    await page.getByLabel("搜索待办").fill(publicCase.toLowerCase());
+    await pendingRows.first().waitFor();
+    await step("窄屏按病例搜索后复核入口无需横向滚动", await pendingRows.first().getByRole("button").evaluate(el => el.getBoundingClientRect().right <= innerWidth));
+    await shot("09d-todo-320", true);
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
   const counts = await page.locator(".todo-metrics .metric-card strong").allTextContents();
   await step("教师待办中心汇总真实复核事项", counts.join(",") === (expectedReview ? "1,0,1,0" : "0,0,0,0")
     && await pendingRows.count() === Number(expectedReview));

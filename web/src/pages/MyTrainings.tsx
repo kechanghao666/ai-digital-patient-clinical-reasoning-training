@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { get } from "../api";
 import { navigate } from "../App";
 import type { SessionSummary } from "../types";
@@ -12,9 +11,10 @@ const FEEDBACK: Record<string, [string, string]> = {
   local_rules: ["系统反馈", "info"],
 };
 
-export function MyTrainings() {
+export function MyTrainings({ filter: selection }: { filter: string | null }) {
   const { data, error, reload } = useLoad(() => get<SessionSummary[]>("/api/sessions"), []);
-  const [filter, setFilter] = useState<"all" | "open" | "sealed">("all");
+  const filter = selection === "open" || selection === "sealed" ? selection : "all";
+  const setFilter = (id: string) => navigate(id === "all" ? "/trainings" : `/trainings?filter=${id}`);
   if (!data) return <Loading error={error} onRetry={reload} />;
   const rows = data.filter((s) => filter === "all" || s.sealed === (filter === "sealed"));
   return (
@@ -27,21 +27,24 @@ export function MyTrainings() {
         </div>
       </div>
       <section className="panel">
-        {rows.length === 0 ? <div className="empty">暂无记录</div> : (
-          <div className="table-wrap"><table className="table">
+        {rows.length === 0 ? <div className="empty empty-action"><p>{data.length ? "没有符合筛选条件的训练。" : "暂无训练记录。"}</p>
+          {data.length ? <button className="btn" onClick={() => setFilter("all")}>查看全部训练</button>
+            : <button className="btn" onClick={() => navigate("/library")}>前往病例库</button>}
+        </div> : (
+          <div className="table-wrap"><table className="table compact-list">
             <thead><tr><th>训练编号</th><th>病例</th><th>主诉</th><th className="num">模拟用时</th><th className="num">操作数</th><th>状态</th><th>反馈</th><th /></tr></thead>
             <tbody>{rows.map((s) => {
               const [fbLabel, fbTone] = FEEDBACK[s.feedback_status || "none"] || FEEDBACK.none;
               return (
                 <tr key={s.session_id}>
-                  <td className="mono">{s.summary_id}</td>
-                  <td>{s.case.public_id} <span className="faint">v{s.case.version}</span><div className="faint">{s.case.specialty}</div></td>
-                  <td>{s.case.chief_complaint}</td>
-                  <td className="num">{s.sim_time_minutes} 分</td>
-                  <td className="num">{s.event_count}</td>
-                  <td>{s.sealed ? <span className={`status ${SCORE[s.score_status || ""]?.[1] || ""}`}>{SCORE[s.score_status || ""]?.[0] || "已完成"}</span> : <span className="status info">进行中</span>}</td>
-                  <td>{s.sealed ? <span className={`status ${fbTone}`}>{fbLabel}</span> : <span className="faint">—</span>}</td>
-                  <td className="num"><button className="btn" onClick={() => navigate(`/training/${s.session_id}`)}>{s.sealed ? "复盘" : "继续"}</button></td>
+                  <td className="mono" data-label="训练编号">{s.summary_id}</td>
+                  <td className="list-heading">{s.case.public_id} <span className="faint">v{s.case.version}</span><div className="faint">{s.case.specialty}</div></td>
+                  <td data-label="主诉">{s.case.chief_complaint}</td>
+                  <td className="num" data-label="模拟用时">{s.sim_time_minutes} 分</td>
+                  <td className="num" data-label="操作数">{s.event_count}</td>
+                  <td className="list-state">{s.sealed ? <span className={`status ${SCORE[s.score_status || ""]?.[1] || ""}`}>{SCORE[s.score_status || ""]?.[0] || "已完成"}</span> : <span className="status info">进行中</span>}</td>
+                  <td data-label="反馈">{s.sealed ? <span className={`status ${fbTone}`}>{fbLabel}</span> : <span className="faint">—</span>}</td>
+                  <td className="num list-actions"><button className="btn" onClick={() => navigate(`/training/${s.session_id}`)}>{s.sealed ? "复盘" : "继续"}</button></td>
                 </tr>);
             })}</tbody>
           </table></div>

@@ -23,6 +23,7 @@ export function StudentHome() {
   const open = data.tasks.filter((t) => t.status !== "completed" || t.open_session_id);
   const sealed = data.sessions.filter((s) => s.sealed);
   const scored = sealed.filter((s) => s.score_status === "complete" || s.score_status === "needs_review");
+  const ratios = data.tasks.flatMap((t) => t.best_ratio == null ? [] : [t.best_ratio]);
   const start = (task: Task) => run(task.id, async () => {
     const result = await request<{ session_id: string }>("POST", `/api/assignments/${enc(task.id)}/start`);
     navigate(`/training/${result.session_id}`);
@@ -35,25 +36,25 @@ export function StudentHome() {
     <div className="metric-grid student-metrics">
       <button className="metric-card" onClick={() => navigate("/tasks")}><span>待完成任务</span><strong>{open.length}</strong><small>按任务要求完成训练</small><i className="metric-icon"><Icon name="tasks"/></i></button>
       <button className="metric-card" onClick={() => navigate("/trainings")}><span>累计训练</span><strong>{data.sessions.length}</strong><small>全部训练记录</small><i className="metric-icon"><Icon name="history"/></i></button>
-      <button className="metric-card" onClick={() => navigate("/trainings")}><span>已完成</span><strong>{sealed.length}</strong><small>已封存训练</small><i className="metric-icon"><Icon name="check"/></i></button>
+      <button className="metric-card" onClick={() => navigate("/trainings?filter=sealed")}><span>已完成</span><strong>{sealed.length}</strong><small>已封存训练</small><i className="metric-icon"><Icon name="check"/></i></button>
       <button className="metric-card" onClick={() => navigate("/library")}><span>开放病例</span><strong>{data.cases.length}</strong><small>覆盖多学科临床情境</small><i className="metric-icon"><Icon name="library"/></i></button>
     </div>
     <div className="home-columns">
       <Panel title="继续学习" actions={<button className="btn btn-link" onClick={() => navigate("/tasks")}>全部任务 <Icon name="arrow" size={14}/></button>}>
         {open.length === 0 ? <div className="empty">当前没有待完成任务，可以从病例库开始自主练习。</div> : <div className="task-card-list">{open.slice(0, 4).map((task) => <article className="task-card" key={task.id}>
-          <div className="task-card-top"><span className="case-code">{task.case_public_id}</span><span className={`status ${task.status === "in_progress" ? "info" : "warn"}`}>{task.open_session_id ? "进行中" : "待开始"}</span></div>
+          <div className="task-card-top"><span className="case-code">{task.case_public_id}</span><span className={`status ${task.open_session_id ? "info" : "warn"}`}>{task.open_session_id ? "进行中" : "待开始"}</span></div>
           <h3>{task.title}</h3><p>{task.case.title} · {task.case.specialty}</p>
-          <div className="task-card-foot"><span><Icon name="clock" size={14}/>{task.due_date ? `截止 ${task.due_date}` : "不限时间"}</span><button className="btn btn-primary" disabled={!task.case.available || busy !== null} onClick={() => start(task)}>{task.open_session_id ? "继续训练" : "开始训练"}</button></div>
+          <div className="task-card-foot"><span><Icon name="clock" size={14}/>{task.due_date ? `截止 ${task.due_date}` : "不限时间"}</span><button className="btn btn-primary" disabled={(!task.case.available && !task.open_session_id) || busy !== null} onClick={() => start(task)}>{task.open_session_id ? "继续训练" : "开始训练"}</button></div>
         </article>)}</div>}
       </Panel>
       <Panel title="学习概览">
         <div className="learning-progress"><div className="progress-ring" style={{ "--progress": `${data.sessions.length ? Math.round(sealed.length / data.sessions.length * 100) : 0}%` } as React.CSSProperties}><span><strong>{data.sessions.length ? Math.round(sealed.length / data.sessions.length * 100) : 0}%</strong><small>完成率</small></span></div>
-          <div className="learning-facts"><p><span>已生成评分</span><strong>{scored.length} 次</strong></p><p><span>训练事件</span><strong>{data.sessions.reduce((n, s) => n + s.event_count, 0)} 条</strong></p><p><span>最好任务成绩</span><strong>{pct(Math.max(0, ...data.tasks.map((t) => t.best_ratio || 0)))}</strong></p></div></div>
+          <div className="learning-facts"><p><span>已生成评分</span><strong>{scored.length} 次</strong></p><p><span>训练事件</span><strong>{data.sessions.reduce((n, s) => n + s.event_count, 0)} 条</strong></p><p><span>最好任务成绩</span><strong>{pct(ratios.length ? Math.max(...ratios) : null)}</strong></p></div></div>
         <div className="study-tip"><Icon name="score"/><p><strong>训练建议</strong><span>先完整采集病史，再选择检查；每一条诊断与处置都应能回到事件证据。</span></p></div>
       </Panel>
     </div>
     <Panel title="最近训练" flush actions={<button className="btn btn-link" onClick={() => navigate("/trainings")}>查看全部 <Icon name="arrow" size={14}/></button>}>
-      {data.sessions.length === 0 ? <div className="empty">还没有训练记录。</div> : <div className="table-wrap"><table className="table"><thead><tr><th>病例</th><th>科室</th><th>模拟时间</th><th>状态</th><th/></tr></thead><tbody>{data.sessions.slice(0, 5).map((s) => <tr key={s.session_id}><td><strong>{s.case.public_id}</strong><div className="faint">{s.case.title}</div></td><td>{s.case.specialty}</td><td>{s.sim_time_minutes} 分钟</td><td><span className={`status ${s.sealed ? "ok" : "info"}`}>{s.sealed ? "已完成" : "进行中"}</span></td><td><button className="btn" onClick={() => navigate(`/training/${s.session_id}${s.sealed ? "/review" : ""}`)}>{s.sealed ? "查看复盘" : "继续训练"}</button></td></tr>)}</tbody></table></div>}
+      {data.sessions.length === 0 ? <div className="empty">还没有训练记录。</div> : <div className="table-wrap"><table className="table compact-list"><thead><tr><th>病例</th><th>科室</th><th>模拟时间</th><th>状态</th><th/></tr></thead><tbody>{data.sessions.slice(0, 5).map((s) => <tr key={s.session_id}><td className="list-heading"><strong>{s.case.public_id}</strong><div className="faint">{s.case.title}</div></td><td data-label="科室">{s.case.specialty}</td><td data-label="模拟时间">{s.sim_time_minutes} 分钟</td><td className="list-state"><span className={`status ${s.sealed ? "ok" : "info"}`}>{s.sealed ? "已完成" : "进行中"}</span></td><td className="list-actions"><button className="btn" onClick={() => navigate(`/training/${s.session_id}${s.sealed ? "/review" : ""}`)}>{s.sealed ? "查看复盘" : "继续训练"}</button></td></tr>)}</tbody></table></div>}
     </Panel>
   </div>;
 }

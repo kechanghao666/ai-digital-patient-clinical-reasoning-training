@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { enc, get, request } from "../api";
+import { Icon } from "../icons";
 import { navigate } from "../App";
 import { Loading, pct, useAction, useLoad } from "../ui";
 
@@ -15,8 +16,11 @@ const STATUS = { not_started: ["未开始", ""], in_progress: ["进行中", "inf
 
 function dueLabel(due: string | null) {
   if (!due) return { text: "不限", tone: "" };
-  const days = Math.ceil((new Date(due + "T23:59:59").getTime() - Date.now()) / 86400000);
+  const now = new Date();
+  const days = (Date.parse(due) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000;
   if (days < 0) return { text: `${due}（已截止）`, tone: "bad" };
+  if (days === 0) return { text: "今天截止", tone: "warn" };
+  if (days === 1) return { text: "明天截止", tone: "warn" };
   if (days <= 2) return { text: `${due}（剩 ${days} 天）`, tone: "warn" };
   return { text: due, tone: "" };
 }
@@ -42,26 +46,32 @@ export function Tasks() {
         </div>
       </div>
       <section className="panel">
-        {rows.length === 0 ? <div className="empty">{data.length ? "任务都已完成。" : "老师还没有布置任务，可以先到病例库自主练习。"}</div> : (
-          <div className="table-wrap"><table className="table">
+        {rows.length === 0 ? <div className="empty empty-action">
+          <Icon name={data.length ? "check" : "tasks"} size={28}/>
+          <p>{data.length ? "任务都已完成。" : "老师还没有布置任务，可以先到病例库自主练习。"}</p>
+          {data.length ? <button className="btn" onClick={() => setShow("all")}>查看已完成任务</button>
+            : <button className="btn" onClick={() => navigate("/library")}>前往病例库</button>}
+        </div> : (
+          <div className="table-wrap"><table className="table compact-list">
             <thead><tr><th>任务</th><th>病例</th><th>班级</th><th>截止日期</th><th>状态</th><th className="num">最好成绩</th><th /></tr></thead>
             <tbody>{rows.map((t) => {
               const due = dueLabel(t.due_date);
               const [label, tone] = STATUS[t.status];
               return (
                 <tr key={t.id}>
-                  <td><div style={{ fontWeight: 600 }}>{t.title}</div>
+                  <td className="list-heading"><strong>{t.title}</strong>
                     {t.assessment_mode === "exam" && <div className="faint">正式考核：开训冻结条件，提示已关闭</div>}
                     {t.note && <div className="faint">{t.note}</div>}</td>
-                  <td>{t.case_public_id}<div className="faint">{t.case.specialty}</div></td>
-                  <td>{t.class_name}</td>
-                  <td><span className={due.tone ? `status ${due.tone}` : ""}>{due.text}</span></td>
-                  <td><span className={`status ${tone}`}>{label}</span>{t.needs_review && <div className="faint">部分评分待教师复核</div>}</td>
-                  <td className="num">{pct(t.best_ratio)}</td>
-                  <td style={{ whiteSpace: "nowrap" }}>
+                  <td data-label="病例"><div>{t.case_public_id} <span className="faint">{t.case.specialty}</span></div></td>
+                  <td data-label="班级">{t.class_name}</td>
+                  <td data-label="截止日期"><span title={t.due_date || undefined} className={due.tone ? `status ${due.tone}` : ""}>{due.text}</span></td>
+                  <td className="list-state"><span className={`status ${tone}`}>{label}</span>{t.needs_review && <div className="faint">部分评分待教师复核</div>}</td>
+                  <td className="num" data-label="最好成绩">{pct(t.best_ratio)}</td>
+                  <td className="list-actions"><div className="row">
                     {t.latest_sealed_session_id && <button className="btn" onClick={() => navigate(`/training/${t.latest_sealed_session_id}`)}>查看复盘</button>}{" "}
                     <button className={`btn ${t.status === "completed" ? "" : "btn-primary"}`} disabled={(!t.case.available && !t.open_session_id) || busy !== null} onClick={() => start(t)}>
-                      {t.open_session_id ? "继续" : t.status === "completed" ? "再练一次" : "开始"}</button>
+                      {busy === t.id ? "正在进入…" : t.open_session_id ? "继续" : t.status === "completed" ? "再练一次" : "开始"}</button>
+                    </div>
                     {!t.case.available && <div className="faint">{t.case.unavailable_reason === "stopped"
                       ? t.open_session_id ? "该版本已停止新训练，已有训练可继续。" : "该版本已停止新训练，请联系教师重新选版。"
                       : t.case.unavailable_reason === "department_disabled"
