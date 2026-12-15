@@ -267,13 +267,20 @@ try {
   ok("建设优先级覆盖参考一级科室", await priority.locator("details").count() === 34);
   const basis = heading("评分环节依据");
   for (const [number, located, candidates, slug] of [
-    ["003", 5, 7, "stroke"], ["004", 4, 8, "pneumonia"], ["005", 2, 10, null], ["002", 7, 6, null],
+    ["003", 6, 6, "stroke"], ["004", 4, 8, "pneumonia"], ["005", 2, 10, null], ["002", 7, 6, null],
   ]) {
     await page.locator("button.list-item").filter({hasText:"CASE-" + number}).filter({hasText:"v2"}).click();
     await basis.getByText(new RegExp(`已定位 ${located} / 候选 ${candidates}`)).waitFor();
     const links = basis.locator(`a[href="https://www.nhlbi.nih.gov/health/${slug}/diagnosis"]`);
     ok("CASE-" + number + " 逐项裁定说明及新增来源", await basis.getByText(/待裁定项/).count() === candidates
        && (!slug || await links.count() === (number === "004" ? 3 : 1)));
+    if (number === "003") {
+      const item = id => basis.locator("tbody tr").filter({ has: page.getByText(id, { exact: true }) });
+      ok("CASE-003 已定位急诊路径，支持治疗仍为候选",
+        await item("stroke_pathway").getByText("已定位原文位置（待临床审核）", { exact: true }).count() === 1 &&
+        await item("stroke_pathway").getByText(/不表示已经实施/).count() === 1 &&
+        await item("supportive_care").getByText("仅有候选文献（待核对原文）", { exact: true }).count() === 1);
+    }
     if (number === "004") {
       for (const id of ["ex_cbc", "f_hx", "community_acquired_pneumonia"]) {
         const row = basis.locator("tbody tr").filter({has:page.getByText(id, {exact:true})});
