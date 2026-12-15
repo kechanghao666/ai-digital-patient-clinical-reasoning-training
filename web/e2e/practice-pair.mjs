@@ -87,6 +87,56 @@ try {
 
   // 第一次训练：偏题问诊 → 失分。会话经学生 API 令牌创建，页面继续训练。
   const studentHeaders = await apiLogin("pair_student", password);
+  if (process.env.PAIR_RECOVERY === "1") {
+    const created = await checked(await fetch(BASE+"/api/sessions?case_id=CASE-002", {method:"POST",headers:studentHeaders}));
+    const id = created.session_id;
+    const training = BASE+"/#/training/"+id;
+    const endpoint = BASE+"/api/sessions/"+id;
+    for (let n=0;n<80;n++) {
+      await checked(await fetch(endpoint+"/ask", {method:"POST", headers:{...studentHeaders,"Content-Type":"application/json"},
+        body:JSON.stringify({request_id:"long-"+n,question:n%2?"今天吃得下吗？":"有过敏史吗？"})}));
+    }
+    await page.goto(training);
+    await page.locator(".turn.patient").nth(79).waitFor();
+    step("80 轮问诊逐条渲染", await page.locator(".turn.doctor").count()===80);
+    await page.getByRole("tab",{name:"病历与诊断"}).click();
+    const note="重登前的病历草稿。".repeat(400);
+    await page.getByLabel("病历记录").fill(note);
+    await page.waitForFunction(()=>Object.values(sessionStorage).some(x=>x.includes("重登前的病历草稿")));
+    await page.addInitScript(() => {
+      const realFetch = window.fetch.bind(window);
+      const gate = new Promise(resolve => { window.releaseProfile = resolve; });
+      window.fetch = async (...args) => {
+        const response = await realFetch(...args);
+        if (response.url.endsWith("/api/auth/me")) {
+          await gate;
+          window.profileReturned = true;
+        }
+        return response;
+      };
+    });
+    await page.route(endpoint,route=>route.fulfill({status:401,json:{detail:"登录已失效"}}),{times:1});
+    const authFailure = page.waitForEvent("console", m => m.type()==="error" && m.text().includes("401"));
+    await page.reload();
+    const expected = (await authFailure).text();
+    await page.getByRole("textbox",{name:"账号",exact:true}).waitFor();
+    await page.evaluate(()=>window.releaseProfile());
+    await page.waitForFunction(()=>window.profileReturned);
+    const at = errors.indexOf(expected);
+    if (at !== -1) errors.splice(at,1);
+    await page.getByRole("textbox",{name:"账号",exact:true}).fill("pair_student");
+    await page.locator("input[type=password]").first().fill(password);
+    await page.getByRole("button",{name:"登录"}).click();
+    await page.waitForFunction(()=>sessionStorage.getItem("clinic.identity"));
+    await page.goto(training);
+    await page.getByRole("button",{name:"恢复病历与诊断草稿"}).click();
+    step("401 后原学生重登恢复长病历",await page.getByLabel("病历记录").inputValue()===note);
+    await Promise.all([page.waitForResponse(r=>r.url()===endpoint && r.ok()),
+      panel("病历记录").getByRole("button", {name:"保存",exact:true}).click()]);
+    const record = await checked(await fetch(endpoint,{headers:studentHeaders}));
+    step("恢复后重新保存并核对服务端",record.state.case_notes===note);
+    await page.goto(BASE+"/#/tasks");
+  }
   const start = performance.now();
   let last = start;
   metrics.motion = process.env.PAIR_REDUCED === "1" ? "reduce" : "default";

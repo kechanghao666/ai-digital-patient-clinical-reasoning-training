@@ -136,7 +136,11 @@ export function App() {
   const route = useRoute();
   useEffect(() => { const off = onIdentityChange(() => setLocal(getIdentity())); return () => { off(); }; }, []);
   useEffect(() => {
-    if (identity?.mode === "local") get("/api/auth/me").then((user) => setIdentity({ ...identity, user })).catch(() => setIdentity(null));
+    if (identity?.mode !== "local") return;
+    // The session may have expired or changed while the profile was in flight.
+    get("/api/auth/me").then(user => {
+      if (getIdentity() === identity) setIdentity({ ...identity, user });
+    }).catch(() => { if (getIdentity() === identity) setIdentity(null); });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const logout = async () => {
     if (identity?.mode === "local") await request("POST", "/api/auth/logout").catch(() => undefined);

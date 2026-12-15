@@ -43,6 +43,7 @@ function describe(status: number, body: any): string {
 }
 
 export async function request<T = any>(method: string, path: string, body?: unknown): Promise<T> {
+  const sentAs = identity;
   let response: Response;
   try {
     response = await fetch(path, { method, headers: headers(), body: body === undefined ? undefined : JSON.stringify(body) });
@@ -53,18 +54,19 @@ export async function request<T = any>(method: string, path: string, body?: unkn
   let data: any = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
   if (!response.ok) {
-    if (response.status === 401 && identity?.mode === "local" && !path.startsWith("/api/auth/")) setIdentity(null);
+    if (response.status === 401 && identity?.token === sentAs?.token && identity?.mode === "local" && !path.startsWith("/api/auth/")) setIdentity(null);
     throw new ApiError(response.status, describe(response.status, data), data?.detail);
   }
   return data as T;
 }
 
 export async function voiceRequest(url: string, signal: AbortSignal, audio?: Int16Array<ArrayBuffer>) {
+  const sentAs = identity;
   const h = headers();
   if (audio) h["Content-Type"] = "audio/pcm";
   const res = await fetch(url, { method: audio ? "POST" : "GET", headers: h, body: audio, signal, cache: "no-store" });
   if (!res.ok) {
-    if (res.status === 401 && identity?.mode === "local") setIdentity(null);
+    if (res.status === 401 && identity?.token === sentAs?.token && identity?.mode === "local") setIdentity(null);
     throw new ApiError(res.status, describe(res.status, await res.json().catch(() => null)));
   }
   return res;
