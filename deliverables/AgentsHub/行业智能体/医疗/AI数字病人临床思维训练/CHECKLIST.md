@@ -1,8 +1,8 @@
 # 课题 1 复验清单
 
-固定安装版 `8f52f24` 的 GitHub [推送检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49808309918)与 [PR 检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49808320801)均通过，覆盖后端、浏览器演练与依赖审计。活动组是否认可该渠道，以评审答复为准。
+安装版在本地完成五例师生浏览器流程（模拟器），测试报告记录首次失败与修复。远端结果按[推送检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49879671945)、[PR 检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49879686459)和[恢复演练](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49879671521)核对。下表中的历史平台批次不代表本次重新调用。
 
-[固定源码 8f52f24](https://gitcode.com/kechanghao/AgentsHub/tree/8f52f246b8b631d83e83b3cf5f103ec07cfdba54) · [导入步骤](IMPORT.md) · [分批记录](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/evidence/2026-12-16-delivery/README.md) · [现场方案](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/acceptance-plan.md)
+[固定源码 23f4652](https://gitcode.com/kechanghao/AgentsHub/tree/23f4652c60141b7498d10109090902016d2f5659) · [导入步骤](IMPORT.md) · [分批记录](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/evidence/2026-12-16-delivery/README.md) · [现场方案](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/acceptance-plan.md)
 
 ## 在工程根目录复核
 
@@ -18,13 +18,13 @@
 
 | 项目 | 已记录结果 | 需要核验 |
 |---|---|---|
-| 五个专科 | [真实平台五例](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/evidence/2026-12-16-nexent-followup/README.md)完成问诊至反馈 | 干净环境一次部署，现场随机至少 3 条用例、专项随机 1 例 |
-| 20 轮问答 | [两组首测](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/evidence/2026-12-15-submission/README.md)各 18/20，修正后同题各 20/20 | 评审对照设定，至少 19/20 一致 |
-| 评分 | [合成师生演练](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/evidence/2026-12-16-score-simulation/README.md)为 11/15 和 14/15 | 至少 3 名学生与教师独立分项对照 ≥85%；演练适用性待确认 |
-| 错误决策 | [五例三类错误](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/evidence/2026-12-15-default-decisions/README.md)触发及定位 15/15，正常误触发 0/15 | 核对事件、病情变化与反馈引用 |
-| 重复运行与时延 | [五批问诊](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/evidence/2026-12-16-close/README.md)首次正确且满足时限 95/120，末两批 48/48；[反馈](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/evidence/product-followup/README.md)末两批各 15/15 | 同输入独立运行三次方向一致；首字 ≤5 秒、完整 ≤60 秒。保留整批超时记录 |
-| 可选语音 | [转写及校对](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/voice.md) | 对照原话校正用药、数字、单位和否定词 |
+| 五个专科 | [真实平台五例](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/evidence/2026-12-16-nexent-followup/README.md)完成问诊至反馈 | 干净环境一次部署，现场随机至少 3 条用例、专项随机 1 例 |
+| 20 轮问答 | [两组首测](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/evidence/2026-12-15-submission/README.md)各 18/20，修正后同题各 20/20 | 评审对照设定，至少 19/20 一致 |
+| 评分 | [合成师生演练](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/evidence/2026-12-16-score-simulation/README.md)为 11/15 和 14/15 | 至少 3 名学生与教师独立分项对照 ≥85%；演练适用性待确认 |
+| 错误决策 | [五例三类错误](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/evidence/2026-12-15-default-decisions/README.md)触发及定位 15/15，正常误触发 0/15 | 核对事件、病情变化与反馈引用 |
+| 重复运行与时延 | [五批问诊](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/evidence/2026-12-16-close/README.md)首次正确且满足时限 95/120，末两批 48/48；[反馈](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/evidence/product-followup/README.md)末两批各 15/15 | 同输入独立运行三次方向一致；首字 ≤5 秒、完整 ≤60 秒。保留整批超时记录 |
+| 可选语音 | [转写及校对](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/voice.md) | 对照原话校正用药、数字、单位和否定词 |
 
-[工程报告](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/test-report.md)按提交和批次记录。仓库 CI 需核对对应安装版本的构建、测试和依赖审计。主仓合入后，在原 PR 或活动帖附合入链接申请验收。
+[工程报告](https://gitcode.com/kechanghao/AgentsHub/blob/23f4652c60141b7498d10109090902016d2f5659/docs/test-report.md)按提交和批次记录。仓库 CI 需核对对应安装版本的构建、测试和依赖审计。主仓合入后，在原 PR 或活动帖附合入链接申请验收。
 
 [课题 1 原始要求](https://gitcode.com/ModelEngine/AgentsHub/blob/main/需求包详情与交付要求.md#topic-01) · [活动公告](https://gitcode.com/org/ModelEngine/discussions/26)
