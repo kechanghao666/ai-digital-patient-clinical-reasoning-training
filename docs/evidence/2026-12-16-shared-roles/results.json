@@ -1,0 +1,165 @@
+{
+  "roles": [
+    {
+      "id": 23,
+      "name": "clinical_feedback_check_1215",
+      "version": 1,
+      "model_ids": [
+        4
+      ],
+      "published": true,
+      "available": true,
+      "override": null
+    },
+    {
+      "id": 12,
+      "name": "verify_delivery_patient_20261208",
+      "version": 2,
+      "model_ids": [
+        4
+      ],
+      "published": true,
+      "available": true,
+      "override": null
+    }
+  ],
+  "models": [
+    {
+      "id": 4,
+      "name": "spark-x2.6-4b",
+      "effort": null
+    }
+  ],
+  "synthetic": true,
+  "source_commit": "f7a0126",
+  "retries": [
+    {
+      "case": "CASE-003",
+      "post": 200,
+      "read": 200,
+      "source": "nexent",
+      "saved": 1
+    }
+  ],
+  "cases": [
+    {
+      "case": "CASE-001",
+      "version": 3,
+      "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+      "first": "complete",
+      "failure": null,
+      "score_readback": 14.0,
+      "turns": [
+        [
+          "feedback",
+          "finalized",
+          1
+        ],
+        [
+          "patient",
+          "finalized",
+          3
+        ]
+      ],
+      "feedback": "nexent",
+      "items": 5
+    },
+    {
+      "case": "CASE-002",
+      "version": 2,
+      "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+      "first": "complete",
+      "failure": null,
+      "score_readback": 17.0,
+      "turns": [
+        [
+          "feedback",
+          "finalized",
+          1
+        ],
+        [
+          "patient",
+          "finalized",
+          5
+        ]
+      ],
+      "feedback": "nexent",
+      "items": 5
+    },
+    {
+      "case": "CASE-003",
+      "version": 2,
+      "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+      "first": "failed",
+      "failure": {
+        "stage": "feedback",
+        "http_status": 504,
+        "label": null
+      },
+      "score_readback": 17.0,
+      "turns": [
+        [
+          "feedback",
+          "cancelled",
+          1
+        ],
+        [
+          "feedback",
+          "finalized",
+          1
+        ],
+        [
+          "patient",
+          "finalized",
+          6
+        ]
+      ],
+      "feedback": "nexent",
+      "items": 5
+    },
+    {
+      "case": "CASE-004",
+      "version": 2,
+      "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+      "first": "complete",
+      "failure": null,
+      "score_readback": 14.5,
+      "turns": [
+        [
+          "feedback",
+          "finalized",
+          1
+        ],
+        [
+          "patient",
+          "finalized",
+          4
+        ]
+      ],
+      "feedback": "nexent",
+      "items": 5
+    },
+    {
+      "case": "CASE-005",
+      "version": 2,
+      "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+      "first": "complete",
+      "failure": null,
+      "score_readback": 17.0,
+      "turns": [
+        [
+          "feedback",
+          "finalized",
+          1
+        ],
+        [
+          "patient",
+          "finalized",
+          4
+        ]
+      ],
+      "feedback": "nexent",
+      "items": 5
+    }
+  ]
+}
