@@ -76,7 +76,8 @@ class CaseStore:
     as one immutable-content file per version; only status, reviewer and review date change in place.
     """
 
-    def __init__(self, cases_dir: str | Path, teacher_dir: str | Path | None = None):
+    def __init__(self, cases_dir: str | Path, teacher_dir: str | Path | None = None, *, extended: bool = False):
+        self.extended = extended
         self.cases_dir = Path(cases_dir)
         self.teacher_dir = Path(teacher_dir) if teacher_dir else None
         self._cases: dict[tuple[str, int], CaseDefinition] = {}
@@ -95,6 +96,14 @@ class CaseStore:
                     raise CaseStoreError(f"duplicate fixture case version: {key}")
                 _check_identifiers(case, cases.values())
                 cases[key] = case
+            if self.extended:
+                from .specialty_cases import exercises
+                for case in exercises():
+                    key = (case.case_id, case.version)
+                    if key in cases:
+                        raise CaseStoreError(f"duplicate exercise: {key}")
+                    _check_identifiers(case, cases.values())
+                    cases[key] = case
             decisions = _exam_decisions(self.cases_dir, cases)
             if self.teacher_dir and self.teacher_dir.exists():
                 for path in sorted(self.teacher_dir.glob("*.json")):

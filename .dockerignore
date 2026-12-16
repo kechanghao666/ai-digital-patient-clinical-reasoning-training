@@ -1,6 +1,7 @@
 **
 !requirements.lock
 !backend/app/**/*.py
+!backend/app/specialty_cases.tsv
 !cases/*.json
 !cases/decisions/default.json
 !knowledge/**/*.json

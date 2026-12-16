@@ -560,6 +560,14 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         # Route each subject before combining so that one topic cannot suppress another.
         allowed = {f.fact_id for part in parts for f in classify_turn(state, part, visible)[0]}
         return [f for f in visible if f.fact_id in allowed], "fact" if allowed else "unconfigured"
+    followup = next((f for f in visible if f.fact_id == "f_followup" and f.answer_as_unit), None)
+    if followup and social is None:
+        # Keep ambiguous follow-ups on the immediately preceding symptom only.
+        prior = _last_answered_facts(state)
+        if prior in ({"f_cc"}, {"f_detail"}) and query in {"后来呢", "然后呢", "再说说", "还有呢"}:
+            return [followup], "fact"
+        if any(normalize(t) in query for t in followup.disclosure_triggers):
+            return [followup], "fact"
     siblings = SIBLING_HEALTH.fullmatch(query)
     if siblings:
         subjects = sibling_terms(siblings[1])

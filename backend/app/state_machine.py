@@ -159,12 +159,12 @@ class StateMachine:
 
     def _validate_action_payload(self, action: ActionKind, payload: dict) -> dict:
         if action == ActionKind.ORDER_EXAM:
-            if set(payload) != {"exam_id"}:
+            if set(payload) != {"exam_id"} and not (set(payload) == {"exam_id", "instant"} and payload["instant"] is True):
                 raise ValueError("order_exam payload must contain only exam_id")
             exam_id = payload.get("exam_id")
             if not isinstance(exam_id, str) or not exam_id:
                 raise ValueError("exam_id is required")
-            return {"exam_id": exam_id}
+            return dict(payload)
         if action == ActionKind.WAIT:
             if set(payload) != {"minutes"}:
                 raise ValueError("wait payload must contain only minutes")
@@ -263,6 +263,14 @@ class StateMachine:
                 raise ValueError("exam is not configured")
             lead_minutes = exam.return_after_minutes if exam is not None else entry.minutes
             exam_result = exam.result if exam is not None else exam_catalog.GENERIC_RESULT
+            instant = payload.get("instant", False)
+            if instant:
+                lead_minutes = 0
+                if exam is None:
+                    exam_result = exam_catalog.practice_report(
+                        case_def, entry, declining=state.clinical_state in {
+                            ClinicalState.DETERIORATING, ClinicalState.DETERIORATED,
+                        })
             # Record the canonical case exam id so rubric, rules and replay key off one identity.
             # Idempotency was already checked against the student's original request above.
             payload = {"exam_id": exam_id}
@@ -282,6 +290,8 @@ class StateMachine:
                 order.result = exam_result
                 response["state"] = order.state.value
                 response["ready_exam_ids"] = [exam_id]
+                if instant:
+                    response["practice_report"] = exam_result
             rule_id, revealed_fact_ids = self._apply_rules(state, f"order_exam:{exam_id}")
             if rule_id:
                 response.update(clinical_state=state.clinical_state.value,

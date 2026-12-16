@@ -71,6 +71,7 @@ export interface TrainingEvent {
   };
 }
 export interface Order {
+  report_rows?: {label: string; value: string; reference?: string; flag?: string}[];
   state: string; exam_name: string; category?: string; cost?: number; catalog_id?: string | null; ordered_sim_time: number; sample_sim_time: number; return_sim_time: number;
   result: string | null; viewed: boolean;
   // Server verdict for a *ready* order: normal/abnormal by the case's explicit negative value,

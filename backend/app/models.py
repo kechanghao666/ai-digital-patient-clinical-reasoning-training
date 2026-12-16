@@ -62,6 +62,7 @@ class Fact(BaseModel):
     content: str = Field(min_length=1, pattern=r"\S")
     field: str
     patient_known: bool = True
+    answer_as_unit: bool = Field(default=False, exclude_if=lambda value: not value)
     disclosure_triggers: list[str] = Field(default_factory=list)
     # Authoring metadata; disclosure always requires an explicit question or evolution event.
     disclosure_level: Literal["voluntary", "on_inquiry", "deep_inquiry"] = "on_inquiry"

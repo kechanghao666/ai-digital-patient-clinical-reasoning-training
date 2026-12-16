@@ -101,7 +101,7 @@ def _ready_exam_results(response: dict[str, Any], case: CaseDefinition) -> list[
     for exam_id in response.get("ready_exam_ids", []):
         exam = next((e for e in case.exams if e.exam_id == exam_id), None)
         results.append({"name": _exam_name(case, exam_id),
-                        "result": exam.result if exam is not None else exam_catalog.GENERIC_RESULT})
+                        "result": response.get("practice_report") or (exam.result if exam is not None else exam_catalog.GENERIC_RESULT)})
     return results
 
 
@@ -120,14 +120,38 @@ def safe_action_response(response: dict[str, Any], case: CaseDefinition) -> dict
     return result
 
 
-def _order_classification(case: CaseDefinition, order) -> str | None:
+def _order_classification(case: CaseDefinition, order, *, instant=False) -> str | None:
     if order.state == ExamState.NOT_CONFIGURED:
         return "not_provided"
     if order.state != ExamState.READY:
         return None
-    if not any(exam.exam_id == order.exam_id for exam in case.exams):
-        return "not_provided"
     result = (order.result or "").strip()
+    exam = next((e for e in case.exams if e.exam_id == order.exam_id), None)
+    if not exam:
+        entry = exam_catalog.find(order.exam_id)
+        if not entry or result in {"", exam_catalog.GENERIC_RESULT, exam_catalog.LEGACY_GENERIC_RESULT}:
+            return "not_provided"
+        if result.startswith(("不适用", "尿 hCG 定性阳性")):
+            return "undeterminable"
+        if "同龄参考范围" in result or (entry.name == "血常规" and result.startswith("白细胞 6.3×")):
+            return "normal"
+        return "normal" if result == exam_catalog.REFERENCE_REPORTS[entry.name] else "abnormal"
+    if not instant:
+        if result in {"正常", "正常范围", "未见明显异常"}:
+            return "normal"
+        if result in {"明显升高", "明显降低"} or result.endswith(("（偏低）", "（偏高）")):
+            return "abnormal"
+        return "undeterminable"
+    if result in {"未见出血", "未见红细胞"}:
+        return "undeterminable"
+    if result == exam.negative_explicit:
+        return "normal"
+    if case.case_id.startswith("SP-") and exam.exam_id == "ex_focus":
+        return "abnormal"
+    if result in {"II/III/aVF导联ST段抬高", "升高", "心房颤动", "阳性（强）", "代谢性酸中毒",
+                  "白细胞及中性粒细胞比例升高", "白细胞及中性粒细胞升高", "右下肺斑片状浸润影",
+                  "阑尾增粗并周围渗出"}:
+        return "abnormal"
     if result in {"正常", "正常范围", "未见明显异常"}:
         return "normal"
     if result in {"明显升高", "明显降低"} or result.endswith(("（偏低）", "（偏高）")):
@@ -135,7 +159,54 @@ def _order_classification(case: CaseDefinition, order) -> str | None:
     return "undeterminable"
 
 
+# Display only. Never infer a diagnosis or grade an order from the interval.
+_ADULT_RANGES = {
+    ("白细胞", "×10⁹/L"): (4.5, 11), ("血小板", "×10⁹/L"): (150, 400),
+    ("钾", "mmol/L"): (3.7, 5.2), ("钠", "mmol/L"): (135, 145),
+    ("氯", "mmol/L"): (98, 107), ("肌酐", "μmol/L"): (70.72, 106.08),
+    ("尿素", "mmol/L"): (2.14, 7.14),
+}
+_MEASUREMENT = re.compile(
+    r"(血红蛋白|白细胞|血小板|中性粒细胞|血钾|钾|钠|氯|肌酐|尿素|静脉血乳酸|乳酸|CRP|"
+    r"ALT|AST|总胆红素|白蛋白|PT|APTT|纤维蛋白原|指尖血糖|随机血糖|HbA1c|PCT|TSH|FT4|"
+    r"总胆固醇|甘油三酯|LDL-C|血淀粉酶|脂肪酶|BNP|AFP|CEA|CA19-9)"
+    r"\s*([0-9]+(?:\.[0-9]+)?)\s*(×10⁹/L|μmol/L|mmol/L|g/L|mg/L|%|s|U/L|pg/mL|ng/mL|mIU/L|pmol/L)(.*)"
+)
+
+
+def report_rows(case, order):
+    """Preserve free text and split only recognized analyte/value/unit triples."""
+    if order.state != ExamState.READY or not order.result:
+        return []
+    if order.result.startswith("不适用"):
+        return [{"label": "适用性", "value": order.result}]
+    category = _exam_meta(case, order.exam_id)[0]
+    if category == "影像" or _exam_name(case, order.exam_id).endswith(("超声", "造影", "MRI", "X线")):
+        return [{"label": "影像所见", "value": order.result}]
+    profile = _patient_profile(case)
+    adult = (profile["age"] or 0) >= 18 and case.case_id not in {"SP-0502", "SP-0503", "SP-0602"}
+    rows = []
+    for value in order.result.split("，"):
+        match = _MEASUREMENT.fullmatch(value)
+        if not match:
+            rows.append({"label": "所见", "value": value})
+            continue
+        name, number, unit, note = match.groups()
+        name = "钾" if name == "血钾" else name
+        row = {"label": name, "value": number + " " + unit + note}
+        interval = _ADULT_RANGES.get((name, unit))
+        if name == "血红蛋白" and unit == "g/L":
+            interval = (130, 180) if profile["sex"] == "男" else (120, 160)
+        if adult and interval:
+            low, high = interval
+            row.update(reference=f"{low}–{high} {unit}",
+                       flag="低" if float(number) < low else "高" if float(number) > high else "范围内")
+        rows.append(row)
+    return rows
+
+
 def project_state(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
+    immediate = {e.result.get("order_id") for e in state.events if "practice_report" in e.result}
     metas = [_exam_meta(case, order.exam_id) for order in state.orders]
     return {
         "exam_cost_total": sum(meta[1] for meta in metas),
@@ -159,7 +230,8 @@ def project_state(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
                 "return_sim_time": order.return_sim_time,
                 "result": (exam_catalog.GENERIC_RESULT if order.result == exam_catalog.LEGACY_GENERIC_RESULT
                            and exam_catalog.find(order.exam_id) else order.result),
-                "classification": _order_classification(case, order),
+                "classification": _order_classification(case, order, instant=order.order_id in immediate),
+                **({"report_rows": report_rows(case, order)} if order.order_id in immediate else {}),
                 "viewed": order.viewed,
             }
             for order, meta in zip(state.orders, metas)

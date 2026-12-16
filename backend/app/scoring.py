@@ -321,11 +321,16 @@ def _exam_stewardship(events, case) -> ScoreItem:
     def entry_of(exam_id: str):
         return exam_catalog.find(exam_id) or exam_catalog.entry_for_name(case_names.get(exam_id, ""))
 
+    practice = any("practice_report" in e.result for e in events)
+
+    if practice:
+        acceptable.update(exam_catalog.adjuncts(case))
+
     def tolerated(exam_id: str) -> bool:
         if exam_id in case_ids:
             return True
         entry = entry_of(exam_id)
-        return entry is not None and (entry.baseline or entry.name in acceptable
+        return entry is not None and ((entry.baseline and not practice) or entry.name in acceptable
                                       or any(a in acceptable for a in entry.aliases))
 
     orders = [e for e in events if e.action == ActionKind.ORDER_EXAM]
@@ -341,16 +346,28 @@ def _exam_stewardship(events, case) -> ScoreItem:
         entry = entry_of(event.payload.get("exam_id", ""))
         names.append(entry.name if entry else event.payload.get("exam_id", ""))
     score = max(0.0, 1.0 - STEWARDSHIP_PENALTY * len(extra))
+    meaningful = any(e.payload["exam_id"] in case_ids for e in orders)
+    if practice and not meaningful:
+        score = 0.0
     if not orders:
         reason, improvement = "未开立任何检查", "根据问诊结果有针对性地开立检查。"
         score = 0.0
+    elif practice and not meaningful:
+        reason = "未开立病例目标检查，检查合理性不得分" + ("；无关检查：" + "、".join(names) if names else "")
+        improvement = "结合主诉与鉴别诊断选择有针对性的检查。"
     elif extra:
         reason = f"开立了与本病例无关的检查 {len(extra)} 项：{'、'.join(names)}"
         improvement = "开单前先明确想验证或排除的诊断，只开能改变处理决策的检查，避免增加费用和等待时间。"
     else:
-        reason, improvement = "未开立与本病例无关的检查（常规基础检查不扣分）", ""
-    return ScoreItem(item_id=STEWARDSHIP_ITEM, stage="检查选择", hit=not extra and bool(orders), score=score,
-                     max_score=1.0, evidence_event_ids=[e.event_id for e in (extra or orders)],
+        reason, improvement = "未开立与本病例无关的检查（已按病例目标核对）", ""
+    optional = [entry_of(e.payload["exam_id"]).name for e in orders
+                if e.payload["exam_id"] not in case_ids and tolerated(e.payload["exam_id"])]
+    if practice and optional:
+        reason += "；辅助或排除性检查不扣分：" + "、".join(optional)
+    if practice and extra and meaningful:
+        reason += f"；合理性扣 {1 - score:g} 分（每项 0.25，最多 1 分）"
+    return ScoreItem(item_id=STEWARDSHIP_ITEM, stage="检查选择", hit=score == 1.0, score=score,
+                     max_score=1.0, evidence_event_ids=[e.event_id for e in (orders if practice else extra or orders)],
                      reason=f"{reason}（目录价合计约 {cost} 元）", improvement=improvement)
 
 
@@ -523,6 +540,16 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
 
         if hit:
             reason = "已找到符合条件的事件证据" if rubric.evidence_type != "ddx_evidence" or rubric.differential is None else reason
+        if (case.case_id.startswith("SP-") and case.version == 2 and
+                rubric.evidence_type == "treatment_execution" and hit):
+            earlier = [e for e in events if e.rule_id in {"deferred", "premature_closure", "late",
+                       "late_after_exam", "review_due", "result_due"}]
+            if earlier:
+                score_override = rubric.weight / 2
+                evidence = [e.event_id for e in earlier] + evidence
+                hit = False
+                reason = "已补做针对性评估；此前有延误或提前结束评估，保留一半处置分。"
+                improvement = "核对首次处置与异常出现的先后顺序，及时评估并记录复查计划。"
         score = score_override if score_override is not None else (rubric.weight if hit else 0.0)
         if improvement is None:
             improvement = "" if hit else _default_improvement(rubric)

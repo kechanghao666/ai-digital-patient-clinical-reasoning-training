@@ -209,8 +209,8 @@ const lead = (m: number) => m === 0 ? "即时" : m < 60 ? `${m}分钟` : m < 144
 // Server classification of a reported order, phrased for the student. A neutral medical tone:
 // "正常" reflects the case's own explicit negative value, never a medical verdict on the patient.
 const CLASSIFICATION: Record<string, { label: string; tone: string }> = {
-  normal: { label: "已回报·病例定义的正常值", tone: "ok" },
-  abnormal: { label: "已回报·偏离病例正常值", tone: "bad" },
+  normal: { label: "已回报·参考范围内", tone: "ok" },
+  abnormal: { label: "已回报·异常所见", tone: "bad" },
   undeterminable: { label: "已回报·无法自动判定正常或异常", tone: "warn" },
   not_provided: { label: "病例未提供", tone: "warn" },
 };
@@ -222,8 +222,8 @@ function nextArrival(orders: Order[]): { name: string; at: number } | null {
   return { name: next.exam_name, at: next.return_sim_time };
 }
 
-const ExamCatalog = memo(function ExamCatalog({ exams, active, disabled, onOrder }: {
-  exams: CatalogExam[]; active: Set<string>; disabled: boolean; onOrder: (exam: CatalogExam) => void;
+const ExamCatalog = memo(function ExamCatalog({ exams, active, disabled, onOrder, instant }: {
+  instant: boolean; exams: CatalogExam[]; active: Set<string>; disabled: boolean; onOrder: (exam: CatalogExam) => void;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("全部");
@@ -250,7 +250,7 @@ const ExamCatalog = memo(function ExamCatalog({ exams, active, disabled, onOrder
           <div key={e.exam_id} className="cat-row">
             <div style={{ minWidth: 0 }}><span className="cat-name">{e.name}</span><span className="cat-sub">{e.category}</span></div>
             <span className="cost">¥{e.cost}</span>
-            <span className="lead">{lead(e.minutes)}</span>
+            <span className="lead">{instant ? "即时" : lead(e.minutes)}</span>
             {active.has(e.exam_id) ? <span className="done">已开</span>
               : <button className="btn btn-sm" disabled={disabled} onClick={() => onOrder(e)}>开单</button>}
           </div>
@@ -275,7 +275,8 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   const [refreshFailed, setRefreshFailed] = useState(false);
   const [minutes, setMinutes] = useState(preferredMinutes);
   const active = useMemo(() => new Set(state.orders.filter((o) => o.state === "pending" || o.state === "ready").map((o) => o.catalog_id || "")), [state.orders]);
-  const orderExam = useCallback((e: CatalogExam) => act("order", "order_exam", { exam_id: e.exam_id }, `已开单：${e.name}`), [act]);
+  const instant = !data.history_coverage?.hint_denied;
+  const orderExam = useCallback((e: CatalogExam) => act("order", "order_exam", { exam_id: e.exam_id, ...(instant ? {instant: true} : {}) }, `${instant ? "已回报" : "已开单"}：${e.name}`), [act, instant]);
   const [latency, setLatency] = useState<number | null>(null);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -391,11 +392,16 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
         </form>
       </section>
       <div className="stack">
-        <Panel title="检查申请" flush actions={<span className="faint">按需开立，费用与等待时间计入评分</span>}>
-          <ExamCatalog exams={options.exams} active={active} disabled={sealed || busy !== null}
+        <Panel title="检查申请" flush actions={<span className="faint">{instant ? "开单即出模拟报告，按检查选择计分" : "按模拟时间回报"}</span>}>
+          {instant && state.orders.length > 0 && state.orders[state.orders.length - 1].result &&
+            <div className="order ready" role="status">
+              <b>最新报告 · {state.orders[state.orders.length - 1].exam_name}</b>
+              <div className="result">{state.orders[state.orders.length - 1].result}</div>
+            </div>}
+          <ExamCatalog instant={instant} exams={options.exams} active={active} disabled={sealed || busy !== null}
             onOrder={orderExam} />
           <div className="wait-bar">
-            <span className="small muted">等待</span>
+            <span className="small muted">模拟时间</span>
             <select className="select" value={minutes} disabled={sealed} onChange={(e) => setMinutes(Number(e.target.value))} aria-label="等待分钟">
               {waitOptions.map((m) => <option key={m} value={m}>{m} 分钟</option>)}
             </select>
@@ -418,7 +424,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
                 </div>
               );
             })()}
-            {state.orders.map((o, i) => {
+            {[...state.orders].reverse().map((o, i) => {
               const verdict = o.classification ? CLASSIFICATION[o.classification] : null;
               return (
                 <div key={i} className={`order ${o.state} ${verdict?.tone || ""}`}>
@@ -427,8 +433,14 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
                       {o.state === "ready" ? (verdict ? verdict.label : ORDER_STATE.ready) : (ORDER_STATE[o.state] || o.state)}
                     </span></div>
                   <div className="meta">开单 {o.ordered_sim_time} 分　回报 {o.return_sim_time} 分　¥{o.cost ?? "—"}</div>
-                  {o.result && <div className="result">{o.result}</div>}
-                  {o.classification === "undeterminable" && <div className="meta">判定缺口：回报未明确标注整体正常或异常，请结合临床判断已有结果。</div>}
+                  {o.report_rows?.length ? <table aria-label={o.exam_name + "模拟报告"}>
+                    <thead><tr><th>项目</th><th>结果与单位</th></tr></thead>
+                    <tbody>{o.report_rows.map((r, index) =>
+                      <tr key={index}><th scope="row">{r.label}</th><td>{r.value}
+                        {r.reference && <div className="meta">模拟参考 {r.reference} · <strong>{r.flag}</strong></div>}
+                      </td></tr>)}</tbody>
+                  </table> : o.result && <div className="result">{o.result}</div>}
+                  {o.classification === "undeterminable" && <div className="meta">请结合病史与其他检查判断。</div>}
                 </div>
               );
             })}

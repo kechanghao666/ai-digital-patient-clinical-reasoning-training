@@ -113,6 +113,8 @@ _SYMPTOM_QUERY = {
 
 def fact_fragments(fact: Fact) -> list[FactFragment]:
     """Split a stored fact into deterministic, source-derived answer atoms."""
+    if fact.answer_as_unit:
+        return [FactFragment(fact.fact_id, f"{fact.fact_id}#a1", fact.content.rstrip("。"), None)]
     clauses = [part.strip(_PUNCTUATION) for part in _BOUNDARY.split(fact.content) if part.strip(_PUNCTUATION)]
     atoms: list[tuple[str, str | None]] = []
     subject_scope: str | None = None
@@ -374,6 +376,10 @@ def select_answer_fragments(
     result: list[FactFragment] = []
     for fact in candidates:
         fragments = fact_fragments(fact)
+        # Single-topic lines already authorized by classify_turn.
+        if fact.answer_as_unit and not evidence:
+            result.extend(fragments)
+            continue
         if evidence:
             fragments = [fragment for fragment in fragments if evidence.search(fragment.content)]
         if opening:

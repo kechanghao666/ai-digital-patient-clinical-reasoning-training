@@ -58,7 +58,7 @@ from .accounts import AccountStore, build_router as build_auth_router
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CASE_STORE = CaseStore(ROOT / "cases", data_directory() / "teacher_cases")
+CASE_STORE = CaseStore(ROOT / "cases", data_directory() / "teacher_cases", extended=True)
 REPOSITORY = SessionRepository(data_directory() / "app.db")
 ACCOUNTS = AccountStore(data_directory() / "accounts.db")
 EXPORT_AUDIT = ExportAudit(data_directory() / "accounts.db")

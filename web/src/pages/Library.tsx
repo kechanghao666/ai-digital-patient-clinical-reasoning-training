@@ -42,7 +42,7 @@ export function Library() {
   return (
     <div className="stack-lg">
       <div className="page-title">
-        <h1>病例库</h1>
+        <h1>病例库 <small className="faint">{rows.length} 例</small></h1>
         <div className="row">
           <select className="select" style={{ width: 140 }} value={department} onChange={(e) => setDepartment(e.target.value)} aria-label="科室">
             <option value="">全部科室</option>
