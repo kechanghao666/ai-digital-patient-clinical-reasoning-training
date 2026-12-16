@@ -54,8 +54,8 @@ def model_profile(values, *, preset=False):
 def configuration():
     s = IntegrationSettings.from_env()
     return dict(directory=str(data_directory()), adapter=s.mode,
-                patient=[s.effective_patient_agent, s.patient_protocol],
-                feedback=[s.feedback_agent_name, s.feedback_protocol],
+                patient=[s.agent_for("patient", s.default_effort()), s.patient_protocol],
+                feedback=[s.agent_for("feedback", s.default_effort()), s.feedback_protocol],
                 timeout_seconds=s.total_timeout_s, configured_efforts=s.efforts(), chat_model_id=s.chat_model_id,
                 roles_configured=bool(s.uses_nexent and s.nexent_base_url and s.nexent_api_key and
                                       s.effective_patient_agent and s.feedback_agent_name and s.mcp_service_token),

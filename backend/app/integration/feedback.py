@@ -553,9 +553,10 @@ class FeedbackService:
             "再调用 submit_feedback，按病史采集、检查选择、鉴别诊断、诊断、治疗各提交一条评语，"
             "每条必须有非空改进建议，且引用的教学依据 stages 必须包含该环节；不得公布参考诊断或编造事件。"
         )
+        agent = self.settings.agent_for("feedback", effort)
         try:
             run = self.client().run(
-                agent_name=self.settings.feedback_agent_name,
+                agent_name=agent,
                 query=f"【系统回合】{query} turn_token 为 {token}。",
                 metadata={"turn_token": token, "role": "feedback"},
                 audit_metadata={"turn_id": turn.turn_id, "request_id": turn.turn_id,
@@ -599,6 +600,7 @@ class FeedbackService:
             "real_platform": True,
             "nexent_request_id": run.request_id,
             "requested_effort": effort,
+            "requested_agent": agent,
             "requested_model_id": self.settings.requested_model_id(effort),
             "turn_id": turn.turn_id,
             "conversation_id": run.conversation_id,

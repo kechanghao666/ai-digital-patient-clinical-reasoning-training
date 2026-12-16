@@ -121,3 +121,17 @@ def test_selected_models_require_full_config_without_leaking_values(tmp_path):
     assert not failures()
     env.update(OCR_MODEL="other", NEXENT_SPARK_LOW_ID="4")
     assert failures() == {"M10_profiles", "M13_ocr"}
+
+
+def test_preflight_role_pairs_reject_mixed_or_incomplete_routes(tmp_path):
+    env = valid_environment(tmp_path)
+    env.update(NEXENT_SPARK_NONE_ID="4", NEXENT_SPARK_LOW_PATIENT_AGENT="p1",
+               NEXENT_SPARK_LOW_FEEDBACK_AGENT="f1", NEXENT_SPARK_HIGH_PATIENT_AGENT="p2",
+               NEXENT_SPARK_HIGH_FEEDBACK_AGENT="f2")
+    def passes(**changes):
+        rows = check_environment({**env, **changes}, selected_models=True)
+        return all(row["ok"] for row in rows if row["name"] in ("M10_profiles", "effort_profiles"))
+    assert passes()
+    assert not passes(NEXENT_SPARK_LOW_ID="5")
+    assert not passes(NEXENT_SPARK_HIGH_FEEDBACK_AGENT="")
+    assert not passes(NEXENT_SPARK_HIGH_PATIENT_AGENT="p1")

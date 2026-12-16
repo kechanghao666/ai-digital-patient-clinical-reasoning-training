@@ -6,6 +6,31 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+LEVELS = ("none", "low", "high")
+
+
+def effort_agents_from_env(env):
+    """Published patient/feedback pairs for tenants using role-level overrides."""
+    pairs = []
+    for level in LEVELS:
+        prefix = "NEXENT_SPARK_" + level.upper()
+        patient = env.get(prefix + "_PATIENT_AGENT", "").strip()
+        feedback = env.get(prefix + "_FEEDBACK_AGENT", "").strip()
+        if patient or feedback:
+            pairs.append((level, patient, feedback))
+    return tuple(pairs)
+
+
+def validate_effort_agents(pairs, id_levels, patient, feedback):
+    used = set()
+    levels = set(id_levels)
+    for level, p, f in pairs:
+        if (level not in LEVELS or level in levels or not p or not f or p == f
+                or p == feedback or f == patient or p in used or f in used
+                or not p.isprintable() or not f.isprintable()):
+            raise ValueError("Each effort requires either a model ID or a distinct patient/feedback agent pair")
+        used.update((p, f))
+        levels.add(level)
 
 
 def data_directory() -> Path:
@@ -64,6 +89,7 @@ class IntegrationSettings:
     # Each ID is a separately configured Nexent profile of the same Spark model.
     effort_profiles: tuple[tuple[str, int], ...] = ()
     chat_model_id: int | None = None
+    effort_agents: tuple[tuple[str, str, str], ...] = ()
 
     @classmethod
     def from_env(cls) -> "IntegrationSettings":
@@ -95,11 +121,14 @@ class IntegrationSettings:
             ocr_api_key=os.getenv("OCR_API_KEY", ""),
             ocr_model=os.getenv("OCR_MODEL", "").strip(),
             chat_model_id=int(os.environ["NEXENT_CHAT_MODEL_ID"]) if os.getenv("NEXENT_CHAT_MODEL_ID") else None,
-            effort_profiles=tuple((level, int(value)) for level in ("none", "low", "high")
+            effort_agents=effort_agents_from_env(os.environ),
+            effort_profiles=tuple((level, int(value)) for level in LEVELS
                                   if (value := os.getenv("NEXENT_SPARK_" + level.upper() + "_ID"))),
         )
 
     def __post_init__(self):
+        validate_effort_agents(self.effort_agents, dict(self.effort_profiles),
+                               self.effective_patient_agent, self.feedback_agent_name)
         if self.chat_model_id is not None and (type(self.chat_model_id) is not int or self.chat_model_id < 1):
             raise ValueError("NEXENT_CHAT_MODEL_ID must be a positive tenant model ID")
         if self.effort_profiles and (
@@ -140,7 +169,16 @@ class IntegrationSettings:
         return "none" if self.chat_model_id is None and "none" in self.efforts() else None
 
     def efforts(self) -> list[str]:
-        return list(dict(self.effort_profiles)) if self.uses_nexent else []
+        configured = set(dict(self.effort_profiles)) | {row[0] for row in self.effort_agents}
+        return [level for level in LEVELS if self.uses_nexent and level in configured]
+
+    def agent_for(self, role: str, effort: str | None) -> str:
+        if role not in ("patient", "feedback"):
+            raise ValueError("Unknown teaching role")
+        for level, patient, feedback in self.effort_agents:
+            if self.uses_nexent and level == effort:
+                return patient if role == "patient" else feedback
+        return self.effective_patient_agent if role == "patient" else self.feedback_agent_name
 
     @property
     def embedding_enabled(self) -> bool:

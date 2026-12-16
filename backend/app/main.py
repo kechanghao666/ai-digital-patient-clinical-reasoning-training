@@ -139,8 +139,8 @@ def health() -> dict:
         "patient_adapter": settings.mode,
         "patient_protocol": settings.patient_protocol,
         "feedback_protocol": settings.feedback_protocol,
-        "patient_agent": settings.effective_patient_agent,
-        "feedback_agent": settings.feedback_agent_name,
+        "patient_agent": settings.agent_for("patient", settings.default_effort()),
+        "feedback_agent": settings.agent_for("feedback", settings.default_effort()),
     }
 
 

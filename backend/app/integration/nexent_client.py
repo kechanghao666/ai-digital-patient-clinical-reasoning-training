@@ -295,7 +295,10 @@ class NexentClient:
         effort = (audit_metadata or {}).get("requested_effort")
         requested_model = self.settings.requested_model_id(effort)
         if effort is not None and requested_model is None:
-            raise NexentError("unavailable", "Unconfigured reasoning profile")
+            role = (metadata or {}).get("role")
+            if (effort not in self.settings.efforts() or role not in ("patient", "feedback")
+                    or agent_name != self.settings.agent_for(role, effort)):
+                raise NexentError("unavailable", "Unconfigured reasoning profile")
         if requested_model is not None:
             body["model_id"] = requested_model
         if metadata:

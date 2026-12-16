@@ -98,8 +98,8 @@ def model_descriptor_from_settings(settings) -> dict[str, Any]:
     """
     return {
         "mode": settings.mode,
-        "patient_agent_name": settings.effective_patient_agent,
-        "feedback_agent_name": settings.feedback_agent_name,
+        "patient_agent_name": settings.agent_for("patient", settings.default_effort()),
+        "feedback_agent_name": settings.agent_for("feedback", settings.default_effort()),
         "patient_protocol": settings.patient_protocol,
         "feedback_protocol": settings.feedback_protocol,
         "default_effort": settings.default_effort(),

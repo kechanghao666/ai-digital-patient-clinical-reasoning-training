@@ -56,9 +56,10 @@ class NexentPatientAdapter:
                                        first.missing_submission_detail([]))
             return True
 
+        agent = self.settings.agent_for("patient", request.reasoning_effort)
         try:
             run = self.client.run(
-                agent_name=self.settings.effective_patient_agent,
+                agent_name=agent,
                 query=query,
                 metadata={"turn_token": token, "role": "patient"},
                 audit_metadata={"turn_id": turn.turn_id, "request_id": turn.turn_id,
@@ -99,6 +100,7 @@ class NexentPatientAdapter:
             "real_platform": True,
             "nexent_request_id": run.request_id,
             "requested_effort": request.reasoning_effort,
+            "requested_agent": agent,
             "requested_model_id": self.settings.requested_model_id(request.reasoning_effort),
             "turn_id": turn.turn_id,
             "request_id": turn.request_id,

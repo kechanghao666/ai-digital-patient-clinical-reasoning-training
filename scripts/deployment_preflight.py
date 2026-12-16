@@ -13,6 +13,14 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 
+import sys
+sys.path.insert(0, str(ROOT / "backend"))
+try:
+    from app.integration.config import LEVELS, effort_agents_from_env, validate_effort_agents
+    from app.integration.selected_models import CHAT, TEACHER_MODELS
+finally:
+    sys.path.pop(0)
+
 
 def resolved_path(raw: str, default: Path) -> Path:
     value = Path(raw).expanduser() if raw else default
@@ -112,28 +120,25 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True,
         populated = sum(bool(env.get(field, "").strip()) for field in fields)
         add(f"optional_{feature}", populated in {0, len(fields)},
             "disabled or all three endpoint, credential and model fields configured", "warning")
-    effort_ids = [env.get(f"NEXENT_SPARK_{name}_ID", "") for name in ("NONE", "LOW", "HIGH")]
+    effort_ids = [env.get(f"NEXENT_SPARK_{name.upper()}_ID", "") for name in LEVELS]
+    pairs = effort_agents_from_env(env)
+    levels = {level for level, value in zip(LEVELS, effort_ids) if value}
     try:
+        validate_effort_agents(pairs, levels, patient_agent, env.get("NEXENT_FEEDBACK_AGENT", "").strip())
         selected = [int(value) for value in effort_ids if value]
         valid_ids = all(value > 0 for value in selected) and len(set(selected)) == len(selected)
     except ValueError:
         valid_ids = False
-    add("effort_profiles", valid_ids, "configured model IDs must be distinct positive integers")
+    add("effort_profiles", valid_ids, "Use distinct positive IDs or distinct published agent pairs, one route per level")
     shared = env.get("NEXENT_CHAT_MODEL_ID", "")
     valid_shared = shared.isascii() and shared.isdigit() and 0 < len(shared) < 20 and int(shared) > 0
     add("chat_model", not shared or valid_shared,
         "optional shared default must be a positive tenant model ID")
     if selected_models:
-        import sys
-        sys.path.insert(0, str(ROOT / "backend"))
-        try:
-            from app.integration.selected_models import CHAT, TEACHER_MODELS
-        finally:
-            sys.path.pop(0)
         add("M03_shared", valid_shared,
             f"Set NEXENT_CHAT_MODEL_ID for {CHAT}; verify tenant mapping separately")
-        add("M10_profiles", valid_ids and all(effort_ids),
-            "Three-profile test requires distinct NONE, LOW and HIGH IDs")
+        add("M10_profiles", valid_ids and len(levels) + len(pairs) == len(LEVELS),
+            "Three-profile test requires NONE, LOW and HIGH model IDs or published role pairs")
         for feature, fields in optional_groups.items():
             expected = TEACHER_MODELS[fields[-1]]
             missing = [key for key in fields if not env.get(key, "").strip()]

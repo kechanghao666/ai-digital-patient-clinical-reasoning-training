@@ -66,7 +66,8 @@ def configure(env, monkeypatch):
     monkeypatch.setattr(main, "RUNTIME", IntegrationRuntime(settings, httpx.MockTransport(env._handle)))
 
 
-def test_simultaneous_requests_keep_independent_profiles(tmp_path, monkeypatch):
+@pytest.mark.parametrize("role_routes", [False, True])
+def test_simultaneous_requests_keep_independent_profiles(tmp_path, monkeypatch, role_routes):
     gate = Barrier(2)
 
     def agent(request, body, service):
@@ -76,6 +77,11 @@ def test_simultaneous_requests_keep_independent_profiles(tmp_path, monkeypatch):
 
     env = Env(tmp_path, monkeypatch, agent)
     configure(env, monkeypatch)
+    if role_routes:
+        settings = replace(env.settings, mode="nexent", chat_model_id=4,
+                           effort_agents=(("low", "patient-low", "feedback-low"),
+                                          ("high", "patient-high", "feedback-high")))
+        monkeypatch.setattr(main, "RUNTIME", IntegrationRuntime(settings, httpx.MockTransport(env._handle)))
     owners = [env.headers, {"X-Owner-Id": "demo-second"}]
     ids = [env.client.post("/api/sessions?case_id=CASE-001", headers=h).json()["session_id"]
            for h in owners]
@@ -88,12 +94,39 @@ def test_simultaneous_requests_keep_independent_profiles(tmp_path, monkeypatch):
     with ThreadPoolExecutor(2) as pool:
         responses = list(pool.map(ask, [0, 1], ["low", "high"]))
     assert [r.status_code for r in responses] == [200, 200]
-    assert {b["meta_data"]["requested_effort"]: b["model_id"] for b in env.runs} == {"low": 31, "high": 32}
+    if role_routes:
+        assert all("model_id" not in b for b in env.runs)
+        assert {b["meta_data"]["requested_effort"]: b["agent_name"] for b in env.runs} == {
+            "low": "patient-low", "high": "patient-high"}
+    else:
+        assert {b["meta_data"]["requested_effort"]: b["model_id"] for b in env.runs} == {"low": 31, "high": 32}
     assert ask(0, "high").status_code == 409
     assert ask(0, "low").status_code == 200
     assert len(env.runs) == 2
     with pytest.raises(ValueError):
         replace(env.settings, effort_profiles=(("low", 1), ("high", 1)))
+
+
+def test_agent_routes_freeze_roles_and_refuse_changed_exam_feedback(tmp_path, monkeypatch):
+    env = Env(tmp_path, monkeypatch, select("f_pain_character"))
+    settings = replace(env.settings, effort_agents=(("none", "p0", "f0"),))
+    def install(current):
+        runtime = IntegrationRuntime(current, httpx.MockTransport(env._handle))
+        monkeypatch.setattr(main, "RUNTIME", runtime)
+        monkeypatch.setattr(runtime.assessment_conditions, "get",
+                            lambda _: {"assessment_mode": "exam", "model": frozen})
+
+    frozen = main.model_descriptor_from_settings(settings)
+    install(settings)
+    sid = _play_and_seal(env)
+    env.agent = feedback_agent()
+    path = f"/api/sessions/{sid}/feedback"
+    install(replace(settings, effort_agents=(("none", "p0", "f1"),)))
+    assert env.client.post(path, headers=env.headers, json={"request_id":"f"}).status_code == 409
+    install(settings)
+    assert env.client.post(path, headers=env.headers, json={"request_id":"f"}).status_code == 200
+    assert [run["agent_name"] for run in env.runs] == ["p0", "f0"]
+    assert all("model_id" not in run for run in env.runs)
 
 
 def test_default_profile_and_exam_drift(tmp_path, monkeypatch):
