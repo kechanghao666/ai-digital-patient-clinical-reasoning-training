@@ -101,3 +101,23 @@ def test_health_check_accepts_nexent_business_configuration(monkeypatch):
 
     monkeypatch.setattr("scripts.deployment_preflight.urlopen", lambda *_args, **_kwargs: Response())
     assert check_health("http://127.0.0.1:8000/health")["ok"]
+
+
+def test_selected_models_require_full_config_without_leaking_values(tmp_path):
+    from app.integration.selected_models import TEACHER_MODELS
+    env = valid_environment(tmp_path)
+
+    def failures():
+        results = check_environment(env, selected_models=True)
+        assert "secret-api-value" not in str(results)
+        return {r["name"] for r in results if not r["ok"] and r["name"].startswith("M")}
+
+    assert failures() == {"M03_shared", "M10_profiles", "M13_embedding", "M13_rerank", "M13_ocr"}
+    env.update(TEACHER_MODELS, NEXENT_CHAT_MODEL_ID="1", NEXENT_SPARK_NONE_ID="2",
+               NEXENT_SPARK_LOW_ID="3", NEXENT_SPARK_HIGH_ID="4")
+    for role in ("OCR", "EMBEDDING", "RERANK"):
+        env[role + "_BASE_URL"] = "https://example.test"
+        env[role + "_API_KEY"] = "secret-api-value"
+    assert not failures()
+    env.update(OCR_MODEL="other", NEXENT_SPARK_LOW_ID="4")
+    assert failures() == {"M10_profiles", "M13_ocr"}

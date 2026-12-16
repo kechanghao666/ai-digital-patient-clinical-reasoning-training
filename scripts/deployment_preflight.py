@@ -19,7 +19,7 @@ def resolved_path(raw: str, default: Path) -> Path:
     return (ROOT / value).resolve()
 
 
-def check_environment(env: Mapping[str, str], *, strict_production: bool = True) -> list[dict]:
+def check_environment(env: Mapping[str, str], *, strict_production: bool = True, selected_models: bool = False) -> list[dict]:
     checks: list[dict] = []
 
     def add(name: str, ok: bool, detail: str, level: str = "error") -> None:
@@ -120,8 +120,25 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True)
         valid_ids = False
     add("effort_profiles", valid_ids, "configured model IDs must be distinct positive integers")
     shared = env.get("NEXENT_CHAT_MODEL_ID", "")
-    add("chat_model", not shared or (shared.isascii() and shared.isdigit() and 0 < len(shared) < 20 and int(shared) > 0),
+    valid_shared = shared.isascii() and shared.isdigit() and 0 < len(shared) < 20 and int(shared) > 0
+    add("chat_model", not shared or valid_shared,
         "optional shared default must be a positive tenant model ID")
+    if selected_models:
+        import sys
+        sys.path.insert(0, str(ROOT / "backend"))
+        try:
+            from app.integration.selected_models import CHAT, TEACHER_MODELS
+        finally:
+            sys.path.pop(0)
+        add("M03_shared", valid_shared,
+            f"Set NEXENT_CHAT_MODEL_ID for {CHAT}; verify tenant mapping separately")
+        add("M10_profiles", valid_ids and all(effort_ids),
+            "Three-profile test requires distinct NONE, LOW and HIGH IDs")
+        for feature, fields in optional_groups.items():
+            expected = TEACHER_MODELS[fields[-1]]
+            missing = [key for key in fields if not env.get(key, "").strip()]
+            add("M13_" + feature, not missing and env.get(fields[-1], "").strip() == expected,
+                "Missing: " + ", ".join(missing) if missing else f"Expected {expected}")
     return checks
 
 
@@ -146,8 +163,10 @@ def main() -> int:
     parser.add_argument("--allow-development", action="store_true",
                         help="allow development APP_ENV while retaining local authentication and Nexent checks")
     parser.add_argument("--health-url", help="optionally inspect a running API /health endpoint")
+    parser.add_argument("--selected-models", action="store_true",
+                        help="check four selected model settings and three profiles, without inference")
     args = parser.parse_args()
-    checks = check_environment(os.environ, strict_production=not args.allow_development)
+    checks = check_environment(os.environ, strict_production=not args.allow_development, selected_models=args.selected_models)
     if args.health_url:
         checks.append(check_health(args.health_url))
     print(json.dumps({"ok": all(item["ok"] or item["level"] == "warning" for item in checks),

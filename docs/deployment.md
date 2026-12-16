@@ -203,3 +203,11 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 升级前停写并按上文备份、校验，在独立目录恢复。运行 python scripts/verify_release_restore.py local-only/check-upgrade --baseline 4af8abd 可在新目录复现合成双向演练。比对班级、任务、封存成绩、未完成训练和复核版本。升级失败时先停写，保留新写入的数据，核对旧程序能否读取新副本后再切换；不以旧快照覆盖后来提交的记录。该演练不代表不同数据库具备跨库原子性。
 
 问诊出现 502 时先核对服务端 patient_selection_failed 的 kind 和上游 HTTP。auth/403 应核实角色和租户模型授权，切回获准的角色默认配置后复测。504 查超时阶段；网络中断先回读训练，未确认时用原请求标识重试。平台首事件时间不等于可见正文，也不等于模型纯推理时间。服务端 patient_timing 分列平台总耗时、首事件、可信完成和本地持久化。平台 HTTP 200 后的流内错误需核对 turn_boundaries 与 turn_calls。若仅工作目录初始化失败，single 问诊及 compact 反馈在首秒内、无模型或工具事件、未可信提交时可复用原回合与总时限重试一次。反馈另查回合仍开放且无工具调用；workspace_retry_ms 非空须单列为恢复。
+
+## 四类模型联调前检查
+
+在已加载教学服务环境变量的终端执行：
+
+    python scripts/deployment_preflight.py --selected-models --health-url http://127.0.0.1:8000/health
+
+端口按实际实例替换。M03 检查双角色共用编号，M10 检查三档对照用的不同编号，M13 检查三项教师服务地址、授权字段和选定型号。此开关只用于完整联调；仅支持部分档位的租户仍可按普通部署运行。浏览器登录不会自动配置教学服务。通过后仍需核对平台实际型号、双用户请求及师生页面结果。
