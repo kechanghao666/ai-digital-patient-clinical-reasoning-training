@@ -8,7 +8,7 @@
 
 官方[交付 PR #254](https://gitcode.com/ModelEngine/AgentsHub/pull/254)已提交。[官方要求与待办](docs/官方要求核对.md)列出当前交付范围和验收指标。[现场步骤](docs/acceptance-plan.md)涵盖部署、随机演示、问答抽检与评分对照。
 
-[三阶段产品扩展清单](docs/产品扩展清单.md)记录 82 项研发与维护任务。可在 [GitHub PR #1](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/pull/1) 查看工程检查，在 [AtomGit 过程分支](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development) 查阅同一份源码。官方成果目录使用固定安装版本，验收以主仓合入和评审为准。
+[三阶段产品扩展清单](docs/产品扩展清单.md)记录 82 项研发与维护任务。可在 [GitHub PR #1](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/pull/1) 查看工程检查，在 [AtomGit 过程分支](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development) 查阅过程记录。各分支进度和[本地复查结果](docs/test-report.md)按提交分别记录。官方成果目录使用固定安装版本，验收以主仓合入和评审为准。
 
 ## 文档
 

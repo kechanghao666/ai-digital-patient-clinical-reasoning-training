@@ -1,5 +1,21 @@
 # 测试报告
 
+## 2026-12-16 · 本地功能版 6fad331
+
+本次在 Windows 本机对已安装依赖和当前工作树进行检查。[官方安装源码及分支差异](官方要求核对.md)另列。以下结果不替代该版本的远端 CI 或现场评审。
+
+| 检查 | 结果 |
+|---|---|
+| 全量自动化 | `python -B -m pytest -q --disable-warnings --tb=short -p no:cacheprovider`：1450 passed in 301.88s (0:05:01) |
+| 工程样本 | `python scripts/run_engineering_samples.py`：12/12，原数据库未变 |
+| 浏览器 | `python web/e2e/demo.py` 30/30；另以新目录加 `--practice-pair` 11/11。含断网长病历恢复、裁定、发布、再练与按班级返回。两批均用隔离模拟器，临时数据库已清除 |
+| 依赖与构建 | uv pip check 94 包兼容；pip-audit 检查 requirements.lock、npm audit 均未报已知漏洞。前端 typecheck 通过，隔离构建 6 个文件逐字节一致 |
+| 交付 | 双角色离线校验通过；[交付索引](evidence/2026-12-16-delivery/README.md)含 4 张截图和 317.3 秒演示。复算 GitHub 工作流列出的 6 组历史证据及 verify_product_followup.py，保留历史失败 |
+| 服务 | 8017、8018 的首页及 /health 均返回 200，问诊适配为 Nexent。此次未重新调用模型。[三档实测](evidence/2026-12-16-nexent-effort/README.md)反馈首次 2/3，低档 504 后重试成功，不能推断始终满足时限 |
+| 清理 | 删除 828 个未跟踪的可再生 Python 与 pytest 缓存文件（23,787,324 字节），逐项检查无残留。保留本地运行数据、私有配置、语音模型、历史构建与测试证据 |
+
+## 历史批次
+
 **产品扩展复验**　[逐批结果、失败与受限范围](evidence/product-followup/README.md)。281cc95 全量 1429 项通过。后续 c6c83cc 问诊及评分专项 195 项通过，分句两组复验 10/10、8/8（16 次实际模型提交，2 次无可用事实），最终浏览器固定问诊 24/24 首次达标。分批教师设置与流程 75/75、长问诊和重登 14/14。恢复容量后固定问诊 24/24；新增未提交恢复后首轮达标 23/24，正确并保存 24/24。共用模型另测 0/24；末两批五病例三轮各 15/15，十批合计 142/150。新增语音题串行与四线程均 2/12 逐字匹配。可用 `python scripts/verify_product_followup.py` 离线复算。
 
 **工程分支补测**　[真实 Nexent 肺炎问诊](evidence/2026-12-16-nexent-followup/README.md)首次 4/6，候选片段修正后三轮合计 18/18，五专科封存及反馈 5/5。官方 PR 原安装版为 `a19b0f2`，下列旧批次结果按原版本保留。
