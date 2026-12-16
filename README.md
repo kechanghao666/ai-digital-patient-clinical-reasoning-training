@@ -10,6 +10,8 @@
 
 [三阶段产品扩展清单](docs/产品扩展清单.md)记录 82 项研发与维护任务。可在 [GitHub PR #1](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/pull/1) 查看工程检查，在 [AtomGit 过程分支](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development) 查阅过程记录。各分支进度和[本地复查结果](docs/test-report.md)按提交分别记录。官方成果目录使用固定安装版本，验收以主仓合入和评审为准。
 
+[专科练习实测与限制](docs/evidence/specialty-practice/README.md)：132 个专科情境可选基础与进阶，均为合成练习。生产环境通过部署配置单独开放。
+
 ## 本地复现
 
 按部署指南安装锁定依赖后，在工程根目录执行：
