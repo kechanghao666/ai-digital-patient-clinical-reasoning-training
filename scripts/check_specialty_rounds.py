@@ -14,7 +14,7 @@ def run(folder, live, output):
     os.environ.update(APP_DATA_DIR=str(folder), APP_AUTH_MODE="demo", APP_ENV="development",
                       NEXENT_MODE="nexent" if live else "simulator")
     if live:
-        required = ["NEXENT_BASE_URL", "NEXENT_API_KEY", "MCP_SERVICE_TOKEN", "INTEGRATION_DB_PATH"]
+        required = ["NEXENT_FEEDBACK_AGENT", "NEXENT_BASE_URL", "NEXENT_API_KEY", "MCP_SERVICE_TOKEN", "INTEGRATION_DB_PATH"]
         missing = [key for key in required if not os.getenv(key)]
         if not any(os.getenv(key) for key in ("NEXENT_PATIENT_AGENT", "NEXENT_AGENT_NAME", "NEXENT_PATIENT_AGENT_SINGLE")):
             missing.append("NEXENT_PATIENT_AGENT")
@@ -37,7 +37,7 @@ def run(folder, live, output):
         for case_info in main.CASE_STORE.list_public():
             public = case_info["public_id"]
             case = main.CASE_STORE.get_by_public_id(public)
-            row = dict(public_id=public, version=case.version, passed=False, turns=0, live_receipts=0)
+            row = dict(public_id=public, version=case.version, passed=False, turns=0, live_receipts=0, feedback_receipts=0)
             rows.append(row)
             try:
                 row["step"] = "create"
@@ -46,7 +46,8 @@ def run(folder, live, output):
                 questions = [("哪里不舒服", None)]
                 if case.case_id.startswith("SP-"):
                     questions += [("然后呢", "f_followup"), ("还有什么症状", "f_detail"), ("以前得过什么病", "f_past"),
-                                  ("吃什么药", "f_meds"), ("有过敏史吗", "f_allergy")]
+                                  ("吃什么药", "f_meds"), ("有过敏史吗", "f_allergy"),
+                                  ("有什么影响", "f_impact"), ("你有什么担心", "f_concern")]
                 for num, (question, target) in enumerate(questions):
                     row["step"] = "ask-" + str(num)
                     response = client.post(path+"/ask", json=dict(question=question, request_id="ask-"+str(num)))
@@ -91,6 +92,18 @@ def run(folder, live, output):
                     if missed:
                         row["missed"] = missed
                         raise ValueError("rubric evidence mismatch")
+                row["step"] = "feedback"
+                generated = client.post(path+"/feedback", json={"request_id": "review"}).raise_for_status().json()
+                replay = client.get(path+"/feedback").raise_for_status().json()
+                store = main.RUNTIME.feedback_store
+                record = store.effective(sid, owner)
+                trace = store.trace(sid, owner) or {}
+                if not record or not record["items"] or generated != replay:
+                    raise ValueError("feedback replay mismatch")
+                if record["source"] == "nexent" and trace.get("real_platform") and trace.get("nexent_request_id"):
+                    row["feedback_receipts"] = 1
+                if live and not row["feedback_receipts"]:
+                    raise ValueError("missing feedback receipt")
                 row.update(passed=True, step="complete")
             except Exception as exc:
                 row["failure"] = type(exc).__name__
@@ -100,7 +113,7 @@ def run(folder, live, output):
                 output.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf8")
     output.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     passed = sum(row["passed"] for row in rows)
-    print(f"{passed}/{len(rows)}; turns={sum(r['turns'] for r in rows)}; live={sum(r['live_receipts'] for r in rows)}")
+    print(f"{passed}/{len(rows)}; turns={sum(r['turns'] for r in rows)}; live={sum(r['live_receipts'] for r in rows)}; feedback_live={sum(r['feedback_receipts'] for r in rows)}")
     return 0 if passed == len(rows) == 137 else 1
 
 
