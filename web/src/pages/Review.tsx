@@ -319,7 +319,7 @@ function Item({ event: e, labels, examName, replay }: { event: TrainingEvent; re
     <div className="item">
       <div className="when">#{e.seq}　{e.sim_time}分</div>
       <div className="stack" style={{ gap: 1 }}>
-        {e.action === "ask" ? <><span><span className="faint">问 </span>{e.intent}</span><span className="muted"><span className="faint">答 </span>{r.demeanor && <small className="patient-cue">{r.demeanor}</small>}{r.answer}{replay}{r.history_status && <small className="tag" title="仅描述该次问答涉及的病史片段，不代表量表得分">{r.history_status}</small>}</span></>
+        {e.action === "ask" ? <><span><span className="faint">问 </span>{e.intent}</span><span className="muted"><span className="faint">答 </span>{r.demeanor && <small className="patient-cue">{r.demeanor}</small>}{r.answer}{replay}{r.reply_source && <small className="reply-source">{r.reply_source}</small>}{r.history_status && <small className="tag" title="仅描述该次问答涉及的病史片段，不代表量表得分">{r.history_status}</small>}</span></>
           : <b style={{ fontWeight: 600 }}>{ACTION[e.action] || "训练记录"}{examName ? `：${examName}` : ""}</b>}
         {r.advanced_minutes !== undefined && <span className="muted">推进 {r.advanced_minutes} 分钟</span>}
         {(r.exam_results || []).map((x, i) => <span key={i}>{x.name}：<span className="muted">{x.result}</span></span>)}

@@ -286,10 +286,12 @@ def demeanor(case, state, question, repeated):
         mood = "神情紧张"
     elif re.search("别问了|快点说|别废话|你怎么又", question):
         mood = "回答迟疑"
-    elif re.search("我理解|别着急|慢慢说|辛苦了|您放心|能理解", question):
+    elif re.search("我理解|别着急|别急|慢慢问|慢慢说|辛苦了|您放心|能理解", question):
         mood = "语气缓和"
-    elif repeated:
+    elif repeated and any(e.payload.get("question") == question for e in state.events[-4:]):
         mood = "略有疑惑"
+    elif previous == "略有疑惑":
+        mood = baseline
     elif re.search("解释一下|为了.{1,25}检查|这样说.{0,8}明白", question):
         mood = "认真倾听"
     elif previous == "神情紧张" and state.clinical_state.value == "stabilized":

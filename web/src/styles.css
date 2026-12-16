@@ -727,6 +727,7 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .composer .input { flex:1; }
 
 .alert-line.course-note { color:#245473; background:#eef6fb; border-color:#b6d6e9; }
+.reply-source { display:inline-block; margin-inline-start:10px; font-size:11px; color:var(--ink-3); white-space:nowrap; }
 .patient-cue { display:inline-block; color:var(--ink-2); font-size:12px; margin-inline-end:8px; padding:1px 7px; border-radius:6px; background:#e8eff7; vertical-align:middle; }
 .turn .text, .event-row, .monitor .pt, .panel-head h2 { min-width:0; overflow-wrap:anywhere; }
 .library-heading { align-items:stretch; flex-direction:column; }

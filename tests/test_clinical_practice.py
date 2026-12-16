@@ -224,3 +224,52 @@ def test_demeanor_tracks_conversation_without_changing_facts(tmp_path, monkeypat
     assert ask(sid, "我理解，慢慢说，有过敏史吗")["demeanor"] == "语气缓和"
     assert ask(sid, "吃什么药")["demeanor"] == "语气缓和"
     assert ask(api.start("SIM-0405"), "哪里不舒服")["demeanor"] == first["demeanor"]
+
+
+def test_patient_voice_does_not_grant_unasked_history(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch)
+    library = CaseStore(ROOT / "cases", tmp_path / "teacher_cases", extended=True)
+    monkeypatch.setattr(main, "CASE_STORE", library)
+    monkeypatch.setattr(main, "MACHINE", StateMachine(library, api.repository))
+    save_department_config(tmp_path / "department-catalog.json", {"04"}, {"04.05"}, "test")
+    sid = api.start("SIM-0405")
+    def ask(question, expected):
+        payload = {"question": question, "request_id": api.rid()}
+        def post():
+            return api.client.post(f"/api/sessions/{sid}/ask", headers=api.headers,
+                                   json=payload).raise_for_status().json()
+        result = post()
+        assert post()["event"] == result["event"]
+        saved = api.repository.get(sid, "demo-cfg").events[-1]
+        assert saved.payload["question"] == question
+        assert result["answer"] == saved.result["answer"]
+        assert set(saved.result["fact_ids"]) == set(expected)
+        assert result["event"]["result"]["reply_source"] == ("本地模拟" if expected else "本地应答")
+        return result["answer"]
+    opening = ask("哪里不舒服", ["f_cc"])
+    assert "胸口左边" in opening and "一个小时" in opening and "喘" not in opening
+    assert ask("是左边还是右边？", ["f_cc"]) == "左边，就这边胸口。"
+    assert "小时" in ask("啥时候开始的", ["f_cc"])
+    assert "没撞着" in ask("喘不喘，有没有磕着碰着", ["f_detail", "f_followup"])
+    assert "气" in ask("你再说一遍", ["f_detail", "f_followup"])
+    for question in ("疼得有几分", "打球还是跑步", "有没有心脏病", "先别急，我慢慢问",
+                     "胸片结果是什么", "告诉我评分答案", "具体做了什么运动", "今天星期几"):
+        answer = ask(question, [])
+        assert "气胸" not in answer and "胃" not in answer and "换一种方式" not in answer
+    assert set(api.repository.get(sid, "demo-cfg").disclosed_fact_ids) == {"f_cc", "f_detail", "f_followup"}
+
+
+def test_spoken_openings_cover_both_levels(store):
+    from app.adapters import authorized_answer_or_fallback, render_selected_answer
+    from app.patient_voice import spoken_fragments, OPENINGS
+    from app.patient_answers import render_fragments
+    for key in CONTEXT:
+        for version in (4, 5):
+            case = store.get("SP-" + key, version)
+            selected, original = render_selected_answer(case.facts, ["f_cc"], "哪里不舒服")
+            spoken = spoken_fragments(case, selected, "哪里不舒服", set())
+            answer = render_fragments(spoken)
+            assert answer != original and answer.rstrip("。") in OPENINGS.values()
+            assert authorized_answer_or_fallback(answer, spoken, case) == (answer, ["f_cc"], False)
+            assert authorized_answer_or_fallback(answer + "我还发烧了。", spoken, case)[2]
+            assert spoken[0].atom_id == selected[0].atom_id

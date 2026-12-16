@@ -7,14 +7,15 @@ from typing import Callable
 from fastapi import APIRouter, Depends, HTTPException
 
 from .case_store import CaseStore
-from .clinical_practice import demeanor
+from .clinical_practice import current, demeanor
+from .patient_voice import conversational_turn, conversational_reply, spoken_fragments
 from .adapters import PatientSelection, PatientTurnRequest, render_selected_answer
 from .assessment_conditions import model_descriptor_from_settings
-from .disclosure import classify_turn, non_fact_reply, resolve_question
+from .disclosure import non_fact_reply, resolve_question
 from .integration.nexent_client import NexentError
 from .integration.runtime import IntegrationRuntime
 from .models import ActionKind, AskRequest, SessionState
-from .patient_answers import FactFragment, atom_keys, fact_fragments
+from .patient_answers import FactFragment, atom_keys, fact_fragments, render_fragments
 from .state_machine import StateMachine
 from .storage import ConcurrentUpdateError, SessionRepository
 
@@ -75,8 +76,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
                                "api_ready_ms": int((time.monotonic() - started) * 1000)}}
         if state.sealed:
             raise HTTPException(status_code=409, detail="session is sealed")
-        question = resolve_question(state, request.question)
-        visible, turn_kind = classify_turn(state, question, case.facts)
+        question, visible, turn_kind = conversational_turn(case, state, resolve_question(state, request.question))
         mark("classified")
         if request.reasoning_effort is not None and (
             request.reasoning_effort not in runtime.settings.efforts() or hint_policy(state) == "denied"
@@ -125,9 +125,13 @@ def build_router(get_state: Callable[[str, str], SessionState],
         selected, rendered = render_selected_answer(
             visible, selection.fact_ids, question, prior_answer_atoms
         )
+        if selected and current(case):
+            selected = spoken_fragments(case, selected, request.question, prior_answer_atoms)
+            rendered = render_fragments(selected)
         if not visible:
             # Fixed, fact-free reply (greeting, diagnosis request, or an unrecorded detail).
-            rendered = non_fact_reply(request.question, turn_kind) or rendered
+            reply = conversational_reply(request.question, turn_kind, state) if current(case) else None
+            rendered = reply or non_fact_reply(request.question, turn_kind) or rendered
         answer, selected_fact_ids, was_fallback = validate_answer(rendered, selected, case)
         answer_validated_ms = int((time.monotonic() - started) * 1000)
         mark("validated")

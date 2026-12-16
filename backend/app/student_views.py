@@ -59,6 +59,15 @@ def safe_event(event, case: CaseDefinition | None = None, *, sealed: bool = Fals
             "clinical_state", "advanced_minutes", "clinical_updates",
         }
     }
+    if event.action == ActionKind.ASK:
+        adapter = result.get("adapter") or {}
+        trace = adapter.get("trace") or {}
+        if adapter.get("source") == "nexent" and trace.get("real_platform") and trace.get("nexent_request_id"):
+            public_result["reply_source"] = "Nexent 选取事实"
+        elif adapter.get("source") == "simulator":
+            public_result["reply_source"] = "本地模拟"
+        elif adapter.get("source") == "local_no_candidates":
+            public_result["reply_source"] = "本地应答"
     if sealed and event.action == ActionKind.ASK and result.get("history_status") in {
         "重复取得", "已问，未取得新事实", "已完整取得", "已部分取得",
     }:

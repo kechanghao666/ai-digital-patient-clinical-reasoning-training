@@ -66,7 +66,7 @@ export interface TrainingEvent {
   event_id: string; request_id: string; seq: number; action: string; intent: string | null; sim_time: number;
   state_after?: { clinical_state?: string };
   result: {
-    demeanor?: string; history_status?: string; answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
+    reply_source?: string; demeanor?: string; history_status?: string; answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
     exam_results?: { name: string; result: string | null }[]; clinical_updates?: string[]; diagnosis?: string;
     candidates?: DifferentialDraft[]; treatment?: { treatment_id: string; confirm_execution: boolean; parameters?: {rationale?:string} };
   };

@@ -460,7 +460,7 @@ function Line({ event: e, examName, replay }: { event: TrainingEvent; replay: Re
     const answer = e.result.answer || "";
     return <>
       <div className="turn doctor"><span className="who"><Icon name="user"/>医生</span><span className="text">{e.intent}<span className="meta">#{e.seq}　{e.sim_time}分</span></span></div>
-      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who"><Icon name="user"/>患者{replay}</span><span className="text">{e.result.demeanor && <small className="patient-cue">{e.result.demeanor}</small>}{answer}</span></div>
+      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who"><Icon name="user"/>患者{replay}</span><span className="text">{e.result.demeanor && <small className="patient-cue">{e.result.demeanor}</small>}{answer}{e.result.reply_source && <small className="reply-source">{e.result.reply_source}</small>}</span></div>
     </>;
   }
   const lines: [string, boolean?][] = [];
