@@ -5,6 +5,8 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
+from .selected_models import teacher_environment
+
 ROOT = Path(__file__).resolve().parents[3]
 LEVELS = ("none", "low", "high")
 
@@ -93,6 +95,7 @@ class IntegrationSettings:
 
     @classmethod
     def from_env(cls) -> "IntegrationSettings":
+        teacher = teacher_environment(os.environ)
         return cls(
             mode=os.getenv("NEXENT_MODE", "simulator").strip().lower() or "simulator",
             nexent_base_url=os.getenv("NEXENT_BASE_URL", "").strip().rstrip("/"),
@@ -111,15 +114,15 @@ class IntegrationSettings:
             feedback_protocol=os.getenv("NEXENT_FEEDBACK_PROTOCOL", "review_tool").strip(),
             patient_protocol=os.getenv("NEXENT_PATIENT_PROTOCOL", "dual").strip().lower() or "dual",
             patient_agent_single=os.getenv("NEXENT_PATIENT_AGENT_SINGLE", "").strip(),
-            embedding_base_url=os.getenv("EMBEDDING_BASE_URL", "").strip().rstrip("/"),
-            embedding_api_key=os.getenv("EMBEDDING_API_KEY", ""),
-            embedding_model=os.getenv("EMBEDDING_MODEL", "").strip(),
-            rerank_base_url=os.getenv("RERANK_BASE_URL", "").strip().rstrip("/"),
-            rerank_api_key=os.getenv("RERANK_API_KEY", ""),
-            rerank_model=os.getenv("RERANK_MODEL", "").strip(),
-            ocr_base_url=os.getenv("OCR_BASE_URL", "").strip().rstrip("/"),
-            ocr_api_key=os.getenv("OCR_API_KEY", ""),
-            ocr_model=os.getenv("OCR_MODEL", "").strip(),
+            embedding_base_url=teacher.get("EMBEDDING_BASE_URL", "").strip().rstrip("/"),
+            embedding_api_key=teacher.get("EMBEDDING_API_KEY", ""),
+            embedding_model=teacher.get("EMBEDDING_MODEL", "").strip(),
+            rerank_base_url=teacher.get("RERANK_BASE_URL", "").strip().rstrip("/"),
+            rerank_api_key=teacher.get("RERANK_API_KEY", ""),
+            rerank_model=teacher.get("RERANK_MODEL", "").strip(),
+            ocr_base_url=teacher.get("OCR_BASE_URL", "").strip().rstrip("/"),
+            ocr_api_key=teacher.get("OCR_API_KEY", ""),
+            ocr_model=teacher.get("OCR_MODEL", "").strip(),
             chat_model_id=int(os.environ["NEXENT_CHAT_MODEL_ID"]) if os.getenv("NEXENT_CHAT_MODEL_ID") else None,
             effort_agents=effort_agents_from_env(os.environ),
             effort_profiles=tuple((level, int(value)) for level in LEVELS

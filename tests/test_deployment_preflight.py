@@ -135,3 +135,28 @@ def test_preflight_role_pairs_reject_mixed_or_incomplete_routes(tmp_path):
     assert not passes(NEXENT_SPARK_LOW_ID="5")
     assert not passes(NEXENT_SPARK_HIGH_FEEDBACK_AGENT="")
     assert not passes(NEXENT_SPARK_HIGH_PATIENT_AGENT="p1")
+
+
+def test_teacher_preset_is_opt_in_and_scopes_shared_key_to_selected_endpoints(tmp_path, monkeypatch):
+    from app.integration.config import IntegrationSettings
+    from app.integration.selected_models import TEACHER_ENDPOINTS
+    for role in TEACHER_ENDPOINTS:
+        for suffix in ("_MODEL", "_API_KEY", "_BASE_URL"):
+            monkeypatch.delenv(role + suffix, raising=False)
+    monkeypatch.delenv("TEACHER_MAAS_PRESET", raising=False)
+    monkeypatch.setenv("PHASE2_API_KEY", "synthetic-key")
+    assert not IntegrationSettings.from_env().embedding_enabled
+    monkeypatch.setenv("TEACHER_MAAS_PRESET", "1")
+    settings = IntegrationSettings.from_env()
+    assert settings.embedding_enabled and settings.rerank_enabled and settings.ocr_enabled
+    assert settings.ocr_api_key == "synthetic-key" and settings.ocr_model == "xoppaddleocrv16"
+    monkeypatch.setenv("EMBEDDING_BASE_URL", "https://example.test")
+    monkeypatch.setenv("OCR_MODEL", "other")
+    monkeypatch.setenv("RERANK_API_KEY", "separate")
+    settings = IntegrationSettings.from_env()
+    assert not settings.embedding_api_key and not settings.ocr_api_key
+    assert settings.rerank_api_key == "separate"
+    env = dict(valid_environment(tmp_path), TEACHER_MAAS_PRESET="1", PHASE2_API_KEY="synthetic-key")
+    checks = check_environment(env, selected_models=True)
+    assert "synthetic-key" not in str(checks)
+    assert sum(r["ok"] for r in checks if r["name"].startswith("M13_")) == 3

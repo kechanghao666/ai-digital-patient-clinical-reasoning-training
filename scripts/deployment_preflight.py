@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, str(ROOT / "backend"))
 try:
     from app.integration.config import LEVELS, effort_agents_from_env, validate_effort_agents
-    from app.integration.selected_models import CHAT, TEACHER_MODELS
+    from app.integration.selected_models import CHAT, TEACHER_MODELS, teacher_environment
 finally:
     sys.path.pop(0)
 
@@ -28,6 +28,7 @@ def resolved_path(raw: str, default: Path) -> Path:
 
 
 def check_environment(env: Mapping[str, str], *, strict_production: bool = True, selected_models: bool = False) -> list[dict]:
+    env = teacher_environment(env)
     checks: list[dict] = []
 
     def add(name: str, ok: bool, detail: str, level: str = "error") -> None:
