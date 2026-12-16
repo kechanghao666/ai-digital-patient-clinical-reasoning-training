@@ -8,6 +8,7 @@ import sys
 from getpass import getuser
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
 from app.accounts import AccountStore
+from app.integration.selected_models import CHAT, TEACHER_MODELS
 from app.department_config import config_path_for_data_dir, load_department_config, save_department_config, _validate_config
 from app.integration.config import IntegrationSettings, data_directory
 from app.sensitive_access import SensitiveAccessAudit, preview_retention, purge_expired_logins
@@ -22,7 +23,7 @@ MODEL_FIELDS = {
 }
 
 
-def model_profile(values):
+def model_profile(values, *, preset=False):
     """Non-secret, opt-in uvicorn env file. Never serialize the process environment."""
     if set(values) != set(MODEL_FIELDS):
         raise ValueError('只能导出四个模型编号字段')
@@ -40,6 +41,11 @@ def model_profile(values):
                 raise ValueError('各推理档须使用不同编号')
             profiles.add(number)
         rows.append(f'{key}={number}')
+    if preset:
+        if not values['NEXENT_CHAT_MODEL_ID'].strip():
+            raise ValueError(f'请先填写租户授权的 {CHAT} 共用编号')
+        rows.insert(0, f'# Nexent patient + feedback: {CHAT}')
+        rows.extend(f'{key}={value}' for key, value in TEACHER_MODELS.items())
     if not rows:
         raise ValueError('未指定型号。恢复角色默认时请停用配置文件并清除对应环境变量。')
     return '\n'.join(rows) + '\n'
@@ -173,8 +179,12 @@ def start(smoke=False):
         fields[key].insert(0, os.getenv(key, ''))
         fields[key].grid(row=n, column=1)
 
+    preset = tk.BooleanVar(value=False)
+    ttk.Checkbutton(models, variable=preset,
+                    text=f'四项推荐配置：{CHAT} 共用编号 + Qwen3 向量与排序 8B + PaddleOCR-VL 1.6').pack()
+
     def export_models():
-        content = model_profile({key: entry.get() for key, entry in fields.items()})
+        content = model_profile({key: entry.get() for key, entry in fields.items()}, preset=preset.get())
         target = filedialog.asksaveasfilename(title='另存为新文件', defaultextension='.env')
         if not target:
             return '已取消，未写入'
@@ -185,7 +195,7 @@ def start(smoke=False):
             stream.write(content)
         return '已导出。启动 API 时用 --env-file 指定；现有同名环境变量优先。'
 
-    action(models, '导出模型编号（重启时选用）', export_models)
+    action(models, '导出模型配置（重启时选用）', export_models)
     ttk.Label(models, text='每日可信回合提醒阈值').pack()
     limit = ttk.Entry(models)
     limit.pack()

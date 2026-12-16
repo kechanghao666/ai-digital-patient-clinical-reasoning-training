@@ -13,6 +13,8 @@ from phase2_holdout import checklist, check_sheet
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "backend")]
+from app.integration.selected_models import TEACHER_MODELS
+
 QUERIES = {
     "kb_chest_pain_history": "胸痛病史需要问哪些部位和时间信息",
     "kb_ecg_first": "疑似急性冠脉综合征首份心电图检查",
@@ -44,9 +46,9 @@ def run(tmp, patch, font):
                            "synthetic-teacher-live")
     env = Env(tmp, patch, mode="simulator")
     settings = settings_for(tmp, mode="simulator",
-        embedding_model="xop3qwen8bembedding", embedding_base_url=HOST+"/v2/embeddings", embedding_api_key=key,
-        rerank_model="xop3qwen8breranker", rerank_base_url=HOST+"/v2/rerank", rerank_api_key=key,
-        ocr_model="xophunyuanocr", ocr_base_url=HOST+"/v2/chat/completions", ocr_api_key=key)
+        embedding_model=TEACHER_MODELS["EMBEDDING_MODEL"], embedding_base_url=HOST+"/v2/embeddings", embedding_api_key=key,
+        rerank_model=TEACHER_MODELS["RERANK_MODEL"], rerank_base_url=HOST+"/v2/rerank", rerank_api_key=key,
+        ocr_model=TEACHER_MODELS["OCR_MODEL"], ocr_base_url=HOST+"/v2/chat/completions", ocr_api_key=key)
     patch.setattr(main, "RUNTIME", IntegrationRuntime(settings))
     bind_demo_class(tmp, patch, [TEACHER["X-Owner-Id"]], [OWNER])
     api = env.client

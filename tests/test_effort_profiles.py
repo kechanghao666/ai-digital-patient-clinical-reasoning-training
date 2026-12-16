@@ -37,6 +37,30 @@ def test_exported_profile_reloads_without_secrets_and_honors_process_override(tm
             model_profile({**values, **extra})
 
 
+def test_selected_profile_needs_tenant_and_loads_teacher_models(monkeypatch):
+    from io import StringIO
+    from dotenv import dotenv_values
+    from app.integration.config import IntegrationSettings
+    from scripts.operations_console import model_profile, MODEL_FIELDS
+
+    values = dict.fromkeys(MODEL_FIELDS, "")
+    with pytest.raises(ValueError, match="共用编号"):
+        model_profile(values, preset=True)
+    values["NEXENT_CHAT_MODEL_ID"] = "23"
+    profile = dotenv_values(stream=StringIO(model_profile(values, preset=True)))
+    assert set(profile) == {"NEXENT_CHAT_MODEL_ID", "EMBEDDING_MODEL", "RERANK_MODEL", "OCR_MODEL"}
+    for key, value in profile.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setenv("NEXENT_MODE", "simulator")
+    assert IntegrationSettings.from_env().requested_model_id(None) is None
+    monkeypatch.setenv("NEXENT_MODE", "nexent")
+    settings = IntegrationSettings.from_env()
+    assert settings.requested_model_id(None) == 23
+    assert settings.embedding_model == "xop3qwen8bembedding"
+    assert settings.rerank_model == "xop3qwen8breranker"
+    assert settings.ocr_model == "xoppaddleocrv16"
+
+
 def configure(env, monkeypatch):
     settings = replace(env.settings, mode="nexent", effort_profiles=(("low", 31), ("high", 32)))
     monkeypatch.setattr(main, "RUNTIME", IntegrationRuntime(settings, httpx.MockTransport(env._handle)))
