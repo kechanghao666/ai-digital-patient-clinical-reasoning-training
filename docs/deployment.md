@@ -244,6 +244,14 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 
 ### 专科病例双智能体隔离复验
 
+本机自动复验（在已配置服务环境的项目根目录执行）：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/check_specialty_rounds.py --local-live
+```
+
+该命令使用本机 5013 端口，优先使用进程环境中的角色，没有时从下方示例角色文件补齐。每批单独启动临时 MCP，默认使用 streamable-http；平台登记 SSE 时设置 MCP_TRANSPORT=sse。先跑 SIM-0405 基础版，验证 12 次问诊和 1 次反馈真实回执，再分别运行基础、进阶两批。任一批失败即停止，结果写入 local-only/specialty-live- 开头的独立目录。预检缺授权时不创建结果目录。仅做离线单例自检可用 `python scripts/check_specialty_rounds.py 新文件.json --smoke`，该结果不计入真实回执。
+
 本机 Nexent v2.8.4 的两个授权入口：
 
 - NEXENT_API_KEY：测试租户「个人信息 → 生成 API 密钥」返回的 Access Key。不是讯飞模型 Key。

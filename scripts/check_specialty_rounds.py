@@ -4,6 +4,7 @@ from contextlib import ExitStack
 import json
 import os
 import sys
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 
-def run(folder, live, output, advanced=False, start_mcp=False):
+def run(folder, live, output, advanced=False, start_mcp=False, smoke=False):
     os.environ.update(APP_DATA_DIR=str(folder), APP_AUTH_MODE="demo", APP_ENV="development",
                       NEXENT_MODE="nexent" if live else "simulator")
     if live:
@@ -42,12 +43,17 @@ def run(folder, live, output, advanced=False, start_mcp=False):
             from o10a_nexent_stack import LiveServer
             from app.integration.config import IntegrationSettings
             from app.mcp_server import build_asgi_app
-            server = LiveServer(build_asgi_app(IntegrationSettings.from_env()), int(os.getenv("MCP_PORT", "8765")))
+            transport = os.getenv("MCP_TRANSPORT", "streamable-http")
+            if transport not in {"streamable-http", "sse"}:
+                raise SystemExit("Invalid MCP_TRANSPORT")
+            server = LiveServer(build_asgi_app(IntegrationSettings.from_env(), transport), int(os.getenv("MCP_PORT", "8765")))
             stack.callback(server.stop)
             server.start()
         client = stack.enter_context(TestClient(main.app, headers={"X-Owner-Id": owner}))
         for case_info in main.CASE_STORE.list_public():
             public = case_info["public_id"]
+            if smoke and public != "SIM-0405":
+                continue
             case = main.CASE_STORE.get_by_public_id(public)
             harder = advanced and case.case_id.startswith("SP-")
             if harder:
@@ -141,17 +147,58 @@ def run(folder, live, output, advanced=False, start_mcp=False):
     output.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     passed = sum(row["passed"] for row in rows)
     print(f"{passed}/{len(rows)}; turns={sum(r['turns'] for r in rows)}; live={sum(r['live_receipts'] for r in rows)}; feedback_live={sum(r['feedback_receipts'] for r in rows)}")
-    return 0 if passed == len(rows) == 137 else 1
+    return 0 if passed == len(rows) == (1 if smoke else 137) else 1
+
+
+def local_live():
+    """Use the normal service environment; run each grade in a fresh process."""
+    from tempfile import mkdtemp
+    local = ROOT / "local-only"
+    roles = local / "shared-1216-run" / "shared-roles.env"
+    flags = ["--live", "--start-mcp"]
+    if roles.is_file():
+        flags.extend(["--roles-file", str(roles)])
+    os.environ["NEXENT_BASE_URL"] = "http://127.0.0.1:5013"
+    missing = [key for key in ("NEXENT_API_KEY", "MCP_SERVICE_TOKEN") if not os.getenv(key, "").strip()]
+    if missing:
+        raise SystemExit("Missing service configuration: " + ", ".join(missing))
+    local.mkdir(exist_ok=True)
+    folder = Path(mkdtemp(prefix="specialty-live-", dir=local))
+    print(f"Reports: {folder}", flush=True)
+    for label, extra in (("smoke", ["--smoke"]), ("basic", []), ("advanced", ["--advanced"])):
+        report = folder / (label + ".json")
+        print(f"Starting {label}", flush=True)
+        result = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve()),
+                                 str(report), *flags, *extra], cwd=ROOT)
+        if result.returncode:
+            raise SystemExit(f"{label} failed; remaining runs cancelled.")
+        rows = json.loads(report.read_text(encoding="utf8"))
+        count, turns = (1, 12) if label == "smoke" else (137, 1589)
+        if (len(rows) != count or len({r["public_id"] for r in rows}) != count
+                or sum(r["turns"] for r in rows) != turns
+                or not all(r["passed"] and r["turns"] == r["live_receipts"] and
+                           r["feedback_receipts"] == 1 for r in rows)):
+            raise SystemExit(f"{label} receipt check failed; remaining runs cancelled.")
+    print("Verified smoke, basic and advanced live receipts.")
+    return 0
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--local-live", action="store_true", help="Run local Nexent smoke and both grades")
+    parser.add_argument("--smoke", action="store_true", help="Only run SIM-0405")
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--advanced", action="store_true")
     parser.add_argument("--start-mcp", action="store_true", help="Start an isolated loopback MCP alongside the live run")
     parser.add_argument("--roles-file", type=Path, help="Load only role names and protocol settings")
     args = parser.parse_args()
+    if args.local_live:
+        if len(sys.argv) != 2:
+            parser.error("--local-live must be used alone")
+        raise SystemExit(local_live())
+    if not args.output:
+        parser.error("output is required")
     if args.roles_file:
         if not args.live:
             parser.error("--roles-file requires --live")
@@ -166,4 +213,4 @@ if __name__ == "__main__":
     if args.output.exists():
         parser.error("output already exists")
     with TemporaryDirectory() as temp:
-        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced, args.start_mcp))
+        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced, args.start_mcp, args.smoke))
