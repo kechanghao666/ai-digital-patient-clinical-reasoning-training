@@ -131,7 +131,8 @@ def _order_classification(case: CaseDefinition, order, *, instant=False) -> str 
         entry = exam_catalog.find(order.exam_id)
         if not entry or result in {"", exam_catalog.GENERIC_RESULT, exam_catalog.LEGACY_GENERIC_RESULT}:
             return "not_provided"
-        if result.startswith(("不适用", "尿 hCG 定性阳性")):
+        if "未确认空腹状态" in result or result.startswith((
+                "不适用", "尿 hCG 定性阳性", "指脉氧 98%", "未见明确盆腔占位", "未见胆道扩张")):
             return "undeterminable"
         if "同龄参考范围" in result or (entry.name == "血常规" and result.startswith("白细胞 6.3×")):
             return "normal"
@@ -165,12 +166,17 @@ _ADULT_RANGES = {
     ("钾", "mmol/L"): (3.7, 5.2), ("钠", "mmol/L"): (135, 145),
     ("氯", "mmol/L"): (98, 107), ("肌酐", "μmol/L"): (70.72, 106.08),
     ("尿素", "mmol/L"): (2.14, 7.14),
+    ("ALT", "U/L"): (4, 36), ("AST", "U/L"): (8, 33),
+    ("总胆红素", "μmol/L"): (2, 21), ("白蛋白", "g/L"): (34, 54),
+    ("纤维蛋白原", "g/L"): (2, 4), ("PaO₂", "mmHg"): (75, 100),
+    ("PaCO₂", "mmHg"): (38, 42), ("HCO₃⁻", "mmol/L"): (22, 28),
+    ("动脉血 pH", ""): (7.38, 7.42),
 }
 _MEASUREMENT = re.compile(
     r"(血红蛋白|白细胞|血小板|中性粒细胞|血钾|钾|钠|氯|肌酐|尿素|静脉血乳酸|乳酸|CRP|"
-    r"ALT|AST|总胆红素|白蛋白|PT|APTT|纤维蛋白原|指尖血糖|随机血糖|HbA1c|PCT|TSH|FT4|"
+    r"PaCO₂|PaO₂|HCO₃⁻|ALT|AST|总胆红素|白蛋白|PT|APTT|纤维蛋白原|指尖血糖|随机血糖|HbA1c|PCT|TSH|FT4|"
     r"总胆固醇|甘油三酯|LDL-C|血淀粉酶|脂肪酶|BNP|AFP|CEA|CA19-9)"
-    r"\s*([0-9]+(?:\.[0-9]+)?)\s*(×10⁹/L|μmol/L|mmol/L|g/L|mg/L|%|s|U/L|pg/mL|ng/mL|mIU/L|pmol/L)(.*)"
+    r"为?\s*([0-9]+(?:\.[0-9]+)?)\s*(×10⁹/L|μmol/L|mmol/L|g/L|mg/L|%|s|U/L|U/mL|pg/mL|ng/mL|mIU/L|pmol/L|mmHg)(.*)"
 )
 
 
@@ -182,24 +188,34 @@ def report_rows(case, order):
         return [{"label": "适用性", "value": order.result}]
     category = _exam_meta(case, order.exam_id)[0]
     if category == "影像" or _exam_name(case, order.exam_id).endswith(("超声", "造影", "MRI", "X线")):
-        return [{"label": "影像所见", "value": order.result}]
+        rows = [{"label": "检查方法", "value": _exam_name(case, order.exam_id)},
+                {"label": "影像所见", "value": order.result}]
+        if order.result == exam_catalog.REFERENCE_REPORTS.get(_exam_name(case, order.exam_id)):
+            rows.append({"label": "影像印象", "value": "本次模拟检查范围内未见明确异常。"})
+        return rows
     profile = _patient_profile(case)
     adult = (profile["age"] or 0) >= 18 and case.case_id not in {"SP-0502", "SP-0503", "SP-0602"}
     rows = []
     for value in order.result.split("，"):
         match = _MEASUREMENT.fullmatch(value)
-        if not match:
+        ph = re.fullmatch(r"动脉血 pH ([0-9]+[.][0-9]+)", value)
+        if ph:
+            name, number, unit, note = "动脉血 pH", ph[1], "", ""
+        elif match:
+            name, number, unit, note = match.groups()
+        else:
             rows.append({"label": "所见", "value": value})
             continue
-        name, number, unit, note = match.groups()
         name = "钾" if name == "血钾" else name
-        row = {"label": name, "value": number + " " + unit + note}
+        row = {"label": name, "value": (number + " " + unit).rstrip() + note}
         interval = _ADULT_RANGES.get((name, unit))
         if name == "血红蛋白" and unit == "g/L":
             interval = (130, 180) if profile["sex"] == "男" else (120, 160)
+        if case.case_id in {"SP-25", "SP-5102"} and name in {"PaO₂", "血红蛋白"}:
+            interval = None
         if adult and interval:
             low, high = interval
-            row.update(reference=f"{low}–{high} {unit}",
+            row.update(reference=f"{low}–{high} {unit}".rstrip(),
                        flag="低" if float(number) < low else "高" if float(number) > high else "范围内")
         rows.append(row)
     return rows
@@ -225,6 +241,7 @@ def project_state(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
                 "category": meta[0],
                 "cost": meta[1],
                 "catalog_id": meta[2],
+                **({"can_repeat": True} if exam_catalog.can_repeat(case, state, order) else {}),
                 "ordered_sim_time": order.ordered_sim_time,
                 "sample_sim_time": order.sample_sim_time,
                 "return_sim_time": order.return_sim_time,

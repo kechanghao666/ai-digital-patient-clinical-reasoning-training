@@ -162,7 +162,7 @@ app.include_router(build_training_router(
     get_state, lambda: CASE_STORE, lambda: REPOSITORY, lambda: MACHINE, lambda: RUNTIME,
     current_owner, development=_development,
     department_enabled=lambda case: _department_enabled(case, _department_config()),
-    session_hint_policy=conditions.session_hint_policy, safe_case=safe_case, safe_options=safe_options,
+    session_hint_policy=conditions.session_hint_policy, instant_reports=conditions.instant_reports, safe_case=safe_case, safe_options=safe_options,
     safe_state=safe_state, safe_event=safe_event, safe_action_response=safe_action_response,
 ))
 app.include_router(build_voice_router(

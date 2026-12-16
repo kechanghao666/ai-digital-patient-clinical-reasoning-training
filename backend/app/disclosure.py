@@ -564,6 +564,13 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
     if followup and social is None:
         # Keep ambiguous follow-ups on the immediately preceding symptom only.
         prior = _last_answered_facts(state)
+        impact = next((f for f in visible if f.fact_id == "f_impact" and f.answer_as_unit), None)
+        if impact:
+            if prior == {"f_followup"} and query in {"后来呢", "然后呢", "再说说", "还有呢"}:
+                return [impact], "fact"
+            for fact in visible:
+                if fact.fact_id in {"f_impact", "f_food"} and any(t in query for t in fact.disclosure_triggers):
+                    return [fact], "fact"
         if prior in ({"f_cc"}, {"f_detail"}) and query in {"后来呢", "然后呢", "再说说", "还有呢"}:
             return [followup], "fact"
         if any(normalize(t) in query for t in followup.disclosure_triggers):

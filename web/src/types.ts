@@ -71,6 +71,7 @@ export interface TrainingEvent {
   };
 }
 export interface Order {
+  can_repeat?: boolean;
   report_rows?: {label: string; value: string; reference?: string; flag?: string}[];
   state: string; exam_name: string; category?: string; cost?: number; catalog_id?: string | null; ordered_sim_time: number; sample_sim_time: number; return_sim_time: number;
   result: string | null; viewed: boolean;
@@ -100,6 +101,7 @@ export interface Coverage {
 }
 export interface SessionDetail {
   reasoning_efforts?: string[];
+  instant_reports?: boolean;
   state: TrainingState; case: CaseSummary; history_coverage: Coverage;
   options: {
     exams: CatalogExam[];

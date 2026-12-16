@@ -1,0 +1,61 @@
+// Run against a disposable demo server with all specialties enabled.
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+
+const base = new URL(process.env.BASE).origin;
+assert.equal(new URL(base).hostname, "127.0.0.1");
+assert.equal((await (await fetch(base + "/health")).json()).patient_adapter, "simulator");
+assert.equal((await (await fetch(base + "/api/auth/config")).json()).mode, "demo");
+const browser = await chromium.launch(process.env.CHROME ?
+  { executablePath: process.env.CHROME } : { channel: "msedge" });
+try {
+  for (const width of [1366, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(base);
+    const owner = "demo-course-" + width;
+    await page.getByLabel("演示身份").fill(owner);
+    await page.getByRole("button", { name: "登录", exact: true }).click();
+    await page.locator(".nav-user, .user-name").first().waitFor({ state: "attached" });
+    const created = await page.request.post(base + "/api/sessions?case_id=SIM-0405",
+      { headers: { "X-Owner-Id": owner } });
+    assert.ok(created.ok());
+    const id = (await created.json()).session_id;
+    await page.goto(base + "/#/training/" + id);
+    const click = text => page.getByText(text, { exact: true }).click();
+    const report = value => page.locator("table[aria-label='血氧饱和度模拟报告']")
+      .getByText(value, { exact: false }).waitFor();
+    async function treat(name) {
+      await page.getByRole("tab", { name: /处置与提交/ }).click();
+      await page.getByRole("radio", { name }).check();
+      await page.getByText(/确认执行所选处置/).click();
+      const pending = page.waitForResponse(r => r.request().method() === "POST" && r.url().includes(id));
+      await click("执行");
+      assert.ok((await pending).ok());
+      await page.getByText(/最近：/).first().waitFor();
+      await page.getByRole("tab", { name: /问诊与检查/ }).click();
+    }
+    await page.locator("#exam-search").fill("血氧饱和度");
+    await click("开单");
+    await report("98%");
+    await page.getByLabel("等待分钟").selectOption("30");
+    await click("推进时间");
+    await click("病情变化后复查血氧饱和度");
+    await report("88%");
+    await treat(/^紧急评估呼吸循环/);
+    await click("病情变化后复查血氧饱和度");
+    await report("94%");
+    await treat(/^补救后床旁/);
+    await page.reload();
+    for (const value of ["98%", "88%", "94%"]) await report(value);
+    assert.equal(await page.getByText("病情变化后复查血氧饱和度").count(), 0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.deepEqual(errors, []);
+    console.log(width, "SIM-0405: 98% → 88% → 94%, reload OK");
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}

@@ -268,13 +268,15 @@ class StateMachine:
                 lead_minutes = 0
                 if exam is None:
                     exam_result = exam_catalog.practice_report(
-                        case_def, entry, declining=state.clinical_state in {
+                        case_def, entry, rescued=exam_catalog.rescue_started(state), declining=state.clinical_state in {
                             ClinicalState.DETERIORATING, ClinicalState.DETERIORATED,
                         })
             # Record the canonical case exam id so rubric, rules and replay key off one identity.
             # Idempotency was already checked against the student's original request above.
             payload = {"exam_id": exam_id}
-            if any(order.exam_id == exam_id and order.state in {ExamState.PENDING, ExamState.READY} for order in state.orders):
+            previous = next((o for o in reversed(state.orders) if o.exam_id == exam_id
+                             and o.state in {ExamState.PENDING, ExamState.READY}), None)
+            if previous and not (instant and exam_catalog.can_repeat(case_def, state, previous)):
                 raise ValueError("exam already ordered; use a new order only for an explicit recheck")
             order = OrderInstance(
                 exam_id=exam_id,
@@ -319,6 +321,14 @@ class StateMachine:
             if not payload.get("confirm_execution"):
                 raise ValueError("treatment execution requires explicit confirmation")
             self._require_known_treatment(state, treatment_id)
+            case = self._case(state)
+            if case.case_id.startswith("SP-") and case.version == 3 and not case.source_case_id:
+                if treatment_id == "reassess":
+                    samples = exam_catalog.AFTER_RESCUE.get(case.case_id, {})
+                    if (state.clinical_state != ClinicalState.DETERIORATING
+                            or not exam_catalog.rescue_started(state)
+                            or not any(o.result in samples.values() for o in state.orders)):
+                        raise ValueError("请先执行补救，再复查：" + "、".join(samples))
             state.workflow = Workflow.TREATMENT
             state.treatment_submission = payload
             rule_id, revealed_fact_ids = self._apply_rules(state, self._trigger_for(state, treatment_id))

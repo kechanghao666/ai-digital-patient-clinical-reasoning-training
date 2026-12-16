@@ -275,7 +275,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   const [refreshFailed, setRefreshFailed] = useState(false);
   const [minutes, setMinutes] = useState(preferredMinutes);
   const active = useMemo(() => new Set(state.orders.filter((o) => o.state === "pending" || o.state === "ready").map((o) => o.catalog_id || "")), [state.orders]);
-  const instant = !data.history_coverage?.hint_denied;
+  const instant = data.instant_reports ?? !data.history_coverage?.hint_denied;
   const orderExam = useCallback((e: CatalogExam) => act("order", "order_exam", { exam_id: e.exam_id, ...(instant ? {instant: true} : {}) }, `${instant ? "已回报" : "已开单"}：${e.name}`), [act, instant]);
   const [latency, setLatency] = useState<number | null>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -433,6 +433,9 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
                       {o.state === "ready" ? (verdict ? verdict.label : ORDER_STATE.ready) : (ORDER_STATE[o.state] || o.state)}
                     </span></div>
                   <div className="meta">开单 {o.ordered_sim_time} 分　回报 {o.return_sim_time} 分　¥{o.cost ?? "—"}</div>
+                  {instant && o.can_repeat && !sealed && <button className="btn btn-sm" disabled={busy !== null}
+                    onClick={() => act("order", "order_exam", {exam_id: o.catalog_id, instant: true}, "已复查：" + o.exam_name)}>
+                    病情变化后复查{o.exam_name}</button>}
                   {o.report_rows?.length ? <table aria-label={o.exam_name + "模拟报告"}>
                     <thead><tr><th>项目</th><th>结果与单位</th></tr></thead>
                     <tbody>{o.report_rows.map((r, index) =>

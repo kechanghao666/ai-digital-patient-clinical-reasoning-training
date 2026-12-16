@@ -22,7 +22,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
                  get_machine: Callable[[], StateMachine],
                  get_runtime: Callable[[], IntegrationRuntime],
                  current_owner: Callable[..., str], *,
-                 development, department_enabled, session_hint_policy,
+                 development, department_enabled, session_hint_policy, instant_reports,
                  safe_case, safe_options, safe_state, safe_event, safe_action_response) -> APIRouter:
     router = APIRouter()
 
@@ -97,7 +97,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         state = get_state(session_id, owner_id)
         case = get_case_store().get(state.case_id, state.case_version)
         policy = session_hint_policy(state)
-        return {"state": safe_state(state), "case": safe_case(case), "options": safe_options(case),
+        return {"instant_reports": instant_reports(state), "state": safe_state(state), "case": safe_case(case), "options": safe_options(case),
                 "history_coverage": _coverage_for_session(state, policy),
                 "reasoning_efforts": [] if policy == "denied" else get_runtime().settings.efforts(),
                 "assessment": project_conditions(get_runtime().assessment_conditions.get(state.session_id),
@@ -110,7 +110,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         state = get_state(session_id, owner_id)
         case = get_case_store().get(state.case_id, state.case_version)
         try:
-            if request.payload.get("instant") and session_hint_policy(state) == "denied":
+            if request.payload.get("instant") and not instant_reports(state):
                 raise HTTPException(status_code=409, detail="本次考核按模拟时间回报")
             result = get_machine().apply(state, request.request_id, request.action, request.payload)
         except (KeyError, ValueError) as exc:

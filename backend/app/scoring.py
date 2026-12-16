@@ -157,6 +157,8 @@ def _event_visible_parts(event, case) -> list[str]:
         )
         parts.append(str(event.result.get("answer", "")))
     else:
+        if event.action == ActionKind.ORDER_EXAM and event.result.get("practice_report"):
+            parts.append(event.result["practice_report"])
         ready_exam_ids = _event_keys(event)
         parts.extend(fact.content for fact in case.facts if fact.fact_id in ready_exam_ids)
         parts.extend(
@@ -510,11 +512,15 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
             if hit:
                 evidence = [event.event_id for event in events if event.action == ActionKind.SUBMIT_DIAGNOSIS]
         elif rubric.evidence_type == "treatment_execution":
+            accepted = {rubric.item_id}
+            if (case.case_id.startswith("SP-") and case.version == 3 and not case.source_case_id
+                    and rubric.item_id == "assess"):
+                accepted.add("consult")
             evidence = [
                 event.event_id
                 for event in events
                 if event.action == ActionKind.EXECUTE_TREATMENT
-                and event.payload.get("treatment_id") == rubric.item_id
+                and event.payload.get("treatment_id") in accepted
                 and event.executed
             ]
             hit = bool(evidence)
@@ -533,22 +539,27 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                     reason = "首次执行处置前未取得病例量表要求的全部检查结果，需教师复核"
                     improvement = rubric.improvement or "请核对处置首次执行前已回报的检查证据；事后补检查或再次执行不补回事前证据。"
             if not evidence and any(
-                event.action == ActionKind.PLAN_TREATMENT and event.payload.get("treatment_id") == rubric.item_id
+                event.action == ActionKind.PLAN_TREATMENT and event.payload.get("treatment_id") in accepted
                 for event in events
             ):
                 reason = "仅提交了计划，未确认执行"
 
         if hit:
             reason = "已找到符合条件的事件证据" if rubric.evidence_type != "ddx_evidence" or rubric.differential is None else reason
-        if (case.case_id.startswith("SP-") and case.version == 2 and
+        if (case.case_id.startswith("SP-") and case.version in {2, 3} and
                 rubric.evidence_type == "treatment_execution" and hit):
             earlier = [e for e in events if e.rule_id in {"deferred", "premature_closure", "late",
-                       "late_after_exam", "review_due", "result_due"}]
+                       "late_after_exam", "review_due", "result_due", "unsafe_discharge"}
+                       or (case.version == 3 and e.action == ActionKind.EXECUTE_TREATMENT and e.executed
+                           and e.payload.get("treatment_id") in {"defer", "dismiss", "symptom_only"})]
             if earlier:
-                score_override = rubric.weight / 2
-                evidence = [e.event_id for e in earlier] + evidence
+                corrected = [e for e in events if e.event_id in evidence and e.seq > earlier[-1].seq]
+                score_override = rubric.weight / 2 if corrected else 0
+                evidence = [e.event_id for e in events if e in earlier or e.event_id in evidence]
                 hit = False
                 reason = "已补做针对性评估；此前有延误或提前结束评估，保留一半处置分。"
+                if not corrected:
+                    reason = "执行评估后又中止处置，未见后续纠正。"
                 improvement = "核对首次处置与异常出现的先后顺序，及时评估并记录复查计划。"
         score = score_override if score_override is not None else (rubric.weight if hit else 0.0)
         if improvement is None:

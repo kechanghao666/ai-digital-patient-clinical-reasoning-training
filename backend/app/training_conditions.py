@@ -77,6 +77,12 @@ class TrainingConditions:
             raise
         return dict(row) if row else None
 
+    def instant_reports(self, state: SessionState) -> bool:
+        frozen = self.runtime().assessment_conditions.get(state.session_id) or {}
+        if frozen.get("assessment_mode") == "exam":
+            return False
+        return (self.assignment_of_session(state) or {}).get("assessment_mode") != "exam"
+
     def session_hint_policy(self, state: SessionState) -> str:
         """The hint policy this training opened with, from the frozen record.
 

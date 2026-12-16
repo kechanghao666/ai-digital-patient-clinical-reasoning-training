@@ -224,12 +224,10 @@ ADJUNCTS = {
 RELATED.update({
     "SP-0404": {"尿常规": "镜检红细胞增加，尿白细胞未见明显增多", "腹部超声": "右侧输尿管上段扩张"},
     "SP-0505": {"盆腔超声": "未见明确盆腔占位，超声不能确定输卵管是否通畅"},
-    "SP-0701": {"皮肤检查": "皮肤及巩膜黄染"},
     "SP-0702": {"口腔检查": "口腔黏膜散在浅溃疡"},
     "SP-0904": {"发育评估": "运动及语言里程碑符合年龄，需单独评估视功能"},
     "SP-1603": {"肝功能": "ALT 138 U/L，AST 86 U/L，总胆红素 46 μmol/L"},
     "SP-2301": {"血氧饱和度": "指脉氧 98%，本测量无法区分碳氧血红蛋白"},
-    "SP-2302": {"胸部X线": "双肺上野多发小结节影"},
     "SP-3003": {"心电图": "窦性心律，T波低平，可见U波"},
     "SP-3005": {"血常规": "白细胞 53×10⁹/L，分类可见粒系幼稚细胞"},
     "SP-3204": {"甲状腺超声": "单发实性结节", "甲状腺功能": "TSH降低，FT4升高"},
@@ -253,8 +251,6 @@ RELATED.update({
     "SP-3206": {"动态心电图": "持续心房颤动，心室率不齐"},
     "SP-5016": {"皮肤检查": "全身散在风团", "血氧饱和度": "静息 SpO₂ 89%"},
     "SP-52": {"糖化血红蛋白": "HbA1c 8.4%", "快速血糖": "指尖血糖 12.3 mmol/L"},
-    "SP-5102": {"血氧饱和度": "高原静息 SpO₂ 89%"},
-    "SP-0802": {"关节MRI": "肱骨远端骨髓水肿伴骨折线"},
 })
 
 
@@ -279,26 +275,144 @@ AFTER_DECLINE = {
 }
 
 
-def practice_report(case, entry, *, declining=False):
+# Fictional bedside observations, not clinical thresholds or guaranteed treatment effects.
+AFTER_DECLINE.update({
+    "SP-0402": {"神经查体": "呼唤睁眼，回答迟缓，左侧握力减弱"},
+    "SP-0406": {"血压评估": "右臂血压 96/62 mmHg，左臂血压 78/50 mmHg，伴冷汗"},
+    "SP-0701": {"神经查体": "唤醒困难，吸吮反射减弱"},
+    "SP-0709": {"血酮体或尿酮体": "血 β-羟丁酸 3.4 mmol/L，尿酮体阳性",
+                "尿常规": "尿糖 3+，尿酮体 2+", "血气分析": "动脉血 pH 7.28，HCO₃⁻ 16 mmol/L"},
+    "SP-0801": {"功能评估": "对逗引反应减少，间歇期不再主动玩耍"},
+    "SP-0805": {"神经查体": "前囟紧张，对声音刺激反应减弱"},
+    "SP-1503": {"心电图": "窦性心动过速，心率 122 次/分"},
+    "SP-2301": {"神经查体": "定向力下降，指令执行迟缓"},
+    "SP-3001": {"耳鼻喉检查": "前鼻腔见新鲜渗血"},
+    "SP-3003": {"神经查体": "双侧近端肢体肌力下降"},
+    "SP-3202": {"神经查体": "嗜睡，右侧肢体肌力较左侧下降"},
+    "SP-3209": {"血氧饱和度": "静息 SpO₂ 87%，伴呼吸急促", "血气分析": "PaO₂ 55 mmHg"},
+})
+RELATED.update({
+    "SP-0306": {"血压评估": "多次静息血压约 148/94 mmHg"},
+    "SP-0308": {"C反应蛋白": "CRP 28 mg/L", "功能评估": "双手抓握受限"},
+    "SP-0403": {"功能评估": "腕部肿痛，主动活动受限"},
+    "SP-0501": {"血常规": "血红蛋白 104 g/L，血小板 244×10⁹/L"},
+    "SP-0703": {"电解质": "血钾 3.2 mmol/L，钠 134 mmol/L"},
+    "SP-0705": {"胸部X线": "肺血管影增多，右心缘稍突出"},
+    "SP-0804": {"胸部X线": "右下肺局部多发囊状透亮影"},
+    "SP-0905": {"神经查体": "双下肢肌张力增高", "功能评估": "站立需支撑，独走困难"},
+    "SP-1601": {"病原学检查": "送检粪便检出肠道致病菌"},
+    "SP-1602": {"病原学检查": "呼吸道标本甲型流感病毒核酸阳性"},
+    "SP-1604": {"皮肤检查": "四肢散在红色斑疹", "血常规": "白细胞 3.1×10⁹/L，血小板 98×10⁹/L"},
+    "SP-21": {"神经查体": "右手握力下降，精细运动欠灵活", "头颅MRI": "左侧大脑半球陈旧性梗死灶"},
+    "SP-22": {"功能评估": "膝关节稳定性下降"},
+    "SP-25": {"血气分析": "高海拔环境下动脉血氧分压降低"},
+    "SP-3001": {"皮肤检查": "四肢散在针尖样瘀点"},
+    "SP-3004": {"皮肤检查": "双侧面颊红斑"},
+    "SP-3201": {"功能评估": "患足负重受限"},
+    "SP-3203": {"眼科检查": "患眼视力下降，颜色辨别异常"},
+    "SP-3208": {"神经查体": "患手正中神经分布区感觉减退"},
+    "SP-5010": {"功能评估": "屈膝及上下楼受限"},
+    "SP-5015": {"关节MRI": "肩关节囊增厚，未见肩袖全层撕裂"},
+    "SP-5102": {"血氧饱和度": "高原静息 SpO₂ 89%", "血气分析": "高海拔环境下动脉血氧分压降低"},
+})
+RELATED.update({
+    "SP-0408": {"耳鼻喉检查": "耳垂穿刺处瘢痕隆起，外耳道通畅，鼓膜完整"},
+    "SP-5005": {"功能评估": "手指屈伸时皲裂处疼痛，精细操作受限"},
+    "SP-0504": {"血常规": "血红蛋白 111 g/L，红细胞体积偏小"},
+    "SP-0701": {"皮肤检查": "皮肤及巩膜黄染", "功能评估": "吸吮耐力下降，进奶减少"},
+    "SP-0710": {"发育评估": "大运动发育落后，不能独立翻身", "神经查体": "四肢肌张力偏低"},
+    "SP-0802": {"关节MRI": "肱骨远端骨髓水肿伴骨折线", "功能评估": "患肘肿痛，伸屈受限"},
+    "SP-1101": {"听力检查": "左耳气导听阈升高，骨导相对保留"},
+    "SP-1103": {"耳鼻喉检查": "发声嘶哑，需结合喉镜观察声带"},
+    "SP-1202": {"牙片检查": "下前牙区牙槽骨高度降低"},
+    "SP-1204": {"牙片检查": "多颗乳牙冠部低密度影"},
+    "SP-1205": {"牙片检查": "右下第三磨牙部分萌出，近中倾斜"},
+    "SP-1206": {"牙片检查": "双侧后牙缺失，局部牙槽嵴吸收"},
+    "SP-1208": {"口腔检查": "种植体周围黏膜红肿，探诊出血"},
+    "SP-1209": {"心电图": "发作时窦性心动过缓，心率 49 次/分"},
+    "SP-1210": {"口腔检查": "左下牙龈局部隆起，邻近牙牙髓活力测试无反应"},
+    "SP-1211": {"口腔检查": "舌缘溃疡，边缘不规则，触诊质硬"},
+    "SP-1302": {"生殖系统检查": "外阴可见簇状乳头样赘生物"},
+    "SP-1507": {"精神心理评估": "冲动控制减弱，家属报告社交行为改变"},
+    "SP-1605": {"C反应蛋白": "CRP 37 mg/L"},
+    "SP-2302": {"胸部X线": "双肺上野多发小结节影", "肺功能": "肺容量下降，弥散功能减低"},
+    "SP-26": {"口腔检查": "张口受限，后牙区检查不充分"},
+    "SP-27": {"神经查体": "右胸壁局部轻触诱发痛，四肢肌力对称"},
+    "SP-5002": {"血常规": "白细胞 13.9×10⁹/L，中性粒细胞 82%", "C反应蛋白": "CRP 46 mg/L"},
+    "SP-5006": {"功能评估": "持续近距离用眼耐受下降"},
+    "SP-5017": {"快速血糖": "指尖血糖 7.4 mmol/L，采样时未确认空腹状态"},
+})
+RELATED["SP-5016"]["血气分析"] = "动脉血氧分压降低"
+RELATED["SP-17"]["病原学检查"] = "痰标本结核分枝杆菌核酸阳性"
+RELATED["SP-0709"]["血酮体或尿酮体"] = "血 β-羟丁酸 0.2 mmol/L，尿酮体阴性"
+RELATED["SP-20"]["心脏超声"] = "心动过速期间心室充盈时间缩短"
+
+
+# Follow-up findings are sampled after rescue. A stable trend does not erase the first abnormality.
+AFTER_RESCUE = {
+    "SP-0402": {"神经查体": "呼唤能睁眼，仍有左侧握力减弱，较前未加重"},
+    "SP-0405": {"血氧饱和度": "复测 SpO₂ 94%，仍需监测", "血气分析": "PaO₂ 72 mmHg"},
+    "SP-0406": {"血压评估": "右臂血压 106/68 mmHg，左臂血压 92/60 mmHg，双侧仍有差异"},
+    "SP-0502": {"血压评估": "复测血压 100/64 mmHg，末梢稍暖"},
+    "SP-0503": {"血压评估": "复测血压 98/62 mmHg，心率仍快"},
+    "SP-0701": {"神经查体": "刺激后可短暂睁眼，吸吮仍弱"},
+    "SP-0709": {"血酮体或尿酮体": "血 β-羟丁酸 2.8 mmol/L，尿酮体仍阳性",
+                "尿常规": "尿糖 3+，尿酮体仍为 2+", "血气分析": "动脉血 pH 7.31，HCO₃⁻ 18 mmol/L"},
+    "SP-0801": {"功能评估": "间歇期能短暂注视家属，仍不愿活动"},
+    "SP-0805": {"神经查体": "可被声音唤醒，前囟仍紧张"},
+    "SP-1503": {"心电图": "窦性心动过速，心率 108 次/分"},
+    "SP-20": {"血压评估": "复测血压 104/64 mmHg，仍有心悸"},
+    "SP-2301": {"神经查体": "对答较前清晰，反应仍稍慢"},
+    "SP-28": {"血气分析": "动脉血 pH 7.33，HCO₃⁻ 19 mmol/L"},
+    "SP-3001": {"耳鼻喉检查": "前鼻腔残留血迹，暂未见新鲜渗血"},
+    "SP-3003": {"神经查体": "双侧近端肌力仍低，较前无进一步下降"},
+    "SP-3202": {"神经查体": "仍有右侧肢体无力，可按指令睁眼"},
+    "SP-3209": {"血氧饱和度": "复测 SpO₂ 93%，仍需监测", "血气分析": "PaO₂ 70 mmHg"},
+    "SP-5016": {"血氧饱和度": "复测 SpO₂ 93%，仍有轻度喘鸣"},
+}
+
+
+def rescue_started(state):
+    return any(e.rule_id == "rescue" for e in state.events)
+
+
+def can_repeat(case, state, order):
+    """Allow one new sample per changed observation, never overwrite a prior sample."""
+    if case.source_case_id or case.version != 3 or state.sealed or state.clinical_state.value != "deteriorating":
+        return False
+    entry = find(order.exam_id)
+    samples = AFTER_RESCUE if rescue_started(state) else AFTER_DECLINE
+    changed = entry and samples.get(case.case_id, {}).get(entry.name)
+    return bool(changed and order.state.value == "ready" and order.result != changed
+                and next(o for o in reversed(state.orders) if o.exam_id == order.exam_id) is order)
+
+
+def practice_report(case, entry, *, declining=False, rescued=False):
+    if rescued and not case.source_case_id and case.version == 3:
+        changed = AFTER_RESCUE.get(case.case_id, {}).get(entry.name)
+        if changed:
+            return changed
     import re
     if declining and not case.source_case_id:
         changed = AFTER_DECLINE.get(case.case_id, {}).get(entry.name)
         if changed:
             return changed
+    related = RELATED.get(case.case_id, {}) if not case.source_case_id else {}
+    if entry.name in related:
+        return related[entry.name]
     profile = re.search(r"(\d+)岁(男|女)", case.target_population)
     if profile:
         age, sex = int(profile[1]), profile[2]
         if entry.name in {"输卵管造影", "妊娠试验"} and (sex == "男" or age < 10):
             return "不适用，未实施该项检查"
-        if age < 14 and entry.name in {"血常规", "血气分析", "心电图", "肾功能", "肝功能", "血脂", "凝血功能", "电解质", "甲状腺功能"}:
+        if age < 6 and entry.name == "肺功能":
+            return "不适用，常规用力呼气检查需配合，需另选适龄方法"
+        if age < 18 and entry.name in {"血常规", "血气分析", "心电图", "肾功能", "肝功能", "血脂", "凝血功能", "电解质", "甲状腺功能"}:
             return entry.name + "：本次检测指标在同龄参考范围内"
     if entry.name == "妊娠试验" and case.case_id in {"SP-0502","SP-0503","SP-0602"}:
         return "尿 hCG 定性阳性"
     if entry.name == "输卵管造影" and ("男" in case.target_population or case.case_id in {"SP-0502","SP-0503","SP-0602"}):
         return "不适用，未实施造影"
-    related = RELATED.get(case.case_id, {}) if not case.source_case_id else {}
-    if entry.name in related:
-        return related[entry.name]
     if profile and age >= 18 and entry.name == "血常规":
         hb = 147 if sex == "男" else 130
         return REFERENCE_REPORTS[entry.name].replace("135 g/L", f"{hb} g/L")
