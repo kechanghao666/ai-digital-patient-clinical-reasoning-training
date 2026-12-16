@@ -319,11 +319,21 @@ try {
     await step("手机已完成任务可直接复盘", await fits());
     await page.getByRole("button", { name: "查看复盘" }).click();
     const appeal = page.getByRole("button", { name: "提异议" }).first();
-    await step("窄屏失分项标题与分数分列显示", await page.locator(".compact-list .list-state").first().evaluate(cell => {
+    // The task list also has compact rows. Measure the review only after navigation.
+    await appeal.waitFor({ state: "visible" });
+    const lossScore = page.locator(".compact-list .list-state").first();
+    await lossScore.waitFor({ state: "visible" });
+    const layout = await lossScore.evaluate(async cell => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const heading = cell.parentElement.querySelector(".list-heading").getBoundingClientRect();
       const score = cell.getBoundingClientRect();
-      return heading.width > 0 && score.left >= heading.right && score.right <= innerWidth;
-    }));
+      return { width: heading.width, titleEnd: heading.right, scoreStart: score.left,
+        scoreEnd: score.right, viewport: innerWidth };
+    });
+    await step("窄屏失分项标题与分数分列显示",
+      layout.width > 0 && layout.scoreStart >= layout.titleEnd && layout.scoreEnd <= layout.viewport,
+      JSON.stringify(layout));
     await appeal.click();
     const field = page.getByRole("textbox", { name: "异议说明（教师复核时可见）" });
     await step("异议就地展开，焦点进入说明框", await fits() && await field.evaluate(el => el === document.activeElement));
