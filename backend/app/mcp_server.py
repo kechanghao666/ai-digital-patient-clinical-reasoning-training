@@ -101,7 +101,7 @@ def build_service(settings: IntegrationSettings) -> TrustedToolService:
     return TrustedToolService(
         TurnStore(settings.integration_db_path),
         SessionRepository(data_directory() / "app.db"),
-        CaseStore(ROOT / "cases", data_directory() / "teacher_cases"),
+        CaseStore(ROOT / "cases", data_directory() / "teacher_cases", extended=True),
         KnowledgeStore(settings.knowledge_dir),
     )
 

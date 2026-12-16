@@ -55,7 +55,7 @@ def safe_event(event, case: CaseDefinition | None = None, *, sealed: bool = Fals
         key: value
         for key, value in result.items()
         if key in {
-            "answer", "submitted", "planned", "executed", "state",
+            "answer", "demeanor", "submitted", "planned", "executed", "state",
             "clinical_state", "advanced_minutes", "clinical_updates",
         }
     }
@@ -137,7 +137,7 @@ def _order_classification(case: CaseDefinition, order, *, instant=False) -> str 
         entry = exam_catalog.find(order.exam_id)
         if not entry or result in {"", exam_catalog.GENERIC_RESULT, exam_catalog.LEGACY_GENERIC_RESULT}:
             return "not_provided"
-        if "未确认空腹状态" in result or result.startswith((
+        if "需结合酸碱指标" in result or "未确认空腹状态" in result or result.startswith((
                 "不适用", "尿 hCG 定性阳性", "指脉氧 98%", "未见明确盆腔占位", "未见胆道扩张")):
             return "undeterminable"
         from .clinical_practice import current, observations
@@ -245,6 +245,8 @@ def project_state(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
         "submissions": safe_submissions(state, case),
         "disclosed_fact_count": len(state.disclosed_fact_ids),
         "clinical_updates": list(state.clinical_updates),
+        "latest_updates": next((e.result["clinical_updates"] for e in reversed(state.events)
+                                if e.result.get("clinical_updates")), []),
         "orders": [
             {
                 "state": order.state.value,

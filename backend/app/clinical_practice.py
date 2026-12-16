@@ -216,6 +216,35 @@ def observations(case, name):
         return None
     def n(field, low, width):
         return low + seed(case, field) % width
+    # Linked synthetic panels share a single within-case baseline, never a
+    # random draw at display time. Dedicated case results are resolved first.
+    if name in {"快速血糖", "糖化血红蛋白"}:
+        rank = n("glucose", 0, 12)
+        return (f"指尖血糖 {(46+rank)/10:.1f} mmol/L" if name == "快速血糖"
+                else f"HbA1c {(48+rank//2)/10:.1f}%")
+    if name in {"血氧饱和度", "血气分析"}:
+        oxygen = 2 if case.case_id == "SP-0405" else n("oxygen", 0, 4)
+        if name == "血氧饱和度":
+            return f"静息空气下 SpO₂ {96+oxygen}%，波形稳定"
+        co2 = n("co2", 38, 5)
+        return (f"动脉血 pH 7.40，PaCO₂ {co2} mmHg，PaO₂ {87+oxygen*4} mmHg，"
+                f"HCO₃⁻ {round(co2*0.6)} mmol/L")
+    if name == "凝血功能":
+        return (f"PT {n('pt',116,9)/10:.1f} s，APTT {n('aptt',287,31)/10:.1f} s，"
+                f"纤维蛋白原 {n('fib',24,12)/10:.1f} g/L")
+    if name == "血脂":
+        ldl, tg = n("ldl", 18, 10), n("tg", 7, 8)
+        return (f"总胆固醇 {(ldl+13+round(tg/2.2))/10:.1f} mmol/L，甘油三酯 {tg/10:.1f} mmol/L，"
+                f"LDL-C {ldl/10:.1f} mmol/L")
+    if name == "心电图":
+        return f"窦性心律，心率 {n('hr',64,24)} 次/分，未见明显 ST-T 异常"
+    if name == "心脏超声":
+        return f"各房室大小无明显异常，左室射血分数 {n('ef',59,10)}%，无明显心包积液"
+    if name == "甲状腺功能":
+        return f"TSH {n('tsh',12,18)/10:.1f} mIU/L，FT4 {n('ft4',14,4)} pmol/L"
+    if name == "血型与交叉配血":
+        blood = ("A", "B", "AB", "O")[n("abo",0,4)]
+        return f"{blood} 型，RhD 阳性；不规则抗体筛查阴性，模拟交叉配血相合"
     if name == "血常规":
         hb = n("hb", 137 if match[2] == "男" else 123, 23)
         return (f"白细胞 {n('wbc', 50, 39)/10:.1f}×10⁹/L，中性粒细胞 {n('neut', 50, 18)}%，"
@@ -243,3 +272,55 @@ def communication(events):
         matches = [e.seq for e in questions if re.search(pattern, e.payload.get("question", ""))]
         result.append(dict(name=name, turns=matches, suggestion=suggestion))
     return result
+
+
+def demeanor(case, state, question, repeated):
+    """Nonverbal cues only. Never add an assertion to a validated patient answer."""
+    if not current(case):
+        return {}
+    previous = next((e.result["demeanor"] for e in reversed(state.events)
+                     if "demeanor" in e.result), None)
+    preference = next((f.content for f in case.facts if f.fact_id == "f_preference"), "")
+    baseline = {"麻烦": "说话谨慎", "能给": "主动交流", "先说": "语速较快"}.get(preference[:2], "平静交谈")
+    if state.clinical_state.value == "deteriorating":
+        mood = "神情紧张"
+    elif re.search("别问了|快点说|别废话|你怎么又", question):
+        mood = "回答迟疑"
+    elif re.search("我理解|别着急|慢慢说|辛苦了|您放心|能理解", question):
+        mood = "语气缓和"
+    elif repeated:
+        mood = "略有疑惑"
+    elif re.search("解释一下|为了.{1,25}检查|这样说.{0,8}明白", question):
+        mood = "认真倾听"
+    elif previous == "神情紧张" and state.clinical_state.value == "stabilized":
+        mood = "语气缓和"
+    else:
+        mood = previous or baseline
+    return {"demeanor": mood}
+
+
+def followup(case, state, action, payload, rule_id):
+    """Non-acute course: distinguish a resolved review from an unreviewed result."""
+    if not current(case) or any(r.rule_id == "rescue" for r in case.rules):
+        return None
+    ready = any(o.exam_id == "ex_focus" and o.state.value == "ready" for o in state.orders)
+    prev = next((e for e in reversed(state.events) if "followup_stage" in e.result), None)
+    stage = prev.result["followup_stage"] if prev else None
+    if action.value == "execute_treatment":
+        choice = payload["treatment_id"]
+        if choice in {"defer", "dismiss", "symptom_only"}:
+            return "incomplete", "评估尚未完成，需重新核对主诉和后续安排。"
+        if choice in {"assess", "consult"}:
+            if not ready:
+                return "awaiting_result", "尚无相关检查结果，取得报告后请重新评估。"
+            if stage == "incomplete":
+                return "corrected", "已重新评估并纠正先前处置，请向患者说明后续观察安排。"
+            return "reviewed", "已结合报告评估，请核对随访安排及复诊条件。"
+        return None
+    if stage == "awaiting_result" and ready:
+        return "review_due", "新报告已回报，之前的评估未包含本次结果，请复评。"
+    if rule_id in {"review_due", "result_due"}:
+        return "incomplete", None
+    if action.value == "wait" and stage in {"corrected", "reviewed"} and state.sim_time_minutes > prev.sim_time:
+        return "observing", "进入随访观察，请再次询问主诉变化并确认患者理解复诊条件。"
+    return None

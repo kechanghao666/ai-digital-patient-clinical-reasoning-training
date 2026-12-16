@@ -411,6 +411,14 @@ def practice_report(case, entry, *, declining=False, rescued=False):
         changed = AFTER_DECLINE.get(case.case_id, {}).get(entry.name)
         if changed:
             return changed
+    from .clinical_practice import current
+    if current(case):
+        linked = {
+            "SP-5016": {"血气分析": "复测血氧较前改善，仍需结合呼吸情况复评" if rescued else "动脉血氧分压降低"},
+            "SP-28": {"血气分析": "乳酸升高，需结合酸碱指标及灌注情况评估"},
+        }.get(case.case_id, {})
+        if entry.name in linked:
+            return linked[entry.name]
     related = RELATED.get(case.case_id, {}) if not case.source_case_id else {}
     if entry.name in related:
         return related[entry.name]
@@ -427,7 +435,7 @@ def practice_report(case, entry, *, declining=False, rescued=False):
         return "尿 hCG 定性阳性"
     if entry.name == "输卵管造影" and ("男" in case.target_population or case.case_id in {"SP-0502","SP-0503","SP-0602"}):
         return "不适用，未实施造影"
-    from .clinical_practice import current, observations
+    from .clinical_practice import observations
     if current(case):
         baseline = observations(case, entry.name)
         if baseline:

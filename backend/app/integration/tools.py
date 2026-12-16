@@ -448,6 +448,8 @@ def _event_digest(event: Event, case: CaseDefinition) -> dict[str, Any]:
     if event.action == ActionKind.ASK:
         digest["question"] = str(event.payload.get("question", ""))
         digest["answer"] = str(event.result.get("answer", ""))
+        if event.result.get("demeanor"):
+            digest["demeanor"] = event.result["demeanor"]
     elif event.action == ActionKind.ORDER_EXAM:
         from ..exam_catalog import find
         entry = find(event.payload.get("exam_id", ""))
@@ -472,6 +474,9 @@ def _event_digest(event: Event, case: CaseDefinition) -> dict[str, Any]:
     elif event.action in {ActionKind.PLAN_TREATMENT, ActionKind.EXECUTE_TREATMENT}:
         digest["treatment_id"] = str(event.payload.get("treatment_id", ""))
         digest["executed"] = event.executed and event.action == ActionKind.EXECUTE_TREATMENT
+        name = next((t.name for t in case.treatments if t.treatment_id == digest["treatment_id"]), None)
+        if name:
+            digest["treatment_name"] = name
         if digest["treatment_id"] == "propose":
             digest["rationale"] = str(event.payload.get("parameters", {}).get("rationale", ""))[:1200]
         digest["clinical_updates"] = event.result.get("clinical_updates", [])

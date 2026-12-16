@@ -139,3 +139,88 @@ def test_delay_rescue(store, tmp_path):
             machine.apply(state, "fresh", A.ORDER_EXAM, dict(exam_id=entry_for_name(name).catalog_id, instant=True))
             machine.apply(state, "repeat", A.EXECUTE_TREATMENT, dict(treatment_id="reassess", confirm_execution=True))
             assert state.clinical_state.value == "stabilized"
+
+
+def test_followup_chain_and_replay(store, tmp_path):
+    repo = SessionRepository(tmp_path / "followup.db")
+    machine = StateMachine(store, repo)
+    checked = 0
+    for code in CONTEXT:
+        case = store.get("SP-" + code)
+        if any(rule.rule_id == "rescue" for rule in case.rules):
+            continue
+        checked += 1
+        state = store.new_session(case, "demo-test")
+        repo.create(state)
+        assess = dict(treatment_id="assess", confirm_execution=True)
+        machine.apply(state, "early", A.EXECUTE_TREATMENT, assess)
+        target = entry_for_name(case.exams[0].standard_name)
+        machine.apply(state, "order", A.ORDER_EXAM, dict(exam_id=target.catalog_id, instant=True))
+        machine.apply(state, "stop", A.EXECUTE_TREATMENT, dict(treatment_id="dismiss", confirm_execution=True))
+        machine.apply(state, "correct", A.EXECUTE_TREATMENT, assess)
+        machine.apply(state, "observe", A.WAIT, {"minutes": 10})
+        machine.apply(state, "observe", A.WAIT, {"minutes": 10})
+        saved = repo.get(state.session_id, "demo-test")
+        assert [e.result["followup_stage"] for e in saved.events if "followup_stage" in e.result] == [
+            "awaiting_result", "review_due", "incomplete", "corrected", "observing"]
+        assert "随访观察" in project_state(saved, case)["latest_updates"][-1]
+        assert saved.clinical_state.value == "initial"
+    assert checked == 114
+
+
+def test_linked_reports_and_exceptions(store):
+    from app.clinical_practice import observations
+    for code in CONTEXT:
+        case = store.get("SP-" + code)
+        for entry in CATALOG:
+            result = practice_report(case, entry)
+            assert result and result == practice_report(case, entry)
+    case = store.get("SP-0405")
+    assert "98%" in observations(case, "血氧饱和度")
+    assert "95 mmHg" in observations(case, "血气分析")
+    assert "降低" in practice_report(case, entry_for_name("血气分析"), declining=True)
+    assert "72 mmHg" in practice_report(case, entry_for_name("血气分析"), rescued=True)
+    for key in ("SP-0502", "SP-0503", "SP-0602"):
+        assert observations(store.get(key), "血常规") is None
+    assert observations(case.model_copy(update={"target_population": "8岁女"}), "血气分析") is None
+
+
+def test_specialty_mcp_binding(tmp_path, monkeypatch):
+    from app.integration.config import IntegrationSettings
+    from app.integration.turns import PATIENT
+    from app.mcp_server import build_service
+    monkeypatch.setenv("APP_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("INTEGRATION_DB_PATH", str(tmp_path / "integration.db"))
+    service = build_service(IntegrationSettings.from_env())
+    for version in (4, 5):
+        case = service.cases.get("SP-0405", version)
+        state = service.cases.new_session(case, "demo-test")
+        service.repository.create(state)
+        turn, handle = service.turns.issue(kind=PATIENT, owner_id="demo-test", session_id=state.session_id,
+            case_id=case.case_id, case_version=version, request_id="ask", state_version=state.state_version,
+            question="哪里不舒服", candidate_fact_ids=["f_cc"])
+        result = service.get_turn_context(handle)
+        assert result["candidates"] == [{"fact_id": "f_cc", "content": next(
+            f.content for f in case.facts if f.fact_id == "f_cc")}]
+        assert service.submit_fact_selection(handle, ["f_cc"])["ok"]
+        assert service.turns.get(turn.turn_id).submission
+
+
+def test_demeanor_tracks_conversation_without_changing_facts(tmp_path, monkeypatch):
+    store = CaseStore(ROOT / "cases", tmp_path / "teacher_cases", extended=True)
+    api = Api(tmp_path, monkeypatch)
+    monkeypatch.setattr(main, "CASE_STORE", store)
+    monkeypatch.setattr(main, "MACHINE", StateMachine(store, api.repository))
+    save_department_config(tmp_path / "department-catalog.json", {"04"}, {"04.05"}, "test")
+    sid = api.start("SIM-0405")
+    def ask(session_id, question):
+        api.ask(session_id, question)
+        return api.repository.get(session_id, "demo-cfg").events[-1].result
+    first = ask(sid, "哪里不舒服")
+    again = ask(sid, "哪里不舒服")
+    assert again["demeanor"] == "略有疑惑"
+    assert again["fact_ids"] == first["fact_ids"]
+    assert ask(sid, "快点说，以前得过什么病")["demeanor"] == "回答迟疑"
+    assert ask(sid, "我理解，慢慢说，有过敏史吗")["demeanor"] == "语气缓和"
+    assert ask(sid, "吃什么药")["demeanor"] == "语气缓和"
+    assert ask(api.start("SIM-0405"), "哪里不舒服")["demeanor"] == first["demeanor"]

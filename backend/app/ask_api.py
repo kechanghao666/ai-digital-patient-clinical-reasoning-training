@@ -7,6 +7,7 @@ from typing import Callable
 from fastapi import APIRouter, Depends, HTTPException
 
 from .case_store import CaseStore
+from .clinical_practice import demeanor
 from .adapters import PatientSelection, PatientTurnRequest, render_selected_answer
 from .assessment_conditions import model_descriptor_from_settings
 from .disclosure import classify_turn, non_fact_reply, resolve_question
@@ -158,6 +159,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
             {"question": request.question, "matched_fact_ids": final_fact_ids, "fallback": was_fallback},
             {
                 "answer": answer,
+                **demeanor(case, state, request.question, repeated),
                 "fact_ids": final_fact_ids,
                 "answer_atom_ids": answer_atom_ids,
                 "history_status": ("重复取得" if repeated else "已问，未取得新事实" if not answer_atom_ids

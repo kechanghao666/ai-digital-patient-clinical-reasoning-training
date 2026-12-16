@@ -5,6 +5,7 @@ from typing import Any
 
 from . import exam_catalog
 from .case_store import CaseStore
+from .clinical_practice import followup
 from .models import (
     ActionKind,
     ClinicalState,
@@ -377,6 +378,14 @@ class StateMachine:
             response = {"sealed": True, "seal_seq": state.seal_seq}
         else:
             raise ValueError(f"unsupported action: {action.value}")
+        if action in {ActionKind.WAIT, ActionKind.ORDER_EXAM, ActionKind.EXECUTE_TREATMENT}:
+            transition = followup(self._case(state), state, action, payload, rule_id)
+            if transition:
+                response["followup_stage"], note = transition
+            if transition and note:
+                response.setdefault("clinical_updates", []).append(note)
+                if note not in state.clinical_updates:
+                    state.clinical_updates.append(note)
         if action == ActionKind.SEAL:
             from .scoring import score_session
 
