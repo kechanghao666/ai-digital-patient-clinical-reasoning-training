@@ -241,3 +241,15 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 **按发布角色切换推理档位**：Nexent 2.8.4 北向运行接口可选模型编号，但没有逐请求的推理强度字段。若使用智能体独立参数，在租户内为同型号、同工具和相同协议的病人及反馈角色分别设好对应档位，发布并核对供应商实际参数。以低档为例，仅设置 `NEXENT_SPARK_LOW_PATIENT_AGENT` 和 `NEXENT_SPARK_LOW_FEEDBACK_AGENT` 为该档的两个已发布名称，不再填 `NEXENT_SPARK_LOW_ID`。关闭及高档将 LOW 换成 NONE 和 HIGH。不同档位不要复用名称。未配置的档位不展示；未填共用编号且配置了 NONE 时，默认和新考核使用 NONE 对应角色。考核期间保持角色版本不变。移除相应变量并重启可恢复原策略。
 
 配置预检只验证映射结构，不联网。M03_shared 仅核查显式编号，若由角色自身绑定则须另查发布记录。两个用户分别选择低、高档并发问诊，对照 turn_id、请求角色和平台出站记录，另用新封存训练在教师端首次生成反馈。requested_agent 和 requested_effort 表示发出的请求，不等于供应商已执行。
+
+### 专科病例双智能体隔离复验
+
+在项目根目录运行，使用已配置的测试租户。首次先确认本机 Nexent 对外服务地址、已发布的角色及其协议，并确保平台登记的 MCP 地址能到达本机测试端口（默认 8765）。服务进程需已获得 NEXENT_API_KEY 和与平台登记一致的 MCP_SERVICE_TOKEN。无需在浏览器保持登录。不要把授权值放入命令、角色文件或报告。
+
+```powershell
+$env:NEXENT_BASE_URL = "http://127.0.0.1:5013"
+python scripts/check_specialty_rounds.py local-only/live-basic.json --live --start-mcp --roles-file local-only/shared-1216-run/shared-roles.env
+python scripts/check_specialty_rounds.py local-only/live-advanced.json --live --start-mcp --advanced --roles-file local-only/shared-1216-run/shared-roles.env
+```
+
+上例使用本机已有角色文件，其他环境用自己的路径，或已注入角色和协议时省去 --roles-file 参数。脚本仅加载角色与协议，环境变量优先。每次用新输出路径。--start-mcp 在回环地址启动测试 MCP，与应用共享同一临时训练库和回合库，退出时停止服务。若端口已占用，不要停止正式服务；改用平台已登记的独立测试端口并设置 MCP_PORT。每次检查 137 例，全部通过须包含 1,589 次问诊与 137 次反馈的真实回执。预检失败不降级为模拟运行。

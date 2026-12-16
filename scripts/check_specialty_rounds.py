@@ -1,5 +1,6 @@
 """Exercise every bundled case in an isolated application database; require persisted receipts."""
 import argparse
+from contextlib import ExitStack
 import json
 import os
 import sys
@@ -10,10 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 
-def run(folder, live, output, advanced=False):
+def run(folder, live, output, advanced=False, start_mcp=False):
     os.environ.update(APP_DATA_DIR=str(folder), APP_AUTH_MODE="demo", APP_ENV="development",
                       NEXENT_MODE="nexent" if live else "simulator")
     if live:
+        if start_mcp:
+            os.environ["INTEGRATION_DB_PATH"] = str(folder / "integration.db")
         required = ["NEXENT_FEEDBACK_AGENT", "NEXENT_BASE_URL", "NEXENT_API_KEY", "MCP_SERVICE_TOKEN", "INTEGRATION_DB_PATH"]
         missing = [key for key in required if not os.getenv(key)]
         if not any(os.getenv(key) for key in ("NEXENT_PATIENT_AGENT", "NEXENT_AGENT_NAME", "NEXENT_PATIENT_AGENT_SINGLE")):
@@ -21,7 +24,7 @@ def run(folder, live, output, advanced=False):
         if missing:
             raise SystemExit("Missing live configuration: " + ", ".join(missing))
         db = Path(os.environ["INTEGRATION_DB_PATH"])
-        if not db.is_absolute() or not db.is_file():
+        if not db.is_absolute() or (not start_mcp and not db.is_file()):
             raise SystemExit("Use an existing dedicated test MCP integration DB (absolute path).")
     else:
         os.environ["INTEGRATION_DB_PATH"] = str(folder / "integration.db")
@@ -33,7 +36,16 @@ def run(folder, live, output, advanced=False):
     save_department_config(folder / "department-catalog.json", set(DEPARTMENT_NAMES), set(SUBSPECIALTY_NAMES), "demo")
     owner = "demo-specialty-check"
     rows = []
-    with TestClient(main.app, headers={"X-Owner-Id": owner}) as client:
+    with ExitStack() as stack:
+        if start_mcp:
+            sys.path.insert(0, str(ROOT / "web" / "e2e"))
+            from o10a_nexent_stack import LiveServer
+            from app.integration.config import IntegrationSettings
+            from app.mcp_server import build_asgi_app
+            server = LiveServer(build_asgi_app(IntegrationSettings.from_env()), int(os.getenv("MCP_PORT", "8765")))
+            stack.callback(server.stop)
+            server.start()
+        client = stack.enter_context(TestClient(main.app, headers={"X-Owner-Id": owner}))
         for case_info in main.CASE_STORE.list_public():
             public = case_info["public_id"]
             case = main.CASE_STORE.get_by_public_id(public)
@@ -59,6 +71,10 @@ def run(folder, live, output, advanced=False):
                     response = client.post(path+"/ask", json=dict(question=question, request_id="ask-"+str(num)))
                     answer = response.raise_for_status().json()["answer"]
                     event = main.REPOSITORY.get(sid, owner).events[-1].result
+                    if case.case_id.startswith("SP-"):
+                        if not event.get("demeanor") or response.json()["event"]["result"].get("demeanor") != event["demeanor"]:
+                            raise ValueError("patient cue mismatch")
+                        row["cue_turns"] = row.get("cue_turns", 0) + 1
                     adapter = event["adapter"]
                     trace = adapter["trace"]
                     if adapter["source"] == "nexent" and trace.get("real_platform") and trace.get("nexent_request_id"):
@@ -94,6 +110,11 @@ def run(folder, live, output, advanced=False):
                 if not saved.sealed or not saved.score_snapshot or saved.score_snapshot.total_score <= 0:
                     raise ValueError("score mismatch")
                 if case.case_id.startswith("SP-"):
+                    if not any(rule.rule_id == "rescue" for rule in case.rules):
+                        row["followup"] = next((e.result["followup_stage"] for e in reversed(saved.events)
+                                                if "followup_stage" in e.result), None)
+                        if row["followup"] != "reviewed":
+                            raise ValueError("missing post-report assessment")
                     missed = [i.item_id for i in saved.score_snapshot.items if not i.hit]
                     if missed:
                         row["missed"] = missed
@@ -128,8 +149,21 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--advanced", action="store_true")
+    parser.add_argument("--start-mcp", action="store_true", help="Start an isolated loopback MCP alongside the live run")
+    parser.add_argument("--roles-file", type=Path, help="Load only role names and protocol settings")
     args = parser.parse_args()
+    if args.roles_file:
+        if not args.live:
+            parser.error("--roles-file requires --live")
+        allowed = {"NEXENT_PATIENT_AGENT", "NEXENT_PATIENT_AGENT_SINGLE", "NEXENT_FEEDBACK_AGENT",
+                   "NEXENT_PATIENT_PROTOCOL", "NEXENT_FEEDBACK_PROTOCOL"}
+        for line in args.roles_file.read_text(encoding="utf-8-sig").splitlines():
+            key, sep, value = line.partition("=")
+            if sep and key.strip() in allowed and value.strip():
+                os.environ.setdefault(key.strip(), value.strip())
+    if args.start_mcp and not args.live:
+        parser.error("--start-mcp requires --live")
     if args.output.exists():
         parser.error("output already exists")
     with TemporaryDirectory() as temp:
-        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced))
+        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced, args.start_mcp))
