@@ -188,10 +188,10 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
           : <div className="panel-body" style={{ display: "flex", gap: 36, flexWrap: "wrap" }}>
               <div><div className="faint">记录回合数</div><div className="num" style={{ fontSize: 20, fontWeight: 600 }}>{obs.stats.turns_total}</div></div>
               <div><div className="faint">今日回合数</div><div className="num" style={{ fontSize: 20, fontWeight: 600 }}>{obs.stats.turns_today}</div></div>
-              <div><div className="faint">工具调用失败率</div><div className="num" style={{ fontSize: 20, fontWeight: 600 }}>{obs.stats.tool_calls_failure_rate == null ? "—" : pct(obs.stats.tool_calls_failure_rate)}</div></div>
+              <div><div className="faint">工具调用失败率</div><div className="num" style={{ fontSize: 20, fontWeight: 600 }}>{obs.stats.tool_calls_failure_rate == null ? "暂无调用" : pct(obs.stats.tool_calls_failure_rate)}</div></div>
               <div><div className="faint">回合完成区间（中位 / P95）</div><div className="num" style={{ fontSize: 20, fontWeight: 600 }}>
-                {obs.stats.turn_completion.median_ms == null ? "—" : `${(obs.stats.turn_completion.median_ms / 1000).toFixed(2)} 秒`}
-                {" / "}{obs.stats.turn_completion.p95_ms == null ? "—" : `${(obs.stats.turn_completion.p95_ms / 1000).toFixed(2)} 秒`}</div></div>
+                {obs.stats.turn_completion.median_ms == null ? "暂无数据" : `${(obs.stats.turn_completion.median_ms / 1000).toFixed(2)} 秒`}
+                {obs.stats.turn_completion.p95_ms == null ? "" : ` / ${(obs.stats.turn_completion.p95_ms / 1000).toFixed(2)} 秒`}</div></div>
               <div><div className="faint">费用</div><div className="num" style={{ fontSize: 20, fontWeight: 600 }}>{obs.stats.cost === "unknown" ? "未知" : obs.stats.cost}</div></div>
             </div>}
         {obs && obs.budget && (
@@ -253,10 +253,10 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
                 <td className="mono">{t.summary_id}</td><td className="num">{t.question_count}</td>
                 <td className="num">{t.history_domains}/{t.history_domains_total}</td>
                 <td>{t.review ? <span className="status ok">已裁定</span> : t.sealed ? <span className={`status ${STATUS[t.score_status || ""]?.[1] || ""}`}>{STATUS[t.score_status || ""]?.[0] || "已提交"}</span> : <span className="status info">进行中</span>}</td>
-                <td className="num">{t.score_total == null || t.score_max == null ? "—" : <>
+                <td className="num">{t.score_total == null || t.score_max == null ? "暂无成绩" : <>
                   {fmt(t.score_total)}/{fmt(t.score_max)}<div className="faint">{pct(t.score_ratio)}</div></>}</td>
                 <td className="num">{t.review ? <>{fmt(t.review.total_score)}/{fmt(t.review.max_score)}
-                  <div className="faint">第 {t.review.revision} 版</div></> : "—"}</td>
+                  <div className="faint">第 {t.review.revision} 版</div></> : "未裁定"}</td>
                 <td className="num" style={{ whiteSpace: "nowrap" }}>
                   <button className="btn" disabled={!t.sealed || !t.score_status || t.score_status === "failed"} onClick={() => navigate(`/teacher/scores?owner=${enc(t.owner_id)}&session=${enc(t.session_id)}`)}>评分复核</button>{" "}
                   <button className="btn" disabled={!t.sealed} onClick={() => navigate(`/teacher/feedback?owner=${enc(t.owner_id)}&session=${enc(t.session_id)}`)}>反馈复核</button></td>

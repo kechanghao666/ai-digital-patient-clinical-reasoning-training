@@ -71,7 +71,7 @@ function ClassList({ snapshots }: { snapshots: boolean }) {
         {data.length === 0 ? <div className="empty">还没有班级。新建班级后可导入学生并布置训练任务。</div> : (
           <table className="table"><thead><tr><th>班级</th><th>课程</th><th className="num">学生</th><th className="num">进行中任务</th><th>状态</th><th /></tr></thead>
             <tbody>{data.map((c) => (
-              <tr key={c.id}><td style={{ fontWeight: 600 }}>{c.name}</td><td className="faint">{c.course_name || "—"}</td><td className="num">{c.students}</td><td className="num">{c.assignments}</td>
+              <tr key={c.id}><td style={{ fontWeight: 600 }}>{c.name}</td><td className="faint">{c.course_name || "未关联课程"}</td><td className="num">{c.students}</td><td className="num">{c.assignments}</td>
                 <td>{c.archived ? <span className="status">已归档</span> : <span className="status ok">使用中</span>}</td>
                 <td className="num"><button className="btn" onClick={() => manage(c.id)}>管理</button></td></tr>))}</tbody></table>
         )}
@@ -98,7 +98,7 @@ function ClassList({ snapshots }: { snapshots: boolean }) {
               <tbody>{(courses || []).map((c) => (
                 <tr key={c.id}>
                   <td style={{ fontWeight: 600 }}>{c.name}</td>
-                  <td className="faint">{c.semester_name || "—"}</td>
+                  <td className="faint">{c.semester_name || "未指定学期"}</td>
                   <td>{c.classes.length === 0 ? <span className="faint">未关联</span> : c.classes.map((cl) => `${cl.name}（${cl.students}人/${cl.assignments}任务）`).join("、")}</td>
                   <td className="num" style={{ whiteSpace: "nowrap" }}>
                     {c.classes.length > 0 && <button className="btn" onClick={() => setReuse(reuse.courseId === c.id ? { courseId: "", targetCourseId: "", source: "", targets: [], due: "" } : { courseId: c.id, targetCourseId: c.id, source: "", targets: [], due: "" })}>
@@ -206,9 +206,9 @@ function GradeSnapshots({ classId, course }: { classId: string; course?: CourseR
             <tbody>{detail.data.rows.map(r => <tr key={r.session_id ?? r.assignment_id + ":" + r.owner_id}>
               <td>{r.display_name || r.username}{r.group_name && <div className="faint">{r.group_name}</div>}</td><td>{r.assignment_title || r.assignment_id}{r.assignment_archived && "（已撤回）"}</td>
               <td>{r.case_public_id}{r.case_version != null && ` v${r.case_version}`}</td><td>{r.status}</td>
-              <td>{r.total_score == null || r.max_score == null ? "—" : `${fmt(r.total_score)}/${fmt(r.max_score)}`}</td>
-              <td>{r.review ? `第 ${r.review.revision} 版 · ${fmt(r.review.total_score)}/${fmt(r.review.max_score)}` : "—"}</td>
-              <td className="mono" style={{ overflowWrap: "anywhere" }}>{r.session_id ?? "—"}</td>
+              <td>{r.total_score == null || r.max_score == null ? "暂无成绩" : `${fmt(r.total_score)}/${fmt(r.max_score)}`}</td>
+              <td>{r.review ? `第 ${r.review.revision} 版 · ${fmt(r.review.total_score)}/${fmt(r.review.max_score)}` : "未裁定"}</td>
+              <td className="mono" style={{ overflowWrap: "anywhere" }}>{r.session_id ?? "未开始"}</td>
             </tr>)}</tbody>
           </table></div>
         </>}
@@ -336,7 +336,7 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
             <span className="row"><button className="btn" onClick={() => exportIssued(issued)}>导出 CSV</button><button className="btn" onClick={() => setIssued(null)}>关闭</button></span></div>
           <table className="table"><tbody>{issued.map((r) => (
             <tr key={r.username}><td className="mono">{r.username}</td><td>{r.display_name}</td>
-              <td className="mono">{r.temporary_password || "—"}</td><td>{r.status === "created" ? "新建" : r.status === "enrolled" ? "已有账号，已加入" : r.status === "reset" ? "已重置" : r.message}</td></tr>))}</tbody></table>
+              <td className="mono">{r.temporary_password || "未发放"}</td><td>{r.status === "created" ? "新建" : r.status === "enrolled" ? "已有账号，已加入" : r.status === "reset" ? "已重置" : r.message}</td></tr>))}</tbody></table>
         </div></Msg>
       )}
       <div className="segmented" role="group" aria-label="视图">
@@ -388,7 +388,7 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
                 <tr key={t.id}>
                   <td style={{ fontWeight: 600 }}>{t.name}</td>
                   <td>{t.case_public_id}<div className="faint">{t.case.title}{t.case.available ? "" : "（病例当前不可布置）"}</div></td>
-                  <td className="faint">{t.note || "—"}</td>
+                  <td className="faint">{t.note || "无备注"}</td>
                   <td className="num" style={{ whiteSpace: "nowrap" }}>
                     <button className="btn" disabled={!t.case.available || otherClasses.length === 0} onClick={() => setBatch({ templateId: batch.templateId === t.id ? "" : t.id, targets: batch.templateId === t.id ? batch.targets : [], due: "" })}>
                       布置到多班</button>{" "}
@@ -446,7 +446,7 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
                 <tr key={m.id}><td>{m.display_name}<div className="faint mono">{m.username}</div></td>
                   {data.assignments.map((t) => {
                     const p = t.progress[m.id];
-                    if (!p) return <td key={t.id}><span className="faint">—</span></td>;
+                    if (!p) return <td key={t.id}><span className="faint">不适用</span></td>;
                     if (p.status === "not_started") return <td key={t.id}><span className="status">未开始</span></td>;
                     if (p.status === "in_progress") return <td key={t.id}><span className="status info">进行中</span></td>;
                     return <td key={t.id}><span className={`status ${p.best_ratio != null && p.best_ratio >= 0.6 ? "ok" : "warn"}`}>{pct(p.best_ratio)}</span>

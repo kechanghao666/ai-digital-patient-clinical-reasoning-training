@@ -57,7 +57,7 @@ export function TodoCenter({ params }: { params: URLSearchParams }) {
           <td data-label="班级">{entry.class_name}</td>
           <td data-label="病例"><div><strong>{entry.public_id}</strong> <span className="faint">v{entry.case_version}</span><div className="faint">{entry.case_title}</div></div></td>
           <td data-label="待办事项">{entry.detail}</td>
-          <td data-label="提交时间">{entry.created_at ? new Date(entry.created_at * 1000).toLocaleString("zh-CN") : "—"}</td>
+          <td data-label="提交时间">{entry.created_at ? new Date(entry.created_at * 1000).toLocaleString("zh-CN") : "时间未记录"}</td>
           <td className="list-actions"><button className="btn btn-primary" onClick={() => open(entry)}>{entry.kind === "feedback_pending" ? "审核反馈" : "进入复核"}<Icon name="arrow" size={14}/></button></td>
         </tr>)}</tbody>
       </table></div>}

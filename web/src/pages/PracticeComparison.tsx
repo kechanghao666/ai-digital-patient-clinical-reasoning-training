@@ -39,9 +39,9 @@ export function ComparisonView({ comparison, currentSession }: { comparison: Pra
             <tr key={row.item_id}>
               <td>{row.description}<div className="faint mono">{row.item_id} ↔ {row.other_item_id}</div></td>
               <td className="num"><span className={`status ${row.current_score >= row.current_max ? "ok" : row.current_score > 0 ? "warn" : "bad"}`}>{fmt(row.current_score)}/{fmt(row.current_max)}</span>{row.current_reviewed != null && <div>教师裁定 {fmt(row.current_reviewed)}</div>}
-                {row.current_evidence?.map(e => <div key={e.seq} className="faint">#{e.seq} {e.question || ACTION[e.action] || e.action}</div>)}</td>
+                {row.current_evidence?.map(e => <div key={e.seq} className="faint">#{e.seq} {e.question || ACTION[e.action] || "训练记录"}</div>)}</td>
               <td className="num"><span className={`status ${row.other_score! >= row.other_max! ? "ok" : row.other_score! > 0 ? "warn" : "bad"}`}>{fmt(row.other_score!)}/{fmt(row.other_max!)}</span>{row.other_reviewed != null && <div>教师裁定 {fmt(row.other_reviewed)}</div>}
-                {row.other_evidence?.map(e => <div key={e.seq} className="faint">#{e.seq} {e.question || ACTION[e.action] || e.action}</div>)}</td>
+                {row.other_evidence?.map(e => <div key={e.seq} className="faint">#{e.seq} {e.question || ACTION[e.action] || "训练记录"}</div>)}</td>
             </tr>))}
           </tbody></table></div>
       ) : <div className="muted">两病例量表没有同名评分项，无可比项。</div>}
@@ -49,7 +49,7 @@ export function ComparisonView({ comparison, currentSession }: { comparison: Pra
         <details className="fold"><summary>不可比项 {comparison.not_comparable_items.length} 条（量表不同，只列不计分）</summary>
           <ul className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
             {comparison.not_comparable_items.map((row) => (
-              <li key={`${row.side || "current"}:${row.item_id}`}>{row.stage}　{row.description}：{row.side === "other" ? `再练 ${fmt(row.other_score!)}/${fmt(row.other_max!)}` : `本次 ${fmt(row.current_score)}/${fmt(row.current_max)}`}——{row.reason}</li>))}
+              <li key={`${row.side || "current"}:${row.item_id}`}>{row.stage}　{row.description}：{row.side === "other" ? `再练 ${fmt(row.other_score!)}/${fmt(row.other_max!)}` : `本次 ${fmt(row.current_score)}/${fmt(row.current_max)}`}。{row.reason}</li>))}
           </ul>
         </details>
       )}

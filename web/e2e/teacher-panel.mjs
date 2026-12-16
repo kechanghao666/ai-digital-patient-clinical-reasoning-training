@@ -439,7 +439,7 @@ try {
   const groupedHeader = page.locator("th", { hasText: "CASE-003" });
   await groupedHeader.getByText(/分组 第一组/).waitFor();
   ok("可按分组布置任务并显示完成分母", /完成 0\/1/.test(await groupedHeader.innerText()));
-  await page.locator("tr", { hasText: "面板学生二" }).getByText("—", { exact: true }).waitFor();
+  await page.locator("tr", { hasText: "面板学生二" }).getByText("不适用", { exact: true }).waitFor();
   ok("组外学生在分组任务列显示不适用", true);
   const [matrixDownload] = await Promise.all([
     page.waitForEvent("download"), page.getByRole("button", { name: "导出完成情况" }).click(),

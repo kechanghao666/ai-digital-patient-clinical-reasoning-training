@@ -94,7 +94,7 @@ export function Bar({ value, tone }: { value: number; tone?: string }) {
   return <div className={`bar ${tone || ""}`} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct}%` }} /></div>;
 }
 export const toneFor = (r: number | null | undefined) => r == null ? undefined : r >= 0.8 ? "ok" : r >= 0.5 ? "warn" : "bad";
-export const pct = (r: number | null | undefined) => r == null ? "—" : `${Math.round(r * 100)}%`;
+export const pct = (r: number | null | undefined) => r == null ? "暂无数据" : `${Math.round(r * 100)}%`;
 export const fmt = (n: number) => (Math.round(n * 100) / 100).toString();
 
 export function Tabs<T extends string>({ value, onChange, items }: { value: T; onChange: (v: T) => void; items: { id: T; label: string; mark?: boolean }[] }) {

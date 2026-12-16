@@ -5,10 +5,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, enc, get, getIdentity, mutate } from "../../api";
 import { navigate } from "../../App";
 import type { Appeal, AssessmentConditions, EffectiveConfig, ScoreSnapshot } from "../../types";
+import { ACTION } from "../PracticeComparison";
 import { STAGES } from "../../types";
 import { Pick, JsonView, Msg, Panel, fmt, useAction } from "../../ui";
 
-export interface Digest { event_id: string; seq: number; action: string; sim_time: number; question?: string; answer?: string; exam?: string; [k: string]: unknown; }
+export interface Digest { event_id: string; seq: number; action: string; sim_time: number; question?: string; demeanor?: string; answer?: string; exam?: string; [k: string]: unknown; }
 interface TreatmentEvidence {
   处置: string; 已执行: boolean; 执行时间分: number | null;
   关联检查: string | null;
@@ -33,11 +34,11 @@ interface Decision { item_id: string; score: number; reason: string; evidence_ev
 
 export const digestLabel = (e: Digest) => {
   const results = e.exam_results as { name: string }[] | undefined;
-  if (e.treatment_id) return `#${e.seq}　${e.sim_time}分　${e.executed ? "执行" : "计划"}：${e.rationale || e.treatment_id}`;
+  if (e.treatment_id) return `#${e.seq}　${e.sim_time}分　${e.executed ? "执行" : "计划"}：${e.treatment_name || "临床处置"}${e.rationale ? "：" + e.rationale : ""}`;
   if (e.question) return `#${e.seq}　${e.sim_time}分　问诊：${e.question}`;
   if (e.exam) return `#${e.seq}　${e.sim_time}分　检查：${e.exam}`;
   if (results && results.length) return `#${e.seq}　${e.sim_time}分　回报`;
-  return `#${e.seq}　${e.sim_time}分　${e.action}`;
+  return `#${e.seq}　${e.sim_time}分　${ACTION[e.action] || "训练记录"}`;
 };
 
 export function Lookup({ params, onLoad, title }: { params: URLSearchParams; onLoad: (owner: string, session: string) => void; title: string }) {
@@ -226,7 +227,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
               <div className="spread"><h3><Icon name="feedback"/>{references.length || !evidence.length ? "原始证据" : "学生引用证据"}</h3>
                 <span>证据定位 · {evidence.some(e => e.question) ? "问诊对话" : "训练记录"}</span></div>
               <div className="dialogue" key={selectedItem}>{evidence.map(e => <button key={e.event_id} onClick={() => locateEvidence(selectedItem,[e.event_id],0)} aria-label={`定位证据 ${e.seq}`}>
-                <Speech event={e} text={e.question || e.exam || e.action}/>
+                <Speech event={e} text={e.question || e.exam || ACTION[e.action] || "训练记录"}/>
                 {e.answer && <Speech patient event={e} text={e.answer}/>}
               </button>)}
               {!evidence.length && <p>本项没有引用封存前事件，可查阅完整记录。</p>}</div>
@@ -238,7 +239,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
               {a.evidence_event_ids.map(id => {
                 const ev = record.events.find(e => e.event_id === id);
                 return ev && <div key={id} className="dispute-ref">关联证据： <button onClick={() => locateEvidence(selectedItem,[id],0)}>事件 #{ev.seq}</button> · 第 {ev.sim_time} 分钟
-                  <blockquote>{ev.question || ev.exam || ev.action} {ev.answer}</blockquote></div>;
+                  <blockquote>{ev.question || ev.exam || digestLabel(ev)} {ev.answer}</blockquote></div>;
               })}
               {a.evidence_event_ids.length > 0 && <button className="link-evidence" onClick={() => locateEvidence(selectedItem,a.evidence_event_ids,0)}>查看证据详情 ›</button>}
             </Panel>)}
@@ -293,7 +294,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
             </div>
           </Panel>}
           <Panel title={`封存前事件（${record.events.length}）`} className="sealed-events-panel">
-            <div className="stack sealed-events" id="sealed-events">{record.events.map((event) => <div key={event.event_id} id={`ev-${event.event_id}`} className={`event-row ${located?.eventId === event.event_id ? "ev-located" : ""}`}><strong>{digestLabel(event)}</strong>{event.answer && <p>答：{event.answer}</p>}{(event.exam_results as { name: string; result: string }[] | undefined)?.map((r) => <p key={r.name}>回报：{r.name}：{r.result}</p>)}{(event.clinical_updates as string[] | undefined)?.map((u) => <p className="warn-text" key={u}>{u}</p>)}</div>)}</div>
+            <div className="stack sealed-events" id="sealed-events">{record.events.map((event) => <div key={event.event_id} id={`ev-${event.event_id}`} className={`event-row ${located?.eventId === event.event_id ? "ev-located" : ""}`}><strong>{digestLabel(event)}</strong>{event.answer && <p>答：{event.demeanor && <small className="patient-cue">{event.demeanor}</small>}{event.answer}</p>}{(event.exam_results as { name: string; result: string }[] | undefined)?.map((r) => <p key={r.name}>回报：{r.name}：{r.result}</p>)}{(event.clinical_updates as string[] | undefined)?.map((u) => <p className="warn-text" key={u}>{u}</p>)}</div>)}</div>
           </Panel>
       <div className="review-secondary">
         <Panel title="学生提交"><dl className="kv"><dt>诊断</dt><dd>{String((record.submissions.diagnosis as { diagnosis?: string } | null)?.diagnosis || "未提交")}</dd><dt>病历</dt><dd className="prewrap">{record.case_notes || "未填写"}</dd></dl></Panel>

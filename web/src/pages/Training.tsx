@@ -116,7 +116,7 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
         <button className="btn" onClick={() => setRecovery(null)}>丢弃旧草稿</button>
       </Msg>}
       <Monitor data={data} sealed={sealed} />
-      {state.clinical_updates.map((u, i) => <div key={i} className="alert-line" role="alert">病情变化：{u}</div>)}
+      {(state.latest_updates ?? state.clinical_updates.slice(-1)).map((u, i) => <div key={i} className={`alert-line${state.clinical_state.startsWith("deteriorat") ? "" : " course-note"}`} role={state.clinical_state.startsWith("deteriorat") ? "alert" : "status"}>病程更新：{u}</div>)}
       {data.history_coverage.hint_denied && !sealed && (
         <Msg tone="warn">
           正式考核{data.assessment?.recorded
@@ -137,7 +137,7 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
           ["intake", "问诊与检查"], ["reasoning", "病历与诊断"], ["treatment", "处置与提交"], ["review", "评分与复盘"],
         ] as [Tab, string][]).map(([id, label], index) => {
           const currentIndex = ["intake", "reasoning", "treatment", "review"].indexOf(tab || "intake");
-          return <button key={id} role="tab" aria-selected={index === currentIndex} className={`phase-step ${index === currentIndex ? "active" : index < currentIndex ? "done" : ""}`} aria-current={index === currentIndex ? "step" : undefined} onClick={() => setTab(id)}><i>{index < currentIndex ? "✓" : index + 1}</i><span>{label}{id === "reasoning" && pending.length > 0 ? " · 未保存" : ""}</span></button>;
+          return <button key={id} role="tab" aria-selected={index === currentIndex} className={`phase-step ${index === currentIndex ? "active" : index < currentIndex ? "done" : ""}`} aria-current={index === currentIndex ? "step" : undefined} onClick={() => setTab(id)}><i>{index + 1}</i><span>{label}{id === "reasoning" && pending.length > 0 ? " · 未保存" : ""}</span></button>;
         })}
       </section>
 
@@ -433,7 +433,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
                     <span className={`status ${o.state === "ready" ? (verdict ? verdict.tone : "ok") : o.state === "pending" ? "warn" : "bad"}`}>
                       {o.state === "ready" ? (verdict ? verdict.label : ORDER_STATE.ready) : (ORDER_STATE[o.state] || o.state)}
                     </span></div>
-                  <div className="meta">开单 {o.ordered_sim_time} 分　回报 {o.return_sim_time} 分　¥{o.cost ?? "—"}</div>
+                  <div className="meta">开单 {o.ordered_sim_time} 分　回报 {o.return_sim_time} 分{o.cost != null && `　¥${o.cost}`}</div>
                   {instant && o.can_repeat && !sealed && <button className="btn btn-sm" disabled={busy !== null}
                     onClick={() => act("order", "order_exam", {exam_id: o.catalog_id, instant: true}, "已复查：" + o.exam_name)}>
                     病情变化后复查{o.exam_name}</button>}
@@ -460,14 +460,14 @@ function Line({ event: e, examName, replay }: { event: TrainingEvent; replay: Re
     const answer = e.result.answer || "";
     return <>
       <div className="turn doctor"><span className="who"><Icon name="user"/>医生</span><span className="text">{e.intent}<span className="meta">#{e.seq}　{e.sim_time}分</span></span></div>
-      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who"><Icon name="user"/>患者{replay}</span><span className="text">{answer}</span></div>
+      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who"><Icon name="user"/>患者{replay}</span><span className="text">{e.result.demeanor && <small className="patient-cue">{e.result.demeanor}</small>}{answer}</span></div>
     </>;
   }
   const lines: [string, boolean?][] = [];
   if (e.action === "order_exam") lines.push([`${e.sim_time}分 开单：${examName || "检查"}`]);
   if (e.action === "wait") lines.push([`时间推进 ${e.result.advanced_minutes ?? 0} 分钟`]);
   for (const r of e.result.exam_results || []) lines.push([`回报：${r.name}`]);
-  for (const u of e.result.clinical_updates || []) lines.push([`病情变化：${u}`, true]);
+  for (const u of e.result.clinical_updates || []) lines.push([`病程更新：${u}`, e.state_after?.clinical_state?.startsWith("deteriorat")]);
   const named: Record<string, string> = { execute_treatment: "执行处置", plan_treatment: "记录处置计划", submit_diagnosis: "提交诊断", submit_differential: "提交鉴别诊断", seal: "提交训练" };
   if (named[e.action]) lines.push([named[e.action]]);
   return <>{lines.map(([t, alert], i) => <div key={i} className={`sys-line${alert ? " alert" : ""}`}>{t}</div>)}</>;
@@ -513,7 +513,7 @@ function Treatment({ data, sealed, busy, run, reload, pending, sessionId, onSeal
             <button className="btn" disabled={sealed || invalid || busy !== null} onClick={() => submit(false)}>仅记录计划</button>
             <button className="btn btn-primary" disabled={sealed || invalid || !confirm || busy !== null} onClick={() => submit(true)}>执行</button>
           </div>
-          {submitted && <p className="small muted">最近：{submitted.treatment_name || submitted.treatment_id}{submitted.treatment_id === "propose" && "：" + submitted.parameters?.rationale}（{submitted.confirm_execution ? "已执行" : "仅计划"}）</p>}
+          {submitted && <p className="small muted">最近：{submitted.treatment_name || options.treatments.find(t=>t.treatment_id === submitted.treatment_id)?.name || "处置"}{submitted.treatment_id === "propose" && "：" + submitted.parameters?.rationale}（{submitted.confirm_execution ? "已执行" : "仅计划"}）</p>}
         </div>
       </Panel>
       <Panel title="提交训练">

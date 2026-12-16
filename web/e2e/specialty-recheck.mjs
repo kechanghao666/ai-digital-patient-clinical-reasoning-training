@@ -9,7 +9,7 @@ assert.equal((await (await fetch(base + "/api/auth/config")).json()).mode, "demo
 const browser = await chromium.launch(process.env.CHROME ?
   { executablePath: process.env.CHROME } : { channel: "msedge" });
 try {
-  for (const width of [1366, 390]) {
+  for (const width of [1366, 768, 390, 320]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     page.setDefaultTimeout(8000);
     const errors = [];
@@ -20,6 +20,8 @@ try {
     await page.getByRole("button", { name: "登录", exact: true }).click();
     await page.locator(".nav-user, .user-name").first().waitFor({ state: "attached" });
     const row = page.locator("tbody tr").filter({hasText:"SIM-0405"});
+    await row.waitFor();
+    assert.ok(await row.evaluate(el => el.closest(".table-wrap").scrollWidth <= el.closest(".table-wrap").clientWidth));
     const creation = page.waitForResponse(r => r.request().method() === "POST" && r.url().includes("case_id=SIM-0405"));
     await row.getByRole("button", {name:width === 390 ? "进阶练习" : "开始训练"}).click();
     const created = await (await creation).json();
@@ -49,6 +51,8 @@ try {
     await page.locator("#patient-question").fill("哪里不舒服");
     await page.locator("#patient-question").press("Enter");
     assert.ok((await ask).ok());
+    const cue = await page.locator(".turn .patient-cue").innerText();
+    assert.ok(cue.trim());
     await page.locator("#exam-search").fill("血氧饱和度");
     await click("开单");
     await report("98%");
@@ -61,6 +65,7 @@ try {
     await report("94%");
     await treat(/^补救后床旁/);
     await page.reload();
+    assert.equal(await page.locator(".turn .patient-cue").innerText(), cue);
     for (const value of ["98%", "88%", "94%"]) await report(value);
     assert.equal(await page.getByText("病情变化后复查血氧饱和度").count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

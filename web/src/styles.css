@@ -725,3 +725,34 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .composer { flex-wrap:wrap; }
 .question-caption { width:100%; color:#52677b; font-size:12px; }
 .composer .input { flex:1; }
+
+.alert-line.course-note { color:#245473; background:#eef6fb; border-color:#b6d6e9; }
+.patient-cue { display:inline-block; color:var(--ink-2); font-size:12px; margin-inline-end:8px; padding:1px 7px; border-radius:6px; background:#e8eff7; vertical-align:middle; }
+.turn .text, .event-row, .monitor .pt, .panel-head h2 { min-width:0; overflow-wrap:anywhere; }
+.library-heading { align-items:stretch; flex-direction:column; }
+.library-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); gap:10px; }
+.library-search { display:flex; align-items:center; gap:10px; grid-column:span 2; }
+.library-filters :is(.input,.select), .library-search { min-width:0; width:100%; }
+.library-actions { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+.library-table td { white-space:normal; overflow-wrap:anywhere; line-height:1.6; }
+.library-table :is(.mono,.status,.btn) { white-space:nowrap; }
+.library-table td:last-child { width:204px; }
+.library-table td:nth-child(3) { min-width:90px; }
+@media (max-width:1200px) {
+  .table.library-table { display:block; min-width:0; }
+  .library-table thead { display:none; }
+  .library-table tbody { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); }
+  .library-table tr { padding:16px; display:flex; flex-direction:column; border:1px solid var(--line); min-width:0; gap:6px; }
+  .table.library-table td { padding:0; border:none; display:grid; grid-template-columns:3em minmax(0,1fr); gap:8px; text-align:left; }
+  .library-table td[data-label]::before { content:attr(data-label); font-size:13px; color:var(--ink-2); font-weight:400; }
+  .table.library-table td.mono, .table.library-table td.muted { display:flex; flex-wrap:wrap; }
+  .library-table td:is(.mono,.muted)::before { width:3em; }
+  .library-table td .status { justify-self:start; }
+  .table.library-table td:last-child { display:block; width:auto; margin-top:auto; padding-top:10px; }
+  .library-actions .btn { flex:1; min-height:40px; }
+}
+@media (max-width:620px) {
+  .library-search { grid-column:1/-1; flex-wrap:wrap; gap:5px; }
+  .library-filters { grid-template-columns:minmax(0,1fr); }
+  .monitor .who > div { min-width:0; }
+}

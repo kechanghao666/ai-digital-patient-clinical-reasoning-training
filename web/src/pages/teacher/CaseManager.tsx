@@ -288,9 +288,9 @@ export function CaseManager({ selected }: { selected?: string }) {
         <span className="small"><span className="faint">结构校验通过</span> <b>{versions.filter((v) => v.review_status === "validated").length}</b></span>
         <span className="small"><span className="faint">待医学审核</span> <b>{versions.filter((v) => v.review_status === "under_review").length}</b></span>
         <span className="small"><span className="faint">已发布</span> <b>{versions.filter((v) => v.review_status === "published").length}</b></span>
-        <span className="small"><span className="faint">有完整训练证据（任意版本）</span> <b>{departmentCoverage?.totals.cases_with_full_training_evidence ?? "—"}</b></span>
-        <span className="small"><span className="faint">最新版本有完整证据</span> <b>{departmentCoverage?.totals.cases_with_latest_full_training_evidence ?? "—"}</b></span>
-        <span className="small"><span className="faint">已医学审核</span> <b>{departmentCoverage?.totals.cases_with_medical_review ?? "—"}</b></span>
+        <span className="small"><span className="faint">有完整训练证据（任意版本）</span> <b>{departmentCoverage?.totals.cases_with_full_training_evidence ?? "暂无数据"}</b></span>
+        <span className="small"><span className="faint">最新版本有完整证据</span> <b>{departmentCoverage?.totals.cases_with_latest_full_training_evidence ?? "暂无数据"}</b></span>
+        <span className="small"><span className="faint">已医学审核</span> <b>{departmentCoverage?.totals.cases_with_medical_review ?? "暂无数据"}</b></span>
       </div>
       {departmentCoverage && <Panel
         title="科室—病例覆盖清单"

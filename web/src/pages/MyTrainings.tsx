@@ -43,7 +43,7 @@ export function MyTrainings({ filter: selection }: { filter: string | null }) {
                   <td className="num" data-label="模拟用时">{s.sim_time_minutes} 分</td>
                   <td className="num" data-label="操作数">{s.event_count}</td>
                   <td className="list-state">{s.sealed ? <span className={`status ${SCORE[s.score_status || ""]?.[1] || ""}`}>{SCORE[s.score_status || ""]?.[0] || "已完成"}</span> : <span className="status info">进行中</span>}</td>
-                  <td data-label="反馈">{s.sealed ? <span className={`status ${fbTone}`}>{fbLabel}</span> : <span className="faint">—</span>}</td>
+                  <td data-label="反馈">{s.sealed ? <span className={`status ${fbTone}`}>{fbLabel}</span> : <span className="faint">尚未提交</span>}</td>
                   <td className="num list-actions"><button className="btn" onClick={() => navigate(`/training/${s.session_id}`)}>{s.sealed ? "复盘" : "继续"}</button></td>
                 </tr>);
             })}</tbody>

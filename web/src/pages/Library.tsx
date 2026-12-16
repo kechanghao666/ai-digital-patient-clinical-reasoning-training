@@ -41,15 +41,15 @@ export function Library() {
   });
   return (
     <div className="stack-lg">
-      <div className="page-title">
+      <div className="page-title library-heading">
         <h1>病例库 <small className="faint">{rows.length} 例</small></h1>
-        <div className="row">
-          <select className="select" style={{ width: 140 }} value={department} onChange={(e) => setDepartment(e.target.value)} aria-label="科室">
+        <div className="library-filters">
+          <select className="select" value={department} onChange={(e) => setDepartment(e.target.value)} aria-label="科室">
             <option value="">全部科室</option>
             {(deptCatalog?.departments || []).map((d) => <option key={d.code} value={d.code}>{d.name}</option>)}
           </select>
           {currentDept && currentDept.subspecialties.length > 0 && (
-            <select className="select" style={{ width: 160 }} value={subspecialty} onChange={(e) => setSubspecialty(e.target.value)} aria-label="亚专科">
+            <select className="select" value={subspecialty} onChange={(e) => setSubspecialty(e.target.value)} aria-label="亚专科">
               <option value="">全部{currentDept.name}专业</option>
               {currentDept.subspecialties.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
             </select>
@@ -60,24 +60,24 @@ export function Library() {
           <select aria-label="学习目标" className="select" value={skill} onChange={e=>setSkill(e.target.value)}>
             <option value="">全部学习目标</option>{[...new Set(data.flatMap(c=>c.skills || []))].map(v=><option key={v}>{v}</option>)}
           </select>
-          <label className="control-caption" htmlFor="library-search">主诉、专科或编号</label><input id="library-search" className="input" style={{ width: 220 }} value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索" />
+          <div className="library-search"><label className="control-caption" htmlFor="library-search">主诉、专科或编号</label><input id="library-search" className="input" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索" /></div>
         </div>
       </div>
       {deptCatalogError && <div role="alert" className="empty">科室筛选暂不可用：{String(deptCatalogError)}</div>}
       {deptCatalog && !deptCatalog.configured && <div role="status" className="empty">尚无院校启用的科室目录；当前不能开始新训练。</div>}
       <section className="panel">
-        <div className="table-wrap"><table className="table">
-          <thead><tr><th>编号</th><th>主诉</th><th>患者</th><th>专科</th><th>病例</th><th>审核</th><th /></tr></thead>
+        <div className="table-wrap"><table className="table library-table">
+          <thead><tr><th>编号</th><th>主诉</th><th>患者</th><th>专科</th><th>病例</th><th>审核</th><th>操作</th></tr></thead>
           <tbody>{rows.map((c) => (
             <tr key={c.public_id}>
-              <td className="mono">{c.public_id}<span className="faint"> v{c.version}</span></td>
-              <td style={{ fontWeight: 600 }}>{c.chief_complaint}</td>
-              <td>{patientLine(c)}</td>
-              <td>{c.specialty}</td>
-              <td className="muted">{c.advanced ? c.title.replace(/ · 基础$/, "") : c.title} <small>{c.advanced ? "合成练习 · 基础 / 进阶" : c.workload}</small></td>
-              <td>{c.review_status === "published" ? <span className="status ok">已审核</span> : <span className="status warn">教学草稿</span>}</td>
-              <td className="num">{c.advanced && level !== "基础" && <button className="btn" disabled={busy !== null} onClick={() => start(c, true)}>进阶练习</button>}
-                {(!c.advanced || level !== "进阶") && <button className="btn btn-primary" disabled={busy !== null} onClick={() => start(c)}>{busy === c.public_id ? "创建中…" : "开始训练"}</button>}</td>
+              <td className="mono" data-label="编号">{c.public_id}<span className="faint"> v{c.version}</span></td>
+              <td data-label="主诉" style={{ fontWeight: 600 }}>{c.chief_complaint}</td>
+              <td data-label="患者">{patientLine(c)}</td>
+              <td data-label="专科">{c.specialty}</td>
+              <td data-label="病例" className="muted">{c.advanced ? c.title.replace(/ · 基础$/, "") : c.title} <small>{c.advanced ? "合成练习" : c.workload}</small></td>
+              <td data-label="审核">{c.review_status === "published" ? <span className="status ok">已审核</span> : <span className="status warn">教学草稿</span>}</td>
+              <td className="num"><div className="library-actions">{c.advanced && level !== "基础" && <button className="btn" disabled={busy !== null} onClick={() => start(c, true)}>进阶练习</button>}
+                {(!c.advanced || level !== "进阶") && <button className="btn btn-primary" disabled={busy !== null} onClick={() => start(c)}>{busy === c.public_id ? "创建中…" : "开始训练"}</button>}</div></td>
             </tr>))}</tbody>
         </table></div>
         {rows.length === 0 && <div className="empty" role="status">

@@ -64,8 +64,9 @@ export interface TodoEntry {
 }
 export interface TrainingEvent {
   event_id: string; request_id: string; seq: number; action: string; intent: string | null; sim_time: number;
+  state_after?: { clinical_state?: string };
   result: {
-    history_status?: string; answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
+    demeanor?: string; history_status?: string; answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
     exam_results?: { name: string; result: string | null }[]; clinical_updates?: string[]; diagnosis?: string;
     candidates?: DifferentialDraft[]; treatment?: { treatment_id: string; confirm_execution: boolean; parameters?: {rationale?:string} };
   };
@@ -90,7 +91,7 @@ export interface TrainingState {
     diagnosis: string | null; differential: DifferentialDraft[];
     treatment: { treatment_id: string; treatment_name?: string; parameters?: { rationale?: string }; confirm_execution: boolean } | null;
   };
-  disclosed_fact_count: number; clinical_updates: string[]; orders: Order[]; events: TrainingEvent[];
+  latest_updates?: string[]; disclosed_fact_count: number; clinical_updates: string[]; orders: Order[]; events: TrainingEvent[];
   sealed: boolean; seal_seq: number | null; state_version: number; exam_cost_total?: number;
 }
 export interface Coverage {
@@ -123,7 +124,7 @@ export interface ScoreSnapshot { session_id: string; total_score: number; max_sc
 
 export const STAGES = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"] as const;
 export const patientLine = (c: CaseSummary) =>
-  [c.patient?.sex, c.patient?.age != null ? `${c.patient.age}岁` : null].filter(Boolean).join("  ") || "成人";
+  [c.patient?.sex, c.patient?.age != null ? `${c.patient.age}岁` : null].filter(Boolean).join("  ") || "基本资料未记录";
 export const CLINICAL_STATE: Record<string, { label: string; tone: string }> = {
   initial: { label: "平稳", tone: "ok" }, stabilized: { label: "好转", tone: "ok" },
   deteriorating: { label: "恶化中", tone: "bad" }, deteriorated: { label: "危重", tone: "bad" },

@@ -114,7 +114,7 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
               <td className="list-heading">{i.stage}</td>
               <td className="num list-state"><span className={`status ${i.score >= i.max_score ? "ok" : i.score > 0 ? "warn" : "bad"}`}>{fmt(i.score)}/{fmt(i.max_score)}</span></td>
               <td data-label="说明"><div>{i.description && i.description !== i.reason && <strong className="item-title">{i.description}</strong>}{i.reason}</div></td>
-              <td data-label="改进建议" className="muted">{i.improvement || "—"}</td>
+              <td data-label="改进建议" className="muted">{i.improvement || "暂无建议"}</td>
               <td className="num list-actions">
                 <button className="btn" disabled={busy !== null || !appealsData || pendingAppeal || appealFor !== null}
                   aria-expanded={appealFor === i.item_id} onClick={(e) => { appealTrigger.current = e.currentTarget; setAppealFor(i.item_id); setAppealText(""); setAppealEvents([...i.evidence_event_ids]); }}>提异议</button>
@@ -166,8 +166,8 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
       <div className="work half">
         <Panel title={`问诊结构 ${coverage.covered}/${coverage.total}`}>
           <div className="stack small">
-            <div>{coverage.domains.map((d) => <span key={d.domain} style={{ marginRight: 12, color: d.asked ? "var(--ok)" : "var(--ink-3)" }}>{d.asked ? "✓" : "○"} {d.label}</span>)}</div>
-            <div className="muted">现病史：{coverage.hpi_elements.map((e) => `${e.asked ? "✓" : "○"}${e.label}`).join("  ")}</div>
+            <div>{coverage.domains.map((d) => <span key={d.domain} style={{ marginRight: 12, color: d.asked ? "var(--ok)" : "var(--ink-3)" }}>{d.label}：{d.asked ? "已询问" : "未询问"}</span>)}</div>
+            <div className="muted">现病史：{coverage.hpi_elements.map((e) => `${e.label}：${e.asked ? "已询问" : "未询问"}`).join("  ")}</div>
             {(coverage as Coverage & { hint_denied?: boolean; notice?: string }).hint_denied && (
               <div className="faint">正式考核口径：本训练开训时已关闭问诊结构提示（服务端执行）。</div>
             )}
@@ -304,7 +304,7 @@ export function Replay({ data }: { data: SessionDetail }) {
     <div className="stack">
       <select className="select" style={{ width: 160 }} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="筛选操作">
         <option value="">全部操作（{data.state.events.length}）</option>
-        {kinds.map((k) => <option key={k} value={k}>{ACTION[k] || k}</option>)}
+        {kinds.map((k) => <option key={k} value={k}>{ACTION[k] || "其他记录"}</option>)}
       </select>
       {voice.controls}
       <div className="timeline">{events.map((e) => <Item key={e.event_id} replay={voice.replay(e)} event={e} labels={labels}
@@ -319,14 +319,14 @@ function Item({ event: e, labels, examName, replay }: { event: TrainingEvent; re
     <div className="item">
       <div className="when">#{e.seq}　{e.sim_time}分</div>
       <div className="stack" style={{ gap: 1 }}>
-        {e.action === "ask" ? <><span><span className="faint">问 </span>{e.intent}</span><span className="muted"><span className="faint">答 </span>{r.answer}{replay}{r.history_status && <small className="tag" title="仅描述该次问答涉及的病史片段，不代表量表得分">{r.history_status}</small>}</span></>
-          : <b style={{ fontWeight: 600 }}>{ACTION[e.action] || e.action}{examName ? `：${examName}` : ""}</b>}
+        {e.action === "ask" ? <><span><span className="faint">问 </span>{e.intent}</span><span className="muted"><span className="faint">答 </span>{r.demeanor && <small className="patient-cue">{r.demeanor}</small>}{r.answer}{replay}{r.history_status && <small className="tag" title="仅描述该次问答涉及的病史片段，不代表量表得分">{r.history_status}</small>}</span></>
+          : <b style={{ fontWeight: 600 }}>{ACTION[e.action] || "训练记录"}{examName ? `：${examName}` : ""}</b>}
         {r.advanced_minutes !== undefined && <span className="muted">推进 {r.advanced_minutes} 分钟</span>}
         {(r.exam_results || []).map((x, i) => <span key={i}>{x.name}：<span className="muted">{x.result}</span></span>)}
         {r.diagnosis && <span>{r.diagnosis}</span>}
-        {(r.candidates || []).map((c) => <span key={c.candidate_id}>{labels.ddx[c.candidate_id] || "候选"}：<span className="muted">支持 {c.supporting_evidence.join("；") || "—"}；不支持 {c.opposing_evidence.join("；") || "—"}</span></span>)}
+        {(r.candidates || []).map((c) => <span key={c.candidate_id}>{labels.ddx[c.candidate_id] || "候选"}：<span className="muted">支持 {c.supporting_evidence.join("；") || "未记录"}；不支持 {c.opposing_evidence.join("；") || "未记录"}</span></span>)}
         {r.treatment && <span>{labels.tx[r.treatment.treatment_id] || "处置"}（{r.executed ? "已执行" : "计划"}）{r.treatment.treatment_id === "propose" && r.treatment.parameters?.rationale}</span>}
-        {(r.clinical_updates || []).map((u, i) => <span key={i} style={{ color: "var(--bad)" }}>病情变化：{u}</span>)}
+        {(r.clinical_updates || []).map((u, i) => <span key={i} style={{ color: e.state_after?.clinical_state?.startsWith("deteriorat") ? "var(--bad)" : "var(--ink-2)" }}>病程更新：{u}</span>)}
       </div>
     </div>
   );
