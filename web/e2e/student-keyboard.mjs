@@ -371,8 +371,8 @@ try {
     remaining -= minutes;
   }
   if (remaining !== 0) throw new Error(`等待时长不在可选范围：${waitMinutes}`);
-  await page.locator(".order .result").nth(examNames.length - 1).waitFor();
-  check("检查结果回报可见", (await page.locator(".order .result").count()) === examNames.length);
+  await page.locator(".order.ready:not([role=status]) :is(table, .result)").nth(examNames.length - 1).waitFor();
+  check("检查结果回报可见", (await page.locator(".order.ready:not([role=status]) :is(table, .result)").count()) === examNames.length);
 
   const reasoning = page.getByRole("tab", { name: "病历与诊断" });
   await tabTo(reasoning, { max: 120, label: "病历与诊断" });
@@ -380,7 +380,7 @@ try {
   const notes = page.getByLabel("病历记录", { exact: true });
   await notes.waitFor();
   await tabTo(notes, { max: 40, label: "病历记录" });
-  const examResults = await page.locator(".order .result").allInnerTexts();
+  const examResults = await page.locator(".order.ready:not([role=status]) :is(table, .result)").allInnerTexts();
   const noteText = [...questions.map((q, i) => `问：${q}\n答：${answers[i]}`), `检查：${examResults.join("；")}`, "初步诊断：社区获得性肺炎"].join("\n");
   await page.keyboard.insertText(noteText);
   await page.keyboard.press("Shift+Tab");

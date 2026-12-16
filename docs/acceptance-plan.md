@@ -1,5 +1,7 @@
 # 课题 1 现场验收
 
+现场请按[交付包首页](../deliverables/AgentsHub/行业智能体/医疗/AI数字病人临床思维训练/README.md)指定的源码提交部署。
+
 12 月 16 日 · [交付材料、当前界面截图、演示视频与分项结果](evidence/2026-12-16-delivery/README.md)。历史批次按原版本保留。
 
 **2026-12-16 [复核结果与逐次记录](evidence/2026-12-16-close/README.md)**　复合问诊范围由 2/12 改进至 12/12。真实平台五例闭环 5/5。浏览器五批首次正确且满足时限分别为 23/24、24/24、0/24、24/24、24/24。第三批有效正文全部超过 5 秒，重启隔离应用后连续两批达标，平台耗时波动原因未确认。以下为此前记录。
@@ -40,4 +42,4 @@
 
 维护者合入后，先核对主仓目录与实际合入版本，用合入记录地址替换下文括号内容，再在原 PR 或报名帖提交一次。
 
-> 申请验收课题 1「AI 数字病人临床思维训练」。成果 PR #254，合入记录：（填写主仓合入链接）。[固定安装源码](https://gitcode.com/kechanghao/AgentsHub/tree/8f52f246b8b631d83e83b3cf5f103ec07cfdba54)、[部署步骤](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/deployment.md)、[测试与复算](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/test-report.md)、[演示及截图](https://gitcode.com/kechanghao/AgentsHub/blob/8f52f246b8b631d83e83b3cf5f103ec07cfdba54/docs/evidence/2026-12-16-delivery/README.md)。五专科均有闭环记录；评分对照现有材料使用合成师生角色，请按活动组确认的适用范围核验。可配合现场随机病例、问答抽检和独立部署。
+> 申请验收课题 1「AI 数字病人临床思维训练」。成果 PR #254，合入记录：（填写主仓合入链接）。固定安装源码、部署步骤、测试与复算、演示及截图请见本次合入成果目录的 README 和 CHECKLIST。五专科均有闭环记录；评分对照现有材料使用合成师生角色，请按活动组确认的适用范围核验。可配合现场随机病例、问答抽检和独立部署。

@@ -18,8 +18,8 @@ export function useExamNames({ events, orders }: SessionDetail["state"]) {
 export function evidenceOption(e: TrainingEvent) {
   const exams = e.result.exam_results || [];
   const label = e.action === "ask" ? "问：" + (e.intent || "")
+    : exams.length ? (e.action === "order_exam" ? "开单并回报：" : "回报：") + exams.map(x => x.name).join("、")
     : e.action === "order_exam" ? "开单"
-    : exams.length ? "回报：" + exams.map(x => x.name).join("、")
     : e.result.clinical_updates?.length ? "病情变化" : "记录";
   return { id: e.event_id, label: "#" + e.seq + " " + label };
 }

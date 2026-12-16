@@ -189,6 +189,8 @@ try {
     await shot("05a-conversation");
   }
   Object.assign(sessionEvidence, { exam_orders: opened.options.exams.filter(e => exams.includes(e.name)).map(e => ({ exam_id: e.exam_id, name: e.name })) });
+  if (!scenario) await step("推进时间前每张医嘱已有即时报告",
+    await page.locator(".order.ready table tbody").count() === exams.length);
   let remaining = scenario ? scenario.events.find(e => e.action === "wait").result.advanced_minutes : 60;
   for (const minutes of [60, 30, 15, 10, 5]) {
     if (remaining < minutes) continue;
@@ -198,20 +200,26 @@ try {
     remaining -= minutes;
   }
   if (remaining) throw new Error("演练等待时长不在可选范围");
-  await page.locator(".order .result").nth(exams.length - 1).waitFor();
+  const reports = page.locator(".order.ready:not([role=status]) :is(table, .result)");
+  await reports.nth(exams.length - 1).waitFor();
   await settle();
   await shot("05-training-intake");
-  const results = await page.locator(".order .result").allInnerTexts();
+  const results = await reports.allInnerTexts();
   if (RECORD) await panel(/^检查结果/).scrollIntoViewIfNeeded();
   if (scenario) {
+    const saved = await page.request.get(detail.url(), { headers: await detail.request().allHeaders() });
+    const { state } = await saved.json();
     for (const order of scenario.orders) {
-      const row = page.locator(".order").filter({ has: page.getByText(order.exam_name, { exact: true }) });
-      if ((await row.locator(".result").innerText()) !== order.result) throw new Error(`检查回报与冻结轨迹不符：${order.exam_name}`);
+      const row = page.locator(".order.ready:not([role=status])").filter({ has: page.getByText(order.exam_name, { exact: true }) });
+      const actual = state.orders.find(o => o.catalog_id === order.catalog_id);
+      const visible = await row.locator("table, .result").innerText();
+      if (actual?.result !== order.result || !(actual.report_rows || [{value: order.result}]).every(r => visible.includes(r.value)))
+        throw new Error(`检查回报与冻结轨迹不符：${order.exam_name}`);
     }
     await step("本病例的检查均已回报");
   } else {
-    const neutral = await page.locator(".order", { hasText: "腹部CT" }).locator(".result").innerText();
-    await step("开单、推进时间、结果回报；未配置检查显示病例未提供结果", neutral === "本病例未提供此项检查结果");
+    const ct = await page.getByRole("table", { name: "腹部CT模拟报告" }).innerText();
+    await step("腹部CT显示模拟影像所见与印象", ct.includes("腹部实质脏器未见明显异常") && ct.includes("影像印象"));
   }
 
   await page.getByRole("tab", { name: "病历与诊断" }).click();
@@ -252,6 +260,7 @@ try {
     const card = page.locator(".ddx", { hasText: "主动脉夹层" });
     await card.getByLabel("支持点", { exact: true }).fill("休息时突然发作");
     await card.getByLabel("不支持点", { exact: true }).fill("后背没有撕裂一样的疼");
+    await step("鉴别依据显示即时回报的检查名称", await card.getByLabel(/开单并回报：心电图/).isVisible());
     await card.getByLabel(/#2 问/).check();
     await card.getByLabel(/#5 问/).check();
   }

@@ -1,6 +1,16 @@
 # 测试报告
 
-固定安装版 `8f52f24` 的 GitHub [推送检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49808309918)与 [PR 检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49808320801)均通过，覆盖后端、浏览器演练与依赖审计。活动组是否认可该渠道，以评审答复为准。
+## 即时报告及师生流程复验
+
+后端基线 ac3ea23：全量 pytest 1471 项通过，工程样本 12/12，94 个 Python 包依赖兼容。后续修改前端即时回报事件标签，前端专项 9 项通过，类型检查、npm audit、隔离构建比对（6 份文件）通过。
+
+首次演练仍按旧版文字结果定位，且即时开单事件只标为“开单”，四个病例无法按检查名引用回报。修正后用 `python web/e2e/demo.py --case CASE-001` 至 `CASE-005` 分别在隔离环境完成师生闭环，五例均通过；`python web/e2e/student_keyboard.py` 原生 200% 键盘流程通过。保留无关检查扣分、影像所见、封存及反馈回读检查。
+
+本轮为本地模拟。真实复验预检缺少 NEXENT_API_KEY 与 MCP_SERVICE_TOKEN，未发起真实调用。见[双智能体配置与复验](deployment.md#专科病例双智能体隔离复验)。
+
+## 历史检查
+
+历史安装版 `8f52f24` 的 GitHub [推送检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49808309918)与 [PR 检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49808320801)均通过，覆盖后端、浏览器演练与依赖审计。活动组是否认可该渠道，以评审答复为准。
 
 **窄屏演练修订**　[旧安装版的 PR 检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49797946617)与[后续文档版](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49798103085)均在手机复盘分列检查失败。`8f52f24` 等待复盘异议入口与字体就绪后再测量，保留标题宽度、分列与视口边界断言。本地模拟器 30/30，390 像素下列间距 12 像素。历史失败保留，远端结果按实际提交核对。
 
