@@ -1,0 +1,1611 @@
+{
+  "initial": [
+    {
+      "patient": "low",
+      "feedback": "high",
+      "exam": false,
+      "options": [
+        "none",
+        "low",
+        "high"
+      ],
+      "answers": [
+        "胸痛像压榨一样。",
+        "我两个小时前突然开始胸痛，休息时突然发作，持续没有缓解。"
+      ],
+      "replayed_once": true,
+      "generate": [
+        504,
+        504
+      ],
+      "status": "failed",
+      "failure": "unexpected",
+      "score": 13.0,
+      "other": 404,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "ea2e5bd9884304ac",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "9b08e784f7f21be9",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f1fff67ef96fe7a8",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "174584c1b63a635a",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "patient": "high",
+      "feedback": "low",
+      "exam": false,
+      "options": [
+        "none",
+        "low",
+        "high"
+      ],
+      "answers": [
+        "胸痛像压榨一样。",
+        "我两个小时前突然开始胸痛，休息时突然发作，持续没有缓解。"
+      ],
+      "replayed_once": true,
+      "generate": [
+        504,
+        504
+      ],
+      "status": "failed",
+      "failure": "unexpected",
+      "score": 13.0,
+      "other": 404,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "2e25d741f4db9323",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "05e45f5d555c25cf",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "5d586a2b6425714e",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "56d790de45abfe2f",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "patient": "none",
+      "feedback": "none",
+      "exam": true,
+      "options": [],
+      "policy": "denied",
+      "override": 422,
+      "answers": [
+        "胸痛像压榨一样。",
+        "我两个小时前突然开始胸痛，休息时突然发作，持续没有缓解。"
+      ],
+      "replayed_once": true,
+      "teacher_override": 409,
+      "generate": [
+        200
+      ],
+      "valid": true,
+      "items": 5,
+      "source": "nexent",
+      "status": "complete",
+      "failure": null,
+      "score": 13.0,
+      "other": 404,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "d0f94bbf3d0ac94d",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "1dba1b2e423f9762",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "c4a2378ce90fd905",
+          "status": "finalized"
+        }
+      ]
+    }
+  ],
+  "retries": [
+    {
+      "index": 0,
+      "feedback": "high",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "ea2e5bd9884304ac",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "9b08e784f7f21be9",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f1fff67ef96fe7a8",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "174584c1b63a635a",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6fc05622573a39e0",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "feedback": "high",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "ea2e5bd9884304ac",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "9b08e784f7f21be9",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f1fff67ef96fe7a8",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "174584c1b63a635a",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6fc05622573a39e0",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "73cb391d5ee52fb7",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "feedback": "high",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "ea2e5bd9884304ac",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "9b08e784f7f21be9",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f1fff67ef96fe7a8",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "174584c1b63a635a",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6fc05622573a39e0",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "73cb391d5ee52fb7",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "fb07a493b9554fdd",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "feedback": "high",
+      "http": 502,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "ea2e5bd9884304ac",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "9b08e784f7f21be9",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f1fff67ef96fe7a8",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "174584c1b63a635a",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6fc05622573a39e0",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "73cb391d5ee52fb7",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "fb07a493b9554fdd",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "d22321b0d0aeed1d",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "feedback": "high",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "ea2e5bd9884304ac",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "9b08e784f7f21be9",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f1fff67ef96fe7a8",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "174584c1b63a635a",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6fc05622573a39e0",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "73cb391d5ee52fb7",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "fb07a493b9554fdd",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "d22321b0d0aeed1d",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "3e0805aebb152612",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "feedback": "high",
+      "http": 200,
+      "valid": true,
+      "items": 5,
+      "source": "nexent",
+      "student_source": "nexent",
+      "score": 13.0,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "ea2e5bd9884304ac",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "9b08e784f7f21be9",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f1fff67ef96fe7a8",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "174584c1b63a635a",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6fc05622573a39e0",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "73cb391d5ee52fb7",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "fb07a493b9554fdd",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "d22321b0d0aeed1d",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "3e0805aebb152612",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "730780eaf0669ff2",
+          "status": "finalized"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "feedback": "low",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "2e25d741f4db9323",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "05e45f5d555c25cf",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "5d586a2b6425714e",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "56d790de45abfe2f",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f7f1c244e9e224ee",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "feedback": "low",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "2e25d741f4db9323",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "05e45f5d555c25cf",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "5d586a2b6425714e",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "56d790de45abfe2f",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f7f1c244e9e224ee",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "60e1b755290bb00c",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "feedback": "low",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "2e25d741f4db9323",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "05e45f5d555c25cf",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "5d586a2b6425714e",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "56d790de45abfe2f",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f7f1c244e9e224ee",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "60e1b755290bb00c",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "01c2069a80ef5471",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "feedback": "low",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "2e25d741f4db9323",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "05e45f5d555c25cf",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "5d586a2b6425714e",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "56d790de45abfe2f",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f7f1c244e9e224ee",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "60e1b755290bb00c",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "01c2069a80ef5471",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6836146a2b559090",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "feedback": "low",
+      "http": 504,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "2e25d741f4db9323",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "05e45f5d555c25cf",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "5d586a2b6425714e",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "56d790de45abfe2f",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f7f1c244e9e224ee",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "60e1b755290bb00c",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "01c2069a80ef5471",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6836146a2b559090",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "59774a6aee7d89a5",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "feedback": "low",
+      "http": 200,
+      "valid": true,
+      "items": 5,
+      "source": "nexent",
+      "student_source": "nexent",
+      "score": 13.0,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "2e25d741f4db9323",
+          "status": "finalized"
+        },
+        {
+          "kind": "patient",
+          "turn": "05e45f5d555c25cf",
+          "status": "finalized"
+        },
+        {
+          "kind": "feedback",
+          "turn": "5d586a2b6425714e",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "56d790de45abfe2f",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "f7f1c244e9e224ee",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "60e1b755290bb00c",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "01c2069a80ef5471",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "6836146a2b559090",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "59774a6aee7d89a5",
+          "status": "cancelled"
+        },
+        {
+          "kind": "feedback",
+          "turn": "36ec57cc373f1f21",
+          "status": "finalized"
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422095297,
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 65,
+      "end_ms": 1797422096555
+    },
+    {
+      "requested": "none",
+      "verified": false,
+      "start_ms": 1797422154929,
+      "http": 200,
+      "end_ms": 1797422155634
+    },
+    {
+      "requested": "none",
+      "verified": false,
+      "start_ms": 1797422155642,
+      "http": 200,
+      "end_ms": 1797422158634
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422202403,
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 49,
+      "end_ms": 1797422203450
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422204500,
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 53,
+      "end_ms": 1797422205922
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422268620,
+      "turn": "f25f85a424c477f7",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 4204,
+      "end_ms": 1797422273191
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422273256,
+      "turn": "f25f85a424c477f7",
+      "http": 200,
+      "end_ms": 1797422298009
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422300447,
+      "turn": "f25f85a424c477f7",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 5043,
+      "end_ms": 1797422311751
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422311809,
+      "turn": "f25f85a424c477f7",
+      "http": 200,
+      "end_ms": 1797422347172
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422375124,
+      "turn": "f19e6f4cff94a31c",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 4655,
+      "end_ms": 1797422383949
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422384040,
+      "turn": "f19e6f4cff94a31c",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 4089,
+      "end_ms": 1797422385537
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422431144,
+      "turn": "0b5558f31bd0c2d4",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 4264,
+      "end_ms": 1797422436339
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797422431232,
+      "turn": "61adb65c6133f36a",
+      "http": 200,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 4266,
+      "end_ms": 1797422437106
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797422437196,
+      "turn": "61adb65c6133f36a",
+      "http": 200,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 4124,
+      "end_ms": 1797422438936
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422436415,
+      "turn": "0b5558f31bd0c2d4",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 4315,
+      "end_ms": 1797422440192
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797422471056,
+      "turn": "2e25d741f4db9323",
+      "http": 200,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 4583,
+      "end_ms": 1797422482250
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797422482326,
+      "turn": "2e25d741f4db9323",
+      "http": 200,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 4119,
+      "end_ms": 1797422484179
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422471146,
+      "turn": "ea2e5bd9884304ac",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 5197,
+      "end_ms": 1797422500346
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422500446,
+      "turn": "ea2e5bd9884304ac",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 4173,
+      "end_ms": 1797422504205
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422500800,
+      "turn": "9b08e784f7f21be9",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 4363,
+      "end_ms": 1797422506638
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797422483061,
+      "turn": "05e45f5d555c25cf",
+      "http": 200,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 5278,
+      "end_ms": 1797422515352
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797422515383,
+      "turn": "05e45f5d555c25cf",
+      "http": 200,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 4519,
+      "end_ms": 1797422522559
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797422522636,
+      "turn": "05e45f5d555c25cf",
+      "http": 200,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 4158,
+      "end_ms": 1797422524402
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422506725,
+      "turn": "9b08e784f7f21be9",
+      "http": 200,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 6052,
+      "end_ms": 1797422529238
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797422507472,
+      "turn": "f1fff67ef96fe7a8",
+      "http": 200,
+      "end_ms": 1797422532892
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422523084,
+      "turn": "5d586a2b6425714e",
+      "http": 200,
+      "end_ms": 1797422549563
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797422534928,
+      "turn": "f1fff67ef96fe7a8",
+      "http": 200,
+      "end_ms": 1797422558924
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422551793,
+      "turn": "5d586a2b6425714e",
+      "http": 200,
+      "end_ms": 1797422579427
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797422562328,
+      "turn": "174584c1b63a635a",
+      "http": 200,
+      "end_ms": 1797422584629
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797422587504,
+      "turn": "174584c1b63a635a",
+      "http": 200,
+      "end_ms": 1797422611779
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422577940,
+      "turn": "56d790de45abfe2f",
+      "http": 200,
+      "end_ms": 1797422618605
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422633095,
+      "turn": "d0f94bbf3d0ac94d",
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 3908,
+      "end_ms": 1797422635367
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422635524,
+      "turn": "d0f94bbf3d0ac94d",
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 4014,
+      "end_ms": 1797422636695
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797422615243,
+      "turn": "174584c1b63a635a",
+      "http": 200,
+      "end_ms": 1797422638360
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422636288,
+      "turn": "1dba1b2e423f9762",
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 3933,
+      "end_ms": 1797422639321
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422639428,
+      "turn": "1dba1b2e423f9762",
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 4211,
+      "end_ms": 1797422641775
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422620629,
+      "turn": "56d790de45abfe2f",
+      "http": 200,
+      "end_ms": 1797422642763
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422641906,
+      "turn": "1dba1b2e423f9762",
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 4331,
+      "end_ms": 1797422643584
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422642991,
+      "turn": "c4a2378ce90fd905",
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 5059,
+      "end_ms": 1797422649304
+    },
+    {
+      "requested": "none",
+      "verified": true,
+      "start_ms": 1797422649458,
+      "turn": "c4a2378ce90fd905",
+      "http": 200,
+      "returned": "none",
+      "model": "spark-x2.6-4b",
+      "tokens": 5125,
+      "end_ms": 1797422650994
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422712968,
+      "turn": "f7f1c244e9e224ee",
+      "end_ms": 1797422756103
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797422712750,
+      "turn": "6fc05622573a39e0",
+      "end_ms": 1797422756111
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422758695,
+      "turn": "f7f1c244e9e224ee",
+      "http": 200,
+      "completed": true,
+      "output_tokens": 2763,
+      "reasoning_tokens": 2390,
+      "output_limit": 4096,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 7407,
+      "end_ms": 1797422789769
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422810019,
+      "turn": "60e1b755290bb00c",
+      "http": 200,
+      "completed": false,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "output_limit": 2048,
+      "end_ms": 1797422837997
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797422810223,
+      "turn": "73cb391d5ee52fb7",
+      "http": 200,
+      "completed": false,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "output_limit": 2048,
+      "end_ms": 1797422838105
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422840914,
+      "turn": "60e1b755290bb00c",
+      "http": 200,
+      "completed": false,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "output_limit": 2048,
+      "end_ms": 1797422864945
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422878765,
+      "shape": [
+        [
+          "system",
+          8147,
+          false,
+          true
+        ],
+        [
+          "user",
+          1889,
+          true,
+          true
+        ]
+      ],
+      "turn": "01c2069a80ef5471",
+      "end_ms": 1797422922004
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797422924278,
+      "shape": [
+        [
+          "system",
+          8147,
+          false,
+          true
+        ],
+        [
+          "user",
+          1889,
+          true,
+          true
+        ]
+      ],
+      "turn": "01c2069a80ef5471",
+      "http": 200,
+      "completed": true,
+      "output_tokens": 1794,
+      "reasoning_tokens": 1453,
+      "output_limit": 4096,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 6430,
+      "end_ms": 1797422945806
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797422969657,
+      "turn": "6836146a2b559090",
+      "compact": true,
+      "http": 200,
+      "completed": false,
+      "output_tokens": 3072,
+      "reasoning_tokens": 3071,
+      "output_limit": 3072,
+      "end_ms": 1797423002718
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797422969807,
+      "turn": "fb07a493b9554fdd",
+      "compact": true,
+      "http": 200,
+      "completed": false,
+      "output_tokens": 3072,
+      "reasoning_tokens": 3071,
+      "output_limit": 3072,
+      "end_ms": 1797423004321
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797423004229,
+      "turn": "6836146a2b559090",
+      "compact": true,
+      "http": 200,
+      "completed": false,
+      "output_tokens": 3072,
+      "reasoning_tokens": 3071,
+      "output_limit": 3072,
+      "end_ms": 1797423039346
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797423007056,
+      "turn": "fb07a493b9554fdd",
+      "compact": true,
+      "http": 200,
+      "completed": false,
+      "output_tokens": 3072,
+      "reasoning_tokens": 3071,
+      "output_limit": 3072,
+      "end_ms": 1797423039656
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423174097,
+      "turn": "59774a6aee7d89a5",
+      "stage": "诊断",
+      "http": 200,
+      "output_tokens": 590,
+      "reasoning_tokens": 582,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 736,
+      "end_ms": 1797423183305
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423174097,
+      "turn": "59774a6aee7d89a5",
+      "stage": "病史采集",
+      "http": 200,
+      "output_tokens": 870,
+      "reasoning_tokens": 859,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 1054,
+      "end_ms": 1797423184052
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797423173939,
+      "turn": "3e0805aebb152612",
+      "stage": "诊断",
+      "http": 200,
+      "output_tokens": 1113,
+      "reasoning_tokens": 1104,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 1259,
+      "end_ms": 1797423188268
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797423173939,
+      "turn": "3e0805aebb152612",
+      "stage": "病史采集",
+      "http": 200,
+      "output_tokens": 1293,
+      "reasoning_tokens": 1282,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 1477,
+      "end_ms": 1797423189576
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423174097,
+      "turn": "59774a6aee7d89a5",
+      "stage": "鉴别诊断",
+      "http": 200,
+      "output_tokens": 1099,
+      "reasoning_tokens": 1091,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 1259,
+      "end_ms": 1797423191138
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797423174097,
+      "turn": "59774a6aee7d89a5",
+      "stage": "治疗",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423195603
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797423173939,
+      "turn": "3e0805aebb152612",
+      "stage": "检查选择",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423195988
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797423174097,
+      "turn": "59774a6aee7d89a5",
+      "stage": "检查选择",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423196093
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423197867,
+      "turn": "59774a6aee7d89a5",
+      "stage": "诊断",
+      "http": 200,
+      "output_tokens": 794,
+      "reasoning_tokens": 788,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 940,
+      "end_ms": 1797423207907
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797423173939,
+      "turn": "3e0805aebb152612",
+      "stage": "治疗",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423208040
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423197867,
+      "turn": "59774a6aee7d89a5",
+      "stage": "病史采集",
+      "http": 200,
+      "output_tokens": 1003,
+      "reasoning_tokens": 992,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 1187,
+      "end_ms": 1797423209926
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423197867,
+      "turn": "59774a6aee7d89a5",
+      "stage": "检查选择",
+      "http": 200,
+      "output_tokens": 1369,
+      "reasoning_tokens": 1356,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 1542,
+      "end_ms": 1797423214673
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423197867,
+      "turn": "59774a6aee7d89a5",
+      "stage": "鉴别诊断",
+      "http": 200,
+      "output_tokens": 1416,
+      "reasoning_tokens": 1406,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 1576,
+      "end_ms": 1797423215008
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797423173939,
+      "turn": "3e0805aebb152612",
+      "stage": "鉴别诊断",
+      "end_ms": 1797423217219
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797423197867,
+      "turn": "59774a6aee7d89a5",
+      "stage": "治疗",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423219448
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797423218343,
+      "turn": "3e0805aebb152612",
+      "stage": "诊断",
+      "http": 200,
+      "output_tokens": 639,
+      "reasoning_tokens": 631,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 785,
+      "end_ms": 1797423225684
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797423218343,
+      "turn": "3e0805aebb152612",
+      "stage": "病史采集",
+      "http": 200,
+      "output_tokens": 562,
+      "reasoning_tokens": 550,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 746,
+      "end_ms": 1797423228042
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423222624,
+      "turn": "59774a6aee7d89a5",
+      "stage": "检查选择",
+      "http": 200,
+      "output_tokens": 725,
+      "reasoning_tokens": 717,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 898,
+      "end_ms": 1797423232349
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423222624,
+      "turn": "59774a6aee7d89a5",
+      "stage": "诊断",
+      "http": 200,
+      "output_tokens": 1224,
+      "reasoning_tokens": 1216,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 1370,
+      "end_ms": 1797423238572
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423222624,
+      "turn": "59774a6aee7d89a5",
+      "stage": "鉴别诊断",
+      "http": 200,
+      "output_tokens": 1216,
+      "reasoning_tokens": 1201,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 1376,
+      "end_ms": 1797423239746
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797423218343,
+      "turn": "3e0805aebb152612",
+      "stage": "治疗",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423240115
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797423218343,
+      "turn": "3e0805aebb152612",
+      "stage": "检查选择",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423240510
+    },
+    {
+      "requested": "high",
+      "verified": false,
+      "start_ms": 1797423218343,
+      "turn": "3e0805aebb152612",
+      "stage": "鉴别诊断",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423242820
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797423222624,
+      "turn": "59774a6aee7d89a5",
+      "stage": "治疗",
+      "http": 200,
+      "output_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "end_ms": 1797423252664
+    },
+    {
+      "requested": "low",
+      "verified": false,
+      "start_ms": 1797423222624,
+      "turn": "59774a6aee7d89a5",
+      "stage": "病史采集",
+      "end_ms": 1797423265774
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797423298648,
+      "turn": "730780eaf0669ff2",
+      "task": "practice_focus",
+      "http": 200,
+      "output_tokens": 158,
+      "reasoning_tokens": 154,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 276,
+      "end_ms": 1797423300778
+    },
+    {
+      "requested": "high",
+      "verified": true,
+      "start_ms": 1797423300850,
+      "turn": "730780eaf0669ff2",
+      "http": 200,
+      "output_tokens": 122,
+      "reasoning_tokens": 107,
+      "returned": "high",
+      "model": "spark-x2.6-4b",
+      "tokens": 5090,
+      "end_ms": 1797423303395
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423298515,
+      "turn": "36ec57cc373f1f21",
+      "task": "practice_focus",
+      "http": 200,
+      "output_tokens": 469,
+      "reasoning_tokens": 465,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 587,
+      "end_ms": 1797423304810
+    },
+    {
+      "requested": "low",
+      "verified": true,
+      "start_ms": 1797423304872,
+      "turn": "36ec57cc373f1f21",
+      "http": 200,
+      "output_tokens": 894,
+      "reasoning_tokens": 879,
+      "returned": "low",
+      "model": "spark-x2.6-4b",
+      "tokens": 5881,
+      "end_ms": 1797423316917
+    }
+  ]
+}

@@ -220,6 +220,18 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 
 端口按实际实例替换。M03 检查双角色共用编号，M10 检查三档的独立编号或发布角色对，M13 检查三项教师服务地址、授权字段和选定型号。此开关只用于完整联调；仅支持部分档位的租户仍可按普通部署运行。浏览器登录不会自动配置教学服务。通过后仍需核对平台实际型号、双用户请求及师生页面结果。
 
+### 三档回执适配
+
+可选的本机联调路径见[三档实测](evidence/2026-12-16-nexent-effort/README.md)。仅用于本项目文本智能体。适配进程单独设置 PHASE2_API_KEY、SPARK_BRIDGE_KEY（独立随机值，至少 32 字符）、SPARK_BRIDGE_RECEIPTS（本机可写、父目录已存在的私有 JSONL 文件）。项目根目录执行：
+
+```powershell
+.venv/Scripts/python.exe -m uvicorn app.spark_bridge:create_app --factory --app-dir backend --host 127.0.0.1 --port 8776 --no-access-log
+```
+
+在 Nexent 新增 OpenAI 兼容模型，名称 spark-x2.6-4b，Docker Desktop 本机地址 http://host.docker.internal:8776/v1，密钥仅用 SPARK_BRIDGE_KEY。健康检查通过后，用病人 single、反馈 compact 的副本各发布三档，每个角色在该模型的 extra_params.__custom__.reasoning_effort 指定 none、low 或 high。该适配只向固定讯飞 Responses 地址发送请求；需要完成状态、型号及档位一致。低、高档紧凑反馈中模型选复练环节，程序按封存证据生成五项评语，再由可信工具提交。关闭档保留原模式。
+
+本机已发布名称按 clinical_patient_low_1216、clinical_feedback_low_1216 命名，将 low 换为 none、high 即其余四个。按下述方式注入教学后端，确保其 APP_DATA_DIR、INTEGRATION_DB_PATH 与 MCP 一致。重启需先启适配和 MCP，再启教学后端；恢复旧角色时先撤去六个角色变量再重启后端，确认没有在用的冻结考核后再停适配。
+
 **按发布角色切换推理档位**：Nexent 2.8.4 北向运行接口可选模型编号，但没有逐请求的推理强度字段。若使用智能体独立参数，在租户内为同型号、同工具和相同协议的病人及反馈角色分别设好对应档位，发布并核对供应商实际参数。以低档为例，仅设置 `NEXENT_SPARK_LOW_PATIENT_AGENT` 和 `NEXENT_SPARK_LOW_FEEDBACK_AGENT` 为该档的两个已发布名称，不再填 `NEXENT_SPARK_LOW_ID`。关闭及高档将 LOW 换成 NONE 和 HIGH。不同档位不要复用名称。未配置的档位不展示；未填共用编号且配置了 NONE 时，默认和新考核使用 NONE 对应角色。考核期间保持角色版本不变。移除相应变量并重启可恢复原策略。
 
 配置预检只验证映射结构，不联网。M03_shared 仅核查显式编号，若由角色自身绑定则须另查发布记录。两个用户分别选择低、高档并发问诊，对照 turn_id、请求角色和平台出站记录，另用新封存训练在教师端首次生成反馈。requested_agent 和 requested_effort 表示发出的请求，不等于供应商已执行。

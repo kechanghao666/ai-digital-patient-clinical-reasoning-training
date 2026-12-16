@@ -1,0 +1,610 @@
+{
+  "synthetic": true,
+  "case": "CASE-001",
+  "overlap_ms": 5145,
+  "agents": [
+    {
+      "agent_id": 29,
+      "name": "clinical_feedback_none_1216",
+      "model_ids": [
+        8
+      ],
+      "current_version_no": 1,
+      "is_available": true,
+      "model_params_override": {
+        "8": {
+          "extra_params": {
+            "__custom__": {
+              "reasoning_effort": "none"
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": 28,
+      "name": "clinical_patient_none_1216",
+      "model_ids": [
+        8
+      ],
+      "current_version_no": 1,
+      "is_available": true,
+      "model_params_override": {
+        "8": {
+          "extra_params": {
+            "__custom__": {
+              "reasoning_effort": "none"
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": 27,
+      "name": "clinical_feedback_high_1216",
+      "model_ids": [
+        8
+      ],
+      "current_version_no": 1,
+      "is_available": true,
+      "model_params_override": {
+        "8": {
+          "extra_params": {
+            "__custom__": {
+              "reasoning_effort": "high"
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": 26,
+      "name": "clinical_patient_high_1216",
+      "model_ids": [
+        8
+      ],
+      "current_version_no": 1,
+      "is_available": true,
+      "model_params_override": {
+        "8": {
+          "extra_params": {
+            "__custom__": {
+              "reasoning_effort": "high"
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": 25,
+      "name": "clinical_feedback_low_1216",
+      "model_ids": [
+        8
+      ],
+      "current_version_no": 1,
+      "is_available": true,
+      "model_params_override": {
+        "8": {
+          "extra_params": {
+            "__custom__": {
+              "reasoning_effort": "low"
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": 24,
+      "name": "clinical_patient_low_1216",
+      "model_ids": [
+        8
+      ],
+      "current_version_no": 1,
+      "is_available": true,
+      "model_params_override": {
+        "8": {
+          "extra_params": {
+            "__custom__": {
+              "reasoning_effort": "low"
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": 23,
+      "name": "clinical_feedback_check_1215",
+      "model_ids": [
+        4
+      ],
+      "current_version_no": 1,
+      "is_available": true,
+      "model_params_override": {
+        "4": {
+          "extra_params": {}
+        }
+      }
+    },
+    {
+      "agent_id": 12,
+      "name": "verify_delivery_patient_20261208",
+      "model_ids": [
+        4
+      ],
+      "current_version_no": 2,
+      "is_available": true,
+      "model_params_override": {
+        "4": {
+          "extra_params": {}
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "patient": "low",
+      "feedback": "high",
+      "exam": false,
+      "options": [
+        "none",
+        "low",
+        "high"
+      ],
+      "answers": [
+        "胸痛像压榨一样。",
+        "我两个小时前突然开始胸痛，休息时突然发作，持续没有缓解。"
+      ],
+      "replayed_once": true,
+      "generate": [
+        200
+      ],
+      "valid": true,
+      "items": 5,
+      "source": "nexent",
+      "status": "complete",
+      "failure": null,
+      "score": 13.0,
+      "other": 404,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "8af862de16167714",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423336345,
+              "turn": "8af862de16167714",
+              "http": 200,
+              "output_tokens": 393,
+              "reasoning_tokens": 319,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 4271,
+              "end_ms": 1797423341490
+            },
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423341567,
+              "turn": "8af862de16167714",
+              "http": 200,
+              "output_tokens": 210,
+              "reasoning_tokens": 196,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 4254,
+              "end_ms": 1797423344903
+            }
+          ],
+          "submissions": 1
+        },
+        {
+          "kind": "patient",
+          "turn": "f2f1039687a4f580",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423342191,
+              "turn": "f2f1039687a4f580",
+              "http": 200,
+              "output_tokens": 1779,
+              "reasoning_tokens": 1700,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 5687,
+              "end_ms": 1797423364748
+            },
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423364822,
+              "turn": "f2f1039687a4f580",
+              "http": 200,
+              "output_tokens": 136,
+              "reasoning_tokens": 122,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 4225,
+              "end_ms": 1797423366967
+            }
+          ],
+          "submissions": 1
+        },
+        {
+          "kind": "feedback",
+          "turn": "3894c04fdc7d8a4e",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "high",
+              "verified": true,
+              "start_ms": 1797423365273,
+              "turn": "3894c04fdc7d8a4e",
+              "task": "practice_focus",
+              "http": 200,
+              "output_tokens": 381,
+              "reasoning_tokens": 377,
+              "returned": "high",
+              "model": "spark-x2.6-4b",
+              "tokens": 499,
+              "end_ms": 1797423370367
+            },
+            {
+              "requested": "high",
+              "verified": true,
+              "start_ms": 1797423370428,
+              "turn": "3894c04fdc7d8a4e",
+              "http": 200,
+              "output_tokens": 116,
+              "reasoning_tokens": 101,
+              "returned": "high",
+              "model": "spark-x2.6-4b",
+              "tokens": 5075,
+              "end_ms": 1797423372630
+            }
+          ],
+          "submissions": 1
+        }
+      ]
+    },
+    {
+      "patient": "high",
+      "feedback": "low",
+      "exam": false,
+      "options": [
+        "none",
+        "low",
+        "high"
+      ],
+      "answers": [
+        "胸痛像压榨一样。",
+        "我两个小时前突然开始胸痛，休息时突然发作，持续没有缓解。"
+      ],
+      "replayed_once": true,
+      "generate": [
+        504,
+        200
+      ],
+      "valid": true,
+      "items": 5,
+      "source": "nexent",
+      "status": "complete",
+      "failure": null,
+      "score": 13.0,
+      "other": 404,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "e8ab3ccd66a54913",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "high",
+              "verified": true,
+              "start_ms": 1797423336255,
+              "turn": "e8ab3ccd66a54913",
+              "http": 200,
+              "output_tokens": 575,
+              "reasoning_tokens": 500,
+              "returned": "high",
+              "model": "spark-x2.6-4b",
+              "tokens": 4461,
+              "end_ms": 1797423343788
+            },
+            {
+              "requested": "high",
+              "verified": true,
+              "start_ms": 1797423343840,
+              "turn": "e8ab3ccd66a54913",
+              "http": 200,
+              "output_tokens": 1728,
+              "reasoning_tokens": 1652,
+              "returned": "high",
+              "model": "spark-x2.6-4b",
+              "tokens": 5762,
+              "end_ms": 1797423365299
+            },
+            {
+              "requested": "high",
+              "verified": true,
+              "start_ms": 1797423365384,
+              "turn": "e8ab3ccd66a54913",
+              "http": 200,
+              "output_tokens": 62,
+              "reasoning_tokens": 48,
+              "returned": "high",
+              "model": "spark-x2.6-4b",
+              "tokens": 4259,
+              "end_ms": 1797423366837
+            }
+          ],
+          "submissions": 1
+        },
+        {
+          "kind": "patient",
+          "turn": "15823c3c5428215e",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "high",
+              "verified": true,
+              "start_ms": 1797423365718,
+              "turn": "15823c3c5428215e",
+              "http": 200,
+              "output_tokens": 657,
+              "reasoning_tokens": 583,
+              "returned": "high",
+              "model": "spark-x2.6-4b",
+              "tokens": 4565,
+              "end_ms": 1797423373606
+            },
+            {
+              "requested": "high",
+              "verified": true,
+              "start_ms": 1797423373708,
+              "turn": "15823c3c5428215e",
+              "http": 200,
+              "output_tokens": 111,
+              "reasoning_tokens": 97,
+              "returned": "high",
+              "model": "spark-x2.6-4b",
+              "tokens": 4195,
+              "end_ms": 1797423376140
+            }
+          ],
+          "submissions": 1
+        },
+        {
+          "kind": "feedback",
+          "turn": "bae11f69455b9d1b",
+          "status": "cancelled",
+          "calls": [
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423374188,
+              "turn": "bae11f69455b9d1b",
+              "task": "practice_focus",
+              "http": 200,
+              "output_tokens": 454,
+              "reasoning_tokens": 449,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 572,
+              "end_ms": 1797423381891
+            },
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423384855,
+              "turn": "bae11f69455b9d1b",
+              "task": "practice_focus",
+              "http": 200,
+              "output_tokens": 763,
+              "reasoning_tokens": 758,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 881,
+              "end_ms": 1797423399530
+            },
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423404656,
+              "turn": "bae11f69455b9d1b",
+              "task": "practice_focus",
+              "http": 200,
+              "output_tokens": 452,
+              "reasoning_tokens": 447,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 570,
+              "end_ms": 1797423411175
+            },
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423420543,
+              "turn": "bae11f69455b9d1b",
+              "task": "practice_focus",
+              "http": 200,
+              "output_tokens": 297,
+              "reasoning_tokens": 292,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 415,
+              "end_ms": 1797423424289
+            }
+          ]
+        },
+        {
+          "kind": "feedback",
+          "turn": "28e8c91cef7be8ee",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423429070,
+              "turn": "28e8c91cef7be8ee",
+              "task": "practice_focus",
+              "http": 200,
+              "output_tokens": 920,
+              "reasoning_tokens": 916,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 1038,
+              "end_ms": 1797423442363
+            },
+            {
+              "requested": "low",
+              "verified": true,
+              "start_ms": 1797423442430,
+              "turn": "28e8c91cef7be8ee",
+              "http": 200,
+              "output_tokens": 279,
+              "reasoning_tokens": 264,
+              "returned": "low",
+              "model": "spark-x2.6-4b",
+              "tokens": 5261,
+              "end_ms": 1797423447246
+            }
+          ],
+          "submissions": 1
+        }
+      ]
+    },
+    {
+      "patient": "none",
+      "feedback": "none",
+      "exam": true,
+      "options": [],
+      "policy": "denied",
+      "override": 422,
+      "answers": [
+        "胸痛像压榨一样。",
+        "我两个小时前突然开始胸痛，休息时突然发作，持续没有缓解。"
+      ],
+      "replayed_once": true,
+      "teacher_override": 409,
+      "generate": [
+        200
+      ],
+      "valid": true,
+      "items": 5,
+      "source": "nexent",
+      "status": "complete",
+      "failure": null,
+      "score": 13.0,
+      "other": 404,
+      "turns": [
+        {
+          "kind": "patient",
+          "turn": "ab4c4b33f24725ae",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "none",
+              "verified": true,
+              "start_ms": 1797423442887,
+              "turn": "ab4c4b33f24725ae",
+              "http": 200,
+              "output_tokens": 72,
+              "reasoning_tokens": 0,
+              "returned": "none",
+              "model": "spark-x2.6-4b",
+              "tokens": 3901,
+              "end_ms": 1797423444665
+            },
+            {
+              "requested": "none",
+              "verified": true,
+              "start_ms": 1797423444744,
+              "turn": "ab4c4b33f24725ae",
+              "http": 200,
+              "output_tokens": 13,
+              "reasoning_tokens": 0,
+              "returned": "none",
+              "model": "spark-x2.6-4b",
+              "tokens": 4007,
+              "end_ms": 1797423445647
+            }
+          ],
+          "submissions": 1
+        },
+        {
+          "kind": "patient",
+          "turn": "c63576d5668f01e4",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "none",
+              "verified": true,
+              "start_ms": 1797423445077,
+              "turn": "c63576d5668f01e4",
+              "http": 200,
+              "output_tokens": 77,
+              "reasoning_tokens": 0,
+              "returned": "none",
+              "model": "spark-x2.6-4b",
+              "tokens": 3934,
+              "end_ms": 1797423449198
+            },
+            {
+              "requested": "none",
+              "verified": true,
+              "start_ms": 1797423449275,
+              "turn": "c63576d5668f01e4",
+              "http": 200,
+              "output_tokens": 13,
+              "reasoning_tokens": 0,
+              "returned": "none",
+              "model": "spark-x2.6-4b",
+              "tokens": 4050,
+              "end_ms": 1797423450115
+            }
+          ],
+          "submissions": 1
+        },
+        {
+          "kind": "feedback",
+          "turn": "fbb02f95512d7d8c",
+          "status": "finalized",
+          "calls": [
+            {
+              "requested": "none",
+              "verified": true,
+              "start_ms": 1797423450073,
+              "turn": "fbb02f95512d7d8c",
+              "http": 200,
+              "output_tokens": 394,
+              "reasoning_tokens": 0,
+              "returned": "none",
+              "model": "spark-x2.6-4b",
+              "tokens": 4983,
+              "end_ms": 1797423455586
+            },
+            {
+              "requested": "none",
+              "verified": true,
+              "start_ms": 1797423455671,
+              "turn": "fbb02f95512d7d8c",
+              "http": 200,
+              "output_tokens": 14,
+              "reasoning_tokens": 0,
+              "returned": "none",
+              "model": "spark-x2.6-4b",
+              "tokens": 5046,
+              "end_ms": 1797423456617
+            }
+          ],
+          "submissions": 1
+        }
+      ]
+    }
+  ]
+}
