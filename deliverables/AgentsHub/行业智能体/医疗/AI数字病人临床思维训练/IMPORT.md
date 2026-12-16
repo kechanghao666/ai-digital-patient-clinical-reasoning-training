@@ -1,8 +1,10 @@
 # AI 数字病人临床思维训练 — Nexent 导入说明
 
+**当前交付** · [固定源码 dec96b8](https://gitcode.com/kechanghao/AgentsHub/tree/dec96b83479bfb245acfe0269e57333ee08c61d9) · [材料索引与测试结果](https://gitcode.com/kechanghao/AgentsHub/blob/dec96b83479bfb245acfe0269e57333ee08c61d9/docs/evidence/2026-12-16-delivery/README.md) · [师生演示 5 分 17 秒](https://gitcode.com/kechanghao/AgentsHub/blob/dec96b83479bfb245acfe0269e57333ee08c61d9/docs/evidence/2026-12-16-delivery/student-teacher.mp4)。模拟器录制 19/19 项通过。正式抽检、人工评分对照及现场验收仍待确认。下文旧批次版本仅用于追溯。
+
 本包已包含从来源平台导出的两个角色。部署者完成步骤 1–3 后，直接按步骤 5 导入本包内的工作副本。步骤 4 供发布者在角色配置变更后重新制作公开包时使用。
 
-安装代码固定为 [a19b0f2](https://gitcode.com/kechanghao/AgentsHub/tree/a19b0f2a34163cef79d55a90b021aada81d6b0d3)。演示随包的五份合成草稿时，在隔离数据目录使用 `APP_ENV=development`，按部署手册配置账号认证。生产教学需使用已审核发布的版本。
+安装代码固定为 [dec96b8](https://gitcode.com/kechanghao/AgentsHub/tree/dec96b83479bfb245acfe0269e57333ee08c61d9)。演示随包的五份合成草稿时，在隔离数据目录使用 `APP_ENV=development`，按部署手册配置账号认证。生产教学需使用已审核发布的版本。
 
 ## 核对工具参数
 
@@ -51,7 +53,7 @@
 - 模型选 `spark-x2.5-1.7b`，病人角色输出预算 256 token。模型自定义请求参数为 `{"thinking":{"type":"disabled"}}`，迁移到不同编号的模型时应重绑该模型对应的覆盖项。
 - 不挂载教学知识库。
 - 必须设置 `allow_chat_metadata=true`。
-- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/nexent-integration.md)。
+- 提示词要点：见 [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/dec96b83479bfb245acfe0269e57333ee08c61d9/docs/nexent-integration.md)。
 
 ### 反馈智能体
 
@@ -84,8 +86,8 @@
 
 ## 参考文档
 
-- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/nexent-integration.md)
-- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/agent-config-draft.md)
-- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/deployment.md)
+- [`docs/nexent-integration.md`](https://gitcode.com/kechanghao/AgentsHub/blob/dec96b83479bfb245acfe0269e57333ee08c61d9/docs/nexent-integration.md)
+- [`docs/agent-config-draft.md`](https://gitcode.com/kechanghao/AgentsHub/blob/dec96b83479bfb245acfe0269e57333ee08c61d9/docs/agent-config-draft.md)
+- [`docs/deployment.md`](https://gitcode.com/kechanghao/AgentsHub/blob/dec96b83479bfb245acfe0269e57333ee08c61d9/docs/deployment.md)
 
-可选语音由产品后端本地推理。按[安装说明](https://gitcode.com/kechanghao/AgentsHub/blob/a19b0f2a34163cef79d55a90b021aada81d6b0d3/docs/voice.md)另装依赖和授权模型，未启用时仍支持文字。
+可选语音由产品后端本地推理。按[安装说明](https://gitcode.com/kechanghao/AgentsHub/blob/dec96b83479bfb245acfe0269e57333ee08c61d9/docs/voice.md)另装依赖和授权模型，未启用时仍支持文字。
