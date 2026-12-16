@@ -123,7 +123,7 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
                 <label className="field"><span>异议说明（教师复核时可见）</span>
                   <textarea autoFocus className="textarea" style={{ minHeight: 90 }} maxLength={1000} value={appealText}
                     onChange={(e) => setAppealText(e.target.value)}
-                    placeholder="例如：我分两轮询问了气短和呼吸困难，请老师核对封存前的问答记录。" /></label>
+                    /></label>
                 <Pick label="引用证据（封存范围内的训练记录）" items={evidenceOptions} value={appealEvents}
                   onChange={setAppealEvents} disabled={false} />
                 <div className="row">

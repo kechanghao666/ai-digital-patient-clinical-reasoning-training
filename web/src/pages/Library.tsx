@@ -60,7 +60,7 @@ export function Library() {
           <select aria-label="学习目标" className="select" value={skill} onChange={e=>setSkill(e.target.value)}>
             <option value="">全部学习目标</option>{[...new Set(data.flatMap(c=>c.skills || []))].map(v=><option key={v}>{v}</option>)}
           </select>
-          <input className="input" style={{ width: 220 }} placeholder="搜索主诉、专科或编号" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索" />
+          <label className="control-caption" htmlFor="library-search">主诉、专科或编号</label><input id="library-search" className="input" style={{ width: 220 }} value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索" />
         </div>
       </div>
       {deptCatalogError && <div role="alert" className="empty">科室筛选暂不可用：{String(deptCatalogError)}</div>}

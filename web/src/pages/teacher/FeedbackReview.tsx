@@ -1,3 +1,4 @@
+import { exportName } from "../../ui";
 import { reviewReturn } from "./reviewNavigation";
 import { useRef, useState } from "react";
 import { ApiError, enc, get, mutate, request } from "../../api";
@@ -426,9 +427,9 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
                   ))}
                 </div>
                 <div className="row">
-                  <input className="input" style={{ flex: 1 }} value={basisQuery} onChange={(e) => setBasisQuery(e.target.value)}
+                  <label className="control-caption" htmlFor="teaching-query">教学要点</label><input id="teaching-query" className="input" style={{ flex: 1 }} value={basisQuery} onChange={(e) => setBasisQuery(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") searchBasis(); }}
-                    placeholder="输入教学要点，如：胸痛应先做心电图" maxLength={200} aria-label="语义检索教学依据" />
+                    maxLength={200} aria-label="语义检索教学依据" />
                   <button className="btn" disabled={searching || !basisQuery.trim()} onClick={searchBasis}>{searching ? "检索中…" : "检索"}</button>
                   <button className="btn" disabled={reranking || !basisQuery.trim()} onClick={rerankBasis}
                     title="对当前病例／环节的候选做相关性重排，不调用语义检索模型">{reranking ? "重排中…" : "重排"}</button>
@@ -473,7 +474,7 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
                   <button type="button" className="btn" disabled={!applied} onClick={() => {
                     const file = new Blob([JSON.stringify({original_data_url:ocrImage, raw_text:ocrDraft, confirmed_text:corrected},null,2)],{type:"application/json"});
                     const link = document.createElement("a"); link.href = URL.createObjectURL(file);
-                    link.download = "检查单核对记录.json"; link.click();
+                    link.download = exportName("检查单核对记录", record.session_id); link.click();
                     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
                   }}>确认后下载原图、原始识别与校对稿</button>
                   <div className="faint">原始识别文本，未经核对。请对照原图保留空栏。</div>

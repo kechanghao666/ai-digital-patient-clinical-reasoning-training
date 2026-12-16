@@ -1,3 +1,4 @@
+import { exportName } from "../../ui";
 import { useState, type FormEvent } from "react";
 import { enc, get, mutate, request } from "../../api";
 import { navigate } from "../../App";
@@ -63,7 +64,7 @@ function ClassList({ snapshots }: { snapshots: boolean }) {
   return (
     <div className="stack-lg">
       <div className="page-title"><h1>班级与任务</h1>
-        <form className="row" onSubmit={create}><input className="input" style={{ width: 220 }} placeholder="新班级名称，如 临床2024级1班" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} aria-label="班级名称" />
+        <form className="row" onSubmit={create}><label className="control-caption" htmlFor="class-name">班级名称</label><input id="class-name" className="input" style={{ width: 220 }} value={name} onChange={(e) => setName(e.target.value)} maxLength={60} aria-label="班级名称" />
           <button className="btn btn-primary" disabled={!name.trim() || busy !== null}>新建班级</button></form></div>
       {courseReport && <Msg tone="ok"><span>{courseReport}</span><button className="btn-link btn" style={{ marginLeft: 12 }} onClick={() => setCourseReport(null)}>关闭</button></Msg>}
       <section className="panel">
@@ -78,13 +79,13 @@ function ClassList({ snapshots }: { snapshots: boolean }) {
       <Panel title="学期与课程" flush>
         <div className="panel-body stack">
           <div className="row" style={{ flexWrap: "wrap", alignItems: "flex-end" }}>
-            <label className="field"><span>新学期名称</span><input className="input" style={{ width: 180 }} placeholder="如 2026 春季学期" value={term.name} maxLength={60} aria-label="学期名称" onChange={(e) => setTerm({ ...term, name: e.target.value })} /></label>
+            <label className="field"><span>新学期名称</span><input className="input" style={{ width: 180 }} value={term.name} maxLength={60} aria-label="学期名称" onChange={(e) => setTerm({ ...term, name: e.target.value })} /></label>
             <label className="field"><span>开始日期</span><input className="input" type="date" value={term.start} aria-label="学期开始日期" onChange={(e) => setTerm({ ...term, start: e.target.value })} /></label>
             <label className="field"><span>结束日期</span><input className="input" type="date" value={term.end} aria-label="学期结束日期" onChange={(e) => setTerm({ ...term, end: e.target.value })} /></label>
             <button className="btn btn-primary" disabled={!term.name.trim() || busy !== null} onClick={createSemester}>新建学期</button>
           </div>
           <div className="row" style={{ flexWrap: "wrap", alignItems: "flex-end" }}>
-            <label className="field"><span>新课程名称</span><input className="input" style={{ width: 180 }} placeholder="如 临床诊断学" value={course.name} maxLength={60} aria-label="课程名称" onChange={(e) => setCourse({ ...course, name: e.target.value })} /></label>
+            <label className="field"><span>新课程名称</span><input className="input" style={{ width: 180 }} value={course.name} maxLength={60} aria-label="课程名称" onChange={(e) => setCourse({ ...course, name: e.target.value })} /></label>
             <label className="field"><span>所属学期</span><select className="select" value={course.semester_id} aria-label="课程所属学期" onChange={(e) => setCourse({ ...course, semester_id: e.target.value })}>
               <option value="">暂不归属学期</option>{(semesters || []).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select></label>
@@ -235,7 +236,7 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
   if (error || !data) return <Loading error={error} onRetry={reload} />;
   const parsed = parseRoster(roster);
   const groupOfMember = new Map(data.groups.flatMap((g) => g.member_ids.map((id) => [id, g.name] as const)));
-  const exportIssued = (rows: Issued[]) => downloadCsv(`${data.name}-初始密码.csv`,
+  const exportIssued = (rows: Issued[]) => downloadCsv(exportName("初始密码", data.name, "csv"),
     [["账号", "姓名", "初始密码", "结果"], ...rows.map((r) => [r.username, r.display_name, r.temporary_password, r.status === "created" ? "新建" : r.status === "enrolled" ? "已有账号，已加入" : r.message || "未处理"])]);
   const addStudents = () => run("add", async () => {
     const r = await request<{ results: Issued[] }>("POST", `/api/teacher/classes/${enc(classId)}/students`, { students: parsed });
@@ -304,7 +305,7 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
       : item.department_code;
     return `${names}（${codes}）`;
   };
-  const exportProgress = () => downloadCsv(`${data.name}-任务完成情况.csv`, [
+  const exportProgress = () => downloadCsv(exportName("任务完成情况", data.name, "csv"), [
     ["账号", "姓名", "当前分组", ...data.assignments.map((t) => `${t.title}(${t.case_public_id})${t.group ? `[${t.group}]` : ""}`)],
     ...data.members.map((m) => [m.username, m.display_name, groupOfMember.get(m.id) || "未分组", ...data.assignments.map((t) => {
       const p = t.progress[m.id];
@@ -368,7 +369,7 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
                 <option value="exam">正式考核（服务端禁止提示）</option>
               </select></label>
             <label className="field"><span>截止日期</span><input className="input" type="date" value={task.due_date} onChange={(e) => setTask({ ...task, due_date: e.target.value })} /></label>
-            <label className="field grow"><span>要求（选填）</span><input className="input" maxLength={500} value={task.note} onChange={(e) => setTask({ ...task, note: e.target.value })} placeholder="如：重点完成鉴别诊断" /></label>
+            <label className="field grow"><span>要求（选填）</span><input className="input" maxLength={500} value={task.note} onChange={(e) => setTask({ ...task, note: e.target.value })} /></label>
             <button className="btn" type="button" disabled={!task.case_public_id || busy !== null} onClick={saveTemplate}>保存为模板</button>
             <button className="btn btn-primary" disabled={!task.case_public_id || busy !== null}>布置</button>
           </form>
@@ -461,7 +462,7 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
         <Panel title="分组">
           <div className="stack">
             <div className="row">
-              <input className="input" style={{ width: 200 }} placeholder="新分组名称，如 第一组" value={newGroup} maxLength={60} aria-label="分组名称"
+              <label className="control-caption" htmlFor="group-name">分组名称</label><input id="group-name" className="input" style={{ width: 200 }} value={newGroup} maxLength={60} aria-label="分组名称"
                 onChange={(e) => setNewGroup(e.target.value)} />
               <button className="btn btn-primary" disabled={!newGroup.trim() || busy !== null} onClick={createGroup}>新建分组</button>
             </div>
@@ -477,7 +478,8 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
         </Panel>
         <Panel title="导入学生">
           <div className="stack">
-            <textarea className="textarea mono" value={roster} onChange={(e) => setRoster(e.target.value)} placeholder={"每行一名学生：账号,姓名\n2024001,张三\n2024002,李四"} aria-label="学生名单" />
+            <label htmlFor="student-roster">学生名单（每行一人，账号与姓名用英文逗号或制表符分隔）</label>
+            <textarea id="student-roster" className="textarea mono" value={roster} onChange={(e) => setRoster(e.target.value)} aria-label="学生名单" />
             <div className="spread"><span className="faint">识别到 {parsed.length} 名。新账号自动生成初始密码；已有学生仅限本人已任教的账号，其他已有账号拒绝加入。也可从 Excel 复制两列粘贴。</span>
               <button className="btn btn-primary" disabled={!parsed.length || busy !== null} onClick={addStudents}>导入</button></div>
           </div>

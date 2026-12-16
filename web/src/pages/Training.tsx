@@ -189,7 +189,7 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
               {dirty.diagnosis && <span className="faint">未提交</span>}
               <button className="btn btn-primary" disabled={sealed || !diagnosis.trim() || !dirty.diagnosis || busy !== null}
                 onClick={() => run("dx", async () => { await mutate(`${sessionId}:dx`, "POST", `${base}/diagnosis`, { diagnosis: diagnosis.trim() }); await reload(); }, "诊断已提交")}>提交</button></>}>
-              <input className="input" disabled={sealed} value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} placeholder="主要诊断" aria-label="主要诊断" />
+              <label className="control-caption" htmlFor="primary-diagnosis">主要诊断</label><input id="primary-diagnosis" className="input" disabled={sealed} value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} aria-label="主要诊断" />
             </Panel>
           </div>
         </div>
@@ -236,7 +236,7 @@ const ExamCatalog = memo(function ExamCatalog({ exams, active, disabled, onOrder
   return (
     <>
       <div className="catalog-tools">
-        <input type="search" ref={search} className="input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`检索 ${exams.length} 项检查，如 血常规`} aria-label="检索检查" />
+        <label htmlFor="exam-search">检索检查</label><input id="exam-search" type="search" ref={search} className="input" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="检索检查" />
         <span role="status" className="faint num">{shown.length} 项</span>
       </div>
       <div className="chips" role="group" aria-label="检查分类">
@@ -379,7 +379,8 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           </select></label>}
         {voice.controls}
         <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(); }}>
-          <textarea ref={input} className="input" rows={1} enterKeyHint="send" placeholder={sealed ? "已提交，只读" : "输入问诊内容，回车发送"}
+          <label className="question-caption" htmlFor="patient-question">{sealed ? "已提交，只读" : "问诊内容 · 回车发送，Shift + 回车换行"}</label>
+          <textarea id="patient-question" ref={input} className="input" rows={1} enterKeyHint="send"
             title="回车发送，Shift + 回车换行" onKeyDown={e => {
               if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
               e.preventDefault();

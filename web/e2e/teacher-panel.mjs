@@ -55,7 +55,7 @@ async function login(user, password) {
   await page.evaluate(() => sessionStorage.removeItem("clinic.identity"));
   await page.reload();
   await page.getByLabel("账号").fill(user);
-  await page.getByLabel("密码").fill(password);
+  await page.getByLabel("密码", { exact: true }).fill(password);
   await page.getByRole("button", { name: "登录", exact: true }).click();
   await page.getByText("学情统计", { exact: true }).first().waitFor({ timeout: 20000 });
   await page.goto(stack.base + "/#/teacher/dashboard");

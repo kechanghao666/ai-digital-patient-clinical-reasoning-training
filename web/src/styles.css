@@ -117,7 +117,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .btn-link:hover:not(:disabled) { background: none; text-decoration: underline; }
 .btn-lg { min-height: 40px; padding: 7px 20px; font-size: 13.5px; }
 .input,.select,.textarea { width: 100%; min-height: 35px; border: 1px solid var(--line-2); border-radius: var(--r-ctl); background: #fff; padding: 6px 10px; font-size: 12.5px; color: var(--ink); transition: border .16s,box-shadow .16s,background .16s; }
-.input::placeholder,.textarea::placeholder { color: #728393; }
 .select { padding-right: 28px; }
 .textarea { min-height: 88px; resize: vertical; line-height: 1.7; padding: 9px 11px; }
 .input:focus,.select:focus,.textarea:focus { outline: none; border-color: #76c8c0; box-shadow: 0 0 0 3px rgba(21,157,146,.09); }
@@ -228,21 +227,9 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .study-tip > p { display: flex; flex-direction: column; } .study-tip strong { font-size: 12px; } .study-tip span { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
 
 /* Login */
-.login-page { min-height: 100vh; display: grid; grid-template-rows: 68px 1fr auto; background: radial-gradient(900px 480px at 15% 20%,rgba(21,157,146,.075),transparent 65%),#f3f6f8; }
-.login-header { padding: 0 6vw; }
-.login-header .product { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 600; }
 .product > span:last-child { display: flex; flex-direction: column; }
 .product small { font-size: 8px; letter-spacing: .17em; color: var(--ink-3); font-weight: 500; }
 .product-mark { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 9px; background: var(--primary); color: #fff; font-size: 11px; letter-spacing: .05em; }
-.login-env { color: var(--ink-3); font-size: 11px; }
-.login-page main { position: relative; display: grid; place-items: center; padding: 50px 20px; }
-.login-page main::before { content: "AI DIGITAL PATIENT\A CLINICAL REASONING"; white-space: pre; position: absolute; left: 8vw; top: 50%; transform: translateY(-60%); color: #d5e5e4; font: 600 36px/1.45 var(--digits); letter-spacing: .04em; pointer-events: none; }
-.login-box { position: relative; width: 410px; max-width: calc(100vw - 32px); margin-left: 32vw; background: #fff; border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 20px 60px rgba(28,53,66,.09); overflow: hidden; }
-.login-box .head { padding: 27px 30px 20px; border-bottom: 1px solid var(--line); }
-.login-box .head h1 { font-size: 22px; }
-.login-box form { padding: 23px 30px 30px; display: flex; flex-direction: column; gap: 15px; }
-.login-box .btn-lg { width: 100%; margin-top: 3px; }
-.login-foot { text-align: center; color: var(--ink-3); font-size: 11px; padding: 20px; }
 
 /* Patient summary and training */
 .monitor { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(160px,.85fr) auto; gap: 20px; align-items: center; padding: 15px 19px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow); }
@@ -378,7 +365,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
   .monitor { grid-template-columns: minmax(0,1fr) auto; }
   .monitor .who { grid-column: 1 / -1; }
   .dialog { height: 65vh; } .score-top { grid-template-columns: 170px 1fr; }
-  .login-box { margin-left: 25vw; }
 }
 /* Keep each record and its actions together when the table cannot fit. */
 @media (max-width: 960px) {
@@ -427,7 +413,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
   .learning-progress { gap: 15px; } .progress-ring { width: 95px; height: 95px; }
   .turn { grid-template-columns: 38px minmax(0,1fr); padding: 9px 11px; } .sys-line { padding-left: 60px; }
   .panel-head { padding: 10px 13px; } .panel-body { padding: 13px; }
-  .login-page main::before { display: none; } .login-box { margin-left: 0; }
 }
 @media (max-width: 590px) {
   .mobile-nav:has(a:nth-child(5)) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -467,13 +452,8 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
   .wait-bar { flex-wrap: wrap; }
   .wait-bar[role="status"] .btn { width: 100%; }
   .toasts { right: 12px; bottom: 14px; left: 12px; align-items: center; }
-  .login-page { grid-template-columns: minmax(0, 1fr); }
-  .login-page main { padding-inline: 16px; }
-  .login-header { padding-inline: 12px; gap: 8px; }
-  .login-header .product { gap: 6px; }
   .metric-grid { grid-template-columns: 1fr; } .metric-card { min-height: 100px; }
   .page-title { align-items: flex-start; } .welcome-band { flex-direction: column; }
-  .login-box .head { padding: 23px; } .login-box form { padding: 20px 23px 25px; }
 }
 /* Shared clinical workspace, scaled from the 2048 x 1152 reference. */
 :root {
@@ -511,9 +491,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .breadcrumbs svg { color:inherit; }
 .product .brain { width:32px; height:32px; color:var(--primary); }
 .product > span { display:flex; flex-direction:column; }
-.login-page { background:linear-gradient(118deg,#101e32 0%,#193651 44%,#edf2f7 44.1%); }
-.login-page main::before { content:"AI 数字病人\A 临床思维训练系统"; color:#a4f1e3; font:600 clamp(23px,3vw,50px)/1.5 var(--font); }
-.login-box { box-shadow:0 16px 52px #152b4f22; }
 .panel-head h3 { padding:0; font-size:clamp(15px,.98vw,20px); color:var(--ink); }
 .btn-primary { background:linear-gradient(120deg,#099597,#00858b); box-shadow:0 5px 11px #08787a24; }
 .clinical .table th { background:#f1f5fa; color:var(--ink-2); }
@@ -634,8 +611,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
   .ruling { grid-column:1/-1; }
   .case-strip { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:1em; }
   .case-strip > div { justify-content:start; padding-left:1em; }
-  .login-page { background:#edf2f7; }
-  .login-page main:before { color:var(--ink); font-size:2.3vw; left:4vw; }
 }
 @media(max-width:800px) {
   .clinical .header { padding:8px 12px; height:auto; min-height:58px; flex-wrap:wrap; gap:4px; }
@@ -679,8 +654,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .task-card-list .task-card:hover,.clinical .list-item[aria-current=true] { border-color:#99c9c9; }
 .feedback-desk .panel-body,.event-row,.clinical .prewrap { overflow-wrap:anywhere; }
 .score-review-page .event-row { font-size:clamp(13px,.88vw,18px); padding:.7em; }
-.login-foot { background:#f7f9fc; }
-.login-page .login-header .product small { display:block; letter-spacing:.13em; }
 .save-row .btn-primary:disabled { opacity:1; color:white; background:#688e96; box-shadow:none; }
 @media(min-width:1121px) {
   .adjudicate > .panel { min-height:clamp(540px,calc(100vh - 13.7vw),940px); }
@@ -702,3 +675,53 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
   .stage-rail .criterion { min-height:36px; }
   .hint summary { width:25px; height:25px; }
 }
+
+.login-page { min-height:100vh; min-height:100svh; display:grid; grid-template-rows:1fr auto; padding:5vh 5vw 0; background:radial-gradient(ellipse at 18% 70%,#d7e9ec,transparent 65%),#f1f4f8; }
+.login-page main { display:grid; grid-template-columns:53% 47%; align-self:center; width:min(1080px,100%); margin:auto; background:white; border-radius:22px; box-shadow:0 20px 70px #122a4320; overflow:hidden; }
+.login-header { display:grid; align-content:space-between; justify-items:center; gap:16px; position:relative; isolation:isolate; overflow:hidden; padding:50px 6%; background:radial-gradient(circle at 50% 54%,#16546a,transparent 58%),linear-gradient(145deg,#101d31,#15344c); }
+.login-header .network { bottom:-28%; left:0; z-index:-1; opacity:.45; }
+.login-brand { display:flex; align-items:center; gap:16px; color:#89f6e3; }
+.login-brand .brain { width:68px; }
+.login-brand strong,.login-brand small { display:block; }
+.login-brand strong { font-size:28px; line-height:1.35; }
+.login-brand small { color:#def1fa; font-size:15px; letter-spacing:.22em; }
+.patient-profile { width:100%; max-width:450px; color:#78f5e0; filter:drop-shadow(0 0 8px #44fadd50); }
+.login-header p { text-align:center; color:#d8eaf2; font-size:clamp(11px,1vw,14px); text-wrap:balance; margin:0; }
+.login-box { align-self:center; min-width:0; padding:44px 14%; }
+.login-box h1 { font-size:28px; line-height:1.4; color:#132740; margin:0; }
+.login-box > p { margin:8px 0 32px; color:#52677b; font-size:14px; }
+.login-box form { display:grid; gap:20px; grid-template-columns:minmax(0,1fr); }
+.login-box .field { gap:8px; font-size:14px; color:#324961; }
+.login-box .input,.login-box .btn-lg { width:100%; height:46px; border-radius:9px; font-size:16px; }
+.login-box .btn-lg { margin-top:6px; background:#087b80; box-shadow:0 5px 14px #077c811f; }
+.login-box .btn-lg:hover { background:#07686d; }
+.login-box .faint { margin:0; text-align:center; font-size:13px; color:#586c80; }
+.login-password { position:relative; }
+.login-password input { padding-right:48px; }
+.login-password input::-ms-reveal { display:none; }
+.login-password button { display:grid; place-items:center; position:absolute; top:2px; right:2px; width:42px; height:42px; background:none; border:none; color:#516780; cursor:pointer; border-radius:7px; }
+.login-password button:hover { background:#e6f6f5; color:#087b80; }
+.login-foot { text-align:center; color:#4e6378; font-size:12px; padding:22px 0; text-wrap:balance; }
+@media(max-width:900px) {
+  .login-box { padding:36px 9%; }
+  .login-header p { max-width:220px; line-height:2; }
+}
+@media(max-width:720px) {
+  .login-page { padding:20px 4vw 0; }
+  .login-page main { grid-template-columns:minmax(0,1fr); max-width:440px; }
+  .login-header { display:flex; padding:24px 7%; }
+  .login-header p { display:none; }
+  .login-brand { gap:10px; }
+  .login-brand strong { font-size:21px; }
+  .login-brand small { font-size:12px; }
+  .login-brand .brain { width:46px; }
+  .patient-profile { position:absolute; right:-8%; top:-8%; width:44%; opacity:.45; z-index:-1; }
+  .login-box { padding:28px 7%; }
+  .login-box h1 { font-size:23px; }
+  .login-box > p { margin-bottom:22px; }
+}
+
+.control-caption { white-space:nowrap; color:#52677b; font-size:13px; }
+.composer { flex-wrap:wrap; }
+.question-caption { width:100%; color:#52677b; font-size:12px; }
+.composer .input { flex:1; }

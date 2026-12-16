@@ -140,3 +140,8 @@ export function downloadCsv(name: string, rows: (string | number | null | undefi
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
+export function exportName(content: string, subject?: string, extension: "csv" | "json" = "json") {
+  const suffix = subject?.trim().replace(/[\\/:*?"<>|\x00-\x1f]+/g, "-").slice(0, 80);
+  return `${content}${suffix ? "-" + suffix : ""}.${extension}`;
+}

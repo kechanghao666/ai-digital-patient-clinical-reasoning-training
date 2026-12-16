@@ -1,3 +1,4 @@
+import { exportName } from "../../ui";
 import { useMemo, useRef, useState } from "react";
 import { ApiError, enc, get, mutate, request } from "../../api";
 import { REVIEW_STATUS, type DepartmentCatalog, type DepartmentCoverage, type ScoreBasis } from "../../types";
@@ -262,7 +263,7 @@ export function CaseManager({ selected }: { selected?: string }) {
   };
   const download = () => {
     const blob = new Blob([JSON.stringify(compose(), null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${draft?.case_id || "case"}.json`; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = exportName("教学病例", draft?.case_id); a.click();
   };
   const isTeacherCase = current?.source === "teacher";
   const status = current?.review_status;
@@ -364,7 +365,7 @@ export function CaseManager({ selected }: { selected?: string }) {
       <div className="split">
         <section className="panel" aria-label="病例版本列表">
           <div className="panel-head" style={{ gap: 8, flexWrap: "wrap" }}>
-            <input className="input" placeholder="搜索病例、编号或科室" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="搜索病例" />
+            <label className="control-caption" htmlFor="case-manager-search">病例、编号或科室</label><input id="case-manager-search" className="input" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="搜索病例" />
             <select className="select" value={deptFilter} onChange={(e) => setDeptFilter(e.target.value)} aria-label="按科室筛选">
               <option value="">全部科室</option>
               {(departmentCoverage?.departments || []).map((department) => (

@@ -64,7 +64,7 @@ const settle = () => page.waitForTimeout(350);
 async function login(user, password) {
   await page.goto(BASE + "/#/");
   await page.getByLabel("账号").fill(user);
-  await page.getByLabel("密码").fill(password);
+  await page.getByLabel("密码", { exact: true }).fill(password);
   await page.getByRole("button", { name: "登录", exact: true }).click();
 }
 async function logout() {

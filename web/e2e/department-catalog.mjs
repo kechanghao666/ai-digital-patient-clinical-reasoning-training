@@ -26,7 +26,7 @@ async function login(username, password) {
   await page.goto(BASE + "/");
   await page.getByRole("heading", { name: "登录" }).waitFor();
   await page.getByLabel("账号").fill(username);
-  await page.getByLabel("密码").fill(password);
+  await page.getByLabel("密码", { exact: true }).fill(password);
   await page.getByRole("button", { name: "登录", exact: true }).click();
   await page.getByRole("button", { name: "退出" }).waitFor();
 }

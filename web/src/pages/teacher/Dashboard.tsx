@@ -1,3 +1,4 @@
+import { exportName } from "../../ui";
 import { openReview } from "./reviewNavigation";
 import { useEffect, useRef, useState } from "react";
 import { ApiError, enc, get, getIdentity, request } from "../../api";
@@ -94,7 +95,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
       records: exportResult.records }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "deidentified-export.json"; a.click();
+    a.href = url; a.download = exportName("脱敏教学数据"); a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   if (!data || error) return <Loading error={error} onRetry={reload} />;
@@ -157,7 +158,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
       <Panel title="我的教学用时估算"><p>{workload()}</p><small>本机当前账号累计。仅计前台相邻操作间隔，超过一分钟不计；不作为考勤。</small></Panel>
       <Panel title="模型调用观测" flush>
         <div className="panel-body" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-          <input className="input" style={{ width: 150 }} placeholder="病例编号（内部ID）" value={obsCase} aria-label="观测病例筛选"
+          <label className="control-caption" htmlFor="metrics-case-id">病例内部编号</label><input id="metrics-case-id" className="input" style={{ width: 150 }} value={obsCase} aria-label="观测病例筛选"
             onChange={(e) => setObsCase(e.target.value)} />
           <input className="input" type="date" value={obsFrom} aria-label="观测起始日期" onChange={(e) => setObsFrom(e.target.value)} />
           <input className="input" type="date" value={obsTo} aria-label="观测结束日期" onChange={(e) => setObsTo(e.target.value)} />

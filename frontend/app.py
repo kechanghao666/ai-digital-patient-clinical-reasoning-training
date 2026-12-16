@@ -14,7 +14,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from teacher import render_teacher
 
-st.set_page_config(page_title="AI数字病人临床思维训练", page_icon=str(Path(__file__).with_name("assets") / "app-icon.png"), layout="wide")
+st.set_page_config(page_title="AI 数字病人临床思维训练系统", page_icon=str(Path(__file__).with_name("assets") / "app-icon.png"), layout="wide")
 st.sidebar.html('<div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><strong>临床思维训练</strong><span>数字病人教学工作台</span></div></div>')
 workspace_slot = st.sidebar.container()
 navigation = st.sidebar.container()
@@ -115,8 +115,8 @@ if not saved_login and (mode == "local" or st.session_state.get("account_screen"
         with st.container(key="account_entry"):
             st.html('<div class="login-heading"><span>数字病人教学工作台</span><h1>欢迎回来</h1><p>登录，继续你的临床思维之旅。</p></div>')
             with st.form("account_sign_in", clear_on_submit=True):
-                username = st.text_input("账号", key="login_username", placeholder="输入分配给你的账号", max_chars=64)
-                password = st.text_input("密码", type="password", key="login_password", placeholder="输入密码", max_chars=128)
+                username = st.text_input("账号", key="login_username", max_chars=64)
+                password = st.text_input("密码", type="password", key="login_password", max_chars=128)
                 submitted = st.form_submit_button("登录工作台", type="primary", width="stretch", disabled=legacy_demo)
             if legacy_demo:
                 st.info("当前运行的是旧版演示服务。账号功能需在后端更新后启用。")
@@ -479,7 +479,7 @@ if not st.session_state.session_id:
                 if action.button("恢复训练", key="resume_latest", width="stretch"):
                     open_training(latest["session_id"])
         search, filters = st.columns([4, 1.5])
-        query = search.text_input("搜索病例", placeholder="按主诉、病例名称或编号查找", key="case_search").strip().casefold()
+        query = search.text_input("搜索病例", key="case_search").strip().casefold()
         specialty = filters.selectbox("按专科筛选", ["全部专科", *sorted({case["specialty"] for case in cases})], key="library_specialty")
         visible_cases = [case for case in cases
             if (specialty == "全部专科" or case["specialty"] == specialty)
@@ -573,7 +573,7 @@ else:
                                        help="从前端发出请求到收到有效回答，不含浏览器绘制时间。")
             render_history_coverage(session.get("history_coverage"))
             with st.form("patient_question", border=False):
-                question = st.text_input("向患者提问", key="question", disabled=readonly, placeholder="输入你的问题，按 Enter 或点击提交")
+                question = st.text_input("向患者提问", key="question", disabled=readonly)
                 ask = st.form_submit_button("提交问题", disabled=readonly, type="primary")
             if ask and question:
                 with st.spinner("患者正在回答，请稍候…"):
@@ -643,7 +643,7 @@ else:
                 default=[value for value in restored if value in differential_labels],
                 format_func=lambda value: differential_labels.get(value, value),
                 key="differential_choice",
-                placeholder="选择候选诊断",
+                placeholder="",
                 disabled=readonly or not differential_labels,
             )
             drafts = []
@@ -668,7 +668,7 @@ else:
                     default=[v for v in previous.get("evidence_event_ids", []) if v in evidence_events],
                     format_func=lambda value: evidence_events.get(value, value),
                     key=f"ddx_events_{candidate_id}",
-                    placeholder="选择已记录的依据事件",
+                    placeholder="",
                     disabled=readonly,
                 )
                 drafts.append(

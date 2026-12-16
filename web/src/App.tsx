@@ -133,7 +133,7 @@ export function Header({ identity, onLogout, route }: { identity?: Identity | nu
       </nav>}
       {reviewing && <span className="review-tools" id="review-tools"/>}
       {identity && <form className="global-search" onSubmit={search} role="search">
-        <Icon name="search" size={17}/><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索病例" aria-label="搜索病例"/>
+        <Icon name="search" size={17}/><label className="control-caption" htmlFor="case-search">病例</label><input id="case-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索病例"/>
         <button aria-label="提交病例搜索" disabled={!query.trim()} title="搜索病例">↵</button>
       </form>}
       <div className="header-spacer"/>

@@ -43,7 +43,7 @@ export function TodoCenter({ params }: { params: URLSearchParams }) {
     </div>
     <Panel className="todo-list" title={current.label} flush actions={<>
       <span className="faint" role="status">{entries.length} 项</span>
-      <input type="search" className="input" aria-label="搜索待办" placeholder="姓名、账号、班级或病例" value={query} onChange={e => setQuery(e.target.value)}/>
+      <label className="control-caption" htmlFor="todo-search">搜索待办</label><input id="todo-search" type="search" className="input" aria-label="搜索待办" value={query} onChange={e => setQuery(e.target.value)}/>
     </>}>
       {entries.length === 0 ? <div className="empty empty-action">
         <Icon name={term ? "search" : "check"} size={28}/>

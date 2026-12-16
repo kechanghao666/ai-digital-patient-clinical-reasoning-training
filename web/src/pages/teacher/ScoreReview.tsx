@@ -262,8 +262,8 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
               {original.score < original.max_score && <option value="full">{disputed ? "支持异议 · 调至满分" : "调至满分"}</option>}
               <option value="adjust">调整得分</option>
             </select></label>
-            <label>对学生可见说明<div className="counted"><textarea className="textarea" maxLength={600} value={decision.reason} onChange={e => update(selectedIndex, { reason:e.target.value })} placeholder="说明得分依据与需要改进之处"/><small>{decision.reason.length}/600</small></div></label>
-            <label>内部复核备注<div className="counted"><textarea aria-label="整体裁定原因（仅教师可见）" className="textarea" maxLength={1000} value={reason} onChange={e => setReason(e.target.value)} placeholder="请输入整体裁定原因（必填，仅教师可见）"/><small>{reason.length}/1000</small></div></label>
+            <label>对学生可见说明<div className="counted"><textarea className="textarea" maxLength={600} value={decision.reason} onChange={e => update(selectedIndex, { reason:e.target.value })}/><small>{decision.reason.length}/600</small></div></label>
+            <label>内部复核备注（必填）<div className="counted"><textarea aria-label="整体裁定原因（仅教师可见）" className="textarea" maxLength={1000} value={reason} onChange={e => setReason(e.target.value)}/><small>{reason.length}/1000</small></div></label>
             <div className="safety"><Icon name="score"/>保存后生成裁定版本 v{record.current_revision + 1}，保留原始评分与证据。</div>
             <label className="check"><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)}/>我已逐项核对分数、封存前事件和适用量表</label>
             {decisions.some(d => !d.reason.trim()) && <button className="btn" onClick={() => {
