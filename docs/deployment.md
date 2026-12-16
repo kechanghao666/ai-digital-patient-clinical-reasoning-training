@@ -244,6 +244,13 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 
 ### 专科病例双智能体隔离复验
 
+本机 Nexent v2.8.4 的两个授权入口：
+
+- NEXENT_API_KEY：测试租户「个人信息 → 生成 API 密钥」返回的 Access Key。不是讯飞模型 Key。
+- MCP_SERVICE_TOKEN：「MCP 仓库 → 我的 MCP → 对应数字病人服务 → 编辑」中登记的 Authorization Token。需与服务端配置一致；不要擅自更换共享服务的令牌。
+
+由测试租户管理员将两项注入运行脚本的进程环境。若已有历史角色文件，但脚本仍报告缺少这两项，说明只加载了角色与协议；不用重新配置模型。不能用历史接口快照、浏览器会话或日志代替服务授权。联调是否完成以真实回执为准。
+
 在项目根目录运行，使用已配置的测试租户。首次先确认本机 Nexent 对外服务地址、已发布的角色及其协议，并确保平台登记的 MCP 地址能到达本机测试端口（默认 8765）。服务进程需已获得 NEXENT_API_KEY 和与平台登记一致的 MCP_SERVICE_TOKEN。无需在浏览器保持登录。不要把授权值放入命令、角色文件或报告。
 
 ```powershell
