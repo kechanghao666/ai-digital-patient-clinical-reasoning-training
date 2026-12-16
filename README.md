@@ -1,6 +1,6 @@
 # AI 数字病人临床思维训练
 
-12 月 16 日 · [交付材料、当前界面截图、演示视频与分项结果](docs/evidence/2026-12-16-delivery/README.md)。历史批次按原版本保留。
+[部署与启动](docs/deployment.md) · [教师与学生操作](docs/user-guide.md) · [演示视频](docs/evidence/2026-12-16-delivery/student-teacher.mp4) · [测试报告](docs/test-report.md) · [交付包](deliverables/AgentsHub/行业智能体/医疗/AI数字病人临床思维训练/README.md)
 
 本项目基于 Nexent 提供模拟问诊、检查开单、病历、评分与教师复核。病例均为教学模拟数据，不用于真实诊疗。
 
@@ -10,6 +10,19 @@
 
 [三阶段产品扩展清单](docs/产品扩展清单.md)记录 82 项研发与维护任务。可在 [GitHub PR #1](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/pull/1) 查看工程检查，在 [AtomGit 过程分支](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development) 查阅过程记录。各分支进度和[本地复查结果](docs/test-report.md)按提交分别记录。官方成果目录使用固定安装版本，验收以主仓合入和评审为准。
 
+## 本地复现
+
+按部署指南安装锁定依赖后，在工程根目录执行：
+
+```console
+python scripts/verify_delivery_package.py
+python scripts/run_engineering_samples.py
+python web/e2e/demo.py
+python web/e2e/demo.py --practice-pair
+```
+
+浏览器演练需 Node.js、web 依赖和 Chrome 或 Edge。模拟器与真实 Nexent 批次分开记录。[截图与分项证据](docs/evidence/2026-12-16-delivery/README.md)包含五专科运行、时延、错误决策及评分演练的原始入口。
+
 ## 文档
 
 | 用途 | 文档 |
@@ -18,7 +31,7 @@
 | 新版前端设计与构建 | [设计规范](docs/web-redesign-spec.md)、[web/README](web/README.md) |
 | 评测集、测试报告与演示脚本 | [问诊评测](evaluation/README.md)、[测试报告](docs/test-report.md)、[演示视频脚本](docs/demo-video-script.md) |
 | 同类软件设计研究 | [设计研究与取舍](docs/software-design-study.md) |
-| 查看当前完成项、不足与下一步 | [交付状态](docs/status-review.md)、[11-13全面复盘](docs/project-review-2026-11-13.md) |
+| 查看当前完成项、不足与下一步 | [官方办理](docs/官方要求核对.md)、[产品任务与限制](docs/产品扩展清单.md) |
 | 理解架构与约束 | [技术方案](docs/technical-plan.md) |
 | 查看三阶段开发记录 | [开发计划](docs/milestones.md) |
 | 核对指标与最终交付物 | [验收计划](docs/acceptance-plan.md)、[第一阶段官方要求与证据台账](docs/官方要求核对.md) |

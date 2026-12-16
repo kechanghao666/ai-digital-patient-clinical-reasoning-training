@@ -1,5 +1,9 @@
 # 测试报告
 
+固定安装版 `8f52f24` 的 GitHub [推送检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49808309918)与 [PR 检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49808320801)均通过，覆盖后端、浏览器演练与依赖审计。活动组是否认可该渠道，以评审答复为准。
+
+**窄屏演练修订**　[旧安装版的 PR 检查](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49797946617)与[后续文档版](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/actions/runs/49798103085)均在手机复盘分列检查失败。`8f52f24` 等待复盘异议入口与字体就绪后再测量，保留标题宽度、分列与视口边界断言。本地模拟器 30/30，390 像素下列间距 12 像素。历史失败保留，远端结果按实际提交核对。
+
 ## 2026-12-16 · 本地功能版 6fad331
 
 本次在 Windows 本机对已安装依赖和当前工作树进行检查。[官方安装源码及分支差异](官方要求核对.md)另列。以下结果不替代该版本的远端 CI 或现场评审。

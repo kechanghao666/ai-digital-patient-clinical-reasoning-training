@@ -1,5 +1,9 @@
 # 项目交付状态
 
+当前安装版以[交付包](../deliverables/AgentsHub/行业智能体/医疗/AI数字病人临床思维训练/README.md)为准。查看[官方办理与待验收事项](官方要求核对.md)、[产品范围](产品扩展清单.md)和[运行记录](test-report.md)。
+
+## 历史批次（版本与提交状态仅适用于记录时点）
+
 **工程分支补测**　[真实 Nexent 肺炎问诊](evidence/2026-12-16-nexent-followup/README.md)首次 4/6，候选片段修正后三轮合计 18/18，五专科封存及反馈 5/5。官方 PR 原安装版为 `a19b0f2`，下列旧批次结果按原版本保留。
 
 2026 年 12 月 16 日。[官方 PR #254](https://gitcode.com/ModelEngine/AgentsHub/pull/254) 的成果提交为 `c9ee96b`，固定安装版本 `a19b0f2`，待维护者合入。工程在 [AtomGit](https://gitcode.com/kechanghao/AgentsHub/tree/topic1/development) 和 [GitHub PR #1](https://github.com/kechanghao666/ai-digital-patient-clinical-reasoning-training/pull/1) 同步维护。见[当前工程复核](test-report.md)、[官方办理](官方要求核对.md)、[产品扩展](产品扩展清单.md)与[现场步骤](acceptance-plan.md)。
