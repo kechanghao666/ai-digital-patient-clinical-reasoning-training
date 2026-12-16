@@ -54,6 +54,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
   const { data: todoResult, error: todoError, reload: reloadTodo } = useLoad(
     async () => ({ classId, value: await get<{ entries: TodoEntry[]; counts: Record<string, number>; notice: string }>(
       `/api/teacher/todo${classId ? `?class_id=${enc(classId)}` : ""}`) }), [classId]);
+  const [kind, setKind] = useState("");
   const todo = todoResult?.classId === classId ? todoResult.value : null;
   const { data: loaded, error, reload } = useLoad(async () => ({ classId,
     value: await get<Data>(`/api/teacher/dashboard${classId ? `?class_id=${enc(classId)}` : ""}`) }), [classId]);
@@ -101,7 +102,9 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
   if (!data || error) return <Loading error={error} onRetry={reload} />;
   const o = data.overview;
   const rows = data.trainings.filter((t) => (!caseFilter || t.public_id === caseFilter) && (!reviewOnly || t.review_pending));
-  const lost = data.cases.flatMap((c) => c.frequently_lost.map((i) => ({ ...i, public_id: c.public_id }))).sort((a, b) => b.loss_rate - a.loss_rate || b.lost - a.lost).slice(0, 8);
+  const pendingItems = (todo?.entries ?? []).filter(e=>!kind || e.kind===kind)
+    .sort((a,b)=>KIND_ORDER.indexOf(a.kind)-KIND_ORDER.indexOf(b.kind));
+  const lost = data.cases.filter(c=>!caseFilter || c.public_id===caseFilter).flatMap((c) => c.frequently_lost.map((i) => ({ ...i, public_id: c.public_id }))).sort((a, b) => b.loss_rate - a.loss_rate || b.lost - a.lost).slice(0, 8);
   return (
     <div className="stack-lg">
       <div className="page-title">
@@ -126,16 +129,31 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
         <button className="metric-card" onClick={() => setReviewOnly(true)}><span>待复核</span><strong>{o.needs_review}</strong><small>评分需要教师处理</small></button>
         <div className="metric-card"><span>平均得分率</span><strong>{pct(o.average_ratio)}</strong><small>原始评分统计</small><div className="bar" style={{ marginTop: 8, width: "100%" }}><i style={{ width: `${(o.average_ratio || 0) * 100}%` }}/></div></div>
       </div>
+      {lost.length > 0 && <Panel title="课堂讲评草稿">
+        <button className="btn" onClick={() => {
+          const content = lost.map(i=>({病例:i.public_id,环节:i.stage,复习重点:i.description,失分次数:i.lost,训练次数:i.attempts}));
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(new Blob([JSON.stringify(content,null,2)], {type:"application/json"}));
+          link.download = exportName("课堂讲评草稿"); link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+        }}>批量导出讲评要点（{lost.length} 项）</button>
+        <p className="small">按当前范围的失分率选取，含重复训练。请结合样本量和原始证据讲评。</p>
+        {lost.slice(0,3).map(i=><p key={i.public_id+i.item_id}>{i.public_id} · {i.stage}：{i.description}（{i.lost}/{i.attempts} 次失分）。请复述当时已知的依据，讨论下一步如何验证。</p>)}
+      </Panel>}
       <Panel title="待办" actions={<>
         <span className="faint">{KIND_ORDER.map((k) => `${KIND_TAG[k]} ${todo?.counts?.[k] ?? 0}`).join("　")}</span>
+        <select className="select" aria-label="待办类别" value={kind} onChange={e=>setKind(e.target.value)}>
+          <option value="">全部 · 异议优先</option>{KIND_ORDER.map(k=><option key={k} value={k}>{KIND_TAG[k]}</option>)}
+        </select>
         {local && <button className="btn" onClick={() => navigate("/teacher/todo")}>进入待办中心</button>}
         <button className="btn" onClick={() => reloadTodo()}>刷新待办</button></>}>
         {todoError ? <div className="empty">待办暂不可用　<button className="btn-link btn" onClick={() => reloadTodo()}>重试</button></div>
           : !todo ? <div className="empty">待办加载中…</div>
-          : todo.entries.length === 0 ? <div className="empty">暂无待办：无学生异议、无待复核评分、无待发布反馈。</div> : (
+          : todo.entries.length === 0 ? <div className="empty">暂无待办：无学生异议、无待复核评分、无待发布反馈。</div>
+          : !pendingItems.length ? <p>当前分类暂无待办。</p> : (
             <div className="table-wrap"><table className="table">
               <thead><tr><th>类型</th><th>学生</th><th>班级</th><th>病例</th><th>事项</th><th /></tr></thead>
-              <tbody>{todo.entries.map((e) => (
+              <tbody>{pendingItems.map((e) => (
                 <tr key={e.kind + e.session_id}>
                   <td><span className={`tag ${e.kind === "appeal" ? "warn" : e.kind === "feedback_pending" ? "info" : ""}`}>{e.kind_label}</span></td>
                   <td>{e.display_name}<div className="faint mono">{e.username}</div></td>

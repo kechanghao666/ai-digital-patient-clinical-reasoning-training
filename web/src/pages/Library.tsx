@@ -27,7 +27,7 @@ export function Library() {
 
   // 筛选后的病例列表
   const rows = useMemo(() => (data || [])
-    .filter(c => (!level || c.workload === level) && (!skill || c.skills?.includes(skill)))
+    .filter(c => (!level || c.workload === level || (level === '进阶' && c.advanced)) && (!skill || c.skills?.includes(skill)))
     .filter((c) => !department || (!c.subspecialty_code && c.department_code === department) ||
       (c.subspecialty_code && deptCatalog?.departments.find(d => d.code === department)?.subspecialties.some(s => s.code === c.subspecialty_code)))
     .filter((c) => !subspecialty || c.subspecialty_code === subspecialty)
@@ -35,8 +35,8 @@ export function Library() {
     .sort((a, b) => a.public_id.localeCompare(b.public_id)), [data, query, department, subspecialty, deptCatalog, level, skill]);
 
   if (!data) return <Loading error={error} onRetry={reload} />;
-  const start = (c: CaseSummary) => run(c.public_id, async () => {
-    const created = await request<{ session_id: string }>("POST", `/api/sessions?case_id=${enc(c.public_id)}`);
+  const start = (c: CaseSummary, advanced = false) => run(c.public_id, async () => {
+    const created = await request<{ session_id: string }>("POST", `/api/sessions?case_id=${enc(c.public_id)}${advanced ? '&advanced=true' : ''}`);
     navigate(`/training/${created.session_id}`);
   });
   return (
@@ -55,7 +55,7 @@ export function Library() {
             </select>
           )}
           <select aria-label="训练难度" className="select" value={level} onChange={e=>setLevel(e.target.value)}>
-            <option value="">全部难度（按训练任务量）</option>{[...new Set(data.map(c=>c.workload))].filter(Boolean).map(v=><option key={v}>{v}</option>)}
+            <option value="">全部难度（按训练任务量）</option>{[...new Set(data.flatMap(c=>c.advanced ? [c.workload, '进阶'] : [c.workload]))].filter(Boolean).map(v=><option key={v}>{v}</option>)}
           </select>
           <select aria-label="学习目标" className="select" value={skill} onChange={e=>setSkill(e.target.value)}>
             <option value="">全部学习目标</option>{[...new Set(data.flatMap(c=>c.skills || []))].map(v=><option key={v}>{v}</option>)}
@@ -74,9 +74,10 @@ export function Library() {
               <td style={{ fontWeight: 600 }}>{c.chief_complaint}</td>
               <td>{patientLine(c)}</td>
               <td>{c.specialty}</td>
-              <td className="muted">{c.title} <small>{c.workload}</small></td>
+              <td className="muted">{c.advanced ? c.title.replace(/ · 基础$/, "") : c.title} <small>{c.advanced ? "合成练习 · 基础 / 进阶" : c.workload}</small></td>
               <td>{c.review_status === "published" ? <span className="status ok">已审核</span> : <span className="status warn">教学草稿</span>}</td>
-              <td className="num"><button className="btn btn-primary" disabled={busy !== null} onClick={() => start(c)}>{busy === c.public_id ? "创建中…" : "开始训练"}</button></td>
+              <td className="num">{c.advanced && level !== "基础" && <button className="btn" disabled={busy !== null} onClick={() => start(c, true)}>进阶练习</button>}
+                {(!c.advanced || level !== "进阶") && <button className="btn btn-primary" disabled={busy !== null} onClick={() => start(c)}>{busy === c.public_id ? "创建中…" : "开始训练"}</button>}</td>
             </tr>))}</tbody>
         </table></div>
         {rows.length === 0 && <div className="empty" role="status">

@@ -19,11 +19,12 @@ try {
     await page.getByLabel("演示身份").fill(owner);
     await page.getByRole("button", { name: "登录", exact: true }).click();
     await page.locator(".nav-user, .user-name").first().waitFor({ state: "attached" });
-    const created = await page.request.post(base + "/api/sessions?case_id=SIM-0405",
-      { headers: { "X-Owner-Id": owner } });
-    assert.ok(created.ok());
-    const id = (await created.json()).session_id;
-    await page.goto(base + "/#/training/" + id);
+    const row = page.locator("tbody tr").filter({hasText:"SIM-0405"});
+    const creation = page.waitForResponse(r => r.request().method() === "POST" && r.url().includes("case_id=SIM-0405"));
+    await row.getByRole("button", {name:width === 390 ? "进阶练习" : "开始训练"}).click();
+    const created = await (await creation).json();
+    assert.equal(created.case.version, width === 390 ? 4 : 5);
+    const id = created.session_id;
     const click = text => page.getByText(text, { exact: true }).click();
     const report = value => page.locator("table[aria-label='血氧饱和度模拟报告']")
       .getByText(value, { exact: false }).waitFor();
@@ -37,6 +38,17 @@ try {
       await page.getByText(/最近：/).first().waitFor();
       await page.getByRole("tab", { name: /问诊与检查/ }).click();
     }
+    await page.getByRole("tab", {name:/处置与提交/}).click();
+    assert.equal(await page.locator('input[name="tx"]:checked').count(), 0);
+    await page.getByRole("radio", {name:/自拟处置/}).check();
+    await page.getByLabel(/自拟处置、依据/).fill("结合影像，请专科评估后复查。");
+    await click("仅记录计划");
+    await page.getByText(/最近：.*请专科评估/).waitFor();
+    await page.getByRole("tab", {name:/问诊与检查/}).click();
+    const ask = page.waitForResponse(r=>r.url().endsWith("/ask"));
+    await page.locator("#patient-question").fill("哪里不舒服");
+    await page.locator("#patient-question").press("Enter");
+    assert.ok((await ask).ok());
     await page.locator("#exam-search").fill("血氧饱和度");
     await click("开单");
     await report("98%");
@@ -52,6 +64,11 @@ try {
     for (const value of ["98%", "88%", "94%"]) await report(value);
     assert.equal(await page.getByText("病情变化后复查血氧饱和度").count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.getByRole("tab", {name:/处置与提交/}).click();
+    page.once("dialog", dialog=>dialog.accept());
+    await click("提交并评分");
+    await page.getByText("问诊沟通回顾").waitFor();
+    await page.getByText(/相关事件：.*1/).first().waitFor();
     assert.deepEqual(errors, []);
     console.log(width, "SIM-0405: 98% → 88% → 94%, reload OK");
     await page.close();

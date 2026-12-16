@@ -33,6 +33,7 @@ interface Decision { item_id: string; score: number; reason: string; evidence_ev
 
 export const digestLabel = (e: Digest) => {
   const results = e.exam_results as { name: string }[] | undefined;
+  if (e.treatment_id) return `#${e.seq}　${e.sim_time}分　${e.executed ? "执行" : "计划"}：${e.rationale || e.treatment_id}`;
   if (e.question) return `#${e.seq}　${e.sim_time}分　问诊：${e.question}`;
   if (e.exam) return `#${e.seq}　${e.sim_time}分　检查：${e.exam}`;
   if (results && results.length) return `#${e.seq}　${e.sim_time}分　回报`;
@@ -277,6 +278,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
       {original && decision && <div className="stack">
             <details className="fold"><summary>引用证据 {decision.evidence_event_ids.length} 条</summary><div><Pick label="选择封存前事件" items={events} value={decision.evidence_event_ids} onChange={(v) => update(selectedIndex, { evidence_event_ids: v })}/></div></details>
             {original.stage === "治疗" && record.treatment_evidence[original.item_id] && <div className="treatment-evidence"><strong>处置证据</strong><p>{record.treatment_evidence[original.item_id].已执行 ? `已执行「${record.treatment_evidence[original.item_id].处置}」` : `未见「${record.treatment_evidence[original.item_id].处置}」执行记录`}</p></div>}
+            {original.stage === "治疗" && record.events.filter(e=>e.rationale || e.treatment_id === "consult").map(e=><p key={e.event_id}>{digestLabel(e)}</p>)}
             {original.stage === "治疗" && record.model_comments["治疗"] && <p className="faint">模型原评语：{record.model_comments["治疗"]}</p>}
       </div>}
           {pathway && <Panel title="处置路径复核" actions={<span className="tag">教学参考 · 不自动改分</span>}>

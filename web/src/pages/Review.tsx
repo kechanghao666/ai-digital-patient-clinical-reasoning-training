@@ -101,6 +101,10 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
             <div key={s.stage} className="stage"><span>{s.stage}</span><Bar value={s.ratio || 0} tone={toneFor(s.ratio)} /><span className="num faint" style={{ textAlign: "right" }}>{fmt(s.got)} / {fmt(s.max)}</span></div>))}</div>
         </div>
       </Panel>
+      {data.state.communication?.length && <Panel title="问诊沟通回顾">
+        <p className="small">根据提问用语定位相关记录，供复盘参考，不计入医学成绩。</p>
+        {data.state.communication.map(c=><p key={c.name}><b>{c.name}　</b>{c.turns.length ? "相关事件："+c.turns.join("、") : c.suggestion}</p>)}
+      </Panel>}
       <Panel title="扣分点与改进建议" actions={<span className={`status ${feedbackTone}`}>{feedbackLabel}</span>} flush>
         <div className="table-wrap"><table className="table compact-list">
           <thead><tr><th>环节</th><th className="num">得分</th><th>说明</th><th>改进建议</th><th /></tr></thead>
@@ -321,7 +325,7 @@ function Item({ event: e, labels, examName, replay }: { event: TrainingEvent; re
         {(r.exam_results || []).map((x, i) => <span key={i}>{x.name}：<span className="muted">{x.result}</span></span>)}
         {r.diagnosis && <span>{r.diagnosis}</span>}
         {(r.candidates || []).map((c) => <span key={c.candidate_id}>{labels.ddx[c.candidate_id] || "候选"}：<span className="muted">支持 {c.supporting_evidence.join("；") || "—"}；不支持 {c.opposing_evidence.join("；") || "—"}</span></span>)}
-        {r.treatment && <span>{labels.tx[r.treatment.treatment_id] || "处置"}（{r.executed ? "已执行" : "计划"}）</span>}
+        {r.treatment && <span>{labels.tx[r.treatment.treatment_id] || "处置"}（{r.executed ? "已执行" : "计划"}）{r.treatment.treatment_id === "propose" && r.treatment.parameters?.rationale}</span>}
         {(r.clinical_updates || []).map((u, i) => <span key={i} style={{ color: "var(--bad)" }}>病情变化：{u}</span>)}
       </div>
     </div>

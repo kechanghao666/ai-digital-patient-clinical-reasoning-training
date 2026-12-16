@@ -3,7 +3,7 @@
 export interface CaseSummary {
   public_id: string; version: number; title: string; specialty: string;
   department_code: string | null; subspecialty_code: string | null;
-  chief_complaint: string; review_status: string; workload?: string; skills?: string[]; department_terms?: string[];
+  chief_complaint: string; review_status: string; advanced?: boolean; workload?: string; skills?: string[]; department_terms?: string[];
   patient?: { age: number | null; sex: string | null };
 }
 export interface SessionSummary {
@@ -67,7 +67,7 @@ export interface TrainingEvent {
   result: {
     history_status?: string; answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
     exam_results?: { name: string; result: string | null }[]; clinical_updates?: string[]; diagnosis?: string;
-    candidates?: DifferentialDraft[]; treatment?: { treatment_id: string; confirm_execution: boolean };
+    candidates?: DifferentialDraft[]; treatment?: { treatment_id: string; confirm_execution: boolean; parameters?: {rationale?:string} };
   };
 }
 export interface Order {
@@ -84,10 +84,11 @@ export interface DifferentialDraft {
   candidate_id: string; supporting_evidence: string[]; opposing_evidence: string[]; evidence_event_ids: string[];
 }
 export interface TrainingState {
+  communication?: {name:string; turns:number[]; suggestion:string}[];
   session_id: string; workflow: string; clinical_state: string; sim_time_minutes: number; case_notes: string;
   submissions: {
     diagnosis: string | null; differential: DifferentialDraft[];
-    treatment: { treatment_id: string; treatment_name?: string; confirm_execution: boolean } | null;
+    treatment: { treatment_id: string; treatment_name?: string; parameters?: { rationale?: string }; confirm_execution: boolean } | null;
   };
   disclosed_fact_count: number; clinical_updates: string[]; orders: Order[]; events: TrainingEvent[];
   sealed: boolean; seal_seq: number | null; state_version: number; exam_cost_total?: number;

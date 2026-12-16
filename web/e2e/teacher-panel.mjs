@@ -75,6 +75,25 @@ try {
 
   // ---- has data + refresh + export preview/download
   await login("tpanel_teacher", stack.teacherPw);
+  if (!liveTeacher && !liveOcr) {
+    const fixture = async route => {
+      const response = await route.fetch();
+      const data = await response.json();
+      data.cases[0].frequently_lost = [{item_id:"practice",stage:"检查选择",description:"核对检查依据",lost:2,attempts:3,loss_rate:2/3}];
+      await route.fulfill({response,json:data});
+    };
+    await page.route("**/api/teacher/dashboard", fixture);
+    await page.reload();
+    await page.getByText(/核对检查依据.*2.*3.*失分/).first().waitFor();
+    const download = page.waitForEvent("download");
+    await page.getByRole("button",{name:/批量导出讲评要点/}).click();
+    const items = JSON.parse(await readFile(await (await download).path(), "utf8"));
+    ok("讲评草稿按失分次数导出，不带身份", items.some(i=>i.失分次数===2 && i.训练次数===3) && items.every(i=>Object.keys(i).length===5));
+    await page.getByLabel("待办类别").selectOption("needs_review");
+    await page.getByLabel("待办类别").selectOption("");
+    await page.unroute("**/api/teacher/dashboard", fixture);
+    await page.reload();
+  }
   if (liveOcr) {
     const { verifyLiveOcr } = await import("./verify-live-ocr.mjs");
     const count = r => { if (r.url().endsWith("/ocr/draft")) liveRequests++; };

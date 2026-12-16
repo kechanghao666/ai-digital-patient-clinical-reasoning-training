@@ -393,6 +393,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
       </section>
       <div className="stack">
         <Panel title="检查申请" flush actions={<span className="faint">{instant ? "开单即出模拟报告，按检查选择计分" : "按模拟时间回报"}</span>}>
+          {instant && options.treatments.some(t=>t.treatment_id === "propose") && <p className="small">报告立即显示。每次开单推进 1–12 分钟模拟时间，可能触发病情变化。</p>}
           {instant && state.orders.length > 0 && state.orders[state.orders.length - 1].result &&
             <div className="order ready" role="status">
               <b>最新报告 · {state.orders[state.orders.length - 1].exam_name}</b>
@@ -477,14 +478,16 @@ function Treatment({ data, sealed, busy, run, reload, pending, sessionId, onSeal
   sessionId: string; onSealed: (next: SessionDetail) => void;
 }) {
   const { state, options } = data;
-  const [choice, setChoice] = useState(options.treatments[0]?.treatment_id || "");
+  const [choice, setChoice] = useState("");
+  const [plan, setPlan] = useState(state.submissions.treatment?.parameters?.rationale ?? "");
+  const invalid = !choice || (choice === "propose" && !plan.trim());
   const [confirm, setConfirm] = useState(false);
   useEffect(() => setConfirm(false), [choice]);
   const base = `/api/sessions/${enc(sessionId)}`;
   const submitted = state.submissions.treatment;
   const executed = state.events.filter((e) => e.action === "execute_treatment").length;
   const submit = (execute: boolean) => run("treat", async () => {
-    await mutate(`${sessionId}:treat`, "POST", `${base}/treatment`, { treatment_id: choice, confirm_execution: execute });
+    await mutate(`${sessionId}:treat`, "POST", `${base}/treatment`, { treatment_id: choice, confirm_execution: execute, ...(choice === "propose" ? {parameters:{rationale:plan.trim()}} : {}) });
     setConfirm(false);
     await reload();
   }, execute ? "已执行" : "已记录计划");
@@ -501,14 +504,16 @@ function Treatment({ data, sealed, busy, run, reload, pending, sessionId, onSeal
       <Panel title="处置医嘱">
         <div className="stack">
           <table className="table"><tbody>{options.treatments.map((t) => (
-            <tr key={t.treatment_id}><td style={{ width: 28 }}><input type="radio" name="tx" aria-label={t.name} disabled={sealed} checked={choice === t.treatment_id} onChange={() => setChoice(t.treatment_id)} /></td>
-              <td onClick={() => !sealed && setChoice(t.treatment_id)} style={{ cursor: sealed ? "default" : "pointer" }}>{t.name}</td></tr>))}</tbody></table>
-          <label className="check"><input type="checkbox" disabled={sealed} checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />确认执行所选处置（执行后影响病情，不可撤销）</label>
+            <tr key={t.treatment_id}><td style={{ width: 28 }}><input type="radio" name="tx" aria-label={t.name} disabled={sealed} checked={choice === t.treatment_id} onChange={() => {setConfirm(false); setChoice(t.treatment_id)}} /></td>
+              <td onClick={() => !sealed && (setConfirm(false), setChoice(t.treatment_id))} style={{ cursor: sealed ? "default" : "pointer" }}>{t.name}</td></tr>))}</tbody></table>
+          {choice === "propose" && <label>自拟处置、依据及复评计划（教师复核）
+            <textarea className="textarea" disabled={sealed} maxLength={1200} value={plan} onChange={e=>{setPlan(e.target.value);setConfirm(false)}} /></label>}
+          <label className="check"><input type="checkbox" disabled={sealed || invalid} checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />确认执行所选处置（执行后影响病情，不可撤销）</label>
           <div className="row">
-            <button className="btn" disabled={sealed || !choice || busy !== null} onClick={() => submit(false)}>仅记录计划</button>
-            <button className="btn btn-primary" disabled={sealed || !choice || !confirm || busy !== null} onClick={() => submit(true)}>执行</button>
+            <button className="btn" disabled={sealed || invalid || busy !== null} onClick={() => submit(false)}>仅记录计划</button>
+            <button className="btn btn-primary" disabled={sealed || invalid || !confirm || busy !== null} onClick={() => submit(true)}>执行</button>
           </div>
-          {submitted && <p className="small muted">最近：{submitted.treatment_name || submitted.treatment_id}（{submitted.confirm_execution ? "已执行" : "仅计划"}）</p>}
+          {submitted && <p className="small muted">最近：{submitted.treatment_name || submitted.treatment_id}{submitted.treatment_id === "propose" && "：" + submitted.parameters?.rationale}（{submitted.confirm_execution ? "已执行" : "仅计划"}）</p>}
         </div>
       </Panel>
       <Panel title="提交训练">
