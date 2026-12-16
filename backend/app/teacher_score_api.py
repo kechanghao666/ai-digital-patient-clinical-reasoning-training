@@ -156,7 +156,15 @@ def build_router(get_repository: Callable[[], SessionRepository], get_cases: Cal
         conditions = get_runtime().assessment_conditions.get(session_id)
         assessment = project_conditions(conditions)
         feedback_trace = get_runtime().feedback_store.trace(session_id, owner_id)
+        # context() has checked the teacher, student and assignment together.
+        roster = get_roster()
+        person = roster.accounts.directory([owner_id]).get(owner_id, {})
+        task = roster.assignment_history(teacher_id).get(session_id)
+        class_names = [c["name"] for c in roster.classes(teacher_id)
+                       if (c["id"] == task["class_id"] if task else owner_id in roster.member_ids(c["id"]))]
         return {"session_id": session_id, "owner_id": owner_id,
+                "display_name": person.get("display_name") or person.get("username") or owner_id,
+                "class_name": "、".join(class_names),
                 "case": {"title": case.title, "public_id": case.public_id, "version": case.version},
                 "original_score": state.score_snapshot.model_dump(mode="json"), "reviews": reviews,
                 "current_revision": reviews[-1]["revision"] if reviews else 0,

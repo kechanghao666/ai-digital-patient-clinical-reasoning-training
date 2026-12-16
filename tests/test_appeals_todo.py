@@ -155,6 +155,10 @@ def test_teacher_todo_lists_appeal_with_class_and_case(env):
     assert todo["counts"]["appeal"] == 1
     entry = next(e for e in todo["entries"] if e["kind"] == "appeal")
     assert entry["display_name"] == "张三" and entry["class_name"] == env["class_name"]
+    url = f"/api/teacher/scores/{sid}?owner_id={entry['owner_id']}"
+    record = api.client.get(url, headers=env["teacher"]).json()
+    assert record["display_name"] == entry["display_name"]
+    assert record["class_name"] == entry["class_name"]
     assert entry["public_id"] == "CASE-004" and entry["case_version"] == 2
     assert entry["session_id"] == sid and entry["owner_id"] == env["student_user"]["id"]
     assert "f_dyspnea" in entry["detail"]
