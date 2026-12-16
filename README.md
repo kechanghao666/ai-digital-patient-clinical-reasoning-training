@@ -1,5 +1,7 @@
 # AI 数字病人临床思维训练
 
+12 月 16 日 · [交付材料、当前界面截图、演示视频与分项结果](docs/evidence/2026-12-16-delivery/README.md)。历史批次按原版本保留。
+
 本项目基于 Nexent 提供模拟问诊、检查开单、病历、评分与教师复核。病例均为教学模拟数据，不用于真实诊疗。
 
 按[部署指南](docs/deployment.md)安装后端，按[账号说明](docs/local-accounts.md)创建教师账号。启动 API 后打开其地址（例如 `http://127.0.0.1:8000/`），主界面由 [React 前端](web/README.md)提供。`frontend/` 是兼容的 Streamlit 前端。默认规则模拟和真实 Nexent 的区别见[集成说明](docs/nexent-integration.md)。
