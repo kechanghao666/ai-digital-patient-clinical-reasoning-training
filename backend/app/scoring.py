@@ -312,7 +312,7 @@ STEWARDSHIP_ITEM = "exam_stewardship"
 STEWARDSHIP_PENALTY = 0.25
 
 
-def _exam_stewardship(events, case) -> ScoreItem:
+def _exam_stewardship(events, case, *, excess=None) -> ScoreItem:
     """Penalise orders the case does not call for: the student chose from the full catalogue."""
     from . import exam_catalog
 
@@ -325,6 +325,8 @@ def _exam_stewardship(events, case) -> ScoreItem:
 
     practice = any("practice_report" in e.result for e in events)
 
+    if excess is not None:
+        practice = True
     if practice:
         acceptable.update(exam_catalog.adjuncts(case))
 
@@ -337,6 +339,8 @@ def _exam_stewardship(events, case) -> ScoreItem:
 
     orders = [e for e in events if e.action == ActionKind.ORDER_EXAM]
     extra = [e for e in orders if not tolerated(e.payload.get("exam_id", ""))]
+    if excess is not None:
+        excess.extend(extra)
     names = []
     cost = 0
 
@@ -374,10 +378,14 @@ def _exam_stewardship(events, case) -> ScoreItem:
 
 
 def score_session(state: SessionState, case) -> ScoreSnapshot:
+    from .clinical_practice import current
+    guided = current(case)
     seal_seq = state.seal_seq if state.seal_seq is not None else len(state.events)
     events = state.events[:seal_seq]
     event_ids = {event.event_id for event in events}
     items: list[ScoreItem] = []
+    extras = []
+    stewardship = _exam_stewardship(events, case, excess=extras if guided else None)
     needs_review = False
 
     for rubric in case.rubric:
@@ -513,7 +521,7 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                 evidence = [event.event_id for event in events if event.action == ActionKind.SUBMIT_DIAGNOSIS]
         elif rubric.evidence_type == "treatment_execution":
             accepted = {rubric.item_id}
-            if (case.case_id.startswith("SP-") and case.version == 3 and not case.source_case_id
+            if (case.case_id.startswith("SP-") and case.version in (3, 4, 5) and not case.source_case_id
                     and rubric.item_id == "assess"):
                 accepted.add("consult")
             evidence = [
@@ -546,11 +554,11 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
 
         if hit:
             reason = "已找到符合条件的事件证据" if rubric.evidence_type != "ddx_evidence" or rubric.differential is None else reason
-        if (case.case_id.startswith("SP-") and case.version in {2, 3} and
+        if (case.case_id.startswith("SP-") and case.version in {2, 3, 4, 5} and
                 rubric.evidence_type == "treatment_execution" and hit):
             earlier = [e for e in events if e.rule_id in {"deferred", "premature_closure", "late",
                        "late_after_exam", "review_due", "result_due", "unsafe_discharge"}
-                       or (case.version == 3 and e.action == ActionKind.EXECUTE_TREATMENT and e.executed
+                       or (case.version in (3, 4, 5) and e.action == ActionKind.EXECUTE_TREATMENT and e.executed
                            and e.payload.get("treatment_id") in {"defer", "dismiss", "symptom_only"})]
             if earlier:
                 corrected = [e for e in events if e.event_id in evidence and e.seq > earlier[-1].seq]
@@ -561,6 +569,50 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                 if not corrected:
                     reason = "执行评估后又中止处置，未见后续纠正。"
                 improvement = "核对首次处置与异常出现的先后顺序，及时评估并记录复查计划。"
+        if guided and rubric.evidence_type == "treatment_execution":
+            decisions = [e for e in events if e.action == ActionKind.EXECUTE_TREATMENT and e.executed]
+            custom = [e for e in decisions if e.payload.get("treatment_id") == "propose"]
+            if custom:
+                needs_review = True
+                evidence.extend(e.event_id for e in custom if e.event_id not in evidence)
+            if custom and not any(e.payload["treatment_id"] in accepted for e in decisions):
+                reason, improvement = "自拟处置已记录，待教师判断。", "复核自拟方案、依据及复评计划。"
+            if any(e.payload["treatment_id"] in accepted for e in decisions):
+                last = next(e for e in reversed(decisions) if e.payload["treatment_id"] in accepted)
+                keys = {"f_detail", "f_followup", "f_context"}
+                prior = [e for e in events if e.seq < last.seq and keys & _event_keys(e)]
+                # A targeted result can substitute for history only if the learner
+                # actually used it in the differential before intervening.
+                if not prior and len(extras) < 4:
+                    reports = {e.event_id for e in events if "ex_focus" in _exam_result_keys(e)}
+                    prior = [e for e in events if e.action == ActionKind.SUBMIT_DIFFERENTIAL and e.seq < last.seq
+                             and any(reports.intersection(c.get("evidence_event_ids", []))
+                                     and any(_event_supports_text(r, t, case)
+                                             for r in events if r.event_id in reports and r.seq < e.seq
+                                             for t in c.get("opposing_evidence", []) + c.get("supporting_evidence", []))
+                                     for c in e.payload.get("candidates", []))]
+                if not prior:
+                    hit, score_override = False, 0
+                    reason = "处置前未取得关键病史，也未在鉴别中引用针对性检查结果。广泛开单不能单独作为依据。"
+                    improvement = "紧急处置可先行，请说明依据供教师复核。"
+                    needs_review = True
+                else:
+                    evidence = list(dict.fromkeys([prior[0].event_id, *evidence]))
+                    if hit and any(e.seq < prior[0].seq and e.payload["treatment_id"] in accepted for e in decisions):
+                        hit, score_override, needs_review = False, rubric.weight / 2, True
+                        reason = "先执行后补充依据并再次评估，首次处置时点待复核。"
+                        improvement = "说明首次紧急处置的理由和复评过程。"
+        if guided and rubric.evidence_type == "ddx_evidence":
+            other = next((c for c in (state.differential_submission or {}).get("candidates", [])
+                          if c.get("candidate_id") == "contrast"), None)
+            if other:
+                cited = [e for e in events if e.event_id in other.get("evidence_event_ids", [])]
+                texts = other.get("supporting_evidence", []) + other.get("opposing_evidence", [])
+                if texts and cited and set(other["evidence_event_ids"]) <= event_ids and all(any(_event_supports_text(e, t, case) for e in cited) for t in texts):
+                    needs_review = True
+                    evidence.extend(e.event_id for e in cited if e.event_id not in evidence)
+                    if not hit:
+                        reason = "已引用其他鉴别方向的证据，待教师复核其相关性与方向。"
         score = score_override if score_override is not None else (rubric.weight if hit else 0.0)
         if improvement is None:
             improvement = "" if hit else _default_improvement(rubric)
@@ -577,7 +629,19 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
             )
         )
 
-    items.append(_exam_stewardship(events, case))
+    if guided:
+        if extras:
+            focus = next(i for i in items if i.item_id == "ex_focus")
+            penalty = min(focus.score, 0.5 * len(extras))
+            if penalty:
+                focus.score -= penalty
+                focus.hit = False
+                focus.reason = f"目标检查已开，但另有 {len(extras)} 项非目标检查，选择分扣 {penalty:g}。"
+                focus.improvement = "结合主诉和鉴别目标说明每一项检查的用途。"
+                focus.evidence_event_ids.extend(e.event_id for e in extras)
+            if len(extras) >= 4:
+                needs_review = True
+    items.append(stewardship)
 
     return ScoreSnapshot(
         session_id=state.session_id,

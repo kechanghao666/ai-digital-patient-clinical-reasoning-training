@@ -55,7 +55,11 @@ def exercises():
         yield original
         previous = enriched(original, code, age, topic, followup)
         yield previous
-        yield longitudinal(previous, code)
+        from .clinical_practice import scenario
+        third = longitudinal(previous, code)
+        yield third
+        yield scenario(third, advanced=True)
+        yield scenario(third, advanced=False)
 
 
 # Fictional histories; clinician-facing teaching defaults, not diagnostic criteria.

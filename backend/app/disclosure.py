@@ -566,6 +566,10 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         prior = _last_answered_facts(state)
         impact = next((f for f in visible if f.fact_id == "f_impact" and f.answer_as_unit), None)
         if impact:
+            extra = [f for f in visible if f.fact_id in {"f_context", "f_preference", "f_goal", "f_records"}
+                     and any(t in query for t in f.disclosure_triggers)]
+            if extra and not any(t in query for t in ("家族史", "用药史", "过敏史", "既往史")):
+                return extra, "fact"
             if prior == {"f_followup"} and query in {"后来呢", "然后呢", "再说说", "还有呢"}:
                 return [impact], "fact"
             for fact in visible:

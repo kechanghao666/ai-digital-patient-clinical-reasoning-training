@@ -27,18 +27,24 @@ def safe_case(case: CaseDefinition) -> dict[str, Any]:
     }
 
 
-def safe_options(case: CaseDefinition) -> dict[str, Any]:
+def safe_options(case: CaseDefinition, session_id: str = "") -> dict[str, Any]:
     """Fixed, case-configured choices for the student UI; no hidden or scoring data."""
     # The same hospital-wide catalogue for every case: the menu itself never hints at the answer.
+    from .clinical_practice import current, seed
+    choices = list(case.treatments)
+    differentials = list(case.differential_options)
+    if current(case) and session_id:
+        choices.sort(key=lambda t: seed(case, session_id+t.treatment_id))
+        differentials.sort(key=lambda d: seed(case, session_id+d.candidate_id))
     return {
         "exams": [
             {"exam_id": item["catalog_id"], "name": item["name"], "category": item["category"],
              "cost": item["cost"], "minutes": item["minutes"], "baseline": item["baseline"]}
             for item in exam_catalog.public_catalog(case)
         ],
-        "treatments": [{"treatment_id": t.treatment_id, "name": t.name} for t in case.treatments],
+        "treatments": [{"treatment_id": t.treatment_id, "name": t.name} for t in choices],
         "differentials": [
-            {"candidate_id": o.candidate_id, "label": o.label} for o in case.differential_options
+            {"candidate_id": o.candidate_id, "label": o.label} for o in differentials
         ],
     }
 
@@ -134,6 +140,9 @@ def _order_classification(case: CaseDefinition, order, *, instant=False) -> str 
         if "未确认空腹状态" in result or result.startswith((
                 "不适用", "尿 hCG 定性阳性", "指脉氧 98%", "未见明确盆腔占位", "未见胆道扩张")):
             return "undeterminable"
+        from .clinical_practice import current, observations
+        if current(case) and result == observations(case, entry.name):
+            return "normal"
         if "同龄参考范围" in result or (entry.name == "血常规" and result.startswith("白细胞 6.3×")):
             return "normal"
         return "normal" if result == exam_catalog.REFERENCE_REPORTS[entry.name] else "abnormal"
@@ -222,9 +231,11 @@ def report_rows(case, order):
 
 
 def project_state(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
+    from .clinical_practice import communication
     immediate = {e.result.get("order_id") for e in state.events if "practice_report" in e.result}
     metas = [_exam_meta(case, order.exam_id) for order in state.orders]
     return {
+        **({"communication": communication(state.events)} if state.sealed else {}),
         "exam_cost_total": sum(meta[1] for meta in metas),
         "session_id": state.session_id,
         "workflow": state.workflow.value,

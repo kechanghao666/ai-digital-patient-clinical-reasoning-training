@@ -146,24 +146,29 @@ class CaseStore:
             raise KeyError(public_id)
         return max(matches, key=lambda case: case.version)
 
-    def resolve_for_student(self, identifier: str, include_unpublished: bool) -> CaseDefinition:
+    def resolve_for_student(self, identifier: str, include_unpublished: bool, *, practice=False) -> CaseDefinition:
         """Pick the version a new student session should use: latest published, or latest draft in dev."""
         try:
             versions = self.versions(self.get(identifier).case_id)
         except KeyError:
             versions = self.versions(self.get_by_public_id(identifier).case_id)
         allowed = {ReviewStatus.PUBLISHED} | ({ReviewStatus.DRAFT} if include_unpublished else set())
-        eligible = [c for c in versions if c.review_status in allowed]
+        eligible = [c for c in versions if c.review_status in allowed or (practice and self.practice_case(c))]
         if not eligible:
             raise KeyError(identifier)
         return eligible[-1]
 
+    def practice_case(self, case):
+        from .clinical_practice import current
+        return (current(case) and case.review_status == ReviewStatus.DRAFT
+                and not self.is_teacher_case(case.case_id, case.version))
+
     def list_public(self, include_unpublished: bool = True,
-                    available: Callable[[CaseDefinition], bool] | None = None) -> list[dict]:
+                    available: Callable[[CaseDefinition], bool] | None = None, *, practice=False) -> list[dict]:
         allowed = {ReviewStatus.PUBLISHED} | ({ReviewStatus.DRAFT} if include_unpublished else set())
         latest: dict[str, CaseDefinition] = {}
         for case in self._cases.values():
-            if case.review_status in allowed and (
+            if (case.review_status in allowed or (practice and self.practice_case(case))) and (
                 case.case_id not in latest or case.version > latest[case.case_id].version
             ):
                 latest[case.case_id] = case

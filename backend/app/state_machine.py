@@ -185,6 +185,10 @@ class StateMachine:
             parameters = payload.get("parameters", {})
             if not isinstance(parameters, dict):
                 raise ValueError("treatment parameters must be an object")
+            if treatment_id == "propose":
+                rationale = parameters.get("rationale")
+                if not isinstance(rationale, str) or not 1 <= len(rationale.strip()) <= 1200:
+                    raise ValueError("请写明自拟处置、依据及复评计划（限1200字）")
             if action == ActionKind.EXECUTE_TREATMENT and not isinstance(confirm, bool):
                 raise ValueError("confirm_execution must be boolean")
             if action == ActionKind.EXECUTE_TREATMENT and not confirm:
@@ -264,7 +268,12 @@ class StateMachine:
             lead_minutes = exam.return_after_minutes if exam is not None else entry.minutes
             exam_result = exam.result if exam is not None else exam_catalog.GENERIC_RESULT
             instant = payload.get("instant", False)
+            from .clinical_practice import current
+            elapsed = 0
             if instant:
+                if current(case_def):
+                    # Compressed teaching clock: even immediate UI reports consume time.
+                    elapsed = min(12, max(1, (lead_minutes + 9) // 10))
                 lead_minutes = 0
                 if exam is None:
                     exam_result = exam_catalog.practice_report(
@@ -282,9 +291,17 @@ class StateMachine:
                 exam_id=exam_id,
                 ordered_sim_time=state.sim_time_minutes,
                 sample_sim_time=state.sim_time_minutes,
-                return_sim_time=state.sim_time_minutes + lead_minutes,
+                return_sim_time=state.sim_time_minutes + lead_minutes + elapsed,
             )
+            if elapsed:
+                if any(o.state == ExamState.PENDING and o.return_sim_time <= state.sim_time_minutes + elapsed
+                       for o in state.orders):
+                    raise ValueError("请先推进时间取得已有待回报项目，再使用即时模式")
+                self._advance(state, elapsed)
             state.orders.append(order)
+            if elapsed:
+                # The specimen is taken before the clock tick, even at a deadline.
+                rule_id, revealed_fact_ids = self._apply_rules(state)
             state.workflow = Workflow.EXAMS
             response = {"order_id": order.order_id, "exam_id": exam_id, "state": order.state.value}
             if lead_minutes == 0:
@@ -294,7 +311,8 @@ class StateMachine:
                 response["ready_exam_ids"] = [exam_id]
                 if instant:
                     response["practice_report"] = exam_result
-            rule_id, revealed_fact_ids = self._apply_rules(state, f"order_exam:{exam_id}")
+            if not rule_id:
+                rule_id, revealed_fact_ids = self._apply_rules(state, f"order_exam:{exam_id}")
             if rule_id:
                 response.update(clinical_state=state.clinical_state.value,
                                 clinical_updates=self._record_clinical_updates(state, rule_id, revealed_fact_ids))
@@ -322,12 +340,14 @@ class StateMachine:
                 raise ValueError("treatment execution requires explicit confirmation")
             self._require_known_treatment(state, treatment_id)
             case = self._case(state)
-            if case.case_id.startswith("SP-") and case.version == 3 and not case.source_case_id:
+            if case.case_id.startswith("SP-") and case.version in (3, 4, 5) and not case.source_case_id:
                 if treatment_id == "reassess":
                     samples = exam_catalog.AFTER_RESCUE.get(case.case_id, {})
                     if (state.clinical_state != ClinicalState.DETERIORATING
                             or not exam_catalog.rescue_started(state)
-                            or not any(o.result in samples.values() for o in state.orders)):
+                            or not any(o.result in samples.values() and (case.version == 3 or any(
+                                e.seq > exam_catalog.latest_rescue(state) and e.result.get("order_id") == o.order_id
+                                for e in state.events)) for o in state.orders)):
                         raise ValueError("请先执行补救，再复查：" + "、".join(samples))
             state.workflow = Workflow.TREATMENT
             state.treatment_submission = payload

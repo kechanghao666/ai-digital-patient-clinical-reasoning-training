@@ -144,9 +144,13 @@ def health() -> dict:
     }
 
 
+def _practice_enabled():
+    return os.getenv("APP_SYNTHETIC_PRACTICE") == "1"
+
+
 def _available_cases(config):
     return CASE_STORE.list_public(
-        include_unpublished=_development(),
+        include_unpublished=_development(), practice=_practice_enabled(),
         available=lambda case: (not RUNTIME.case_training.is_stopped(case.case_id, case.version)
                                 and _department_enabled(case, config)),
     )
@@ -154,13 +158,15 @@ def _available_cases(config):
 
 app.include_router(library_api.build_router(
     current_owner, lambda: RUNTIME.settings, _department_config, _available_cases,
-    lambda public_id: CASE_STORE.resolve_for_student(public_id, _development()),
+    lambda public_id: CASE_STORE.resolve_for_student(public_id, _development(), practice=_practice_enabled()),
+    lambda case: CASE_STORE.practice_case(case) and case.version == 5
+    and not RUNTIME.case_training.is_stopped(case.case_id, 4),
 ))
 
 
 app.include_router(build_training_router(
     get_state, lambda: CASE_STORE, lambda: REPOSITORY, lambda: MACHINE, lambda: RUNTIME,
-    current_owner, development=_development,
+    current_owner, development=_development, practice=_practice_enabled,
     department_enabled=lambda case: _department_enabled(case, _department_config()),
     session_hint_policy=conditions.session_hint_policy, instant_reports=conditions.instant_reports, safe_case=safe_case, safe_options=safe_options,
     safe_state=safe_state, safe_event=safe_event, safe_action_response=safe_action_response,

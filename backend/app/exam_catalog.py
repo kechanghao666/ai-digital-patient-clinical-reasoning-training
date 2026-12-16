@@ -372,23 +372,37 @@ AFTER_RESCUE = {
 }
 
 
+def latest_rescue(state):
+    for e in reversed(state.events):
+        if e.rule_id == "rescue":
+            return e.seq
+        if state.case_version in (4, 5) and e.rule_id and e.rule_id.startswith(("stabilized_", "deteriorating_")):
+            break
+    return 0
+
+
 def rescue_started(state):
-    return any(e.rule_id == "rescue" for e in state.events)
+    return bool(latest_rescue(state))
 
 
 def can_repeat(case, state, order):
     """Allow one new sample per changed observation, never overwrite a prior sample."""
-    if case.source_case_id or case.version != 3 or state.sealed or state.clinical_state.value != "deteriorating":
+    if case.source_case_id or case.version not in (3, 4, 5) or state.sealed or state.clinical_state.value != "deteriorating":
         return False
     entry = find(order.exam_id)
     samples = AFTER_RESCUE if rescue_started(state) else AFTER_DECLINE
     changed = entry and samples.get(case.case_id, {}).get(entry.name)
-    return bool(changed and order.state.value == "ready" and order.result != changed
+    fresh_cycle = False
+    if changed and state.case_version in (4, 5):
+        boundary = next((e.seq for e in reversed(state.events) if e.rule_id == "rescue"
+                         or (e.rule_id or "").startswith(("stabilized_", "deteriorating_"))), 0)
+        fresh_cycle = any(e.seq < boundary and e.result.get("order_id") == order.order_id for e in state.events)
+    return bool(changed and order.state.value == "ready" and (order.result != changed or fresh_cycle)
                 and next(o for o in reversed(state.orders) if o.exam_id == order.exam_id) is order)
 
 
 def practice_report(case, entry, *, declining=False, rescued=False):
-    if rescued and not case.source_case_id and case.version == 3:
+    if rescued and not case.source_case_id and case.version in (3, 4, 5):
         changed = AFTER_RESCUE.get(case.case_id, {}).get(entry.name)
         if changed:
             return changed
@@ -413,6 +427,11 @@ def practice_report(case, entry, *, declining=False, rescued=False):
         return "尿 hCG 定性阳性"
     if entry.name == "输卵管造影" and ("男" in case.target_population or case.case_id in {"SP-0502","SP-0503","SP-0602"}):
         return "不适用，未实施造影"
+    from .clinical_practice import current, observations
+    if current(case):
+        baseline = observations(case, entry.name)
+        if baseline:
+            return baseline
     if profile and age >= 18 and entry.name == "血常规":
         hb = 147 if sex == "男" else 130
         return REFERENCE_REPORTS[entry.name].replace("135 g/L", f"{hb} g/L")

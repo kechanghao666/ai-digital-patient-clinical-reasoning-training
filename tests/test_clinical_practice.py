@@ -1,0 +1,141 @@
+import pytest
+from app import main
+from app.case_authoring import check_case
+from app.case_store import CaseStore
+from app.clinical_practice import CONTEXT
+from app.department_config import save_department_config
+from app.exam_catalog import CATALOG, AFTER_RESCUE, entry_for_name, practice_report
+from app.models import ActionKind as A
+from app.scoring import score_session
+from app.state_machine import StateMachine
+from app.storage import SessionRepository
+from app.student_views import safe_options, project_state
+from test_cases_config import Api, ROOT
+
+
+@pytest.fixture(scope="module")
+def store():
+    return CaseStore(ROOT / "cases", extended=True)
+
+
+def test_levels_and_orders(store):
+    first = set()
+    values = set()
+    assert len(CONTEXT) == 132
+    for key in CONTEXT:
+        base, hard = (store.get("SP-"+key, v) for v in (5, 4))
+        assert base.hidden_diagnosis == hard.hidden_diagnosis
+        assert base.chief_complaint != hard.chief_complaint
+        assert len(hard.rubric) > len(base.rubric)
+        for case in (base, hard):
+            assert not [i for i in check_case(case) if i.level == "error"]
+            assert len(case.facts) >= 15
+            assert len(set(d.label for d in case.differential_options)) >= 2
+            choices = safe_options(case, "session-1")
+            assert choices == safe_options(case, "session-1")
+            first.add(choices["treatments"][0]["treatment_id"])
+            values.add(practice_report(case, entry_for_name("电解质")))
+    assert len(first) >= 5 and len(values) > 80
+
+
+def test_production_practice(tmp_path, monkeypatch):
+    api = Api(tmp_path, monkeypatch, env="production")
+    from app.accounts import AccountStore
+    from test_accounts import PASSWORD, login
+    accounts = AccountStore(tmp_path / "accounts.db")
+    monkeypatch.setattr(main, "ACCOUNTS", accounts)
+    accounts.create("alice", PASSWORD, "student", "student")
+    api.headers, student = login(api)
+    library = CaseStore(ROOT / "cases", tmp_path / "teacher_cases", extended=True)
+    monkeypatch.setattr(main, "CASE_STORE", library)
+    monkeypatch.delenv("APP_SYNTHETIC_PRACTICE", raising=False)
+    save_department_config(tmp_path/"department-catalog.json", {"04"}, {"04.05"}, "test")
+    def listed():
+        return api.client.get("/api/cases", headers=api.headers).raise_for_status().json()
+    assert not listed()
+    monkeypatch.setenv("APP_SYNTHETIC_PRACTICE", "1")
+    assert [r["public_id"] for r in listed()] == ["SIM-0405"]
+    assert listed()[0]["advanced"]
+    for version in (4, 5):
+        sid = api.start("SIM-0405" + ("&advanced=true" if version == 4 else ""))
+        assert api.repository.get(sid, student["id"]).case_version == version
+    assert not library.list_public(False)
+    for key in ("CASE-001", "SIM-0404"):
+        assert api.client.post("/api/sessions?case_id="+key, headers=api.headers).status_code in (404,409)
+
+
+def test_shotgun_and_order_of_evidence(store, tmp_path):
+    repo = SessionRepository(tmp_path/"score.db")
+    machine = StateMachine(store, repo)
+    case = store.get("SP-0405")
+    target = entry_for_name(case.exams[0].standard_name)
+    for entries, expected in [([], 0), ([target], 3), (CATALOG, 0)]:
+        state = store.new_session(case, "demo-test")
+        repo.create(state)
+        for entry in entries:
+            machine.apply(state, entry.catalog_id, A.ORDER_EXAM, dict(exam_id=entry.catalog_id, instant=True))
+        machine.apply(state, "care", A.EXECUTE_TREATMENT, dict(treatment_id="assess",confirm_execution=True))
+        score = score_session(state, case)
+        print(len(entries), state.sim_time_minutes, score.total_score)
+        assert score.total_score == expected
+        assert state.sim_time_minutes >= len(entries)
+        if not entries:
+            machine.apply(state, "wait", A.WAIT, {"minutes":180})
+            assert state.events[-1].rule_id == "late"
+
+
+def test_custom_and_alternative(tmp_path, store):
+    repo = SessionRepository(tmp_path/"manual.db")
+    machine = StateMachine(store, repo)
+    case = store.get("SP-0405")
+    state = store.new_session(case, "demo-test")
+    repo.create(state)
+    plan = dict(treatment_id="propose", confirm_execution=True)
+    with pytest.raises(ValueError, match="自拟"):
+        machine.apply(state, "invalid", A.EXECUTE_TREATMENT, plan)
+    machine.apply(state, "exam", A.ORDER_EXAM, dict(exam_id="ex_focus", instant=True))
+    machine.apply(state, "ddx", A.SUBMIT_DIFFERENTIAL, dict(candidates=[
+        dict(candidate_id="contrast", opposing_evidence=[case.exams[0].result],
+             evidence_event_ids=[state.events[0].event_id])]))
+    machine.apply(state, "tx", A.EXECUTE_TREATMENT, dict(plan, parameters={"rationale":"结合影像请专科协助评估，复查血氧"}))
+    machine.apply(state, "seal", A.SEAL, {})
+    saved = repo.get(state.session_id, state.owner_id)
+    from app.integration.tools import _event_digest
+    assert _event_digest(saved.events[2], case)["rationale"] == project_state(saved, case)["submissions"]["treatment"]["parameters"]["rationale"]
+    assert saved.score_snapshot.status == "needs_review"
+    assert "复查血氧" in project_state(saved, case)["submissions"]["treatment"]["parameters"]["rationale"]
+    for item in saved.score_snapshot.items:
+        if item.item_id in {"assess", "alternative"}:
+            assert item.evidence_event_ids and "教师" in item.reason and item.score == 0
+
+
+def test_delay_rescue(store, tmp_path):
+    repo = SessionRepository(tmp_path/"rescue.db")
+    machine = StateMachine(store, repo)
+    for key, samples in AFTER_RESCUE.items():
+        for v in (4,5):
+            case = store.get(key, v)
+            state = store.new_session(case, "demo-test")
+            repo.create(state)
+            def tx(name):
+                machine.apply(state, name, A.EXECUTE_TREATMENT, dict(treatment_id=name,confirm_execution=True))
+            tx("assess")
+            machine.apply(state, "wait", A.WAIT, {"minutes":180})
+            assert state.clinical_state.value == "deteriorating"
+            tx("consult")
+            name = next(iter(samples))
+            machine.apply(state, "sample", A.ORDER_EXAM, dict(exam_id=entry_for_name(name).catalog_id, instant=True))
+            assert state.orders[-1].result == samples[name]
+            from app.integration.tools import _event_digest
+            report = _event_digest(state.events[-1], case)
+            assert report["exam_results"] == [{"name":name, "result":samples[name]}]
+            tx("reassess")
+            assert state.clinical_state.value == "stabilized"
+            tx("dismiss")
+            assert state.clinical_state.value == "deteriorating"
+            machine.apply(state, "restart", A.EXECUTE_TREATMENT, dict(treatment_id="consult", confirm_execution=True))
+            with pytest.raises(ValueError, match="复查"):
+                machine.apply(state, "stale", A.EXECUTE_TREATMENT, dict(treatment_id="reassess", confirm_execution=True))
+            machine.apply(state, "fresh", A.ORDER_EXAM, dict(exam_id=entry_for_name(name).catalog_id, instant=True))
+            machine.apply(state, "repeat", A.EXECUTE_TREATMENT, dict(treatment_id="reassess", confirm_execution=True))
+            assert state.clinical_state.value == "stabilized"

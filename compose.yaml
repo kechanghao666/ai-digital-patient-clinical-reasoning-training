@@ -1,6 +1,8 @@
 services:
   clinical:
     build: .
+    environment:
+      APP_SYNTHETIC_PRACTICE: ${APP_SYNTHETIC_PRACTICE:-0}
     ports:
       - "127.0.0.1:8180:8000"
     volumes:

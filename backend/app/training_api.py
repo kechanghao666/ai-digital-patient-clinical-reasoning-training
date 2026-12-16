@@ -22,16 +22,23 @@ def build_router(get_state: Callable[[str, str], SessionState],
                  get_machine: Callable[[], StateMachine],
                  get_runtime: Callable[[], IntegrationRuntime],
                  current_owner: Callable[..., str], *,
-                 development, department_enabled, session_hint_policy, instant_reports,
+                 development, practice, department_enabled, session_hint_policy, instant_reports,
                  safe_case, safe_options, safe_state, safe_event, safe_action_response) -> APIRouter:
     router = APIRouter()
 
     @router.post("/api/sessions")
-    def create_session(case_id: str, owner_id: str = Depends(current_owner)) -> dict:
+    def create_session(case_id: str, owner_id: str = Depends(current_owner), advanced: bool = False) -> dict:
         try:
-            case = get_case_store().resolve_for_student(case_id, include_unpublished=development())
+            case = get_case_store().resolve_for_student(case_id, include_unpublished=development(), practice=practice())
         except KeyError as exc:
             raise HTTPException(status_code=404, detail="病例不存在") from exc
+        if advanced:
+            store = get_case_store()
+            if (not (development() or practice()) or not store.practice_case(case) or case.version != 5
+                    or not store.practice_case(store.get(case.case_id, 4))
+                    or get_runtime().case_training.is_stopped(case.case_id, case.version)):
+                raise HTTPException(status_code=409, detail="该病例未开放进阶练习")
+            case = get_case_store().get(case.case_id, 4)
         if get_runtime().case_training.is_stopped(case.case_id, case.version):
             # Resolve the newest published version first, then refuse. Do not fall back to an older
             # published version of the same public id.
@@ -43,7 +50,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         return {
             "session_id": state.session_id,
             "case": safe_case(case),
-            "options": safe_options(case),
+            "options": safe_options(case, state.session_id),
             "state": safe_state(state),
         }
 
@@ -97,7 +104,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         state = get_state(session_id, owner_id)
         case = get_case_store().get(state.case_id, state.case_version)
         policy = session_hint_policy(state)
-        return {"instant_reports": instant_reports(state), "state": safe_state(state), "case": safe_case(case), "options": safe_options(case),
+        return {"instant_reports": instant_reports(state), "state": safe_state(state), "case": safe_case(case), "options": safe_options(case, state.session_id),
                 "history_coverage": _coverage_for_session(state, policy),
                 "reasoning_efforts": [] if policy == "denied" else get_runtime().settings.efforts(),
                 "assessment": project_conditions(get_runtime().assessment_conditions.get(state.session_id),

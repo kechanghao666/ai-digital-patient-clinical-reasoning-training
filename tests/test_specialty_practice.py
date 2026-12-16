@@ -137,7 +137,7 @@ def test_decline_snapshot_and_late_correction(tmp_path):
     store = CaseStore(ROOT / "cases", extended=True)
     repo = SessionRepository(tmp_path / "course.db")
     machine = StateMachine(store, repo)
-    case = store.get("SP-0405")
+    case = store.get("SP-0405", 3)
     for late in (False, True):
         state = store.new_session(case, "demo-course")
         repo.create(state)
@@ -165,7 +165,7 @@ def test_all_acute_observations_and_recovery(tmp_path):
     machine = StateMachine(store, repo)
     assert set(AFTER_DECLINE) == set(AFTER_RESCUE) == {"SP-" + code.replace(".", "") for code in URGENT}
     for key, changed in AFTER_DECLINE.items():
-        case = store.get(key)
+        case = store.get(key, 3)
         assert changed.keys() == AFTER_RESCUE[key].keys()
         for name, abnormal in changed.items():
             state = store.new_session(case, "demo-course")
@@ -208,7 +208,7 @@ def test_specialty_alternative_and_wrong_disposition(tmp_path):
     machine = StateMachine(store, repo)
     assert len(set(IMPACT.values())) == 132
     for code, impact in IMPACT.items():
-        case = store.get("SP-" + code.replace(".", ""))
+        case = store.get("SP-" + code.replace(".", ""), 3)
         assert case.version == 3
         state = store.new_session(case, "demo-check")
         repo.create(state)

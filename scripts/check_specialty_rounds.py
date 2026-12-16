@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 
-def run(folder, live, output):
+def run(folder, live, output, advanced=False):
     os.environ.update(APP_DATA_DIR=str(folder), APP_AUTH_MODE="demo", APP_ENV="development",
                       NEXENT_MODE="nexent" if live else "simulator")
     if live:
@@ -37,17 +37,23 @@ def run(folder, live, output):
         for case_info in main.CASE_STORE.list_public():
             public = case_info["public_id"]
             case = main.CASE_STORE.get_by_public_id(public)
+            harder = advanced and case.case_id.startswith("SP-")
+            if harder:
+                case = main.CASE_STORE.get(case.case_id, 4)
             row = dict(public_id=public, version=case.version, passed=False, turns=0, live_receipts=0, feedback_receipts=0)
             rows.append(row)
             try:
                 row["step"] = "create"
-                sid = client.post("/api/sessions", params={"case_id": public}).raise_for_status().json()["session_id"]
+                sid = client.post("/api/sessions", params={"case_id": public, "advanced": harder}).raise_for_status().json()["session_id"]
                 path = "/api/sessions/" + sid
                 questions = [("哪里不舒服", None)]
                 if case.case_id.startswith("SP-"):
                     questions += [("然后呢", "f_followup"), ("还有什么症状", "f_detail"), ("以前得过什么病", "f_past"),
                                   ("吃什么药", "f_meds"), ("有过敏史吗", "f_allergy"),
                                   ("有什么影响", "f_impact"), ("你有什么担心", "f_concern")]
+                    topic = next(f.disclosure_triggers[0] for f in case.facts if f.fact_id == "f_context")
+                    questions += [(topic + "呢？", "f_context"), ("最希望解决什么", "f_goal"),
+                                  ("希望我怎么说", "f_preference"), ("带病历了吗", "f_records")]
                 for num, (question, target) in enumerate(questions):
                     row["step"] = "ask-" + str(num)
                     response = client.post(path+"/ask", json=dict(question=question, request_id="ask-"+str(num)))
@@ -121,8 +127,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--advanced", action="store_true")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("output already exists")
     with TemporaryDirectory() as temp:
-        raise SystemExit(run(Path(temp), args.live, args.output))
+        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced))
