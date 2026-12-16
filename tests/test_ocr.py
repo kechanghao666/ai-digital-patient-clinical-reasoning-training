@@ -46,6 +46,31 @@ def _data_url(raw: bytes, declared: str = "png") -> str:
 # A genuinely small, real PNG is the success control.
 PNG = _data_url(_png_bytes())
 
+
+def test_paddle_grid_preserves_empty_cells_and_rejects_ambiguous_layout():
+    from PIL import ImageDraw
+    from app.integration.ocr import TABLE_PROMPT, checklist_payload, table_text
+    from app.integration.selected_models import TEACHER_MODELS
+    model = TEACHER_MODELS["OCR_MODEL"]
+    img = Image.new("RGB", (201, 101), "white")
+    draw = ImageDraw.Draw(img)
+    for x in (0, 100, 200):
+        draw.line((x, 0, x, 100), "black")
+    for y in (0, 50, 100):
+        draw.line((0, y, 200, y), "black")
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    grid = _data_url(buf.getvalue())
+    assert checklist_payload(model, grid)["messages"][0]["content"][1]["text"] == TABLE_PROMPT
+    assert checklist_payload(model, PNG)["messages"][0]["content"][1]["text"] != TABLE_PROMPT
+    assert checklist_payload("other", grid)["messages"][0]["content"][1]["text"] != TABLE_PROMPT
+    header = "<fcel>项<fcel>值<fcel>单位<nl>"
+    assert table_text(header + "<fcel>甲<ecel><fcel>%<nl> ") == "项 | 值 | 单位\n甲 |  | %"
+    for bad in ("<fcel>甲<ecel><nl>", "<fcel>甲<ecel>5<fcel>%<nl>",
+                "<fcel>甲<lcel><fcel>%<nl>", "<fcel>甲<ecel><fcel>%"):
+        with pytest.raises(OcrError):
+            table_text(header + bad)
+
 TRANSCRIPTION = (
     "检查项：常规十二导联心电图\n"
     "心率：75 次/分\n"

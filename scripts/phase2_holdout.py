@@ -50,6 +50,18 @@ def check_sheet(content, i):
     return {name: actual == expected for name, actual, expected in zip(fields, parts[2::2], values, strict=True)}
 
 
+def check_sheet_columns(content, i):
+    """Keep the historic text score separate from explicit cell alignment."""
+    rows = []
+    for line in re.sub(r"氧合\s+饱和度", "氧合饱和度", content).splitlines():
+        cells = re.split(r"[|\t]", line.strip(" |"))
+        row = tuple(cell.strip() for cell in cells)
+        if row[0] in ("血糖", "血钾", "氧合饱和度", "心率"):
+            rows.append(row)
+    return rows == [("血糖", f"{5+i}.7", "mmol/L"), ("血钾", "", "mmol/L"),
+                    ("氧合饱和度", str(98-i), "%"), ("心率", str(81+i) if i < 2 else "", "次/分")]
+
+
 def reserved_sheet(index, font):
     image = Image.new("RGB", (950, 430), "white")
     draw = ImageDraw.Draw(image)

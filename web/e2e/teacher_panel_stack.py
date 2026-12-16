@@ -1,8 +1,8 @@
 """Isolated local-auth simulator stack for the teacher observability/export browser probe.
 
 Creates a teacher (with a class + student + one training + one trusted turn), a second teacher with
-no class, then serves the API for a real browser. All data is in a temporary directory; the
-only --live-ocr enables a provider call. Run from web/e2e/teacher-panel.mjs.
+no class, then serves the API for a real browser. All data is in a temporary directory.
+Only --live-ocr or --live-teacher enables provider calls. Run from web/e2e/teacher-panel.mjs.
 """
 from __future__ import annotations
 
@@ -49,6 +49,7 @@ def main():
 
 
 def serve(data):
+    os.environ.pop("TEACHER_MAAS_PRESET", None)
     for key in list(os.environ):
         if key.startswith(("NEXENT_", "EMBEDDING_", "RERANK_", "OCR_", "MCP_")):
             del os.environ[key]
@@ -59,13 +60,38 @@ def serve(data):
     os.environ["APP_DATA_DIR"] = data
     os.environ["INTEGRATION_DB_PATH"] = str(Path(data) / "integration.db")
 
-    live_ocr = "--live-ocr" in sys.argv
+    live_teacher = "--live-teacher" in sys.argv
+    live_ocr = live_teacher or "--live-ocr" in sys.argv
+    receipts = []
     if live_ocr:
         sys.path.insert(0, str(ROOT / "scripts"))
-        from phase2_compare import HOST
+        import httpx
+        from app.integration.selected_models import TEACHER_ENDPOINTS, TEACHER_MODELS
         from phase2_holdout import checklist
-        os.environ.update(OCR_MODEL="xophunyuanocr", OCR_BASE_URL=HOST + "/v2/chat/completions",
-                          OCR_API_KEY=os.environ.pop("PHASE2_API_KEY"))
+        if not os.getenv("PHASE2_API_KEY", "").strip():
+            raise SystemExit("Missing PHASE2_API_KEY")
+        if live_teacher:
+            os.environ["TEACHER_MAAS_PRESET"] = "1"
+        else:
+            os.environ.update(OCR_MODEL=TEACHER_MODELS["OCR_MODEL"], OCR_BASE_URL=TEACHER_ENDPOINTS["OCR"],
+                              OCR_API_KEY=os.environ.pop("PHASE2_API_KEY"))
+        import json
+        post = httpx.post
+        def measured_post(url, **kwargs):
+            if url not in TEACHER_ENDPOINTS.values():
+                raise RuntimeError("Unexpected provider endpoint")
+            model = kwargs["json"]["model"]
+            receipt = {"model": model, "echo": False}
+            receipts.append(receipt)
+            try:
+                response = post(url, **kwargs)
+                receipt["status"] = response.status_code
+                if response.is_success:
+                    receipt["echo"] = response.json().get("model") == model
+                return response
+            finally:
+                (Path(data) / "receipts.json").write_text(json.dumps(receipts), encoding="ascii")
+        httpx.post = measured_post
         (Path(data) / "sheet.txt").write_text(checklist(0, "C:/Windows/Fonts/msyh.ttc"), encoding="ascii")
 
     from app import main as app_main

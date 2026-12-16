@@ -9,7 +9,7 @@ import tempfile
 
 import pytest
 from phase2_compare import HOST
-from phase2_holdout import checklist, check_sheet
+from phase2_holdout import checklist, check_sheet, check_sheet_columns
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "backend")]
@@ -125,7 +125,8 @@ def run(tmp, patch, font):
         return report
     draft = ocr["draft_text"]
     report["fields"] = check_sheet(draft, 0)
-    if not all(report["fields"].values()):
+    report["columns"] = check_sheet_columns(draft, 0)
+    if not all(report["fields"].values()) or not report["columns"]:
         return report
     reason = "合成演练（自动核对）：" + draft.strip().replace("血钾", "血钾（原图空栏）")
     items = [dict(stage=stage, comment="合成演练：本环节未执行。", improvement="请按教学任务完成本环节。",

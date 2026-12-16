@@ -19,7 +19,7 @@ def test_invalid_embedding_cannot_win_by_sort_order(bad):
     with pytest.raises(ValueError):
         cosine([1, 0], bad)
 
-from scripts.phase2_holdout import check_reserved, check_sheet, model_receipt, ranking
+from scripts.phase2_holdout import check_reserved, check_sheet, check_sheet_columns, model_receipt, ranking
 from scripts.phase2_multifield import cases, trial
 
 
@@ -43,6 +43,12 @@ def test_multifield_requires_completed_receipt_even_when_answer_matches(receipt,
 def test_empty_cells_reject_invented_text_even_without_numbers():
     text = "血糖 | 7.7 | mmol/L\n血钾 | | mmol/L\n氧合\n饱和度 | 96 | %\n心率 | | 次/分"
     assert all(check_sheet(text, 2).values())
+    assert check_sheet_columns(text, 2)
+    assert check_sheet_columns(text.replace("|", "\t"), 2)
+    shifted = text.replace("血钾 | | mmol/L", "血钾 | mmol/L |")
+    assert all(check_sheet(shifted, 2).values())
+    assert not check_sheet_columns(shifted, 2)
+    assert not check_sheet_columns(text.replace("|", " "), 2)
     assert not check_sheet(text.replace("血钾", "血钾 正常"), 2)["empty"]
     assert not check_sheet(text.replace("心率", "心率 七十"), 2)["pulse"]
     assert not check_sheet(text + "血钾 4", 2)["empty"]

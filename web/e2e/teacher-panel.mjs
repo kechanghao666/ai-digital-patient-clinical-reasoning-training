@@ -1,7 +1,7 @@
 // Browser probe for the teacher observability + de-identified export panels.
 // Starts web/e2e/teacher_panel_stack.py (local accounts, simulator mode, temporary data, one
 // training + one trusted turn) and verifies: has data, no data, endpoint failure + retry recovery,
-// and export preview + download. Only --live-ocr enables a real provider call.
+// and export preview + download. --live-ocr and --live-teacher call real providers.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -12,7 +12,9 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const ROOT = process.env.PROJECT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const liveOcr = process.argv.includes("--live-ocr");
+const liveTeacher = process.argv.includes("--live-teacher");
+const liveOcr = liveTeacher || process.argv.includes("--live-ocr");
+let receipts = [];
 const OUT = process.env.OUT || mkdtempSync(path.join(tmpdir(), "teacher-panel-"));
 const PYTHON = process.env.PYTHON || path.join(ROOT, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
 const CHROME = process.env.CHROME || [
@@ -25,7 +27,8 @@ if (process.env.OUT) mkdirSync(OUT);
 
 function startStack() {
   return new Promise((resolve, reject) => {
-    const child = spawn(PYTHON, [path.join(ROOT, "web", "e2e", "teacher_panel_stack.py"), ...(liveOcr ? ["--live-ocr"] : [])], {
+    const flags = liveTeacher ? ["--live-teacher"] : liveOcr ? ["--live-ocr"] : [];
+    const child = spawn(PYTHON, [path.join(ROOT, "web", "e2e", "teacher_panel_stack.py"), ...flags], {
       cwd: ROOT, env: { ...process.env, PYTHONUNBUFFERED: "1" }, stdio: ["pipe", "pipe", "pipe"],
     });
     let output = "";
@@ -76,7 +79,7 @@ try {
     const { verifyLiveOcr } = await import("./verify-live-ocr.mjs");
     const count = r => { if (r.url().endsWith("/ocr/draft")) liveRequests++; };
     page.on("request", count);
-    await verifyLiveOcr(page, stack, ok);
+    await verifyLiveOcr(page, stack, ok, liveTeacher);
     page.off("request", count);
   }
   await context.route("**/api/teacher/feedback/ocr/draft", route =>
@@ -535,6 +538,12 @@ try {
 } finally {
   if (browser) await browser.close().catch(() => {});
   if (stack) {
+    if (liveOcr) {
+      const file = path.join(stack.data, "receipts.json");
+      if (existsSync(file)) receipts = JSON.parse(await readFile(file, "ascii"));
+      ok("供应商回显已选型号", new Set(receipts.map(r=>r.model)).size === (liveTeacher ? 3 : 1) &&
+        receipts.every(r=>r.status === 200 && r.echo));
+    }
     const exited = new Promise(resolve => stack.child.once("exit", code => resolve(code)));
     stack.child.stdin.end("stop\n");
     let timer;
@@ -547,6 +556,6 @@ try {
 
 const passed = checks.length > 0 && checks.every((c) => c.ok);
 const mainJsSha256 = createHash("sha256").update(await readFile(path.join(ROOT, "web/dist/assets/main.js"))).digest("hex");
-writeFileSync(path.join(OUT, "run.json"), JSON.stringify({ checks, passed, real_model_calls: liveOcr ? null : 0, live_ocr_requests: liveRequests, main_js_sha256: mainJsSha256 }, null, 2), "utf-8");
+writeFileSync(path.join(OUT, "run.json"), JSON.stringify({ checks, passed, receipts, real_model_calls: receipts.length, live_ocr_requests: liveRequests, main_js_sha256: mainJsSha256 }, null, 2), "utf-8");
 console.log(passed ? "ALL CHECKS PASSED" : "REGRESSION DETECTED", "->", path.join(OUT, "run.json"));
 process.exit(passed ? 0 : 1);
