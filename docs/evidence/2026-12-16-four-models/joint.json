@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "health": {
+    "status": "ok",
+    "patient_adapter": "nexent",
+    "patient_protocol": "single",
+    "feedback_protocol": "compact",
+    "patient_agent": "verify_delivery_patient_20261208",
+    "feedback_agent": "clinical_feedback_check_1215"
+  },
+  "public_id": "CASE-001",
+  "status": "complete",
+  "events": 11,
+  "feedback": "nexent",
+  "failure": {
+    "stage": null,
+    "http_status": null,
+    "label": null
+  },
+  "models": {
+    "EMBEDDING_MODEL": "xop3qwen8bembedding",
+    "RERANK_MODEL": "xop3qwen8breranker",
+    "OCR_MODEL": "xoppaddleocrv16"
+  },
+  "search": "kb_ecg_first",
+  "rerank": "kb_ecg_first",
+  "ocr_fields": {
+    "glucose": true,
+    "empty": true,
+    "wrapped": true,
+    "pulse": true
+  },
+  "ocr_columns": true
+}

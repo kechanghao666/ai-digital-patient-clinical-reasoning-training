@@ -1,0 +1,246 @@
+{
+  "temperature_zero": [
+    {
+      "sheet": 0,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 875
+    },
+    {
+      "sheet": 1,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 1000
+    },
+    {
+      "sheet": 2,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 1078
+    },
+    {
+      "sheet": 3,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": false
+      },
+      "columns": false,
+      "ms": 1000
+    },
+    {
+      "sheet": 3,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": false
+      },
+      "columns": false,
+      "ms": 797
+    },
+    {
+      "sheet": 2,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 796
+    },
+    {
+      "sheet": 1,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 750
+    },
+    {
+      "sheet": 0,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 797
+    }
+  ],
+  "table": [
+    {
+      "sheet": 0,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 1140
+    },
+    {
+      "sheet": 1,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 953
+    },
+    {
+      "sheet": 2,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 844
+    },
+    {
+      "sheet": 3,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 812
+    },
+    {
+      "sheet": 3,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 1172
+    },
+    {
+      "sheet": 2,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 938
+    },
+    {
+      "sheet": 1,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 1375
+    },
+    {
+      "sheet": 0,
+      "model": "xoppaddleocrv16",
+      "http": 200,
+      "model_match": true,
+      "finish": "stop",
+      "fields": {
+        "glucose": true,
+        "empty": true,
+        "wrapped": true,
+        "pulse": true
+      },
+      "columns": true,
+      "ms": 906
+    }
+  ]
+}

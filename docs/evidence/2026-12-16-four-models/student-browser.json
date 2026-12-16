@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "health": {
+    "status": "ok",
+    "patient_adapter": "nexent",
+    "patient_protocol": "single",
+    "feedback_protocol": "compact",
+    "patient_agent": "verify_delivery_patient_20261208",
+    "feedback_agent": "clinical_feedback_check_1215"
+  },
+  "case": "CASE-001",
+  "question": "有高血压吗？",
+  "answer": "有高血压10年。",
+  "display": true,
+  "refresh": true,
+  "saved_once": true
+}

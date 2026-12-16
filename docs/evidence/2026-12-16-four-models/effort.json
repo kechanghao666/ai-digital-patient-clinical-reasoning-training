@@ -1,0 +1,109 @@
+{
+  "responses": [
+    {
+      "level": "none",
+      "status": 200,
+      "echo": true,
+      "matched": true,
+      "correct": true,
+      "ms": 781,
+      "reasoning_tokens": 0
+    },
+    {
+      "level": "low",
+      "status": 200,
+      "echo": true,
+      "matched": true,
+      "correct": true,
+      "ms": 922,
+      "reasoning_tokens": 10
+    },
+    {
+      "level": "high",
+      "status": 200,
+      "echo": true,
+      "matched": true,
+      "correct": true,
+      "ms": 1141,
+      "reasoning_tokens": 33
+    }
+  ],
+  "chat": [
+    {
+      "requested": "disabled",
+      "status": 200,
+      "model_match": true,
+      "correct": true,
+      "has_reasoning": false,
+      "reasoning_tokens": null,
+      "explicit_effort_echo": false
+    },
+    {
+      "requested": "enabled",
+      "status": 200,
+      "model_match": true,
+      "correct": true,
+      "has_reasoning": true,
+      "reasoning_tokens": 26,
+      "explicit_effort_echo": false
+    },
+    {
+      "requested": "auto",
+      "status": 200,
+      "model_match": true,
+      "correct": true,
+      "has_reasoning": true,
+      "reasoning_tokens": 46,
+      "explicit_effort_echo": false
+    },
+    {
+      "requested": "low",
+      "status": 200,
+      "model_match": true,
+      "correct": true,
+      "has_reasoning": true,
+      "reasoning_tokens": 23,
+      "explicit_effort_echo": false
+    },
+    {
+      "requested": "high",
+      "status": 200,
+      "model_match": true,
+      "correct": true,
+      "has_reasoning": true,
+      "reasoning_tokens": 40,
+      "explicit_effort_echo": false
+    }
+  ],
+  "nexent_default": {
+    "health": {
+      "status": "ok",
+      "patient_adapter": "nexent",
+      "patient_protocol": "single",
+      "feedback_protocol": "compact",
+      "patient_agent": "verify_delivery_patient_20261208",
+      "feedback_agent": "clinical_feedback_check_1215"
+    },
+    "synthetic": true,
+    "login": "local",
+    "efforts": [],
+    "users": [
+      {
+        "unsupported_status": 422,
+        "first": 200,
+        "repeat": 200,
+        "same_event": true,
+        "saved": true,
+        "other_read": 404
+      },
+      {
+        "unsupported_status": 422,
+        "first": 200,
+        "repeat": 200,
+        "same_event": true,
+        "saved": true,
+        "other_read": 404
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "models": [
+      "xop3qwen8bembedding",
+      "xop3qwen8breranker",
+      "xoppaddleocrv16"
+    ],
+    "search": {
+      "hits3": 8,
+      "denominator": 8,
+      "ndcg3": 1.0
+    },
+    "rerank": {
+      "hits3": 8,
+      "denominator": 8,
+      "ndcg3": 1.0
+    },
+    "fields": {
+      "glucose": true,
+      "empty": false,
+      "wrapped": false,
+      "pulse": true
+    },
+    "stage_isolation": true,
+    "case_isolation": true,
+    "invalid_orders_rejected": true,
+    "paraphrases_top3": true
+  },
+  {
+    "models": [
+      "xop3qwen8bembedding",
+      "xop3qwen8breranker",
+      "xoppaddleocrv16"
+    ],
+    "search": {
+      "hits3": 8,
+      "denominator": 8,
+      "ndcg3": 1.0
+    },
+    "rerank": {
+      "hits3": 8,
+      "denominator": 8,
+      "ndcg3": 1.0
+    },
+    "fields": {
+      "glucose": true,
+      "empty": false,
+      "wrapped": true,
+      "pulse": true
+    },
+    "stage_isolation": true,
+    "case_isolation": true,
+    "invalid_orders_rejected": true,
+    "paraphrases_top3": true
+  },
+  {
+    "models": [
+      "xop3qwen8bembedding",
+      "xop3qwen8breranker",
+      "xoppaddleocrv16"
+    ],
+    "search": {
+      "hits3": 8,
+      "denominator": 8,
+      "ndcg3": 1.0
+    },
+    "rerank": {
+      "hits3": 8,
+      "denominator": 8,
+      "ndcg3": 1.0
+    },
+    "fields": {
+      "glucose": true,
+      "empty": true,
+      "wrapped": true,
+      "pulse": true
+    },
+    "columns": true,
+    "saved_once": true,
+    "score_unchanged": true,
+    "stage_isolation": true,
+    "case_isolation": true,
+    "invalid_orders_rejected": true,
+    "paraphrases_top3": true
+  },
+  {
+    "models": [
+      "xop3qwen8bembedding",
+      "xop3qwen8breranker",
+      "xoppaddleocrv16"
+    ],
+    "search": {
+      "hits3": 8,
+      "denominator": 8,
+      "ndcg3": 1.0
+    },
+    "rerank": {
+      "hits3": 8,
+      "denominator": 8,
+      "ndcg3": 1.0
+    },
+    "fields": {
+      "glucose": true,
+      "empty": true,
+      "wrapped": true,
+      "pulse": true
+    },
+    "columns": true,
+    "saved_once": true,
+    "score_unchanged": true,
+    "stage_isolation": true,
+    "case_isolation": true,
+    "invalid_orders_rejected": true,
+    "paraphrases_top3": true
+  }
+]

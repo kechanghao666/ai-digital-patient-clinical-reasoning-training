@@ -206,11 +206,19 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 
 ## 四类模型联调前检查
 
+讯飞教师服务预设：在后端进程中设置 TEACHER_MAAS_PRESET=1，由运行环境注入 PHASE2_API_KEY，重启教学后端。仅对[预设](../backend/app/integration/selected_models.py)中的讯飞地址和对应型号补充共享凭据，服务专用凭据优先。改用其他地址或型号时单独配置该服务。移除预设并重启可恢复原配置。预设不更改 Nexent 租户或对话角色。
+
+教师联调使用合成数据，会产生真实调用。安装测试依赖、Edge 和 web 依赖后在项目根目录运行以下命令，每次选择新的输出文件。浏览器脚本启动临时后端，问诊用模拟器；真实四类接口联合结果另见[记录](evidence/2026-12-16-four-models/README.md)。
+
+    python scripts/check_ocr_repeatability.py local-only/checklist-run.jsonl
+    python scripts/teacher_live_acceptance.py local-only/teacher-run.json
+    node web/e2e/teacher-panel.mjs --live-teacher
+
 在已加载教学服务环境变量的终端执行：
 
     python scripts/deployment_preflight.py --selected-models --health-url http://127.0.0.1:8000/health
 
-端口按实际实例替换。M03 检查双角色共用编号，M10 检查三档对照用的不同编号，M13 检查三项教师服务地址、授权字段和选定型号。此开关只用于完整联调；仅支持部分档位的租户仍可按普通部署运行。浏览器登录不会自动配置教学服务。通过后仍需核对平台实际型号、双用户请求及师生页面结果。
+端口按实际实例替换。M03 检查双角色共用编号，M10 检查三档的独立编号或发布角色对，M13 检查三项教师服务地址、授权字段和选定型号。此开关只用于完整联调；仅支持部分档位的租户仍可按普通部署运行。浏览器登录不会自动配置教学服务。通过后仍需核对平台实际型号、双用户请求及师生页面结果。
 
 **按发布角色切换推理档位**：Nexent 2.8.4 北向运行接口可选模型编号，但没有逐请求的推理强度字段。若使用智能体独立参数，在租户内为同型号、同工具和相同协议的病人及反馈角色分别设好对应档位，发布并核对供应商实际参数。以低档为例，仅设置 `NEXENT_SPARK_LOW_PATIENT_AGENT` 和 `NEXENT_SPARK_LOW_FEEDBACK_AGENT` 为该档的两个已发布名称，不再填 `NEXENT_SPARK_LOW_ID`。关闭及高档将 LOW 换成 NONE 和 HIGH。不同档位不要复用名称。未配置的档位不展示；未填共用编号且配置了 NONE 时，默认和新考核使用 NONE 对应角色。考核期间保持角色版本不变。移除相应变量并重启可恢复原策略。
 
