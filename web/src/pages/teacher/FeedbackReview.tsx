@@ -303,7 +303,7 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
   };
 
   return (
-    <div className="stack-lg">
+    <div className="stack-lg feedback-desk">
       <div className="page-title">
         <h1>反馈复核</h1>
         {(params.get("from") === "todo" || params.get("from") === "center") && (
@@ -311,7 +311,10 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
             返回待办{params.get("class_id") ? "（保留班级）" : ""}</button>
         )}
       </div>
-      <Lookup params={params} onLoad={load} title="载入封存训练" />
+      <details className={record ? "lookup-loaded fold" : "lookup-open"} open={!record}>
+        <summary>查找其他封存训练</summary>
+        <Lookup params={params} onLoad={load} title="载入封存训练" />
+      </details>
       {error && <Msg tone="bad">{error}</Msg>}
       {saved && <Msg tone={saved.stale ? "warn" : "ok"}>{saved.text}</Msg>}
       {record && <>

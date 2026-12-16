@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { get, getIdentity, onIdentityChange, request, setIdentity, type Identity } from "./api";
+import { Brand, Network } from "./Brand";
 import { Login } from "./pages/Login";
 import { Account, ForcedPasswordChange } from "./pages/Account";
 import { Tasks } from "./pages/Tasks";
@@ -45,12 +46,13 @@ interface NavGroup { title: string; items: NavItem[]; }
 function navFor(identity: Identity): NavGroup[] {
   const local = identity.mode === "local";
   if (identity.user.role === "teacher") return [{ title: "教学管理", items: [
-    { to: "/teacher/dashboard", label: "学情统计", icon: "chart" },
+    { to: "/teacher/overview", label: "教学总览", icon: "home" },
     ...(local ? [{ to: "/teacher/classes", label: "班级与任务", icon: "classes" as const }] : []),
+    { to: "/teacher/dashboard", label: "学情统计", icon: "chart" },
     ...(local ? [{ to: "/teacher/todo", label: "待办中心", icon: "todo" as const }] : []),
     { to: "/teacher/cases", label: "病例管理", icon: "cases" },
-    { to: "/teacher/scores", label: "评分复核", icon: "score" },
-    { to: "/teacher/feedback", label: "反馈复核", icon: "feedback" },
+    ...(!local ? [ { to: "/teacher/scores", label: "评分复核", icon: "score" as const },
+    { to: "/teacher/feedback", label: "反馈复核", icon: "feedback" as const }] : []),
   ] }];
   return [{ title: "学习空间", items: [
     ...(local && identity.user.role === "student" ? [
@@ -62,8 +64,8 @@ function navFor(identity: Identity): NavGroup[] {
   ] }];
 }
 function home(identity: Identity) {
-  if (identity.user.role === "teacher") return identity.mode === "local" ? "/teacher/classes" : "/teacher/dashboard";
-  return identity.mode === "local" ? "/tasks" : "/library";
+  if (identity.user.role === "teacher") return "/teacher/overview";
+  return identity.mode === "local" ? "/home" : "/library";
 }
 function crumbsFor(route: Route, identity: Identity): string[] {
   const [section, sub] = route.path;
@@ -74,6 +76,7 @@ function crumbsFor(route: Route, identity: Identity): string[] {
   if (section === "trainings") return ["训练记录"];
   if (section === "account") return ["账号设置"];
   if (section === "teacher") {
+    if (sub === "overview") return ["教学总览"];
     if (sub === "classes") return route.path[2] ? ["班级与任务", "班级详情"] : ["班级与任务"];
     if (sub === "todo") return ["待办中心"];
     if (sub === "cases") return ["病例管理"];
@@ -87,6 +90,12 @@ function crumbsFor(route: Route, identity: Identity): string[] {
 export function Header({ identity, onLogout, route }: { identity?: Identity | null; onLogout?: () => void; route?: Route }) {
   const [mode, setMode] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [noticeVersion, setNoticeVersion] = useState(0);
+  useEffect(() => {
+    const refresh = () => setNoticeVersion(n => n + 1);
+    window.addEventListener("review:saved", refresh);
+    return () => window.removeEventListener("review:saved", refresh);
+  }, []);
   const [noticeCount, setNoticeCount] = useState(0);
   useEffect(() => { get<{ patient_adapter: string }>("/health").then((h) => setMode(h.patient_adapter)).catch(() => setMode(null)); }, []);
   const name = identity ? identity.user.display_name || identity.user.username : "";
@@ -99,8 +108,16 @@ export function Header({ identity, onLogout, route }: { identity?: Identity | nu
       : get<{ status: string; open_session_id: string | null }[]>("/api/assignments").then((rows) => rows.filter((r) => r.status !== "completed" || r.open_session_id).length);
     load.then((count) => { if (current) setNoticeCount(count); }).catch(() => { if (current) setNoticeCount(0); });
     return () => { current = false; };
-  }, [identity?.user.id, identity?.mode, teacher, route?.path.join("/")]);
+  }, [identity?.user.id, identity?.mode, teacher, noticeVersion, route?.path.join("/")]);
+  const [reviewCase, setReviewCase] = useState("");
+  useEffect(() => {
+    const change = (e: Event) => setReviewCase((e as CustomEvent<string>).detail);
+    window.addEventListener("review:case", change);
+    return () => window.removeEventListener("review:case", change);
+  }, []);
+  const reviewing = route?.path[0] === "teacher" && route?.path[1] === "scores";
   const crumbs = identity && route ? crumbsFor(route, identity) : [];
+  if (reviewing && reviewCase) crumbs.push(reviewCase);
   const search = (e: FormEvent) => {
     e.preventDefault();
     if (!identity || !query.trim()) return;
@@ -109,11 +126,12 @@ export function Header({ identity, onLogout, route }: { identity?: Identity | nu
   };
   return (
     <header className={`header${identity ? "" : " login-header"}`}>
-      <span className="product"><span className="product-mark">AI</span><span>临床思维训练系统<small>AI DIGITAL PATIENT</small></span></span>
+      <span className="product"><Brand/></span>
       {identity && <nav className="breadcrumbs" aria-label="面包屑">
-        <span>{teacher ? "教师工作台" : "学生工作台"}</span>
-        {crumbs.map((item) => <span key={item}><Icon name="chevron" size={13}/>{item}</span>)}
+        <button className="header-icon" aria-label="工作台首页" onClick={() => navigate(home(identity))}><Icon name="home"/></button>
+        {crumbs.map((item, i) => <span key={item}>{i > 0 && <Icon name="chevron" size={13}/>}{item}</span>)}
       </nav>}
+      {reviewing && <span className="review-tools" id="review-tools"/>}
       {identity && <form className="global-search" onSubmit={search} role="search">
         <Icon name="search" size={17}/><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索病例" aria-label="搜索病例"/>
         <button aria-label="提交病例搜索" disabled={!query.trim()} title="搜索病例">↵</button>
@@ -162,7 +180,8 @@ export function App() {
   else if (section === "trainings" && canTrain(identity)) page = <MyTrainings filter={route.params.get("filter")} />;
   else if (section === "account" && identity.mode === "local") page = <Account identity={identity} />;
   else if (section === "teacher" && teacher) {
-    page = sub === "classes" && identity.mode === "local" ? <Classes classId={id} snapshots={route.params.get("tab") === "snapshots"} />
+    page = sub === "overview" ? <TeachingOverview local={identity.mode === "local"} />
+      : sub === "classes" && identity.mode === "local" ? <Classes classId={id} snapshots={route.params.get("tab") === "snapshots"} />
       : sub === "todo" && identity.mode === "local" ? <TodoCenter params={route.params} />
       : sub === "cases" ? <CaseManager key={route.params.toString()} selected={route.params.get("query") || undefined} />
       : sub === "feedback" ? <FeedbackReview key={route.params.toString()} params={route.params} />
@@ -170,29 +189,32 @@ export function App() {
       : <Dashboard params={route.params} />;
   }
   if (!page) {
-    window.location.replace("#" + home(identity));
+    window.location.replace("#" + (identity.mode === "local" ? (teacher ? "/teacher/classes" : "/tasks") : home(identity)));
     return null;
   }
   const groups = navFor(identity);
-  const active = (to: string) => current === to || current.startsWith(to + "/") || (to === "/trainings" && section === "training");
+  const active = (to: string) => (to === "/teacher/todo" && section === "teacher" && (sub === "scores" || sub === "feedback")) || current === to || current.startsWith(to + "/") || (to === "/trainings" && section === "training");
   const link = (item: NavItem) => (
     <a key={item.to} href={`#${item.to}`} aria-current={active(item.to) ? "page" : undefined}
       onClick={(e) => { e.preventDefault(); navigate(item.to); }}><Icon name={item.icon}/><span>{item.label}</span></a>
   );
   const name = identity.user.display_name || identity.user.username;
   return (
-    <div className="app">
+    <div className={`app clinical ${section} ${teacher ? "faculty" : "learner"} ${section === "teacher" && sub === "scores" ? "adjudication" : ""}`}>
       <aside className="nav">
         <button className="brand" onClick={() => navigate(home(identity))} aria-label="返回首页">
-          <span className="brand-symbol"><i/><i/></span>
-          <span><strong>临床思维训练系统</strong><small>AI DIGITAL PATIENT</small></span>
+          <Brand/>
         </button>
         <div className="nav-scroll">
           {groups.map((g) => <div className="nav-group" key={g.title}><div className="nav-title">{g.title}</div>{g.items.map(link)}</div>)}
         </div>
+        <Network/>
         <div className="nav-bottom">
-          {identity.mode === "local" && <button className="nav-settings" onClick={() => navigate("/account")}><Icon name="settings"/><span>系统设置</span></button>}
-          <div className="nav-user"><span className="nav-avatar">{name.slice(0, 1)}</span><span><strong>{name}</strong><small>{teacher ? "教师账号" : "学生账号"}{identity.mode === "demo" ? " · 演示" : ""}</small></span><button aria-label="结束当前会话" onClick={logout}><Icon name="logout" size={17}/></button></div>
+          <details className="profile-menu">
+            <summary className="nav-user"><span className="nav-avatar">{name.slice(0, 1)}</span><span><strong>{name}</strong><small>{teacher ? "教师" : "学生"}{identity.mode === "demo" ? " · 演示" : ""}</small></span><Icon name="chevron" size={17}/></summary>
+            <div>{identity.mode === "local" && <button className="nav-settings" onClick={() => navigate("/account")}><Icon name="settings"/>系统设置</button>}
+            <button className="nav-settings" aria-label="结束当前会话" onClick={logout}><Icon name="logout"/>退出登录</button></div>
+          </details>
         </div>
       </aside>
       <div className="app-shell">
@@ -203,4 +225,26 @@ export function App() {
       </div>
     </div>
   );
+}
+
+function TeachingOverview({ local }: { local: boolean }) {
+  const [counts, setCounts] = useState<Record<string, number>>();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (local) get<{ counts: Record<string, number> }>("/api/teacher/todo").then(r => setCounts(r.counts)).catch(() => setFailed(true));
+  }, [local]);
+  const links: [IconName, string, string, string][] = [
+    ["classes", "班级与任务", "组织课程、维护名单和布置任务", "classes"],
+    ["chart", "学情统计", "查看学习进度与五环节表现", "dashboard"],
+    ["cases", "病例管理", "查阅病例、量表与教学依据", "cases"],
+    ["score", "评分复核", "查看原始证据与教师裁定", "scores"],
+    ["feedback", "反馈复核", "核对教学反馈与发布状态", "feedback"],
+  ];
+  return <div className="stack-lg"><div className="page-title"><h1>教学总览</h1></div>
+    {local && <div className="overview-banner"><Icon name="todo" size={34}/><div><h3>待办中心</h3>
+      {counts ? `还有 ${Object.values(counts).reduce((x,y) => x+y,0)} 项教学待办` : failed ? "待办统计暂不可用" : "正在读取待办…"}</div>
+      <button className="btn btn-primary" onClick={() => navigate("/teacher/todo")}>查看待办</button></div>}
+    <div className="overview-links">{links.filter(l => local || l[3] !== "classes").map(([icon, title, detail, path]) =>
+      <button key={path} onClick={() => navigate("/teacher/" + path)}><Icon name={icon} size={28}/><strong>{title}</strong><span>{detail}</span></button>)}</div>
+  </div>;
 }

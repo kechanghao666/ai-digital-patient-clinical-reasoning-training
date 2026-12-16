@@ -233,6 +233,7 @@ try {
   await shot("practice-comparison");
   await page.getByRole("button",{name:"提异议"}).first().click();
   await page.getByRole("textbox",{name:"异议说明（教师复核时可见）"}).fill("请核对起病时间");
+  if (!metrics.baseline) await page.locator(".appeal-form .pick input").first().check();
   await page.getByRole("button",{name:"提交异议"}).click();
   await page.getByText("待教师处理",{exact:true}).waitFor();
   await page.getByRole("button",{name:"退出"}).click();
@@ -247,10 +248,30 @@ try {
   await page.locator("tr",{hasText:"请核对起病时间"}).getByRole("button",{name:"评分复核"}).click();
   await panel("学生异议").getByText("请核对起病时间",{exact:true}).waitFor();
   await page.getByLabel("整体裁定原因（仅教师可见）").fill("已核对训练记录");
+  let visualElapsed = 0;
+  if (!metrics.baseline) {
+    const visualStart = performance.now();
+    await page.locator(".dialogue .patient p").waitFor();
+    await page.getByLabel("我已逐项核对分数、封存前事件和适用量表").check();
+    for (const width of [2048, 1366, 1122, 820, 320, 390, 1440]) {
+      await page.setViewportSize({ width, height: width === 2048 ? 1152 : 900 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: `${OUT}/adjudication-${width}.png`, animations: "disabled", fullPage: width === 390 });
+      if (!await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)) throw Error("评分复核横向溢出：" + width);
+    }
+    await page.getByRole("button", {name:"查看证据详情",exact:false}).click();
+    await page.locator(".ev-located").getByText(/今天天气怎么样/).first().waitFor();
+    await page.getByRole("button", {name:"暂存并返回"}).click();
+    await page.locator("tr",{hasText:"请核对起病时间"}).getByRole("button",{name:"评分复核"}).click();
+    await page.getByText(/已恢复本标签页暂存/).waitFor();
+    step("恢复暂存必须重新确认", !await page.getByLabel("我已逐项核对分数、封存前事件和适用量表").isChecked());
+    step("暂存载入并保留教师备注", await page.getByLabel("整体裁定原因（仅教师可见）").inputValue() === "已核对训练记录");
+    visualElapsed = performance.now() - visualStart;
+  }
   await page.getByLabel("我已逐项核对分数、封存前事件和适用量表").check();
   await page.getByRole("button",{name:/保存(独立评分裁定|评分裁定)/}).click();
   await page.getByText("已由第 1 版裁定处理",{exact:true}).waitFor();
-  metrics.appeal_ms = Math.round(performance.now() - reviewStart);
+  metrics.appeal_ms = Math.round(performance.now() - reviewStart - visualElapsed);
   await page.getByRole("button",{name:"返回待办（保留班级）"}).click();
   await page.getByText(/暂无待办/).waitFor();
   step("同教师空班无该异议，原班处理后返回并清空", await page.getByLabel("班级",{exact:true}).inputValue() === klass.id);

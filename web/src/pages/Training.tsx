@@ -1,3 +1,4 @@
+import { Icon } from "../icons";
 import { evidenceOption, useExamNames } from "./trainingEvents";
 import { preferredEffort, preferredMinutes, profileKey, waitOptions } from "../preferences";
 import { useVoice } from "./Voice";
@@ -441,8 +442,8 @@ function Line({ event: e, examName, replay }: { event: TrainingEvent; replay: Re
   if (e.action === "ask") {
     const answer = e.result.answer || "";
     return <>
-      <div className="turn doctor"><span className="who">医生</span><span className="text">{e.intent}<span className="meta">#{e.seq}　{e.sim_time}分</span></span></div>
-      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who">患者{replay}</span><span className="text">{answer}</span></div>
+      <div className="turn doctor"><span className="who"><Icon name="user"/>医生</span><span className="text">{e.intent}<span className="meta">#{e.seq}　{e.sim_time}分</span></span></div>
+      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who"><Icon name="user"/>患者{replay}</span><span className="text">{answer}</span></div>
     </>;
   }
   const lines: [string, boolean?][] = [];

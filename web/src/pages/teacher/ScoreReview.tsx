@@ -1,6 +1,8 @@
+import { createPortal } from "react-dom";
+import { Icon, type IconName } from "../../icons";
 import { reviewReturn } from "./reviewNavigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ApiError, enc, get, mutate } from "../../api";
+import { ApiError, enc, get, getIdentity, mutate } from "../../api";
 import { navigate } from "../../App";
 import type { Appeal, AssessmentConditions, EffectiveConfig, ScoreSnapshot } from "../../types";
 import { STAGES } from "../../types";
@@ -14,6 +16,7 @@ interface TreatmentEvidence {
   封存时间分: number;
 }
 interface Record_ {
+  display_name?: string; class_name?: string;
   session_id: string; owner_id: string; case: { title: string; public_id: string; version: number };
   original_score: ScoreSnapshot; reviews: { revision: number; snapshot: ScoreSnapshot; reason: string; teacher_id: string; created_at: string }[];
   current_revision: number; appeals: Appeal[];
@@ -64,6 +67,20 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
   const loadSeq = useRef(0);
   const activeSession = useRef<string | null>(null);
 
+  const [editingScore, setEditingScore] = useState("");
+  const [draftNotice, setDraftNotice] = useState("");
+  const [conflict, setConflict] = useState(false);
+  const [toolsHost, setToolsHost] = useState<HTMLElement | null>(null);
+  useEffect(() => setToolsHost(document.getElementById("review-tools")), []);
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    const show = (detail: string) => window.dispatchEvent(new CustomEvent("review:case", { detail }));
+    show(record?.case.public_id || "");
+    return () => { show(""); };
+  }, [record]);
+  const draftKey = (r: Record_) => JSON.stringify(["adjudication", getIdentity()?.user.id, r.owner_id, r.session_id,
+    r.current_revision, r.appeals.find(a => a.status === "pending")?.appeal_id]);
+
   const load = async (owner: string, session: string): Promise<boolean | null> => {
     const seq = ++loadSeq.current;
     activeSession.current = session;
@@ -76,8 +93,16 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
       const current = r.reviews.length ? r.reviews[r.reviews.length - 1].snapshot : r.original_score;
       setRecord(r);
       setDecisions(current.items.map((i) => ({ item_id: i.item_id, score: i.score, reason: i.reason, evidence_event_ids: [...i.evidence_event_ids] })));
-      setSelectedItem(r.appeals.find(a => a.status === "pending")?.item_ids[0] || current.items[0]?.item_id || "");
-      setReason(""); setConfirmed(false);
+      setSelectedItem(r.appeals.find(a => a.status === "pending")?.item_ids[0] || r.appeals[r.appeals.length-1]?.item_ids[0] || current.items[0]?.item_id || "");
+      setReason(""); setConfirmed(false); setConflict(false); setEditingScore(""); setDraftNotice(""); setCollapsed(false);
+      try {
+        const draft = JSON.parse(sessionStorage.getItem(draftKey(r)) || "null");
+        if (draft && draft.decisions.length === current.items.length &&
+            current.items.every((item, i) => item.item_id === draft.decisions[i]?.item_id)) {
+          setDecisions(draft.decisions); setReason(draft.reason); setSelectedItem(draft.selectedItem);
+          setDraftNotice("已恢复本标签页暂存的裁定，请核对后保存。");
+        }
+      } catch { setDraftNotice("暂存内容无法读取，已载入上次保存的评分。"); }
       return true;
     } catch (e) {
       if (seq !== loadSeq.current) return null;
@@ -97,11 +122,10 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
   const locateEvidence = (itemId: string, ids: string[], index: number) => {
     if (!ids.length) return;
     const i = ((index % ids.length) + ids.length) % ids.length;
-    setSelectedItem(itemId);
+    setCollapsed(false); setSelectedItem(itemId);
     setLocated({ itemId, eventId: ids[i] });
     requestAnimationFrame(() => document.getElementById(`ev-${ids[i]}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
   };
-  const locatedIndex = (d: Decision) => located?.itemId === d.item_id ? d.evidence_event_ids.indexOf(located.eventId) : -1;
   const viewConsultation = () => { setLocated(null); document.getElementById("sealed-events")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   const save = () => record && run("save", async () => {
     const session = record.session_id;
@@ -114,62 +138,147 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
       });
     } catch (e) {
       if (activeSession.current !== session) return;
+      if (e instanceof ApiError && e.status === 409) setConflict(true);
       throw e;
     }
     if (activeSession.current !== session) return;
+    try { sessionStorage.removeItem(draftKey(record)); } catch { /* storage disabled */ }
+    window.dispatchEvent(new Event("review:saved"));
     setSaved({ session_id: session, text: `已保存评分裁定第 ${result.revision} 版。${result.notice}` });
     const refreshed = await load(record.owner_id, session);
     if (activeSession.current !== session) return;
     if (refreshed === false) setSaved({ session_id: session, stale: true, text: `已保存评分裁定第 ${result.revision} 版，但页面刷新失败，请重新载入确认。` });
   });
 
+  const pending = record?.appeals.find(a => a.status === "pending");
+  const back = () => navigate(reviewReturn(params));
+  const stash = () => {
+    if (!record) return;
+    try {
+      sessionStorage.setItem(draftKey(record), JSON.stringify({ decisions, selectedItem, reason }));
+      back();
+    } catch { setError("浏览器无法暂存，请保留此页并完成裁定。"); }
+  };
+  const adjust = (value: number) => {
+    setEditingScore("");
+    if (original) update(selectedIndex, { score: Math.min(original.max_score, Math.max(0, Math.round(value * 10) / 10)) });
+  };
+  const appeals = record?.appeals.filter(a => a.item_ids.includes(selectedItem)) || [];
+  const disputed = pending?.item_ids.includes(selectedItem);
+  const references = original?.evidence_event_ids || [];
+  const focusIds = references.length ? references : appeals.flatMap(a => a.evidence_event_ids);
+  const evidence = record?.events.filter(e => focusIds.includes(e.event_id)) || [];
+  const history = useRef<HTMLDetailsElement>(null);
+  const lookup = <Lookup params={params} onLoad={load} title="载入封存训练" />;
   return <div className="stack-lg score-review-page">
-    <div className="page-title"><div><h1>评分复核</h1><p className="page-subtitle">对照原始评分、真实事件与学生异议，形成独立教师裁定版本。</p></div><div className="row"><span className="tag">原始评分永久保留</span><button className="btn" onClick={() => navigate(reviewReturn(params))}>返回待办{params.get("class_id") ? "（保留班级）" : ""}</button></div></div>
-    <Lookup params={params} onLoad={load} title="载入封存训练" />
+    <h1 className={record ? "sr-only" : ""}>评分复核</h1>
+    {toolsHost && createPortal(<>
+      {record && <button className="header-icon" aria-label="历次裁定" title="历次裁定" onClick={() => {
+        if (history.current) { history.current.open = true; history.current.scrollIntoView({block:"center"}); }
+      }}><Icon name="history"/></button>}
+      {conflict && <button className="btn" onClick={() => record && load(record.owner_id, record.session_id)}>版本冲突 · 重新载入</button>}
+      <button className="btn back-todo" aria-label={params.get("class_id") ? "返回待办（保留班级）" : "返回待办"} onClick={back}><Icon name="arrow"/>{params.get("class_id") ? "返回班级待办" : "返回待办"}</button>
+    </>, toolsHost)}
+    <details className={record ? "lookup-loaded fold" : "lookup-open"} open={!record}>
+      <summary>查找其他封存训练</summary>{lookup}
+    </details>
     {error && <Msg tone="bad">{error}</Msg>}
+    {draftNotice && <Msg tone="warn">{draftNotice}</Msg>}
     {saved && <Msg tone={saved.stale ? "warn" : "ok"}>{saved.text}</Msg>}
     {record && <>
-      <section className="student-summary">
-        <div className="summary-person"><span className="summary-avatar">{record.owner_id.slice(0, 1).toUpperCase()}</span><div><strong>学生 {record.owner_id}</strong><span>训练 {record.session_id.slice(0, 12)}</span></div></div>
-        <div className="summary-case"><span>当前病例</span><strong>{record.case.public_id} · {record.case.title}</strong><small>版本 v{record.case.version} · 训练已封存</small></div>
-        <div className="summary-score"><span>原规则分</span><strong>{fmt(record.original_score.total_score)}<small> / {fmt(record.original_score.max_score)}</small></strong></div>
-        <div className="summary-score"><span>当前裁定</span><strong className="teal">{fmt(total)}<small> / {fmt(record.original_score.max_score)}</small></strong></div>
-        <span className={`status ${record.appeals.some((a) => a.status === "pending") ? "warn" : "ok"}`}>{record.appeals.some((a) => a.status === "pending") ? "异议待处理" : `已有 ${record.current_revision} 版裁定`}</span>
+      <section className="case-strip" aria-label="封存训练摘要">
+        <Fact icon="user" label="学生" value={record.display_name && record.display_name !== record.owner_id ? record.display_name : "学生 · " + record.owner_id.slice(0, 6)}/>
+        <Fact icon="classes" label="班级" value={record.class_name || "未关联班级"}/>
+        <Fact icon="tasks" label="病例" value={`${record.case.public_id} · v${record.case.version}`} title={record.case.title}/>
+        <Fact icon="lock" label="训练状态" value="训练已封存"/>
+        <Fact icon="chart" label="原规则分" value={`${fmt(record.original_score.total_score)}/${fmt(record.original_score.max_score)}`}/>
+        <Fact icon="todo" label="当前待办" value={pending ? "异议待处理" : record.current_revision ? "已裁定" : "待复核"} warn={!!pending}/>
       </section>
-      <div className="review-workbench">
-        <Panel title="五环节评分" flush className="rubric-navigation">
-          <div className="stage-score-list">{STAGES.map((stage) => {
-            const originals = record.original_score.items.filter((i) => i.stage === stage);
-            const originalScore = originals.reduce((n, i) => n + i.score, 0);
-            const maxScore = originals.reduce((n, i) => n + i.max_score, 0);
-            const currentScore = decisions.filter((d) => originals.some((i) => i.item_id === d.item_id)).reduce((n, d) => n + Number(d.score || 0), 0);
-            const active = original?.stage === stage;
-            return <div className={`stage-score-group ${active ? "active" : ""}`} key={stage}>
-              <button className="stage-score-head" onClick={() => { const first = originals[0]; if (first) setSelectedItem(first.item_id); }}><span><i/>{stage}</span><strong>{fmt(originalScore)}<small> / {fmt(maxScore)}</small></strong></button>
-              <div className="stage-progress"><i style={{ width: `${maxScore ? Math.min(100, originalScore / maxScore * 100) : 0}%` }}/></div>
-              {active && <div className="rubric-item-list">{originals.map((item) => <button key={item.item_id} className={item.item_id === selectedItem ? "selected" : ""} onClick={() => setSelectedItem(item.item_id)}><span>{descriptions[item.item_id] || item.item_id}</span><b>{item.score}/{item.max_score}</b></button>)}</div>}
-              {active && <div className="stage-current">裁定 {fmt(currentScore)} / {fmt(maxScore)}</div>}
-            </div>;
-          })}</div>
-          <div className="rubric-total"><span>原规则总分</span><strong>{fmt(record.original_score.total_score)}<small> / {fmt(record.original_score.max_score)}</small></strong></div>
+      <div className="adjudicate">
+        <Panel className="stage-rail" title="五环节评分" actions={<Hint text="展开环节选择评分项。这里显示封存时的原规则分。"/>}>
+          {STAGES.map((stage, index) => {
+            const items = record.original_score.items.filter(item => item.stage === stage);
+            const active = original?.stage === stage && !collapsed;
+            const score = items.reduce((sum,i) => sum + i.score,0);
+            const max = items.reduce((sum,i) => sum + i.max_score,0);
+            return <section key={stage} className={active ? "open" : ""}>
+              <button className="stage-toggle" aria-expanded={active} disabled={!items.length} onClick={() => {
+                setCollapsed(active);
+                if (original?.stage !== stage) setSelectedItem(items.find(i => pending?.item_ids.includes(i.item_id))?.item_id || items[0].item_id);
+              }}><i>{index+1}</i>{stage}<b>{fmt(score)}/{fmt(max)}</b>{items.some(i => pending?.item_ids.includes(i.item_id)) && <em aria-label="含异议"/>}<Icon name="chevron"/></button>
+              {active && items.map(item => <button className="criterion" key={item.item_id} aria-pressed={item.item_id === selectedItem}
+                onClick={() => setSelectedItem(item.item_id)} title={`原始分 ${item.score}/${item.max_score}`}>{descriptions[item.item_id] || item.item_id}</button>)}
+            </section>;
+          })}
+          <div className="summary-score">当前裁定合计 <strong className="teal">{fmt(total)} / {fmt(record.original_score.max_score)}</strong></div>
         </Panel>
-
-        <div className="review-evidence-column">
-          <Panel title={original ? `${original.stage} · ${descriptions[original.item_id] || original.item_id}` : "评分项"} actions={original && <span className="tag">原分 {original.score} / {original.max_score}</span>}>
-            {original && decision ? <div className="stack">
-              <div className={`original-rationale ${original.hit ? "hit" : "miss"}`}><strong>{original.hit ? "系统判分依据" : "失分原因"}</strong><p>{original.reason || "未提供判分理由"}</p>{original.improvement && <span>改进建议：{original.improvement}</span>}</div>
-              <div className="evidence-heading"><strong>原始事件证据</strong><span>{decision.evidence_event_ids.length} 条已引用</span></div>
-              <div className="selected-evidence-list">{decision.evidence_event_ids.length ? decision.evidence_event_ids.map((id, index) => {
-                const event = record.events.find((e) => e.event_id === id);
-                if (!event) return null;
-                return <button aria-label={`定位证据 ${index + 1}`} className={`evidence-snippet ${located?.eventId === id ? "active" : ""}`} key={id} onClick={() => locateEvidence(decision.item_id, decision.evidence_event_ids, index)}><span>事件 #{event.seq} · {event.sim_time} 分</span><strong>{event.question || event.exam || event.action}</strong>{event.answer && <p>患者：{event.answer}</p>}</button>;
-              }) : <div className="empty">本项尚未引用证据。{!original.hit && "可查看封存前事件补充依据。"}<div><button className="btn" onClick={viewConsultation}>查看完整记录</button></div></div>}</div>
-              {decision.evidence_event_ids.length > 1 && <div className="row"><button className="btn" onClick={() => locateEvidence(decision.item_id, decision.evidence_event_ids, locatedIndex(decision) - 1)}>上一条证据</button><button className="btn" onClick={() => locateEvidence(decision.item_id, decision.evidence_event_ids, locatedIndex(decision) + 1)}>下一条证据</button><span className="faint">{Math.max(1, locatedIndex(decision) + 1)} / {decision.evidence_event_ids.length}</span></div>}
-            </div> : <div className="empty">请选择左侧评分项。</div>}
-          </Panel>
-          {record.appeals.length > 0 && <Panel title="学生异议" actions={<span className={`status ${record.appeals.some((a) => a.status === "pending") ? "warn" : "ok"}`}>{record.appeals.some((a) => a.status === "pending") ? "待处理" : "已处理"}</span>}>
-            <div className="appeal-list">{record.appeals.map((appeal) => <article key={appeal.appeal_id}><div className="spread"><strong>异议 #{appeal.appeal_id}</strong><span className="faint">{appeal.item_ids.join("、")}</span></div><p>{appeal.message}</p>{appeal.resolved_revision != null && <p>已由第 {appeal.resolved_revision} 版裁定处理</p>}{appeal.evidence_event_ids.length > 0 && <button className="btn" onClick={() => locateEvidence(appeal.item_ids[0], appeal.evidence_event_ids, 0)}>定位学生证据</button>}</article>)}</div>
-          </Panel>}
+        <Panel className="evidence-desk" title="评分项与原始证据" actions={<Hint text="原始判分与教师引用分别保留。选择事件可定位到完整记录。"/>}>
+          {original && decision && <>
+            <article className="reason-box">
+              <div><i>{STAGES.findIndex(s => s === original.stage) + 1}</i><strong>{original.stage} · {descriptions[selectedItem] || selectedItem}</strong>
+                <span>原始分</span><b>{fmt(original.score)}<small>/{fmt(original.max_score)}</small></b>
+                {original.score < original.max_score && <em>失分点</em>}</div>
+              <p>判分理由：{original.reason || "未提供判分理由"}</p>
+              {original.improvement && <details><summary>改进建议</summary>{original.improvement}</details>}
+            </article>
+            <article className="source-box">
+              <div className="spread"><h3><Icon name="feedback"/>{references.length || !evidence.length ? "原始证据" : "学生引用证据"}</h3>
+                <span>证据定位 · {evidence.some(e => e.question) ? "问诊对话" : "训练记录"}</span></div>
+              <div className="dialogue" key={selectedItem}>{evidence.map(e => <button key={e.event_id} onClick={() => locateEvidence(selectedItem,[e.event_id],0)} aria-label={`定位证据 ${e.seq}`}>
+                <Speech event={e} text={e.question || e.exam || e.action}/>
+                {e.answer && <Speech patient event={e} text={e.answer}/>}
+              </button>)}
+              {!evidence.length && <p>本项没有引用封存前事件，可查阅完整记录。</p>}</div>
+              <button className="btn context-btn" onClick={viewConsultation}><Icon name="search"/>查看完整问诊上下文</button>
+            </article>
+            {appeals.map(a => <Panel key={a.appeal_id} className="objection" title="学生异议" actions={<time>{new Date(a.created_at * 1000).toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})}</time>}>
+              <p>{a.message}</p>
+              {a.resolved_revision != null && <p>已由第 {a.resolved_revision} 版裁定处理</p>}
+              {a.evidence_event_ids.map(id => {
+                const ev = record.events.find(e => e.event_id === id);
+                return ev && <div key={id} className="dispute-ref">关联证据： <button onClick={() => locateEvidence(selectedItem,[id],0)}>事件 #{ev.seq}</button> · 第 {ev.sim_time} 分钟
+                  <blockquote>{ev.question || ev.exam || ev.action} {ev.answer}</blockquote></div>;
+              })}
+              {a.evidence_event_ids.length > 0 && <button className="link-evidence" onClick={() => locateEvidence(selectedItem,a.evidence_event_ids,0)}>查看证据详情 ›</button>}
+            </Panel>)}
+            {pending && !disputed && <button className="btn" onClick={() => { setCollapsed(false); setSelectedItem(pending.item_ids[0]); }}>返回学生异议</button>}
+          </>}
+        </Panel>
+        <Panel title="教师裁定" className="ruling" actions={<Hint text="保存整份评分会同时处理本次待办异议。暂存仅在当前浏览器标签页有效。"/>}>
+          {original && decision && <fieldset className="decision-form" disabled={busy !== null}>
+            <div className="points">裁定得分
+              <button aria-label="减少一分" disabled={decision.score <= 0} onClick={() => adjust(decision.score-1)}>−</button>
+              <span><input id="decision-points" aria-label="裁定得分" type="number" step={0.1} min={0} max={original.max_score} value={decision.score} onChange={e => adjust(Number(e.target.value))}/> / {original.max_score}</span>
+              <button aria-label="增加一分" disabled={decision.score >= original.max_score} onClick={() => adjust(decision.score+1)}>＋</button>
+            </div>
+            <label>裁定结论<select className="input" value={editingScore === selectedItem ? "adjust" : decision.score === original.score ? "keep" : decision.score === original.max_score ? "full" : "adjust"}
+              onChange={e => {
+                setEditingScore("");
+                if (e.target.value === "keep") adjust(original.score);
+                else if (e.target.value === "full") adjust(original.max_score);
+                else { setEditingScore(selectedItem); document.getElementById("decision-points")?.focus(); }
+              }}>
+              <option value="keep">维持原判</option>
+              {original.score < original.max_score && <option value="full">{disputed ? "支持异议 · 调至满分" : "调至满分"}</option>}
+              <option value="adjust">调整得分</option>
+            </select></label>
+            <label>对学生可见说明<div className="counted"><textarea className="textarea" maxLength={600} value={decision.reason} onChange={e => update(selectedIndex, { reason:e.target.value })} placeholder="说明得分依据与需要改进之处"/><small>{decision.reason.length}/600</small></div></label>
+            <label>内部复核备注<div className="counted"><textarea aria-label="整体裁定原因（仅教师可见）" className="textarea" maxLength={1000} value={reason} onChange={e => setReason(e.target.value)} placeholder="请输入整体裁定原因（必填，仅教师可见）"/><small>{reason.length}/1000</small></div></label>
+            <div className="safety"><Icon name="score"/>保存后生成裁定版本 v{record.current_revision + 1}，保留原始评分与证据。</div>
+            <label className="check"><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)}/>我已逐项核对分数、封存前事件和适用量表</label>
+            {decisions.some(d => !d.reason.trim()) && <button className="btn" onClick={() => {
+              setCollapsed(false); setSelectedItem(decisions.find(d => !d.reason.trim())!.item_id);
+            }}>补填缺失的学生说明</button>}
+            <div className="save-row"><button className="btn btn-primary" aria-label="保存评分裁定" disabled={!confirmed || !reason.trim() || decisions.some(d => !d.reason.trim()) || conflict} onClick={save}><Icon name="tasks"/>{busy ? "保存中…" : "保存裁定"}</button>
+              <button className="btn" onClick={stash}>暂存并返回</button></div>
+          </fieldset>}
+        </Panel>
+      </div>
+      {original && decision && <div className="stack">
+            <details className="fold"><summary>引用证据 {decision.evidence_event_ids.length} 条</summary><div><Pick label="选择封存前事件" items={events} value={decision.evidence_event_ids} onChange={(v) => update(selectedIndex, { evidence_event_ids: v })}/></div></details>
+            {original.stage === "治疗" && record.treatment_evidence[original.item_id] && <div className="treatment-evidence"><strong>处置证据</strong><p>{record.treatment_evidence[original.item_id].已执行 ? `已执行「${record.treatment_evidence[original.item_id].处置}」` : `未见「${record.treatment_evidence[original.item_id].处置}」执行记录`}</p></div>}
+            {original.stage === "治疗" && record.model_comments["治疗"] && <p className="faint">模型原评语：{record.model_comments["治疗"]}</p>}
+      </div>}
           {pathway && <Panel title="处置路径复核" actions={<span className="tag">教学参考 · 不自动改分</span>}>
             <div className="stack">
               <p>{pathway.summary}</p>
@@ -184,30 +293,27 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
           <Panel title={`封存前事件（${record.events.length}）`} className="sealed-events-panel">
             <div className="stack sealed-events" id="sealed-events">{record.events.map((event) => <div key={event.event_id} id={`ev-${event.event_id}`} className={`event-row ${located?.eventId === event.event_id ? "ev-located" : ""}`}><strong>{digestLabel(event)}</strong>{event.answer && <p>答：{event.answer}</p>}{(event.exam_results as { name: string; result: string }[] | undefined)?.map((r) => <p key={r.name}>回报：{r.name}：{r.result}</p>)}{(event.clinical_updates as string[] | undefined)?.map((u) => <p className="warn-text" key={u}>{u}</p>)}</div>)}</div>
           </Panel>
-        </div>
-
-        <Panel title="教师裁定" actions={<span className="tag">v{record.current_revision + 1}</span>} className="decision-panel">
-          {original && decision ? <div className="stack decision-form">
-            <div className="decision-item-name"><span>当前评分项</span><strong>{descriptions[original.item_id] || original.item_id}</strong><small>{original.stage} · 原始得分 {original.score}/{original.max_score}</small></div>
-            <label className="field"><span>裁定得分（0–{original.max_score}）</span><div className="score-input"><input className="input num" type="number" step={0.1} min={0} max={original.max_score} value={decision.score} onChange={(e) => update(selectedIndex, { score: Math.min(original.max_score, Math.max(0, Number(e.target.value))) })}/><span>/ {original.max_score}</span></div></label>
-            <label className="field"><span>对学生可见说明</span><textarea className="textarea" maxLength={600} value={decision.reason} onChange={(e) => update(selectedIndex, { reason: e.target.value })} placeholder="说明得分依据与需要改进之处"/></label>
-            <details className="fold"><summary>引用证据 {decision.evidence_event_ids.length} 条</summary><div><Pick label="选择封存前事件" items={events} value={decision.evidence_event_ids} onChange={(v) => update(selectedIndex, { evidence_event_ids: v })}/></div></details>
-            {original.stage === "治疗" && record.treatment_evidence[original.item_id] && <div className="treatment-evidence"><strong>处置证据</strong><p>{record.treatment_evidence[original.item_id].已执行 ? `已执行「${record.treatment_evidence[original.item_id].处置}」` : `未见「${record.treatment_evidence[original.item_id].处置}」执行记录`}</p></div>}
-            {original.stage === "治疗" && record.model_comments["治疗"] && <p className="faint">模型原评语：{record.model_comments["治疗"]}</p>}
-            <div className="version-safety"><strong>独立版本保存</strong><p>保存后生成裁定 v{record.current_revision + 1}，不覆盖原始评分；分项说明对学生可见，请勿泄露参考诊断。</p></div>
-            <label className="field"><span>整体裁定原因（仅教师可见）</span><textarea className="textarea" maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="说明本次裁定的整体依据"/></label>
-            <label className="check"><input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)}/>我已逐项核对分数、封存前事件和适用量表</label>
-            <button className="btn btn-primary btn-lg" disabled={!confirmed || !reason.trim() || busy !== null} onClick={save}>{busy ? "正在保存裁定…" : "保存评分裁定"}</button>
-          </div> : <div className="empty">选择评分项后进行裁定。</div>}
-        </Panel>
-      </div>
       <div className="review-secondary">
         <Panel title="学生提交"><dl className="kv"><dt>诊断</dt><dd>{String((record.submissions.diagnosis as { diagnosis?: string } | null)?.diagnosis || "未提交")}</dd><dt>病历</dt><dd className="prewrap">{record.case_notes || "未填写"}</dd></dl></Panel>
         <div className="stack">
           {record.assessment_conditions && <details className="fold"><summary>考核条件与实际模型配置（开训时冻结）</summary><div><JsonView value={{ assessment: record.assessment_conditions, effective: record.effective_config }}/></div></details>}
-          <details className="fold"><summary>历次裁定与原始数据（只读）</summary><div><JsonView value={{ reviews: record.reviews, submissions: record.submissions }}/></div></details>
+          <details ref={history} className="fold"><summary>历次裁定与原始数据（只读）</summary><div><JsonView value={{ reviews: record.reviews, submissions: record.submissions }}/></div></details>
         </div>
       </div>
     </>}
   </div>;
+}
+
+function Fact({ icon, label, value, title, warn }: {icon: IconName; label:string; value:string; title?:string; warn?:boolean}) {
+  return <div className={warn ? "urgent" : ""} title={title || value}><Icon name={icon}/><div><span>{label}</span><strong>{value}</strong></div></div>;
+}
+
+function Hint({ text }: {text:string}) {
+  return <details className="hint"><summary aria-label="查看说明">i</summary><p>{text}</p></details>;
+}
+
+function Speech({ event, text, patient }: {event:Digest; text:string; patient?:boolean}) {
+  return <div className={patient ? "utterance patient" : "utterance"}><Icon name="user"/>
+    <div>事件 #{event.seq} · 第 {event.sim_time} 分钟 · {patient ? "数字病人" : event.question ? "学生" : "训练事件"}
+      <p>{text}</p></div></div>;
 }

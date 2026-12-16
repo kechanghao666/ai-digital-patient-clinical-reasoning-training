@@ -1,10 +1,11 @@
 import type { SVGProps } from "react";
 
-export type IconName = "home" | "tasks" | "library" | "history" | "classes" | "chart" | "todo" | "cases" | "score" | "feedback" | "settings" | "logout" | "search" | "bell" | "user" | "chevron" | "refresh" | "plus" | "arrow" | "clock" | "check" | "close";
+export type IconName = "lock" | "home" | "tasks" | "library" | "history" | "classes" | "chart" | "todo" | "cases" | "score" | "feedback" | "settings" | "logout" | "search" | "bell" | "user" | "chevron" | "refresh" | "plus" | "arrow" | "clock" | "check" | "close";
 
 export function Icon({ name, size = 18, ...props }: { name: IconName; size?: number } & Omit<SVGProps<SVGSVGElement>, "name">) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   const paths: Record<IconName, React.ReactNode> = {
+    lock: <><rect x="3" y="9" width="18" height="13" rx="2"/><path d="M7 9V6a5 5 0 0 1 10 0v3M12 14v3"/></>,
     home: <><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>,
     tasks: <><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></>,
     library: <><path d="M4 4h6v16H4zM14 4h6v16h-6zM10 6h4M10 18h4"/></>,
