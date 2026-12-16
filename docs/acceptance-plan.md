@@ -34,3 +34,10 @@
 | SIM-10 | CASE-005：开ex_abg，等20再等60，不执行取消动作 | 同上，核对时间与反馈定位 |
 | SIM-11 | CASE-001：首次问诊响应留存，原request_id与相同内容重放，再用同ID改内容 | 原重放不新增事件/推进状态，改内容返回冲突；记录每次输入、响应与前后版本 |
 | SIM-12 | CASE-002：封存前后各取快照；封存后尝试等待、开检查和治疗，再获取分数/反馈/回放 | 写入受控拒绝，原事件/模拟钟/分数不变，读取仍可用；按实际接口契约记录状态码 |
+
+
+## 合入后的申请正文
+
+维护者合入后，先核对主仓目录与实际合入版本，用合入记录地址替换下文括号内容，再在原 PR 或报名帖提交一次。
+
+> 申请验收课题 1「AI 数字病人临床思维训练」。成果 PR #254，合入记录：（填写主仓合入链接）。[固定安装源码](https://gitcode.com/kechanghao/AgentsHub/tree/3d0343adb1fa2d3decfaf2136888c6f57d3c87a8)、[部署步骤](https://gitcode.com/kechanghao/AgentsHub/blob/3d0343adb1fa2d3decfaf2136888c6f57d3c87a8/docs/deployment.md)、[测试与复算](https://gitcode.com/kechanghao/AgentsHub/blob/3d0343adb1fa2d3decfaf2136888c6f57d3c87a8/docs/test-report.md)、[演示及截图](https://gitcode.com/kechanghao/AgentsHub/blob/3d0343adb1fa2d3decfaf2136888c6f57d3c87a8/docs/evidence/2026-12-16-delivery/README.md)。五专科均有闭环记录；评分对照现有材料使用合成师生角色，请按活动组确认的适用范围核验。可配合现场随机病例、问答抽检和独立部署。
