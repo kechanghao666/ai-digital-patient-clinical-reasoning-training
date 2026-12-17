@@ -1,5 +1,7 @@
 # 测试报告
 
+[137 例深度情境、病程和复查、星火双批与语音原始识别](evidence/deep-cases/README.md)
+
 [产品改进复测：六例深度练习、137 例星火广度、师生工作台、语音与部署](evidence/product-maturity/README.md) · [脱敏数据](evidence/product-maturity/metrics.json)。以下按原版本保留。
 
 ## 即时报告及师生流程复验

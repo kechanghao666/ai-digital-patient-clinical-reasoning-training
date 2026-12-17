@@ -271,13 +271,15 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 
 ### 专科病例双智能体隔离复验
 
+内置专科练习及深度情境按应用版本加载。更新 `specialty_cases.tsv`、`deep_histories.tsv` 或相关规则后，同步重启 API 和 MCP 进程；不要只更新一端。教师病例文件在工具绑定回合时重新读取。
+
 本机自动复验（在已配置服务环境的项目根目录执行）：
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 scripts/check_specialty_rounds.py --local-live
 ```
 
-该命令使用本机 5013 端口，优先使用进程环境中的角色，没有时从下方示例角色文件补齐。每批单独启动临时 MCP，默认使用 streamable-http；平台登记 SSE 时设置 MCP_TRANSPORT=sse。先跑 SIM-0405 基础版，验证 12 次问诊和 1 次反馈真实回执，再分别运行基础、进阶和六例深度情境三批。任一批失败即停止，结果写入 local-only/specialty-live- 开头的独立目录。预检缺授权时不创建结果目录。仅做离线单例自检可用 `python scripts/check_specialty_rounds.py 新文件.json --smoke`，该结果不计入真实回执。
+该命令使用本机 5013 端口，优先使用进程环境中的角色，没有时从下方示例角色文件补齐。每批单独启动临时 MCP，默认使用 streamable-http；平台登记 SSE 时设置 MCP_TRANSPORT=sse。先跑 SIM-0405 基础版，验证 12 次问诊和 1 次反馈真实回执，再分别运行基础、进阶和深度情境三批，每批 137 例（5 个核心病例在进阶批沿用基础版本）。任一批失败即停止，结果写入 local-only/specialty-live- 开头的独立目录。预检缺授权时不创建结果目录。仅做离线单例自检可用 `python scripts/check_specialty_rounds.py 新文件.json --smoke`，该结果不计入真实回执。
 
 本机 Nexent v2.8.4 的两个授权入口：
 
@@ -292,6 +294,7 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 $env:NEXENT_BASE_URL = "http://127.0.0.1:5013"
 python scripts/check_specialty_rounds.py local-only/live-basic.json --live --start-mcp --roles-file local-only/shared-1216-run/shared-roles.env
 python scripts/check_specialty_rounds.py local-only/live-advanced.json --live --start-mcp --advanced --roles-file local-only/shared-1216-run/shared-roles.env
+python scripts/check_specialty_rounds.py local-only/live-challenge.json --live --start-mcp --challenge --roles-file local-only/shared-1216-run/shared-roles.env
 ```
 
-上例使用本机已有角色文件，其他环境用自己的路径，或已注入角色和协议时省去 --roles-file 参数。脚本仅加载角色与协议，环境变量优先。每次用新输出路径。--start-mcp 在回环地址启动测试 MCP，与应用共享同一临时训练库和回合库，退出时停止服务。若端口已占用，不要停止正式服务；改用平台已登记的独立测试端口并设置 MCP_PORT。每次检查 137 例，全部通过须包含 1,589 次问诊与 137 次反馈的真实回执。预检失败不降级为模拟运行。
+上例使用本机已有角色文件，其他环境用自己的路径，或已注入角色和协议时省去 --roles-file 参数。脚本仅加载角色与协议，环境变量优先。每次用新输出路径。--start-mcp 在回环地址启动测试 MCP，与应用共享同一临时训练库和回合库，退出时停止服务。若端口已占用，不要停止正式服务；改用平台已登记的独立测试端口并设置 MCP_PORT。每次检查 137 例，基础、进阶各需 1,589 次问诊，深度情境需 2,007 次；各批还需 137 次反馈的真实回执。预检失败不降级为模拟运行。

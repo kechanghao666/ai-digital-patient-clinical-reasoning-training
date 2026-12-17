@@ -1,0 +1,667 @@
+{
+  "synthetic": true,
+  "results": {
+    "sherpa-onnx-whisper-small": [
+      {
+        "count": 20,
+        "exact": 11,
+        "edits": 19,
+        "characters": 156
+      },
+      {
+        "count": 20,
+        "exact": 7,
+        "edits": 29,
+        "characters": 191
+      },
+      {
+        "count": 40,
+        "exact": 18,
+        "edits": 48,
+        "characters": 347
+      }
+    ],
+    "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": [
+      {
+        "count": 20,
+        "exact": 15,
+        "edits": 9,
+        "characters": 156
+      },
+      {
+        "count": 20,
+        "exact": 14,
+        "edits": 8,
+        "characters": 191
+      },
+      {
+        "count": 40,
+        "exact": 29,
+        "edits": 17,
+        "characters": 347
+      }
+    ]
+  },
+  "rows": [
+    {
+      "reference": "你哪里不舒服",
+      "sha256": "804a66e8dfc982bf290bf981334901c4b12eecf724030981f0a6b18cf7dfa8fc",
+      "sherpa-onnx-whisper-small": {
+        "text": "你哪里不舒服?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "你哪里不舒服",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "这种情况持续多久了",
+      "sha256": "49ee47ec2b28af2e5a253cfa1a29098e3b6ed2a93dae9f0dec9344ca9381d7f6",
+      "sherpa-onnx-whisper-small": {
+        "text": "这种情况持续多久了",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "这种情况持续多久了",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "胸痛的时候出汗吗",
+      "sha256": "829501a3fed66aee7cc44ed62a28bb08363ca9c887672f523f2499ad0e97d4aa",
+      "sherpa-onnx-whisper-small": {
+        "text": "胸痛的是后出汗麻",
+        "edits": 3
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "胸痛的是后出汗麻",
+        "edits": 3
+      }
+    },
+    {
+      "reference": "休息后能缓解吗",
+      "sha256": "6e4287f3ce2c2ab65c4b131599d7837b8061603f9fd6958d8398f8f43cd69245",
+      "sherpa-onnx-whisper-small": {
+        "text": "休息后能缓解吗",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "休息后能缓解吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "疼痛会转移到右下腹吗",
+      "sha256": "52d67428286c45a306979c7ec49ce063ad8eb474c36412e7be4c6eaa1b6cee32",
+      "sherpa-onnx-whisper-small": {
+        "text": "疼痛会转一道右下腹麻",
+        "edits": 3
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "疼痛会转移到右下腹吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "有没有恶心呕吐",
+      "sha256": "2ee8244d4d1f336ef6c53ef6135f7ea8da5faca8ba4d8125953e06a1d3e8f80d",
+      "sherpa-onnx-whisper-small": {
+        "text": "有没有恶心呕吐?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "有没有恶心呕吐",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "昨晚睡得好吗",
+      "sha256": "d9c43f9ceb3755d53726c02786e9d39ebdfdd4f1b0261ac06ee229e2d21a76ba",
+      "sherpa-onnx-whisper-small": {
+        "text": "昨晚睡得好吗?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "昨晚睡得好吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "以前做过手术吗",
+      "sha256": "5f0b3b716b25ffdbf293b19ba7428ca73dadd51dd7f592972d3167c317dcd74f",
+      "sherpa-onnx-whisper-small": {
+        "text": "以前做过手术吗?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "以前做过手术吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "今天几点开始说话不清楚",
+      "sha256": "6df48c2b7c81f428d2e640c0c495094fe73f1df29f5ce9630755d34e6602087c",
+      "sherpa-onnx-whisper-small": {
+        "text": "今天即点开始说话不清楚",
+        "edits": 1
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "今天几点开始说话不清楚",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "有没有心房颤动",
+      "sha256": "14e3093925136b4b29456c722666c4c12f9e9f8bb40d6b1fed9a888e69fe1c82",
+      "sherpa-onnx-whisper-small": {
+        "text": "有没有心房颤动",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "有没有心房颤动",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "吃过抗凝药吗",
+      "sha256": "b096af94097068e99b159ffbb741047b2a8f3b961387b5d1511b6c08d4a5e6f8",
+      "sherpa-onnx-whisper-small": {
+        "text": "吃过抗凝药吗?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "吃过抗凝药吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "有没有服用华法林",
+      "sha256": "fa6c2b3564ad476a88fd1147bc32c8c823b8d5b68fcc3d4cb1f4589371c4c049",
+      "sherpa-onnx-whisper-small": {
+        "text": "又没有服用华法灵",
+        "edits": 2
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "又没有服用华法灵",
+        "edits": 2
+      }
+    },
+    {
+      "reference": "最高体温是多少度",
+      "sha256": "7e4a31d9016c684d8af778250a9c3bfab8b4e5dc5260690e52229d8c10791562",
+      "sherpa-onnx-whisper-small": {
+        "text": "最高体温是多少度",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "最高体温是多少度",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "走路的时候会气短吗",
+      "sha256": "987020f055ddbf2d6eed0c966f92dcd62f91eb3460a4cd13f17afad89b31db72",
+      "sherpa-onnx-whisper-small": {
+        "text": "走路的时候会气短吗",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "走路的时候会气短吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "咳嗽有没有痰",
+      "sha256": "b585b359dd30d2d97346125dba4bb17aac607d2eeca5b6ca0082c1bd6f418ae8",
+      "sherpa-onnx-whisper-small": {
+        "text": "咳嗽有没有台",
+        "edits": 1
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "咳嗽有没有痰",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "有没有慢性支气管炎",
+      "sha256": "00e8cd4a5093e8b70e81a465ef160a00750ab54a288e243efc8917ea218c1a0a",
+      "sherpa-onnx-whisper-small": {
+        "text": "又没有慢性支气管炎",
+        "edits": 1
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "又没有慢性支气管炎",
+        "edits": 1
+      }
+    },
+    {
+      "reference": "最近是不是喝水特别多",
+      "sha256": "c81cb023c20ca9fb4b649f04bb39c551501571674606f5e97ce8a1eed0c7a8ea",
+      "sherpa-onnx-whisper-small": {
+        "text": "最近是不是喝水特别多?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "最近是不是喝水特别多",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "小便次数增加了吗",
+      "sha256": "432aad849f2b07a270fa001eca9e34b735a2fe9505d53662c9b534276ba2ddb4",
+      "sherpa-onnx-whisper-small": {
+        "text": "教辨次数登家了吗",
+        "edits": 4
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "狡辩次数增加了吗",
+        "edits": 2
+      }
+    },
+    {
+      "reference": "胰岛素停了几天",
+      "sha256": "ec4d3826948478a4a525486a697c32e176a5d4da52239d4849f3f5fdadf5ef37",
+      "sherpa-onnx-whisper-small": {
+        "text": "已倒数停了几天",
+        "edits": 3
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "胰岛素停了几天",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "有没有药物过敏",
+      "sha256": "f6b7a31c9c48d201c826cf63a08888a3a3c0d9cabd7c794596dc7d18f8f1ffab",
+      "sherpa-onnx-whisper-small": {
+        "text": "有没有教物过敏?",
+        "edits": 1
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "有没有效物过敏",
+        "edits": 1
+      }
+    },
+    {
+      "reference": "平时有没有吃降压药",
+      "sha256": "33ff7cc619f81ce3f4e16238b9abcc286dd64f4b486fec714cf60215224a5070",
+      "sherpa-onnx-whisper-small": {
+        "text": "平时有没有吃酱压药",
+        "edits": 1
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "平时有没有吃降压药",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "喘不上气是从什么时候开始的",
+      "sha256": "cea67e0564668481cee21e29335b6db8d7e1d96d19ca21615f7d16a8647acb75",
+      "sherpa-onnx-whisper-small": {
+        "text": "算步上气势从什么时候开始",
+        "edits": 4
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "喘不上气势从什么时候开始的",
+        "edits": 1
+      }
+    },
+    {
+      "reference": "这两天量过血压吗",
+      "sha256": "6b04c88e729041be7088aa174a19341ea6874572d9eb8d4354cf4e9838453826",
+      "sherpa-onnx-whisper-small": {
+        "text": "这两天两过血牙马",
+        "edits": 3
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "这两天亮过血压麻",
+        "edits": 2
+      }
+    },
+    {
+      "reference": "咳出来的是黄痰还是白痰",
+      "sha256": "7c47cc71abd8a728750ec64e2d3d79557e9376d8b8470ae49665421b84da1b5c",
+      "sherpa-onnx-whisper-small": {
+        "text": "刻出来的是黄毯还是白毯",
+        "edits": 3
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "磕出来的是黄痰还是白檀",
+        "edits": 2
+      }
+    },
+    {
+      "reference": "服药以后有没有头晕",
+      "sha256": "b83104956cf609a5503c0c16205285ec70e0e13231934205673beb2f08051c5f",
+      "sherpa-onnx-whisper-small": {
+        "text": "不要以后有没有头晕",
+        "edits": 2
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "服药以后有没有头晕",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "以前打过青霉素吗",
+      "sha256": "ec85e4ea75fbbee7e24e7c6286f158d1ddece85a4bbb355c7a5cf09b84503d63",
+      "sherpa-onnx-whisper-small": {
+        "text": "以前打过青梅树吗?",
+        "edits": 2
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "以前打过青霉素吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "最近脚踝肿不肿",
+      "sha256": "3d46fb0d4a40c39d21d6d69c1a883a22b5d6b4353743a0bbdfc4bad53a20345c",
+      "sherpa-onnx-whisper-small": {
+        "text": "最近脚踝踪步踪",
+        "edits": 3
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "最近脚踝肿不肿",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "吃东西以后肚子还疼吗",
+      "sha256": "c1d140572f903b6825a780dbc8e91fb16c6ed947ef6cb675a339bdc3899389f4",
+      "sherpa-onnx-whisper-small": {
+        "text": "吃东西以后肚子还疼吗?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "吃东西以后肚子还疼吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "您说的是左边还是右边",
+      "sha256": "e8bf9827a8fdf146f7193fd5b25674caee1aae1b0d49270f1abdcc4ba2eba247",
+      "sherpa-onnx-whisper-small": {
+        "text": "您说的是左边还是右边?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "您说的是左边还是右边",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "平时每天用几次胰岛素",
+      "sha256": "0eecadd068aa52042cb7ce61438400ba2e6e33171003652016934651924c6f32",
+      "sherpa-onnx-whisper-small": {
+        "text": "平时每天用以次仪导诉",
+        "edits": 4
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "平时每天用一次胰岛素",
+        "edits": 1
+      }
+    },
+    {
+      "reference": "今天早上有没有发烧",
+      "sha256": "bc38c154e9bca6e56f1398dbdd5f337c398718bea82ce522a0ab3ec51187a428",
+      "sherpa-onnx-whisper-small": {
+        "text": "今天早上有没有发烧",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "今天早上有没有发烧",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "最近小便的颜色有变化吗",
+      "sha256": "e4f0776628c538779596b0dd4903217d733e7473a3cc30f26b293d527ada544e",
+      "sherpa-onnx-whisper-small": {
+        "text": "最近小辨的颜色有变化吗?",
+        "edits": 1
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "最近小便的颜色有变化吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "走几步就得停下来吗",
+      "sha256": "bf674d67e8213192ab70ceffec18d68cf4f5b37901a377cfe4f32a4d0404d139",
+      "sherpa-onnx-whisper-small": {
+        "text": "走几步就的停下来吗?",
+        "edits": 1
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "走几步就得停下来吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "之前有没有出现过心悸",
+      "sha256": "c3d779638d1f6a202a9769000a7d429e14798a73366b37a2896dc524a51b525b",
+      "sherpa-onnx-whisper-small": {
+        "text": "之前有没有出现过心脊",
+        "edits": 1
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "之前有没有出现过心机",
+        "edits": 1
+      }
+    },
+    {
+      "reference": "是不是从昨天晚上开始疼的",
+      "sha256": "3a44fad33932b9c510df0df8d07d48d401a6edd1bb30876649da96e530dfd493",
+      "sherpa-onnx-whisper-small": {
+        "text": "是不是从昨天晚上开始疼的?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "是不是从昨天晚上开始疼的",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "有没有吃过二甲双胍",
+      "sha256": "36a3336a58fce2ad5bdbf2cc92abec5014e9ead0793e6ecf8898bf373e6389b2",
+      "sherpa-onnx-whisper-small": {
+        "text": "又没有吃过二甲双瓜",
+        "edits": 2
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "又没有吃过二甲双胍",
+        "edits": 1
+      }
+    },
+    {
+      "reference": "能说说你最担心什么吗",
+      "sha256": "80364c21a6e2f5b466165a51a819f0aa4d99aa493a84c96e30bc986c30a00a54",
+      "sherpa-onnx-whisper-small": {
+        "text": "能说说你最担心什么吗?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "能说说你最担心什么吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "您平时对什么东西过敏",
+      "sha256": "d752b55ea9879aed410e6b077f8cd41cc3b4ddd671dcfdf979d3acf003d5d461",
+      "sherpa-onnx-whisper-small": {
+        "text": "您平时对咱们东西过敏",
+        "edits": 2
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "您平时对什么东西过敏",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "这次出血比平时多吗",
+      "sha256": "8060eb4740d2a0c48ea02713b46dbcdee0417d08467c17b19184b6e9f816b360",
+      "sherpa-onnx-whisper-small": {
+        "text": "这次出血比平时多吗",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "这次出血比平时多吗",
+        "edits": 0
+      }
+    },
+    {
+      "reference": "最近胃口好不好",
+      "sha256": "09a8b7383f6ecd77e35be06667166379cee855e50fd4f7152f6bdc3f71441f5f",
+      "sherpa-onnx-whisper-small": {
+        "text": "最近胃口好不好?",
+        "edits": 0
+      },
+      "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+        "text": "最近胃口好不好",
+        "edits": 0
+      }
+    }
+  ],
+  "without_padding_in_same_order": {
+    "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17": {
+      "exact": 29,
+      "edits": 19,
+      "transcripts": [
+        "你哪里不舒服",
+        "这种情况持续多久了",
+        "胸痛的是后出汗麻",
+        "休息后能缓解吗",
+        "疼痛会转移到右下腹吗",
+        "有没有恶心呕吐",
+        "昨晚睡得好吗",
+        "以前做过手术吗",
+        "今天几点开始说话不清楚",
+        "有没有心房颤动",
+        "吃过抗凝药吗",
+        "又没有服用华法灵",
+        "最高体温是多少度",
+        "走路的时候会气短吗",
+        "咳嗽有没有痰",
+        "又没有慢性支气管炎",
+        "最近是不是喝水特别多",
+        "狡辩次数增加了吗",
+        "胰岛素停了几天",
+        "有没有效物过敏",
+        "平时有没有吃降压药",
+        "喘不上气势从什么时候开始的",
+        "这两天亮过靴压麻",
+        "磕出来的是黄檀还是白檀",
+        "服药以后有没有头晕",
+        "以前打过青霉素吗",
+        "最近脚踝肿不肿",
+        "吃东西以后肚子还疼吗",
+        "您说的是左边还是右边",
+        "平时每天用一次胰岛素",
+        "今天早上有没有发烧",
+        "最近小便的颜色有变化吗",
+        "走几步就得停下来吗",
+        "之前有没有出现过心机",
+        "是不是从昨天晚上开始疼的",
+        "又没有吃过二甲双胍",
+        "能说说你最担心什么吗",
+        "您平时对什么东西过敏",
+        "这次出血比平时多吗",
+        "最近胃口好不好"
+      ]
+    },
+    "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09": {
+      "exact": 25,
+      "edits": 23,
+      "transcripts": [
+        "你哪里不舒服",
+        "这种情况持续多久了",
+        "胸痛的是后出汗麻",
+        "休息后能缓解吗",
+        "疼痛会转移到右下腹麻",
+        "有没有恶心呕吐",
+        "昨晚睡得好吗",
+        "以前做过手术吗",
+        "今天几点开始说话不清楚",
+        "有没有心房颤动",
+        "吃过抗宁药吗",
+        "又没有服用华法灵",
+        "最高体温是多少度",
+        "走路的时候会气短吗",
+        "咳嗽有没有痰",
+        "又没有慢性支气管炎",
+        "最近是不是喝水特别多",
+        "狡变次数增加了吗",
+        "胰岛素停了几天",
+        "有没有效物过敏",
+        "平时有没有吃降压药",
+        "算不上气势从什么时候开始的",
+        "这两天亮过血压麻",
+        "磕出来的是黄痰还是白毯",
+        "服药以后有没有头晕",
+        "以前打过青霉素嘛",
+        "最近脚踝肿不肿",
+        "吃东西以后肚子还疼吗",
+        "您说的是左边还是右边",
+        "平时每天用一次胰岛素",
+        "今天早上有没有发烧",
+        "最近小便的颜色有变化吗",
+        "走几步就得停下来吗",
+        "之前有没有出现过心机",
+        "是不是从昨天晚上开始疼的",
+        "又没有吃过二甲双瓜",
+        "能说说你最担心什么吗",
+        "您平时对什么东西过敏",
+        "这次出现比平时多吗",
+        "最近胃口好不好"
+      ]
+    },
+    "sherpa-onnx-whisper-small": {
+      "exact": 18,
+      "edits": 48,
+      "transcripts": [
+        "你哪里不舒服?",
+        "这种情况持续多久了",
+        "胸痛的是后出汗麻",
+        "休息后能缓解吗",
+        "疼痛会转一道右下腹麻",
+        "有没有恶心呕吐?",
+        "昨晚睡得好吗?",
+        "以前做过手术吗?",
+        "今天即点开始说话不清楚",
+        "有没有心房颤动",
+        "吃过抗凝药吗?",
+        "又没有服用华法灵",
+        "最高体温是多少度",
+        "走路的时候会气短吗",
+        "咳嗽有没有台",
+        "又没有慢性支气管炎",
+        "最近是不是喝水特别多?",
+        "教辨次数登家了吗",
+        "已倒数停了几天",
+        "有没有教物过敏?",
+        "平时有没有吃酱压药",
+        "算步上气势从什么时候开始",
+        "这两天两过血牙马",
+        "刻出来的是黄毯还是白毯",
+        "不要以后有没有头晕",
+        "以前打过青梅树吗?",
+        "最近脚踝踪步踪",
+        "吃东西以后肚子还疼吗?",
+        "您说的是左边还是右边?",
+        "平时每天用以次仪导诉",
+        "今天早上有没有发烧",
+        "最近小辨的颜色有变化吗?",
+        "走几步就的停下来吗?",
+        "之前有没有出现过心脊",
+        "是不是从昨天晚上开始疼的?",
+        "又没有吃过二甲双瓜",
+        "能说说你最担心什么吗?",
+        "您平时对咱们东西过敏",
+        "这次出血比平时多吗",
+        "最近胃口好不好?"
+      ]
+    }
+  }
+}
