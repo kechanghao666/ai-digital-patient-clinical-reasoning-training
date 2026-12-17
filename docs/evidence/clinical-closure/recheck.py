@@ -14,7 +14,7 @@ def load(name):
 
 cases = [f"CASE-{i:03d}" for i in range(1, 6)]
 answers = load("answers.json")
-assert list(answers) == ["review", "control", "novel", "blind", "revised"]
+assert list(answers) == ["review", "control", "novel", "blind", "revised", "final-sample", "last"]
 for name, rows in answers.items():
     assert [r["c"] for r in rows] == [case for case in cases for _ in range(4)]
     assert all(r["http"] == 200 and r["answer"] and 0 <= r["apiMs"] <= r["ms"] for r in rows)
@@ -30,6 +30,18 @@ for index, expected, excluded in [
 ]:
     answer = answers["revised"][index - 1]["answer"]
     assert expected in answer and excluded not in answer, index
+
+assert [r["q"] for r in answers["final-sample"]] == [r["q"] for r in answers["last"]]
+expected = ("压榨", "左肩", "没有吐", "一包", "肚脐", "右下腹", "咳嗽时更明显", "没有腹泻",
+            "9点半", "右手", "哥哥", "没有吃抗凝药", "39", "黄绿", "没有血丝", "没用过抗生素",
+            "一直打胰岛素", "停了两天", "HI", "三四斤")
+for group in ("final-sample", "last"):
+    rows = answers[group]
+    misses = [i for i, (row, key) in enumerate(zip(rows, expected, strict=True), 1)
+              if key not in row["answer"]]
+    print(group, "missing key phrases", misses, "selection retry ms",
+          [r["selection_retry_ms"] for r in rows if r["selection_retry_ms"] is not None])
+    assert misses == ([1, 11] if group == "final-sample" else [])
 
 batches = load("feedback.json")
 assert len(batches) == 3

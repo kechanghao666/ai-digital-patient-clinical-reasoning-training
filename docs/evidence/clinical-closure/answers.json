@@ -908,5 +908,409 @@
       "apiMs": 2286,
       "http": 200
     }
+  ],
+  "final-sample": [
+    {
+      "c": "CASE-001",
+      "q": "你疼的感觉像是被什么压住了吗？",
+      "answer": "您说的这个，我没太留意，不敢乱说。",
+      "source": "本地应答",
+      "ms": 79,
+      "apiMs": 64,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-001",
+      "q": "是不是会往左肩那边跑？",
+      "answer": "疼痛向左肩和左上肢放射。",
+      "source": "Nexent 选取事实",
+      "ms": 2205,
+      "apiMs": 2203,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-001",
+      "q": "当时有没有吐啊？",
+      "answer": "没有吐。",
+      "source": "Nexent 选取事实",
+      "ms": 2639,
+      "apiMs": 2638,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-001",
+      "q": "一天大概抽多少烟呢？",
+      "answer": "每天一包。",
+      "source": "Nexent 选取事实",
+      "ms": 6062,
+      "apiMs": 6061,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-002",
+      "q": "刚开始肚子在哪儿痛？",
+      "answer": "一开始是肚脐周围隐隐作痛。",
+      "source": "Nexent 选取事实",
+      "ms": 2313,
+      "apiMs": 2296,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-002",
+      "q": "之后换位置了吗？",
+      "answer": "后来逐渐转移到右下腹。",
+      "source": "Nexent 选取事实",
+      "ms": 2146,
+      "apiMs": 2143,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-002",
+      "q": "一咳嗽肚子会更疼吗？",
+      "answer": "走路或咳嗽时更明显。",
+      "source": "Nexent 选取事实",
+      "ms": 2169,
+      "apiMs": 2168,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-002",
+      "q": "这几天拉肚子没？",
+      "answer": "没有腹泻。",
+      "source": "Nexent 选取事实",
+      "ms": 2017,
+      "apiMs": 2016,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-003",
+      "q": "几点开始说话含糊的？",
+      "answer": "是上午9点半发生的，我记得很清楚。",
+      "source": "Nexent 选取事实",
+      "ms": 2374,
+      "apiMs": 2357,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-003",
+      "q": "哪边的手握不住东西？",
+      "answer": "右手拿不住东西。",
+      "source": "Nexent 选取事实",
+      "ms": 2180,
+      "apiMs": 2179,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-003",
+      "q": "亲属里有得过脑卒中的吗？",
+      "answer": "这个我没太注意，说不好。",
+      "source": "本地应答",
+      "ms": 38,
+      "apiMs": 36,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-003",
+      "q": "平时吃过抗凝药没有？",
+      "answer": "没有吃抗凝药。",
+      "source": "Nexent 选取事实",
+      "ms": 2148,
+      "apiMs": 2147,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-004",
+      "q": "发烧最高到多少度了？",
+      "answer": "最高体温39℃。",
+      "source": "Nexent 选取事实",
+      "ms": 2160,
+      "apiMs": 2141,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-004",
+      "q": "你咳的痰是什么颜色？",
+      "answer": "咳黄绿色的痰。",
+      "source": "Nexent 选取事实",
+      "ms": 2278,
+      "apiMs": 2277,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-004",
+      "q": "有咳出来血丝吗？",
+      "answer": "痰里也没有血丝。",
+      "source": "Nexent 选取事实",
+      "ms": 2261,
+      "apiMs": 2260,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-004",
+      "q": "发病后吃过抗菌药吗？",
+      "answer": "没用过抗生素。",
+      "source": "Nexent 选取事实",
+      "ms": 4022,
+      "apiMs": 4020,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-005",
+      "q": "你平时是怎么控制血糖的？",
+      "answer": "一直打胰岛素。",
+      "source": "Nexent 选取事实",
+      "ms": 2175,
+      "apiMs": 2159,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-005",
+      "q": "那停打了几天呢？",
+      "answer": "胰岛素自己停了两天。",
+      "source": "Nexent 选取事实",
+      "ms": 13594,
+      "apiMs": 13593,
+      "http": 200,
+      "selection_retry_ms": 11438
+    },
+    {
+      "c": "CASE-005",
+      "q": "在家量的血糖数值是多少呀？",
+      "answer": "家里的血糖仪这两天测了几次，都只显示“HI”。",
+      "source": "Nexent 选取事实",
+      "ms": 2053,
+      "apiMs": 2052,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-005",
+      "q": "这个月体重下降了几斤？",
+      "answer": "最近一个月瘦了三四斤。",
+      "source": "Nexent 选取事实",
+      "ms": 2249,
+      "apiMs": 2248,
+      "http": 200,
+      "selection_retry_ms": null
+    }
+  ],
+  "last": [
+    {
+      "c": "CASE-001",
+      "q": "你疼的感觉像是被什么压住了吗？",
+      "answer": "胸痛像压榨一样。",
+      "source": "Nexent 选取事实",
+      "ms": 3317,
+      "apiMs": 3301,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-001",
+      "q": "是不是会往左肩那边跑？",
+      "answer": "疼痛向左肩和左上肢放射。",
+      "source": "Nexent 选取事实",
+      "ms": 2186,
+      "apiMs": 2183,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-001",
+      "q": "当时有没有吐啊？",
+      "answer": "没有吐。",
+      "source": "Nexent 选取事实",
+      "ms": 2207,
+      "apiMs": 2205,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-001",
+      "q": "一天大概抽多少烟呢？",
+      "answer": "每天一包。",
+      "source": "Nexent 选取事实",
+      "ms": 4502,
+      "apiMs": 4501,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-002",
+      "q": "刚开始肚子在哪儿痛？",
+      "answer": "一开始是肚脐周围隐隐作痛。",
+      "source": "Nexent 选取事实",
+      "ms": 2214,
+      "apiMs": 2197,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-002",
+      "q": "之后换位置了吗？",
+      "answer": "后来逐渐转移到右下腹。",
+      "source": "Nexent 选取事实",
+      "ms": 2193,
+      "apiMs": 2192,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-002",
+      "q": "一咳嗽肚子会更疼吗？",
+      "answer": "走路或咳嗽时更明显。",
+      "source": "Nexent 选取事实",
+      "ms": 2341,
+      "apiMs": 2340,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-002",
+      "q": "这几天拉肚子没？",
+      "answer": "没有腹泻。",
+      "source": "Nexent 选取事实",
+      "ms": 2285,
+      "apiMs": 2283,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-003",
+      "q": "几点开始说话含糊的？",
+      "answer": "是上午9点半发生的，我记得很清楚。",
+      "source": "Nexent 选取事实",
+      "ms": 2150,
+      "apiMs": 2134,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-003",
+      "q": "哪边的手握不住东西？",
+      "answer": "右手拿不住东西。",
+      "source": "Nexent 选取事实",
+      "ms": 2063,
+      "apiMs": 2060,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-003",
+      "q": "亲属里有得过脑卒中的吗？",
+      "answer": "我哥哥前几年也中过风。",
+      "source": "Nexent 选取事实",
+      "ms": 4441,
+      "apiMs": 4440,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-003",
+      "q": "平时吃过抗凝药没有？",
+      "answer": "没有吃抗凝药。",
+      "source": "Nexent 选取事实",
+      "ms": 2127,
+      "apiMs": 2126,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-004",
+      "q": "发烧最高到多少度了？",
+      "answer": "最高体温39℃。",
+      "source": "Nexent 选取事实",
+      "ms": 2051,
+      "apiMs": 2033,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-004",
+      "q": "你咳的痰是什么颜色？",
+      "answer": "咳黄绿色的痰。",
+      "source": "Nexent 选取事实",
+      "ms": 1956,
+      "apiMs": 1954,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-004",
+      "q": "有咳出来血丝吗？",
+      "answer": "痰里也没有血丝。",
+      "source": "Nexent 选取事实",
+      "ms": 2064,
+      "apiMs": 2062,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-004",
+      "q": "发病后吃过抗菌药吗？",
+      "answer": "没用过抗生素。",
+      "source": "Nexent 选取事实",
+      "ms": 2147,
+      "apiMs": 2142,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-005",
+      "q": "你平时是怎么控制血糖的？",
+      "answer": "一直打胰岛素。",
+      "source": "Nexent 选取事实",
+      "ms": 2115,
+      "apiMs": 2098,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-005",
+      "q": "那停打了几天呢？",
+      "answer": "胰岛素自己停了两天。",
+      "source": "Nexent 选取事实",
+      "ms": 2184,
+      "apiMs": 2183,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-005",
+      "q": "在家量的血糖数值是多少呀？",
+      "answer": "家里的血糖仪这两天测了几次，都只显示“HI”。",
+      "source": "Nexent 选取事实",
+      "ms": 2701,
+      "apiMs": 2700,
+      "http": 200,
+      "selection_retry_ms": null
+    },
+    {
+      "c": "CASE-005",
+      "q": "这个月体重下降了几斤？",
+      "answer": "最近一个月瘦了三四斤。",
+      "source": "Nexent 选取事实",
+      "ms": 2133,
+      "apiMs": 2131,
+      "http": 200,
+      "selection_retry_ms": null
+    }
   ]
 }
