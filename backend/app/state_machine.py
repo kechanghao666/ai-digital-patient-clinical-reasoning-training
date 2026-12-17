@@ -106,14 +106,20 @@ class StateMachine:
                 newly_ready.append(order.exam_id)
         return newly_ready
 
-    def interview_tick(self, state):
-        # Group three successfully recorded exchanges into one teaching minute.
-        # Transport failures and request replays never reach this point.
-        if not state.timed_interview or sum(e.action == ActionKind.ASK for e in state.events) % 3 != 2:
+    def interview_tick(self, state, topics=1):
+        # Only committed questions consume time. Use the authorised topics,
+        # never model latency or the number of fragments the model returned.
+        if not state.timed_interview:
             return None, {}
+        weighted = state.practice_revision >= 3
+        units = 2 if weighted and topics > 1 else 1
+        elapsed = sum(e.result.get("interview_units", 1) for e in state.events if e.action == ActionKind.ASK)
+        tick = {"interview_units": units} if weighted else {}
+        if elapsed % 3 + units < 3:
+            return None, tick
         ready = self._advance(state, 1)
         rule, revealed = self._apply_rules(state)
-        result = {"advanced_minutes": 1, "ready_exam_ids": ready,
+        result = {**tick, "advanced_minutes": 1, "ready_exam_ids": ready,
                   "clinical_updates": self._record_clinical_updates(state, rule, revealed)}
         transition = followup(self._case(state), state, ActionKind.WAIT, {}, rule, ready)
         if transition:

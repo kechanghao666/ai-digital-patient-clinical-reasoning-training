@@ -225,6 +225,10 @@ def observations(case, name):
     if current(case) and any(item.item_id == "f_allergy" for item in case.rubric):
         # These are fictional background samples, not reference intervals. Explicit
         # findings and serial samples have already been resolved by practice_report.
+        if case._profile_revision >= 3 and name == "血脂":
+            ldl, tg, hdl = n("ldl", 18, 10), n("tg", 7, 8), n("hdl", 12, 5)
+            return (f"总胆固醇 {(ldl+hdl+round(tg/2.2))/10:.1f} mmol/L，甘油三酯 {tg/10:.1f} mmol/L，"
+                    f"LDL-C {ldl/10:.1f} mmol/L，HDL-C {hdl/10:.1f} mmol/L")
         if case._profile_revision >= 2 and name == "C反应蛋白":
             return f"CRP {n('crp', 8, 20)/10:.1f} mg/L"
         if case._profile_revision >= 2 and name == "尿常规":
@@ -281,6 +285,10 @@ def observations(case, name):
         return f"{blood} 型，RhD 阳性；不规则抗体筛查阴性，模拟交叉配血相合"
     if name == "血常规":
         hb = n("hb", 137 if match[2] == "男" else 123, 23)
+        if case._profile_revision >= 3:
+            wbc, neut = n("wbc", 50, 39)/10, n("neut", 50, 18)
+            return (f"白细胞 {wbc:.1f}×10⁹/L，中性粒细胞 {neut}%，中性粒细胞绝对值 {wbc*neut/100:.2f}×10⁹/L，"
+                    f"血红蛋白 {hb} g/L，血小板 {n('plt', 175, 145)}×10⁹/L")
         return (f"白细胞 {n('wbc', 50, 39)/10:.1f}×10⁹/L，中性粒细胞 {n('neut', 50, 18)}%，"
                 f"血红蛋白 {hb} g/L，血小板 {n('plt', 175, 145)}×10⁹/L")
     if name == "电解质":

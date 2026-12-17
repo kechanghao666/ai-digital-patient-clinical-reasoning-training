@@ -398,7 +398,7 @@ class SessionState(BaseModel):
     case_id: str
     case_version: int
     # Persist the specialty content/marking revision independently of difficulty.
-    practice_revision: Literal[0, 1, 2] = 0
+    practice_revision: Literal[0, 1, 2, 3] = 0
     timed_interview: bool = False
     # Empty on sessions created before the built-in decision exercises shipped.
     exam_decisions: list[EvolutionRule] = Field(default_factory=list)

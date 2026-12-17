@@ -1,4 +1,4 @@
-"""Revision 2: stable social histories and non-acute follow-up in synthetic cases only."""
+"""Versioned stable social histories and non-acute follow-up in synthetic cases only."""
 from hashlib import sha256
 import re
 
@@ -77,3 +77,30 @@ def profile(case):
     revised = case.model_copy(update={"facts": [updates.get(f.fact_id, f) for f in case.facts]})
     revised._profile_revision = 2
     return revised
+
+
+def longitudinal_profile(case):
+    """Revision 3: a stable patient's agenda, including later follow-up."""
+    values = {f.fact_id: f.content for f in case.facts}
+    changes = {}
+    key = int(sha256(case.case_id.encode()).hexdigest()[:8], 16)
+    proxy = "家属代述" in case.title
+    who = "家属：" if proxy else ""
+    if "course_4" in values:
+        # Retain the case-specific observation target and avoid claiming either
+        # response to therapy or a new symptom that the scenario never authored.
+        question = values["course_2"].split("？", 1)[-1]
+        changes["course_4"] = who + "这会儿没觉得有新的变化。" + (
+            "想把您说的记下来，", "我想再确认一下，", "还有个问题，", "有件事我没弄明白，",
+        )[key % 4] + question
+        changes["course_3"] = who + (
+            "回去以后，我怕自己记不清。",
+            "要是又不舒服，我怕耽搁了。",
+            "您刚才说的，我想再核对一下。",
+        )[key % 3] + "平时得注意什么？" + values["course_4"].split("。")[-1]
+    result = case.model_copy(update={"facts": [
+        f.model_copy(update={"content": changes[f.fact_id]}) if f.fact_id in changes else f
+        for f in case.facts
+    ]})
+    result._profile_revision = 3
+    return result

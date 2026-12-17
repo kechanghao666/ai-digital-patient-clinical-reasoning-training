@@ -125,14 +125,28 @@ def test_open_prompts_do_not_replace_targeted_history(training):
 
 
 def test_direction_and_subsequent_evidence(training):
-    for direction, expected in (("supporting", 0), ("opposing", 2)):
+    from app.scoring import score_session
+    for direction, history, rationale, expected in (
+        ("supporting", False, "", 0), ("opposing", False, "", 1),
+        ("opposing", True, "", 2), ("opposing", True, "不管检查结果，不考虑风险，也不用复评。", 0),
+        ("opposing", True, "不能不考虑风险，稍后复评。", 2),
+    ):
         sid = training.start("SIM-0405")
+        if history:
+            training.ask(sid, "摔着碰着没有？")
+            training.ask(sid, "有药物过敏吗？")
         order = training.act(sid, "order_exam", {"exam_id": "ex_focus", "instant": True})
         training.act(sid, "submit_differential", {"candidates": [{
             "candidate_id": "alternative", direction+"_evidence": [order["state"]["orders"][0]["result"]],
             "evidence_event_ids": [order["event"]["event_id"]]}]})
-        training.act(sid, "execute_treatment", {"confirm_execution": True, "treatment_id": "assess"})
-        training.ask(sid, "还有什么症状")
+        training.act(sid, "execute_treatment", {"confirm_execution": True, "treatment_id": "assess",
+                                                "parameters": {"rationale": rationale} if rationale else {}})
+        training.ask(sid, "摔着碰着没有？")
+        training.ask(sid, "有药物过敏吗？")
+        if not history and direction == "opposing":
+            old = training.repository.get(sid, "demo-cfg").model_copy(update={"practice_revision": 2})
+            original = score_session(old, training.store.for_session(old))
+            assert next(i.score for i in original.items if i.item_id == "assess") == 2
         score = training.seal_and_score(sid)
         assert next(i["score"] for i in score["items"] if i["item_id"] == "assess") == expected
         if expected == 0:
@@ -295,3 +309,32 @@ def test_delayed_sample_frozen_at_collection(training):
     assert past["events"][-1]["result"]["exam_results"][0]["result"] == past["orders"][0]["result"]
     latest = training.act(sid, "order_exam", {"exam_id": entry_for_name("心电图").catalog_id, "instant": True})
     assert "120 次" in latest["state"]["orders"][-1]["result"]
+
+
+def test_compound_turn_advances_clock_once_even_after_replay(training):
+    sid = training.start("SIM-0405")
+    training.ask(sid, "哪里不舒服")
+    body = {"request_id": "two-topics", "question": "有没有过敏和吃药"}
+    def send():
+        return training.client.post(f"/api/sessions/{sid}/ask", headers=training.headers,
+                                    json=body).raise_for_status().json()
+    first = send()
+    assert first["event"]["event_id"] == send()["event"]["event_id"]
+    stored = training.repository.get(sid, "demo-cfg")
+    assert stored.sim_time_minutes == 1 and len(stored.events) == 2
+    assert stored.events[-1].result["interview_units"] == 2
+
+
+def test_linked_counts_and_frozen_baseline(training):
+    import re
+    from app.exam_catalog import entry_for_name, practice_report
+    state = training.store.new_session(training.store.get("SP-0405", 5), "demo-cfg")
+    def report(revision):
+        patient = training.store.for_session(state.model_copy(update={"practice_revision": revision}))
+        return practice_report(patient, entry_for_name("血常规"))
+    old, new = report(2), report(3)
+    assert "绝对值" not in old
+    wbc, neut, absolute = map(float, re.search(
+        r"白细胞 ([\d.]+)×10⁹/L，中性粒细胞 (\d+)%，中性粒细胞绝对值 ([\d.]+)×10⁹/L", new).groups())
+    assert absolute == pytest.approx(wbc * neut / 100, abs=.0051)
+    assert old.split("，")[:2] == new.split("，")[:2]

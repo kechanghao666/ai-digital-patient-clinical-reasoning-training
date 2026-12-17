@@ -179,7 +179,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         )
         reason = review_reason(request.question, turn_kind, was_fallback, partial)
         machine = get_machine()
-        rule, clock = machine.interview_tick(state)
+        rule, clock = machine.interview_tick(state, len({f.fact_id for f in visible}))
         event = machine._append(
             state,
             request.request_id,

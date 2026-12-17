@@ -602,6 +602,7 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                              and not e.result.get("fallback") and e.result.get("answer")]
                 # A targeted result can substitute for history only if the learner
                 # actually used it in the differential before intervening.
+                history = list(prior)
                 supported = False
                 if revised and (not prior or state.practice_revision >= 2) and len(extras) < 4:
                     # Only the last differential recorded BEFORE the intervention
@@ -640,17 +641,29 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                         hit, score_override, needs_review = False, rubric.weight / 2, True
                         reason = "先执行后补充依据并再次评估，首次处置时点待复核。"
                         improvement = "说明首次紧急处置的理由和复评过程。"
-                if state.practice_revision >= 2 and hit and not supported:
+                if state.practice_revision >= 2 and hit and (not supported or state.practice_revision >= 3):
                     risk = [e for e in events if e.seq < last.seq and e.action == ActionKind.ASK
                             and e.result.get("answer") and not e.result.get("fallback")
                             and not e.result.get("open_prompt")
                             and {"f_allergy", "f_meds", "f_past"} & _event_keys(e)]
                     evidence = list(dict.fromkeys([*evidence, *(e.event_id for e in risk)]))
+                    if not supported or not history or not risk:
+                        hit, needs_review = False, True
+                        missing = [label for available, label in (
+                            (history, "主动问诊线索"), (risk, "用药、过敏或基础病风险"),
+                            (supported, "方向正确的鉴别依据")) if not available]
+                        score_override = rubric.weight * (0.5 if risk or supported else 0.25)
+                        reason = "处置前尚缺" + "、".join(missing) + "，暂计部分分，待教师复核。"
+                        improvement = "结合当时所获线索与风险说明处置和复评计划。紧急处置可先行。"
+                rationale = last.payload.get("parameters", {}).get("rationale", "").strip()
+                if state.practice_revision >= 3 and re.search(
+                        r"(?:^|[，。；,;\s])(?:也|一律|完全)?(?:不管检查结果|不考虑风险|无需复评|不用复评|忽略风险)(?:$|[，。；,;\s])",
+                        rationale):
                     hit, needs_review = False, True
-                    score_override = rubric.weight * (0.5 if risk else 0.25)
-                    reason = ("已取得线索并核实部分风险" if risk else "仅有线索，未核实用药、过敏或基础病风险") + "，处置理由待复核。"
-                    improvement = "在鉴别中引用当时已有的依据，说明风险及复评计划。紧急处置可先行。"
-                if state.practice_revision >= 2 and hit and last.payload.get("parameters", {}).get("rationale", "").strip():
+                    score_override = 0
+                    reason = "处置理由明确排除检查、风险或复评，暂不计分，待教师核对原话及情境。"
+                    improvement = "解释当时的风险判断、紧急程度和复评安排。"
+                if state.practice_revision >= 2 and hit and rationale:
                     # Structured evidence establishes the provisional score only.
                     # Never endorse a free-text plan (including a contradictory one).
                     needs_review = True
