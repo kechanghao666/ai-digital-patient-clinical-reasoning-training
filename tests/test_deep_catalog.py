@@ -19,6 +19,49 @@ def store():
     return CaseStore(ROOT / "cases", extended=True)
 
 
+@pytest.mark.parametrize("key", ["SP-0603", "SP-5003", "SP-5009", "SP-0709"])
+def test_normal_finding_not_abnormal_because_it_matters(store, tmp_path, key):
+    repo = SessionRepository(tmp_path / "normal.db")
+    machine = StateMachine(store, repo)
+    for version in (4, 5, 6):
+        case = store.get(key, version)
+        state = store.new_session(case, "demo-normal")
+        repo.create(state)
+        name = "血酮体或尿酮体" if key == "SP-0709" else case.exams[0].standard_name
+        machine.apply(state, "sample", A.ORDER_EXAM, {"exam_id": catalog.entry_for_name(name).catalog_id, "instant": True})
+        assert _order_classification(case, state.orders[-1], instant=True) == "normal"
+
+
+@pytest.mark.parametrize(("key", "name", "values"), [
+    ("SP-0709", "快速血糖", ["18.4", "21.6", "16.8"]),
+    ("SP-0709", "血酮体或尿酮体", ["0.2", "3.4", "2.8"]),
+    ("SP-3003", "电解质", ["2.6", "2.3", "3.1"]),
+    ("SP-28", "血乳酸", ["5.8", "6.7", "4.3"]),
+])
+def test_serial_chemistry_keeps_original_samples(store, tmp_path, key, name, values):
+    case = store.get(key, 6)
+    repo = SessionRepository(tmp_path / "samples.db")
+    machine = StateMachine(store, repo)
+    state = store.new_session(case, "demo-samples")
+    repo.create(state)
+    for i, decision in enumerate((None, "defer", "handoff")):
+        if decision:
+            machine.apply(state, decision, A.EXECUTE_TREATMENT,
+                          {"treatment_id": decision, "confirm_execution": True})
+            assert catalog.can_repeat(case, state, state.orders[-1])
+        payload = {"exam_id": catalog.entry_for_name(name).catalog_id, "instant": True}
+        machine.apply(state, str(i), A.ORDER_EXAM, payload)
+        assert not catalog.can_repeat(case, state, state.orders[-1])
+    saved = repo.get(state.session_id, state.owner_id)
+    assert len(saved.orders) == 3
+    for i, order in enumerate(saved.orders):
+        assert values[i] in report_rows(case, order)[0]["value"]
+        expected = "normal" if name == "血酮体或尿酮体" and not i else "abnormal"
+        assert _order_classification(case, order, instant=True) == expected
+        if key == "SP-3003":
+            assert report_rows(case, order)[0]["flag"] == "低"
+
+
 def test_disclosure_topics(store):
     for key in [*CORE, *PROFILES]:
         case = store.get(key, 6)

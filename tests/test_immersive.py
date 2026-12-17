@@ -81,8 +81,10 @@ def test_challenge_conversation_and_growth(tmp_path, monkeypatch):
     assert only_practice == result
 
 
-@pytest.mark.parametrize("key", COURSE)
-def test_recovery_requires_new_measurement(store, tmp_path, key):
+@pytest.mark.parametrize(("key", "name"), [
+    (key, name) for key in COURSE for name in reassessment_samples(key)
+])
+def test_recovery_requires_new_measurement(store, tmp_path, key, name):
     case = store.get(key, 6)
     repo = SessionRepository(tmp_path/"cycle.db")
     machine = StateMachine(store, repo)
@@ -97,7 +99,6 @@ def test_recovery_requires_new_measurement(store, tmp_path, key):
 
     tx = lambda name: apply(A.EXECUTE_TREATMENT, treatment_id=name, confirm_execution=True)
     samples = reassessment_samples(key)
-    name = list(samples)[-1]
     sample = lambda: apply(A.ORDER_EXAM, exam_id=entry_for_name(name).catalog_id, instant=True)
     apply(A.SUBMIT_DIAGNOSIS, diagnosis=case.hidden_diagnosis)
     apply(A.ORDER_EXAM, exam_id="ex_focus", instant=True)
@@ -106,8 +107,11 @@ def test_recovery_requires_new_measurement(store, tmp_path, key):
     assert item("diagnosis").hit
     apply(A.SUBMIT_DIFFERENTIAL, candidates=[dict(candidate_id="alternative",
           opposing_evidence=[case.exams[0].result], evidence_event_ids=[state.events[1].event_id])])
-    sample()
-    baseline = state.orders[-1].result
+    primary = name == case.exams[0].standard_name
+    if not primary:
+        sample()
+    baseline_index = len(state.orders) - 1
+    baseline = state.orders[baseline_index].result
     for _ in range(2):
         tx("defer")
         sample()
@@ -123,7 +127,7 @@ def test_recovery_requires_new_measurement(store, tmp_path, key):
         assert item("assess").score == 1
     apply(A.SEAL)
     stored = repo.get(state.session_id, state.owner_id)
-    assert stored.orders[1].result == baseline and stored.score_snapshot == state.score_snapshot
+    assert stored.orders[baseline_index].result == baseline and stored.score_snapshot == state.score_snapshot
 
 
 def test_conversational_subject_and_switches(tmp_path, monkeypatch):

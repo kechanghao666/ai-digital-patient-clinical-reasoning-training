@@ -169,6 +169,9 @@ def _order_classification(case: CaseDefinition, order, *, instant=False) -> str 
                     ("DKA-001", "血压评估"), ("APPY-001", "心电图"),
                 }:
                     return "normal"
+        if (not case.source_case_id and case.case_id == "SP-0709" and entry.name == "血酮体或尿酮体"
+                and result == exam_catalog.RELATED[case.case_id][entry.name]):
+            return "normal"
         if (current(case) or (case.version == 6 and case.case_id in CORE and not case.source_case_id)) and result == observations(case, entry.name):
             return "normal"
         if "同龄参考范围" in result or (entry.name == "血常规" and result.startswith("白细胞 6.3×")):
@@ -184,11 +187,16 @@ def _order_classification(case: CaseDefinition, order, *, instant=False) -> str 
         return "undeterminable"
     if result == exam.negative_explicit:
         return "normal"
-    if case.version == 6 and not case.source_case_id:
-        if case.case_id in {"SP-0603", "SP-5003"} and exam.exam_id == "ex_focus":
-            return "normal"
-        if case.case_id == "CAP-001" and exam.exam_id == "ex_spo2":
-            return "abnormal"
+    # Match the sampled finding, not just the case ID. A necessary exclusion
+    # test can be normal; a changed repeat must be interpreted on its own.
+    if not case.source_case_id and exam.exam_id == "ex_focus" and result == {
+        "SP-0603": "TSH及FT4在参考范围",
+        "SP-5003": "未见子宫附件结构异常",
+        "SP-5009": "三系细胞在参考范围",
+    }.get(case.case_id):
+        return "normal"
+    if case.version == 6 and not case.source_case_id and case.case_id == "CAP-001" and exam.exam_id == "ex_spo2":
+        return "abnormal"
     if case.case_id.startswith("SP-") and exam.exam_id == "ex_focus":
         return "abnormal"
     if result in {"II/III/aVF导联ST段抬高", "升高", "心房颤动", "阳性（强）", "代谢性酸中毒",
@@ -216,7 +224,7 @@ _ADULT_RANGES = {
 }
 _MEASUREMENT = re.compile(
     r"(SpO₂|心率|脉率|血红蛋白|白细胞|血小板|中性粒细胞|血钾|钾|钠|氯|肌酐|尿素|静脉血乳酸|乳酸|CRP|"
-    r"PaCO₂|PaO₂|HCO₃⁻|ALT|AST|总胆红素|白蛋白|PT|APTT|纤维蛋白原|指尖血糖|随机血糖|HbA1c|PCT|TSH|FT4|"
+    r"血 β-羟丁酸|PaCO₂|PaO₂|HCO₃⁻|ALT|AST|总胆红素|白蛋白|PT|APTT|纤维蛋白原|指尖血糖|随机血糖|HbA1c|PCT|TSH|FT4|"
     r"总胆固醇|甘油三酯|LDL-C|血淀粉酶|脂肪酶|BNP|AFP|CEA|CA19-9)"
     r"为?\s*([0-9]+(?:\.[0-9]+)?)\s*(×10⁹/L|μmol/L|mmol/L|g/L|mg/L|%|s|U/L|U/mL|pg/mL|ng/mL|mIU/L|pmol/L|mmHg|次/分)(.*)"
 )

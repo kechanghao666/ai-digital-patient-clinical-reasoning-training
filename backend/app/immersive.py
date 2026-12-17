@@ -229,13 +229,16 @@ LINKED = {
     "SP-0502": {"血压评估": ("血压 110/72 mmHg", None, None),
                 "心电图": ("窦性心律，心率 94 次/分", "窦性心动过速，心率 124 次/分", "窦性心动过速，心率 106 次/分")},
     "SP-0701": {"神经查体": ("可唤醒，吸吮持续时间短", None, None)},
-    "SP-0709": {"血气分析": ("动脉血 pH 7.38，HCO₃⁻ 23 mmol/L", None, None)},
+    "SP-0709": {"血气分析": ("动脉血 pH 7.38，HCO₃⁻ 23 mmol/L", None, None),
+                "快速血糖": (None, "随机血糖 21.6 mmol/L", "随机血糖 16.8 mmol/L，仍升高")},
     "SP-0801": {"功能评估": ("哭闹间歇可与家属互动", None, None)},
     "SP-0805": {"神经查体": ("前囟饱满，能对声音作出反应", None, None)},
     "SP-1503": {"心电图": ("窦性心动过速，心率 104 次/分", None, None)},
     "SP-2301": {"神经查体": ("应答稍慢，定向力尚可", None, None)},
     "SP-3001": {"耳鼻喉检查": ("鼻腔少量陈旧血痂，无活动性渗血", None, None)},
-    "SP-3003": {"神经查体": ("双下肢近端轻度乏力", None, None)},
+    "SP-3003": {"神经查体": ("双下肢近端轻度乏力", None, None),
+                "电解质": (None, "血钾 2.3 mmol/L", "血钾 3.1 mmol/L，仍偏低"),
+                "心电图": (None, "T波低平，U波较前明显", "U波较前减小，T波仍低平")},
     "SP-3202": {"神经查体": ("右侧轻度无力，能对答", None, None),
                 "血压评估": ("血压 178/104 mmHg", "血压 196/110 mmHg", "复测血压 168/96 mmHg，仍偏高")},
     "SP-3209": {"血氧饱和度": ("静息 SpO₂ 94%", None, None), "血气分析": ("PaO₂ 73 mmHg", None, None)},
@@ -249,6 +252,7 @@ LINKED = {
     "SP-20": {"血压评估": ("血压 110/70 mmHg，脉率 180 次/分", None, None)},
     "SP-0405": {"心电图": ("窦性心律，心率 96 次/分", "窦性心动过速，心率 120 次/分", "窦性心动过速，心率 104 次/分")},
     "SP-28": {
+        "血乳酸": (None, "乳酸 6.7 mmol/L", "乳酸 4.3 mmol/L，仍升高"),
         "血压评估": ("血压 88/56 mmHg，末梢灌注不良", "血压 78/46 mmHg，四肢湿冷", "复测血压 94/60 mmHg，仍需连续监测"),
         "心电图": ("窦性心动过速，心率 112 次/分", "窦性心动过速，心率 128 次/分", "窦性心动过速，心率 108 次/分"),
     },
@@ -267,6 +271,11 @@ def reassessment_samples(case_id):
     samples = dict(AFTER_RESCUE.get(case_id, {}))
     if case_id == "SP-28":
         samples["血压评估"] = LINKED[case_id]["血压评估"][2]
+    # Serial chemistry can document the response; a secondary ECG alone cannot.
+    for name in ("血乳酸", "电解质"):
+        value = longitudinal_report(case_id, name, False, True)
+        if value:
+            samples[name] = value
     return samples
 
 
