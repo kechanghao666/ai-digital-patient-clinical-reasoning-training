@@ -1,5 +1,32 @@
 # 从零启动与隔离复现
 
+## 选定运行方式
+
+在下文安装锁定依赖后，任选一种方式。以下预览用开发模式、演示身份和本机回环地址，只供个人体验。默认端口 8019，可传 `--port`。训练和科室配置写入 `local-only/practice-preview`，重启后沿用，首次启动启用参考科室。按 Ctrl+C 停止。不要用预览脚本运行正式考核或连接需要共享其他数据库的外部 MCP。
+
+```powershell
+# 无模型配置也可用；启动日志标明问诊、反馈来源
+python scripts/start_practice.py
+# 或显式指定首行为讯飞 MaaS Key 的本地文件，先检查再启动
+python scripts/start_practice.py --maas-file KEY.txt --check
+python scripts/start_practice.py --maas-file KEY.txt
+```
+
+| NEXENT_MODE | 选择策略 |
+|---|---|
+| auto（默认） | 有 NEXENT_API_KEY 时走 Nexent；其次看 SPARK_CHAT_API_KEY；均未提供才使用模拟。 |
+| spark | 需 SPARK_CHAT_API_KEY，问诊与讲评使用 spark-x2.6-4b、none 档。 |
+| nexent | 配置下文租户、两个角色、协议和可信工具。 |
+| simulator | 强制模拟，便于离线教学与回归。 |
+
+已有环境变量优先，例如之前显式设置过 simulator，切换时应先设置 `$env:NEXENT_MODE = 'spark'`。指定文件仅在本机预览时为对话与教师工具配置讯飞授权，不会生成 Nexent 租户授权。单独部署教师工具用 `TEACHER_MAAS_PRESET=1` 与 `PHASE2_API_KEY`。不要提交密钥文件。
+
+用 `/health` 的 `role_configuration` 检查当前选择；incomplete 表示缺少角色配置，需补齐后重启。配置检查不发真实请求。问诊和反馈一旦进入真实路径，请求失败会报错，不会悄悄切换模拟。可原样重试，先确认封存记录和回执。核对方式见[产品实测](evidence/product-maturity/README.md)。
+
+Compose 由宿主环境注入上述变量，`docker compose up -d --build clinical` 在本机 8180 提供应用，正式模式使用独立账号；按下文配置账号、科室与练习开放范围。Nexent 路线另设 `MCP_SERVICE_TOKEN`，执行 `docker compose --profile nexent up -d --build` 启动共享数据卷的工具服务。工具端口仅映射本机 8765，租户须能访问配置的工具地址。更改变量后重新执行 up。用 `docker compose ps` 核对服务，保留 clinical-data 卷。升级与回退按下文停写、恢复和对账步骤操作。
+
+## 历史复建与基础安装
+
 **2026-12-15 [隔离复建记录](evidence/2026-12-15-submission/README.md)**　应用 5dba544，使用新 Python 环境和独立应用库，复用已配置的 Nexent 租户。
 
 运维人员可用 `python scripts/turn_stats.py --db <集成库> --max-cancelled 0 --max-tool-failure-rate 0 --max-p95-ms 55000` 做一次只读检查。三个上限均可单独设置，示例数值供演练。可按病例和 UTC 日期筛选。退出码 3 表示超过上限，4 表示没有足够观测且未发现超限，1 表示读库失败，2 表示参数错误。JSON 的 checks 逐项列明。取消回合包含工具调用前中断，工具失败率仅统计已记录调用，P95 仅统计有完成时间的回合。
@@ -250,7 +277,7 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 .\.venv\Scripts\python.exe -X utf8 scripts/check_specialty_rounds.py --local-live
 ```
 
-该命令使用本机 5013 端口，优先使用进程环境中的角色，没有时从下方示例角色文件补齐。每批单独启动临时 MCP，默认使用 streamable-http；平台登记 SSE 时设置 MCP_TRANSPORT=sse。先跑 SIM-0405 基础版，验证 12 次问诊和 1 次反馈真实回执，再分别运行基础、进阶两批。任一批失败即停止，结果写入 local-only/specialty-live- 开头的独立目录。预检缺授权时不创建结果目录。仅做离线单例自检可用 `python scripts/check_specialty_rounds.py 新文件.json --smoke`，该结果不计入真实回执。
+该命令使用本机 5013 端口，优先使用进程环境中的角色，没有时从下方示例角色文件补齐。每批单独启动临时 MCP，默认使用 streamable-http；平台登记 SSE 时设置 MCP_TRANSPORT=sse。先跑 SIM-0405 基础版，验证 12 次问诊和 1 次反馈真实回执，再分别运行基础、进阶和六例深度情境三批。任一批失败即停止，结果写入 local-only/specialty-live- 开头的独立目录。预检缺授权时不创建结果目录。仅做离线单例自检可用 `python scripts/check_specialty_rounds.py 新文件.json --smoke`，该结果不计入真实回执。
 
 本机 Nexent v2.8.4 的两个授权入口：
 

@@ -1,5 +1,7 @@
 # 测试报告
 
+[产品改进复测：六例深度练习、137 例星火广度、师生工作台、语音与部署](evidence/product-maturity/README.md) · [脱敏数据](evidence/product-maturity/metrics.json)。以下按原版本保留。
+
 ## 即时报告及师生流程复验
 
 后端基线 ac3ea23：全量 pytest 1471 项通过，工程样本 12/12，94 个 Python 包依赖兼容。后续修改前端即时回报事件标签，前端专项 9 项通过，类型检查、npm audit、隔离构建比对（6 份文件）通过。
