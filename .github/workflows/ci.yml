@@ -24,6 +24,7 @@ jobs:
       - run: python scripts/run_engineering_samples.py
       - run: python -m compileall -q backend/app frontend tests
       - run: python scripts/verify_delivery_package.py
+      - run: python docs/evidence/clinical-closure/recheck.py
       - run: python docs/evidence/2026-12-16-close/recheck.py
       - run: python docs/evidence/2026-12-16-nexent-followup/recheck.py
       - run: python docs/evidence/2026-12-16-score-simulation/recheck.py
