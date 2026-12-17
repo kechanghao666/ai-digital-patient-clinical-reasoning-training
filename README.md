@@ -12,7 +12,7 @@
 
 [专科练习实测与限制](docs/evidence/specialty-practice/README.md)：132 个专科情境可选基础与进阶，均为合成练习。生产环境通过部署配置单独开放。
 
-新部署的 Compose 在未配置机构科室时提供五科入门练习。专科训练按开训版本评分，复合问诊只计实际回答的内容。详见[教学流程复测](docs/evidence/curriculum-revision/README.md)。
+新部署的 Compose 在未配置机构科室时提供五科入门练习。专科训练按开训版本评分，复合问诊只计实际回答的内容。详见[教学流程复测](docs/evidence/curriculum-revision/README.md)与[问诊、处置评分和师生工作台复测](docs/evidence/teaching-v2/README.md)。
 
 ## 本机体验深度问诊
 

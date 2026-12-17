@@ -146,6 +146,8 @@ Compose 在项目目录设置变量后运行 `docker compose up -d --build clini
 
 ## 真实Nexent配置
 
+单次工具协议（`NEXENT_PATIENT_PROTOCOL=single`）的默认、关闭推理和低档问诊共用单轮预算 `NEXENT_PATIENT_TIMEOUT_S`（默认 15 秒，正有限数），同时受全局 `NEXENT_TOTAL_TIMEOUT_S` 限制；高档、双工具和反馈沿用全局预算。等待期间只认可信工具提交。超时后检查平台回滚、工具提交及保存状态；未收到有效答案时原样重试，已显示答案而同步失败时只刷新。不要将请求截止时间当作回答速度达标证明。
+
 1. 在目标Nexent实例配置可用模型，实际调用验证，不能只凭模型列表显示available。目标实例模型/工具资源ID须重新绑定。
 2. 从受保护的服务配置加载`NEXENT_BASE_URL`、`NEXENT_API_KEY`、`NEXENT_PATIENT_AGENT`、`NEXENT_FEEDBACK_AGENT`和`MCP_SERVICE_TOKEN`；不得放入源码或截图。
 3. API与MCP使用相同`APP_DATA_DIR`、`INTEGRATION_DB_PATH`及`KNOWLEDGE_DIR`。MCP令牌至少16字符，配置详见[字段清单](agent-config-draft.md)和[Nexent集成](nexent-integration.md)。

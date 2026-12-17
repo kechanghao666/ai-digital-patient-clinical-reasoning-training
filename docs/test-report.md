@@ -1,5 +1,7 @@
 # 测试报告
 
+[问诊同义表达、临床决策、回报时点与师生复核](evidence/teaching-v2/README.md) · 含逐例评分、真实平台首轮失败与后续复测。
+
 [专科量表、病程与真实 Nexent 对照复测](evidence/curriculum-revision/README.md) · 包括固定三问对照、三种难度的复评与检查、浏览器回归及首次失败记录。
 
 [137 例深度情境、病程和复查、星火双批与语音原始识别](evidence/deep-cases/README.md)

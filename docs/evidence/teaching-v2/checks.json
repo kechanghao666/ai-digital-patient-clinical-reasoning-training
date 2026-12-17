@@ -1,0 +1,79 @@
+{
+  "pytest_groups": [
+    248,
+    243,
+    125,
+    218,
+    269,
+    126,
+    163,
+    130,
+    36
+  ],
+  "pytest_passed": 1558,
+  "browser_checks": {
+    "teacher": 81,
+    "demo": 25,
+    "ask": 28
+  },
+  "layout": [
+    "simulator 1920 SIM-0405: 98% → 88% → 94%, reload OK",
+    "simulator 1366 SIM-0405: 98% → 88% → 94%, reload OK",
+    "simulator 1122 SIM-0405: 98% → 88% → 94%, reload OK",
+    "simulator 768 SIM-0405: 98% → 88% → 94%, reload OK",
+    "simulator 390 SIM-0405: 98% → 88% → 94%, reload OK",
+    "simulator 320 SIM-0405: 98% → 88% → 94%, reload OK"
+  ],
+  "rounds": [
+    "137/137; turns=1721; live=0; feedback_live=0",
+    "137/137; turns=1721; live=0; feedback_live=0",
+    "137/137; turns=2139; live=0; feedback_live=0"
+  ],
+  "audit": [
+    "5 {'reference_text': 6927, 'samples': 10032, 'stable': 114, 'acute': 18}",
+    "4 {'reference_text': 6917, 'samples': 10032, 'stable': 114, 'acute': 18}",
+    "6 {'reference_text': 6873, 'samples': 10032, 'stable': 114, 'acute': 18}"
+  ],
+  "queue": [
+    {
+      "first": {
+        "draft": "还有什么症状？",
+        "buttonDisabled": true,
+        "patientReplies": 1,
+        "asks": 1
+      },
+      "last": {
+        "draft": "",
+        "buttonDisabled": true,
+        "patientReplies": 2,
+        "asks": 2
+      },
+      "edited": {
+        "draft": "以前有过敏吗？",
+        "buttonDisabled": false,
+        "patientReplies": 3,
+        "asks": 3
+      }
+    },
+    {
+      "first": {
+        "draft": "还有什么症状？",
+        "buttonDisabled": true,
+        "patientReplies": 1,
+        "asks": 1
+      },
+      "last": {
+        "draft": "",
+        "buttonDisabled": true,
+        "patientReplies": 2,
+        "asks": 2
+      },
+      "edited": {
+        "draft": "以前有过敏吗？",
+        "buttonDisabled": false,
+        "patientReplies": 3,
+        "asks": 3
+      }
+    }
+  ]
+}
