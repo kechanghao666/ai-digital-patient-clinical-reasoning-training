@@ -1,0 +1,940 @@
+[
+  {
+    "summary": {
+      "synthetic": true,
+      "formal_o9_pass": false,
+      "source": "nexent",
+      "plan_sha256": "9b134adad64fbe3a39a2a5e46c7a69c70454d1f0ad017b90e237d75e64b20e37",
+      "unique_sessions": 14,
+      "totals": {
+        "cases": 5,
+        "cases_consistent": 4,
+        "runs_required": 15,
+        "runs_completed": 14,
+        "runs_failed": 1,
+        "retries": 0
+      },
+      "engineering_pass": false
+    },
+    "runs": [
+      {
+        "run_id": "CASE-001#attempt-1",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-001#attempt-2",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-001#attempt-3",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-002#attempt-1",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-002#attempt-2",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-002#attempt-3",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-003#attempt-1",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-003#attempt-2",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-003#attempt-3",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-004#attempt-1",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.5,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-004#attempt-2",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "failed",
+        "retry_of": null,
+        "failure": {
+          "stage": "ask",
+          "label": "ask:hx",
+          "http_status": 504,
+          "elapsed_ms": 14833.86
+        }
+      },
+      {
+        "run_id": "CASE-004#attempt-3",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.5,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-005#attempt-1",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-005#attempt-2",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      },
+      {
+        "run_id": "CASE-005#attempt-3",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": []
+      }
+    ]
+  },
+  {
+    "summary": {
+      "synthetic": true,
+      "formal_o9_pass": false,
+      "source": "nexent",
+      "plan_sha256": "9b134adad64fbe3a39a2a5e46c7a69c70454d1f0ad017b90e237d75e64b20e37",
+      "unique_sessions": 15,
+      "totals": {
+        "cases": 5,
+        "cases_consistent": 5,
+        "runs_required": 15,
+        "runs_completed": 15,
+        "runs_failed": 0,
+        "retries": 0
+      },
+      "engineering_pass": true
+    },
+    "runs": [
+      {
+        "run_id": "CASE-001#attempt-1",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": [
+          2828,
+          2186,
+          2186
+        ]
+      },
+      {
+        "run_id": "CASE-001#attempt-2",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": [
+          2266,
+          2108,
+          2188
+        ]
+      },
+      {
+        "run_id": "CASE-001#attempt-3",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": [
+          2344,
+          2108,
+          2235
+        ]
+      },
+      {
+        "run_id": "CASE-002#attempt-1",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2311,
+          2172,
+          2515,
+          2266,
+          2186
+        ]
+      },
+      {
+        "run_id": "CASE-002#attempt-2",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2140,
+          2281,
+          2219,
+          2313,
+          3281
+        ]
+      },
+      {
+        "run_id": "CASE-002#attempt-3",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2593,
+          2686,
+          2921,
+          2313,
+          4515
+        ]
+      },
+      {
+        "run_id": "CASE-003#attempt-1",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2313,
+          2421,
+          2297,
+          2500,
+          2343,
+          2813
+        ]
+      },
+      {
+        "run_id": "CASE-003#attempt-2",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2438,
+          2235,
+          2218,
+          2436,
+          2781,
+          2328
+        ]
+      },
+      {
+        "run_id": "CASE-003#attempt-3",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2203,
+          2312,
+          3046,
+          2344,
+          2311,
+          2233
+        ]
+      },
+      {
+        "run_id": "CASE-004#attempt-1",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.5,
+        "validated_ms": [
+          2155,
+          2203,
+          2281,
+          2343
+        ]
+      },
+      {
+        "run_id": "CASE-004#attempt-2",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.5,
+        "validated_ms": [
+          2108,
+          2063,
+          2093,
+          2186
+        ]
+      },
+      {
+        "run_id": "CASE-004#attempt-3",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.5,
+        "validated_ms": [
+          2061,
+          2125,
+          2562,
+          2594
+        ]
+      },
+      {
+        "run_id": "CASE-005#attempt-1",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2203,
+          2109,
+          2297,
+          2921
+        ]
+      },
+      {
+        "run_id": "CASE-005#attempt-2",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2375,
+          2140,
+          2203,
+          2125
+        ]
+      },
+      {
+        "run_id": "CASE-005#attempt-3",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2703,
+          2125,
+          2235,
+          2906
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "synthetic": true,
+      "formal_o9_pass": false,
+      "source": "nexent",
+      "plan_sha256": "9b134adad64fbe3a39a2a5e46c7a69c70454d1f0ad017b90e237d75e64b20e37",
+      "unique_sessions": 15,
+      "totals": {
+        "cases": 5,
+        "cases_consistent": 5,
+        "runs_required": 15,
+        "runs_completed": 15,
+        "runs_failed": 0,
+        "retries": 0
+      },
+      "engineering_pass": true
+    },
+    "runs": [
+      {
+        "run_id": "CASE-001#attempt-1",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": [
+          2890,
+          2172,
+          2250
+        ]
+      },
+      {
+        "run_id": "CASE-001#attempt-2",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": [
+          2250,
+          2063,
+          2000
+        ]
+      },
+      {
+        "run_id": "CASE-001#attempt-3",
+        "input_sha256": "9bd6cbb98822f3d99472e97685050bb1ddd10817234b1ffc7dde95df7e1f379d",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.0,
+        "validated_ms": [
+          2108,
+          2188,
+          2516
+        ]
+      },
+      {
+        "run_id": "CASE-002#attempt-1",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2203,
+          1984,
+          2094,
+          2296,
+          2188
+        ]
+      },
+      {
+        "run_id": "CASE-002#attempt-2",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          3688,
+          2077,
+          2171,
+          2296,
+          2235
+        ]
+      },
+      {
+        "run_id": "CASE-002#attempt-3",
+        "input_sha256": "c6dc5eb8031e8b2c9b62d77c41b62448f03e9dabe4586696460cc816a6cc8fbc",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2188,
+          2218,
+          2296,
+          2156,
+          2014
+        ]
+      },
+      {
+        "run_id": "CASE-003#attempt-1",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2125,
+          2125,
+          1906,
+          2375,
+          1985,
+          2235
+        ]
+      },
+      {
+        "run_id": "CASE-003#attempt-2",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2313,
+          2235,
+          2233,
+          2375,
+          2265,
+          2343
+        ]
+      },
+      {
+        "run_id": "CASE-003#attempt-3",
+        "input_sha256": "6fc947f7430ccbac25d603064d92d53012abfef4dc552c1e823e2f55bafb0790",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2093,
+          2233,
+          2156,
+          2312,
+          2406,
+          2233
+        ]
+      },
+      {
+        "run_id": "CASE-004#attempt-1",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.5,
+        "validated_ms": [
+          2343,
+          2264,
+          2218,
+          2266
+        ]
+      },
+      {
+        "run_id": "CASE-004#attempt-2",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.5,
+        "validated_ms": [
+          2171,
+          2406,
+          2250,
+          2312
+        ]
+      },
+      {
+        "run_id": "CASE-004#attempt-3",
+        "input_sha256": "a429ebbb82081aa6f417ee1e32f109788dfa19b04f7dc505e01dfd79014768e0",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 14.5,
+        "validated_ms": [
+          2046,
+          2656,
+          2296,
+          1968
+        ]
+      },
+      {
+        "run_id": "CASE-005#attempt-1",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          1984,
+          2140,
+          2063,
+          2281
+        ]
+      },
+      {
+        "run_id": "CASE-005#attempt-2",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2140,
+          2125,
+          2297,
+          2296
+        ]
+      },
+      {
+        "run_id": "CASE-005#attempt-3",
+        "input_sha256": "94eb5dbcae5b32d50b88ca16db83fea8cd1b52bd588e2caafbd145fd227e3046",
+        "status": "complete",
+        "retry_of": null,
+        "source": "nexent",
+        "stages": [
+          "病史采集",
+          "检查选择",
+          "鉴别诊断",
+          "诊断",
+          "治疗"
+        ],
+        "score": 17.0,
+        "validated_ms": [
+          2203,
+          2156,
+          2235,
+          2110
+        ]
+      }
+    ]
+  }
+]

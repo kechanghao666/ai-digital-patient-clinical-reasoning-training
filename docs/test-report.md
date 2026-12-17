@@ -1,5 +1,7 @@
 # 测试报告
 
+[独立评审修复与复测](evidence/clinical-closure/README.md) · 637b5ca 全量 1588 项通过，五例师生闭环 152 项通过。含浏览器逐轮原问、真实 Nexent 五例三轮、首次失败与同题修复记录。
+
 [问诊同义表达、临床决策、回报时点与师生复核](evidence/teaching-v2/README.md) · 含逐例评分、真实平台首轮失败与后续复测。
 
 [专科量表、病程与真实 Nexent 对照复测](evidence/curriculum-revision/README.md) · 包括固定三问对照、三种难度的复评与检查、浏览器回归及首次失败记录。
