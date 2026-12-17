@@ -2,7 +2,7 @@
 
 ## 2026-12-13 增补
 
-- 当前公开交付包经 `scripts/verify_delivery_package.py` 复核：`problems=[]`、两份角色 JSON 均 `structure_checked`、`offline_verified=true`。机器可读结果、源提交和文件指纹见[审计记录](../../2026-12-13-delivery-package-check/package-audit.json)。这更新了下文 12 月 2 日“导出缺失/不可离线验证”的历史状态；离线结构通过不证明 Nexent 来源、模型/知识绑定、目标实例导入或发布。
+- 当前公开交付包经 `scripts/verify_delivery_package.py` 复核：`problems=[]`、两份角色 JSON 均 `structure_checked`、`offline_verified=true`。机器可读结果、源提交和文件指纹见[审计记录](../2026-12-13-delivery-package-check/package-audit.json)。这更新了下文 12 月 2 日“导出缺失/不可离线验证”的历史状态；离线结构通过不证明 Nexent 来源、模型/知识绑定、目标实例导入或发布。
 - 当前包文件的 SHA-256：患者角色 `783d56a2fae1147c63668afae5796baefcb3250c2da0fa48d00e1d65d144a298`；反馈角色 `d8ea2c800e6c61762675e8e5623b5eda3ea2eec68d17be92b26a3fdf2af534ee`。未从文件或线上回执独立确认导出来源；不将它们称为已验证的 Nexent 最终导出。
 - 依赖许可增补：`fastmcp-slim==4.1.6` 元数据为 Apache-2.0；上游 GitHub tag `v4.1.6` 解析到 commit `1302563111a0e72176174cdb5ac19838cb0687c3`，LICENSE 已存入 `docs/third-party-notices/`，SHA-256 `43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1`。`@esbuild/win32-x64==0.28.2` 根目录没有独立 LICENSE；同版本 esbuild 包附带 MIT `LICENSE.md`，SHA-256 为 `b40ec5bae7cbb34fa5b1c09521fa3cd52d5fad7adfed74932a2010d3612a681`。未安装可选平台包、最终部署平台的实际依赖与法律兼容性判断仍待核验；本增补不构成法律审查。
 - Nexent 容器仍运行，但 Elasticsearch 为 `unhealthy`。日志报告 flood-stage 95% 水位，数据挂载 `D:\AI\Nexent\data\elasticsearch`；本轮没有删除、覆盖或重建索引，也没有调整磁盘阈值。
