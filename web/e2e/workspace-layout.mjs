@@ -31,9 +31,6 @@ try {
   const genome = page.locator(".genome");
   assert.ok(await page.locator(".scene-wrap").evaluate(el => el.clientHeight >= innerHeight && el.clientWidth === innerWidth));
   assert.equal(await genome.evaluate(el => getComputedStyle(el).animationPlayState),"running");
-  await button("暂停背景").click();
-  assert.equal(await genome.evaluate(el => getComputedStyle(el).animationPlayState),"paused");
-  await button("播放背景").click();
   await page.emulateMedia({reducedMotion:"reduce"});
   assert.equal(await genome.evaluate(el => getComputedStyle(el).animationName),"none");
   await page.emulateMedia({reducedMotion:"no-preference"});

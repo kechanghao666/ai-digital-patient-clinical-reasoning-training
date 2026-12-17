@@ -35,19 +35,11 @@ const Scene = memo(function Scene() {
 });
 
 export function ClinicalScene() {
-  const [paused, setPaused] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
   useEffect(() => {
     const changed = () => setHidden(document.hidden);
     document.addEventListener("visibilitychange", changed);
     return () => document.removeEventListener("visibilitychange", changed);
   }, []);
-  return <>
-    <div className="scene-wrap" data-paused={paused || hidden}><Scene/></div>
-    <button className="scene-toggle" type="button" onClick={() => setPaused(!paused)}>
-      <svg viewBox="0 0 20 20" fill="currentColor" width="16" aria-hidden="true">
-        <path d={paused ? "M5 3V17L17 10Z" : "M4 3H8V17H4ZM12 3H16V17H12Z"}/>
-      </svg>{paused ? "播放背景" : "暂停背景"}
-    </button>
-  </>;
+  return <div className="scene-wrap" data-paused={hidden}><Scene/></div>;
 }
