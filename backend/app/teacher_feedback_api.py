@@ -159,7 +159,7 @@ def build_router(
         if not state.sealed or state.score_snapshot is None:
             raise HTTPException(status_code=409, detail="只有已封存且含评分快照的训练可复核")
         try:
-            case = get_cases().get(state.case_id, state.case_version)
+            case = get_cases().for_session(state)
         except KeyError as exc:
             raise HTTPException(status_code=409, detail="训练引用的病例版本不可用，请先恢复该版本") from exc
         return state, case

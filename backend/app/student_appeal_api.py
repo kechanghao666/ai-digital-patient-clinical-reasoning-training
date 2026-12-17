@@ -23,7 +23,7 @@ def build_router(get_state: Callable, get_cases: Callable, get_runtime: Callable
         state = get_state(session_id, owner_id)
         if not state.sealed:
             raise HTTPException(status_code=409, detail="提交训练后才能对评分提出异议")
-        case = get_cases().get(state.case_id, state.case_version)
+        case = get_cases().for_session(state)
         snapshot = state.score_snapshot or score_session(state, case)
         by_item = {item.item_id: item for item in snapshot.items}
         unknown = [item_id for item_id in request.item_ids if item_id not in by_item]
@@ -55,7 +55,7 @@ def build_router(get_state: Callable, get_cases: Callable, get_runtime: Callable
         appeals = get_runtime().appeals.list_for_session(session_id, owner_id)
         resolved = [appeal for appeal in appeals if appeal["resolved_revision"] is not None]
         if resolved:
-            case = get_cases().get(state.case_id, state.case_version)
+            case = get_cases().for_session(state)
             reviews = {r["revision"]: r for r in get_runtime().score_reviews.list(session_id, owner_id)}
             for appeal in resolved:
                 review = reviews[appeal["resolved_revision"]]

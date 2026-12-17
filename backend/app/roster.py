@@ -459,7 +459,10 @@ class RosterStore:
                     skipped += 1
                     continue
                 case = task["case_public_id"]
-                require_case(case)
+                if task["assessment_mode"] == "exam":
+                    require_case(case, "exam")
+                else:
+                    require_case(case)
                 for class_id in class_ids:
                     result = {"class_id": class_id, "class_name": names[class_id]}
                     if source_class_id is not None:
@@ -649,7 +652,8 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                  is_training_stopped: Callable[[str, int], bool] | None = None,
                  is_department_enabled: Callable[[Any], bool] | None = None,
                  freeze_assessment_conditions: Callable[[SessionState, CaseDefinition | None, dict | None], dict] | None = None,
-                 find_assessment_session: Callable[[str, str], tuple[str, dict] | None] | None = None) -> APIRouter:
+                 find_assessment_session: Callable[[str, str], tuple[str, dict] | None] | None = None,
+                 practice_enabled: Callable[[], bool] = lambda: False) -> APIRouter:
     router = APIRouter(prefix="/api")
 
     def roster() -> RosterStore:
@@ -672,9 +676,13 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                 continue
         return states
 
-    def case_title(public_id: str) -> dict:
+    def task_case(public_id: str, mode: str):
+        return get_cases().resolve_for_student(public_id, include_unpublished=development(),
+                                               practice=mode == "practice" and practice_enabled())
+
+    def case_title(public_id: str, mode: str = "practice") -> dict:
         try:
-            case = get_cases().resolve_for_student(public_id, include_unpublished=development())
+            case = task_case(public_id, mode)
         except KeyError:
             return {"title": "病例不可用", "specialty": "", "available": False,
                     "unavailable_reason": "missing"}
@@ -755,7 +763,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
             done = [p for p in progress.values() if p["status"] == "completed"]
             ratios = [p["best_ratio"] for p in done if p["best_ratio"] is not None]
             tasks.append({**task, "group": group_names.get(group_id) if group_id else None,
-                          "case": case_title(task["case_public_id"]), "progress": progress,
+                          "case": case_title(task["case_public_id"], task["assessment_mode"]), "progress": progress,
                           "completed": len(done), "in_progress": sum(p["status"] == "in_progress" for p in progress.values()),
                           "average_ratio": round(sum(ratios) / len(ratios), 4) if ratios else None})
         history = store.assignment_history(teacher_id, class_id)
@@ -842,8 +850,8 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
         except KeyError:
             return None
 
-    def require_case(public_id: str) -> dict:
-        case = case_title(public_id)
+    def require_case(public_id: str, mode: str = "practice") -> dict:
+        case = case_title(public_id, mode)
         if not case["available"]:
             raise HTTPException(422, "病例不存在或当前不可用于训练")
         return case
@@ -851,7 +859,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
     @router.post("/teacher/classes/{class_id}/assignments")
     def create_assignment(class_id: str, body: AssignmentBody, teacher_id: str = Depends(current_teacher)) -> dict:
         owned(class_id, teacher_id)
-        case = require_case(body.case_public_id)
+        case = require_case(body.case_public_id, body.assessment_mode)
         due_date = validated_due_date(body.due_date)
         try:
             return roster().create_assignment(class_id, teacher_id, body.case_public_id,
@@ -911,12 +919,12 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
     # ------------------------------------------------------------- templates
     @router.get("/teacher/task-templates")
     def list_templates(teacher_id: str = Depends(current_teacher)) -> list[dict]:
-        return [{**template, "case": case_title(template["case_public_id"])}
+        return [{**template, "case": case_title(template["case_public_id"], template["assessment_mode"])}
                 for template in roster().templates(teacher_id)]
 
     @router.post("/teacher/task-templates")
     def create_template(body: TemplateBody, teacher_id: str = Depends(current_teacher)) -> dict:
-        case = require_case(body.case_public_id)
+        case = require_case(body.case_public_id, body.assessment_mode)
         return {**roster().create_template(teacher_id, body.name, body.case_public_id,
                                            body.title or case["title"], body.note, body.assessment_mode),
                 "case": case}
@@ -1024,7 +1032,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
             return []
         result = []
         for task in roster().student_assignments(owner_id):
-            result.append({**task, "case": case_title(task["case_public_id"]),
+            result.append({**task, "case": case_title(task["case_public_id"], task["assessment_mode"]),
                            **_progress(states_for(task["id"], owner_id))})
         return result
 
@@ -1078,6 +1086,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                         # The snapshot committed before the session write. Restore its original version.
                         recovered = SessionState(session_id=candidate_id, owner_id=owner_id,
                                                  case_id=conditions["case_id"], case_version=conditions["case_version"],
+                                                 practice_revision=conditions.get("practice_revision", 0),
                                                  exam_decisions=conditions.get("exam_decisions", []))
                         get_repository().create(recovered)
                     db.execute("INSERT INTO assignment_sessions VALUES (?,?,?,?)",
@@ -1087,7 +1096,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                         return _start_result(recovered, True)
 
             try:
-                case = get_cases().resolve_for_student(task["case_public_id"], include_unpublished=development())
+                case = task_case(task["case_public_id"], task["assessment_mode"])
             except KeyError as exc:
                 raise HTTPException(404, "病例当前不可用于训练") from exc
             if is_training_stopped is not None and is_training_stopped(case.case_id, case.version):

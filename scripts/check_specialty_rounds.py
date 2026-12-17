@@ -106,6 +106,8 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, chal
                     questions += [("然后呢", "f_followup"), ("还有什么症状", "f_detail"), ("以前得过什么病", "f_past"),
                                   ("吃什么药", "f_meds"), ("有过敏史吗", "f_allergy"),
                                   ("有什么影响", "f_impact"), ("你有什么担心", "f_concern")]
+                    specific = next(f.disclosure_triggers[0] for f in case.facts if f.fact_id == "f_followup")
+                    questions.append((specific + "呢？", "f_followup"))
                     topic = next(f.disclosure_triggers[0] for f in case.facts if f.fact_id == "f_context")
                     questions += [(topic + "呢？", "f_context"), ("最希望解决什么", "f_goal"),
                                   ("希望我怎么说", "f_preference"), ("带病历了吗", "f_records")]

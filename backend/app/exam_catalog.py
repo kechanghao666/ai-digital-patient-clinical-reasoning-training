@@ -390,12 +390,13 @@ def can_repeat(case, state, order):
     if case.source_case_id or case.version not in (3, 4, 5, 6) or state.sealed or state.clinical_state.value != "deteriorating":
         return False
     entry = find(order.exam_id)
-    if entry is None and case.version == 6:
+    from .specialty_curriculum import has_course
+    if entry is None and has_course(case):
         primary = next((e for e in case.exams if e.exam_id == order.exam_id), None)
         entry = primary and entry_for_name(primary.standard_name)
     samples = AFTER_RESCUE if rescue_started(state) else AFTER_DECLINE
     changed = entry and samples.get(case.case_id, {}).get(entry.name)
-    if case.version == 6 and entry:
+    if has_course(case) and entry:
         from .immersive import longitudinal_report
         changed = longitudinal_report(case.case_id, entry.name, True, rescue_started(state)) or changed
     fresh_cycle = False
@@ -408,9 +409,10 @@ def can_repeat(case, state, order):
 
 
 def practice_report(case, entry, *, declining=False, rescued=False):
-    if case.version == 6 and not case.source_case_id:
+    from .specialty_curriculum import has_course
+    if has_course(case):
         from .immersive import COMPANIONS, longitudinal_report
-        companion = COMPANIONS.get(case.case_id)
+        companion = COMPANIONS.get(case.case_id) if case.version == 6 else None
         if companion and entry.name == companion[0]:
             return companion[1]
         linked = longitudinal_report(case.case_id, entry.name, declining, rescued)

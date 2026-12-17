@@ -230,7 +230,7 @@ def _evidence_pieces(texts, cited, case) -> list[str]:
     return pieces
 
 
-def _score_differential(rubric, candidate, events, event_ids, case):
+def _score_differential(rubric, candidate, events, event_ids, case, *, review_direction=False):
     """Rule-based differential scoring. Returns (score, hit, review, evidence, reason, improvement)."""
     rule = rubric.differential
     if candidate is None:
@@ -285,7 +285,9 @@ def _score_differential(rubric, candidate, events, event_ids, case):
     if not cited and not invalid:
         notes.append("未引用任何证据事件")
         advice.append("在证据事件中选择已取得结果的问诊或检查事件")
-    review = bool(uncertain_texts or invalid)
+    review = bool(uncertain_texts or invalid or (review_direction and reversed_texts))
+    if review_direction and reversed_texts:
+        notes.append("需教师复核推理方向")
     if uncertain_texts:
         notes.append("部分证据文字无法与病例规则自动对应，需教师复核")
     if invalid:
@@ -380,13 +382,14 @@ def _exam_stewardship(events, case, *, excess=None) -> ScoreItem:
 def score_session(state: SessionState, case) -> ScoreSnapshot:
     from .clinical_practice import current
     guided = current(case)
+    revised = guided and state.practice_revision == 1
     seal_seq = state.seal_seq if state.seal_seq is not None else len(state.events)
     events = state.events[:seal_seq]
     event_ids = {event.event_id for event in events}
     items: list[ScoreItem] = []
     extras = []
     stewardship = _exam_stewardship(events, case, excess=extras if guided else None)
-    needs_review = False
+    needs_review = revised and any(e.result.get("review_question") for e in events)
 
     for rubric in case.rubric:
         evidence: list[str] = []
@@ -483,7 +486,7 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
             )
             if rubric.differential is not None:
                 score_override, hit, review, evidence, reason, improvement = _score_differential(
-                    rubric, candidate, events, event_ids, case
+                    rubric, candidate, events, event_ids, case, review_direction=revised
                 )
                 needs_review = needs_review or review
             elif candidate is not None:
@@ -554,6 +557,19 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
             ):
                 reason = "仅提交了计划，未确认执行"
 
+        if revised and rubric.evidence_type == "ask_event" and hit:
+            # A generic invitation may legitimately elicit a fact, but is not
+            # evidence of a targeted follow-up. Later specific questions count.
+            observed = [e for e in events if e.event_id in evidence
+                        and e.result.get("answer") and not e.result.get("fallback")
+                        and rubric.item_id in e.result.get("fact_ids", [])]
+            if not observed:
+                hit, evidence, needs_review = False, [], True
+                reason = "未找到相符的患者回答，需教师复核"
+            elif rubric.item_id == "f_followup" and all(e.result.get("open_prompt") for e in observed):
+                hit, score_override = False, rubric.weight / 2
+                reason = "开放追问获得了线索，尚未针对该线索核实。"
+                improvement = rubric.improvement or rubric.description
         if hit:
             reason = "已找到符合条件的事件证据" if rubric.evidence_type != "ddx_evidence" or rubric.differential is None else reason
         if (case.case_id.startswith("SP-") and case.version in {2, 3, 4, 5, 6} and
@@ -587,7 +603,19 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                 prior = [e for e in events if e.seq < last.seq and keys & _event_keys(e)]
                 # A targeted result can substitute for history only if the learner
                 # actually used it in the differential before intervening.
-                if not prior and len(extras) < 4:
+                if revised and not prior and len(extras) < 4:
+                    # Only the last differential recorded BEFORE the intervention
+                    # can establish this route. A reversed citation is not proof.
+                    decision = next((e for e in reversed(events) if e.seq < last.seq
+                                     and e.action == ActionKind.SUBMIT_DIFFERENTIAL), None)
+                    if decision:
+                        earlier = [e for e in events if e.seq < decision.seq]
+                        rule = next(r for r in case.rubric if r.item_id == "alternative")
+                        candidate = next((c for c in decision.payload.get("candidates", [])
+                                          if c.get("candidate_id") == rule.item_id), None)
+                        if _score_differential(rule, candidate, earlier, {e.event_id for e in earlier}, case)[1]:
+                            prior = [decision]
+                if not revised and not prior and len(extras) < 4:
                     reports = {e.event_id for e in events if "ex_focus" in _exam_result_keys(e)}
                     prior = [e for e in events if e.action == ActionKind.SUBMIT_DIFFERENTIAL and e.seq < last.seq
                              and any(reports.intersection(c.get("evidence_event_ids", []))
@@ -633,7 +661,7 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
             )
         )
 
-    if guided and case.version == 6:
+    if guided and (case.version == 6 or revised):
         # A diagnosis guessed before evidence is a hypothesis. Reconsideration after
         # obtaining evidence is permitted; a late order alone cannot change the grade.
         diagnosis = next(i for i in items if i.item_id == "diagnosis")

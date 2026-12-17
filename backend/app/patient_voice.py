@@ -307,18 +307,65 @@ def _follow_up(state, text):
     return None
 
 
+def _spoken_topic(text, explicit, case):
+    """Narrow conversational paraphrases to authored topics, not disease guesses."""
+    if re.fullmatch(r"(?:今天|这回|这次)?(?:是)?(?:咋|怎么|哪里|哪儿|啥地方)(?:个)?(?:不舒服|不对劲|不得劲|难受)(?:的)?", text):
+        return "哪里不舒服"
+    if re.fullmatch(r"(?:平常|平日|平时|最近|现在)(?:一直|还|有|在|都)*(?:吃|用)(?:着|什么|啥)?药(?:没|没有)?", text):
+        return "吃什么药"
+    if re.fullmatch(r"(?:来医院|看病|过来|来的|这一路|一路上|身边|这次|有没有|有|今天|是|家里|跟你|跟您)*(?:谁|哪个人|什么人|家人)(?:在|陪|陪着|送|跟|和|你|您|一块儿|一起|过|来|的|到|医院|这儿|了)+", text) and re.search("陪|送|一起", text):
+        return "怎么来的" if "怎么来的" in explicit else "谁陪你来的"
+    if re.fullmatch(r"(?:那|你|您|这会儿|现在|眼下|跟|和|比|比起|刚才|刚开始|最初|之前|之前的|一开始|起来|有啥变化|好些了|怎么样|如何)+", text) and "比" in text and "现在感觉怎么样" in explicit:
+        return "现在感觉怎么样"
+    if re.fullmatch(r"(?:陪|送|陪着)(?:你|您)?(?:来|到医院|来看病|过来)(?:的|那个人|的人)?(?:是)?谁", text):
+        return "怎么来的" if "怎么来的" in explicit else "谁陪你来的"
+    if re.fullmatch(r"(?:以前|既往|之前|有没有|有没|有|对|什么|哪些|哪种|啥|药物|药|吃药|吃了|吃完|吃过|用过|曾经|会|不|的|哪里|哪儿){0,10}(?:过敏|不耐受|不舒服|不良反应|起疹子|起过疹子)(?:的|没有|没|过|药)*", text) and ("药" in text or "过敏" in text):
+        return "药物过敏"
+    if re.fullmatch(r"(?:有|还有|别的|其他|啥|什么)+症状(?:没|没有)?", text):
+        return "还有什么症状"
+    if "月经周期" in explicit and re.fullmatch(
+        r"(?:平时|以前|每次|一般|之前|月经|大姨妈|例假|都|来得|来的|这个月)+(?:准时|准不准|规律|规律不规律|有规律|准时不准时)", text
+    ):
+        return "月经周期"
+    if "月经周期" in explicit and re.fullmatch(
+        r"(?:以前|平时|平常|之前|每次|一般|大概|你的|上次)*(?:来得准不准|准不准|来得准|规律不|月经规律不规律|例假准不准|隔多少天|隔几天|多久来一次|多少天来一次|月经多久来一次|例假隔多久来一次)", text
+    ):
+        return "月经周期"
+    if "出血量" in explicit and (re.search(r"(流血|流的血|见红|出血|血量|这回的量)", text)
+                              and re.search("比|多|少|量", text)):
+        return "出血量"
+    if case.case_id == "SP-0405":
+        if re.fullmatch(r"(?:那会儿|当时|刚才|发病时|这次发作时|开始疼时|疼的时候|开始不舒服那会儿|你|正|正好|在)*(?:干嘛|干什么|做啥|做什么|干啥)(?:呢|的)?", text):
+            return "当时在干嘛" if "当时在干嘛" in explicit else "还有什么症状"
+        if re.fullmatch(r"(?:那会儿|是|胸口|胸部|胸|到底)*(?:哪一?边|哪一?侧)(?:不舒服|难受|痛|疼)", text):
+            return "哪里不舒服"
+        if re.fullmatch(r"(?:有没|有没有|当时|之前|摔着|摔了|摔过|摔到|摔倒|磕着|碰着|撞着|碰到胸口|没有|了|过|没)+", text) and re.search("摔|磕|碰|撞", text):
+            return "外伤"
+        if "深呼吸" in explicit and re.search(r"深吸|吸一口|吸气|吸口气|往深了吸", text) and re.search("疼|痛|加重|更难受", text):
+            return "深呼吸"
+    return None
+
+
 def natural_question(question, *, case=None, state=None):
     """Without a case or history this is also safe for question-only progress hints."""
     parts = [p.strip() for p in _PARTS.split(question) if p.strip()]
     if not 1 <= len(parts) <= 5 or len(question) > 250:
         return question
-    explicit = {t for f in case.facts if f.fact_id.startswith(("story_", "f_context", "f_followup"))
+    explicit = {t for f in case.facts if f.fact_id.startswith(("story_", "course_", "f_context", "f_followup"))
                 for t in f.disclosure_triggers} if case else set()
     targets = []
     for part in parts:
-        text = _FILLER.sub("", part).rstrip("呀嘛啊吗呢吧啦呗")
+        if case and current(case) and len(parts) > 1 and re.fullmatch(
+            r"(?:咱们|您|你|先|请|不要|别|不用|慢慢说|慢慢讲|着急|紧张|对了|我理解|辛苦了|开始不舒服那会儿|才想着来看看的|才过来的)+", part
+        ):
+            continue
+        text = _FILLER.sub("", part).rstrip("呀啊吗呢吧啦呗")
         if text in explicit:
             targets.append(part)
+            continue
+        topic = _spoken_topic(text, explicit, case) if case and current(case) else None
+        if topic:
+            targets.append(topic)
             continue
         if re.fullmatch(r"(?:是|今天)?(?:谁陪|谁送|跟谁|和谁)(?:您|你)?(?:一块儿|一起|过)?来(?:的)?", text):
             targets.append("怎么来的" if "怎么来的" in explicit else "谁陪你来的")
@@ -326,7 +373,7 @@ def natural_question(question, *, case=None, state=None):
         subject = _follow_up(state, text) if state and len(parts) == 1 else None
         targets.append(subject or next((target for pattern, target in _SPEECH
                                         if re.fullmatch(pattern, text)), part))
-    return "，".join(targets) if targets != parts else question
+    return "，".join(dict.fromkeys(targets)) if targets and targets != parts else question
 
 
 BILLING_REPLY = "费用和报销的事，我得去收费窗口确认一下。"
@@ -358,12 +405,43 @@ def conversational_turn(case, state, question):
         return question, [], "unconfigured"
     if current(case) and question.strip("？?。") == "谁陪你来的":
         return question, [], "unconfigured"
+    if current(case):
+        parts = [p.strip() for p in _PARTS.split(question) if p.strip()]
+        # Resolve each subject independently; a generic opening must not swallow a
+        # specific follow-up. Never let an unknown accompaniment question match onset.
+        if 1 < len(parts) <= 5 and social_intent(question) not in {"exam_request", "diagnosis_request", "treatment_decision"}:
+            routed = [_route(case, state, part) for part in parts]
+            if any(part == "谁陪你来的" for part in parts):
+                routed = [r for p, r in zip(parts, routed) if p != "谁陪你来的"]
+            if any(facts for _, facts, _ in routed):
+                matched = {f.fact_id for _, facts, _ in routed for f in facts}
+                partial = state.practice_revision and (len(routed) < len(parts) or any(
+                    not facts and kind in {"unknown", "unconfigured", "unclear_quantity"} for _, facts, kind in routed))
+                if state.practice_revision:
+                    # Keep the sequence of independently authorised questions in
+                    # the model input; never add a candidate from another topic.
+                    ordered = {f.fact_id: f for _, facts, _ in routed for f in facts}
+                    return question, list(ordered.values()), "partial" if partial else "fact"
+                return question, [f for f in case.facts if f.fact_id in matched], "fact"
     return _route(case, state, question)
 
 
 def _route(case, state, question):
     if not current(case) or social_intent(question) in {"exam_request", "diagnosis_request", "treatment_decision"}:
         return question, *classify_turn(state, question, case.facts)
+    if state.practice_revision:
+        # Specific details must not fall through to a neighbouring history
+        # category (e.g. 大姨妈 → family or a date → chief complaint).
+        if question == "谁陪你来的":
+            return question, [], "unconfigured"
+        if re.search(r"(上次|末次|最后一次).{0,6}(例假|月经|大姨妈)", question) and not any(
+            t in question for f in case.facts for t in f.disclosure_triggers if "末次" in t or "上次月经" in t
+        ):
+            return question, [], "unconfigured"
+        if re.search(r"按时|按点|漏服|漏吃|漏用", question) and "药" in question and not any(
+            f.fact_id == "f_meds" and re.search(r"按时|漏|忘|规律", f.content) for f in case.facts
+        ):
+            return question, [], "unconfigured"
     topics = {t for f in case.facts if f.fact_id in {"f_followup", "f_context"}
               for t in f.disclosure_triggers}
 
@@ -380,6 +458,10 @@ def _route(case, state, question):
         return None
 
     simple = question.strip("？?。！! ")
+    if state.practice_revision and re.fullmatch(
+        r"(?:那|你|您|现在|这会儿|眼下|刚才|感觉|觉得|还|有没|有没有|比刚才)*(?:现在感觉怎么样|好些|好点|好转|舒服点|怎么样|如何|有变化|有什么变化|好一些|好一点)(?:了|吗|呢|没|没有|啊)*", simple
+    ) and re.search("现在|这会儿|眼下|好些|好点|好转|舒服点|变化|好一", simple):
+        return question, *classify_turn(state, "现在感觉怎么样", case.facts)
     if case.version == 6:
         from .immersive import clarify
         subject = clarify(case.case_id, state.events, simple)

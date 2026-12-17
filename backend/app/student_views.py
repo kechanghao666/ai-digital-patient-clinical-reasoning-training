@@ -70,6 +70,8 @@ def safe_event(event, case: CaseDefinition | None = None, *, sealed: bool = Fals
             public_result["reply_source"] = "本地模拟"
         elif adapter.get("source") == "local_no_candidates":
             public_result["reply_source"] = "本地应答"
+    if sealed and event.action == ActionKind.ASK and result.get("review_question"):
+        public_result["review_question"] = True
     if sealed and event.action == ActionKind.ASK and result.get("history_status") in {
         "重复取得", "已问，未取得新事实", "已完整取得", "已部分取得",
     }:
@@ -153,8 +155,9 @@ def _order_classification(case: CaseDefinition, order, *, instant=False) -> str 
             return "undeterminable"
         from .clinical_practice import current, observations
         from .immersive import COMPANIONS, CORE, LINKED
-        if case.version == 6 and not case.source_case_id:
-            companion = COMPANIONS.get(case.case_id)
+        from .specialty_curriculum import has_course
+        if has_course(case):
+            companion = COMPANIONS.get(case.case_id) if case.version == 6 else None
             if companion and companion[:2] == (entry.name, result):
                 return companion[2]
             phases = LINKED.get(case.case_id, {}).get(entry.name)
@@ -224,9 +227,9 @@ _ADULT_RANGES = {
 }
 _MEASUREMENT = re.compile(
     r"(SpO₂|心率|脉率|血红蛋白|白细胞|血小板|中性粒细胞|血钾|钾|钠|氯|肌酐|尿素|静脉血乳酸|乳酸|CRP|"
-    r"血 β-羟丁酸|PaCO₂|PaO₂|HCO₃⁻|ALT|AST|总胆红素|白蛋白|PT|APTT|纤维蛋白原|指尖血糖|随机血糖|HbA1c|PCT|TSH|FT4|"
+    r"高敏肌钙蛋白 I|D-二聚体|血 β-羟丁酸|PaCO₂|PaO₂|HCO₃⁻|ALT|AST|总胆红素|白蛋白|PT|APTT|纤维蛋白原|指尖血糖|随机血糖|HbA1c|PCT|TSH|FT4|"
     r"总胆固醇|甘油三酯|LDL-C|血淀粉酶|脂肪酶|BNP|AFP|CEA|CA19-9)"
-    r"为?\s*([0-9]+(?:\.[0-9]+)?)\s*(×10⁹/L|μmol/L|mmol/L|g/L|mg/L|%|s|U/L|U/mL|pg/mL|ng/mL|mIU/L|pmol/L|mmHg|次/分)(.*)"
+    r"为?\s*([0-9]+(?:\.[0-9]+)?)\s*(×10⁹/L|μmol/L|mmol/L|g/L|mg/L FEU|mg/L|ng/L|%|s|U/L|U/mL|pg/mL|ng/mL|mIU/L|pmol/L|mmHg|次/分)(.*)"
 )
 
 
@@ -306,6 +309,8 @@ def project_state(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
                 "return_sim_time": order.return_sim_time,
                 "result": (exam_catalog.GENERIC_RESULT if order.result == exam_catalog.LEGACY_GENERIC_RESULT
                            and exam_catalog.find(order.exam_id) else order.result),
+                **({"report_basis": "合成参考值" if order.result == exam_catalog.REFERENCE_REPORTS.get(_exam_name(case, order.exam_id))
+                    else "模拟采样"} if order.order_id in immediate and order.state == ExamState.READY and state.practice_revision else {}),
                 "classification": _order_classification(case, order, instant=order.order_id in immediate),
                 **({"report_rows": report_rows(case, order)} if order.order_id in immediate else {}),
                 "viewed": order.viewed,

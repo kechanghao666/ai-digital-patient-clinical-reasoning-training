@@ -120,7 +120,7 @@ class TrustedToolService:
             self.turns.cancel(turn.turn_id, "case_invalid")
             raise TurnError("case_invalid", "case library is not available", turn.turn_id) from exc
         try:
-            case = self.cases.get(turn.case_id, turn.case_version)
+            case = self.cases.for_session(state)
         except KeyError as exc:
             self.turns.cancel(turn.turn_id, "case_missing")
             raise TurnError("case_missing", "case version is not available", turn.turn_id) from exc

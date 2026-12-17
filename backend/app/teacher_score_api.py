@@ -147,7 +147,7 @@ def build_router(get_repository: Callable[[], SessionRepository], get_cases: Cal
         if not state.sealed or state.score_snapshot is None or state.score_snapshot.status not in {"complete", "needs_review"}:
             raise HTTPException(status_code=409, detail="仅可复核已封存且有完整规则评分快照的训练")
         try:
-            case = get_cases().get(state.case_id, state.case_version)
+            case = get_cases().for_session(state)
         except KeyError as exc:
             raise HTTPException(status_code=409, detail="原病例版本不可用，请先恢复该版本") from exc
         return state, case

@@ -22,7 +22,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         state = get_state(session_id, owner_id)
         if not state.sealed:
             raise HTTPException(status_code=409, detail="提交训练后才能评分")
-        case = get_case_store().get(state.case_id, state.case_version)
+        case = get_case_store().for_session(state)
         snapshot = state.score_snapshot or score_session(state, case)
         payload = student_score_snapshot(snapshot, case).model_dump(mode="json")
         # Attach the rubric wording for display (practice targets, appeal picks); stored snapshots
@@ -44,7 +44,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         if not reviews:
             raise HTTPException(status_code=404, detail="尚无教师评分裁定")
         latest = reviews[-1]
-        case = get_case_store().get(state.case_id, state.case_version)
+        case = get_case_store().for_session(state)
         snapshot = ScoreSnapshot.model_validate(latest["snapshot"])
         return {"revision": latest["revision"], "created_at": latest["created_at"],
                 "reviewed_score": student_score_snapshot(snapshot, case).model_dump(mode="json"),

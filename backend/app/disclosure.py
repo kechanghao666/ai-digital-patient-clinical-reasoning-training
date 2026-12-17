@@ -220,9 +220,14 @@ def _trigger_hit(trigger: str, query: str, masked: str, canonicals: list[str]) -
 
 
 def _visible(fact: Fact, state: SessionState) -> bool:
-    if state.case_version == 6 and state.case_id.startswith("SP-") and fact.fact_id.startswith("course_"):
+    if (state.case_version == 6 or state.practice_revision) and state.case_id.startswith("SP-") and fact.fact_id.startswith("course_"):
         from .exam_catalog import rescue_started
         phase = 2 if rescue_started(state) else int(state.clinical_state.value == "deteriorating")
+        if state.practice_revision:
+            stage = next((e.result["followup_stage"] for e in reversed(state.events)
+                          if e.result.get("followup_stage")), None)
+            phase = {"incomplete": 1, "awaiting_result": 1, "review_due": 2, "corrected": 3,
+                     "reviewed": 3, "observing": 4}.get(stage, phase)
         if fact.fact_id != f"course_{phase}":
             return False
     if not fact.current or fact.patient_known is False:
@@ -540,6 +545,8 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         triggers = [normalize(t) for t in fact.disclosure_triggers]
         return any(_trigger_hit(trigger, query, masked, canonicals) for trigger in triggers)
 
+    if state.practice_revision and query == "现在感觉怎么样":
+        return [f for f in visible if f.fact_id.startswith("course_")], "fact"
     if state.case_version == 6 and social_intent(question) is None:
         from .immersive import CORE, PROFILES
         if state.case_id in PROFILES or state.case_id in CORE:

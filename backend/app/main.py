@@ -76,12 +76,21 @@ app.add_middleware(
 
 def _department_config():
     try:
-        return load_department_config(config_path_for_case_store(CASE_STORE))
+        config = load_department_config(config_path_for_case_store(CASE_STORE))
+        if not config.configured and os.getenv("APP_SYNTHETIC_PRACTICE") == "starter":
+            from .department_config import DepartmentConfig
+            # A virtual starter course; never create or overwrite a school's directory.
+            return DepartmentConfig(frozenset({"03", "04", "05", "07", "12"}),
+                                    frozenset({"03.02", "04.05", "05.03", "07.04", "12.01"}),
+                                    configured=False, updated_by="starter-course")
+        return config
     except DepartmentConfigError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 def _department_enabled(case: CaseDefinition, config) -> bool:
+    if not config.configured and config.updated_by == "starter-course" and not CASE_STORE.practice_case(case):
+        return False
     department_code = case.department_code
     subspecialty_code = case.subspecialty_code
     if not department_code and not subspecialty_code:
@@ -117,7 +126,7 @@ app.include_router(build_roster_router(lambda: roster_for(ACCOUNTS), lambda: ACC
                                        lambda case_id, version: RUNTIME.case_training.is_stopped(case_id, version),
                                        lambda case: _department_enabled(case, _department_config()),
                                        conditions.freeze_assessment_conditions,
-                                       conditions.find_frozen_session))
+                                       conditions.find_frozen_session, practice_enabled=lambda: _practice_enabled()))
 
 
 def get_state(session_id: str, owner_id: str) -> SessionState:
@@ -128,7 +137,7 @@ def get_state(session_id: str, owner_id: str) -> SessionState:
 
 
 def safe_state(state: SessionState) -> dict[str, Any]:
-    return project_state(state, CASE_STORE.get(state.case_id, state.case_version))
+    return project_state(state, CASE_STORE.for_session(state))
 
 
 @app.get("/health")
@@ -146,7 +155,8 @@ def health() -> dict:
 
 
 def _practice_enabled():
-    return os.getenv("APP_SYNTHETIC_PRACTICE") == "1"
+    setting = os.getenv("APP_SYNTHETIC_PRACTICE")
+    return setting == "1" or (setting == "starter" and not _department_config().configured)
 
 
 def _available_cases(config):
@@ -176,7 +186,7 @@ app.include_router(build_training_router(
     safe_state=safe_state, safe_event=safe_event, safe_action_response=safe_action_response,
 ))
 app.include_router(build_voice_router(
-    get_state, current_owner, lambda state: _patient_profile(CASE_STORE.get(state.case_id, state.case_version)),
+    get_state, current_owner, lambda state: _patient_profile(CASE_STORE.for_session(state)),
 ))
 app.include_router(build_ask_router(
     get_state, lambda: CASE_STORE, lambda: REPOSITORY, lambda: MACHINE, lambda: RUNTIME,

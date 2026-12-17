@@ -42,7 +42,7 @@ def build_router(
             raise HTTPException(status_code=409, detail="提交训练后才能查看练习目标")
         case_store = get_case_store()
         runtime = get_runtime()
-        case = case_store.get(state.case_id, state.case_version)
+        case = case_store.for_session(state)
         snapshot = state.score_snapshot or score_session(state, case)
         config = department_config()
 
@@ -98,8 +98,8 @@ def build_router(
         if state.session_id == other_state.session_id:
             raise HTTPException(status_code=422, detail="对照需要两次不同的训练")
         case_store = get_case_store()
-        case = case_store.get(state.case_id, state.case_version)
-        other_case = case_store.get(other_state.case_id, other_state.case_version)
+        case = case_store.for_session(state)
+        other_case = case_store.for_session(other_state)
         if case.case_id == other_case.case_id:
             raise HTTPException(status_code=422, detail="同一病例的两次重练不构成配对对照，请选择不同病例的训练")
         if other_state.practice_origin != session_id:

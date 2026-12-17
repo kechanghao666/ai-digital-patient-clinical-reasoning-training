@@ -15,8 +15,8 @@ def practice_progress(states, lookup):
         if not parent or parent.case_id == child.case_id:
             continue
         try:
-            rows = comparison_rows(lookup(parent.case_id, parent.case_version), parent.score_snapshot,
-                                   lookup(child.case_id, child.case_version), child.score_snapshot)
+            rows = comparison_rows(lookup(parent), parent.score_snapshot,
+                                   lookup(child), child.score_snapshot)
         except KeyError:
             excluded += 1
             continue

@@ -222,7 +222,28 @@ def observations(case, name):
         return low + seed(case, field) % width
     # Linked synthetic panels share a single within-case baseline, never a
     # random draw at display time. Dedicated case results are resolved first.
-    if name == "血压评估" and case.version == 6:
+    if current(case) and any(item.item_id == "f_allergy" for item in case.rubric):
+        # These are fictional background samples, not reference intervals. Explicit
+        # findings and serial samples have already been resolved by practice_report.
+        if name == "淀粉酶与脂肪酶":
+            return f"血淀粉酶 {n('amylase',43,33)} U/L，脂肪酶 {n('lipase',21,19)} U/L"
+        if name == "血酮体或尿酮体":
+            return f"血 β-羟丁酸 {n('ketone',1,3)/10:.1f} mmol/L，尿酮体阴性"
+        if name == "肌钙蛋白":
+            return f"高敏肌钙蛋白 I {n('troponin',2,4)} ng/L"
+        if name == "BNP":
+            return f"BNP {n('bnp',12,25) + int(match[1])//5} pg/mL"
+        if name == "D-二聚体":
+            return f"D-二聚体 {(n('dimer',9,20) + int(match[1])//10)/100:.2f} mg/L FEU"
+        if name == "降钙素原":
+            return f"PCT {n('pct',2,6)/100:.2f} ng/mL"
+        if name == "血乳酸":
+            return f"静脉血乳酸 {n('lactate',8,9)/10:.1f} mmol/L"
+        if name == "肿瘤标志物":
+            return f"AFP {n('afp',12,42)/10:.1f} ng/mL，CEA {n('cea',6,18)/10:.1f} ng/mL，CA19-9 {n('ca',5,15)} U/mL"
+        if name == "动态心电图" and case.case_id not in {"SP-20", "SP-3206"}:
+            return f"平均心率 {n('hr',64,24)} 次/分，本次监测未记录持续性心律失常"
+    if name == "血压评估" and (case.version == 6 or any(f.fact_id == "course_0" for f in case.facts)):
         return f"静息血压 {n('sbp', 106, 22)}/{n('dbp', 64, 15)} mmHg"
     if name in {"快速血糖", "糖化血红蛋白"}:
         rank = n("glucose", 0, 12)
@@ -288,7 +309,7 @@ def demeanor(case, state, question, repeated):
                      if "demeanor" in e.result), None)
     preference = next((f.content for f in case.facts if f.fact_id == "f_preference"), "")
     baseline = {"麻烦": "说话谨慎", "能给": "主动交流", "先说": "语速较快"}.get(preference[:2], "平静交谈")
-    if state.clinical_state.value == "deteriorating":
+    if state.clinical_state.value in {"deteriorating", "deteriorated"}:
         mood = "神情紧张"
     elif re.search("别问了|快点说|别废话|你怎么又", question):
         mood = "回答迟疑"
@@ -296,6 +317,8 @@ def demeanor(case, state, question, repeated):
         mood = "语气缓和"
     elif repeated and any(e.payload.get("question") == question for e in state.events[-4:]):
         mood = "略有疑惑"
+    elif state.practice_revision and re.search("担心|害怕|顾虑|最怕", question):
+        mood = {"说话谨慎": "停顿后低声说", "主动交流": "主动诉说顾虑", "语速较快": "语速加快"}.get(baseline, baseline)
     elif previous == "略有疑惑":
         mood = baseline
     elif re.search("解释一下|为了.{1,25}检查|这样说.{0,8}明白", question):
@@ -303,7 +326,10 @@ def demeanor(case, state, question, repeated):
     elif previous == "神情紧张" and state.clinical_state.value == "stabilized":
         mood = "语气缓和"
     else:
-        mood = previous or baseline
+        # Keep the effect of reassurance or pressure across turns, then settle
+        # back to this patient's preference instead of staying upset forever.
+        recent = [e.result.get("demeanor") for e in state.events[-6:] if e.result.get("demeanor")]
+        mood = baseline if state.practice_revision and len(recent) >= 3 and len(set(recent[-3:])) == 1 else previous or baseline
     return {"demeanor": mood}
 
 

@@ -23,12 +23,12 @@ def _now_utc() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def build_deidentified_records(states, case_lookup: Callable) -> list[dict[str, Any]]:
+def build_deidentified_records(states, case_lookup: Callable, *, session_lookup: Callable | None = None) -> list[dict[str, Any]]:
     """Build whitelist-only records for the given (already authorisation-scoped) session states."""
     records: list[dict[str, Any]] = []
     case_indexes: dict[str, int] = {}
     for index, state in enumerate(states, start=1):
-        case = case_lookup(state.case_id, state.case_version)
+        case = session_lookup(state) if session_lookup else case_lookup(state.case_id, state.case_version)
         case_indexes.setdefault(case.case_id, len(case_indexes) + 1)
         snapshot = state.score_snapshot
         record: dict[str, Any] = {

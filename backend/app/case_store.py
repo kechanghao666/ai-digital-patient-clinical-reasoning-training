@@ -108,7 +108,12 @@ class CaseStore:
                     from .specialty_cases import exercises
                     generated = {}
                     owners = {}
+                    from .specialty_curriculum import revise
+                    self._original_exercises = {}
                     for case in exercises():
+                        if case.version in {4, 5, 6}:
+                            self._original_exercises[case.case_id, case.version] = case
+                            case = revise(case)
                         key = (case.case_id, case.version)
                         if key in generated:
                             raise CaseStoreError(f"duplicate exercise: {key}")
@@ -140,11 +145,18 @@ class CaseStore:
             self._teacher_keys = teacher_keys
             self._decisions = decisions
 
+    def for_session(self, state: SessionState) -> CaseDefinition:
+        key = (state.case_id, state.case_version)
+        if self.extended and not state.practice_revision and key in self._original_exercises:
+            return self._original_exercises[key]
+        return self.get(*key)
+
     def new_session(self, case: CaseDefinition, owner_id: str, **options) -> SessionState:
         key = (case.case_id, case.version)
         with self._lock:
             decisions = self._decisions.get(key, [])
             return SessionState(owner_id=owner_id, case_id=case.case_id, case_version=case.version,
+                                practice_revision=int(self.extended and key in self._original_exercises),
                                 exam_decisions=[r.model_copy(deep=True) for r in decisions], **options)
 
     # ------------------------------------------------------------------ lookup

@@ -23,6 +23,10 @@ def build_router(current_owner, settings, get_config, available_cases, resolve, 
                 item["patient"] = {"age": None, "sex": None}
                 continue
             item["patient"] = _patient_profile(case)
+            if case.case_id.startswith("SP-") and case.review_status.value == "draft":
+                item["practice_only"] = True
+            if not config.configured and config.updated_by == "starter-course":
+                item["starter"] = True
             if challenge(case):
                 item["challenge"] = True
             if advanced(case):

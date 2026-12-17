@@ -113,7 +113,13 @@ $env:INTEGRATION_DB_PATH = Join-Path $env:TEMP 'ai-digital-patient-runtime\integ
 
 ## 生产环境开放合成自由练习
 
-保持 APP_ENV=production、APP_AUTH_MODE=local。默认 APP_SYNTHETIC_PRACTICE=0，仅开放符合原有发布条件的病例。需要开放内置专科自由练习时，在 API 服务环境设置 APP_SYNTHETIC_PRACTICE=1 并重启。Compose 在项目目录设置该变量后运行 docker compose up -d --build clinical。保持现有数据卷。
+保持 `APP_ENV=production`、`APP_AUTH_MODE=local`。API 通过 `APP_SYNTHETIC_PRACTICE` 控制练习：
+
+- `starter`（Compose 默认）：没有自定义科室配置时提供 03.02、04.05、05.03、07.04、12.01 五科示范练习。保存机构科室目录后退出示范模式，即使目录为空也不会自动填充。
+- `0`（直接运行 Python 且未设置变量时的行为）：只开放符合发布和科室条件的内容。
+- `1`：按已启用的科室开放合成练习。合成病例可以布置普通练习，不可用作生产考核。
+
+Compose 在项目目录设置变量后运行 `docker compose up -d --build clinical`，保留原数据卷。用教师身份布置普通练习，切换考核应看不到示范病例。已有训练继续使用开训时的量表。
 
 先按下文启用科室，使用学生账号登录病例库。示例：启用 04 和 04.05 后，SIM-0405 可选择基础或进阶。合成练习仍为草稿，不因此获准布置考试；教师自建草稿不进入此入口。若列表为空，检查账号、实际服务环境、科室配置和停训记录。关闭开关并重启后停止开放新的合成练习，不删除既有训练。
 

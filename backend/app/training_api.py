@@ -72,7 +72,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
     def list_sessions(owner_id: str = Depends(current_owner)) -> list[dict]:
         result = []
         for state in get_repository().list_for_owner(owner_id):
-            case = get_case_store().get(state.case_id, state.case_version)
+            case = get_case_store().for_session(state)
             feedback = get_runtime().feedback_store.effective(state.session_id, owner_id) if state.sealed else None
             feedback_status = (
                 "none" if feedback is None
@@ -115,7 +115,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
     @router.get("/api/sessions/{session_id}")
     def session_detail(session_id: str, owner_id: str = Depends(current_owner)) -> dict:
         state = get_state(session_id, owner_id)
-        case = get_case_store().get(state.case_id, state.case_version)
+        case = get_case_store().for_session(state)
         policy = session_hint_policy(state)
         return {"patient_mode": get_runtime().settings.patient_mode(), "instant_reports": instant_reports(state), "state": safe_state(state), "case": safe_case(case), "options": safe_options(case, state.session_id),
                 "history_coverage": _coverage_for_session(state, policy),
@@ -128,7 +128,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
     @router.post("/api/sessions/{session_id}/action")
     def action(session_id: str, request: ActionRequest, owner_id: str = Depends(current_owner)) -> dict:
         state = get_state(session_id, owner_id)
-        case = get_case_store().get(state.case_id, state.case_version)
+        case = get_case_store().for_session(state)
         try:
             if request.payload.get("instant") and not instant_reports(state):
                 raise HTTPException(status_code=409, detail="本次考核按模拟时间回报")
@@ -196,7 +196,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         except ConcurrentUpdateError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
-        case = get_case_store().get(state.case_id, state.case_version)
+        case = get_case_store().for_session(state)
         return {
             "state": safe_state(state),
             "event": safe_event(result.event, case),

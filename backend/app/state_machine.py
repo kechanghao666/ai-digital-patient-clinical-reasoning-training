@@ -31,7 +31,7 @@ class StateMachine:
         self.repository = repository
 
     def _case(self, state: SessionState):
-        return self.cases.get(state.case_id, state.case_version)
+        return self.cases.for_session(state)
 
     def _facts(self, state: SessionState, fact_ids: list[str]):
         case = self._case(state)
@@ -276,7 +276,8 @@ class StateMachine:
                     # Compressed teaching clock: even immediate UI reports consume time.
                     elapsed = min(12, max(1, (lead_minutes + 9) // 10))
                 lead_minutes = 0
-                if exam is not None and case_def.version == 6 and not case_def.source_case_id:
+                from .specialty_curriculum import has_course
+                if exam is not None and has_course(case_def):
                     from .immersive import longitudinal_report
                     exam_result = longitudinal_report(
                         case_def.case_id, exam.standard_name,
@@ -349,7 +350,8 @@ class StateMachine:
             case = self._case(state)
             if case.case_id.startswith("SP-") and case.version in (3, 4, 5, 6) and not case.source_case_id:
                 if treatment_id == "reassess":
-                    if case.version == 6:
+                    from .specialty_curriculum import has_course
+                    if has_course(case):
                         from .immersive import reassessment_samples
                         samples = reassessment_samples(case.case_id)
                     else:

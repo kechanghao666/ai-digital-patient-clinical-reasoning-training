@@ -42,7 +42,7 @@ def build_dashboard(states, case_lookup, people, get_score_reviews: Callable | N
     by_case: dict[str, dict] = {}
     for state in states:
         try:
-            case = case_lookup(state.case_id, state.case_version)
+            case = case_lookup(state)
         except KeyError:
             continue
         snapshot = state.score_snapshot
@@ -145,8 +145,8 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
         states = [state for state in get_repository().list_all() if state.owner_id in members
                   and history.get(state.session_id, {}) is not None]
         people = get_accounts().directory(state.owner_id for state in states)
-        result = build_dashboard(states, get_cases().get, people, get_score_reviews)
-        result["practice_progress"] = practice_progress(states, get_cases().get)
+        result = build_dashboard(states, get_cases().for_session, people, get_score_reviews)
+        result["practice_progress"] = practice_progress(states, get_cases().for_session)
         for training in result["trainings"]:
             training.update(history.get(training["session_id"], {}))
         return result
@@ -167,7 +167,7 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
             if state.owner_id not in member_ids or link is None:
                 continue
             try:
-                case = get_cases().get(state.case_id, state.case_version)
+                case = get_cases().for_session(state)
             except KeyError:
                 continue
             snapshot = state.score_snapshot

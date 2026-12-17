@@ -54,7 +54,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
 
         state = get_state(session_id, owner_id)
         runtime = get_runtime()
-        case = get_case_store().get(state.case_id, state.case_version)
+        case = get_case_store().for_session(state)
         # Only these scalar values are needed after appending. Copying the entire
         # history (including platform traces) made every question pay for all prior turns.
         before = {
@@ -140,6 +140,13 @@ def build_router(get_state: Callable[[str, str], SessionState],
             reply = conversational_reply(question, turn_kind, state)
             rendered = (aside if not clinical else reply) or non_fact_reply(question, turn_kind) or rendered
         answer, selected_fact_ids, was_fallback = validate_answer(rendered, selected, case)
+        partial = bool(state.practice_revision and (
+            turn_kind == "partial" or {f.fact_id for f in visible} - set(selected_fact_ids)
+        ))
+        if partial and selected and not was_fallback and turn_kind == "partial":
+            extra, _, rejected = validate_answer("您还问的另一件事，我说不准。", [], case)
+            if not rejected:
+                answer += extra
         if aside and clinical and not was_fallback and selected:
             # Only a separately validated, fixed non-fact line can follow the
             # validated answer. It carries no atom and cannot change credit.
@@ -179,8 +186,12 @@ def build_router(get_state: Callable[[str, str], SessionState],
                 **demeanor(case, state, request.question, repeated),
                 "fact_ids": final_fact_ids,
                 "answer_atom_ids": answer_atom_ids,
-                "history_status": ("重复取得" if repeated else "已问，未取得新事实" if not answer_atom_ids
-                                   else "已完整取得" if set(final_fact_ids) == set(selected_fact_ids) else "已部分取得"),
+                **({"open_prompt": question.strip("？?。 ") in {"然后呢", "后来呢", "再说说", "还有呢", "还有什么症状", "接着呢"},
+                    "review_question": (turn_kind == "unknown" or was_fallback or partial)}
+                   if state.practice_revision else {}),
+                "history_status": ("已问，未取得新事实" if not answer_atom_ids else "已部分取得" if partial
+                                   else "重复取得" if repeated else "已完整取得" if set(final_fact_ids) == set(selected_fact_ids)
+                                   else "已部分取得"),
                 "fallback": was_fallback,
                 "turn_kind": turn_kind if answer_atom_ids or not visible else "fallback",
                 "adapter": {"source": selection.source, "trace": selection.trace},

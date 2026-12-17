@@ -24,7 +24,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         state = get_state(session_id, owner_id)
         if not state.sealed:
             raise HTTPException(status_code=409, detail="提交训练后才能生成反馈")
-        case = get_case_store().get(state.case_id, state.case_version)
+        case = get_case_store().for_session(state)
         runtime = get_runtime()
         try:
             stored = runtime.feedback_service.get_or_generate(state, case, request.request_id)
@@ -44,7 +44,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         stored = runtime.feedback_store.effective(session_id, owner_id)
         if stored is None:
             raise HTTPException(status_code=404, detail="反馈尚未生成")
-        case = get_case_store().get(state.case_id, state.case_version)
+        case = get_case_store().for_session(state)
         return public_feedback(stored, state, case, runtime)
 
     return router

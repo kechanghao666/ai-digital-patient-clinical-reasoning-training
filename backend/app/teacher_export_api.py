@@ -71,7 +71,8 @@ def build_router(get_repository: Callable, get_cases: Callable, get_roster: Call
             history = roster.assignment_history(teacher_id, body.class_id)
             states = [s for s in get_repository().list_all()
                       if s.owner_id in member_ids and history.get(s.session_id, {}) is not None]
-            records = build_deidentified_records(states, get_cases().get)
+            cases = get_cases()
+            records = build_deidentified_records(states, cases.get, session_lookup=getattr(cases, "for_session", None))
             json.dumps(records, ensure_ascii=False, allow_nan=False)
         except Exception as exc:
             logger.warning("export build failed for teacher=%s: %s", teacher_id, type(exc).__name__)

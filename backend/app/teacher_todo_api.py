@@ -32,7 +32,7 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
 
     def _entry(kind: str, state, person: dict, class_names: list[str], detail: str,
                created_at: float | None = None) -> dict:
-        case = get_cases().get(state.case_id, state.case_version)
+        case = get_cases().for_session(state)
         return {
             "kind": kind,
             "kind_label": KIND_LABELS[kind],
@@ -91,10 +91,12 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                 # Per-item "needs review" is carried in the item reason text; surface those items.
                 pending = [item for item in snapshot.items
                            if not item.hit and "复核" in item.reason]
-                names_of_items = "、".join(item.item_id for item in pending[:4])
+                flags = [f"第{e.seq}次操作问答待核对" for e in state.events if e.result.get("review_question")]
+                flags.extend(f"{item.stage}：{item.reason}" for item in pending)
+                names_of_items = "；".join(flags[:4])
                 entries.append(_entry("needs_review", state, person, names,
                                       f"规则评分无法自动判定：{names_of_items}"
-                                      if names_of_items else "规则评分存在待复核项"))
+                                      if names_of_items else "规则评分存在待复核项", snapshot.generated_at.timestamp()))
             stored = get_feedback_store().effective(state.session_id, state.owner_id)
             if stored is not None and stored.get("source") in {"nexent", "spark"}:
                 entries.append(_entry("feedback_pending", state, person, names,
