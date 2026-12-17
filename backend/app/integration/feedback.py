@@ -613,6 +613,7 @@ class FeedbackService:
             "first_event_ms": run.first_event_ms,
             "platform_first_event_ms": run.first_event_ms,
             "platform_first_final_event_ms": run.first_final_event_ms,
+            "gateway_retry": run.gateway_retry,
             "workspace_retry_ms": run.workspace_retry_ms,
             "total_ms": run.total_ms,
             "trusted_completion": run.trusted_completion,

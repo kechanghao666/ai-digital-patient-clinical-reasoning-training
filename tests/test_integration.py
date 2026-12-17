@@ -318,8 +318,9 @@ def test_agent_that_skips_tools_can_retry_without_recording_and_token_dies(tmp_p
     assert len(env.stored_events(sid)) == 1
 
 
+@pytest.mark.parametrize("terminal", ["final_answer", "error"])
 @pytest.mark.parametrize("outcome", ["recovers", "twice", "rejected_tool", "no_rollback", "submitted"])
-def test_single_patient_recovery_is_bounded_and_requires_empty_turn(tmp_path, monkeypatch, outcome):
+def test_single_patient_recovery_is_bounded_and_requires_empty_turn(tmp_path, monkeypatch, outcome, terminal):
     posts = []
 
     def agent(request, body, service):
@@ -330,11 +331,13 @@ def test_single_patient_recovery_is_bounded_and_requires_empty_turn(tmp_path, mo
         if outcome == "rejected_tool":
             assert not service.submit_fact_selection(token, ["f_hx_smoke"])["ok"]
         if outcome == "no_rollback":
-            return ok_response("不可信文本")
+            return httpx.Response(200, content=sse({"type": terminal, "content": "不可信文本"}))
+        if terminal == "error" and (outcome == "submitted" or (outcome == "recovers" and len(posts) == 2)):
+            return ok_response()
         return httpx.Response(200, content=sse(
             {"type": "model_attempt_control", "phase": "begin"},
             {"type": "model_attempt_control", "phase": "rollback"},
-            {"type": "final_answer", "content": "不可信文本"},
+            {"type": terminal, "content": "不可信文本"},
         ))
 
     env = Env(tmp_path, monkeypatch, agent, patient_protocol="single")

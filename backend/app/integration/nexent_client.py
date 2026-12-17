@@ -185,6 +185,7 @@ class NexentRun:
     # trusted local turn as submitted. MCP records separate wall-clock samples around commit.
     # None when the run ended by the model stream completing instead.
     trusted_completion_ms: int | None = None
+    gateway_retry: dict[str, int] | None = None
     workspace_retry_ms: int | None = None
     selection_retry_ms: int | None = None
 
@@ -229,6 +230,7 @@ class NexentClient:
         conversation_id: int | None = None,
         trusted_completion: Callable[[], bool] | None = None,
         preserve_submission_on_stream_failure: bool = False,
+        patient_unstarted: Callable[[], bool] | None = None,
         feedback_unstarted: Callable[[], bool] | None = None,
         retry_empty_selection: Callable[[NexentRun], bool] | None = None,
     ) -> NexentRun:
@@ -246,6 +248,33 @@ class NexentClient:
             result = attempt()
         except NexentError as exc:
             role = (metadata or {}).get("role")
+            # A gateway failure is ambiguous. Retry only on an untouched, open
+            # MCP turn, with identical key and the original absolute deadline.
+            idle = patient_unstarted if role == "patient" else (
+                feedback_unstarted if role == "feedback" and preserve_submission_on_stream_failure else None)
+            if (exc.kind == "unavailable" and exc.http_status in {502, 504}
+                    and idempotency_key and conversation_id is None and not exc.event_types
+                    and time.monotonic() - started < min(self.settings.first_event_timeout_s,
+                                                         self.settings.total_timeout_s) * 0.75
+                    and trusted_completion and not trusted_completion() and idle and idle()):
+                logger.warning("nexent_%s_gateway_retry status=%s first_ms=%s", role, exc.http_status, exc.elapsed_ms)
+                result = attempt()
+                result.gateway_retry = {"status": exc.http_status, "elapsed_ms": exc.elapsed_ms}
+                return result
+            # An HTTP 200 can still end with a terminal model rollback inside
+            # SSE. A stream "tool" marker alone does not prove an MCP call.
+            # Retry once only when the single-selection turn is still untouched.
+            if (role == "patient" and retry_empty_selection and exc.kind == "rejected"
+                    and exc.http_status == 200 and exc.event_types.get("error")
+                    and exc.attempt_summary.get("rollback") and not exc.event_types.get("final_answer")
+                    and idempotency_key and conversation_id is None
+                    and time.monotonic() - started < min(self.settings.first_event_timeout_s,
+                                                         self.settings.total_timeout_s) - 1
+                    and trusted_completion and not trusted_completion() and idle and idle()):
+                logger.warning("nexent_empty_rollback_retry first_ms=%s", exc.elapsed_ms)
+                result = attempt()
+                result.selection_retry_ms = exc.elapsed_ms
+                return result
             # Nexent can fail to initialise its workdir before the first model
             # attempt. Reuse the same turn, idempotency key and absolute deadlines.
             if not (
