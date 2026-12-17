@@ -31,10 +31,10 @@ def choose(settings, instruction, choices, *, multiple=False):
             raise ValueError()
         receipt = hashlib.sha256(data["id"].encode("utf8")).hexdigest()
         if not re.fullmatch(r"[1-9][0-9]*(?:\s*[,，、]\s*[1-9][0-9]*)*", text):
-            raise ValueError()
+            raise NexentError("invalid_selection", "星火返回的编号格式不正确")
         ids = [int(n)-1 for n in re.split("[,，、]", text)]
         if max(ids) >= len(choices) or len(set(ids)) != len(ids) or (not multiple and len(ids) != 1):
-            raise ValueError()
+            raise NexentError("invalid_selection", "星火返回的编号不在选项范围内")
         trace = dict(real_platform=True, provider="spark", model=CHAT, provider_request_id=receipt,
                      elapsed_ms=round((time.monotonic()-started)*1000), effort="none")
         if isinstance(usage, dict) and type(usage.get("total_tokens")) is int:

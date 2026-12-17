@@ -9,7 +9,8 @@ from scripts.deployment_preflight import check_environment
 from test_cases_config import Api
 
 
-def test_direct_receipts_and_publication(tmp_path, monkeypatch):
+@pytest.mark.parametrize("fail_once", [None, 503, "invalid_selection"])
+def test_direct_receipts_and_publication(tmp_path, monkeypatch, fail_once):
     api = Api(tmp_path, monkeypatch)
     monkeypatch.setenv("NEXENT_MODE", "auto")
     monkeypatch.delenv("NEXENT_API_KEY", raising=False)
@@ -29,11 +30,13 @@ def test_direct_receipts_and_publication(tmp_path, monkeypatch):
         assert json["model"] == CHAT and not json["store"]
         assert sid not in json["input"] and "demo-cfg" not in json["input"]
         calls.append(json["input"])
+        if len(calls) == 4 and fail_once == 503:
+            return httpx.Response(503, request=httpx.Request("POST", endpoint))
         return httpx.Response(200, request=httpx.Request("POST", endpoint), json={
             "model": "other" if len(calls) == 1 else CHAT, "status": "completed", "id": "sample@receipt",
             "reasoning": {"effort": "none"}, "usage": {"input_tokens": 2, "output_tokens": 1, "total_tokens": 3},
             "output": [{"type": "message", "content": [{"type": "output_text",
-                       "text": "999" if len(calls) == 2 else "1"}]}]})
+                       "text": "999" if len(calls) == 2 or (len(calls) == 4 and fail_once == "invalid_selection") else "1"}]}]})
     monkeypatch.setattr(httpx, "post", direct)
 
     def ask():
@@ -50,12 +53,15 @@ def test_direct_receipts_and_publication(tmp_path, monkeypatch):
         feedback = api.client.post(url + "/feedback", headers=api.headers,
                                    json={"request_id": "feedback"}).raise_for_status().json()
         assert feedback["review_status"] == "pending_teacher_review" and not feedback["items"]
-    assert len(calls) == 4
+    assert len(calls) == 4 + bool(fail_once)
     saved = runtime.feedback_store.get(sid, "demo-cfg")
     assert len(saved["items"]) == 5 and saved["source"] == "spark"
     assert sum("建议优先复盘" in i["comment"] for i in saved["items"]) == 1
     trace = runtime.feedback_store.trace(sid, "demo-cfg")
     assert trace["total_tokens"] == 3
+    if fail_once:
+        assert trace["attempts"] == 2
+        assert trace["first_failure"] == ("http_503" if fail_once == 503 else fail_once)
     from app.teacher_score_api import _effective_config_summary
     info = _effective_config_summary(api.repository.get(sid, "demo-cfg"), None, trace, saved)
     assert info["patient"]["requests"][0]["receipt"]["model"] == CHAT

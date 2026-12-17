@@ -340,8 +340,9 @@ def treatment_evidence(state: SessionState, case: CaseDefinition) -> dict[str, A
             if exam_id in returned:
                 continue
             exam = exam_by_id.get(exam_id)
-            if exam is not None and exam.result and _safe_evidence_text(exam.standard_name + exam.result, case):
-                returned[exam_id] = {"检查": exam.standard_name, "结果": exam.result,
+            result = event.result.get("practice_report") or (exam and exam.result)
+            if exam and result and _safe_evidence_text(exam.standard_name + result, case):
+                returned[exam_id] = {"检查": exam.standard_name, "结果": result,
                                      "回报时间分": event.sim_time}
     executed_at: dict[str, int] = {}
     for event in state.events:
@@ -384,7 +385,7 @@ def treatment_evidence_by_item(state: SessionState, case: CaseDefinition) -> dic
                 continue
             exam = exam_by_id.get(exam_id)
             if exam is not None and exam.result:
-                returned[exam_id] = {"检查": exam.standard_name, "结果": exam.result,
+                returned[exam_id] = {"检查": exam.standard_name, "结果": event.result.get("practice_report") or exam.result,
                                      "回报时间分": event.sim_time, "event_id": event.event_id}
     executed_at: dict[str, int] = {}
     for event in state.events:
@@ -642,12 +643,20 @@ class FeedbackService:
         items, _, _ = self._from_local_rules(state, case)
         gaps = {i.stage for i in state.score_snapshot.items if i.score < i.max_score}
         candidates = [item for item in items if item["stage"] in gaps] or items
-        try:
-            selected, trace = choose(self.settings,
-                "请从以下教学环节中选择最值得优先复盘的一项，重视决策风险、证据缺失与可改进性。只返回一个数字编号。",
-                [i["stage"] + "：" + i["improvement"] for i in candidates])
-        except NexentError as exc:
-            raise FeedbackUnavailable(exc.kind, "星火反馈未取得有效回执，请稍后重试") from None
+        options = [i["stage"] + "：" + i["improvement"] for i in candidates]
+        instruction = ("请从以下教学环节中选择最值得优先复盘的一项，重视决策风险、证据缺失与可改进性。"
+                       f"只输出一个数字（1至{len(options)}），不要标点或解释。")
+        # Retry only an idempotent priority selection, before any feedback is saved.
+        for attempt in range(2):
+            try:
+                selected, trace = choose(self.settings, instruction, options)
+                break
+            except NexentError as exc:
+                if attempt or (exc.kind != "invalid_selection" and exc.http_status not in (502, 503, 504)):
+                    raise FeedbackUnavailable(exc.kind, "星火反馈未取得有效回执，请稍后重试") from None
+                first_failure = exc.kind if not exc.http_status else f"http_{exc.http_status}"
+        if attempt:
+            trace.update(attempts=2, first_failure=first_failure)
         focus = candidates[selected[0]]
         trace["priority_stage"] = focus["stage"]
         prefix = "建议优先复盘本环节。"

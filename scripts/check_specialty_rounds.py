@@ -82,9 +82,9 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, chal
                     topic = next(f.disclosure_triggers[0] for f in case.facts if f.fact_id == "f_context")
                     questions += [(topic + "呢？", "f_context"), ("最希望解决什么", "f_goal"),
                                   ("希望我怎么说", "f_preference"), ("带病历了吗", "f_records")]
-                    if challenge:
-                        questions += [(f.disclosure_triggers[0], f.fact_id) for f in case.facts
-                                      if f.fact_id.startswith("story_")]
+                if challenge and not breadth:
+                    questions += [(f.disclosure_triggers[0], f.fact_id) for f in case.facts
+                                  if f.fact_id.startswith("story_")]
                 for num, (question, target) in enumerate(questions):
                     row["step"] = "ask-" + str(num)
                     response = client.post(path+"/ask", json=dict(question=question, request_id="ask-"+str(num)))
@@ -150,6 +150,8 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, chal
                     raise ValueError("feedback replay mismatch")
                 if record["source"] == source and trace.get("real_platform") and trace.get(receipt):
                     row["feedback_receipts"] = 1
+                    if spark and trace.get("attempts") == 2:
+                        row["feedback_retry"] = trace["first_failure"]
                 if (live or spark) and (not row["feedback_receipts"] or generated["items"]):
                     raise ValueError("missing feedback receipt")
                 row.update(passed=True, step="complete")
@@ -162,7 +164,7 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, chal
     output.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     passed = sum(row["passed"] for row in rows)
     print(f"{passed}/{len(rows)}; turns={sum(r['turns'] for r in rows)}; live={sum(r['live_receipts'] for r in rows)}; feedback_live={sum(r['feedback_receipts'] for r in rows)}")
-    return 0 if passed == len(rows) == (1 if smoke else 6 if challenge else 137) else 1
+    return 0 if passed == len(rows) == (1 if smoke else 137) else 1
 
 
 def local_live():
@@ -188,7 +190,7 @@ def local_live():
         if result.returncode:
             raise SystemExit(f"{label} failed; remaining runs cancelled.")
         rows = json.loads(report.read_text(encoding="utf8"))
-        count, turns = (1, 12) if label == "smoke" else (6, 102) if label == "challenge" else (137, 1589)
+        count, turns = (1, 12) if label == "smoke" else (137, 2007) if label == "challenge" else (137, 1589)
         if (len(rows) != count or len({r["public_id"] for r in rows}) != count
                 or sum(r["turns"] for r in rows) != turns
                 or not all(r["passed"] and r["turns"] == r["live_receipts"] and
