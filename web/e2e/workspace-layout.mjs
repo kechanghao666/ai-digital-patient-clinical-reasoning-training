@@ -50,6 +50,13 @@ try {
   await page.locator("#case-manager-search").fill("no-such-case-xyz");
   await button("清除筛选").click();
   await page.locator(".case-preview ol").waitFor();
+  const count = await page.locator(".case-index .list-item").count();
+  const versions = page.getByLabel("显示所有版本");
+  await versions.check();
+  assert.ok((await page.locator(".case-index .list-item").count()) > count);
+  await versions.uncheck();
+  assert.equal(await page.locator(".case-index .list-item").count(), count);
+  await page.locator(".case-preview ol").waitFor();
   const desk = page.locator(".case-desk");
   const checkDesk = async () => {
     const [left,right] = await desk.evaluate(el => [...el.children].map(c => [c.offsetTop,c.offsetHeight]));

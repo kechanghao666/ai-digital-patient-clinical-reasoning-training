@@ -184,3 +184,15 @@
   .account-page .row label { width:100%; }
   .clinical .welcome-band { flex-wrap:wrap; gap:14px; }
 }
+
+.review-focus {
+  padding:14px 18px; background:var(--primary-soft); color:var(--primary-dark);
+  border-inline-start:3px solid var(--primary); border-radius:8px; line-height:1.65;
+  overflow-wrap:anywhere;
+}
+.review-focus p { margin:4px 0; color:var(--text); }
+.dialog .panel-head { flex-wrap:wrap; row-gap:6px; }
+.dialog .panel-head button[aria-pressed=true], .todo-page button[aria-pressed=true].btn {
+  background:var(--primary-dark); color:white;
+}
+.todo-table td[data-label="待办事项"] { overflow-wrap:anywhere; white-space:normal; }

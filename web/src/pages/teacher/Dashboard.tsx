@@ -41,6 +41,13 @@ interface ExportResult {
 const STATUS: Record<string, [string, string]> = { complete: ["已评分", "ok"], needs_review: ["待复核", "warn"], failed: ["评分失败", "bad"] };
 const heat = (r: number | null | undefined) => r == null ? {} : { background: r >= 0.8 ? "var(--ok-soft)" : r >= 0.5 ? "var(--warn-soft)" : "var(--bad-soft)", color: r >= 0.8 ? "var(--ok)" : r >= 0.5 ? "var(--warn)" : "var(--bad)" };
 
+const discussion: Record<string,string> = {
+  病史采集: "请把漏问的线索改写成患者听得懂的一句话，说明哪种回答会改变判断。",
+  检查选择: "哪项检查会改变下一步决策？报告回来前能做什么？",
+  鉴别诊断: "各选一条支持和反对的证据，比较两个最容易混淆的诊断。",
+  诊断: "当时有哪些证据已经取得？哪条新证据会让你修正判断？",
+  治疗: "哪些处置需要立即做，如何复评效果？请说出一个替代方案。",
+};
 const KIND_ORDER: TodoEntry["kind"][] = ["appeal", "needs_review", "feedback_pending"];
 const KIND_TAG: Record<TodoEntry["kind"], string> = {
   appeal: "学生异议", needs_review: "系统无法判定", feedback_pending: "反馈待发布",
@@ -72,6 +79,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
   const obs = !obsError && obsLoaded?.query === obsQs ? obsLoaded.value : null;
   const [caseFilter, setCaseFilter] = useState("");
   const [scope, setScope] = useState<"all" | "sealed" | "pending">("all");
+  const [copyState, setCopyState] = useState("");
   const [exporting, setExporting] = useState(false);
   const [exportResult, setExportResult] = useState<ExportResult | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -90,6 +98,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
       if (version === exportVersion.current) setExportError(e instanceof ApiError ? e.message : "导出失败");
     } finally { if (version === exportVersion.current) setExporting(false); }
   }
+  useEffect(() => setCopyState(""), [classId, caseFilter, data]);
   function downloadExport() {
     if (!exportResult) return;
     const blob = new Blob([JSON.stringify({ format: "teaching-deidentified-v1", notice: exportResult.notice,
@@ -106,6 +115,8 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
   const pendingItems = (todo?.entries ?? []).filter(e=>!kind || e.kind===kind)
     .sort((a,b)=>KIND_ORDER.indexOf(a.kind)-KIND_ORDER.indexOf(b.kind));
   const lost = data.cases.filter(c=>!caseFilter || c.public_id===caseFilter).flatMap((c) => c.frequently_lost.map((i) => ({ ...i, public_id: c.public_id }))).sort((a, b) => b.loss_rate - a.loss_rate || b.lost - a.lost).slice(0, 8);
+  const prompts = lost.map(i => i.public_id + " · " + i.stage + "：" + i.description +
+    "（" + i.lost + "/" + i.attempts + " 次失分）。" + (discussion[i.stage] || "请结合当时的证据说明你的判断。"));
   return (
     <div className="stack-lg">
       <div className="page-title">
@@ -139,7 +150,15 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
           setTimeout(()=>URL.revokeObjectURL(link.href),1000);
         }}>批量导出讲评要点（{lost.length} 项）</button>
         <p className="small">按当前范围的失分率选取，含重复训练。请结合样本量和原始证据讲评。</p>
-        {lost.slice(0,3).map(i=><p key={i.public_id+i.item_id}>{i.public_id} · {i.stage}：{i.description}（{i.lost}/{i.attempts} 次失分）。请复述当时已知的依据，讨论下一步如何验证。</p>)}
+        {prompts.slice(0,3).map(line => <p key={line}>{line}</p>)}
+        <button className="btn" onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(prompts.join("\n\n"));
+            setCopyState("已复制 " + prompts.length + " 条讨论题");
+          } catch { setCopyState("浏览器未允许复制，请展开全文手动选择。"); }
+        }}>复制讲评稿</button>
+        <span role="status" className="small">{copyState}</span>
+        <details className="fold"><summary>查看讲评全文</summary>{prompts.map(line => <p key={line}>{line}</p>)}</details>
       </Panel>}
       <Panel className="dashboard-queue" title="待办" actions={<>
         <span className="faint">{KIND_ORDER.map((k) => `${KIND_TAG[k]} ${todo?.counts?.[k] ?? 0}`).join("　")}</span>

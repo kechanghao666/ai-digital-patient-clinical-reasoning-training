@@ -299,6 +299,7 @@ try {
   const priority = page.locator("details").filter({has:page.getByText("科室病例建设优先级", {exact:true})});
   await priority.locator(":scope > summary").click();
   ok("建设优先级覆盖参考一级科室", await priority.locator("details").count() === 34);
+  await page.getByLabel("显示所有版本").check();
   const basis = heading("评分环节依据");
   for (const [number, located, candidates, slug] of [
     ["003", 6, 6, "stroke"], ["004", 4, 8, "pneumonia"], ["005", 2, 10, null], ["002", 7, 6, null],

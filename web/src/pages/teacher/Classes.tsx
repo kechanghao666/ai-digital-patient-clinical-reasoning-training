@@ -349,13 +349,17 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
 
       {tab === "tasks" && <>
         <Panel title="布置任务">
+          {cases?.some(c => c.starter) && <p className="review-focus">入门课程 · 5 例合成练习。请先布置病史采集，再讨论支持与反对证据。正式考核须选用已发布病例。</p>}
+          {cases && !cases.length && <p>暂无可用病例。请核对科室启用范围，在病例管理中完成送审与发布。</p>}
+          {task.assessment_mode === "exam" && !cases?.some(c => !c.practice_only) &&
+            <p>当前仅有练习内容。请先在病例管理中发布可考核版本。</p>}
           <form className="row" onSubmit={assign} style={{ alignItems: "flex-end" }}>
             <label className="field" style={{ width: 300 }}><span>病例</span>
               <select className="select" value={task.case_public_id} onChange={(e) => setTask({ ...task, case_public_id: e.target.value })} required>
                 <option value="">选择病例</option>
-                {(cases || []).sort((a, b) => a.public_id.localeCompare(b.public_id)).map((c) => (
+                {(cases || []).filter(c => task.assessment_mode !== "exam" || !c.practice_only).sort((a, b) => a.public_id.localeCompare(b.public_id)).map((c) => (
                   <option key={c.public_id} value={c.public_id}>
-                    {c.public_id} {c.chief_complaint}（{departmentPath(c)} · v{c.version}）
+                    {c.public_id} {c.chief_complaint}{c.practice_only && " · 仅练习"}（{departmentPath(c)} · v{c.version}）
                   </option>
                 ))}
               </select></label>
@@ -364,7 +368,7 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
                 <option value="">全班</option>{data.groups.map((g) => <option key={g.id} value={g.id}>{g.name}（{g.member_ids.length}人）</option>)}
               </select></label>}
             <label className="field"><span>模式</span>
-              <select className="select" value={task.assessment_mode} onChange={(e) => setTask({ ...task, assessment_mode: e.target.value })} aria-label="考核模式">
+              <select className="select" value={task.assessment_mode} onChange={(e) => setTask({ ...task, assessment_mode: e.target.value, case_public_id: e.target.value === "exam" && cases?.some(c => c.public_id === task.case_public_id && c.practice_only) ? "" : task.case_public_id })} aria-label="考核模式">
                 <option value="practice">练习（允许提示）</option>
                 <option value="exam">正式考核（服务端禁止提示）</option>
               </select></label>

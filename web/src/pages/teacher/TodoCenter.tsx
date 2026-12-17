@@ -26,7 +26,7 @@ export function TodoCenter({ params }: { params: URLSearchParams }) {
   };
   const term = query.trim().toLowerCase();
   const entries = data.entries.filter(e => (kind === "all" || e.kind === kind) && (!term ||
-    [e.display_name, e.username, e.class_name, e.public_id, e.case_title].some(v => v?.toLowerCase().includes(term))));
+    [e.display_name, e.username, e.class_name, e.public_id, e.case_title, e.detail].some(v => v?.toLowerCase().includes(term))));
   const open = (entry: TodoEntry) => navigate(openReview(entry, "center", kind));
   return <div className="stack-lg todo-page">
     <div className="page-title">
@@ -41,9 +41,13 @@ export function TodoCenter({ params }: { params: URLSearchParams }) {
         <small>{k.hint}</small><i className="metric-icon"><Icon name={k.icon}/></i>
       </button>)}
     </div>
+    {entries.length > 0 && <div className="row"><button className="btn btn-primary" onClick={() => open(entries[0])}>处理首项</button>
+      {data.entries.some(e => e.detail.includes("问答待核对")) &&
+        <button className="btn" aria-pressed={query === "问答待核对"} onClick={() => {setQuery(query === "问答待核对" ? "" : "问答待核对"); navigate("/teacher/todo?kind=all");}}>问答待核对</button>}
+    </div>}
     <Panel className="todo-list" title={current.label} flush actions={<>
       <span className="faint" role="status">{entries.length} 项</span>
-      <label className="control-caption" htmlFor="todo-search">搜索待办</label><input id="todo-search" type="search" className="input" aria-label="搜索待办" value={query} onChange={e => setQuery(e.target.value)}/>
+      <label className="control-caption" htmlFor="todo-search">搜索学生、病例或复核原因</label><input id="todo-search" type="search" className="input" aria-label="搜索待办" value={query} onChange={e => setQuery(e.target.value)}/>
     </>}>
       {entries.length === 0 ? <div className="empty empty-action">
         <Icon name={term ? "search" : "check"} size={28}/>

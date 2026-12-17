@@ -58,6 +58,7 @@ export function Library() {
           <h1>病例库 <small className="faint" role="status">{rows.length} 例</small></h1>
           {(department || query || level || skill) && <button className="btn btn-link" onClick={reset}>清除筛选</button>}
         </div>
+        {data.some(c => c.starter) && <p className="review-focus">入门课程 · 从主诉出发，追问用药和过敏经历，记录支持与反对证据。这些合成病例仅用于练习。</p>}
         <section className="library-controls" aria-label="训练设置">
         {available.length > 1 && <div className="mode-bar">
           <div className="practice-modes" role="group" aria-label="训练模式">

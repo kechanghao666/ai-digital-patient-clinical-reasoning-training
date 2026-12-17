@@ -85,6 +85,9 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
     .map(evidenceOption);
   const lost = score.items.filter((i) => i.score < i.max_score);
   // 优先练习目标：改由后端 practice-targets 按能力依据给出配对或缺口（见下方面板）。
+  const priority = [...(adjudication?.reviewed_score ?? score).items].filter(i => i.score < i.max_score)
+    .sort((a,b) => (b.max_score-b.score) - (a.max_score-a.score))[0];
+  const unclear = data.state.events.filter(e => e.result.review_question);
   const submitAppeal = () => appealFor && run("appeal", async () => {
     await mutate(`${sid}:appeal`, "POST", `${base}/appeal`, {
       item_ids: [appealFor], message: appealText.trim(), evidence_event_ids: appealEvents,
@@ -102,6 +105,14 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
             <div key={s.stage} className="stage"><span>{s.stage}</span><Bar value={s.ratio || 0} tone={toneFor(s.ratio)} /><span className="num faint" style={{ textAlign: "right" }}>{fmt(s.got)} / {fmt(s.max)}</span></div>))}</div>
         </div>
       </Panel>
+      {priority && <div className="review-focus"><strong>下次先练 · {priority.stage}</strong>
+        <p>{priority.improvement || priority.reason}</p>
+        {!!priority.evidence_event_ids.length && <span>相关事件：{data.state.events.filter(e => priority.evidence_event_ids.includes(e.event_id)).map(e => e.seq).join("、")}</span>}
+      </div>}
+      {!!unclear.length && <details className="fold"><summary>问答待核对 · {unclear.length} 轮</summary>
+        <p>回答可能未覆盖原问题。可在下方对相关评分项提出异议，并引用对应事件。</p>
+        {unclear.map(e => <p key={e.event_id}>#{e.seq} {e.intent} → {e.result.answer}</p>)}
+      </details>}
       {data.state.communication?.length && <Panel title="问诊沟通回顾">
         <p className="small">根据提问用语定位相关记录，供复盘参考，不计入医学成绩。</p>
         {data.state.communication.map(c=><p key={c.name}><b>{c.name}　</b>{c.turns.length ? "相关事件："+c.turns.join("、") : c.suggestion}</p>)}

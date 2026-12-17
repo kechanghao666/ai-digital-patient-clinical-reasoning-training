@@ -70,6 +70,17 @@ function TrainingImpactList({ url, version }: { url: string; version: number }) 
 }
 
 import { useWorkload } from "./workload";
+function CaseBrief({version}: {version: Version}) {
+  const {data, error, reload} = useLoad(() => get<{ chief_complaint:string; learning_goals:string[] }>(
+    `/api/teacher/cases/${enc(version.case_id)}/versions/${version.version}`), [version.case_id, version.version]);
+  if (!data) return <Loading error={error} onRetry={reload}/>;
+  return <>
+    {data.chief_complaint && <div><h3>主诉</h3><p>{data.chief_complaint}</p></div>}
+    {!!data.learning_goals.length && <div><h3>教学目标</h3>
+      <ol>{data.learning_goals.map((goal,i) => <li key={i}>{goal}</li>)}</ol></div>}
+  </>;
+}
+
 export function CaseManager({ selected, department }: { selected?: string; department: string }) {
   const { data: versions, error, reload } = useLoad(() => get<Version[]>("/api/teacher/cases"), []);
   const { data: deptCatalog, error: deptCatalogError } = useLoad(() => get<DepartmentCatalog>("/api/teacher/department-catalog"), []);
@@ -112,6 +123,7 @@ export function CaseManager({ selected, department }: { selected?: string; depar
   const [rollbackOpen, setRollbackOpen] = useState(false);
   const [rollbackReason, setRollbackReason] = useState("");
   const [rollbackConfirm, setRollbackConfirm] = useState(false);
+  const [showVersions, setShowVersions] = useState(false);
   const [filter, setFilter] = useState(selected || "");
   const [deptFilter, setDeptFilter] = useState(department);
   const summary = useRef<HTMLDivElement>(null);
@@ -276,8 +288,18 @@ export function CaseManager({ selected, department }: { selected?: string; depar
     target.focus({preventScroll:true});
     target.scrollIntoView({block:"start"});
   };
-  const sample = grouped[0];
-  const preview = departmentCoverage?.cases.find(c => c.case_id === sample?.case_id && c.latest_version === sample.version);
+  const byCase = new Map<string,Version>();
+  for (const v of grouped) {
+    const prior = byCase.get(v.public_id);
+    const active = v.review_status === "published" && !v.training_stopped;
+    const base = v.source === "fixture" && v.version !== 6;
+    if (!prior || ((prior.review_status !== "published" || prior.training_stopped) &&
+        (active || (prior.version === 6 && base && !v.training_stopped)))) {
+      byCase.set(v.public_id, v);
+    }
+  }
+  const visible = showVersions ? grouped : Array.from(byCase.values());
+  const sample = visible[0];
   const isTeacherCase = current?.source === "teacher";
   const status = current?.review_status;
   const canReview = !qualificationError && qualifications?.account_linked && qualifications.records.some(q =>
@@ -297,7 +319,8 @@ export function CaseManager({ selected, department }: { selected?: string; depar
       <div className="split case-desk">
         <section className="panel case-index" aria-label="病例版本列表">
           <div className="panel-head">
-            <div className="spread"><h3>病例版本</h3><span className="faint" role="status">{grouped.length} 条</span></div>
+            <div className="spread"><h3>病例目录</h3><span className="faint" role="status">{byCase.size} 例 · {grouped.length} 版</span></div>
+            <label className="row small"><input type="checkbox" checked={showVersions} onChange={e => setShowVersions(e.target.checked)}/>显示所有版本</label>
             <label className="control-caption" htmlFor="case-manager-search">病例、编号或科室</label><input type="search" id="case-manager-search" className="input" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="搜索病例版本" />
             <select className="select" value={deptFilter} onChange={(e) => setDeptFilter(e.target.value)} aria-label="按科室筛选">
               <option value="">全部科室</option>
@@ -316,7 +339,7 @@ export function CaseManager({ selected, department }: { selected?: string; depar
                   ? "所选科室已建档但没有病例；0 病例不计入统计，也不代表已有教学内容。"
                   : "没有匹配的病例版本。"}
             </div>}
-            {grouped.map((v) => (
+            {visible.map((v) => (
               <button key={`${v.case_id}-${v.version}`} className="list-item" disabled={!!busy} aria-current={current?.case_id === v.case_id && current.version === v.version}
                 onClick={() => open(v)}>
                 <div className="spread"><b style={{ fontWeight: 500 }}>{v.public_id}　v{v.version}</b>
@@ -336,9 +359,7 @@ export function CaseManager({ selected, department }: { selected?: string; depar
           </div> : <div className="case-preview">
             <div><span className="tag">{sample.public_id} · v{sample.version}</span>
               <h2>{sample.title}</h2><span>{versionPath(sample)} · {reviewLabel(sample)}</span></div>
-            {preview?.chief_complaint && <div><h3>主诉</h3><p>{preview.chief_complaint}</p></div>}
-            {!!preview?.learning_goals.length && <div><h3>教学目标</h3>
-              <ol>{preview.learning_goals.map((goal,i) => <li key={i}>{goal}</li>)}</ol></div>}
+            <CaseBrief key={sample.case_id+":"+sample.version} version={sample}/>
             <div><h3>匹配的版本</h3><div className="preview-versions">
               {grouped.filter(v => v.case_id === sample.case_id).map(v =>
                 <button className="btn" key={v.version} disabled={!!busy} onClick={() => open(v)}>v{v.version} · {reviewLabel(v)}</button>)}

@@ -3,7 +3,7 @@
 export interface CaseSummary {
   public_id: string; version: number; title: string; specialty: string;
   department_code: string | null; subspecialty_code: string | null;
-  chief_complaint: string; review_status: string; advanced?: boolean; challenge?: boolean; workload?: string; skills?: string[]; department_terms?: string[];
+  chief_complaint: string; review_status: string; starter?: boolean; practice_only?: boolean; advanced?: boolean; challenge?: boolean; workload?: string; skills?: string[]; department_terms?: string[];
   variants?: Record<string, { version: number; chief_complaint: string }>;
   patient?: { age: number | null; sex: string | null };
 }
@@ -70,13 +70,13 @@ export interface TrainingEvent {
   event_id: string; request_id: string; seq: number; action: string; intent: string | null; sim_time: number;
   state_after?: { clinical_state?: string };
   result: {
-    reply_source?: string; demeanor?: string; history_status?: string; answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
+    reply_source?: string; review_question?: boolean; demeanor?: string; history_status?: string; answer?: string; advanced_minutes?: number; state?: string; executed?: boolean; planned?: boolean;
     exam_results?: { name: string; result: string | null }[]; clinical_updates?: string[]; diagnosis?: string;
     candidates?: DifferentialDraft[]; treatment?: { treatment_id: string; confirm_execution: boolean; parameters?: {rationale?:string} };
   };
 }
 export interface Order {
-  can_repeat?: boolean;
+  can_repeat?: boolean; report_basis?: string;
   report_rows?: {label: string; value: string; reference?: string; flag?: string}[];
   state: string; exam_name: string; category?: string; cost?: number; catalog_id?: string | null; ordered_sim_time: number; sample_sim_time: number; return_sim_time: number;
   result: string | null; viewed: boolean;
