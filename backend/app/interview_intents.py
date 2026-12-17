@@ -35,6 +35,16 @@ def clarify_topics(question, case, state):
 
     def rewrite(part):
         simple = re.sub(r"^(?:我问的是|我想问|请问|那|你|您|自己|这次|最近|这几天|这两天)+", "", part.strip()).rstrip("呀啊吗呢吧啦嘛哈？?")
+        # A pressure sensation describes the quality of pain, not the
+        # effect of pressing the painful area or an actual crush injury.
+        if "f_pain_character" in facts and re.fullmatch(
+                r"(?:胸口|胸前|胸部)?(?:[疼痛]的?感觉|[疼痛]起来|[疼痛]的?时候|感觉)?"
+                r"(?:是|是不是|有没有|就)?(?:像是?|好像|仿佛)(?:有|被)?"
+                r"(?:什么|啥|有东西|一块|块|个)?(?:东西|石头|大石头|重物)?"
+                r"(?:在胸口|在胸前)?压(?:住|着|在胸口)(?:了|一样|似的|的感觉)*", simple):
+            return "怎么个疼法"
+        if re.fullmatch(r"(?:平时|平常)?(?:一天|每天)(?:大概|一般|通常|能|要|会){0,3}(?:抽|吸)(?:多少|几)(?:根|支|包)?烟", simple):
+            return "每天抽多少烟"
         if re.fullmatch(r"(?:一)?咳嗽?(?:一下|时|的时候|起来|以后)?(?:肚子|腹部|右下腹)(?:是不是|会不会|会|就)?(?:更疼|更痛|疼得更厉害|更难受)", simple):
             return "咳嗽时肚子疼会加重吗"
         if re.fullmatch(r"(?:有没有|有没|有|是否)?咳(?:出来|出|过|了){1,3}(?:过)?(?:血|血丝)(?:来|没|过|没有)?", simple):
@@ -66,8 +76,8 @@ def clarify_topics(question, case, state):
             return "哪只手拿不住东西"
         if re.fullmatch(r"(?:最高|发|体温|烧|到|有|过|了|达|曾经|得|最厉害时){1,10}(?:几|多少)度了?", simple) and re.search("发烧|烧|体温", simple):
             return "最高体温是多少"
-        if re.search("家族|家里|家人|亲属", part) and "卒中" in part:
-            return re.sub("脑?卒中", "中风", part)
+        if re.search("家族|家里|家人|亲属|亲戚", part) and re.search("卒中|中风", part):
+            return re.sub("脑?卒中", "中风", part.replace("亲属", "亲戚"))
         if re.fullmatch(r"(?:是)?(?:胸口|胸部)?[疼痛](?:的?时候|时|起来|那会儿)(?:身上|有没有|有没|会不会|会|有)*(?:出汗|冒汗|冒冷汗|出冷汗)(?:了|没|没有)*", simple):
             return "有没有出汗"
         if part.rstrip("吗呢啊呀") in explicit:

@@ -87,3 +87,17 @@ def test_distinguish_condition_from_its_measurement(ask, case, question, expecte
     result = ask(case, question)
     assert result["answer_atom_ids"]
     assert expected in result["answer"] and exclude not in result["answer"]
+
+
+def test_pain_description_and_daily_smoking_do_not_imply_other_topics(ask):
+    pain = ask("001", "胸口是不是像有块大石头压着一样？")
+    assert pain["fact_ids"] == ["f_pain_character"] and "压榨" in pain["answer"]
+    daily = ask("001", "一天大概抽多少烟呢？")
+    assert "一包" in daily["answer"] and "20年" not in daily["answer"]
+    assert not daily["fact_ids"]
+
+
+def test_relative_stroke_does_not_disclose_personal_history(ask):
+    event = ask("003", "亲属里有得过脑卒中的吗？")
+    assert "哥哥" in event["answer"] and "右手" not in event["answer"]
+    assert event["fact_ids"] == ["f_family"]
