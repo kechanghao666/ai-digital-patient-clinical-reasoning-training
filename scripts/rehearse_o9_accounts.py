@@ -1,4 +1,5 @@
-"""Isolated O9 rehearsal with real local accounts and simulated feedback."""
+"""Isolated O9 rehearsal. Simulated by default; opt in to a local Nexent tenant."""
+import argparse
 from contextlib import ExitStack
 import json
 import os
@@ -15,17 +16,23 @@ from o9_o10_reporting import summarize_o9_cases
 from scripts.o9_evidence import evidence_problems
 
 
-def rehearse(data):
+def rehearse(data, login_file=None, output=None):
     for key in list(os.environ):
         if key.startswith(("NEXENT_", "EMBEDDING_", "RERANK_", "OCR_", "MCP_")):
             del os.environ[key]
     os.environ.update(APP_ENV="development", APP_AUTH_MODE="local", APP_DATA_DIR=data,
                       INTEGRATION_DB_PATH=str(Path(data) / "integration.db"),
                       KNOWLEDGE_DIR=str(ROOT / "knowledge"), NEXENT_MODE="simulator")
+    source = "local_rules"
+    if login_file:
+        from local_nexent import configure, start_tools
+        configure(login_file)
+        source = "nexent"
     from app import main
     from app.department_config import save_department_config
 
-    if main.RUNTIME.settings.mode != "simulator" or not Path(main.REPOSITORY.database_path).is_relative_to(data):
+    if (main.RUNTIME.settings.patient_mode() != ("nexent" if login_file else "simulator")
+            or not Path(main.REPOSITORY.database_path).is_relative_to(data)):
         raise RuntimeError("Isolation check failed")
     save_department_config(Path(data) / "department-catalog.json", {"03", "04"},
                            {"03.01", "03.02", "03.03", "03.04", "03.05", "03.07", "04.01"},
@@ -33,6 +40,9 @@ def rehearse(data):
     password = secrets.token_urlsafe(24)
     main.ACCOUNTS.create("o9_teacher", password, "teacher", "合成教师")
     with ExitStack() as cleanup:
+        if login_file:
+            tools = start_tools(main.RUNTIME.settings)
+            cleanup.callback(tools.stop)
         server = LiveServer(main.app).start()
         cleanup.callback(server.thread.join, 10)
         cleanup.callback(server.stop)
@@ -61,25 +71,49 @@ def rehearse(data):
             runs = []
             for attempt in range(1, plan["runs_per_case"] + 1):
                 run = _run_case(student, teacher, owner, case, attempt, None, "teacher-bearer",
-                                digest, allow_simulator=True)
-                if run["status"] != "complete":
-                    raise RuntimeError((run["run_id"], run["failure"]["stage"], run["failure"]["message"]))
-                sid = run["session_id"]
-                check_teacher_access(teacher, owner, sid, "local_rules")
-                if problems := evidence_problems(run):
-                    raise RuntimeError((run["run_id"], problems))
-                sessions.add(sid)
+                                digest, allow_simulator=not login_file)
                 runs.append(run)
+                issues = []
+                if run["status"] == "complete":
+                    sid = run["session_id"]
+                    if login_file:
+                        state = main.REPOSITORY.get(sid, owner)
+                        run["patient_timings"] = [
+                            {key: trace.get(key) for key in ("client_ready_ms", "first_event_ms", "answer_validated_ms")}
+                            for e in state.events if e.action.value == "ask"
+                            for trace in [e.result.get("adapter", {}).get("trace", {})]
+                        ]
+                    issues = evidence_problems(run)
+                    if not issues:
+                        check_teacher_access(teacher, owner, sid, source)
+                    if not issues:
+                        sessions.add(sid)
+                if output:
+                    print(run["run_id"], run["status"], issues, flush=True)
+                    with (output / "runs.jsonl").open("a", encoding="utf8") as file:
+                        file.write(json.dumps(run, ensure_ascii=False) + "\n")
+                if not output and (issues or run["status"] != "complete"):
+                    raise RuntimeError((run["run_id"], issues or run["failure"]["stage"]))
             cases.append(dict(public_id=case["public_id"], case_id=case["case_id"],
                               case_version=case["case_version"], runs=runs))
-        report = summarize_o9_cases(cases, require_feedback_source="local_rules")
-        return dict(synthetic=True, formal_o9_pass=False, source="local_rules", plan_sha256=digest,
+        report = summarize_o9_cases(cases, require_feedback_source=source)
+        return dict(synthetic=True, formal_o9_pass=False, source=source, plan_sha256=digest,
                     unique_sessions=len(sessions), totals=report["totals"],
                     engineering_pass=report["pass"] and len(sessions) == 15 and len(cases) == 5)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tenant-login", type=Path, help="Use live local Nexent; requires the local MCP port to be free")
+    parser.add_argument("--out", type=Path, help="Fresh local evidence directory for synthetic runs")
+    args = parser.parse_args()
+    if args.tenant_login and not args.out:
+        parser.error("Live runs require --out to retain first attempts")
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="o9-accounts-") as folder:
-        result = rehearse(folder)
+        result = rehearse(folder, args.tenant_login, args.out)
+    if args.out:
+        (args.out / "summary.json").write_text(json.dumps(result, indent=2), encoding="utf8")
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["engineering_pass"] else 1)

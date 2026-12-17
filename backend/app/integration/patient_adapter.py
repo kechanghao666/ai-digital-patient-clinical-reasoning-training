@@ -113,6 +113,7 @@ class NexentPatientAdapter:
             "attempt_summary": run.attempt_summary,
             "first_event_ms": run.first_event_ms,
             "platform_first_event_ms": run.first_event_ms,
+            "client_ready_ms": run.client_ready_ms,
             "platform_first_final_event_ms": run.first_final_event_ms,
             "total_ms": run.total_ms,
             "trusted_completion": run.trusted_completion,

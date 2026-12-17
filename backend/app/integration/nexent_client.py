@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+from functools import lru_cache
+from urllib.parse import urlsplit
 import json
 import logging
 import time
@@ -188,6 +190,7 @@ class NexentRun:
     gateway_retry: dict[str, int] | None = None
     workspace_retry_ms: int | None = None
     selection_retry_ms: int | None = None
+    client_ready_ms: int | None = None
 
     def missing_submission_detail(self, calls) -> str:
         """Keep timings and attempt counts when the stream ended without a trusted result."""
@@ -233,6 +236,13 @@ async def _patient_stream(response, submitted):
             await asyncio.gather(pending, return_exceptions=True)
 
 
+@lru_cache(maxsize=1)
+def _loopback_context():
+    # HTTPX constructs a TLS context even for plain local HTTP. Share only
+    # immutable trust settings, never sessions, event loops or authorisation.
+    return httpx.create_ssl_context(trust_env=False)
+
+
 class NexentClient:
     """Northbound SSE client. One run per call; tools make automatic retries unsafe.
 
@@ -247,8 +257,12 @@ class NexentClient:
         self._transport = transport
 
     def _client(self, read_timeout: float) -> httpx.AsyncClient:
+        endpoint = urlsplit(self.settings.nexent_base_url)
+        local_http = endpoint.scheme == "http" and endpoint.hostname in {"127.0.0.1", "::1", "localhost"}
         return httpx.AsyncClient(
             base_url=self.settings.nexent_base_url,
+            trust_env=not local_http,
+            verify=_loopback_context() if local_http else True,
             transport=self._transport,
             timeout=httpx.Timeout(connect=self.settings.connect_timeout_s, read=read_timeout, write=10.0, pool=5.0),
             headers={"Authorization": f"Bearer {self.settings.nexent_api_key}"},
@@ -557,7 +571,7 @@ class NexentClient:
             conversation_id=conv_id, final_text=final_text, event_types=types,
             attempt_controls=attempt_controls,
             attempt_summary=_summarize_attempt_controls(attempt_controls),
-            first_event_ms=first_event_ms, first_final_event_ms=first_final_event_ms,
+            client_ready_ms=client_ready_ms, first_event_ms=first_event_ms, first_final_event_ms=first_final_event_ms,
             total_ms=int((time.monotonic() - started) * 1000),
             trusted_completion=completed_by_tool,
             trusted_completion_ms=trusted_completion_ms,

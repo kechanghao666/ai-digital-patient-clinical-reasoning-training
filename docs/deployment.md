@@ -152,7 +152,7 @@ Compose 在项目目录设置变量后运行 `docker compose up -d --build clini
 2. 从受保护的服务配置加载`NEXENT_BASE_URL`、`NEXENT_API_KEY`、`NEXENT_PATIENT_AGENT`、`NEXENT_FEEDBACK_AGENT`和`MCP_SERVICE_TOKEN`；不得放入源码或截图。
 3. API与MCP使用相同`APP_DATA_DIR`、`INTEGRATION_DB_PATH`及`KNOWLEDGE_DIR`。MCP令牌至少16字符，配置详见[字段清单](agent-config-draft.md)和[Nexent集成](nexent-integration.md)。
 4. 在已设置上述环境的终端执行`python -m app.mcp_server`，工作目录为`backend`；默认监听127.0.0.1:8765。平台容器需使用可达地址和Bearer鉴权，按现有部署的端口转发方式验证工具可达。
-5. 导入平台导出的病人与反馈配置，重新扫描工具并发布。病人只分配get_turn_context与submit_fact_selection。compact反馈只分配submit_feedback，设置`NEXENT_FEEDBACK_PROTOCOL=compact`；另一review_tool流程依独立说明配置，不能混用。
+5. 导入平台导出的病人与反馈配置，重新扫描工具并发布。本交付包设置 `NEXENT_PATIENT_PROTOCOL=single`，病人仅绑定 `submit_fact_selection`；设置 `NEXENT_FEEDBACK_PROTOCOL=compact`，反馈绑定 `get_sealed_review`、`search_teaching_basis`、`submit_feedback` 和内置知识库检索。注册服务扫描出的五个工具不等于每个角色的启用范围。旧版双工具病人及 review_tool 流程请按对应版本单独配置。
 6. 设置`NEXENT_MODE=nexent`并重启API。执行[中期演示](stemi-demo.md)及五科场景，检查可信工具、事件、重复请求和首个有效回答时间。平台健康探测、HTTP 200或一个成功问题不能证明完整验收。
 
 此前已验证隔离目录下API与MCP共享数据及十二组模拟闭环，真实五科各一次问诊成功。独立账号的启用、开通及撤销见[账号指南](local-accounts.md)。现场按[验收步骤](acceptance-plan.md)随机演示。
@@ -290,6 +290,10 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 该命令使用本机 5013 端口，优先使用进程环境中的角色，没有时从下方示例角色文件补齐。每批单独启动临时 MCP，默认使用 streamable-http；平台登记 SSE 时设置 MCP_TRANSPORT=sse。先跑 SIM-0405 基础版，验证 12 次问诊和 1 次反馈真实回执，再分别运行基础、进阶和深度情境三批，每批 137 例（5 个核心病例在进阶批沿用基础版本）。任一批失败即停止，结果写入 local-only/specialty-live- 开头的独立目录。预检缺授权时不创建结果目录。仅做离线单例自检可用 `python scripts/check_specialty_rounds.py 新文件.json --smoke`，该结果不计入真实回执。
 
 ### 本机 Nexent 登录与练习
+
+使用隔离师生账号复验五例三轮时，先停止占用 8765 的预览实例，再运行
+`python scripts/rehearse_o9_accounts.py --tenant-login "本机安装记录路径" --out local-only/o9-new`。
+仅适用于已发布相应角色、已注册本机 MCP 的测试租户。每批使用不存在的输出目录；保留首次运行记录，核对 summary.json 的完成数、独立会话、方向一致性及 runs.jsonl 中的封存事件与教师原稿。执行结束后恢复预览。省略两个参数仅执行离线账号演练。两种模式均使用合成教学身份，不替代真人独立评分。
 
 已安装 v2.8.4 且已发布两个角色时，可直接复用现有租户。在 Docker Desktop 中启动 Nexent，打开 `http://127.0.0.1:3000`，选择登录。用安装记录中的租户管理员邮箱和密码登录已有租户，进入智能体列表核对发布状态。医院训练页面使用独立的演示身份。项目的问诊需要后端签发当轮工具授权，直接在智能体调试窗提问无法代替训练。
 
