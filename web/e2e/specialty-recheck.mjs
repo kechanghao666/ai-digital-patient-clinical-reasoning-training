@@ -13,9 +13,9 @@ assert.equal((await (await fetch(base + "/api/auth/config")).json()).mode, "demo
 const browser = await chromium.launch(process.env.CHROME ?
   { executablePath: process.env.CHROME } : { channel: "msedge" });
 try {
-  for (const width of direct ? [1366] : [1366, 768, 390, 320]) {
+  for (const width of direct ? [1366] : [1920, 1366, 1122, 768, 390, 320]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    page.setDefaultTimeout(direct ? 65000 : 8000);
+    page.setDefaultTimeout(direct ? 65000 : 20000);
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(base);
@@ -27,13 +27,22 @@ try {
     await row.waitFor();
     assert.ok(await row.evaluate(el => el.closest(".table-wrap").scrollWidth <= el.closest(".table-wrap").clientWidth));
     const challenge = width === 320 || width === 1366;
-    if (challenge) {
-      await page.getByLabel("训练难度").selectOption({ label: "深度情境" });
-      assert.equal(await page.getByRole("button", {name:"深度情境", exact:true}).count(), 137);
-      await row.getByText("v6", {exact:true}).waitFor();
+    const heights = await page.locator(".library-filters :is(select,input)").evaluateAll(els => els.map(el => el.offsetHeight));
+    assert.ok(heights.length >= 4 && heights.every(h => h >= 36 && h <= 48 && h === heights[0]));
+    assert.equal(await page.locator(".library-actions button").count(), 137);
+    const mode = challenge ? "深度情境" : width === 390 ? "进阶练习" : "基础训练";
+    await page.getByRole("button", {name:mode, exact:true}).click();
+    assert.equal(await page.locator(".library-actions button").count(), width === 390 ? 132 : 137);
+    if (challenge) await row.getByText("v6", {exact:true}).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    async function checkLayout() {
+      if (width <= 1120) return;
+      const [left, top, bottom] = await Promise.all([".dialog", ".exam-request", ".exam-results"].map(s => page.locator(s).boundingBox()));
+      assert.ok(Math.abs(left.y - top.y) < 1 && Math.abs(left.y + left.height - bottom.y - bottom.height) < 1);
+      assert.ok(bottom.height > 200 && top.y + top.height < bottom.y);
     }
     const creation = page.waitForResponse(r => r.request().method() === "POST" && r.url().includes("case_id=SIM-0405"));
-    await row.getByRole("button", {name:challenge ? "深度情境" : width === 390 ? "进阶练习" : "开始训练"}).click();
+    await row.getByRole("button", {name:"开始训练"}).click();
     const created = await (await creation).json();
     assert.equal(created.case.version, challenge ? 6 : width === 390 ? 4 : 5);
     const id = created.session_id;
@@ -57,6 +66,8 @@ try {
     await click("仅记录计划");
     await page.getByText(/最近：.*请专科评估/).waitFor();
     await page.getByRole("tab", {name:/问诊与检查/}).click();
+    await page.locator(".exam-results").waitFor();
+    await checkLayout();
     const ask = page.waitForResponse(r=>r.url().endsWith("/ask"));
     await page.locator("#patient-question").fill("哪里不舒服");
     await page.locator("#patient-question").press("Enter");
@@ -80,6 +91,7 @@ try {
     await treat(challenge ? /^启动急诊联合处置/ : /^紧急评估呼吸循环/);
     await click("病情变化后复查血氧饱和度");
     await report("94%");
+    await checkLayout();
     await treat(/^补救后床旁/);
     await page.reload();
     assert.equal(await page.locator(".turn .patient-cue").first().innerText(), cue);

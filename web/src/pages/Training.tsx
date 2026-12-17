@@ -285,6 +285,10 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
     return () => clearTimeout(timer);
   }, [busy]);
   const [latency, setLatency] = useState<number | null>(null);
+  const reports = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (reports.current) reports.current.scrollTop = 0;
+  }, [sessionId, state.orders.length]);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const [readingHistory, setReadingHistory] = useState(false);
@@ -357,7 +361,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
     if (isActive(sessionId) && refreshed !== null) setRefreshFailed(refreshed === false);
   });
   return (
-    <div className="work">
+    <div className="work consultation">
       <section className="panel dialog" aria-label="问诊记录">
         <div className="panel-head"><h3>问诊</h3>
           {data.patient_mode && <span className="small" role="status">{data.patient_mode === "spark" ? "星火直连 · 逐条显示来源" : data.patient_mode === "nexent" ? "Nexent 模式 · 逐条显示来源" : data.patient_mode === "incomplete" ? "模型配置不全，请联系教师" : "本地模拟 · 未调用模型"}</span>}
@@ -399,14 +403,9 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           <button className="btn btn-primary" disabled={sealed || voice.capturing || !question.trim() || busy !== null}>发送</button>
         </form>
       </section>
-      <div className="stack">
-        <Panel title="检查申请" flush actions={<span className="faint">{instant ? "开单即出模拟报告，按检查选择计分" : "按模拟时间回报"}</span>}>
-          {instant && options.treatments.some(t=>t.treatment_id === "propose") && <p className="small">报告立即显示。每次开单推进 1–12 分钟模拟时间，可能触发病情变化。</p>}
-          {instant && state.orders.length > 0 && state.orders[state.orders.length - 1].result &&
-            <div className="order ready" role="status">
-              <b>最新报告 · {state.orders[state.orders.length - 1].exam_name}</b>
-              <div className="result">{state.orders[state.orders.length - 1].result}</div>
-            </div>}
+      <div className="exam-desk">
+        <Panel className="exam-request" title="检查申请" flush actions={<span className="faint">{instant ? "即时回报 · 按检查选择计分" : "按模拟时间回报"}</span>}>
+          {instant && options.treatments.some(t=>t.treatment_id === "propose") && <p className="small">每次开单推进 1–12 分钟模拟时间，可能触发病情变化。</p>}
           <ExamCatalog instant={instant} exams={options.exams} active={active} disabled={sealed || busy !== null}
             onOrder={orderExam} />
           <div className="wait-bar">
@@ -417,8 +416,9 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
             <button className="btn" disabled={sealed || busy !== null} onClick={() => act("wait", "wait", { minutes }, `时间推进 ${minutes} 分钟`)}>推进时间</button>
           </div>
         </Panel>
-        <Panel title={`检查结果（${state.orders.length}）`} flush>
-          {state.orders.length === 0 ? <div className="empty">还没有开立检查。根据问诊结果，从上方目录选择</div> : <>
+        <Panel className="exam-results" title={`检查结果（${state.orders.length}）`} flush>
+          <div className="report-list" ref={reports} role="region" aria-label="检查报告列表" tabIndex={0}>
+          {state.orders.length === 0 ? <div className="empty"><Icon name="tasks" size={28}/><strong>暂无检查结果</strong><span>在检查目录中开单后，报告会显示在这里。</span></div> : <>
             {(() => {
               const next = nextArrival(state.orders);
               const advance = next ? Math.min(240, next.at - state.sim_time_minutes) : 0;
@@ -426,7 +426,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
                 <div className="wait-bar" role="status">
                   {next
                     ? <span className="small muted">下一份回报：{next.name}，模拟时间 {next.at} 分到达（当前 {state.sim_time_minutes} 分，还需推进 {Math.max(0, next.at - state.sim_time_minutes)} 分；同时到达的回报会一起显示）</span>
-                    : <span className="small muted">已开检查均已回报，无等待项目；可继续问诊、写病历或安排处置。</span>}
+                    : <span className="small muted">报告已全部返回，最新报告排在最前。</span>}
                   {advance > 0 && <button className="btn" disabled={sealed || busy !== null}
                     onClick={() => act("wait", "wait", { minutes: advance }, `时间推进 ${advance} 分钟`)}>
                     {advance < next!.at - state.sim_time_minutes ? "先推进 240 分钟" : "推进到下一份回报"}</button>}
@@ -436,7 +436,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
             {[...state.orders].reverse().map((o, i) => {
               const verdict = o.classification ? CLASSIFICATION[o.classification] : null;
               return (
-                <div key={i} className={`order ${o.state} ${verdict?.tone || ""}`}>
+                <div key={state.orders.length - i} className={`order ${o.state} ${verdict?.tone || ""}`}>
                   <div className="spread"><b style={{ fontWeight: 600 }}>{o.exam_name}</b>
                     <span className={`status ${o.state === "ready" ? (verdict ? verdict.tone : "ok") : o.state === "pending" ? "warn" : "bad"}`}>
                       {o.state === "ready" ? (verdict ? verdict.label : ORDER_STATE.ready) : (ORDER_STATE[o.state] || o.state)}
@@ -457,6 +457,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
               );
             })}
           </>}
+          </div>
         </Panel>
       </div>
     </div>
