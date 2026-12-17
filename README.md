@@ -14,7 +14,7 @@
 
 ## 本机体验深度问诊
 
-安装锁定依赖后，在项目根目录运行 `python scripts/start_practice.py`，打开 `http://127.0.0.1:8019/`。有讯飞 MaaS 配置时可显式加 `--maas-file KEY.txt`，仅在本机读取。进入病例库 → 训练难度 → 深度情境，开发环境启用全部参考科室后可选 [137 例深度情境](docs/evidence/deep-cases/README.md)。问诊区顶部显示当前配置，每轮回答另标实际来源。
+安装锁定依赖后，在项目根目录运行 `python scripts/start_practice.py`，打开 `http://127.0.0.1:8019/`。有讯飞 MaaS 配置时可显式加 `--maas-file KEY.txt`，仅在本机读取。进入病例库 → 训练难度 → 深度情境，开发环境启用全部参考科室后可选 [137 例深度情境](docs/evidence/deep-cases/README.md)。问诊区顶部显示当前配置，每轮回答另标实际来源。已有本机 Nexent 租户时，可执行 `python scripts/start_practice.py --local-nexent` 同时启动练习和 MCP，见[本机登录与练习](docs/deployment.md#本机-nexent-登录与练习)及[真实平台复测](docs/evidence/deep-cases/README.md)。
 
 [运行方式与隔离数据](docs/deployment.md) · [11 项产品改进及验证范围](docs/evidence/product-maturity/README.md)。开发分支的产品扩展与课题固定安装版分别记录。
 

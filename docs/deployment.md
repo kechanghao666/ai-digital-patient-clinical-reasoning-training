@@ -281,10 +281,24 @@ python scripts/watch_training.py local-only/health.jsonl --port 8000 --live --no
 
 该命令使用本机 5013 端口，优先使用进程环境中的角色，没有时从下方示例角色文件补齐。每批单独启动临时 MCP，默认使用 streamable-http；平台登记 SSE 时设置 MCP_TRANSPORT=sse。先跑 SIM-0405 基础版，验证 12 次问诊和 1 次反馈真实回执，再分别运行基础、进阶和深度情境三批，每批 137 例（5 个核心病例在进阶批沿用基础版本）。任一批失败即停止，结果写入 local-only/specialty-live- 开头的独立目录。预检缺授权时不创建结果目录。仅做离线单例自检可用 `python scripts/check_specialty_rounds.py 新文件.json --smoke`，该结果不计入真实回执。
 
+### 本机 Nexent 登录与练习
+
+已安装 v2.8.4 且已发布两个角色时，可直接复用现有租户。在 Docker Desktop 中启动 Nexent，打开 `http://127.0.0.1:3000`，选择登录。用安装记录中的租户管理员邮箱和密码登录已有租户，进入智能体列表核对发布状态。医院训练页面使用独立的演示身份。项目的问诊需要后端签发当轮工具授权，直接在智能体调试窗提问无法代替训练。
+
+在项目根目录执行以下命令，按提示输入邮箱和密码。默认使用本机 `local-only/shared-1216-run/shared-roles.env`，也可用 `--roles-file` 指定自己的角色配置。角色文件只需 NEXENT_PATIENT_AGENT_SINGLE、NEXENT_FEEDBACK_AGENT、NEXENT_PATIENT_PROTOCOL=single 和 NEXENT_FEEDBACK_PROTOCOL=compact。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/start_practice.py --local-nexent
+```
+
+可选 `--tenant-login` 指向项目外已有的 UTF-8 安装记录，取“租户管理员：”和“租户管理员密码：”两行。脚本只通过回环地址正常登录，不写出授权，不新建或重置 API 密钥。它从本人可复制的个人 API 配置和可编辑的 digital_patient_trusted 的自定义 Authorization 头取得服务配置。要求 MCP 已启用，地址为 `http://host.docker.internal:8765/mcp`，北向服务为本机 5013。仅需预检可加 `--check`，预检不代表模型请求成功。其他部署方式请使用下方服务环境变量。
+
+打开 `http://127.0.0.1:8019/`，输入演示身份 → 病例库 → 深度情境 → 进入病例 → 发送问句。检查回答下方的“Nexent 选取事实”；提交并评分后选择生成反馈，教师复核前隐藏内容。练习库保存在 local-only/nexent-preview，与普通预览分开。Ctrl+C 停止练习和配套 MCP。与批量联调共用 8765，不能同时启动。批量联调默认串行，`--workers` 可指定 1 至 4 个独立会话并发，失败样本可用 `--live --start-mcp --challenge --breadth --retry-breadth 首轮完整报告路径` 在新输出文件中重新验证，需提供原服务环境与角色配置。
+
 本机 Nexent v2.8.4 的两个授权入口：
 
 - NEXENT_API_KEY：测试租户「个人信息 → 生成 API 密钥」返回的 Access Key。不是讯飞模型 Key。
-- MCP_SERVICE_TOKEN：「MCP 仓库 → 我的 MCP → 对应数字病人服务 → 编辑」中登记的 Authorization Token。需与服务端配置一致；不要擅自更换共享服务的令牌。
+- MCP_SERVICE_TOKEN：「MCP 仓库 → 我的 MCP → 对应数字病人服务 → 编辑」中登记的 Authorization Token 或自定义请求头 Authorization 中 Bearer 后面的值。本机安装使用自定义请求头。需与服务端配置一致；不要擅自更换共享服务的令牌。
 
 由测试租户管理员将两项注入运行脚本的进程环境。若已有历史角色文件，但脚本仍报告缺少这两项，说明只加载了角色与协议；不用重新配置模型。不能用历史接口快照、浏览器会话或日志代替服务授权。联调是否完成以真实回执为准。
 
