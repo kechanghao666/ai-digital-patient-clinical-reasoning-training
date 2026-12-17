@@ -142,8 +142,12 @@ def serve(data):
                                                       evidence_event_ids=[], reason="命中")]),
     ))
 
+    original = app_main.REPOSITORY.get(sid, student_id).score_snapshot
+    review = original.model_copy(update={"total_score": 0, "items": [
+        item.model_copy(update={"hit": False, "score": 0, "reason": "未引用证据"}) for item in original.items
+    ]})
     app_main.RUNTIME.score_reviews.append(sid, student_id, teacher_id, "panel-review", 0,
-                                          "模拟裁定", {"total_score": 0, "max_score": 5})
+                                          "模拟裁定", review.model_dump(mode="json"))
     roster = app_main.roster_for(app_main.ACCOUNTS)
     prior = roster.create_assignment(klass["id"], teacher_id, case.public_id, "既往课堂训练", "", None)
     roster.link(prior["id"], student_id, sid)

@@ -545,18 +545,20 @@ class RosterStore:
             db.execute("INSERT INTO assignment_sessions VALUES (?,?,?,?)", (assignment_id, account_id, session_id, time.time()))
 
 
-def _progress(states: list[SessionState]) -> dict:
+def _progress(states: list[SessionState], resolve=lambda s: s.score_snapshot) -> dict:
     """Status of one student's trainings for one assignment."""
     sealed = [s for s in states if s.sealed and s.score_snapshot]
-    best = max((s.score_snapshot.total_score / s.score_snapshot.max_score for s in sealed
-                if s.score_snapshot.max_score), default=None)
+    scores = [score for s in sealed if (score := resolve(s))]
+    pending = next((s.session_id for s in reversed(scores) if s.status == "needs_review"), None)
+    best = max((score.total_score / score.max_score for score in scores
+                if score.status == "complete" and score.max_score), default=None)
     status = "completed" if sealed else "in_progress" if states else "not_started"
     current = next((s.session_id for s in reversed(states) if not s.sealed), None)
     latest = states[-1].session_id if states else None
     return {"status": status, "best_ratio": round(best, 4) if best is not None else None, "attempts": len(states),
             "open_session_id": current, "latest_session_id": latest,
             "latest_sealed_session_id": sealed[-1].session_id if sealed else None,
-            "needs_review": any(s.score_snapshot.status == "needs_review" for s in sealed)}
+            "needs_review": bool(pending), **({"pending_session_id": pending} if pending else {})}
 
 
 class ClassBody(BaseModel):
@@ -653,7 +655,12 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                  is_department_enabled: Callable[[Any], bool] | None = None,
                  freeze_assessment_conditions: Callable[[SessionState, CaseDefinition | None, dict | None], dict] | None = None,
                  find_assessment_session: Callable[[str, str], tuple[str, dict] | None] | None = None,
-                 practice_enabled: Callable[[], bool] = lambda: False) -> APIRouter:
+                 practice_enabled: Callable[[], bool] = lambda: False, get_reviews=None) -> APIRouter:
+    from .learning_progress import effective_score
+
+    def resolve(state):
+        return effective_score(state, get_reviews() if get_reviews else None)[0]
+
     router = APIRouter(prefix="/api")
 
     def roster() -> RosterStore:
@@ -750,6 +757,16 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
         groups = store.groups(class_id)
         group_names = {g["id"]: g["name"] for g in groups}
         tasks = []
+        # One consistent grade per attempt within this response; other
+        # requests immediately see further teacher revisions.
+        resolved = {}
+
+        def class_score(state):
+            key = (state.owner_id, state.session_id)
+            if key not in resolved:
+                resolved[key] = resolve(state)
+            return resolved[key]
+
         for task in store.class_assignments(class_id):
             # A group-scoped assignment is counted over its group only; other classmates are not
             # part of the denominator and see nothing in their own task list.
@@ -759,7 +776,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
             else:
                 audience_ids = {m["id"] for m in members}
             audience = [m for m in members if m["id"] in audience_ids]
-            progress = {m["id"]: _progress(states_for(task["id"], m["id"])) for m in audience}
+            progress = {m["id"]: _progress(states_for(task["id"], m["id"]), class_score) for m in audience}
             done = [p for p in progress.values() if p["status"] == "completed"]
             ratios = [p["best_ratio"] for p in done if p["best_ratio"] is not None]
             tasks.append({**task, "group": group_names.get(group_id) if group_id else None,
@@ -773,8 +790,9 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
             sealed = [s for s in sessions if s.sealed and s.score_snapshot and s.score_snapshot.max_score]
             member["trainings"] = len(sessions)
             member["sealed"] = len(sealed)
-            member["average_ratio"] = round(sum(s.score_snapshot.total_score / s.score_snapshot.max_score for s in sealed)
-                                            / len(sealed), 4) if sealed else None
+            ratios = [score.total_score / score.max_score for s in sealed
+                      if (score := class_score(s)) and score.status == "complete" and score.max_score]
+            member["average_ratio"] = round(sum(ratios) / len(ratios), 4) if ratios else None
         return {**info, "archived": bool(info["archived"]), "course_name": course_name_of(info, teacher_id),
                 "members": members, "groups": groups, "assignments": tasks}
 
@@ -1033,7 +1051,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
         result = []
         for task in roster().student_assignments(owner_id):
             result.append({**task, "case": case_title(task["case_public_id"], task["assessment_mode"]),
-                           **_progress(states_for(task["id"], owner_id))})
+                           **_progress(states_for(task["id"], owner_id), resolve)})
         return result
 
     def _hint_policy_for(task: dict | None) -> str:

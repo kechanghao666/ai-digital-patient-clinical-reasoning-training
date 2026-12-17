@@ -291,3 +291,24 @@ def test_teacher_ui_adjudicates_and_student_reads_separate_result(tmp_path, monk
     page.text_input(key="teacher_identity").set_value("teacher-another").run()
     with pytest.raises(KeyError):
         page.session_state["score_review_record"]
+
+
+def test_assignment_grade_retains_other_pending_attempts():
+    from types import SimpleNamespace
+    from app.learning_progress import effective_score
+    from app.models import ScoreSnapshot
+    from app.roster import _progress
+
+    def attempt(sid):
+        return SimpleNamespace(session_id=sid, owner_id="student", sealed=True,
+                               score_snapshot=ScoreSnapshot(session_id=sid, seal_seq=4, status="needs_review",
+                                                            total_score=3, max_score=5, items=[]))
+    a, b = attempt("a"), attempt("b")
+    final = b.score_snapshot.model_dump() | {"total_score": 4, "status": "complete"}
+    reviews = SimpleNamespace(list=lambda sid, owner: [{"snapshot": final if sid == "b" else {"total_score": 1}}])
+    summary = _progress([a, b], lambda state: effective_score(state, reviews)[0])
+    assert summary["best_ratio"] == .8 and summary["pending_session_id"] == "a"
+    assert summary["latest_sealed_session_id"] == "b" and summary["needs_review"]
+    assert b.score_snapshot.status == "needs_review"
+    final["seal_seq"] = 2
+    assert effective_score(b, reviews)[0].status == "needs_review"

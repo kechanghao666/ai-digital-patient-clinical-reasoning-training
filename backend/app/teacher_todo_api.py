@@ -13,6 +13,7 @@ from typing import Callable
 
 from fastapi import APIRouter, Depends
 
+from .learning_progress import effective_score
 from .teacher_scope import teacher_member_ids
 
 logger = logging.getLogger(__name__)
@@ -86,8 +87,8 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
             person = people.get(state.owner_id, {})
             names = names_for(state)
             snapshot = state.score_snapshot
-            if (snapshot is not None and snapshot.status == "needs_review"
-                    and not get_score_reviews().list(state.session_id, state.owner_id)):
+            effective, _ = effective_score(state, get_score_reviews())
+            if snapshot and effective and effective.status == "needs_review":
                 # Per-item "needs review" is carried in the item reason text; surface those items.
                 pending = [item for item in snapshot.items
                            if "复核" in item.reason]

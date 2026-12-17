@@ -70,8 +70,10 @@ def build_router(get_state: Callable[[str, str], SessionState],
 
     @router.get("/api/sessions")
     def list_sessions(owner_id: str = Depends(current_owner)) -> list[dict]:
+        from .learning_progress import effective_score
         result = []
         for state in get_repository().list_for_owner(owner_id):
+            score = effective_score(state, get_runtime().score_reviews)[0] if state.score_snapshot else None
             case = get_case_store().for_session(state)
             feedback = get_runtime().feedback_store.effective(state.session_id, owner_id) if state.sealed else None
             feedback_status = (
@@ -89,7 +91,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
                     "event_count": len(state.events),
                     "summary_id": state.session_id[:8],
                     "practice_origin": state.practice_origin, "practice_item": state.practice_item,
-                    "score_status": state.score_snapshot.status if state.score_snapshot else None,
+                    "score_status": score.status if score else None,
                     "feedback_status": feedback_status,
                 }
             )

@@ -17,6 +17,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from .learning_progress import resolve_revisions
 from .history_coverage import history_coverage
 from .learning_analysis import practice_progress
 from .integration.turns import empty_stats
@@ -47,8 +48,9 @@ def build_dashboard(states, case_lookup, people, get_score_reviews: Callable | N
             continue
         snapshot = state.score_snapshot
         reviews = get_score_reviews().list(state.session_id, state.owner_id) if get_score_reviews else []
-        latest_review = reviews[-1] if reviews else None
-        pending = bool(snapshot and snapshot.status == "needs_review" and not latest_review)
+        effective, valid_review = resolve_revisions(state, reviews)
+        latest_review = reviews[-1] if valid_review else None
+        pending = bool(effective and effective.status == "needs_review")
         coverage = history_coverage(state.events)
         person = people.get(state.owner_id) or {}
         stage_scores: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
@@ -172,7 +174,8 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                 continue
             snapshot = state.score_snapshot
             reviews = get_score_reviews().list(state.session_id, state.owner_id) if get_score_reviews else []
-            latest = reviews[-1] if reviews else None
+            effective, valid_review = resolve_revisions(state, reviews)
+            latest = reviews[-1] if valid_review else None
             stage_scores: dict[str, dict[str, float]] = {}
             item_scores = []
             if snapshot:
@@ -192,7 +195,7 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                 "case_public_id": case.public_id, "case_version": case.version, "title": case.title,
                 "sealed_at": snapshot.generated_at.isoformat() if snapshot else None,
                 "sealed": state.sealed, "status": "已封存" if state.sealed else "进行中",
-                "score_status": snapshot.status if snapshot else None,
+                "score_status": effective.status if effective else None,
                 "total_score": snapshot.total_score if snapshot else None,
                 "max_score": snapshot.max_score if snapshot else None,
                 "ratio": _ratio(snapshot.total_score, snapshot.max_score) if snapshot else None,

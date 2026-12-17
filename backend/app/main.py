@@ -126,7 +126,8 @@ app.include_router(build_roster_router(lambda: roster_for(ACCOUNTS), lambda: ACC
                                        lambda case_id, version: RUNTIME.case_training.is_stopped(case_id, version),
                                        lambda case: _department_enabled(case, _department_config()),
                                        conditions.freeze_assessment_conditions,
-                                       conditions.find_frozen_session, practice_enabled=lambda: _practice_enabled()))
+                                       conditions.find_frozen_session, practice_enabled=lambda: _practice_enabled(),
+                                       get_reviews=lambda: RUNTIME.score_reviews))
 
 
 def get_state(session_id: str, owner_id: str) -> SessionState:
