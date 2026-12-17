@@ -297,7 +297,8 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                 "学生": row.get("display_name") or row.get("username"), "账号": row.get("username"),
                 "任务": row.get("assignment_title", ""), "病例": row.get("case_public_id"),
                 "任务编号": row["assignment_id"], "任务已撤回": row["assignment_archived"] if row["assignment_id"] else None,
-                "版本": row.get("case_version"), "训练号": row["session_id"], "状态": row.get("status"),
+                "版本": row.get("case_version"), "训练号": row["session_id"], "状态": ("已封存，待复核" if row.get("score_status") == "needs_review"
+                                                       and not review else row.get("status")),
                 "系统原分": row.get("total_score"), "满分": row.get("max_score"), "得分率": row.get("ratio"),
                 "教师复核版本": review.get("revision"), "复核总分": review.get("total_score"),
                 "复核满分": review.get("max_score"),

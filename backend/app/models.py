@@ -6,7 +6,7 @@ from enum import Enum
 from typing import Any, Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 
 def now_utc() -> datetime:
@@ -182,6 +182,7 @@ class RubricItem(BaseModel):
 
 
 class CaseDefinition(BaseModel):
+    _profile_revision: int = PrivateAttr(default=0)
     model_config = ConfigDict(extra="forbid")
     case_id: str
     version: int = Field(ge=1)
@@ -370,6 +371,7 @@ class OrderInstance(BaseModel):
     return_sim_time: int
     result: str | None = None
     viewed: bool = False
+    sampled_result: str | None = None  # pending sample, never included in public projections
 
 
 class Event(BaseModel):
@@ -396,7 +398,8 @@ class SessionState(BaseModel):
     case_id: str
     case_version: int
     # Persist the specialty content/marking revision independently of difficulty.
-    practice_revision: Literal[0, 1] = 0
+    practice_revision: Literal[0, 1, 2] = 0
+    timed_interview: bool = False
     # Empty on sessions created before the built-in decision exercises shipped.
     exam_decisions: list[EvolutionRule] = Field(default_factory=list)
 

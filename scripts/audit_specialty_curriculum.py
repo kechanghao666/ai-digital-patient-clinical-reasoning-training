@@ -71,6 +71,21 @@ def check_course(case, store, repo, machine):
         check(3)
         act(ActionKind.WAIT, minutes=1)
         check(4)
+        # Re-open after prior evaluation. Ordering a report never counts as
+        # correcting the decision, and the previous assessment must remain visible.
+        state = store.new_session(case, "course-check")
+        repo.create(state)
+        treat("dismiss")
+        check(1)
+        act(ActionKind.ORDER_EXAM, exam_id="ex_focus", instant=True)
+        assert state.events[-1].result.get("followup_stage") == "incomplete_result"
+        check(2)
+        treat("assess")
+        assert state.events[-1].result.get("followup_stage") == "corrected"
+        check(3)
+        act(ActionKind.WAIT, minutes=1)
+        check(4)
+        assert repo.get(state.session_id, state.owner_id).events[0].payload["treatment_id"] == "dismiss"
 
 
 def run(directory):

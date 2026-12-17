@@ -51,6 +51,12 @@ class StateMachine:
         rule_id: str | None = None,
         before: dict | None = None,
     ) -> Event:
+        if state.practice_revision >= 2 and response.get("ready_exam_ids") and "practice_report" not in response:
+            # Snapshot only results just released; multiple orders can mature together.
+            response["released_reports"] = {
+                o.exam_id: o.result for o in state.orders
+                if o.exam_id in response["ready_exam_ids"] and o.state == ExamState.READY and o.result
+            }
         event = Event(
             request_id=request_id,
             seq=len(state.events) + 1,
@@ -95,9 +101,29 @@ class StateMachine:
             if order.state == ExamState.PENDING and state.sim_time_minutes >= order.return_sim_time:
                 exam = next((e for e in self._case(state).exams if e.exam_id == order.exam_id), None)
                 order.state = ExamState.READY
-                order.result = exam.result if exam is not None else exam_catalog.GENERIC_RESULT
+                order.result = order.sampled_result or (exam.result if exam is not None else exam_catalog.GENERIC_RESULT)
+                order.sampled_result = None
                 newly_ready.append(order.exam_id)
         return newly_ready
+
+    def interview_tick(self, state):
+        # Group three successfully recorded exchanges into one teaching minute.
+        # Transport failures and request replays never reach this point.
+        if not state.timed_interview or sum(e.action == ActionKind.ASK for e in state.events) % 3 != 2:
+            return None, {}
+        ready = self._advance(state, 1)
+        rule, revealed = self._apply_rules(state)
+        result = {"advanced_minutes": 1, "ready_exam_ids": ready,
+                  "clinical_updates": self._record_clinical_updates(state, rule, revealed)}
+        transition = followup(self._case(state), state, ActionKind.WAIT, {}, rule, ready)
+        if transition:
+            stage, note = transition
+            result["followup_stage"] = stage
+            if note:
+                result["clinical_updates"].append(note)
+                if note not in state.clinical_updates:
+                    state.clinical_updates.append(note)
+        return rule, result
 
     def _apply_rules(self, state: SessionState, trigger: str | None = None) -> tuple[str | None, list[str]]:
         """A clock tick (None) or one confirmed action may produce one transition, in case order."""
@@ -186,6 +212,9 @@ class StateMachine:
             parameters = payload.get("parameters", {})
             if not isinstance(parameters, dict):
                 raise ValueError("treatment parameters must be an object")
+            if "rationale" in parameters and (not isinstance(parameters["rationale"], str)
+                                               or len(parameters["rationale"]) > 1200):
+                raise ValueError("处置依据限1200字")
             if treatment_id == "propose":
                 rationale = parameters.get("rationale")
                 if not isinstance(rationale, str) or not 1 <= len(rationale.strip()) <= 1200:
@@ -276,6 +305,7 @@ class StateMachine:
                     # Compressed teaching clock: even immediate UI reports consume time.
                     elapsed = min(12, max(1, (lead_minutes + 9) // 10))
                 lead_minutes = 0
+            if instant or state.practice_revision >= 2:
                 from .specialty_curriculum import has_course
                 if exam is not None and has_course(case_def):
                     from .immersive import longitudinal_report
@@ -297,6 +327,7 @@ class StateMachine:
                 raise ValueError("exam already ordered; use a new order only for an explicit recheck")
             order = OrderInstance(
                 exam_id=exam_id,
+                sampled_result=exam_result if state.practice_revision >= 2 and lead_minutes else None,
                 ordered_sim_time=state.sim_time_minutes,
                 sample_sim_time=state.sim_time_minutes,
                 return_sim_time=state.sim_time_minutes + lead_minutes + elapsed,
@@ -317,7 +348,7 @@ class StateMachine:
                 order.result = exam_result
                 response["state"] = order.state.value
                 response["ready_exam_ids"] = [exam_id]
-                if instant:
+                if instant or state.practice_revision >= 2:
                     response["practice_report"] = exam_result
             if not rule_id:
                 rule_id, revealed_fact_ids = self._apply_rules(state, f"order_exam:{exam_id}")
@@ -367,6 +398,12 @@ class StateMachine:
             rule_id, revealed_fact_ids = self._apply_rules(state, self._trigger_for(state, treatment_id))
             response = {"executed": True, "treatment_id": treatment_id, "clinical_state": state.clinical_state.value,
                         "clinical_updates": self._record_clinical_updates(state, rule_id, revealed_fact_ids)}
+            if state.timed_interview:
+                response.update(advanced_minutes=1, ready_exam_ids=self._advance(state, 1))
+                if not rule_id and treatment_id not in {"assess", "consult", "handoff", "reassess"}:
+                    rule_id, revealed_fact_ids = self._apply_rules(state)
+                    response["clinical_updates"] = self._record_clinical_updates(state, rule_id, revealed_fact_ids)
+                    response["clinical_state"] = state.clinical_state.value
         elif action == ActionKind.SUBMIT_DIAGNOSIS:
             state.workflow = Workflow.DIAGNOSIS
             state.diagnosis_submission = payload
@@ -391,7 +428,7 @@ class StateMachine:
         else:
             raise ValueError(f"unsupported action: {action.value}")
         if action in {ActionKind.WAIT, ActionKind.ORDER_EXAM, ActionKind.EXECUTE_TREATMENT}:
-            transition = followup(self._case(state), state, action, payload, rule_id)
+            transition = followup(self._case(state), state, action, payload, rule_id, response.get("ready_exam_ids", ()))
             if transition:
                 response["followup_stage"], note = transition
             if transition and note:

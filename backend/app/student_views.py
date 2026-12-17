@@ -72,6 +72,8 @@ def safe_event(event, case: CaseDefinition | None = None, *, sealed: bool = Fals
             public_result["reply_source"] = "本地应答"
     if sealed and event.action == ActionKind.ASK and result.get("review_question"):
         public_result["review_question"] = True
+        if result.get("review_reason"):
+            public_result["review_reason"] = result["review_reason"]
     if sealed and event.action == ActionKind.ASK and result.get("history_status") in {
         "重复取得", "已问，未取得新事实", "已完整取得", "已部分取得",
     }:
@@ -120,7 +122,8 @@ def _ready_exam_results(response: dict[str, Any], case: CaseDefinition) -> list[
     for exam_id in response.get("ready_exam_ids", []):
         exam = next((e for e in case.exams if e.exam_id == exam_id), None)
         results.append({"name": _exam_name(case, exam_id),
-                        "result": response.get("practice_report") or (exam.result if exam is not None else exam_catalog.GENERIC_RESULT)})
+                        "result": response.get("released_reports", {}).get(exam_id) or response.get("practice_report")
+                        or (exam.result if exam is not None else exam_catalog.GENERIC_RESULT)})
     return results
 
 
@@ -251,8 +254,12 @@ def report_rows(case, order):
     rows = []
     for value in order.result.split("，"):
         match = _MEASUREMENT.fullmatch(value)
-        if not match and case.version == 6:
+        if not match and case.version in (4, 5, 6):
             match = _MEASUREMENT.fullmatch(re.sub(r"^(?:静息空气下 |静息 |复测 )(?=SpO₂)", "", value))
+        urine = re.fullmatch(r"(比重|pH) ([0-9]+[.][0-9]+)", value)
+        if urine and _exam_name(case, order.exam_id) == "尿常规":
+            rows.append({"label": urine[1], "value": urine[2]})
+            continue
         ph = re.fullmatch(r"动脉血 pH ([0-9]+[.][0-9]+)", value)
         if ph:
             name, number, unit, note = "动脉血 pH", ph[1], "", ""
@@ -282,6 +289,8 @@ def report_rows(case, order):
 def project_state(state: SessionState, case: CaseDefinition) -> dict[str, Any]:
     from .clinical_practice import communication
     immediate = {e.result.get("order_id") for e in state.events if "practice_report" in e.result}
+    if state.practice_revision >= 2:
+        immediate.update(o.order_id for o in state.orders if o.state == ExamState.READY)
     metas = [_exam_meta(case, order.exam_id) for order in state.orders]
     return {
         **({"communication": communication(state.events)} if state.sealed else {}),

@@ -147,25 +147,21 @@ def _diagnosis_match(spec: DiagnosisSpec, diagnosis: str) -> tuple[bool, bool]:
     return False, True
 
 
+def _released_reports(event, case) -> dict[str, str]:
+    keys = _exam_result_keys(event)
+    reports = {exam.exam_id: exam.result or "" for exam in case.exams if exam.exam_id in keys}
+    reports.update(event.result.get("released_reports", {}))
+    if event.action == ActionKind.ORDER_EXAM and event.result.get("practice_report"):
+        reports[event.payload["exam_id"]] = event.result["practice_report"]
+    return reports
+
+
 def _event_visible_parts(event, case) -> list[str]:
-    parts: list[str] = []
+    keys = _event_keys(event)
+    parts = [fact.content for fact in case.facts if fact.fact_id in keys]
     if event.action == ActionKind.ASK:
-        parts.extend(
-            fact.content
-            for fact in case.facts
-            if fact.fact_id in event.payload.get("matched_fact_ids", [])
-        )
         parts.append(str(event.result.get("answer", "")))
-    else:
-        if event.action == ActionKind.ORDER_EXAM and event.result.get("practice_report"):
-            parts.append(event.result["practice_report"])
-        ready_exam_ids = _event_keys(event)
-        parts.extend(fact.content for fact in case.facts if fact.fact_id in ready_exam_ids)
-        parts.extend(
-            exam.result or ""
-            for exam in case.exams
-            if exam.exam_id in ready_exam_ids
-        )
+    parts.extend(_released_reports(event, case).values())
     return parts
 
 
@@ -180,7 +176,7 @@ def _event_supports_text(event, text: str, case) -> bool:
 
 
 def _exam_result_keys(event) -> set[str]:
-    if event.action in {ActionKind.WAIT, ActionKind.EXECUTE_TREATMENT}:
+    if event.action in {ActionKind.WAIT, ActionKind.EXECUTE_TREATMENT, ActionKind.ASK}:
         return set(event.result.get("ready_exam_ids", []))
     if event.action == ActionKind.ORDER_EXAM and event.result.get("state") == "ready":
         return {event.payload["exam_id"]}
@@ -190,7 +186,7 @@ def _exam_result_keys(event) -> set[str]:
 def _event_keys(event) -> set[str]:
     """Fact ids and exam ids that the student actually learned from this event."""
     if event.action == ActionKind.ASK:
-        return set(event.payload.get("matched_fact_ids", []))
+        return set(event.payload.get("matched_fact_ids", [])) | _exam_result_keys(event)
     if event.action in {ActionKind.WAIT, ActionKind.EXECUTE_TREATMENT}:
         return _exam_result_keys(event) | set(event.fact_ids_revealed)
     return _exam_result_keys(event)
@@ -203,7 +199,7 @@ def _matching_keys(event, text, case) -> set[str]:
         return set()
     available = _event_keys(event)
     parts = [(f.fact_id, f.content) for f in case.facts]
-    parts += [(e.exam_id, e.result or "") for e in case.exams]
+    parts.extend(_released_reports(event, case).items())
     return {key for key, content in parts if key in available and content
             and (candidate == _normalize(content) or information_length >= 4 and candidate in _normalize(content))}
 
@@ -382,14 +378,14 @@ def _exam_stewardship(events, case, *, excess=None) -> ScoreItem:
 def score_session(state: SessionState, case) -> ScoreSnapshot:
     from .clinical_practice import current
     guided = current(case)
-    revised = guided and state.practice_revision == 1
+    revised = guided and state.practice_revision >= 1
     seal_seq = state.seal_seq if state.seal_seq is not None else len(state.events)
     events = state.events[:seal_seq]
     event_ids = {event.event_id for event in events}
     items: list[ScoreItem] = []
     extras = []
     stewardship = _exam_stewardship(events, case, excess=extras if guided else None)
-    needs_review = revised and any(e.result.get("review_question") for e in events)
+    needs_review = any(e.result.get("review_question") for e in events)
 
     for rubric in case.rubric:
         evidence: list[str] = []
@@ -601,9 +597,13 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                 if case.version == 6:
                     keys.update({"story_0", "story_1"})
                 prior = [e for e in events if e.seq < last.seq and keys & _event_keys(e)]
+                if state.practice_revision >= 2:
+                    prior = [e for e in prior if not e.result.get("open_prompt")
+                             and not e.result.get("fallback") and e.result.get("answer")]
                 # A targeted result can substitute for history only if the learner
                 # actually used it in the differential before intervening.
-                if revised and not prior and len(extras) < 4:
+                supported = False
+                if revised and (not prior or state.practice_revision >= 2) and len(extras) < 4:
                     # Only the last differential recorded BEFORE the intervention
                     # can establish this route. A reversed citation is not proof.
                     decision = next((e for e in reversed(events) if e.seq < last.seq
@@ -614,7 +614,11 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                         candidate = next((c for c in decision.payload.get("candidates", [])
                                           if c.get("candidate_id") == rule.item_id), None)
                         if _score_differential(rule, candidate, earlier, {e.event_id for e in earlier}, case)[1]:
-                            prior = [decision]
+                            supported = True
+                            if not prior:
+                                prior = [decision]
+                            elif state.practice_revision >= 2:
+                                evidence.append(decision.event_id)
                 if not revised and not prior and len(extras) < 4:
                     reports = {e.event_id for e in events if "ex_focus" in _exam_result_keys(e)}
                     prior = [e for e in events if e.action == ActionKind.SUBMIT_DIFFERENTIAL and e.seq < last.seq
@@ -625,7 +629,9 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                                      for c in e.payload.get("candidates", []))]
                 if not prior:
                     hit, score_override = False, 0
-                    reason = "处置前未取得关键病史，也未在鉴别中引用针对性检查结果。广泛开单不能单独作为依据。"
+                    reason = "处置依据待复核：未主动核实关键线索，也未在鉴别中正确引用目标检查。"
+                    if last.payload.get("parameters", {}).get("rationale"):
+                        reason = "已记录处置理由，缺少可自动验证的前置证据，待教师复核。"
                     improvement = "紧急处置可先行，请说明依据供教师复核。"
                     needs_review = True
                 else:
@@ -634,6 +640,21 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                         hit, score_override, needs_review = False, rubric.weight / 2, True
                         reason = "先执行后补充依据并再次评估，首次处置时点待复核。"
                         improvement = "说明首次紧急处置的理由和复评过程。"
+                if state.practice_revision >= 2 and hit and not supported:
+                    risk = [e for e in events if e.seq < last.seq and e.action == ActionKind.ASK
+                            and e.result.get("answer") and not e.result.get("fallback")
+                            and not e.result.get("open_prompt")
+                            and {"f_allergy", "f_meds", "f_past"} & _event_keys(e)]
+                    evidence = list(dict.fromkeys([*evidence, *(e.event_id for e in risk)]))
+                    hit, needs_review = False, True
+                    score_override = rubric.weight * (0.5 if risk else 0.25)
+                    reason = ("已取得线索并核实部分风险" if risk else "仅有线索，未核实用药、过敏或基础病风险") + "，处置理由待复核。"
+                    improvement = "在鉴别中引用当时已有的依据，说明风险及复评计划。紧急处置可先行。"
+                if state.practice_revision >= 2 and hit and last.payload.get("parameters", {}).get("rationale", "").strip():
+                    # Structured evidence establishes the provisional score only.
+                    # Never endorse a free-text plan (including a contradictory one).
+                    needs_review = True
+                    reason = "已核对处置前的鉴别依据；另附的处置理由待教师复核。"
         if guided and rubric.evidence_type == "ddx_evidence":
             other = next((c for c in (state.differential_submission or {}).get("candidates", [])
                           if c.get("candidate_id") == "contrast"), None)

@@ -1086,6 +1086,7 @@ def build_router(get_roster: Callable[[], RosterStore], get_accounts: Callable[[
                         # The snapshot committed before the session write. Restore its original version.
                         recovered = SessionState(session_id=candidate_id, owner_id=owner_id,
                                                  case_id=conditions["case_id"], case_version=conditions["case_version"],
+                                                 timed_interview=conditions.get("timed_interview", False),
                                                  practice_revision=conditions.get("practice_revision", 0),
                                                  exam_decisions=conditions.get("exam_decisions", []))
                         get_repository().create(recovered)

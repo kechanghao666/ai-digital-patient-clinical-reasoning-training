@@ -90,8 +90,8 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                     and not get_score_reviews().list(state.session_id, state.owner_id)):
                 # Per-item "needs review" is carried in the item reason text; surface those items.
                 pending = [item for item in snapshot.items
-                           if not item.hit and "复核" in item.reason]
-                flags = [f"第{e.seq}次操作问答待核对" for e in state.events if e.result.get("review_question")]
+                           if "复核" in item.reason]
+                flags = [f"第{e.seq}次操作问答待核对：{e.result.get('review_reason') or '核实问答证据'}" for e in state.events if e.result.get("review_question")]
                 flags.extend(f"{item.stage}：{item.reason}" for item in pending)
                 names_of_items = "；".join(flags[:4])
                 entries.append(_entry("needs_review", state, person, names,

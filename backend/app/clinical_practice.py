@@ -225,6 +225,13 @@ def observations(case, name):
     if current(case) and any(item.item_id == "f_allergy" for item in case.rubric):
         # These are fictional background samples, not reference intervals. Explicit
         # findings and serial samples have already been resolved by practice_report.
+        if case._profile_revision >= 2 and name == "C反应蛋白":
+            return f"CRP {n('crp', 8, 20)/10:.1f} mg/L"
+        if case._profile_revision >= 2 and name == "尿常规":
+            # Share the ketone result with the chemistry panel; disease-specific
+            # findings always take priority in practice_report.
+            return (f"比重 {n('gravity', 1010, 11)/1000:.3f}，pH {n('acidity', 55, 15)/10:.1f}，"
+                    "尿蛋白、尿糖、潜血、白细胞酯酶及酮体均阴性")
         if name == "淀粉酶与脂肪酶":
             return f"血淀粉酶 {n('amylase',43,33)} U/L，脂肪酶 {n('lipase',21,19)} U/L"
         if name == "血酮体或尿酮体":
@@ -293,7 +300,7 @@ def communication(events):
         ("介绍身份", r"我是.{0,8}(生|大夫|医师)|我叫", "先说明身份及问诊目的。"),
         ("开放提问", r"哪里不舒服|怎么了|说说|什么原因|怎么回事", "邀请患者先用自己的话叙述。"),
         ("了解顾虑", r"担心|害怕|顾虑|最怕|最希望", "询问最担心或最想解决的事。"),
-        ("回应感受", r"能理解|我理解|辛苦了|别着急|慢慢说", "回应患者说出的感受，给对方时间。"),
+        ("回应感受", r"能理解|我理解|辛苦了|别着急|慢慢说|慢慢来", "回应患者说出的感受，给对方时间。"),
         ("解释与确认", r"为了.{1,30}检查|这样说.{0,8}明白|还有什么疑问|我理解得对", "解释检查目的并请患者确认理解。"),
     ]:
         matches = [e.seq for e in questions if re.search(pattern, e.payload.get("question", ""))]
@@ -313,7 +320,7 @@ def demeanor(case, state, question, repeated):
         mood = "神情紧张"
     elif re.search("别问了|快点说|别废话|你怎么又", question):
         mood = "回答迟疑"
-    elif re.search("我理解|别着急|别急|慢慢问|慢慢说|辛苦了|您放心|能理解", question):
+    elif re.search("我理解|别着急|别急|慢慢问|慢慢说|慢慢来|辛苦了|您放心|能理解", question):
         mood = "语气缓和"
     elif repeated and any(e.payload.get("question") == question for e in state.events[-4:]):
         mood = "略有疑惑"
@@ -333,7 +340,7 @@ def demeanor(case, state, question, repeated):
     return {"demeanor": mood}
 
 
-def followup(case, state, action, payload, rule_id):
+def followup(case, state, action, payload, rule_id, newly_ready=()):
     """Non-acute course: distinguish a resolved review from an unreviewed result."""
     if not current(case) or any(r.rule_id == "rescue" for r in case.rules):
         return None
@@ -345,11 +352,17 @@ def followup(case, state, action, payload, rule_id):
         if choice in {"defer", "dismiss", "symptom_only"}:
             return "incomplete", "评估尚未完成，需重新核对主诉和后续安排。"
         if choice in {"assess", "consult"}:
+            if "ex_focus" in newly_ready:
+                return "review_due", "报告在执行处置时才回报，请结合新结果复评。"
             if not ready:
                 return "awaiting_result", "尚无相关检查结果，取得报告后请重新评估。"
-            if stage == "incomplete":
+            if stage in {"incomplete", "incomplete_result"}:
                 return "corrected", "已重新评估并纠正先前处置，请向患者说明后续观察安排。"
             return "reviewed", "已结合报告评估，请核对随访安排及复诊条件。"
+        return None
+    if state.practice_revision >= 2 and stage == "incomplete" and "ex_focus" in newly_ready:
+        return "incomplete_result", "新报告已到，之前的处置尚未纠正。请核对结果后再决定是否调整。"
+    if stage == "incomplete_result":
         return None
     if stage == "awaiting_result" and ready:
         return "review_due", "新报告已回报，之前的评估未包含本次结果，请复评。"

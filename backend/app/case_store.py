@@ -109,11 +109,15 @@ class CaseStore:
                     generated = {}
                     owners = {}
                     from .specialty_curriculum import revise
+                    from .practice_profiles import profile
                     self._original_exercises = {}
+                    self._revision_one = {}
                     for case in exercises():
                         if case.version in {4, 5, 6}:
                             self._original_exercises[case.case_id, case.version] = case
                             case = revise(case)
+                            self._revision_one[case.case_id, case.version] = case
+                            case = profile(case)
                         key = (case.case_id, case.version)
                         if key in generated:
                             raise CaseStoreError(f"duplicate exercise: {key}")
@@ -149,6 +153,8 @@ class CaseStore:
         key = (state.case_id, state.case_version)
         if self.extended and not state.practice_revision and key in self._original_exercises:
             return self._original_exercises[key]
+        if self.extended and state.practice_revision == 1 and key in self._revision_one:
+            return self._revision_one[key]
         return self.get(*key)
 
     def new_session(self, case: CaseDefinition, owner_id: str, **options) -> SessionState:
@@ -156,7 +162,8 @@ class CaseStore:
         with self._lock:
             decisions = self._decisions.get(key, [])
             return SessionState(owner_id=owner_id, case_id=case.case_id, case_version=case.version,
-                                practice_revision=int(self.extended and key in self._original_exercises),
+                                timed_interview=self.extended,
+                                practice_revision=2 if self.extended and key in self._original_exercises else 0,
                                 exam_decisions=[r.model_copy(deep=True) for r in decisions], **options)
 
     # ------------------------------------------------------------------ lookup

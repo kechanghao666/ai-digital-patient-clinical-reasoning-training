@@ -309,7 +309,7 @@ def _follow_up(state, text):
 
 def _spoken_topic(text, explicit, case):
     """Narrow conversational paraphrases to authored topics, not disease guesses."""
-    if re.fullmatch(r"(?:今天|这回|这次)?(?:是)?(?:咋|怎么|哪里|哪儿|啥地方)(?:个)?(?:不舒服|不对劲|不得劲|难受)(?:的)?", text):
+    if re.fullmatch(r"(?:(?:能|可以)?(?:跟我|给我|和我)?(?:说说|讲讲|说一下|讲一下))?(?:今天|这回|这次)?(?:是)?(?:咋|怎么|哪里|哪儿?|啥地方)(?:个)?(?:不舒服|不对劲|不得劲|难受)(?:的)?", text):
         return "哪里不舒服"
     if re.fullmatch(r"(?:平常|平日|平时|最近|现在)(?:一直|还|有|在|都)*(?:吃|用)(?:着|什么|啥)?药(?:没|没有)?", text):
         return "吃什么药"
@@ -356,7 +356,7 @@ def natural_question(question, *, case=None, state=None):
     targets = []
     for part in parts:
         if case and current(case) and len(parts) > 1 and re.fullmatch(
-            r"(?:咱们|您|你|先|请|不要|别|不用|慢慢说|慢慢讲|着急|紧张|对了|我理解|辛苦了|开始不舒服那会儿|才想着来看看的|才过来的)+", part
+            r"(?:来|咱们|您|你|先|请|不要|别|不用|慢慢说|慢慢讲|着急|紧张|对了|我理解|辛苦了|开始不舒服那会儿|才想着来看看的|才过来的)+", part
         ):
             continue
         text = _FILLER.sub("", part).rstrip("呀啊吗呢吧啦呗")
@@ -397,6 +397,10 @@ def conversational_turn(case, state, question):
     if _RESTRICTED.search(question):
         return question, [], "social"
     if social_intent(question) not in {"exam_request", "diagnosis_request", "treatment_decision"}:
+        from .interview_intents import clarify_topics
+        question = clarify_topics(question, case, state)
+        if question == "我理解，别着急":
+            return question, [], "social"
         question = natural_question(question, case=case, state=state)
     if current(case) and re.fullmatch(
         r"(?:您|你|请问|那|来之前|之前|这次|今天|有没有|有没|还|去|去过|在|到)*(?:别家|别的|其他|其它)?"
@@ -416,7 +420,7 @@ def conversational_turn(case, state, question):
             if any(facts for _, facts, _ in routed):
                 matched = {f.fact_id for _, facts, _ in routed for f in facts}
                 partial = state.practice_revision and (len(routed) < len(parts) or any(
-                    not facts and kind in {"unknown", "unconfigured", "unclear_quantity"} for _, facts, kind in routed))
+                    not facts and kind in {"unknown", "unconfigured", "unclear_quantity", "relative_detail"} for _, facts, kind in routed))
                 if state.practice_revision:
                     # Keep the sequence of independently authorised questions in
                     # the model input; never add a candidate from another topic.
@@ -434,6 +438,25 @@ def _route(case, state, question):
         # category (e.g. 大姨妈 → family or a date → chief complaint).
         if question == "谁陪你来的":
             return question, [], "unconfigured"
+        # A family member's risk and a numeric reading cannot be answered
+        # by the patient's broad personal history.
+        explicit_topic = any(question.strip("？?。").rstrip("呢吗") in f.disclosure_triggers for f in case.facts
+                             if f.fact_id.startswith(("story_", "f_context", "f_followup")))
+        if (not explicit_topic and re.search(r"家里人|家人|父母|父亲|母亲|爸爸|妈妈|兄弟|姐妹|亲戚", question)
+                and not re.search(r"陪|送|发现|注意到|看到|照顾|大姨妈", question)):
+            family = next((f.content for f in case.facts if f.fact_id == "f_family"), "")
+            risks = ("过敏", "血糖", "血压", "糖尿病", "心脏病", "冠心病", "哮喘", "用药")
+            relative = re.search("父亲|爸爸|母亲|妈妈|兄弟|姐妹", question)
+            if (any(r in question and r not in family for r in risks)
+                    or (relative and not re.search({"爸爸": "父亲|爸爸", "父亲": "父亲|爸爸",
+                                                   "妈妈": "母亲|妈妈", "母亲": "母亲|妈妈"}.get(relative[0], relative[0]), family))):
+                return question, [], "relative_detail"
+            return question, *classify_turn(state, "家族史", case.facts)
+        reading = re.search("血糖|血压|心率|体温|血氧", question)
+        if not explicit_topic and reading and re.search(r"数值|读数|多少|几度|多高|多低", question) and not re.search("几次|多少次|多久|多少年", question):
+            if not any(reading[0] in f.content and re.search(r"\d", f.content)
+                       and f.fact_id not in {"f_family", "f_past"} for f in case.facts):
+                return question, [], "unconfigured"
         if re.search(r"(上次|末次|最后一次).{0,6}(例假|月经|大姨妈)", question) and not any(
             t in question for f in case.facts for t in f.disclosure_triggers if "末次" in t or "上次月经" in t
         ):
@@ -534,7 +557,7 @@ SMALL_TALK = (
     (r"别家医院|别的医院|其他医院|诊所", "以前看病的情况，我得翻翻手头的就诊记录。"),
     (r"医保|报销|费用|多少钱|花费|交费|缴费", BILLING_REPLY),
     (r"谁陪|谁跟|一个人来|自己来|家属来", "您是想问有没有人能帮我说说当时的情况吗？"),
-    (r"药名|什么药|啥药|几片|几毫克|剂量|规格|药量", "药的细节我怕记错，得核对一下药盒。"),
+    (r"药名|什么药|啥药|几片|几毫克|多少毫克|剂量|规格|药量", "药的细节我怕记错，得核对一下药盒。"),
     (r"身高|体重|多高|多重|多少斤|多少公斤", "准确的数我说不上来，能在这儿量一下吗？"),
     (r"血压|血糖|体温|多少度|几度|心率", "具体数字我记不准，还是量一下吧。"),
     (r"睡眠|睡觉|睡得|失眠|睡着", "您问睡觉啊……我没仔细留意过。"),
@@ -561,12 +584,21 @@ SMALL_TALK = (
     (r"能问|问几个问题|方便聊|聊聊|问你几个|配合一下", "行，您问吧。"),
     (r"有没有|会不会|疼|痛|痒|吐|咳|发烧|发热|过敏|吃过|多久|多长时间", "您说的这个，我没太留意，不敢乱说。"),
 )
+REASSURANCE = ("好……我缓一下，再慢慢跟您说。", "嗯，谢谢您，我接着说。", "好，您慢慢问，我尽量说清楚。")
 UNCLEAR = ("嗯？您说的是哪方面啊？", "我有点没跟上，您能说得简单点吗？")
 
 
 def conversational_reply(question, kind, state):
     if _RESTRICTED.search(question):
         return "我只知道自己哪儿不舒服，您想问我什么感受？"
+    if question == "我理解，别着急":
+        preference = next((e.result.get("demeanor") for e in reversed(state.events)
+                           if e.result.get("demeanor")), None)
+        if preference in {"回答迟疑", "神情紧张", "语速加快"}:
+            return REASSURANCE[0]
+        if preference == "语气缓和":
+            return REASSURANCE[1]
+        return REASSURANCE[2]
     if kind == "unconfigured" and detail_requirement(question):
         return None  # The specific missing detail is handled by non_fact_reply.
     if kind == "relative_detail":

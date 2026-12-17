@@ -7,6 +7,7 @@ from typing import Callable
 from fastapi import APIRouter, Depends, HTTPException
 
 from .case_store import CaseStore
+from .interview_intents import review_reason
 from .clinical_practice import current, demeanor
 from .patient_voice import conversational_turn, conversational_reply, spoken_fragments, split_nonclinical
 from .adapters import PatientSelection, PatientTurnRequest, render_selected_answer
@@ -176,19 +177,24 @@ def build_router(get_state: Callable[[str, str], SessionState],
         state.disclosed_fact_ids.extend(
             fact_id for fact_id in final_fact_ids if fact_id not in state.disclosed_fact_ids
         )
-        event = get_machine()._append(
+        reason = review_reason(request.question, turn_kind, was_fallback, partial)
+        machine = get_machine()
+        rule, clock = machine.interview_tick(state)
+        event = machine._append(
             state,
             request.request_id,
             ActionKind.ASK,
             {"question": request.question, "matched_fact_ids": final_fact_ids, "fallback": was_fallback},
             {
+                **clock,
                 "answer": answer,
                 **demeanor(case, state, request.question, repeated),
                 "fact_ids": final_fact_ids,
                 "answer_atom_ids": answer_atom_ids,
                 **({"open_prompt": question.strip("？?。 ") in {"然后呢", "后来呢", "再说说", "还有呢", "还有什么症状", "接着呢"},
-                    "review_question": (turn_kind == "unknown" or was_fallback or partial)}
+                    "review_question": bool(reason)}
                    if state.practice_revision else {}),
+                **({"review_question": True, "review_reason": reason} if reason else {}),
                 "history_status": ("已问，未取得新事实" if not answer_atom_ids else "已部分取得" if partial
                                    else "重复取得" if repeated else "已完整取得" if set(final_fact_ids) == set(selected_fact_ids)
                                    else "已部分取得"),
@@ -198,6 +204,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
                 "requested_effort": request.reasoning_effort,
                 "server_stage_ms": stage_ms,
             },
+            rule_id=rule,
             intent=request.question,
             fact_ids=final_fact_ids,
             before=before,

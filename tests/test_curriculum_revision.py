@@ -192,3 +192,106 @@ def test_gateway_retry_has_one_submission_and_one_saved_answer(tmp_path, monkeyp
     assert len(requests) == 2 and len(set(requests)) == 1
     assert len(env.stored_events(sid)) == 1
     assert env.stored_events(sid)[0].result["adapter"]["trace"]["gateway_retry"]["status"] == status
+
+
+def test_clock_replay_and_report_evidence(training):
+    from app.integration.tools import _event_digest
+    sid = training.start("SIM-0405")
+    training.act(sid, "order_exam", {"exam_id": "ex_focus"})
+    training.wait(sid, 29)
+    for q in ["哪里不舒服", "走两步会不会气短？"]:
+        training.ask(sid, q)
+    body = {"request_id": "clock", "question": "有啥药是你碰不得的？"}
+    def send():
+        return training.client.post(f"/api/sessions/{sid}/ask", headers=training.headers, json=body).raise_for_status().json()
+    first = send()
+    assert send()["timing"]["replayed"]
+    stored = training.repository.get(sid, "demo-cfg")
+    assert len(stored.events) == 5 and stored.sim_time_minutes == 30
+    digest = _event_digest(stored.events[-1], training.store.for_session(stored))
+    assert digest["exam_results"] == first["event"]["result"]["exam_results"]
+    assert digest["exam_results"][0]["result"] == stored.orders[0].result
+    training.differential(sid, [{"candidate_id": "alternative", "opposing_evidence": [stored.orders[0].result],
+                                 "evidence_event_ids": [first["event"]["event_id"]]}])
+    items = training.seal_and_score(sid)["items"]
+    assert next(i for i in items if i["item_id"] == "alternative")["hit"]
+
+
+def test_colloquial_and_standard_earn_same_credit(training):
+    for question in ("走两步会不会气短？", "影响生活吗？"):
+        sid = training.start("SIM-0405&advanced=true")
+        training.ask(sid, question)
+        items = training.seal_and_score(sid)["items"]
+        assert next(i for i in items if i["item_id"] == "f_impact")["hit"]
+
+
+def test_review_does_not_invent_credit(training):
+    sid = training.start("SIM-0405")
+    for q in ("哪里不舒服", "然后呢", "还有什么症状", "上次测的血糖多少？"):
+        training.ask(sid, q)
+    assert "review_reason" not in training.state(sid)["events"][-1]["result"]
+    training.act(sid, "execute_treatment", {"confirm_execution": True, "treatment_id": "assess"})
+    score = training.seal_and_score(sid)
+    assert score["status"] == "needs_review"
+    assert next(i["score"] for i in score["items"] if i["item_id"] == "assess") == 0
+    assert training.state(sid)["events"][3]["result"]["review_reason"]
+
+
+def test_profile_replay_keeps_revision_one(training):
+    from app.exam_catalog import entry_for_name, practice_report
+    fresh = training.store.new_session(training.store.get("SP-0405", 5), "demo-cfg")
+    old = fresh.model_copy(update={"practice_revision": 1})
+    entry = entry_for_name("尿常规")
+    assert "比重" in practice_report(training.store.for_session(fresh), entry)
+    assert "比重" not in practice_report(training.store.for_session(old), entry)
+
+
+def test_single_committed_while_sse_silent(tmp_path, monkeypatch):
+    import asyncio
+    closed = []
+    class Silent(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            yield b'data: {"type":"start"}\n\n'
+            try:
+                await asyncio.sleep(.31)
+                assert self.submit()["ok"]
+                await asyncio.sleep(10)
+            finally:
+                closed.append(True)
+
+    def agent(request, body, service):
+        stream = Silent()
+        stream.submit = lambda: service.submit_fact_selection(token_of(body), ["f_hx_htn"])
+        return httpx.Response(200, stream=stream)
+    env = Env(tmp_path, monkeypatch, agent, patient_protocol="single")
+    sid = env.new_session()
+    response = env.ask(sid, "有高血压吗", "silent").raise_for_status().json()
+    assert env.ask(sid, "有高血压吗", "silent").json()["timing"]["replayed"]
+    assert response["timing"]["api_ready_ms"] < 3000
+    assert len(env.stored_events(sid)) == len(env.runs) == 1
+    assert closed and env.stored_events(sid)[0].result["fact_ids"] == ["f_hx_htn"]
+
+
+def test_relative_and_reassurance_never_grant_personal_history(training):
+    sid = training.start("SIM-0405")
+    for q in ["你家里人对药过敏吗", "我知道你害怕，咱们慢慢来。"]:
+        training.ask(sid, q)
+    family, empathy = training.repository.get(sid, "demo-cfg").events
+    assert not family.result["fact_ids"] and "他们" in family.result["answer"]
+    assert not empathy.result["fact_ids"] and "慢慢问" in empathy.result["answer"]
+    assert not empathy.result["review_question"]
+    training.ask(sid, "有没有过敏和吃药")
+    assert set(training.repository.get(sid, "demo-cfg").events[-1].result["fact_ids"]) == {"f_allergy", "f_meds"}
+
+
+def test_delayed_sample_frozen_at_collection(training):
+    from app.exam_catalog import entry_for_name
+    sid = training.start("SIM-0405")
+    order = training.act(sid, "order_exam", {"exam_id": entry_for_name("心电图").catalog_id})
+    assert "窦性" not in str(order)
+    training.wait(sid, 60)
+    past = training.state(sid)
+    assert past["orders"][0]["result"] == "窦性心律，心率 96 次/分"
+    assert past["events"][-1]["result"]["exam_results"][0]["result"] == past["orders"][0]["result"]
+    latest = training.act(sid, "order_exam", {"exam_id": entry_for_name("心电图").catalog_id, "instant": True})
+    assert "120 次" in latest["state"]["orders"][-1]["result"]

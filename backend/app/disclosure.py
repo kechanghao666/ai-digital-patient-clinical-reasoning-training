@@ -226,7 +226,7 @@ def _visible(fact: Fact, state: SessionState) -> bool:
         if state.practice_revision:
             stage = next((e.result["followup_stage"] for e in reversed(state.events)
                           if e.result.get("followup_stage")), None)
-            phase = {"incomplete": 1, "awaiting_result": 1, "review_due": 2, "corrected": 3,
+            phase = {"incomplete": 1, "incomplete_result": 2, "awaiting_result": 1, "review_due": 2, "corrected": 3,
                      "reviewed": 3, "observing": 4}.get(stage, phase)
         if fact.fact_id != f"course_{phase}":
             return False

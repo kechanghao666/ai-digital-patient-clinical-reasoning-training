@@ -448,6 +448,9 @@ def _event_digest(event: Event, case: CaseDefinition) -> dict[str, Any]:
     if event.action == ActionKind.ASK:
         digest["question"] = str(event.payload.get("question", ""))
         digest["answer"] = str(event.result.get("answer", ""))
+        for key in ("review_reason", "history_status", "clinical_updates"):
+            if event.result.get(key):
+                digest[key] = event.result[key]
         if event.result.get("demeanor"):
             digest["demeanor"] = event.result["demeanor"]
     elif event.action == ActionKind.ORDER_EXAM:
@@ -463,9 +466,6 @@ def _event_digest(event: Event, case: CaseDefinition) -> dict[str, Any]:
                 digest["exam_results"] = [{"name": digest["exam"], "result": digest["result"]}]
     elif event.action == ActionKind.WAIT:
         digest["minutes"] = event.payload.get("minutes")
-        digest["ready_exams"] = [exam_names.get(i, "未命名检查") for i in event.result.get("ready_exam_ids", [])]
-        digest["exam_results"] = [{"name": exam.standard_name, "result": exam.result}
-                                  for exam in case.exams if exam.exam_id in event.result.get("ready_exam_ids", [])]
         digest["clinical_updates"] = event.result.get("clinical_updates", [])
     elif event.action == ActionKind.SUBMIT_DIAGNOSIS:
         digest["diagnosis"] = str(event.payload.get("diagnosis", ""))
@@ -477,7 +477,12 @@ def _event_digest(event: Event, case: CaseDefinition) -> dict[str, Any]:
         name = next((t.name for t in case.treatments if t.treatment_id == digest["treatment_id"]), None)
         if name:
             digest["treatment_name"] = name
-        if digest["treatment_id"] == "propose":
+        if event.payload.get("parameters", {}).get("rationale"):
             digest["rationale"] = str(event.payload.get("parameters", {}).get("rationale", ""))[:1200]
         digest["clinical_updates"] = event.result.get("clinical_updates", [])
+    if event.action == ActionKind.WAIT or (event.action in {ActionKind.ASK, ActionKind.EXECUTE_TREATMENT}
+                                           and event.result.get("ready_exam_ids")):
+        from ..student_views import _ready_exam_results
+        digest["exam_results"] = _ready_exam_results(event.result, case)
+        digest["ready_exams"] = [row["name"] for row in digest["exam_results"]]
     return digest
