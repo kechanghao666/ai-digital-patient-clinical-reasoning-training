@@ -498,8 +498,8 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .clinical :is(.input,.select,.textarea):focus { border-color:#088487; box-shadow:0 0 0 3px #08787a1c; }
 .clinical .page-title h1 { font-size:clamp(21px,1.4vw,27px); letter-spacing:.015em; }
 .clinical .table th { background:#f1f5fa; color:var(--ink-2); }
-.welcome-band,.monitor,.overview-banner,.case-strip { background:linear-gradient(125deg,#eef3f9,#e8eff7); box-shadow:var(--shadow); border:1px solid #c9d6e6; border-radius:var(--r-panel); color:var(--ink); }
-.clinical .welcome-band :is(h1,p,.eyebrow),.monitor .who { color:var(--ink); }
+.welcome-band,.monitor,.case-strip { background:linear-gradient(125deg,#eef3f9,#e8eff7); box-shadow:var(--shadow); border:1px solid #c9d6e6; border-radius:var(--r-panel); color:var(--ink); }
+.monitor .who { color:var(--ink); }
 .metric-card,.task-card,.phase-rail { border-color:var(--line); box-shadow:var(--shadow); }
 .metric-card.selected,.phase-step.active i { border-color:var(--primary); }
 .clinical .metric-icon,.study-tip { background:var(--primary-soft); color:var(--primary-dark); }
@@ -507,12 +507,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .score-top { padding:1em; background:#f5f8fc; }
 .clinical .dialog { background:#f7f9fc; }
 .clinical .composer { background:white; border-color:var(--line); }
-.overview-banner { display:flex; align-items:center; gap:1em; padding:1.5em; flex-wrap:wrap; }
-.overview-banner button { margin-left:auto; }
-.overview-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); gap:18px; }
-.overview-links button { position:relative; display:grid; justify-items:start; gap:.65em; padding:1.6em; text-align:left; border-radius:var(--r-panel); background:white; border:1px solid var(--line); box-shadow:var(--shadow); cursor:pointer; }
-.overview-links button svg:last-child { position:absolute; right:20px; top:24px; color:var(--ink-3); }
-.overview-links button:hover { border-color:var(--primary); background:#fbfefe; }
 .clinical .segmented { flex-wrap:wrap; gap:3px; max-width:100%; background:#e1e8f0; border-radius:10px; }
 .clinical .segmented button { min-height:33px; border-radius:7px; font-size:13px; }
 .clinical .metric-card > small { font-size:12px; }
@@ -531,9 +525,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .coverage-table th { position:sticky; top:0; z-index:1; }
 @media(max-width:1100px) { .case-summary { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:620px) { .case-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-.overview-links strong { font-size:18px; }
-.overview-links span { color:var(--ink-2); }
-.overview-links svg,.overview-banner svg { color:var(--primary); }
 @media(min-width:801px) {
   .app-shell { margin-left:var(--rail); }
   .clinical .header { height:clamp(60px,4.1vw,88px); padding-inline:1.7vw; }
@@ -699,18 +690,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
   .hint summary { width:25px; height:25px; }
 }
 
-.login-page { min-height:100vh; min-height:100svh; display:grid; grid-template-rows:1fr auto; padding:5vh 5vw 0; background:radial-gradient(ellipse at 18% 70%,#d7e9ec,transparent 65%),#f1f4f8; }
-.login-page main { display:grid; grid-template-columns:53% 47%; align-self:center; width:min(1080px,100%); margin:auto; background:white; border-radius:22px; box-shadow:0 20px 70px #122a4320; overflow:hidden; }
-.login-header { display:grid; align-content:space-between; justify-items:center; gap:16px; position:relative; isolation:isolate; overflow:hidden; padding:50px 6%; background:radial-gradient(circle at 50% 54%,#16546a,transparent 58%),linear-gradient(145deg,#101d31,#15344c); }
-.login-header .network { bottom:-28%; left:0; z-index:-1; opacity:.45; }
-.login-brand { display:flex; align-items:center; gap:16px; color:#89f6e3; }
-.login-brand .brain { width:68px; }
-.login-brand strong,.login-brand small { display:block; }
-.login-brand strong { font-size:28px; line-height:1.35; }
-.login-brand small { color:#def1fa; font-size:15px; letter-spacing:.22em; }
-.patient-profile { width:100%; max-width:450px; color:#78f5e0; filter:drop-shadow(0 0 8px #44fadd50); }
-.login-header p { text-align:center; color:#d8eaf2; font-size:clamp(11px,1vw,14px); text-wrap:balance; margin:0; }
-.login-box { align-self:center; min-width:0; padding:44px 14%; }
 .login-box h1 { font-size:28px; line-height:1.4; color:#132740; margin:0; }
 .login-box > p { margin:8px 0 32px; color:#52677b; font-size:14px; }
 .login-box form { display:grid; gap:20px; grid-template-columns:minmax(0,1fr); }
@@ -724,26 +703,6 @@ button.metric-card:hover,.metric-card.selected { border-color: #b9ded9; box-shad
 .login-password input::-ms-reveal { display:none; }
 .login-password button { display:grid; place-items:center; position:absolute; top:2px; right:2px; width:42px; height:42px; background:none; border:none; color:#516780; cursor:pointer; border-radius:7px; }
 .login-password button:hover { background:#e6f6f5; color:#087b80; }
-.login-foot { text-align:center; color:#4e6378; font-size:12px; padding:22px 0; text-wrap:balance; }
-@media(max-width:900px) {
-  .login-box { padding:36px 9%; }
-  .login-header p { max-width:220px; line-height:2; }
-}
-@media(max-width:720px) {
-  .login-page { padding:20px 4vw 0; }
-  .login-page main { grid-template-columns:minmax(0,1fr); max-width:440px; }
-  .login-header { display:flex; padding:24px 7%; }
-  .login-header p { display:none; }
-  .login-brand { gap:10px; }
-  .login-brand strong { font-size:21px; }
-  .login-brand small { font-size:12px; }
-  .login-brand .brain { width:46px; }
-  .patient-profile { position:absolute; right:-8%; top:-8%; width:44%; opacity:.45; z-index:-1; }
-  .login-box { padding:28px 7%; }
-  .login-box h1 { font-size:23px; }
-  .login-box > p { margin-bottom:22px; }
-}
-
 .control-caption { white-space:nowrap; color:#52677b; font-size:13px; }
 .composer { flex-wrap:wrap; }
 .question-caption { width:100%; color:#52677b; font-size:12px; }

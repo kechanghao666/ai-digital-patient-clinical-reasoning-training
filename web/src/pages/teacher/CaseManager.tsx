@@ -70,7 +70,7 @@ function TrainingImpactList({ url, version }: { url: string; version: number }) 
 }
 
 import { useWorkload } from "./workload";
-export function CaseManager({ selected }: { selected?: string }) {
+export function CaseManager({ selected, department }: { selected?: string; department: string }) {
   const { data: versions, error, reload } = useLoad(() => get<Version[]>("/api/teacher/cases"), []);
   const { data: deptCatalog, error: deptCatalogError } = useLoad(() => get<DepartmentCatalog>("/api/teacher/department-catalog"), []);
   const { data: departmentCoverage, reload: reloadCoverage } = useLoad(
@@ -113,7 +113,9 @@ export function CaseManager({ selected }: { selected?: string }) {
   const [rollbackReason, setRollbackReason] = useState("");
   const [rollbackConfirm, setRollbackConfirm] = useState(false);
   const [filter, setFilter] = useState(selected || "");
-  const [deptFilter, setDeptFilter] = useState("");
+  const [deptFilter, setDeptFilter] = useState(department);
+  const summary = useRef<HTMLDivElement>(null);
+  const editor = useRef<HTMLElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const { busy, run } = useAction();
   void selected;
@@ -156,6 +158,8 @@ export function CaseManager({ selected }: { selected?: string }) {
 
   const path = (v: { case_id: string; version: number }) => `/api/teacher/cases/${enc(v.case_id)}/versions/${v.version}`;
   const loadEditor = (raw: CaseJson, meta: Version | null) => {
+    editor.current?.scrollTo(0, 0);
+    if (window.matchMedia("(max-width: 860px)").matches) editor.current?.scrollIntoView({block:"start"});
     setDraft(raw); setCurrent(meta); setIssues(null); setAdvanced(false); setAuditEvents([]);
     setCoverage(null);
     setJsonText(Object.fromEntries(ADVANCED.map(([k]) => [k, JSON.stringify(raw[k] ?? [], null, 2)])));
@@ -265,6 +269,15 @@ export function CaseManager({ selected }: { selected?: string }) {
     const blob = new Blob([JSON.stringify(compose(), null, 2)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = exportName("教学病例", draft?.case_id); a.click();
   };
+  const jump = (selector: string) => {
+    const target = editor.current?.querySelector<HTMLElement>(selector);
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  };
+  const sample = grouped[0];
+  const preview = departmentCoverage?.cases.find(c => c.case_id === sample?.case_id && c.latest_version === sample.version);
   const isTeacherCase = current?.source === "teacher";
   const status = current?.review_status;
   const canReview = !qualificationError && qualifications?.account_linked && qualifications.records.some(q =>
@@ -276,103 +289,26 @@ export function CaseManager({ selected }: { selected?: string }) {
       <div className="page-title">
         <h1>病例管理</h1>
         <div className="row">
+          <button className="btn btn-link" onClick={() => summary.current?.scrollIntoView({block:"start"})}>统计与资质</button>
           <input ref={fileInput} type="file" accept="application/json,.json" hidden onChange={(e) => e.target.files?.[0] && importFile(e.target.files[0])} />
           <button className="btn" onClick={() => fileInput.current?.click()}>导入 JSON</button>
         </div>
       </div>
-      <div className="case-summary">
-        <span className="small"><span className="faint">唯一病例</span> <b>{new Set(versions.map((v) => v.case_id)).size}</b></span>
-        <span className="small"><span className="faint">病例版本</span> <b>{versions.length}</b></span>
-        <span className="small"><span className="faint">教师病例</span> <b>{versions.filter((v) => v.source === "teacher").length}</b></span>
-        <span className="small"><span className="faint">草稿</span> <b>{versions.filter((v) => v.review_status === "draft").length}</b></span>
-        <span className="small"><span className="faint">结构校验通过</span> <b>{versions.filter((v) => v.review_status === "validated").length}</b></span>
-        <span className="small"><span className="faint">待医学审核</span> <b>{versions.filter((v) => v.review_status === "under_review").length}</b></span>
-        <span className="small"><span className="faint">已发布</span> <b>{versions.filter((v) => v.review_status === "published").length}</b></span>
-        <span className="small"><span className="faint">有完整训练证据（任意版本）</span> <b>{departmentCoverage?.totals.cases_with_full_training_evidence ?? "暂无数据"}</b></span>
-        <span className="small"><span className="faint">最新版本有完整证据</span> <b>{departmentCoverage?.totals.cases_with_latest_full_training_evidence ?? "暂无数据"}</b></span>
-        <span className="small"><span className="faint">已医学审核</span> <b>{departmentCoverage?.totals.cases_with_medical_review ?? "暂无数据"}</b></span>
-      </div>
-      {departmentCoverage && <Panel
-        title="科室—病例覆盖清单"
-        actions={<span className="faint">按院校配置统计 · 训练记录不等于医学审核</span>}
-      >
-        <div className="stack">
-          {!departmentCoverage.institution.configured && <Msg tone="warn">
-            院校科室启用清单尚未配置：{departmentCoverage.institution.status}。
-            参考目录项不代表已启用，也不能据此认定医院实际开设科室。
-          </Msg>}
-          <div className="row" style={{ gap: 22, flexWrap: "wrap" }}>
-            <span className="small"><span className="faint">参考目录</span> <b>{departmentCoverage.totals.level_1_selectable} 个一级 / {departmentCoverage.totals.level_2_selectable} 个可选二级</b></span>
-            <span className="small"><span className="faint">公开口径</span> <b>34/{departmentCoverage.totals.level_2_public_reported}</b></span>
-            <span className="small"><span className="faint">病例去重</span> <b>{departmentCoverage.totals.cases_unique} 例 / {departmentCoverage.totals.case_versions} 版</b></span>
-            <span className="small"><span className="faint">有病例科室</span> <b>{departmentCoverage.totals.departments_with_cases} 个一级 / {departmentCoverage.totals.subspecialty_paths_with_cases} 条二级路径</b></span>
-          </div>
-          <div className="table-wrap coverage-table" role="region" aria-label="科室病例覆盖明细" tabIndex={0}><table className="table">
-            <thead><tr><th>病例</th><th>版本</th><th>医院科室路径</th><th>主诉</th><th>完整训练（最新版本）</th><th>发布/审核状态</th></tr></thead>
-            <tbody>{departmentCoverage.cases.map((item) => (
-              <tr key={item.case_id}>
-                <td><b>{item.public_id}</b><div className="faint mono">{item.case_id}</div></td>
-                <td>v{item.latest_version}<div className="faint">共 {item.version_count} 版</div></td>
-                <td>{item.department_path}</td>
-                <td>{item.chief_complaint}</td>
-                <td>
-                  {item.latest_full_training_evidence
-                    ? "最新版本有完整证据"
-                    : item.historical_full_training_evidence ? "历史版本有记录" : "待补"}
-                </td>
-                <td>{item.latest.review_status_label}</td>
-              </tr>))}</tbody>
-          </table></div>
-          <details>
-            <summary className="faint">
-              无病例科室：{departmentCoverage.totals.selectable_level_1_without_cases} 个一级
-              / {departmentCoverage.totals.selectable_level_2_without_cases} 个二级（0 病例，不计入统计）
-            </summary>
-            <div className="row" style={{ flexWrap: "wrap", gap: 8, paddingTop: 8 }}>
-              {departmentCoverage.departments.filter((department) => department.case_count === 0).map((department) => (
-                <span className="tag" key={department.code}>{department.code} {department.name}（0）</span>
-              ))}
-            </div>
-          </details>
-          <details>
-            <summary>科室病例建设优先级</summary>
-            <p>按参考科目统计，院内调整的归属单独列示。优先为已启用且没有病例的科室建例。</p>
-            {departmentCoverage.departments.map(d => <details key={d.code}>
-              <summary>{d.code} {d.organization?.name || d.name} · {d.construction_priority || d.enabled_state}</summary>
-              {d.subspecialties.map(s => <p key={s.code}>{s.code} {s.organization?.name || s.name}
-                {s.organization?.parent && s.organization.parent !== d.code ? "（院内归属："+s.organization.parent+"）" : ""}
-                · {s.case_count} 例 · {s.construction_priority || s.enabled_state}</p>)}
-            </details>)}
-          </details>
-          <details>
-            <summary>地方登记编码参考（不自动启用）</summary>
-            {departmentCoverage.unresolved.map(s => <p key={s.item_key}>{s.name}
-              {s.local_registration_code ? <a href={s.local_registration_source} target="_blank" rel="noreferrer">{s.local_registration_code}</a> : s.disposition}</p>)}
-          </details>
-          <div className="faint">
-            {departmentCoverage.totals.coded_rows_verified} 个编码已核对，另 {departmentCoverage.totals.candidate_unresolved} 个候选项的统计归属待核；算术合计 {departmentCoverage.totals.arithmetic_total}，尚不能确认这些地方登记项是否计入全国总数。
-          </div>
-        </div>
-      </Panel>}
-      <Panel title="当前账号的审核资质" actions={<button className="btn" onClick={() => { setPublish(p => ({ ...p, confirm: false })); void reloadQualifications(); }}>刷新资质</button>}>
-        {qualificationError ? <Msg tone="bad">资质读取失败，暂不能发布。{qualificationError}</Msg> : !qualifications ? <Loading /> : <div className="stack">
-          <p>绑定审核人：{qualifications.account_linked ? qualifications.display_name : "未绑定有效教师账号"}。资质由获授权本机操作人员登记，外部人工核验由其负责；系统不自动核验执业资格。</p>
-          {qualifications.records.length === 0 && <Msg tone="warn">暂无审核资质记录，不能发布病例。</Msg>}
-          {qualifications.records.map(q => <div key={q.qualification_id}>{QUALIFICATION_STATUS[q.effective_status] || q.effective_status} · 科室 {q.department_code}{q.subspecialty_code && ` / ${q.subspecialty_code}`} · {q.valid_from} 至 {q.valid_until}</div>)}
-        </div>}
-      </Panel>
-      <div className="split">
-        <section className="panel" aria-label="病例版本列表">
-          <div className="panel-head" style={{ gap: 8, flexWrap: "wrap" }}>
-            <label className="control-caption" htmlFor="case-manager-search">病例、编号或科室</label><input id="case-manager-search" className="input" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="搜索病例" />
+      <div className="split case-desk">
+        <section className="panel case-index" aria-label="病例版本列表">
+          <div className="panel-head">
+            <div className="spread"><h3>病例版本</h3><span className="faint" role="status">{grouped.length} 条</span></div>
+            <label className="control-caption" htmlFor="case-manager-search">病例、编号或科室</label><input type="search" id="case-manager-search" className="input" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="搜索病例版本" />
             <select className="select" value={deptFilter} onChange={(e) => setDeptFilter(e.target.value)} aria-label="按科室筛选">
               <option value="">全部科室</option>
+              {deptFilter && !departmentCoverage?.departments.some(d => d.code === deptFilter) &&
+                <option value={deptFilter}>{deptName(deptFilter)}</option>}
               {(departmentCoverage?.departments || []).map((department) => (
                 <option key={department.code} value={department.code}>{department.code} {department.name}（{department.case_count} 病例）</option>
               ))}
             </select>
           </div>
-          <div className="" style={{ maxHeight: "70vh", overflowY: "auto" }}>
+          <div className="case-scroll" tabIndex={0} role="region" aria-label="浏览版本">
             {grouped.length === 0 && <div className="empty">
               {filter.trim()
                 ? "没有匹配的病例版本。"
@@ -381,19 +317,43 @@ export function CaseManager({ selected }: { selected?: string }) {
                   : "没有匹配的病例版本。"}
             </div>}
             {grouped.map((v) => (
-              <button key={`${v.case_id}-${v.version}`} className="list-item" aria-current={current?.case_id === v.case_id && current.version === v.version}
+              <button key={`${v.case_id}-${v.version}`} className="list-item" disabled={!!busy} aria-current={current?.case_id === v.case_id && current.version === v.version}
                 onClick={() => open(v)}>
                 <div className="spread"><b style={{ fontWeight: 500 }}>{v.public_id}　v{v.version}</b>
-                  <span className="row">{v.training_stopped && <span className="tag">已停止新训练</span>}
-                    <span className="tag">{reviewLabel(v)}</span></span></div>
-                <span className="small">{v.title}</span>
-                <span className="faint">{versionPath(v)}　{v.specialty}　{v.source === "teacher" ? "教师病例" : "内置病例"}{v.source_case_id && `　来源 ${v.source_case_id} v${v.source_version}`}</span>
+                  <span className="version-flags">{v.training_stopped && <span className="tag">已停止新训练</span>}
+                    <span className={"status " + (STATUS_TONE[v.review_status] || "")}>{reviewLabel(v)}</span></span></div>
+                <strong>{v.title}</strong>
+                <span className="faint">{versionPath(v)}</span>
+                <span className="faint">{v.specialty} · {v.source === "teacher" ? "教师病例" : "内置病例"}{v.source_case_id && `　来源 ${v.source_case_id} v${v.source_version}`}</span>
               </button>
             ))}
           </div>
         </section>
-        {!draft ? <Panel><div className="empty">选择左侧病例版本</div></Panel> : (
+        <section className="case-editor" aria-label="病例详情" tabIndex={0} ref={editor}>
+        {!draft ? <Panel title="病例预览" actions={sample && <button className="btn btn-primary" disabled={!!busy} onClick={() => open(sample)}>打开此版本</button>}>
+          {!sample ? <div className="empty empty-action">暂无可预览的病例
+            {(filter || deptFilter) && <button className="btn" onClick={() => {setFilter(""); setDeptFilter("");}}>清除筛选</button>}
+          </div> : <div className="case-preview">
+            <div><span className="tag">{sample.public_id} · v{sample.version}</span>
+              <h2>{sample.title}</h2><span>{versionPath(sample)} · {reviewLabel(sample)}</span></div>
+            {preview?.chief_complaint && <div><h3>主诉</h3><p>{preview.chief_complaint}</p></div>}
+            {!!preview?.learning_goals.length && <div><h3>教学目标</h3>
+              <ol>{preview.learning_goals.map((goal,i) => <li key={i}>{goal}</li>)}</ol></div>}
+            <div><h3>匹配的版本</h3><div className="preview-versions">
+              {grouped.filter(v => v.case_id === sample.case_id).map(v =>
+                <button className="btn" key={v.version} disabled={!!busy} onClick={() => open(v)}>v{v.version} · {reviewLabel(v)}</button>)}
+            </div></div>
+          </div>}
+        </Panel> : (
           <div className="stack">
+            <nav className="editor-jumps" aria-label="病例编辑分区">
+              <button onClick={() => jump(".case-fields")}>基本资料</button>
+              <button onClick={() => jump(".case-facts")}>症状与体征</button>
+              <button onClick={() => jump(".case-exams")}>检查与回报</button>
+              <button onClick={() => jump(".case-save")}>校验与保存</button>
+              {!!coverage?.score_basis?.stages.length && <button onClick={() => jump(".case-basis")}>评分依据</button>}
+              {current && <button onClick={() => jump(".case-release")}>审核与发布</button>}
+            </nav>
             {deptCatalogError && <Msg tone="bad">科室目录读取失败：{String(deptCatalogError)}</Msg>}
             {deptCatalog && !deptCatalog.configured && <Msg tone="warn">部署尚未配置院校启用目录。教师无权修改此设置；请部署管理员运行 scripts/configure_department_catalog.py。</Msg>}
             {coverage?.missing_clinical_stages?.length && current ? <Msg tone="warn">反馈链仍缺少专科临床依据：{coverage.missing_clinical_stages.join("、")}；评分依据候选见下方展开表，候选不等于已审核。</Msg> : null}
@@ -404,8 +364,90 @@ export function CaseManager({ selected }: { selected?: string }) {
                 {coverage.source_basis.unmapped_basis_ids.length ? `，未登记：${coverage.source_basis.unmapped_basis_ids.join("、")}` : ""}。{coverage.source_basis.notice}
               </Msg>
             )}
+            <Panel className="case-fields" title={current ? `${current.public_id}　v${current.version}　${reviewLabel(current)}` : "新草稿（未保存）"} actions={<>
+              {current && <button className="btn " onClick={() => loadEditor(newDraft(draft, true), null)}>复制为新草稿</button>}
+              <button className="btn " onClick={download}>下载 JSON</button></>}>
+              <div className="stack">
+                <CaseCoach compose={compose}/>
+                {draft.source_case_id && <Msg tone="info">来源病例：{draft.source_case_id} v{draft.source_version}。保存后该来源不可更改。</Msg>}
+                <div className="form-grid">
+                  <label className="field"><span>病例编号</span><input className="input mono" value={draft.case_id || ""} onChange={(e) => set("case_id", e.target.value)} />
+                    <small>3–40 位字母、数字、短横线或下划线</small></label>
+                  <label className="field"><span>病例标题</span><input className="input" value={draft.title || ""} onChange={(e) => set("title", e.target.value)} /></label>
+                  <label className="field"><span>科室</span>
+                    <select className="select" value={draft.department_code || ""} onChange={(e) => {
+                      const dept = e.target.value || null;
+                      setDraft((d) => ({ ...d!, department_code: dept, subspecialty_code: null }));
+                    }}>
+                      <option value="">未选择</option>
+                      {draft.department_code && !departmentListed && <option value={draft.department_code} disabled>历史分类 {draft.department_code}（当前未启用）</option>}
+                      {(deptCatalog?.departments || []).map((d) => <option key={d.code} value={d.code}>{d.name}</option>)}
+                    </select>
+                    <small>发布前须选择科室</small>
+                  </label>
+                  <label className="field"><span>亚专科</span>
+                    <select className="select" value={draft.subspecialty_code || ""} onChange={(e) => set("subspecialty_code", e.target.value || null)}
+                      disabled={!currentDept || currentDept.subspecialties.length === 0}>
+                      <option value="">未选择</option>
+                      {draft.subspecialty_code && !subspecialtyListed && <option value={draft.subspecialty_code} disabled>历史分类 {draft.subspecialty_code}（当前未启用）</option>}
+                      {(currentDept?.subspecialties || []).map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
+                    </select>
+                    <small>{currentDept && currentDept.subspecialties.length > 0 ? "发布前必须选择" : "该科室无已配置亚专科，可按科室级分类"}</small>
+                  </label>
+                  <label className="field"><span>专科（原字段）</span><input className="input" value={draft.specialty || ""} onChange={(e) => set("specialty", e.target.value)} />
+                    <small>保留展示兼容，优先使用科室/亚专科</small></label>
+                  <label className="field"><span>适用人群</span><input className="input" value={draft.target_population || ""} onChange={(e) => set("target_population", e.target.value)} /></label>
+                  <label className="field"><span>主诉</span><input className="input" value={draft.chief_complaint || ""} onChange={(e) => set("chief_complaint", e.target.value)} /></label>
+                  <label className="field"><span>隐藏参考诊断（仅教师可见）</span><input className="input" value={draft.hidden_diagnosis || ""} onChange={(e) => set("hidden_diagnosis", e.target.value)} /></label>
+                  <label className="field full"><span>教学目标（每行一项）</span><textarea className="textarea" style={{ minHeight: 70 }} value={(draft.learning_goals || []).join("\n")} onChange={(e) => set("learning_goals", e.target.value.split("\n"))} /></label>
+                </div>
+                {!advanced && <>
+                  <h4 className="case-facts">症状与体征（{(draft.facts || []).length} 条）</h4>
+                  <p className="faint">患者仅在问题命中触发词时回答该条，多个触发词用“、”分隔。</p>
+                  <div className="table-wrap"><table className="table edit-table">
+                    <thead><tr><th style={{ width: 110 }}>字段</th><th>患者回答</th><th style={{ width: "30%" }}>询问触发词</th><th>知晓</th></tr></thead>
+                    <tbody>{(draft.facts || []).map((f: any, i: number) => (
+                      <tr key={f.fact_id}>
+                        <td className="small">{f.field}<div className="faint mono">{f.fact_id}</div></td>
+                        <td><textarea className="textarea" value={f.content} onChange={(e) => set("facts", draft.facts.map((x: any, j: number) => j === i ? { ...x, content: e.target.value } : x))} /></td>
+                        <td><textarea className="textarea" value={(f.disclosure_triggers || []).join("、")} onChange={(e) => set("facts", draft.facts.map((x: any, j: number) => j === i ? { ...x, disclosure_triggers: e.target.value.split("、").map((t) => t.trim()).filter(Boolean) } : x))} /></td>
+                        <td><input type="checkbox" checked={f.patient_known !== false} onChange={(e) => set("facts", draft.facts.map((x: any, j: number) => j === i ? { ...x, patient_known: e.target.checked } : x))} aria-label="患者知晓" /></td>
+                      </tr>))}</tbody>
+                  </table></div>
+                  <h4 className="case-exams">检查与回报（{(draft.exams || []).length} 项）</h4>
+                  <div className="table-wrap"><table className="table edit-table">
+                    <thead><tr><th style={{ width: 160 }}>检查名称</th><th>结果内容</th><th style={{ width: 100 }}>回报（分钟）</th><th>已配置</th></tr></thead>
+                    <tbody>{(draft.exams || []).map((x: any, i: number) => (
+                      <tr key={x.exam_id}>
+                        <td><input className="input" value={x.standard_name} onChange={(e) => set("exams", draft.exams.map((y: any, j: number) => j === i ? { ...y, standard_name: e.target.value } : y))} /></td>
+                        <td><textarea className="textarea" value={x.result || ""} onChange={(e) => set("exams", draft.exams.map((y: any, j: number) => j === i ? { ...y, result: e.target.value || null } : y))} /></td>
+                        <td><input className="input num" type="number" min={0} value={x.return_after_minutes} onChange={(e) => set("exams", draft.exams.map((y: any, j: number) => j === i ? { ...y, return_after_minutes: Math.max(0, Number(e.target.value) || 0) } : y))} /></td>
+                        <td><input type="checkbox" checked={x.configured !== false} onChange={(e) => set("exams", draft.exams.map((y: any, j: number) => j === i ? { ...y, configured: e.target.checked } : y))} aria-label="已配置结果" /></td>
+                      </tr>))}</tbody>
+                  </table></div>
+                </>}
+                <label className="check"><input type="checkbox" checked={advanced} onChange={(e) => {
+                  if (e.target.checked) setJsonText(Object.fromEntries(ADVANCED.map(([k]) => [k, JSON.stringify(draft[k] ?? [], null, 2)])));
+                  setAdvanced(e.target.checked);
+                }} />编辑完整结构化配置（JSON，优先于上方表格）</label>
+                {advanced && <div className="stack">
+                  <Msg tone="info">检查须显式开单；即时演进的触发名须对应某项处置的 trigger，延误规则须指定已配置检查。处置评分可配置 required_prior_exam_ids。程序校验不代表医学审核。</Msg>
+                  {ADVANCED.map(([k, label]) => <label key={k} className={"field case-" + k}><span>{label}（{k}）</span>
+                    <textarea className="textarea mono" style={{ minHeight: 160 }} value={jsonText[k] || ""} onChange={(e) => setJsonText({ ...jsonText, [k]: e.target.value })} /></label>)}
+                </div>}
+                <label className="field"><span>来源说明（每行一项）</span><textarea className="textarea" style={{ minHeight: 60 }} value={(draft.sources || []).join("\n")} onChange={(e) => set("sources", e.target.value.split("\n"))} /></label>
+                {issues && <div className="stack">
+                  {issues.valid && <Msg tone="ok">结构校验通过。结构校验不代表医学审核。</Msg>}
+                  {issues.issues.map((i, n) => <Msg key={n} tone={i.level === "error" ? "bad" : "warn"}>{i.message}</Msg>)}
+                </div>}
+                <div className="actions">
+                  <button className="btn case-save" disabled={busy !== null} onClick={validate}>校验病例</button>
+                  <button className="btn btn-primary" disabled={busy !== null} onClick={save}>{busy === "save" ? "保存中…" : "保存为新版本草稿"}</button>
+                </div>
+              </div>
+            </Panel>
             {coverage && coverage.score_basis && coverage.score_basis.stages.length > 0 && (
-              <Panel
+              <Panel className="case-basis"
                 title="评分环节依据（按评分项展开）"
                 actions={<span className="faint">
                   已定位 {coverage.score_basis.summary.items_with_specific_location} / 候选 {coverage.score_basis.summary.items_with_candidate_literature} / 既有 {coverage.score_basis.summary.items_existing_draft} / 缺失 {coverage.score_basis.summary.items_missing}；
@@ -466,89 +508,7 @@ export function CaseManager({ selected }: { selected?: string }) {
                 </div>
               </Panel>
             )}
-            <Panel title={current ? `${current.public_id}　v${current.version}　${reviewLabel(current)}` : "新草稿（未保存）"} actions={<>
-              {current && <button className="btn " onClick={() => loadEditor(newDraft(draft, true), null)}>复制为新草稿</button>}
-              <button className="btn " onClick={download}>下载 JSON</button></>}>
-              <div className="stack">
-                <CaseCoach compose={compose}/>
-                {draft.source_case_id && <Msg tone="info">来源病例：{draft.source_case_id} v{draft.source_version}。保存后该来源不可更改。</Msg>}
-                <div className="form-grid">
-                  <label className="field"><span>病例编号</span><input className="input mono" value={draft.case_id || ""} onChange={(e) => set("case_id", e.target.value)} />
-                    <small>3–40 位字母、数字、短横线或下划线</small></label>
-                  <label className="field"><span>病例标题</span><input className="input" value={draft.title || ""} onChange={(e) => set("title", e.target.value)} /></label>
-                  <label className="field"><span>科室</span>
-                    <select className="select" value={draft.department_code || ""} onChange={(e) => {
-                      const dept = e.target.value || null;
-                      setDraft((d) => ({ ...d!, department_code: dept, subspecialty_code: null }));
-                    }}>
-                      <option value="">未选择</option>
-                      {draft.department_code && !departmentListed && <option value={draft.department_code} disabled>历史分类 {draft.department_code}（当前未启用）</option>}
-                      {(deptCatalog?.departments || []).map((d) => <option key={d.code} value={d.code}>{d.name}</option>)}
-                    </select>
-                    <small>发布前须选择科室</small>
-                  </label>
-                  <label className="field"><span>亚专科</span>
-                    <select className="select" value={draft.subspecialty_code || ""} onChange={(e) => set("subspecialty_code", e.target.value || null)}
-                      disabled={!currentDept || currentDept.subspecialties.length === 0}>
-                      <option value="">未选择</option>
-                      {draft.subspecialty_code && !subspecialtyListed && <option value={draft.subspecialty_code} disabled>历史分类 {draft.subspecialty_code}（当前未启用）</option>}
-                      {(currentDept?.subspecialties || []).map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
-                    </select>
-                    <small>{currentDept && currentDept.subspecialties.length > 0 ? "发布前必须选择" : "该科室无已配置亚专科，可按科室级分类"}</small>
-                  </label>
-                  <label className="field"><span>专科（原字段）</span><input className="input" value={draft.specialty || ""} onChange={(e) => set("specialty", e.target.value)} />
-                    <small>保留展示兼容，优先使用科室/亚专科</small></label>
-                  <label className="field"><span>适用人群</span><input className="input" value={draft.target_population || ""} onChange={(e) => set("target_population", e.target.value)} /></label>
-                  <label className="field"><span>主诉</span><input className="input" value={draft.chief_complaint || ""} onChange={(e) => set("chief_complaint", e.target.value)} /></label>
-                  <label className="field"><span>隐藏参考诊断（仅教师可见）</span><input className="input" value={draft.hidden_diagnosis || ""} onChange={(e) => set("hidden_diagnosis", e.target.value)} /></label>
-                  <label className="field full"><span>教学目标（每行一项）</span><textarea className="textarea" style={{ minHeight: 70 }} value={(draft.learning_goals || []).join("\n")} onChange={(e) => set("learning_goals", e.target.value.split("\n"))} /></label>
-                </div>
-                {!advanced && <>
-                  <h4>症状与体征（{(draft.facts || []).length} 条）</h4>
-                  <p className="faint">患者仅在问题命中触发词时回答该条，多个触发词用“、”分隔。</p>
-                  <div className="table-wrap"><table className="table edit-table">
-                    <thead><tr><th style={{ width: 110 }}>字段</th><th>患者回答</th><th style={{ width: "30%" }}>询问触发词</th><th>知晓</th></tr></thead>
-                    <tbody>{(draft.facts || []).map((f: any, i: number) => (
-                      <tr key={f.fact_id}>
-                        <td className="small">{f.field}<div className="faint mono">{f.fact_id}</div></td>
-                        <td><textarea className="textarea" value={f.content} onChange={(e) => set("facts", draft.facts.map((x: any, j: number) => j === i ? { ...x, content: e.target.value } : x))} /></td>
-                        <td><textarea className="textarea" value={(f.disclosure_triggers || []).join("、")} onChange={(e) => set("facts", draft.facts.map((x: any, j: number) => j === i ? { ...x, disclosure_triggers: e.target.value.split("、").map((t) => t.trim()).filter(Boolean) } : x))} /></td>
-                        <td><input type="checkbox" checked={f.patient_known !== false} onChange={(e) => set("facts", draft.facts.map((x: any, j: number) => j === i ? { ...x, patient_known: e.target.checked } : x))} aria-label="患者知晓" /></td>
-                      </tr>))}</tbody>
-                  </table></div>
-                  <h4>检查与回报（{(draft.exams || []).length} 项）</h4>
-                  <div className="table-wrap"><table className="table edit-table">
-                    <thead><tr><th style={{ width: 160 }}>检查名称</th><th>结果内容</th><th style={{ width: 100 }}>回报（分钟）</th><th>已配置</th></tr></thead>
-                    <tbody>{(draft.exams || []).map((x: any, i: number) => (
-                      <tr key={x.exam_id}>
-                        <td><input className="input" value={x.standard_name} onChange={(e) => set("exams", draft.exams.map((y: any, j: number) => j === i ? { ...y, standard_name: e.target.value } : y))} /></td>
-                        <td><textarea className="textarea" value={x.result || ""} onChange={(e) => set("exams", draft.exams.map((y: any, j: number) => j === i ? { ...y, result: e.target.value || null } : y))} /></td>
-                        <td><input className="input num" type="number" min={0} value={x.return_after_minutes} onChange={(e) => set("exams", draft.exams.map((y: any, j: number) => j === i ? { ...y, return_after_minutes: Math.max(0, Number(e.target.value) || 0) } : y))} /></td>
-                        <td><input type="checkbox" checked={x.configured !== false} onChange={(e) => set("exams", draft.exams.map((y: any, j: number) => j === i ? { ...y, configured: e.target.checked } : y))} aria-label="已配置结果" /></td>
-                      </tr>))}</tbody>
-                  </table></div>
-                </>}
-                <label className="check"><input type="checkbox" checked={advanced} onChange={(e) => {
-                  if (e.target.checked) setJsonText(Object.fromEntries(ADVANCED.map(([k]) => [k, JSON.stringify(draft[k] ?? [], null, 2)])));
-                  setAdvanced(e.target.checked);
-                }} />编辑完整结构化配置（JSON，优先于上方表格）</label>
-                {advanced && <div className="stack">
-                  <Msg tone="info">检查须显式开单；即时演进的触发名须对应某项处置的 trigger，延误规则须指定已配置检查。处置评分可配置 required_prior_exam_ids。程序校验不代表医学审核。</Msg>
-                  {ADVANCED.map(([k, label]) => <label key={k} className="field"><span>{label}（{k}）</span>
-                    <textarea className="textarea mono" style={{ minHeight: 160 }} value={jsonText[k] || ""} onChange={(e) => setJsonText({ ...jsonText, [k]: e.target.value })} /></label>)}
-                </div>}
-                <label className="field"><span>来源说明（每行一项）</span><textarea className="textarea" style={{ minHeight: 60 }} value={(draft.sources || []).join("\n")} onChange={(e) => set("sources", e.target.value.split("\n"))} /></label>
-                {issues && <div className="stack">
-                  {issues.valid && <Msg tone="ok">结构校验通过。结构校验不代表医学审核。</Msg>}
-                  {issues.issues.map((i, n) => <Msg key={n} tone={i.level === "error" ? "bad" : "warn"}>{i.message}</Msg>)}
-                </div>}
-                <div className="actions">
-                  <button className="btn" disabled={busy !== null} onClick={validate}>校验病例</button>
-                  <button className="btn btn-primary" disabled={busy !== null} onClick={save}>{busy === "save" ? "保存中…" : "保存为新版本草稿"}</button>
-                </div>
-              </div>
-            </Panel>
-            {current && <Panel title="审核与发布">
+            {current && <Panel className="case-release" title="审核与发布">
               {!isTeacherCase ? <p className="faint">内置病例不能直接送审。请“复制为新草稿”并保存后，再进行校验和送审。</p> : (
                 <div className="stack">
                   <div className="row">
@@ -670,7 +630,89 @@ export function CaseManager({ selected }: { selected?: string }) {
             </Panel>}
           </div>
         )}
+        </section>
       </div>
+      <div className="case-summary" ref={summary}>
+        <span className="small"><span className="faint">唯一病例</span> <b>{new Set(versions.map((v) => v.case_id)).size}</b></span>
+        <span className="small"><span className="faint">病例版本</span> <b>{versions.length}</b></span>
+        <span className="small"><span className="faint">教师病例</span> <b>{versions.filter((v) => v.source === "teacher").length}</b></span>
+        <span className="small"><span className="faint">草稿</span> <b>{versions.filter((v) => v.review_status === "draft").length}</b></span>
+        <span className="small"><span className="faint">结构校验通过</span> <b>{versions.filter((v) => v.review_status === "validated").length}</b></span>
+        <span className="small"><span className="faint">待医学审核</span> <b>{versions.filter((v) => v.review_status === "under_review").length}</b></span>
+        <span className="small"><span className="faint">已发布</span> <b>{versions.filter((v) => v.review_status === "published").length}</b></span>
+        <span className="small"><span className="faint">有完整训练证据（任意版本）</span> <b>{departmentCoverage?.totals.cases_with_full_training_evidence ?? "暂无数据"}</b></span>
+        <span className="small"><span className="faint">最新版本有完整证据</span> <b>{departmentCoverage?.totals.cases_with_latest_full_training_evidence ?? "暂无数据"}</b></span>
+        <span className="small"><span className="faint">已医学审核</span> <b>{departmentCoverage?.totals.cases_with_medical_review ?? "暂无数据"}</b></span>
+      </div>
+      {departmentCoverage && <Panel
+        title="科室—病例覆盖清单"
+        actions={<span className="faint">按院校配置统计 · 训练记录不等于医学审核</span>}
+      >
+        <div className="stack">
+          {!departmentCoverage.institution.configured && <Msg tone="warn">
+            院校科室启用清单尚未配置：{departmentCoverage.institution.status}。
+            参考目录项不代表已启用，也不能据此认定医院实际开设科室。
+          </Msg>}
+          <div className="row" style={{ gap: 22, flexWrap: "wrap" }}>
+            <span className="small"><span className="faint">参考目录</span> <b>{departmentCoverage.totals.level_1_selectable} 个一级 / {departmentCoverage.totals.level_2_selectable} 个可选二级</b></span>
+            <span className="small"><span className="faint">公开口径</span> <b>34/{departmentCoverage.totals.level_2_public_reported}</b></span>
+            <span className="small"><span className="faint">病例去重</span> <b>{departmentCoverage.totals.cases_unique} 例 / {departmentCoverage.totals.case_versions} 版</b></span>
+            <span className="small"><span className="faint">有病例科室</span> <b>{departmentCoverage.totals.departments_with_cases} 个一级 / {departmentCoverage.totals.subspecialty_paths_with_cases} 条二级路径</b></span>
+          </div>
+          <div className="table-wrap coverage-table" role="region" aria-label="科室病例覆盖明细" tabIndex={0}><table className="table">
+            <thead><tr><th>病例</th><th>版本</th><th>医院科室路径</th><th>主诉</th><th>完整训练（最新版本）</th><th>发布/审核状态</th></tr></thead>
+            <tbody>{departmentCoverage.cases.map((item) => (
+              <tr key={item.case_id}>
+                <td><b>{item.public_id}</b><div className="faint mono">{item.case_id}</div></td>
+                <td>v{item.latest_version}<div className="faint">共 {item.version_count} 版</div></td>
+                <td>{item.department_path}</td>
+                <td>{item.chief_complaint}</td>
+                <td>
+                  {item.latest_full_training_evidence
+                    ? "最新版本有完整证据"
+                    : item.historical_full_training_evidence ? "历史版本有记录" : "待补"}
+                </td>
+                <td>{item.latest.review_status_label}</td>
+              </tr>))}</tbody>
+          </table></div>
+          <details>
+            <summary className="faint">
+              无病例科室：{departmentCoverage.totals.selectable_level_1_without_cases} 个一级
+              / {departmentCoverage.totals.selectable_level_2_without_cases} 个二级（0 病例，不计入统计）
+            </summary>
+            <div className="row" style={{ flexWrap: "wrap", gap: 8, paddingTop: 8 }}>
+              {departmentCoverage.departments.filter((department) => department.case_count === 0).map((department) => (
+                <span className="tag" key={department.code}>{department.code} {department.name}（0）</span>
+              ))}
+            </div>
+          </details>
+          <details>
+            <summary>科室病例建设优先级</summary>
+            <p>按参考科目统计，院内调整的归属单独列示。优先为已启用且没有病例的科室建例。</p>
+            {departmentCoverage.departments.map(d => <details key={d.code}>
+              <summary>{d.code} {d.organization?.name || d.name} · {d.construction_priority || d.enabled_state}</summary>
+              {d.subspecialties.map(s => <p key={s.code}>{s.code} {s.organization?.name || s.name}
+                {s.organization?.parent && s.organization.parent !== d.code ? "（院内归属："+s.organization.parent+"）" : ""}
+                · {s.case_count} 例 · {s.construction_priority || s.enabled_state}</p>)}
+            </details>)}
+          </details>
+          <details>
+            <summary>地方登记编码参考（不自动启用）</summary>
+            {departmentCoverage.unresolved.map(s => <p key={s.item_key}>{s.name}
+              {s.local_registration_code ? <a href={s.local_registration_source} target="_blank" rel="noreferrer">{s.local_registration_code}</a> : s.disposition}</p>)}
+          </details>
+          <div className="faint">
+            {departmentCoverage.totals.coded_rows_verified} 个编码已核对，另 {departmentCoverage.totals.candidate_unresolved} 个候选项的统计归属待核；算术合计 {departmentCoverage.totals.arithmetic_total}，尚不能确认这些地方登记项是否计入全国总数。
+          </div>
+        </div>
+      </Panel>}
+      <Panel title="当前账号的审核资质" actions={<button className="btn" onClick={() => { setPublish(p => ({ ...p, confirm: false })); void reloadQualifications(); }}>刷新资质</button>}>
+        {qualificationError ? <Msg tone="bad">资质读取失败，暂不能发布。{qualificationError}</Msg> : !qualifications ? <Loading /> : <div className="stack">
+          <p>绑定审核人：{qualifications.account_linked ? qualifications.display_name : "未绑定有效教师账号"}。资质由获授权本机操作人员登记，外部人工核验由其负责；系统不自动核验执业资格。</p>
+          {qualifications.records.length === 0 && <Msg tone="warn">暂无审核资质记录，不能发布病例。</Msg>}
+          {qualifications.records.map(q => <div key={q.qualification_id}>{QUALIFICATION_STATUS[q.effective_status] || q.effective_status} · 科室 {q.department_code}{q.subspecialty_code && ` / ${q.subspecialty_code}`} · {q.valid_from} 至 {q.valid_until}</div>)}
+        </div>}
+      </Panel>
     </div>
   );
 }

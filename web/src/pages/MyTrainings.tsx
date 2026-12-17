@@ -1,3 +1,4 @@
+import { Icon } from "../icons";
 import { get } from "../api";
 import { navigate } from "../App";
 import type { SessionSummary } from "../types";
@@ -16,6 +17,7 @@ export function MyTrainings({ filter: selection }: { filter: string | null }) {
   const filter = selection === "open" || selection === "sealed" ? selection : "all";
   const setFilter = (id: string) => navigate(id === "all" ? "/trainings" : `/trainings?filter=${id}`);
   if (!data) return <Loading error={error} onRetry={reload} />;
+  const sealed = data.filter(s => s.sealed).length;
   const rows = data.filter((s) => filter === "all" || s.sealed === (filter === "sealed"));
   return (
     <div className="stack-lg">
@@ -26,8 +28,14 @@ export function MyTrainings({ filter: selection }: { filter: string | null }) {
             <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
         </div>
       </div>
+      {data.length > 0 && <div className="record-summary">
+        <span>累计训练 <b>{data.length}</b> 次</span>
+        <span>进行中 <b>{data.length - sealed}</b> 次</span>
+        <span>已封存 <b>{sealed}</b> 次</span>
+        <span>累计模拟时间 <b>{data.reduce((sum,s) => sum + s.sim_time_minutes,0)}</b> 分钟</span>
+      </div>}
       <section className="panel">
-        {rows.length === 0 ? <div className="empty empty-action"><p>{data.length ? "没有符合筛选条件的训练。" : "暂无训练记录。"}</p>
+        {rows.length === 0 ? <div className="empty empty-action"><Icon name="history" size={36}/><p>{data.length ? "没有符合筛选条件的训练。" : "暂无训练记录。"}</p>
           {data.length ? <button className="btn" onClick={() => setFilter("all")}>查看全部训练</button>
             : <button className="btn" onClick={() => navigate("/library")}>前往病例库</button>}
         </div> : (

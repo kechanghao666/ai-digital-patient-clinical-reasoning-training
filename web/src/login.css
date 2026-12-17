@@ -1,0 +1,61 @@
+.login-page {
+  isolation:isolate; position:relative; min-height:100vh; min-height:100dvh;
+  display:grid; grid-template-rows:auto 1fr auto; overflow:hidden;
+  color:white; background:radial-gradient(ellipse at 60% 5%,#126285,transparent 58%),
+    radial-gradient(ellipse at 24% 95%,#086774,transparent 55%),#061931;
+  padding:clamp(22px,4vh,58px) 5vw 0;
+}
+.scene-wrap,.clinical-scene { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+.clinical-scene::before {
+  content:""; position:absolute; inset:0; background-image:radial-gradient(#9bfbff44 1px, transparent 1px);
+  background-size:32px 32px; mask-image:linear-gradient(120deg,transparent 10%,black 70%);
+}
+.genome { position:absolute; left:22%; top:5%; width:104%; transform:rotate(-43deg); opacity:.74; mask-image:linear-gradient(90deg,transparent 7%,black 34%,black 74%,transparent); animation:floatGenome 17s ease-in-out infinite alternate; }
+.tide { position:absolute; bottom:-9%; left:-10%; width:120%; height:49%; animation:tide 12s ease-in-out infinite alternate; }
+@keyframes floatGenome { to { transform:translate(1%,6%) rotate(-39deg); opacity:.96; } }
+@keyframes tide { from { transform:translate(-5%,4%); } to { transform:translate(6%,-5%); } }
+.scene-wrap[data-paused="true"] svg { animation-play-state:paused; }
+.scene-toggle { position:absolute; top:clamp(22px,4vh,58px); right:5vw; display:flex; align-items:center; gap:7px; color:#e4ffff; background:#0b314b77; border:1px solid #bdfbff50; border-radius:24px; padding:0 16px; height:44px; cursor:pointer; font-size:13px; }
+.scene-toggle:hover { background:#174966; }
+.login-page :focus-visible { outline:3px solid #44c7c7; outline-offset:3px; }
+.login-brand { display:flex; align-items:center; gap:12px; color:#9afdf2; }
+.login-brand .brain { width:clamp(44px,3.8vw,66px); }
+.login-brand strong,.login-brand small { display:block; }
+.login-brand strong { font-size:clamp(18px,1.3vw,24px); }
+.login-brand small { color:#def1fa; font-size:clamp(12px,.82vw,15px); letter-spacing:.12em; }
+.login-page main { width:min(100%,1780px); margin:auto; display:grid; grid-template-columns:1fr clamp(390px,33vw,540px); gap:5%; padding:42px 4%; align-items:center; }
+.login-header { text-shadow:0 3px 30px #00283b; }
+.signal { width:clamp(96px,8vw,160px); color:#77f4e3; margin-bottom:1.5em; }
+.login-header strong,.login-header span { display:block; line-height:1.34; }
+.login-header strong { font-size:clamp(46px,4.7vw,100px); letter-spacing:.035em; }
+.login-header span { font-size:clamp(32px,3vw,66px); letter-spacing:.09em; color:#b3fff5; }
+.login-header p { color:#e2f5ff; margin:2em 0; font-size:clamp(14px,1.03vw,21px); text-wrap:balance; line-height:2; }
+.login-box { min-width:0; color:var(--ink); padding:clamp(36px,3.5vw,68px) clamp(30px,3.2vw,60px); background:linear-gradient(135deg,#fff,#edf9fffa); border:1px solid white; box-shadow:0 30px 90px #00112e66; border-radius:26px; }
+.login-box .segmented { display:grid; grid-template-columns:1fr 1fr; background:#e5edf4; }
+.login-box .segmented button,.login-box .btn-lg { display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; }
+.login-box .segmented button[aria-pressed=true] { color:#006769; box-shadow:0 2px 6px #0e33421c; }
+.login-box .btn-lg { height:52px; gap:14px; }
+.login-foot { text-align:center; color:#dfedf6; font-size:clamp(12px,.75vw,15px); padding:26px 0; text-wrap:balance; text-shadow:0 1px 5px #00233a; }
+@media(max-width:940px) {
+  .login-page main { padding-inline:0; grid-template-columns:1fr minmax(340px,46%); }
+  .login-header span { font-size:27px; }
+}
+@media(max-width:760px) {
+  .login-page main { display:block; max-width:440px; padding:32px 0; }
+  .login-header { display:none; }
+  .login-box { padding:30px 7%; border-radius:20px; }
+  .login-box h1 { font-size:24px; }
+  .login-box > p { margin-bottom:22px; }
+  .scene-toggle { font-size:12px; padding:0 10px; }
+  .genome { width:190%; left:0; top:8%; }
+  .login-foot { padding:10px 0 20px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .clinical-scene svg { animation:none; }
+  .scene-toggle { display:none; }
+}
+
+.password-setup main { display:block; width:min(100%,520px); padding:24px 0; }
+.password-setup .login-brand .btn { margin-left:auto; }
+.password-setup .login-box form { gap:14px; margin:22px auto 0; }
+.password-setup .head { text-align:center; }

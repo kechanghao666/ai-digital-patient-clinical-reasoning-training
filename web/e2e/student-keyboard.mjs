@@ -464,6 +464,14 @@ try {
       && server.score.status === 200 && server.score.body?.max_score > 0
       && server.feedback.status === 200 && server.feedback.body?.items?.length === 5,
     `训练 ${(stateBody.session_id || sessionId).slice(0, 8)}，封存点 ${stateBody.seal_seq}，评分 ${server.score.body?.total_score}/${server.score.body?.max_score}，HTTP ${JSON.stringify(evidence.server_responses)}`);
+  for (const [path, title] of [["home","临床思维训练"], ["account","账号设置"]]) {
+    await page.evaluate(route => { window.location.hash = "/" + route; }, path);
+    await page.getByRole("heading", { name:title, exact:true }).waitFor();
+    await settle();
+    await checkMobileViewport(title);
+    check(title + "无页面横向溢出", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.screenshot({path:OUT + "/student-" + path + ".png"});
+  }
 } catch (error) {
   evidence.checks.push({ name: "流程中断", ok: false, detail: String(error).split("\n")[0] });
   console.log("✗ 流程中断", String(error).split("\n")[0]);

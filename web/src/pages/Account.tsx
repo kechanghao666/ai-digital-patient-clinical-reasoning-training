@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ApiError, request, setIdentity, type Identity, type User } from "../api";
-import { Header, NOTICE } from "../App";
+import { NOTICE } from "../App";
+import { Brand } from "../Brand";
 import { Msg, Panel, useLoad } from "../ui";
 import { effortLabel, preference, remember, waitOptions, preferredMinutes } from "../preferences";
 
@@ -27,7 +28,7 @@ function PasswordForm({ identity, onDone }: { identity: Identity; onDone?: () =>
     } finally { setBusy(false); }
   };
   return (
-    <form className="stack" onSubmit={submit} style={{ maxWidth: 360 }}>
+    <form className="stack password-form" onSubmit={submit}>
       <label className="field"><span>当前密码</span><input className="input" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required /></label>
       <label className="field"><span>新密码</span><input className="input" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} required /><small>12–128 个字符</small></label>
       <label className="field"><span>确认新密码</span><input className="input" type="password" autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} required /></label>
@@ -45,7 +46,7 @@ export function Account({ identity }: { identity: Identity }) {
   const [effort, setEffort] = useState(preference("patientEffort"));
   const [status, setStatus] = useState("");
   return (
-    <div className="stack-lg">
+    <div className="stack-lg account-page">
       <div className="page-title"><h1>账号设置</h1></div>
       <Panel title="基本信息">
         <dl className="kv">
@@ -67,7 +68,7 @@ export function Account({ identity }: { identity: Identity }) {
           <button className="btn" onClick={()=>setStatus(remember("waitMinutes", minutes) && (!config || remember("patientEffort", config.efforts.includes(effort) ? effort : "")) ? "已保存，下次进入训练生效" : "本机无法保存偏好")}>保存偏好</button>
         </div>
         {error && <button className="btn" onClick={reload}>重读训练配置</button>}
-        {config && <p className="muted">{config.adapter} · {config.efforts.length ? "仅列出服务已配置档位" : "当前服务未开放自选档位"}。正式考核使用开训配置。</p>}
+        {config && <p className="muted">{config.adapter === "simulator" ? "本地规则引擎" : config.adapter === "nexent" ? "Nexent 智能体" : config.adapter === "spark" ? "星火直连" : config.adapter} · {config.efforts.length ? "仅列出服务已配置档位" : "当前服务未开放自选档位"}。正式考核使用开训配置。</p>}
         <span role="status">{status}</span>
       </Panel>
       {u.role === "teacher" && <Panel title="教学与系统配置">
@@ -77,19 +78,19 @@ export function Account({ identity }: { identity: Identity }) {
           <p className="muted">机构管理员可在本机运维台管理科室、账号权限、模型档位和用量提醒。</p>
         </div>
       </Panel>}
-      <Panel title="修改密码"><PasswordForm identity={identity} /></Panel>
+      <Panel title="修改密码" className="account-password"><PasswordForm identity={identity} /></Panel>
     </div>
   );
 }
 
 export function ForcedPasswordChange({ identity, onLogout }: { identity: Identity; onLogout: () => void }) {
   return (
-    <div className="login-page">
-      <Header identity={identity} onLogout={onLogout} />
+    <div className="login-page password-setup">
+      <header className="login-brand"><Brand/><button className="btn" onClick={onLogout}>退出登录</button></header>
       <main>
         <div className="login-box">
           <div className="head"><h1>设置新密码</h1><p className="faint" style={{ marginTop: 4 }}>首次登录或密码被重置后，须先设置自己的密码。</p></div>
-          <div style={{ padding: "18px 22px 22px" }}><PasswordForm identity={identity} /></div>
+          <PasswordForm identity={identity} />
         </div>
       </main>
       <footer className="login-foot">{NOTICE}</footer>

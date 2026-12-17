@@ -314,7 +314,7 @@ export function FeedbackReview({ params }: { params: URLSearchParams }) {
       </div>
       <details className={record ? "lookup-loaded fold" : "lookup-open"} open={!record}>
         <summary>查找其他封存训练</summary>
-        <Lookup params={params} onLoad={load} title="载入封存训练" />
+        <Lookup pick={record || params.has("session") ? undefined : "feedback"} params={params} onLoad={load} title="载入封存训练" />
       </details>
       {error && <Msg tone="bad">{error}</Msg>}
       {saved && <Msg tone={saved.stale ? "warn" : "ok"}>{saved.text}</Msg>}

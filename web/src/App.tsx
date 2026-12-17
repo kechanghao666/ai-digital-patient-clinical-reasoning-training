@@ -9,6 +9,7 @@ import { MyTrainings } from "./pages/MyTrainings";
 import { Training } from "./pages/Training";
 import { StudentHome } from "./pages/StudentHome";
 import { Classes } from "./pages/teacher/Classes";
+import { TeachingOverview } from "./pages/teacher/TeachingOverview";
 import { Dashboard } from "./pages/teacher/Dashboard";
 import { CaseManager } from "./pages/teacher/CaseManager";
 import { FeedbackReview } from "./pages/teacher/FeedbackReview";
@@ -183,7 +184,7 @@ export function App() {
     page = sub === "overview" ? <TeachingOverview local={identity.mode === "local"} />
       : sub === "classes" && identity.mode === "local" ? <Classes classId={id} snapshots={route.params.get("tab") === "snapshots"} />
       : sub === "todo" && identity.mode === "local" ? <TodoCenter params={route.params} />
-      : sub === "cases" ? <CaseManager key={route.params.toString()} selected={route.params.get("query") || undefined} />
+      : sub === "cases" ? <CaseManager department={route.params.get("dept") || ""} key={route.params.toString()} selected={route.params.get("query") || undefined} />
       : sub === "feedback" ? <FeedbackReview key={route.params.toString()} params={route.params} />
       : sub === "scores" ? <ScoreReview key={route.params.toString()} params={route.params} />
       : <Dashboard params={route.params} />;
@@ -225,30 +226,4 @@ export function App() {
       </div>
     </div>
   );
-}
-
-function TeachingOverview({ local }: { local: boolean }) {
-  const [counts, setCounts] = useState<Record<string, number>>();
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    let active = true;
-    get<{ counts: Record<string, number> }>("/api/teacher/todo")
-      .then(r => { if (active) setCounts(r.counts); })
-      .catch(() => { if (active) setFailed(true); });
-    return () => { active = false; };
-  }, [local]);
-  const links: [IconName, string, string, string][] = [
-    ["classes", "班级与任务", "组织课程、维护名单和布置任务", "classes"],
-    ["chart", "学情统计", "查看学习进度与五环节表现", "dashboard"],
-    ["cases", "病例管理", "查阅病例、量表与教学依据", "cases"],
-    ["score", "评分复核", "查看原始证据与教师裁定", "scores"],
-    ["feedback", "反馈复核", "核对教学反馈与发布状态", "feedback"],
-  ];
-  return <div className="stack-lg"><div className="page-title"><h1>教学总览</h1></div>
-    <div className="overview-banner"><Icon name="todo" size={34}/><div><h3>待办中心</h3>
-      {counts ? `还有 ${Object.values(counts).reduce((x,y) => x+y,0)} 项教学待办` : failed ? "待办统计暂不可用" : "正在读取待办…"}</div>
-      <button className="btn btn-primary" onClick={() => navigate(local ? "/teacher/todo" : "/teacher/dashboard")}>查看待办</button></div>
-    <div className="overview-links">{links.filter(l => local || l[3] !== "classes").map(([icon, title, detail, path]) =>
-      <button key={path} onClick={() => navigate("/teacher/" + path)}><Icon name={icon} size={26}/><strong>{title}</strong><span>{detail}</span><Icon name="chevron" size={18}/></button>)}</div>
-  </div>;
 }

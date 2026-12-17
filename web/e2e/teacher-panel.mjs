@@ -75,6 +75,18 @@ try {
 
   // ---- has data + refresh + export preview/download
   await login("tpanel_teacher", stack.teacherPw);
+  await page.goto(stack.base + "/#/teacher/overview");
+  await page.locator(".brief-stats").waitFor();
+  await page.locator(".prep-row").first().waitFor();
+  ok("总览按教师实际训练显示高频病例", await page.getByText("高频训练病例", {exact:true}).isVisible());
+  for (const route of ["scores","feedback"]) {
+    await page.goto(stack.base + "/#/teacher/" + route);
+    const ready = page.locator(".ready-list button").filter({hasText:"面板学生"}).first();
+    await ready.click();
+    await page.locator(".lookup-loaded").waitFor({state:"attached",timeout:10000});
+    ok(route + " 从列表载入已封存记录，无需复制编号", true);
+  }
+  await page.goto(stack.base + "/#/teacher/dashboard");
   if (!liveTeacher && !liveOcr) {
     const fixture = async route => {
       const response = await route.fetch();

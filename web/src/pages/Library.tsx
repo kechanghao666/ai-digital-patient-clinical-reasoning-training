@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Icon } from "../icons";
 import { enc, get, request } from "../api";
 import { navigate } from "../App";
 import type { CaseSummary, DepartmentCatalog } from "../types";
@@ -57,12 +58,13 @@ export function Library() {
           <h1>病例库 <small className="faint" role="status">{rows.length} 例</small></h1>
           {(department || query || level || skill) && <button className="btn btn-link" onClick={reset}>清除筛选</button>}
         </div>
+        <section className="library-controls" aria-label="训练设置">
         {available.length > 1 && <div className="mode-bar">
           <div className="practice-modes" role="group" aria-label="训练模式">
             {available.map(m => <button key={m.id} type="button" aria-pressed={mode === m.id}
               onClick={() => setMode(m.id)} disabled={busy !== null}>{m.name}</button>)}
           </div>
-          <span aria-live="polite">{available.find(m => m.id === mode)?.hint}</span>
+          <span aria-live="polite"><Icon name="score"/>{available.find(m => m.id === mode)?.hint}</span>
         </div>}
         <div className="library-filters">
           <select className="select" value={department} onChange={(e) => setDepartment(e.target.value)} aria-label="科室">
@@ -84,6 +86,7 @@ export function Library() {
           </select>
           <div className="library-search"><label className="control-caption" htmlFor="library-search">主诉、专科或编号</label><input type="search" id="library-search" className="input" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索" /></div>
         </div>
+        </section>
       </div>
       {deptCatalogError && <div role="alert" className="empty">科室筛选暂不可用：{String(deptCatalogError)}</div>}
       {deptCatalog && !deptCatalog.configured && <div role="status" className="empty">尚无院校启用的科室目录；当前不能开始新训练。</div>}

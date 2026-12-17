@@ -1,5 +1,6 @@
 import { createPortal } from "react-dom";
 import { Icon, type IconName } from "../../icons";
+import type { DashboardData } from "./Dashboard";
 import { reviewReturn } from "./reviewNavigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, enc, get, getIdentity, mutate } from "../../api";
@@ -7,7 +8,7 @@ import { navigate } from "../../App";
 import type { Appeal, AssessmentConditions, EffectiveConfig, ScoreSnapshot } from "../../types";
 import { ACTION } from "../PracticeComparison";
 import { STAGES } from "../../types";
-import { Pick, JsonView, Msg, Panel, fmt, useAction } from "../../ui";
+import { Pick, JsonView, Msg, Panel, fmt, useAction, useLoad } from "../../ui";
 
 export interface Digest { event_id: string; seq: number; action: string; sim_time: number; question?: string; demeanor?: string; answer?: string; exam?: string; [k: string]: unknown; }
 interface TreatmentEvidence {
@@ -61,7 +62,27 @@ export const digestLabel = (e: Digest) => {
   return `#${e.seq}　${e.sim_time}分　${ACTION[e.action] || "训练记录"}`;
 };
 
-export function Lookup({ params, onLoad, title }: { params: URLSearchParams; onLoad: (owner: string, session: string) => void; title: string }) {
+function ReadyRecords({ forScore, choose }: {forScore: boolean; choose: (owner:string, session:string) => void}) {
+  const { data, error, reload } = useLoad(() => get<DashboardData>("/api/teacher/dashboard"), []);
+  if (!data) return error ? <button className="btn" onClick={reload}>重新加载可复核记录</button> : <p className="faint">正在查找封存训练…</p>;
+  const records = data.trainings.filter(t => t.sealed && (!forScore || (t.score_status && t.score_status !== "failed")));
+  return <section className="ready-records">
+    <h3>{forScore ? "选择训练核对评分" : "选择训练核对反馈"}</h3>
+    {!records.length ? <div className="empty empty-action">
+      <Icon name={forScore ? "score" : "feedback"} size={36}/>
+      <strong>暂无可复核的封存训练</strong>
+      <span>{forScore ? "学生提交并生成评分后，可在这里选择训练、核对证据和处理异议。" : "学生提交训练后，可在这里查看反馈、校对内容并发布。"}</span>
+      <button className="btn" onClick={() => navigate("/teacher/dashboard")}>查看训练进度</button>
+    </div> : <div className="ready-list">
+      {records.map(t => <button key={t.session_id} type="button" className="prep-row" onClick={() => choose(t.owner_id,t.session_id)}>
+        <div><strong>{t.display_name || t.username} · {t.title}</strong><small>{t.public_id} · v{t.case_version} · {t.summary_id}</small></div>
+        <b>载入</b><Icon name="chevron"/>
+      </button>)}
+    </div>}
+  </section>;
+}
+
+export function Lookup({ params, onLoad, title, pick }: { pick?: "score" | "feedback"; params: URLSearchParams; onLoad: (owner: string, session: string) => void; title: string }) {
   const [owner, setOwner] = useState(params.get("owner") || "");
   const [session, setSession] = useState(params.get("session") || "");
   useEffect(() => { if (params.get("owner") && params.get("session")) onLoad(params.get("owner")!, params.get("session")!); }, []); // eslint-disable-line
@@ -70,8 +91,12 @@ export function Lookup({ params, onLoad, title }: { params: URLSearchParams; onL
     <label className="field grow"><span>学生账号编号</span><input className="input mono" value={owner} onChange={(e) => setOwner(e.target.value)} /></label>
     <label className="field grow"><span>训练编号</span><input className="input mono" value={session} onChange={(e) => setSession(e.target.value)} /></label>
     <button className="btn btn-primary" disabled={!owner.trim() || !session.trim()}>载入训练</button>
-    <button type="button" className="btn" onClick={() => navigate("/teacher/todo")}>从待办选择</button>
-  </form></Panel>;
+    <button type="button" className="btn" onClick={() => navigate(getIdentity()?.mode === "local" ? "/teacher/todo" : "/teacher/dashboard")}>从待办选择</button>
+  </form>
+  {pick && <ReadyRecords forScore={pick === "score"} choose={(id, sid) => {
+    setOwner(id); setSession(sid); onLoad(id, sid);
+  }}/>}
+  </Panel>;
 }
 
 import { useWorkload } from "./workload";
@@ -202,7 +227,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
   const focusIds = references.length ? references : appeals.flatMap(a => a.evidence_event_ids);
   const evidence = record?.events.filter(e => focusIds.includes(e.event_id)) || [];
   const history = useRef<HTMLDetailsElement>(null);
-  const lookup = <Lookup params={params} onLoad={load} title="载入封存训练" />;
+  const lookup = <Lookup pick={record || params.has("session") ? undefined : "score"} params={params} onLoad={load} title="载入封存训练" />;
   return <div className="stack-lg score-review-page">
     <h1 className={record ? "sr-only" : ""}>评分复核</h1>
     {toolsHost && createPortal(<>

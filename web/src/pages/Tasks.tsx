@@ -45,6 +45,11 @@ export function Tasks() {
           <button aria-pressed={show === "all"} onClick={() => setShow("all")}>全部 {data.length}</button>
         </div>
       </div>
+      {open.length > 0 && <div className="record-summary">
+        <span>待完成 <b>{open.length}</b> 项</span>
+        <span>可继续训练 <b>{open.filter(t => t.open_session_id).length}</b> 项</span>
+        <span>已完成 <b>{data.filter(t => t.status === "completed").length}</b> 项</span>
+      </div>}
       <section className="panel">
         {rows.length === 0 ? <div className="empty empty-action">
           <Icon name={data.length ? "check" : "tasks"} size={28}/>

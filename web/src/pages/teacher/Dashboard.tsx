@@ -20,7 +20,7 @@ interface CaseRow {
   average_ratio: number | null; stage_ratios: Record<string, number | null>;
   frequently_lost: { item_id: string; stage: string; description: string; attempts: number; lost: number; loss_rate: number }[];
 }
-interface Data { practice_progress?: {items: {stage:string; skill:string; students:number; pairs:number; before:number; after:number; improved:number}[]; incomparable:number}; overview: { trainings: number; students: number; sealed: number; needs_review: number; average_ratio: number | null }; cases: CaseRow[]; trainings: Training[]; notice: string; }
+export interface DashboardData { practice_progress?: {items: {stage:string; skill:string; students:number; pairs:number; before:number; after:number; improved:number}[]; incomparable:number}; overview: { trainings: number; students: number; sealed: number; needs_review: number; average_ratio: number | null }; cases: CaseRow[]; trainings: Training[]; notice: string; }
 interface Budget {
   daily_turn_limit: number; turns_today: number | null; exceeded: boolean | null; notice: string;
 }
@@ -57,7 +57,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
   const [kind, setKind] = useState("");
   const todo = todoResult?.classId === classId ? todoResult.value : null;
   const { data: loaded, error, reload } = useLoad(async () => ({ classId,
-    value: await get<Data>(`/api/teacher/dashboard${classId ? `?class_id=${enc(classId)}` : ""}`) }), [classId]);
+    value: await get<DashboardData>(`/api/teacher/dashboard${classId ? `?class_id=${enc(classId)}` : ""}`) }), [classId]);
   const data = loaded?.classId === classId ? loaded.value : null;
   const [obsCase, setObsCase] = useState("");
   const [obsFrom, setObsFrom] = useState("");

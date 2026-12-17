@@ -23,6 +23,9 @@ export function StudentHome() {
   const open = data.tasks.filter((t) => t.status !== "completed" || t.open_session_id);
   const sealed = data.sessions.filter((s) => s.sealed);
   const scored = sealed.filter((s) => s.score_status === "complete" || s.score_status === "needs_review");
+  const seen = new Set(data.sessions.map(s => s.case.public_id));
+  const pending = data.sessions.filter(s => !s.sealed);
+  const fresh = data.cases.filter(c => !seen.has(c.public_id));
   const ratios = data.tasks.flatMap((t) => t.best_ratio == null ? [] : [t.best_ratio]);
   const start = (task: Task) => run(task.id, async () => {
     const result = await request<{ session_id: string }>("POST", `/api/assignments/${enc(task.id)}/start`);
@@ -30,7 +33,7 @@ export function StudentHome() {
   });
   return <div className="stack-lg home-page">
     <div className="welcome-band">
-      <div><span className="eyebrow">CLINICAL REASONING WORKSPACE</span><h1>临床思维训练</h1><p>从真实问诊思路出发，完成信息采集、诊断推理、处置与复盘。</p></div>
+      <div><span className="eyebrow">学习空间</span><h1>临床思维训练</h1><p>{open.length ? "还有 " + open.length + " 项任务待完成，优先查看截止时间。" : pending.length ? "还有 " + pending.length + " 次训练可以继续。" : "暂无待完成任务，可以从病例库选择自主练习。"}</p></div>
       <button className="btn btn-primary btn-lg" onClick={() => navigate("/library")}><Icon name="plus"/>自主练习</button>
     </div>
     <div className="metric-grid student-metrics">
@@ -40,8 +43,19 @@ export function StudentHome() {
       <button className="metric-card" onClick={() => navigate("/library")}><span>开放病例</span><strong>{data.cases.length}</strong><small>覆盖多学科临床情境</small><i className="metric-icon"><Icon name="library"/></i></button>
     </div>
     <div className="home-columns">
-      <Panel title="继续学习" actions={<button className="btn btn-link" onClick={() => navigate("/tasks")}>全部任务 <Icon name="arrow" size={14}/></button>}>
-        {open.length === 0 ? <div className="empty">当前没有待完成任务，可以从病例库开始自主练习。</div> : <div className="task-card-list">{open.slice(0, 4).map((task) => <article className="task-card" key={task.id}>
+      <Panel title={open.length || pending.length ? "继续学习" : fresh.length ? "尚未练习的病例" : "练习回顾"} actions={<button className="btn btn-link" onClick={() => navigate("/tasks")}>全部任务 <Icon name="arrow" size={14}/></button>}>
+        {!open.length ? pending.length ? pending.slice(0,3).map(s =>
+          <button key={s.session_id} className="prep-row" onClick={() => navigate("/training/"+s.session_id)}>
+            <div><strong>{s.case.chief_complaint || s.case.title}</strong><small>{s.case.public_id} · 模拟时间 {s.sim_time_minutes} 分钟</small></div>
+            <b>继续训练</b><Icon name="chevron"/>
+          </button>) : fresh.length ? fresh.slice(0,3).map(c =>
+          <button key={c.public_id} className="prep-row" onClick={() => navigate("/library?query="+enc(c.public_id))}>
+            <div><strong>{c.chief_complaint || c.title}</strong><small>{c.public_id} · {c.specialty}</small></div>
+            <b>查看病例</b><Icon name="chevron"/>
+          </button>) : <div className="empty empty-action">
+            <span>{sealed.length ? "已练习当前开放的所有病例。" : "暂无可练习病例。"}</span>
+            {!!sealed.length && <button className="btn" onClick={() => navigate("/trainings?filter=sealed")}>查看复盘</button>}
+          </div> : <div className="task-card-list">{open.slice(0, 4).map((task) => <article className="task-card" key={task.id}>
           <div className="task-card-top"><span className="case-code">{task.case_public_id}</span><span className={`status ${task.open_session_id ? "info" : "warn"}`}>{task.open_session_id ? "进行中" : "待开始"}</span></div>
           <h3>{task.title}</h3><p>{task.case.title} · {task.case.specialty}</p>
           <div className="task-card-foot"><span><Icon name="clock" size={14}/>{task.due_date ? `截止 ${task.due_date}` : "不限时间"}</span><button className="btn btn-primary" disabled={(!task.case.available && !task.open_session_id) || busy !== null} onClick={() => start(task)}>{task.open_session_id ? "继续训练" : "开始训练"}</button></div>
