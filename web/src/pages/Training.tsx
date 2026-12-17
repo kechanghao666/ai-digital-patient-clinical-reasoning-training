@@ -125,9 +125,7 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
         </Msg>
       )}
       {!sealed && !introSeen && state.events.length === 0 && <Msg tone="info" >
-        本训练分四步：问诊与检查 → 病历与诊断 → 处置 → 提交评分。每一问、每一单、每次保存都会立即记录到本次训练；
-        中途退出后，可从「我的任务」或「训练记录」回到这同一训练继续；「提交并评分」后训练锁定，不能再修改，
-        教师复核与反馈会在评分页出现。
+        可从训练记录续训，提交评分后锁定。
         <button type="button" className="btn-link btn" style={{ marginLeft: 8 }}
           onClick={() => { setIntroSeen(true); try { sessionStorage.setItem("clinic.introSeen", "1"); } catch { /* ignore */ } }}>知道了</button>
       </Msg>}
@@ -277,6 +275,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   const active = useMemo(() => new Set(state.orders.filter((o) => o.state === "pending" || o.state === "ready").map((o) => o.catalog_id || "")), [state.orders]);
   const instant = data.instant_reports ?? !data.history_coverage?.hint_denied;
   const orderExam = useCallback((e: CatalogExam) => act("order", "order_exam", { exam_id: e.exam_id, ...(instant ? {instant: true} : {}) }, `${instant ? "已回报" : "已开单"}：${e.name}`), [act, instant]);
+  const [showCoverage, setShowCoverage] = useState(() => !window.matchMedia("(max-width: 700px)").matches);
   const [dialogOnly, setDialogOnly] = useState(false);
   const [slowTurn, setSlowTurn] = useState(false);
   useEffect(() => {
@@ -390,8 +389,9 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           </div>
         </div>
         {!coverage.hint_denied && <div className="coverage" title={coverage.notice}>
-          <span>问诊结构 {coverage.covered}/{coverage.total}</span>
-          {coverage.domains.map((d) => <span key={d.domain} className={d.asked ? "on" : "off"} title={d.asked ? "" : d.hint}>{d.label}</span>)}
+          <button type="button" className="btn-link coverage-toggle" aria-expanded={showCoverage}
+            onClick={() => setShowCoverage(!showCoverage)}>问诊结构 {coverage.covered}/{coverage.total} · {showCoverage ? "收起" : "展开"}</button>
+          {showCoverage && coverage.domains.map((d) => <span key={d.domain} className={d.asked ? "on" : "off"} title={d.asked ? "" : d.hint}>{d.label}</span>)}
         </div>}
         <div className="dialog-log" ref={log} role="log" aria-label="对话与检查记录" tabIndex={0} aria-live="polite"
           onScroll={({ currentTarget: el }) => setReadingHistory(el.scrollHeight - el.clientHeight - el.scrollTop > 32)}>
@@ -545,6 +545,7 @@ function Treatment({ data, sealed, busy, run, reload, pending, sessionId, onSeal
           <table className="table"><tbody>{options.treatments.map((t) => (
             <tr key={t.treatment_id}><td style={{ width: 28 }}><input type="radio" name="tx" aria-label={t.name} disabled={sealed} checked={choice === t.treatment_id} onChange={() => {setConfirm(false); setChoice(t.treatment_id)}} /></td>
               <td onClick={() => !sealed && (setConfirm(false), setChoice(t.treatment_id))} style={{ cursor: sealed ? "default" : "pointer" }}>{t.name}</td></tr>))}</tbody></table>
+          {choice && !sealed && <p className="small">执行前请核对当时已取得的病史、风险和检查依据。紧急处置可先行，请记录理由和复评计划。</p>}
           {choice && <label>{choice === "propose" ? "自拟处置、依据及复评计划（教师复核）" : "处置依据、风险与复评安排（选填，供教师复核）"}
             <textarea className="textarea" disabled={sealed} maxLength={1200} value={plan} onChange={e=>{setPlans({...plans, [choice]:e.target.value});setConfirm(false)}} /></label>}
           <label className="check"><input type="checkbox" disabled={sealed || invalid} checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />确认执行所选处置（执行后影响病情，不可撤销）</label>

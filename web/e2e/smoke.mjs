@@ -382,7 +382,7 @@ try {
   await page.goto(BASE + "/#/teacher/classes");
   await page.getByRole("heading", { name: "班级与任务" }).waitFor();
   await page.getByRole("button", { name: "管理" }).first().click();
-  await page.locator("td .status", { hasText: "%" }).first().waitFor();
+  await page.locator("td .status", { hasText: expectedReview ? "待复核" : "%" }).first().waitFor();
   await shot("10-teacher-class-progress");
   await step("班级完成情况显示学生成绩");
   const policyTab = page.getByRole("button", { name: "成绩快照", exact: true });
@@ -392,8 +392,8 @@ try {
   await page.locator("label", {hasText:"允许补考次数"}).locator("..").locator("select").nth(1).selectOption({index:1});
   await page.getByRole("button", { name: "保存模拟方案" }).click();
   await page.getByText("方案已保存到本机").waitFor();
-  await page.getByText(/→.*%/).first().waitFor();
-  await step("班级取值预演读取封存成绩");
+  await page.getByText(expectedReview ? /待教师复核，暂不取分/ : /→.*%/).first().waitFor();
+  await step(expectedReview ? "暂计分不进入成绩预演" : "班级取值预演读取封存成绩");
   await page.getByRole("button", { name: "本班学情" }).click();
   await page.getByRole("heading", { name: "学情统计" }).waitFor();
   await settle();
@@ -443,12 +443,25 @@ try {
   await page.getByText(/已保存反馈复核第 1 版/).waitFor();
   await shot("12b-teacher-feedback");
   await step("教师反馈复核独立保存并发布");
+  if (!RECORD) {
+    await page.goto(BASE + "/#/teacher/classes");
+    await page.getByRole("button", { name: "管理" }).first().click();
+    await page.locator("td .status", {hasText:"%"}).first().waitFor();
+    await policyTab.click();
+    await page.getByText(/→.*%/).first().waitFor();
+    await step("裁定后班级取值预演恢复");
+  }
   await page.goto(BASE + "/#/teacher/cases");
   await page.getByRole("button").filter({ has: page.getByText(`${publicCase} v${opened.case.version}`, { exact: true }) }).click();
   await page.getByText("症状与体征").first().waitFor();
   await page.locator(".release-shelf").getByText(/可练习 [1-9]\d* 例/).waitFor();
   await shot("13-teacher-cases");
   await step("病例管理可打开病例");
+  if (!RECORD) {
+    const readiness = page.locator(".release-readiness");
+    await readiness.getByText(/已有教师草稿/).waitFor();
+    await step("未发布时显示开放检查和继续处理入口", await readiness.getByRole("button", {name:"重新核对"}).isEnabled());
+  }
   if (!RECORD) {
     await page.locator(".coach summary").click();
     const outline = page.getByLabel("教师备课提纲（随草稿更新）");
@@ -460,6 +473,10 @@ try {
   await login(STUDENT, NEW_PW);
   await page.getByRole("heading",{name:"我的任务"}).waitFor();
   if (!RECORD && process.env.EXAM_DEMO !== "1") {
+    await page.getByRole("button", {name:"查看已完成任务"}).click();
+    const completed = page.locator("tbody tr").filter({hasText:publicCase});
+    await completed.getByText(/%/).first().waitFor();
+    await step("裁定后任务显示有效成绩且不再待复核", !(await completed.innerText()).includes("待教师复核"));
     await page.goto(BASE + "/#/home");
     await page.getByText(/其中 1 次采用最新教师裁定/).waitFor();
     await step("学生趋势读取最新裁定", await panel("练习能力趋势").locator("tbody tr").count() === 5);

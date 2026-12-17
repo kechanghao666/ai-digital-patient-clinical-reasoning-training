@@ -306,6 +306,14 @@ export function CaseManager({ selected, department }: { selected?: string; depar
   }
   const visible = showVersions ? grouped : Array.from(byCase.values());
   const sample = visible[0];
+  const published = versions.filter(v => v.review_status === "published");
+  const examReady = available?.filter(c => !c.practice_only && c.review_status === "published");
+  const latestPublished = published.filter(v => !published.some(other => other.case_id === v.case_id && other.version > v.version));
+  const offering = departmentCoverage?.institution;
+  const stopped = latestPublished.filter(v => v.training_stopped);
+  const blocked = latestPublished.filter(v => !v.training_stopped && offering &&
+    (!v.department_code || !offering.enabled_departments.includes(v.department_code)
+     || (v.subspecialty_code && !offering.enabled_subspecialties.includes(v.subspecialty_code))));
   const isTeacherCase = current?.source === "teacher";
   const status = current?.review_status;
   const canReview = !qualificationError && qualifications?.account_linked && qualifications.records.some(q =>
@@ -330,10 +338,23 @@ export function CaseManager({ selected, department }: { selected?: string; depar
             {REVIEW_STATUS[key]} · {versions.filter(v => v.source === "teacher" && v.review_status === key).length} 版
           </button>)}
         {catalogError ? <button className="btn btn-link" onClick={() => reloadAvailable()}>重新核对学生可见病例</button>
-          : !available ? <span role="status">正在核对学生可见病例…</span> : <span role="status">可练习 {available.length} 例 · 已发布且开放 {available.filter(c => !c.practice_only && c.review_status === "published").length} 例。
-            {!available.some(c => !c.practice_only && c.review_status === "published") &&
-              (versions.some(v => v.review_status === "published") ? "请检查科室启用、病例版本与停训状态。" : "暂无正式考核病例。复制范例并校验，送审通过后再发布。")}
+          : !available ? <span role="status">正在核对学生可见病例…</span> : <span role="status">可练习 {available.length} 例 · 已发布且开放 {examReady?.length} 例。
+            {examReady?.length === 0 && !published.length && "暂无正式考核病例。复制范例并校验，送审通过后再发布。"}
           </span>}
+        {examReady && (examReady.length === 0 || stopped.length + blocked.length > 0) &&
+          <details className="release-readiness" open={examReady.length === 0}>
+            <summary>考核病例开放检查</summary>
+            {!offering?.configured && offering && <p>尚未配置院校科室。入门练习不能用于正式考核。</p>}
+            {!published.length && <p>可从左侧选取范例，复制为新草稿。已有教师草稿可通过上方状态筛选继续处理。</p>}
+            {stopped.map(v => <p key={v.case_id}><button className="btn-link btn" disabled={!!busy}
+              onClick={() => open(v)}>{v.public_id} v{v.version} · 查看停训与恢复条件</button></p>)}
+            {blocked.map(v => <p key={v.case_id}><button className="btn-link btn" disabled={!!busy}
+              onClick={() => open(v)}>{v.public_id} v{v.version} · 检查科室：{versionPath(v)}</button></p>)}
+            <button className="btn btn-sm" onClick={() => summary.current?.scrollIntoView({block:"start"})}>查看科室范围与审核资格</button>
+            <button className="btn btn-sm" disabled={!!busy} onClick={() => run("refresh", async () => {
+              await Promise.all([reload(), reloadCoverage(), reloadAvailable()]);
+            })}>重新核对</button>
+          </details>}
         {releaseFilter && <button type="button" className="btn btn-link" onClick={() => {setReleaseFilter(""); setShowVersions(false);}}>返回全部病例</button>}
       </section>
       <div className="split case-desk">

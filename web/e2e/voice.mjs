@@ -104,7 +104,7 @@ try {
     assert.equal(await draft.inputValue(), "沙丁暗醇还在用吗");
     assert.equal((await events()).length, 0);
     await released();
-    for (const text of ["是几 mL 呢", "之前用过青霉素吗", "今天是半支吗", "每天打几个单位"]) {
+    for (const text of ["是几 mL 呢", "之前用过青霉素吗", "今天是半支吗", "每天打几个单位", "隔日服还是每天服", "停针多久了", "之前是 BID 吗"]) {
       await draft.fill("");
       await page.route("**/voice/transcribe", route => route.fulfill({json:{text}}), {times:1});
       await button("连续对话").click();

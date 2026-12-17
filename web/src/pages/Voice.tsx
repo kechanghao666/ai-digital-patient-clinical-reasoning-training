@@ -23,7 +23,7 @@ const dictationTerms = [
 ] as const;
 
 // A missing digit can still leave a unit in the transcript. Keep those turns manual too.
-const verifyDictation = /[0-9０-９]|[零〇一二三四五六七八九十百千万两半]+(?:点|分|天|年|克|片|次|度|瓶|支|粒|包|滴|小时|毫升|单位)|毫克|微克|毫升|毫摩尔|毫米汞柱|国际单位|毫安|几个单位|各一次|早晚|吸入剂|喷雾|滴注|停服|停用|漏服|从来没|并非|没有|阿莫西林|利伐沙班|氯吡格雷|阿托伐他汀|沙丁胺醇|肝素|抗凝|抗生素|％|%|℃|(?:^|[^a-z])(?:mg|mcg|[μµu]g|[μµu]l|ml|mmol|mmhg|iu|bpm|kpa|kg|g|l)(?![a-z])|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林|青霉素|二甲双胍|头孢|硝酸甘油|布洛芬/i;
+const verifyDictation = /[0-9０-９]|[零〇一二三四五六七八九十百千万两半]+(?:点|分|天|年|克|片|次|度|瓶|支|粒|包|滴|小时|毫升|单位)|毫克|微克|毫升|毫摩尔|毫米汞柱|国际单位|毫安|剂量|几针|几片|几粒|几支|几个单位|单位|漏打|停打|停针|断药|停药|隔日|每日|每天|每晚|睡前|饭前|饭后|每隔|早中晚|(?:^|[^a-z])(?:bid|tid|qid|qd|qod|prn)(?![a-z])|各一次|早晚|吸入剂|喷雾|滴注|停服|停用|漏服|从来没|并非|没有|阿莫西林|利伐沙班|氯吡格雷|阿托伐他汀|沙丁胺醇|肝素|抗凝|抗生素|％|%|℃|(?:^|[^a-z])(?:mg|mcg|[μµu]g|[μµu]l|ml|mmol|mmhg|iu|bpm|kpa|kg|g|l)(?![a-z])|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林|青霉素|二甲双胍|头孢|硝酸甘油|布洛芬/i;
 
 export function useVoice(sessionId: string, sealed: boolean, options?: Options) {
   const base = `/api/sessions/${enc(sessionId)}/voice`;

@@ -71,7 +71,7 @@ export function Tasks() {
                   <td data-label="班级">{t.class_name}</td>
                   <td data-label="截止日期"><span title={t.due_date || undefined} className={due.tone ? `status ${due.tone}` : ""}>{due.text}</span></td>
                   <td className="list-state"><span className={`status ${tone}`}>{label}</span>{t.needs_review && <div className="faint">部分评分待教师复核</div>}</td>
-                  <td className="num" data-label="最好成绩">{pct(t.best_ratio)}</td>
+                  <td className="num" data-label="最好成绩">{t.needs_review && t.best_ratio == null ? "待复核" : pct(t.best_ratio)}</td>
                   <td className="list-actions"><div className="row">
                     {t.latest_sealed_session_id && <button className="btn" onClick={() => navigate(`/training/${t.latest_sealed_session_id}`)}>查看复盘</button>}{" "}
                     <button className={`btn ${t.status === "completed" ? "" : "btn-primary"}`} disabled={(!t.case.available && !t.open_session_id) || busy !== null} onClick={() => start(t)}>

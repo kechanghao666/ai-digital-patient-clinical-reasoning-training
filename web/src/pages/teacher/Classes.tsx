@@ -12,7 +12,7 @@ interface CourseClass { id: string; name: string; students: number; assignments:
 interface CourseRow { id: string; name: string; semester_id: string | null; semester_name: string | null; classes: CourseClass[]; }
 interface Member { id: string; username: string; display_name: string; disabled: boolean; must_change_password: boolean; trainings: number; sealed: number; average_ratio: number | null; }
 interface GroupRow { id: string; name: string; member_ids: string[]; }
-interface Progress { status: string; best_ratio: number | null; attempts: number; latest_sealed_session_id: string | null; needs_review: boolean; }
+interface Progress { status: string; best_ratio: number | null; attempts: number; latest_sealed_session_id: string | null; needs_review: boolean; pending_session_id?: string; }
 interface Task { id: string; title: string; case_public_id: string; due_date: string | null; note: string; group_id: string | null; group: string | null;
   case: { title: string; available: boolean };
   progress: Record<string, Progress>; completed: number; in_progress: number; average_ratio: number | null; }
@@ -305,12 +305,14 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
       : item.department_code;
     return `${names}（${codes}）`;
   };
+  const pendingIds = new Set(data.members.filter(m => data.assignments.some(t => t.progress[m.id]?.needs_review)).map(m => m.id));
   const exportProgress = () => downloadCsv(exportName("任务完成情况", data.name, "csv"), [
     ["账号", "姓名", "当前分组", ...data.assignments.map((t) => `${t.title}(${t.case_public_id})${t.group ? `[${t.group}]` : ""}`)],
     ...data.members.map((m) => [m.username, m.display_name, groupOfMember.get(m.id) || "未分组", ...data.assignments.map((t) => {
       const p = t.progress[m.id];
       if (!p) return t.group_id ? "不适用" : "未开始";
-      return p.status === "not_started" ? "未开始" : p.status === "in_progress" ? "进行中" : pct(p.best_ratio);
+      return p.status === "not_started" ? "未开始" : p.status === "in_progress" ? "进行中" :
+        p.needs_review ? (p.best_ratio == null ? "待复核" : pct(p.best_ratio) + "（另有待复核）") : pct(p.best_ratio);
     })])]);
 
   return (
@@ -348,6 +350,28 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
       {tab === "snapshots" && <GradeSnapshots key={classId} classId={classId} course={courses?.find(c => c.id === data.course_id)} />}
 
       {tab === "tasks" && <>
+        <Panel title="完成情况" flush>
+          <p className="faint">{pendingIds.size > 0 && <strong>{pendingIds.size} 人待复核，已排在前面。 </strong>}按当前名册、分组和进行中任务统计，暂计分不计入均分。</p>
+          {data.assignments.length === 0 ? <div className="empty">尚未布置任务</div> : (
+            <div className="table-wrap progress-grid"><table className="table">
+              <thead><tr><th>学生</th>{data.assignments.map((t) => (
+                <th key={t.id} style={{ whiteSpace: "normal", minWidth: 130 }}>{t.case_public_id} {t.title}
+                  <div className="faint" style={{ fontWeight: 400 }}>{t.group ? `分组 ${t.group}　` : ""}截止 {t.due_date || "不限"}　完成 {t.completed}/{Object.keys(t.progress).length}　均分 {pct(t.average_ratio)}</div>
+                  <button className="btn-link btn small" onClick={() => archiveTask(t)}>撤回</button></th>))}</tr></thead>
+              <tbody>{[...data.members].sort((a,b) => Number(pendingIds.has(b.id))-Number(pendingIds.has(a.id))).map((m) => (
+                <tr key={m.id}><td>{m.display_name}<div className="faint mono">{m.username}</div></td>
+                  {data.assignments.map((t) => {
+                    const p = t.progress[m.id];
+                    if (!p) return <td key={t.id}><span className="faint">不适用</span></td>;
+                    if (p.status === "not_started") return <td key={t.id}><span className="status">未开始</span></td>;
+                    if (p.status === "in_progress") return <td key={t.id}><span className="status info">进行中</span></td>;
+                    return <td key={t.id}><span className={`status ${p.best_ratio != null && p.best_ratio >= 0.6 ? "ok" : "warn"}`}>{p.needs_review && p.best_ratio == null ? "待复核" : pct(p.best_ratio)}</span>
+                      {p.needs_review && p.best_ratio != null && <span className="faint"> 另有待复核</span>}
+                      {p.latest_sealed_session_id && <div><button className="btn-link btn small" onClick={() => navigate(`/teacher/scores?owner=${enc(m.id)}&session=${enc(p.pending_session_id || p.latest_sealed_session_id!)}`)}>评分复核</button></div>}</td>;
+                  })}</tr>))}</tbody>
+            </table></div>
+          )}
+        </Panel>
         <Panel title="布置任务">
           {cases?.some(c => c.starter) && <p className="review-focus">入门课程 · 5 例合成练习。请先布置病史采集，再讨论支持与反对证据。正式考核须选用已发布病例。</p>}
           {cases && !cases.length && <p>暂无可用病例。请核对科室启用范围，在病例管理中完成送审与发布。</p>}
@@ -437,28 +461,6 @@ function ClassDetail({ classId, snapshots }: { classId: string; snapshots: boole
             </div>
             <span className="faint">复制整班任务；分组任务不跨班复制，目标班已有同病例任务时跳过。</span>
           </div>
-        </Panel>
-        <Panel title="完成情况" flush>
-          <p className="faint">按当前名册、分组和进行中任务统计。换组或撤回任务会改变本表和导出范围。</p>
-          {data.assignments.length === 0 ? <div className="empty">尚未布置任务</div> : (
-            <div className="table-wrap"><table className="table">
-              <thead><tr><th>学生</th>{data.assignments.map((t) => (
-                <th key={t.id} style={{ whiteSpace: "normal", minWidth: 130 }}>{t.case_public_id} {t.title}
-                  <div className="faint" style={{ fontWeight: 400 }}>{t.group ? `分组 ${t.group}　` : ""}截止 {t.due_date || "不限"}　完成 {t.completed}/{Object.keys(t.progress).length}　均分 {pct(t.average_ratio)}</div>
-                  <button className="btn-link btn small" onClick={() => archiveTask(t)}>撤回</button></th>))}</tr></thead>
-              <tbody>{data.members.map((m) => (
-                <tr key={m.id}><td>{m.display_name}<div className="faint mono">{m.username}</div></td>
-                  {data.assignments.map((t) => {
-                    const p = t.progress[m.id];
-                    if (!p) return <td key={t.id}><span className="faint">不适用</span></td>;
-                    if (p.status === "not_started") return <td key={t.id}><span className="status">未开始</span></td>;
-                    if (p.status === "in_progress") return <td key={t.id}><span className="status info">进行中</span></td>;
-                    return <td key={t.id}><span className={`status ${p.best_ratio != null && p.best_ratio >= 0.6 ? "ok" : "warn"}`}>{pct(p.best_ratio)}</span>
-                      {p.needs_review && <span className="faint"> 待复核</span>}
-                      {p.latest_sealed_session_id && <div><button className="btn-link btn small" onClick={() => navigate(`/teacher/scores?owner=${enc(m.id)}&session=${enc(p.latest_sealed_session_id!)}`)}>评分复核</button></div>}</td>;
-                  })}</tr>))}</tbody>
-            </table></div>
-          )}
         </Panel>
       </>}
 

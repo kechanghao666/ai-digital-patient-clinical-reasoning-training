@@ -234,3 +234,35 @@
   .clinical .adjudicate > .panel:last-child { position:sticky; top:10px; max-height:calc(100dvh - 32px); overflow:auto; }
 }
 .evidence-desk .review-report { display:block; padding:6px 10px; text-align:left; overflow-wrap:anywhere; color:var(--ink-2); }
+
+.progress-grid { max-height: min(46dvh, 490px); overflow:auto; }
+.progress-grid th { position:sticky; top:0; z-index:1; background:var(--surface,#f6f9fd); }
+.coverage-toggle { color:var(--primary-dark); font:inherit; background:none; border:0; padding:3px 0; cursor:pointer; }
+@media (max-width:700px) {
+  .clinical .training-page { gap:7px; }
+  .training-page .page-title { margin:0; min-height:0; align-items:center; }
+  .training-page .page-title h1 { font-size:17px; }
+  .clinical .training-page .page-title .btn { min-height:32px; padding:4px 10px; }
+  .training-page .monitor { padding:9px 12px; gap:7px; }
+  .training-page .monitor .avatar, .training-page .phase-step i { display:none; }
+  .training-page .monitor .facts { gap:1px 9px; margin:0; line-height:1.45; }
+  .training-page .monitor .readout b { font-size:17px; }
+  .training-page .monitor .readouts { border-top:1px solid var(--line); padding-top:5px; gap:4px; }
+  .training-page .phase-rail { padding:3px; }
+  .training-page .phase-step { font-size:12px; min-height:36px; border-radius:7px; }
+  .training-page .phase-step.active { background:var(--primary-soft); }
+  .training-page .msg-bar { font-size:12px; padding:5px 9px; gap:2px; }
+  .clinical .training-page .consultation .dialog { height:auto; min-height:0; }
+  .training-page .dialog .panel-head { padding:7px 12px; min-height:0; gap:4px 8px; }
+  .training-page .dialog .panel-head .row { margin-left:auto; }
+  .training-page .dialog .coverage { padding:2px 12px; }
+  .training-page .dialog .dialog-log { flex:none; height:clamp(124px,calc(100dvh - 670px),310px); padding:5px 0; }
+  .training-page .dialog .composer { padding:8px 12px; gap:5px; }
+  .training-page .dialog .voice-row { padding:5px 12px; }
+  .training-page .dialog .composer textarea { font-size:16px; }
+}
+
+.release-readiness { flex-basis:100%; max-height:210px; overflow:auto; font-size:13px; }
+.release-readiness summary { cursor:pointer; font-weight:600; color:var(--primary-dark); }
+.release-readiness p { margin:5px 0; }
+.release-readiness .btn { margin:4px 8px 0 0; white-space:normal; }
