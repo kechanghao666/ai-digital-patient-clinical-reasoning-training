@@ -12,7 +12,34 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 
-def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, challenge=False, spark=False, breadth=False):
+def failure_summary(turns, sid, step):
+    """Diagnose a failed test session before its disposable database is removed."""
+    with turns._connect() as db:
+        turn = db.execute(
+            "SELECT turn_id, status, cancel_reason FROM turns WHERE session_id=? AND kind=? AND request_id=? "
+            "ORDER BY created_at DESC LIMIT 1",
+            (sid, "feedback" if step == "feedback" else "patient", "review" if step == "feedback" else step),
+        ).fetchone()
+    if turn is None:
+        return {"issued": False}
+    turn_id, status, reason = turn
+    calls = [c for c in turns.calls(turn_id) if c["tool"] != "run"]
+    summary = {"issued": True, "status": status, "reason": reason, "tool_calls": len(calls),
+               "successful_tools": sum(c["ok"] for c in calls)}
+    for boundary in turns.boundaries(turn_id):
+        if boundary["semantic"] != "nexent_run_failed":
+            continue
+        try:
+            detail = json.loads(boundary["detail"])
+        except (ValueError, TypeError):
+            continue
+        if isinstance(detail, dict):
+            summary.update({k: detail[k] for k in ("kind", "http_status", "elapsed_ms", "first_event_ms")
+                            if k in detail})
+    return summary
+
+
+def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, challenge=False, spark=False, breadth=False, workers=1, retry_ids=None):
     os.environ.update(APP_DATA_DIR=str(folder), APP_AUTH_MODE="demo", APP_ENV="development",
                       NEXENT_MODE="nexent" if live else "spark" if spark else "simulator")
     if spark and not os.getenv("SPARK_CHAT_API_KEY", "").strip():
@@ -43,8 +70,7 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, chal
     rows = []
     with ExitStack() as stack:
         if start_mcp:
-            sys.path.insert(0, str(ROOT / "web" / "e2e"))
-            from o10a_nexent_stack import LiveServer
+            from app.loopback_server import LiveServer
             from app.integration.config import IntegrationSettings
             from app.mcp_server import build_asgi_app
             transport = os.getenv("MCP_TRANSPORT", "streamable-http")
@@ -54,20 +80,21 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, chal
             stack.callback(server.stop)
             server.start()
         client = stack.enter_context(TestClient(main.app, headers={"X-Owner-Id": owner}))
-        for case_info in main.CASE_STORE.list_public():
+
+        def exercise(case_info):
             public = case_info["public_id"]
             if smoke and public != "SIM-0405":
-                continue
+                return
             case = main.CASE_STORE.get_by_public_id(public)
             harder = advanced and case.case_id.startswith("SP-")
             if challenge:
                 if not any(main.CASE_STORE.challenge_case(c) for c in main.CASE_STORE.versions(case.case_id)):
-                    continue
+                    return
                 case = main.CASE_STORE.get(case.case_id, 6)
             elif harder:
                 case = main.CASE_STORE.get(case.case_id, 4)
             row = dict(public_id=public, version=case.version, provider=source if live or spark else "simulator", passed=False, turns=0, live_receipts=0, feedback_receipts=0)
-            rows.append(row)
+            sid = None
             try:
                 row["step"] = "create"
                 sid = client.post("/api/sessions", params={"case_id": public, "advanced": harder, "challenge": challenge}).raise_for_status().json()["session_id"]
@@ -102,9 +129,16 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, chal
                         row["live_receipts"] += 1
                     if (live or spark) and row["live_receipts"] != num+1:
                         raise ValueError("no live receipt")
+                    if live:
+                        row.setdefault("elapsed_ms", []).append(trace.get("answer_validated_ms"))
                     if event["fallback"] or not event["answer_atom_ids"] or event["answer"] != answer:
+                        row["fallback"] = event["fallback"]
+                        row["submitted_fact_count"] = trace.get("submitted_fact_count")
+                        row["atom_count"] = len(event["answer_atom_ids"])
+                        row["answer_saved"] = event["answer"] == answer
                         raise ValueError("answer mismatch")
                     if target and event["fact_ids"] != [target]:
+                        row.update(expected=target, actual=event["fact_ids"])
                         raise ValueError("wrong fact")
                     row["turns"] += 1
                 row["step"] = "order"
@@ -159,12 +193,31 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, chal
                 row["failure"] = type(exc).__name__
                 if hasattr(exc, "response"):
                     row["http_status"] = exc.response.status_code
-            if live or spark:
-                output.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf8")
+                    if live and sid and (row["step"].startswith("ask-") or row["step"] == "feedback"):
+                        row["platform_failure"] = failure_summary(main.RUNTIME.turns, sid, row["step"])
+            return row
+
+        cases = main.CASE_STORE.list_public()
+        if retry_ids is not None:
+            cases = [c for c in cases if c["public_id"] in retry_ids]
+            if len(cases) != len(retry_ids):
+                raise SystemExit("Previous run includes unavailable cases")
+        if workers == 1:
+            results = map(exercise, cases)
+        else:
+            from concurrent.futures import ThreadPoolExecutor
+            pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
+            results = pool.map(exercise, cases)
+        for row in results:
+            if row is not None:
+                rows.append(row)
+                if live or spark:
+                    output.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf8")
     output.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     passed = sum(row["passed"] for row in rows)
     print(f"{passed}/{len(rows)}; turns={sum(r['turns'] for r in rows)}; live={sum(r['live_receipts'] for r in rows)}; feedback_live={sum(r['feedback_receipts'] for r in rows)}")
-    return 0 if passed == len(rows) == (1 if smoke else 137) else 1
+    expected = len(retry_ids) if retry_ids else (1 if smoke else 137)
+    return 0 if passed == len(rows) == expected else 1
 
 
 def local_live():
@@ -204,6 +257,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path, nargs="?")
     parser.add_argument("--local-live", action="store_true", help="Run local Nexent smoke and all three grades")
+    parser.add_argument("--retry-breadth", type=Path, help="Re-run failed Nexent challenge openings from a complete report")
+    parser.add_argument("--workers", type=int, choices=range(1, 5), default=1, help="Independent sessions; default sequential")
     parser.add_argument("--breadth", action="store_true", help="One opening and one feedback per case; not a full rubric test")
     parser.add_argument("--smoke", action="store_true", help="Only run SIM-0405")
     provider = parser.add_mutually_exclusive_group()
@@ -234,5 +289,17 @@ if __name__ == "__main__":
         parser.error("--start-mcp requires --live")
     if args.output.exists():
         parser.error("output already exists")
+    retry_ids = None
+    if args.retry_breadth:
+        if not (args.live and args.challenge and args.breadth) or args.smoke:
+            parser.error("--retry-breadth requires --live --challenge --breadth and no --smoke")
+        rows = json.loads(args.retry_breadth.read_text(encoding="utf8"))
+        if (len(rows) != 137 or len({r["public_id"] for r in rows}) != 137
+                or not all(r.get("scope") == "opening_and_feedback" and r.get("version") == 6
+                           and r.get("provider") == "nexent" and type(r.get("passed")) is bool for r in rows)):
+            parser.error("Expected a complete Nexent challenge breadth report")
+        retry_ids = {r["public_id"] for r in rows if not r["passed"]}
+        if not retry_ids:
+            parser.error("No failed cases to re-run")
     with TemporaryDirectory() as temp:
-        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced, args.start_mcp, args.smoke, args.challenge, args.spark, args.breadth))
+        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced, args.start_mcp, args.smoke, args.challenge, args.spark, args.breadth, args.workers, retry_ids))

@@ -25,11 +25,19 @@ def main():
     parser.add_argument("--maas-file", type=Path, help="Explicit local MaaS key file; never a Nexent tenant key")
     parser.add_argument("--port", type=int, default=8019)
     parser.add_argument("--check", action="store_true", help="Inspect settings without starting the preview")
+    parser.add_argument("--local-nexent", action="store_true", help="Sign in to local Nexent and start the trusted MCP companion")
+    parser.add_argument("--tenant-login", type=Path, help="Local installer login record outside the project; default: prompt")
+    parser.add_argument("--roles-file", type=Path, help="Local role names for single/compact")
     args = parser.parse_args()
+    if args.local_nexent:
+        from local_nexent import configure, ROLES
+        configure(args.tenant_login, args.roles_file or ROLES)
+    elif args.tenant_login or args.roles_file:
+        parser.error("--tenant-login and --roles-file require --local-nexent")
     if args.maas_file:
         configure_spark(args.maas_file)
     from app.integration.config import IntegrationSettings
-    folder = ROOT / "local-only" / "practice-preview"
+    folder = ROOT / "local-only" / ("nexent-preview" if args.local_nexent else "practice-preview")
     os.environ.update(APP_ENV="development", APP_AUTH_MODE="demo", APP_DATA_DIR=str(folder),
                       INTEGRATION_DB_PATH=str(folder / "integration.db"))
     settings = IntegrationSettings.from_env()
@@ -49,7 +57,15 @@ def main():
         save_department_config(config, set(DEPARTMENT_NAMES), set(SUBSPECIALTY_NAMES), "local-preview")
     import uvicorn
     from app.main import app
-    uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
+    tools = None
+    if args.local_nexent:
+        from local_nexent import start_tools
+        tools = start_tools(settings)
+    try:
+        uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
+    finally:
+        if tools:
+            tools.stop()
 
 
 if __name__ == "__main__":

@@ -4,8 +4,11 @@ import { chromium } from "playwright-core";
 
 const base = new URL(process.env.BASE).origin;
 assert.equal(new URL(base).hostname, "127.0.0.1");
-const direct = process.env.TEST_SPARK === "1";
-assert.equal((await (await fetch(base + "/health")).json()).patient_adapter, direct ? "spark" : "simulator");
+const nexent = process.env.TEST_NEXENT === "1";
+const direct = nexent || process.env.TEST_SPARK === "1";
+const provider = nexent ? "nexent" : direct ? "spark" : "simulator";
+const source = nexent ? "Nexent 选取事实" : "星火直连选取事实";
+assert.equal((await (await fetch(base + "/health")).json()).patient_adapter, provider);
 assert.equal((await (await fetch(base + "/api/auth/config")).json()).mode, "demo");
 const browser = await chromium.launch(process.env.CHROME ?
   { executablePath: process.env.CHROME } : { channel: "msedge" });
@@ -59,11 +62,11 @@ try {
     await page.locator("#patient-question").press("Enter");
     assert.ok((await ask).ok());
     if (direct) {
-      await page.getByText("星火直连选取事实", { exact: true }).waitFor();
+      await page.getByText(source, { exact: true }).waitFor();
       await page.locator("#patient-question").fill("具体是什么运动，喘不喘？");
       await page.locator("#patient-question").press("Enter");
       await page.locator(".turn.patient .text").filter({ hasText: "羽毛球" }).waitFor();
-      assert.equal(await page.getByText("星火直连选取事实", {exact:true}).count(), 2);
+      assert.equal(await page.getByText(source, {exact:true}).count(), 2);
     }
     const cue = await page.locator(".turn .patient-cue").first().innerText();
     assert.ok(cue.trim());
@@ -92,13 +95,13 @@ try {
       const response = page.waitForResponse(r => r.url().endsWith("/feedback") && r.request().method() === "POST");
       await click("生成反馈");
       const draft = await (await response).json();
-      assert.equal(draft.source, "spark");
+      assert.equal(draft.source, provider);
       assert.deepEqual(draft.items, []);
       await page.getByText("模型反馈已生成，教师复核后可见。").waitFor();
       assert.ok(await page.getByRole("button", {name:"等待教师复核"}).isDisabled());
     }
     assert.deepEqual(errors, []);
-    console.log(width, "SIM-0405: 98% → 88% → 94%, reload OK");
+    console.log(provider, width, "SIM-0405: 98% → 88% → 94%, reload OK");
     await page.close();
   }
 } finally {
