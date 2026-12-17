@@ -16,7 +16,8 @@ from starlette.concurrency import run_in_threadpool
 from .models import ActionKind
 
 LEGACY_ASR = "sherpa-onnx-paraformer-zh-small-2024-03-09"
-ASR = LEGACY_ASR if os.getenv("VOICE_ASR") == "paraformer" else "sherpa-onnx-whisper-small"
+SENSE = "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17"
+WHISPER = "sherpa-onnx-whisper-small"
 ASR_FILES = ("small-encoder.int8.onnx", "small-decoder.int8.onnx", "small-tokens.txt")
 TTS = "kokoro-int8-multi-lang-v1_1"
 SAMPLE_RATE = 16000
@@ -62,13 +63,28 @@ def model_root():
     return folder
 
 
+def select_asr():
+    choice = os.getenv("VOICE_ASR", "auto").strip().lower()
+    if choice in ("", "auto"):
+        # Existing offline installs can keep using Whisper without a download.
+        if all((model_root() / SENSE / f).is_file() for f in ("tokens.txt", "model.int8.onnx")):
+            return SENSE
+        return WHISPER
+    if choice not in {"paraformer", "sensevoice", "whisper"}:
+        raise ValueError("VOICE_ASR must be auto, sensevoice, whisper or paraformer")
+    return {"paraformer": LEGACY_ASR, "sensevoice": SENSE, "whisper": WHISPER}[choice]
+
+
+ASR = select_asr()
+
+
 def available(name):
     folder = model_root() / name
-    files = list(ASR_FILES) if name == ASR and name != LEGACY_ASR else ["tokens.txt", "model.int8.onnx"]
+    files = list(ASR_FILES) if name == WHISPER else ["tokens.txt", "model.int8.onnx"]
     if name == TTS:
         files.extend(["voices.bin", "lexicon-zh.txt", "number-zh.fst"])
     return (os.getenv("VOICE_ENABLED", "1") != "0" and find_spec("sherpa_onnx") is not None
-            and (name != ASR or name == LEGACY_ASR or find_spec("opencc") is not None)
+            and (name not in (WHISPER, SENSE) or find_spec("opencc") is not None)
             and all((folder / f).is_file() for f in files))
 
 
@@ -76,6 +92,10 @@ def available(name):
 def recognizer(folder):
     import sherpa_onnx as sherpa
 
+    if folder.name == SENSE:
+        return sherpa.OfflineRecognizer.from_sense_voice(
+            model=str(folder / "model.int8.onnx"), tokens=str(folder / "tokens.txt"),
+            language="zh", use_itn=False, num_threads=3)
     if folder.name == LEGACY_ASR:
         return sherpa.OfflineRecognizer.from_paraformer(
             paraformer=str(folder / "model.int8.onnx"), tokens=str(folder / "tokens.txt"), num_threads=2)
@@ -104,18 +124,22 @@ def simplified_chinese():
     return OpenCC("t2s")
 
 
-def transcribe(pcm):
+def transcribe(pcm, *, model_name=None):
     import numpy as np
 
     audio = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768
     if np.max(np.abs(audio)) < 0.005:
         return ""
-    model = recognizer(model_root() / ASR)
+    name = model_name or ASR
+    if name == SENSE:
+        # 100 ms of silence on each side protects utterance boundaries.
+        audio = np.pad(audio, SAMPLE_RATE // 10)
+    model = recognizer(model_root() / name)
     stream = model.create_stream()
     stream.accept_waveform(SAMPLE_RATE, audio)
     model.decode_stream(stream)
     text = stream.result.text.strip()
-    return text if ASR == LEGACY_ASR else simplified_chinese().convert(text)
+    return text if name == LEGACY_ASR else simplified_chinese().convert(text)
 
 
 def synthesize(answer, profile, clinical_state=None):

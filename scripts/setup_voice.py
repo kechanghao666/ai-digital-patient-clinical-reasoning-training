@@ -10,6 +10,8 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = [
+    ("asr", "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17",
+     "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e"),
     ("asr", "sherpa-onnx-whisper-small",
      "486a46afbb7ba798507190ffe02fea2dd726049af212e774537efac6afb210a6"),
     ("tts", "kokoro-int8-multi-lang-v1_1",
@@ -37,6 +39,8 @@ def install(base, kind, name, digest):
         required = ({"small-encoder.int8.onnx", "small-decoder.int8.onnx", "small-tokens.txt"}
                     if kind == "asr" else {"tokens.txt", "model.int8.onnx", "README.md", "voices.bin",
                                            "lexicon-zh.txt", "number-zh.fst", "LICENSE"})
+        if name.startswith("sherpa-onnx-sense-voice-"):
+            required = {"tokens.txt", "model.int8.onnx", "README.md", "LICENSE"}
         folder = temp / name
         folder.mkdir()
         with tarfile.open(archive, "r|bz2") as tar:
@@ -86,10 +90,15 @@ if __name__ == "__main__":
     args = parser.parse_args()
     base = Path(os.getenv("VOICE_MODEL_DIR") or ROOT / "local-only" / "voice")
     base.mkdir(parents=True, exist_ok=True)
+    choice = os.getenv("VOICE_ASR", "auto").strip().lower()
+    if choice not in ("", "auto", "sensevoice", "whisper", "paraformer"):
+        parser.error("Unknown VOICE_ASR")
     for model in MODELS:
-        if model[0] == "asr" and os.getenv("VOICE_ASR") == "paraformer":
+        if model[0] == "asr" and choice == "paraformer":
             if not (base / "sherpa-onnx-paraformer-zh-small-2024-03-09").is_dir():
-                parser.error("Provide your licensed Paraformer files or unset VOICE_ASR for Whisper")
+                parser.error("Provide your licensed Paraformer files or unset VOICE_ASR for SenseVoice")
+            continue
+        if model[0] == "asr" and ("whisper" in model[1]) != (choice == "whisper"):
             continue
         install(base, *model)
     smoke_test(args.sample)

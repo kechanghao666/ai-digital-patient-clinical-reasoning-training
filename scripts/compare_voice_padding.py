@@ -16,8 +16,8 @@ else:
     from eval_voice import QUESTIONS, distance, voice
 
 
-def sample(i):
-    text = QUESTIONS[i]
+def sample(i, text=None):
+    text = text or QUESTIONS[i]
     profile = {"sex": ("女", "男")[i % 2], "age": (26, 70)[i // 2 % 2]}
     data = voice.infer("tts", voice.synthesize, text, profile)
     with wave.open(io.BytesIO(data)) as audio:
@@ -33,9 +33,9 @@ def main():
     parser.add_argument("--token-limit", action="store_true",
                         help="Compare default vs 10 tokens/s at default padding")
     args = parser.parse_args()
-    if args.output.exists() or voice.ASR == voice.LEGACY_ASR:
+    if args.output.exists() or not voice.available(voice.WHISPER):
         parser.error("Need new output path and Whisper models")
-    folder = voice.model_root() / voice.ASR
+    folder = voice.model_root() / voice.WHISPER
     encoder, decoder, tokens = [str(folder / f) for f in voice.ASR_FILES]
     models = {n: sherpa_onnx.OfflineRecognizer.from_whisper(
         encoder=encoder, decoder=decoder, tokens=tokens, language="zh", num_threads=3, tail_paddings=n)

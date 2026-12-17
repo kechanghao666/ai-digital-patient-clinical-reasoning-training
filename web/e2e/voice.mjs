@@ -68,10 +68,10 @@ try {
     assert.equal(await draft.inputValue(), "");
     assert.equal(await button("回听本段录音").count(), 0);
     await draft.fill("胸闷吗");
-    await page.route("**/voice/transcribe", route => route.fulfill({json:{text:"还有心季吗"}}), {times:1});
+    await page.route("**/voice/transcribe", route => route.fulfill({json:{text:"之前有没有出现过心机"}}), {times:1});
     await button("语音输入").click();
-    await button("将“心季”改为“心悸”").click();
-    assert.equal(await draft.inputValue(), "胸闷吗，还有心悸吗");
+    await button("将“出现过心机”改为“出现过心悸”").click();
+    assert.equal(await draft.inputValue(), "胸闷吗，之前有没有出现过心悸");
     await button("恢复转写原文").click();
     await button("撤销本段转写").click();
     assert.equal(await draft.inputValue(), "胸闷吗");
