@@ -18,11 +18,12 @@ const dictationTerms = [
   ["胸闷气端", "胸闷气短"], ["心季", "心悸"], ["有效物过敏", "有药物过敏"], ["要变次数", "小便次数"], ["停精", "停经"], ["尿泡末", "尿泡沫"],
   ["心电途", "心电图"], ["休克了嘛", "休克了吗"], ["喘不伤气", "喘不上气"], ["咳黄谈", "咳黄痰"],
   ["支气管哮船", "支气管哮喘"], ["阿莫西淋", "阿莫西林"], ["头抱", "头孢"], ["硝酸干油", "硝酸甘油"],
+  ["氯比格雷", "氯吡格雷"], ["头包过敏", "头孢过敏"], ["沙丁暗醇", "沙丁胺醇"],
   ["青梅树", "青霉素"], ["二甲双刮", "二甲双胍"], ["吃不落分", "吃布洛芬"], ["替温", "体温"],
 ] as const;
 
 // A missing digit can still leave a unit in the transcript. Keep those turns manual too.
-const verifyDictation = /[0-9０-９]|[零〇一二三四五六七八九十百千万两半]+(?:点|分|天|年|克|片|次|度|瓶|支|粒|包|滴|小时|毫升|单位)|毫克|微克|毫升|毫摩尔|毫米汞柱|国际单位|毫安|吸入剂|喷雾|滴注|停服|停用|漏服|从来没|并非|没有|阿莫西林|利伐沙班|氯吡格雷|阿托伐他汀|沙丁胺醇|肝素|抗凝|抗生素|％|%|℃|(?:^|[^a-z])(?:mg|mcg|[μµu]g|[μµu]l|ml|mmol|mmhg|iu|bpm|kpa|kg|g|l)(?![a-z])|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林|青霉素|二甲双胍|头孢|硝酸甘油|布洛芬/i;
+const verifyDictation = /[0-9０-９]|[零〇一二三四五六七八九十百千万两半]+(?:点|分|天|年|克|片|次|度|瓶|支|粒|包|滴|小时|毫升|单位)|毫克|微克|毫升|毫摩尔|毫米汞柱|国际单位|毫安|几个单位|各一次|早晚|吸入剂|喷雾|滴注|停服|停用|漏服|从来没|并非|没有|阿莫西林|利伐沙班|氯吡格雷|阿托伐他汀|沙丁胺醇|肝素|抗凝|抗生素|％|%|℃|(?:^|[^a-z])(?:mg|mcg|[μµu]g|[μµu]l|ml|mmol|mmhg|iu|bpm|kpa|kg|g|l)(?![a-z])|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林|青霉素|二甲双胍|头孢|硝酸甘油|布洛芬/i;
 
 export function useVoice(sessionId: string, sealed: boolean, options?: Options) {
   const base = `/api/sessions/${enc(sessionId)}/voice`;
@@ -182,7 +183,7 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
       setRawDraft(draft);
       current.current.edit(draft);
       // Do not suggest a dose, a change of medication status or a polarity reversal.
-      if (/时好客|廷用|还在不用|可血队|咳瘀/.test(draft)) {
+      if (/时好客|廷用|还在不用|可血队|咳瘀|部落分|吃玩位|没有再土|有没有可选|[左右]边先码/.test(draft)) {
         loop.current = false;
         setContinuous(false);
         return stop("部分转写无法确认，请核对数量、用药和原意后手动发送");

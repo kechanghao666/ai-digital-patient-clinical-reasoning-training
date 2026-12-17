@@ -95,7 +95,16 @@ try {
     assert.equal(await draft.inputValue(), "您说的是时好客吗");
     assert.equal((await events()).length, 0);
     await released();
-    for (const text of ["是几 mL 呢", "之前用过青霉素吗", "今天是半支吗"]) {
+    await draft.fill("");
+    await page.route("**/voice/transcribe", route => route.fulfill({json:{text:"沙丁暗醇还在用吗"}}), {times:1});
+    await button("连续对话").click();
+    await button("将“沙丁暗醇”改为“沙丁胺醇”").click();
+    assert.equal(await draft.inputValue(), "沙丁胺醇还在用吗");
+    await button("恢复转写原文").click();
+    assert.equal(await draft.inputValue(), "沙丁暗醇还在用吗");
+    assert.equal((await events()).length, 0);
+    await released();
+    for (const text of ["是几 mL 呢", "之前用过青霉素吗", "今天是半支吗", "每天打几个单位"]) {
       await draft.fill("");
       await page.route("**/voice/transcribe", route => route.fulfill({json:{text}}), {times:1});
       await button("连续对话").click();

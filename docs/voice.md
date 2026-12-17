@@ -4,6 +4,8 @@
 
 [同音频模型对照与逐句转写](evidence/deep-cases/README.md)：同一批 40 条合成问句中，Whisper 整句匹配 18 条，SenseVoice 加首尾静音后匹配 29 条。按简体转换、去空白和常用标点后的文本计，不含前端纠错。用药频次等仍可能听错。
 
+[另 24 条合成追问](evidence/deep-cases/voice-followup.json)覆盖药名、剂量、否定和连续追问，SenseVoice 原始整句匹配 17/24，字符编辑 13/236。药名同音错误仍需校对。新增可撤销的氯吡格雷、头孢过敏、沙丁胺醇建议；模糊剂量、左右侧及语义不明时暂停发送。前端建议不计入原始识别成绩。运行 `python scripts/eval_voice_followup.py local-only/voice-check-new.json` 可重新合成并记录各音频指纹。
+
 [上一批中文合成音频与浏览器复测](evidence/product-maturity/README.md)分别记录原始识别和人工校对功能。
 
 用 `.venv\Scripts\python.exe scripts/compare_voice_padding.py local-only/voice-limit-new.json --token-limit` 对同一批合成音频交替测试默认设置和每秒 10 个 token 的设置。2026 年 12 月 14 日两组均逐句匹配 11/20，字符编辑 21/156。沿用默认设置。[逐条输出与音频指纹](evidence/2026-12-14-review/voice-limit.json)可复核本批输入。不同批次重新合成的音频可能不同。

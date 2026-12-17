@@ -1,0 +1,179 @@
+{
+  "model": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17",
+  "synthetic": true,
+  "manual_edits": false,
+  "rows": [
+    {
+      "group": "medication",
+      "reference": "之前有没有吃过氯吡格雷",
+      "text": "之前有没有吃过氯比格雷",
+      "edits": 1,
+      "sha256": "ca9974f9975ee120aefbd93285c071c35e467423a01d936a5d6503427cc63f2b"
+    },
+    {
+      "group": "medication",
+      "reference": "阿莫西林是从哪天开始吃的",
+      "text": "阿莫西林是从哪天开始吃的",
+      "edits": 0,
+      "sha256": "25b1e8aa12e71c1c2159ad2407f40bca10c3401a28fa07268c085cb0c3fe135d"
+    },
+    {
+      "group": "medication",
+      "reference": "您对头孢过敏吗",
+      "text": "您对头包过敏吗",
+      "edits": 1,
+      "sha256": "f82dd26b2ee13b16c2222b1753ccae56b4e7ba3c2605e16565795809a73f43c7"
+    },
+    {
+      "group": "medication",
+      "reference": "沙丁胺醇还在用吗",
+      "text": "沙丁暗醇还在用吗",
+      "edits": 1,
+      "sha256": "9585342b0854002c445b6ac63c74097def23943e5019af93f80ca662c7a36cc1"
+    },
+    {
+      "group": "medication",
+      "reference": "您说的是硝酸甘油吗",
+      "text": "您说的是硝酸甘油吗",
+      "edits": 0,
+      "sha256": "49117e5bebb9b88395381e1231726f858f76425b3cc6dfd6cf0411e820d7c31e"
+    },
+    {
+      "group": "medication",
+      "reference": "布洛芬吃完胃会不舒服吗",
+      "text": "部落分吃玩位会不舒服吗",
+      "edits": 5,
+      "sha256": "eb56aee0d801a5fdf7f4cc1debc66670a7c2d10294e346e5f5162b9cdcf80a25"
+    },
+    {
+      "group": "quantity",
+      "reference": "以前是早晚各一次吗",
+      "text": "以前是早晚各一次吗",
+      "edits": 0,
+      "sha256": "7860fe3ba61754e66c9c606b02e6989facc1cdda81b27705ac297c3af7f2afa8"
+    },
+    {
+      "group": "quantity",
+      "reference": "每片是五毫克还是十毫克",
+      "text": "每片是五毫克还是十毫克",
+      "edits": 0,
+      "sha256": "2ad19c8b6be50076c8085c5ff4533a34f32d9fa05bcfab852d700c3fe875d1f0"
+    },
+    {
+      "group": "quantity",
+      "reference": "这瓶药喝了几毫升",
+      "text": "这瓶药喝了几毫升",
+      "edits": 0,
+      "sha256": "ded904b93dd294642501832a7ab7b5aa3954b5ccb92549033482c17fba724148"
+    },
+    {
+      "group": "quantity",
+      "reference": "每天打几个单位",
+      "text": "每天打几个单位",
+      "edits": 0,
+      "sha256": "c912ac2039f98cda09ddfc4ae6c3ed1dd075810fb6cfc27932ed74ba089789e7"
+    },
+    {
+      "group": "quantity",
+      "reference": "最高烧到三十八度五吗",
+      "text": "最高烧到三十八度五吗",
+      "edits": 0,
+      "sha256": "a7950db96e0db32e68cd2a8d425649357e0a7deb90a61d3dc11fc5bb76e62217"
+    },
+    {
+      "group": "quantity",
+      "reference": "上周漏服了几次",
+      "text": "上周漏服了几次",
+      "edits": 0,
+      "sha256": "41d4f446f5d9421b8482fe3168f7d5dc34809b1f87deeb79ac1b9a33a5a21dc9"
+    },
+    {
+      "group": "negative",
+      "reference": "这两天没有再吐吧",
+      "text": "这两天没有再土吧",
+      "edits": 1,
+      "sha256": "577d3b3cac7803db192bcc9d3915b01f0292f6a36a3769701f3c33cdc2718340"
+    },
+    {
+      "group": "negative",
+      "reference": "以前从来没晕倒过吗",
+      "text": "以前从来没晕倒过吗",
+      "edits": 0,
+      "sha256": "75c2de6501250f10856ba1cf54ae828ee961a9c35c63b608dbf05c9721002e1b"
+    },
+    {
+      "group": "negative",
+      "reference": "现在胸口还疼不疼",
+      "text": "现在胸口还疼不疼",
+      "edits": 0,
+      "sha256": "693cf69d1007a73c3151cb3c37fc420dfaafbe4d7fb8584b05199ee7898fe4d8"
+    },
+    {
+      "group": "negative",
+      "reference": "你不是每天都吃对吧",
+      "text": "你不是每天都吃对吧",
+      "edits": 0,
+      "sha256": "edb2d3bdc668f3b64a9788e3ed7a342dbab36af8ffd19d4d9219c6908512972f"
+    },
+    {
+      "group": "negative",
+      "reference": "疼的时候并没有出汗吗",
+      "text": "疼的时候并没有出汗吗",
+      "edits": 0,
+      "sha256": "76ca3866d388b80ebdcb152280bed91634395766cdae948ee3d350cb816c59aa"
+    },
+    {
+      "group": "negative",
+      "reference": "最近一次有没有咳血",
+      "text": "最近一次有没有可选",
+      "edits": 2,
+      "sha256": "cc3f8aa9db69f833c0dbe20c6098f8f2ce2e9a416a794a3550ad4c0685c817de"
+    },
+    {
+      "group": "followup",
+      "reference": "刚才说的疼是一直疼还是一阵一阵的",
+      "text": "刚才说的疼是一直疼还是一阵一阵的",
+      "edits": 0,
+      "sha256": "dfe86e8ee803910f983cfccac9acfdbf89dc3f465554ebc3ebdbda319bb65c56"
+    },
+    {
+      "group": "followup",
+      "reference": "那后来有没有好一点",
+      "text": "那后来有没有好一点",
+      "edits": 0,
+      "sha256": "c8c2818e2964b6067407794cc9d8115bc7d3947098f919f73e84b93ee766a4a7"
+    },
+    {
+      "group": "followup",
+      "reference": "您说的那次是在饭前还是饭后",
+      "text": "您说的那次是在饭前还是饭后",
+      "edits": 0,
+      "sha256": "7c20b60fba57def8c893dc8b81ea72436a601f6f1ca779ada14602b56733d09b"
+    },
+    {
+      "group": "followup",
+      "reference": "是左边先麻还是右边先麻",
+      "text": "是左边先码还是右边先码",
+      "edits": 2,
+      "sha256": "8671a9b0c842f9b2c1c4d90a7392ed99bb30798f9c0a7cb04c55ac820bbe16b0"
+    },
+    {
+      "group": "followup",
+      "reference": "除了头晕还有什么别的不舒服",
+      "text": "除了头晕还有什么别的不舒服",
+      "edits": 0,
+      "sha256": "3774be9bc5f4d691ec9c953791500b88f8534047ea1ad07c528a008803003a11"
+    },
+    {
+      "group": "followup",
+      "reference": "走几步就喘还是上楼才喘",
+      "text": "走几步就喘还是上楼才喘",
+      "edits": 0,
+      "sha256": "01f0d98f5fa44dc92d0ee94bb29108ef0e39f4da49be005955f3eb81fe077c10"
+    }
+  ],
+  "exact": 17,
+  "count": 24,
+  "edits": 13,
+  "characters": 236
+}
