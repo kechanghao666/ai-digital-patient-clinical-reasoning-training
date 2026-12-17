@@ -88,6 +88,8 @@ def test_spoken_questions_across_topics_and_missing_details(tmp_path, monkeypatc
         return response["answer"]
 
     assert "胸痛" in turn("今天过来是哪里不太对劲呢？", "f_cc#a1")
+    detail = api.client.get(f"/api/sessions/{sid}", headers=api.headers).raise_for_status().json()
+    assert [d["domain"] for d in detail["history_coverage"]["domains"] if d["asked"]] == ["chief"]
     assert "左肩" in turn("疼起来往别的地儿跑不？", "f_pain_radiation#a1")
     assert "过敏" in turn("平时药吃着呢吗，碰啥会过敏不？", "f_med_asa#a1", "f_allergy#a1")
     mixed = turn("一共花了多少钱，您平常靠啥谋生？", "f_identity#a3")

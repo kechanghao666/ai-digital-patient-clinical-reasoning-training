@@ -307,12 +307,13 @@ def _follow_up(state, text):
     return None
 
 
-def _natural_question(case, state, question):
+def natural_question(question, *, case=None, state=None):
+    """Without a case or history this is also safe for question-only progress hints."""
     parts = [p.strip() for p in _PARTS.split(question) if p.strip()]
     if not 1 <= len(parts) <= 5 or len(question) > 250:
         return question
     explicit = {t for f in case.facts if f.fact_id.startswith(("story_", "f_context", "f_followup"))
-                for t in f.disclosure_triggers}
+                for t in f.disclosure_triggers} if case else set()
     targets = []
     for part in parts:
         text = _FILLER.sub("", part).rstrip("呀嘛啊吗呢吧啦呗")
@@ -322,7 +323,7 @@ def _natural_question(case, state, question):
         if re.fullmatch(r"(?:是|今天)?(?:谁陪|谁送|跟谁|和谁)(?:您|你)?(?:一块儿|一起|过)?来(?:的)?", text):
             targets.append("怎么来的" if "怎么来的" in explicit else "谁陪你来的")
             continue
-        subject = _follow_up(state, text) if len(parts) == 1 else None
+        subject = _follow_up(state, text) if state and len(parts) == 1 else None
         targets.append(subject or next((target for pattern, target in _SPEECH
                                         if re.fullmatch(pattern, text)), part))
     return "，".join(targets) if targets != parts else question
@@ -349,7 +350,7 @@ def conversational_turn(case, state, question):
     if _RESTRICTED.search(question):
         return question, [], "social"
     if social_intent(question) not in {"exam_request", "diagnosis_request", "treatment_decision"}:
-        question = _natural_question(case, state, question)
+        question = natural_question(question, case=case, state=state)
     if current(case) and re.fullmatch(
         r"(?:您|你|请问|那|来之前|之前|这次|今天|有没有|有没|还|去|去过|在|到)*(?:别家|别的|其他|其它)?"
         r"(?:医院|诊所|门诊)(?:瞧过|看过|去过|检查过|就诊过)(?:没|没有|吗)?[？?。]*", question

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from .disclosure import detect_intents
 from .models import ActionKind
+from .patient_voice import natural_question
 
 # (domain id, label, intents that count, hint shown while not yet asked)
 DOMAINS: tuple[tuple[str, str, frozenset[str], str], ...] = (
@@ -51,7 +52,7 @@ def history_coverage(events) -> dict:
         if action not in (ActionKind.ASK, ActionKind.ASK.value) or not question:
             continue
         questions += 1
-        opening, intents, _ = detect_intents(question)
+        opening, intents, _ = detect_intents(natural_question(question))
         names = {"opening"} if opening else set(intents)
         for domain, _, members, _ in DOMAINS:
             if names & members:
