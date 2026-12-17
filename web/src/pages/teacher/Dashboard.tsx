@@ -71,7 +71,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
     value: await get<Observability>(`/api/teacher/observability${obsQs ? `?${obsQs}` : ""}`) }), [obsQs]);
   const obs = !obsError && obsLoaded?.query === obsQs ? obsLoaded.value : null;
   const [caseFilter, setCaseFilter] = useState("");
-  const [reviewOnly, setReviewOnly] = useState(false);
+  const [scope, setScope] = useState<"all" | "sealed" | "pending">("all");
   const [exporting, setExporting] = useState(false);
   const [exportResult, setExportResult] = useState<ExportResult | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -101,7 +101,8 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
   }
   if (!data || error) return <Loading error={error} onRetry={reload} />;
   const o = data.overview;
-  const rows = data.trainings.filter((t) => (!caseFilter || t.public_id === caseFilter) && (!reviewOnly || t.review_pending));
+  const rows = data.trainings.filter((t) => (!caseFilter || t.public_id === caseFilter) &&
+    (scope === "all" || (scope === "sealed" ? t.sealed : t.review_pending)));
   const pendingItems = (todo?.entries ?? []).filter(e=>!kind || e.kind===kind)
     .sort((a,b)=>KIND_ORDER.indexOf(a.kind)-KIND_ORDER.indexOf(b.kind));
   const lost = data.cases.filter(c=>!caseFilter || c.public_id===caseFilter).flatMap((c) => c.frequently_lost.map((i) => ({ ...i, public_id: c.public_id }))).sort((a, b) => b.loss_rate - a.loss_rate || b.lost - a.lost).slice(0, 8);
@@ -124,10 +125,10 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
         </div>)}
       </div></details>}
       <div className="metric-grid teacher-overview-metrics">
-        <button className="metric-card" onClick={() => setReviewOnly(false)}><span>训练总数</span><strong>{o.trainings}</strong><small>{o.students} 名学生参与</small></button>
-        <button className="metric-card" onClick={() => setReviewOnly(false)}><span>已完成</span><strong>{o.sealed}</strong><small>已封存训练</small></button>
-        <button className="metric-card" onClick={() => setReviewOnly(true)}><span>待复核</span><strong>{o.needs_review}</strong><small>评分需要教师处理</small></button>
-        <div className="metric-card"><span>平均得分率</span><strong>{pct(o.average_ratio)}</strong><small>原始评分统计</small><div className="bar" style={{ marginTop: 8, width: "100%" }}><i style={{ width: `${(o.average_ratio || 0) * 100}%` }}/></div></div>
+        <button className={`metric-card ${scope === "all" ? "selected" : ""}`} aria-pressed={scope === "all"} onClick={() => setScope("all")}><span>训练总数</span><strong>{o.trainings}</strong><small>{o.students} 名学生参与</small></button>
+        <button className={`metric-card ${scope === "sealed" ? "selected" : ""}`} aria-pressed={scope === "sealed"} onClick={() => setScope("sealed")}><span>已完成</span><strong>{o.sealed}</strong><small>已封存训练</small></button>
+        <button className={`metric-card ${scope === "pending" ? "selected" : ""}`} aria-pressed={scope === "pending"} onClick={() => setScope("pending")}><span>待复核</span><strong>{o.needs_review}</strong><small>评分需要教师处理</small></button>
+        <div className="metric-card"><span>平均得分率</span><strong className={o.average_ratio == null ? "no-data" : undefined}>{pct(o.average_ratio)}</strong><small>原始评分统计</small><div className="bar" style={{ marginTop: 8, width: "100%" }}><i style={{ width: `${(o.average_ratio || 0) * 100}%` }}/></div></div>
       </div>
       {lost.length > 0 && <Panel title="课堂讲评草稿">
         <button className="btn" onClick={() => {
@@ -140,7 +141,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
         <p className="small">按当前范围的失分率选取，含重复训练。请结合样本量和原始证据讲评。</p>
         {lost.slice(0,3).map(i=><p key={i.public_id+i.item_id}>{i.public_id} · {i.stage}：{i.description}（{i.lost}/{i.attempts} 次失分）。请复述当时已知的依据，讨论下一步如何验证。</p>)}
       </Panel>}
-      <Panel title="待办" actions={<>
+      <Panel className="dashboard-queue" title="待办" actions={<>
         <span className="faint">{KIND_ORDER.map((k) => `${KIND_TAG[k]} ${todo?.counts?.[k] ?? 0}`).join("　")}</span>
         <select className="select" aria-label="待办类别" value={kind} onChange={e=>setKind(e.target.value)}>
           <option value="">全部 · 异议优先</option>{KIND_ORDER.map(k=><option key={k} value={k}>{KIND_TAG[k]}</option>)}
@@ -169,17 +170,13 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
             </tbody></table></div>)}
         <p className="faint" style={{ margin: "8px 0 0" }}>{todo?.notice}</p>
       </Panel>
-      <section className="panel"><div className="panel-body" style={{ display: "flex", gap: 36, flexWrap: "wrap" }}>
-        {([["训练次数", o.trainings], ["学生", o.students], ["已提交", o.sealed], ["待复核", o.needs_review], ["平均得分率", pct(o.average_ratio)]] as const).map(([k, v]) =>
-          <div key={k}><div className="faint">{k}</div><div style={{ fontSize: 20, fontWeight: 600 }} className="num">{v}</div></div>)}
-      </div></section>
       <Panel title="我的教学用时估算"><p>{workload()}</p><small>本机当前账号累计。仅计前台相邻操作间隔，超过一分钟不计；不作为考勤。</small></Panel>
       <Panel title="模型调用观测" flush>
-        <div className="panel-body" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-          <label className="control-caption" htmlFor="metrics-case-id">病例内部编号</label><input id="metrics-case-id" className="input" style={{ width: 150 }} value={obsCase} aria-label="观测病例筛选"
-            onChange={(e) => setObsCase(e.target.value)} />
-          <input className="input" type="date" value={obsFrom} aria-label="观测起始日期" onChange={(e) => setObsFrom(e.target.value)} />
-          <input className="input" type="date" value={obsTo} aria-label="观测结束日期" onChange={(e) => setObsTo(e.target.value)} />
+        <div className="panel-body metrics-filters">
+          <label className="field"><span>病例内部编号</span><input id="metrics-case-id" className="input" value={obsCase} aria-label="观测病例筛选"
+            onChange={(e) => setObsCase(e.target.value)} /></label>
+          <label className="field"><span>起始日期</span><input className="input" type="date" value={obsFrom} aria-label="观测起始日期" onChange={(e) => setObsFrom(e.target.value)} /></label>
+          <label className="field"><span>结束日期</span><input className="input" type="date" value={obsTo} aria-label="观测结束日期" onChange={(e) => setObsTo(e.target.value)} /></label>
           <button className="btn" onClick={reloadObs}>刷新</button>
         </div>
         {obsError ? <div className="empty">统计暂不可用　<button className="btn-link btn" onClick={reloadObs}>重试</button></div>
@@ -234,7 +231,7 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
             </table></div>
           </Panel>
           <Panel title="高频失分项" flush>
-            {lost.length === 0 ? <div className="empty">暂无</div> : <table className="table"><tbody>{lost.map((i) => (
+            {lost.length === 0 ? <div className="empty">当前范围没有失分记录。</div> : <table className="table"><tbody>{lost.map((i) => (
               <tr key={i.public_id + i.item_id}><td><span className="faint">{i.public_id}　{i.stage}</span><div>{i.description}</div></td>
                 <td style={{ width: 110 }}><Bar value={i.loss_rate} tone="bad" /><div className="faint num">{i.lost}/{i.attempts} 失分</div></td></tr>))}</tbody></table>}
           </Panel>
@@ -242,7 +239,8 @@ export function Dashboard({ params }: { params: URLSearchParams }) {
         <Panel title={`训练明细（${rows.length}）`} flush actions={<>
           <select className="select" style={{ width: 140 }} value={caseFilter} onChange={(e) => setCaseFilter(e.target.value)} aria-label="病例">
             <option value="">全部病例</option>{data.cases.map((c) => <option key={c.public_id}>{c.public_id}</option>)}</select>
-          <label className="check"><input type="checkbox" checked={reviewOnly} onChange={(e) => setReviewOnly(e.target.checked)} />只看待复核</label></>}>
+          {scope === "sealed" && <button className="btn btn-link" onClick={() => setScope("all")}>仅已完成 · 显示全部</button>}
+          <label className="check"><input type="checkbox" checked={scope === "pending"} onChange={(e) => setScope(e.target.checked ? "pending" : "all")} />只看待复核</label></>}>
           <div className="table-wrap"><table className="table">
             <thead><tr><th>学生</th><th>病例与任务</th><th>训练编号</th><th className="num">提问</th><th className="num">问诊结构</th><th>状态</th><th>封存原分</th><th>教师裁定</th><th /></tr></thead>
             <tbody>{rows.map((t) => (

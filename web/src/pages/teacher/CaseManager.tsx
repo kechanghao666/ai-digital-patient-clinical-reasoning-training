@@ -280,7 +280,7 @@ export function CaseManager({ selected }: { selected?: string }) {
           <button className="btn" onClick={() => fileInput.current?.click()}>导入 JSON</button>
         </div>
       </div>
-      <div className="row" style={{ gap: 28, flexWrap: "wrap" }}>
+      <div className="case-summary">
         <span className="small"><span className="faint">唯一病例</span> <b>{new Set(versions.map((v) => v.case_id)).size}</b></span>
         <span className="small"><span className="faint">病例版本</span> <b>{versions.length}</b></span>
         <span className="small"><span className="faint">教师病例</span> <b>{versions.filter((v) => v.source === "teacher").length}</b></span>
@@ -294,7 +294,7 @@ export function CaseManager({ selected }: { selected?: string }) {
       </div>
       {departmentCoverage && <Panel
         title="科室—病例覆盖清单"
-        actions={<span className="faint">只读 · 依据当前院校配置与仓内证据</span>}
+        actions={<span className="faint">按院校配置统计 · 训练记录不等于医学审核</span>}
       >
         <div className="stack">
           {!departmentCoverage.institution.configured && <Msg tone="warn">
@@ -307,7 +307,7 @@ export function CaseManager({ selected }: { selected?: string }) {
             <span className="small"><span className="faint">病例去重</span> <b>{departmentCoverage.totals.cases_unique} 例 / {departmentCoverage.totals.case_versions} 版</b></span>
             <span className="small"><span className="faint">有病例科室</span> <b>{departmentCoverage.totals.departments_with_cases} 个一级 / {departmentCoverage.totals.subspecialty_paths_with_cases} 条二级路径</b></span>
           </div>
-          <div className="table-wrap"><table className="table">
+          <div className="table-wrap coverage-table" role="region" aria-label="科室病例覆盖明细" tabIndex={0}><table className="table">
             <thead><tr><th>病例</th><th>版本</th><th>医院科室路径</th><th>主诉</th><th>完整训练（最新版本）</th><th>发布/审核状态</th></tr></thead>
             <tbody>{departmentCoverage.cases.map((item) => (
               <tr key={item.case_id}>
@@ -319,7 +319,6 @@ export function CaseManager({ selected }: { selected?: string }) {
                   {item.latest_full_training_evidence
                     ? "最新版本有完整证据"
                     : item.historical_full_training_evidence ? "历史版本有记录" : "待补"}
-                  <div className="faint">不等于医学审核</div>
                 </td>
                 <td>{item.latest.review_status_label}</td>
               </tr>))}</tbody>
@@ -347,7 +346,7 @@ export function CaseManager({ selected }: { selected?: string }) {
           </details>
           <details>
             <summary>地方登记编码参考（不自动启用）</summary>
-            {departmentCoverage.unresolved.map(s => <p key={s.item_key}>{s.name}　
+            {departmentCoverage.unresolved.map(s => <p key={s.item_key}>{s.name}
               {s.local_registration_code ? <a href={s.local_registration_source} target="_blank" rel="noreferrer">{s.local_registration_code}</a> : s.disposition}</p>)}
           </details>
           <div className="faint">

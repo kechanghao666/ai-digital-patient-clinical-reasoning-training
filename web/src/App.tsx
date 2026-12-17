@@ -133,8 +133,8 @@ export function Header({ identity, onLogout, route }: { identity?: Identity | nu
       </nav>}
       {reviewing && <span className="review-tools" id="review-tools"/>}
       {identity && <form className="global-search" onSubmit={search} role="search">
-        <Icon name="search" size={17}/><label className="control-caption" htmlFor="case-search">病例</label><input id="case-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索病例"/>
-        <button aria-label="提交病例搜索" disabled={!query.trim()} title="搜索病例">↵</button>
+        <label className="control-caption" htmlFor="case-search">搜索病例</label><input id="case-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="搜索病例"/>
+        <button aria-label="提交病例搜索" disabled={!query.trim()} title="搜索病例"><Icon name="search" size={16}/></button>
       </form>}
       <div className="header-spacer"/>
       <span className={`engine ${mode ? "online" : "offline"}`}><i/>{mode === "incomplete" ? "模型配置不全" : mode === "spark" ? "星火直连" : mode === "nexent" ? "Nexent 智能体" : mode === "simulator" ? "本地规则引擎" : "服务未连接"}</span>
@@ -219,7 +219,7 @@ export function App() {
       </aside>
       <div className="app-shell">
         <Header identity={identity} onLogout={logout} route={route}/>
-        <div className="strip" role="note"><span><i/>{NOTICE}</span><span>SIMULATION</span></div>
+        <div className="strip" role="note"><span><i/>{NOTICE}</span></div>
         <nav className="mobile-nav" aria-label="主导航">{groups.flatMap((g) => g.items).map(link)}</nav>
         <main className="content" id="main">{page}</main>
       </div>
@@ -231,7 +231,11 @@ function TeachingOverview({ local }: { local: boolean }) {
   const [counts, setCounts] = useState<Record<string, number>>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (local) get<{ counts: Record<string, number> }>("/api/teacher/todo").then(r => setCounts(r.counts)).catch(() => setFailed(true));
+    let active = true;
+    get<{ counts: Record<string, number> }>("/api/teacher/todo")
+      .then(r => { if (active) setCounts(r.counts); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
   }, [local]);
   const links: [IconName, string, string, string][] = [
     ["classes", "班级与任务", "组织课程、维护名单和布置任务", "classes"],
@@ -241,10 +245,10 @@ function TeachingOverview({ local }: { local: boolean }) {
     ["feedback", "反馈复核", "核对教学反馈与发布状态", "feedback"],
   ];
   return <div className="stack-lg"><div className="page-title"><h1>教学总览</h1></div>
-    {local && <div className="overview-banner"><Icon name="todo" size={34}/><div><h3>待办中心</h3>
+    <div className="overview-banner"><Icon name="todo" size={34}/><div><h3>待办中心</h3>
       {counts ? `还有 ${Object.values(counts).reduce((x,y) => x+y,0)} 项教学待办` : failed ? "待办统计暂不可用" : "正在读取待办…"}</div>
-      <button className="btn btn-primary" onClick={() => navigate("/teacher/todo")}>查看待办</button></div>}
+      <button className="btn btn-primary" onClick={() => navigate(local ? "/teacher/todo" : "/teacher/dashboard")}>查看待办</button></div>
     <div className="overview-links">{links.filter(l => local || l[3] !== "classes").map(([icon, title, detail, path]) =>
-      <button key={path} onClick={() => navigate("/teacher/" + path)}><Icon name={icon} size={28}/><strong>{title}</strong><span>{detail}</span></button>)}</div>
+      <button key={path} onClick={() => navigate("/teacher/" + path)}><Icon name={icon} size={26}/><strong>{title}</strong><span>{detail}</span><Icon name="chevron" size={18}/></button>)}</div>
   </div>;
 }
