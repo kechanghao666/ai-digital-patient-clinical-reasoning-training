@@ -275,7 +275,9 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
         r"(吃|用|服)(过|了)?(什么|哪些|啥)药", question
     ):
         return "药" in fragment.content
-    if set(question_intents) == {"accompany"} and fact.field == "伴随症状" and re.search(
+    if topics == {"character"} and fact.field == "疼痛性质" and re.search(r"持续性|间歇性|阵发性", content):
+        return True
+    if set(question_intents) == {"accompany"} and fact.field in {"伴随症状", "消化道症状"} and re.search(
         r"(别的|其他|其它|什么)(感觉|不舒服|症状)", question
     ):
         return True

@@ -694,11 +694,21 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
     return [], "unknown"
 
 
+MISSING_DETAILS = (
+    (r"畏寒|怕冷|寒战|发冷|打寒颤", "冷不冷这点，我当时没太留意。"),
+    (r"口|嘴", "嘴里干不干，我还真没注意。"),
+    (r"吐", "您问具体几次啊？我没数过，说不准。"),
+    (r"平躺|躺下|躺着|平卧", "躺下和坐着有什么区别，我没特意比较过。"),
+)
+
+
 def non_fact_reply(question: str, kind: str) -> str | None:
     """Fixed, fact-free patient reply for a turn without disclosed facts (None = generic fallback)."""
     if kind == "social":
         return SOCIAL_REPLIES.get(social_intent(question) or "")
     if kind == "unconfigured":
+        if detail_requirement(question):
+            return next((line for pattern, line in MISSING_DETAILS if re.search(pattern, question)), UNCONFIGURED_REPLY)
         return UNCONFIGURED_REPLY
     if kind == "time_not_recorded":
         return "具体是什么时候发现的我说不准。"

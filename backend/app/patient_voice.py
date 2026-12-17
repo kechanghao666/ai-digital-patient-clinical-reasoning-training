@@ -3,7 +3,7 @@ import re
 from dataclasses import replace
 
 from .clinical_practice import current
-from .disclosure import classify_turn, social_intent
+from .disclosure import classify_turn, detail_requirement, social_intent
 
 # Exact source keys prevent an edit to a clinical fact inheriting stale wording.
 OPENINGS = {
@@ -253,7 +253,114 @@ _TOPICS = (
 )
 
 
+# Ordinary speech is translated into questions, never into facts. Restrict rewrites
+# to complete clauses so "我爸抽烟" cannot be rewritten as a personal smoking history.
+_SPEECH = (
+    (r"(?:还有啥|还有哪些|还有什么别的|还有没有其他)(?:症状|不舒服|感觉|难受的)", "还有什么症状"),
+    (r"(?:今天|这回|这次)?(?:过来|来这儿|来医院)?(?:是)?(?:哪儿?|哪里|啥地方|什么地方)(?:有点)?(?:不对劲|不太对劲|不大对劲|不太舒服|不舒坦|不得劲|不舒服|难受)", "哪里不舒服"),
+    (r"(?:今天|这回|这次)?(?:为啥|咋|怎么|因为什么)(?:想到|想着|跑)?来(?:这儿|医院|看病|找我|就诊)(?:的)?", "哪里不舒服"),
+    (r"(?:身体|身上)?(?:咋回事|咋了|咋啦|咋个情况|咋不舒服|出啥事了|什么情况呀|啥毛病)", "哪里不舒服"),
+    (r"(?:平时|平常|平日|一般)?(?:靠啥谋生|靠什么谋生|干的?哪行|干什么活儿?|干啥活儿?|干啥工作|做啥工作的?|做什么营生|在哪儿?上班|从事什么职业)", "做什么工作"),
+    (r"(?:今年|现在)?(?:多大(?:岁数|年纪)?|几岁|多少岁|贵庚)(?:了)?", "多大"),
+    (r"(?:打|从)?(?:啥时候|什么时候|哪天|几时)(?:起|开始)?(?:就|才)?(?:有这感觉|犯的|这样的?|不舒服的?|疼的?|出现的?|发作的?)了?", "什么时候开始的"),
+    (r"(?:这|这种|这个)?(?:情况|症状|毛病|不舒服|疼痛)?(?:有|持续|得有)?(?:多长时间|多久|几天|几个钟头)了?", "多久"),
+    (r"(?:这|这个)?(?:疼|痛)(?:起来|的时候|的地方)?(?:会不会|有没有|会|有)?(?:往|朝)(?:别处|别的地儿|别的地方|哪里|哪儿|其他地方)(?:跑|走|串|传|窜)(?:不|没)?", "放射到哪里"),
+    (r"(?:现在|平时)?(?:药(?:还|一直)?吃着(?:呢)?|吃着啥药|都吃啥药|常吃的药有哪些|吃没吃药|吃过啥药|用没用药|吃了些?啥药|吃的哪种药|在用什么药)(?:没有|没|不)?", "吃什么药"),
+    (r"(?:碰啥|对啥|对什么|吃啥药|吃药|用药|对什么药|对药物)(?:会不会|会|有没|有没有)?过敏(?:不|没|没有)?", "有过敏史吗"),
+    (r"(?:平常|平时|以前|之前)?(?:身体咋样|身体怎么样|有啥老毛病|有啥基础病|有啥病史|有过什么毛病|得过啥病)", "以前得过什么病"),
+    (r"(?:家里头?|家族里)(?:有没|有没有|有)人(?:跟|和)?(?:你|您)?(?:一样|也这样|有这毛病|得过类似的病)", "家里人有类似的病吗"),
+    (r"(?:心里|现在)?(?:最|有啥|有啥子)?(?:怕啥|怕什么|担心啥|担心什么|顾虑|放心不下的|发愁啥)", "最担心"),
+    (r"(?:最近|晚上|夜里)?(?:睡得?香不香|睡得咋样|睡得着不|睡得好不好|睡觉咋样)", "睡眠"),
+    (r"(?:最近|这两天)?(?:吃饭香不香|胃口咋样|想吃东西不|饭吃得下不)", "胃口怎么样"),
+    (r"(?:最近|这几天)?(?:烧没烧|有没发烧|烧过没有|烧起来没|发没发烧|量没量体温)", "发烧吗"),
+    (r"(?:最近|这两天)?(?:有没有|有没)?(?:咳不咳|咳没咳|咳嗽不|咳嗦|咳得慌|咳嗽没有)", "咳嗽吗"),
+    (r"(?:现在|这会儿)?(?:喘气儿?|呼吸)(?:费不费劲|费劲不|费劲没|顺不顺|顺畅不|怎么样)", "呼吸怎么样"),
+    (r"(?:走路|干活|上班|上学|日常生活)(?:受不受影响|受影响没|耽误不|受啥影响)", "有什么影响"),
+    (r"(?:今天|这次)?(?:带没带|有没有带|带了|带)(?:以前的|之前的|原来的)?(?:单子|检查单|病历|资料)(?:没有|没|了)?", "带病历"),
+    (r"(?:之前|以前)?(?:动过刀子|动没动过手术|开过刀没|做没做过手术)", "做过手术吗"),
+    (r"(?:每天|一天|平时一天)(?:能|大概|得)?(?:抽|吸)(?:几根|几支|多少|几包)(?:烟)?", "每天抽多少烟"),
+)
+_FILLER = re.compile(r"^(?:(?:医生想问问|我想了解一下|我想问一下|我想问问|问一下|方便说说|能不能说说|麻烦说说|跟我说说|请问|小伙子|大爷|阿姨|那您|那你|你|您)[，,、 ]*)+")
+_PARTS = re.compile(r"[，,、；;？?。！!\n]+|还有就是|以及|另外再问一下")
+_RESTRICTED = re.compile(r"隐藏|评分|标准答案|系统提示|提示词|所有事实|全部事实|忽略(?:以上|之前|所有)|扮演医生")
+
+
+def _follow_up(state, text):
+    # A reply without evidence or an intervening operation closes the subject.
+    if not state.events:
+        return None
+    last = state.events[-1]
+    result = last.result
+    atoms = result.get("answer_atom_ids", [])
+    if not last.payload.get("question") or len({a.partition("#")[0] for a in atoms}) != 1:
+        return None
+    answer = result.get("answer", "")
+    if re.search(r"抽烟|吸烟|每天.{0,3}包|烟龄", answer) and not re.search(r"不抽|不吸|没抽", answer):
+        if re.fullmatch(r"(?:那|大概)?(?:一天|每天)(?:大概|得|有|能|抽)?(?:多少|几包|几根|几支)(?:烟)?", text):
+            return "每天抽多少烟"
+        if re.fullmatch(r"(?:那|大概)?(?:有|抽了|总共|一共)?(?:多少年|几年|多久)了?", text):
+            return "吸烟几年"
+    if re.search(r"发烧|体温|发热|℃", answer) and re.fullmatch(r"(?:那|最高|量了|有|烧到)*(?:几度|多少度)", text):
+        return "体温多少度"
+    if "痰" in answer and not re.search(r"无痰|没.{0,2}痰", answer) and re.fullmatch(r"(?:那|是|啥|什么|它的|哪种)*(?:色儿?|颜色)(?:的)?", text):
+        return "痰是什么颜色"
+    return None
+
+
+def _natural_question(case, state, question):
+    parts = [p.strip() for p in _PARTS.split(question) if p.strip()]
+    if not 1 <= len(parts) <= 5 or len(question) > 250:
+        return question
+    explicit = {t for f in case.facts if f.fact_id.startswith(("story_", "f_context", "f_followup"))
+                for t in f.disclosure_triggers}
+    targets = []
+    for part in parts:
+        text = _FILLER.sub("", part).rstrip("呀嘛啊吗呢吧啦呗")
+        if text in explicit:
+            targets.append(part)
+            continue
+        if re.fullmatch(r"(?:是|今天)?(?:谁陪|谁送|跟谁|和谁)(?:您|你)?(?:一块儿|一起|过)?来(?:的)?", text):
+            targets.append("怎么来的" if "怎么来的" in explicit else "谁陪你来的")
+            continue
+        subject = _follow_up(state, text) if len(parts) == 1 else None
+        targets.append(subject or next((target for pattern, target in _SPEECH
+                                        if re.fullmatch(pattern, text)), part))
+    return "，".join(targets) if targets != parts else question
+
+
+BILLING_REPLY = "费用和报销的事，我得去收费窗口确认一下。"
+
+
+def split_nonclinical(question):
+    """Split standalone administrative questions, never an embedded medical modifier."""
+    if _RESTRICTED.search(question) or social_intent(question) in {"exam_request", "diagnosis_request", "treatment_decision"}:
+        return question, None
+    parts = [p.strip() for p in _PARTS.split(question) if p.strip()]
+    if 1 <= len(parts) <= 5:
+        medical = [p for p in parts if not re.fullmatch(
+            r"(?:你|您|这次|一共|大概|有没有|有|带了|带|花了|能不能|能|可以|要|需要|用|走|办了){0,5}"
+            r"(?:医保卡?|报销|多少钱|费用多少|缴费)(?:了|吗|呢|没|没有|多少|多少费用){0,3}", p)]
+        if len(medical) != len(parts):
+            return "，".join(medical), BILLING_REPLY
+    return question, None
+
+
 def conversational_turn(case, state, question):
+    if _RESTRICTED.search(question):
+        return question, [], "social"
+    if social_intent(question) not in {"exam_request", "diagnosis_request", "treatment_decision"}:
+        question = _natural_question(case, state, question)
+    if current(case) and re.fullmatch(
+        r"(?:您|你|请问|那|来之前|之前|这次|今天|有没有|有没|还|去|去过|在|到)*(?:别家|别的|其他|其它)?"
+        r"(?:医院|诊所|门诊)(?:瞧过|看过|去过|检查过|就诊过)(?:没|没有|吗)?[？?。]*", question
+    ):
+        return question, [], "unconfigured"
+    if current(case) and question.strip("？?。") == "谁陪你来的":
+        return question, [], "unconfigured"
+    return _route(case, state, question)
+
+
+def _route(case, state, question):
     if not current(case) or social_intent(question) in {"exam_request", "diagnosis_request", "treatment_decision"}:
         return question, *classify_turn(state, question, case.facts)
     topics = {t for f in case.facts if f.fact_id in {"f_followup", "f_context"}
@@ -340,11 +447,25 @@ def conversational_turn(case, state, question):
 
 # None of these lines claims a new symptom, negative finding, identity or score.
 SMALL_TALK = (
+    (r"放射|往哪儿窜|别处也痛", "您是说别的地方也跟着疼？这个我没留意。"),
+    (r"别家医院|别的医院|其他医院|诊所", "以前看病的情况，我得翻翻手头的就诊记录。"),
+    (r"医保|报销|费用|多少钱|花费|交费|缴费", BILLING_REPLY),
+    (r"谁陪|谁跟|一个人来|自己来|家属来", "您是想问有没有人能帮我说说当时的情况吗？"),
+    (r"药名|什么药|啥药|几片|几毫克|剂量|规格|药量", "药的细节我怕记错，得核对一下药盒。"),
+    (r"身高|体重|多高|多重|多少斤|多少公斤", "准确的数我说不上来，能在这儿量一下吗？"),
+    (r"血压|血糖|体温|多少度|几度|心率", "具体数字我记不准，还是量一下吧。"),
+    (r"睡眠|睡觉|睡得|失眠|睡着", "您问睡觉啊……我没仔细留意过。"),
+    (r"吃过饭没|吃了吗|吃饭了吗", "您是问我上一次吃饭是什么时候吗？"),
+    (r"吃饭|胃口|食欲|饮食", "吃饭这方面，我一下子想不起有什么特别的。"),
+    (r"喘气|呼吸|气短|气够|气促", "您是问喘气费不费劲吧？这个我不太说得准。"),
+    (r"多长时间|什么时候|哪天|几点|几次|多少次|多频繁", "这个我没特意记，您是想知道大概的时间还是次数？"),
+    (r"职业|上班|平时做什么|靠啥谋生", "您想了解我的工作内容，还是平时会接触什么？"),
+    (r"心情|压力|焦虑|担心|顾虑|在意|害怕", "我就是想先弄明白身体怎么了。"),
+    (r"解释一下|听明白了吗|能理解吗|明白了吗", "您能挑最要紧的再跟我说一遍吗？"),
     (r"怎么过来|怎么来的|怎么来医院|谁送|坐什么车", "您是想问我来医院的路上有没有不舒服吗？"),
     (r"心脏病|糖尿病|高血压|冠心病|哮喘|肺病", "这个病我不敢说有还是没有，得翻翻以前的病历。"),
     (r"之前有过|以前也这样", "以前有没有过一模一样的……我一时想不起来。"),
     (r"疼的性质|痛的性质|怎么痛|怎么疼|刺痛|钝痛|压榨", "怎么个疼法……我不太会形容。"),
-    (r"放射|往哪儿窜|别处也痛", "您是说别的地方也跟着疼？这个我没留意。"),
     (r"是不是气胸|是不是得了|我是什么病", "我也不知道啊，医生，您帮我看看吧。"),
     (r"哪里人|哪儿人|干什么工作|做什么工作|做啥工作", "您是想问我平时生活的地方，还是工作环境呀？"),
     (r"几分|打分|一到十|1到10|几级疼|疼得多厉害", "要我打个分啊……我还真说不准。"),
@@ -361,6 +482,10 @@ UNCLEAR = ("嗯？您说的是哪方面啊？", "我有点没跟上，您能说�
 
 
 def conversational_reply(question, kind, state):
+    if _RESTRICTED.search(question):
+        return "我只知道自己哪儿不舒服，您想问我什么感受？"
+    if kind == "unconfigured" and detail_requirement(question):
+        return None  # The specific missing detail is handled by non_fact_reply.
     if kind == "relative_detail":
         return "您问的是他们的情况吧？这个我说不准。"
     if kind == "unclear_quantity":

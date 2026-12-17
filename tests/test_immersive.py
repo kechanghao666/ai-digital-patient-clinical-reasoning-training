@@ -138,7 +138,8 @@ def test_conversational_subject_and_switches(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "MACHINE", StateMachine(store, api.repository))
     save_department_config(tmp_path / "department-catalog.json", set(DEPARTMENT_NAMES), set(SUBSPECIALTY_NAMES), "test")
     for case_id, turns in {
-        "0405": [("打的什么球？", "羽毛球"), ("你爸做什么工作？", None), ("你平时干啥的", "大三")],
+        "0405": [("打的什么球？", "羽毛球"), ("谁陪你来的？", "球友"),
+                 ("来之前去别家医院瞧过没？", None), ("你爸做什么工作？", None), ("你平时干啥的", "大三")],
         "0503": [("流了多少？", None), ("还有什么症状", "出血"), ("流了多少？", "一点"),
                  ("疼在什么地方？", "右下腹"), ("量大不大？", None)],
         "20": [("心脏扑通扑通的，齐不齐？", "挺齐"), ("以前也这样吗", "以前"), ("持续了多久", "几分钟")],

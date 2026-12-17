@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from .disclosure import CLARIFY_REPLY, CLARIFY_TOPIC_REPLY, DONE_REPLY, TREATMENT_DECISION_REPLY
+from .disclosure import MISSING_DETAILS, CLARIFY_REPLY, CLARIFY_TOPIC_REPLY, DONE_REPLY, TREATMENT_DECISION_REPLY
 from .models import CaseDefinition, Fact
 from .patient_voice import SMALL_TALK, UNCLEAR
 from .patient_answers import FactFragment, render_fragments, select_answer_fragments
@@ -11,7 +11,10 @@ from .patient_answers import FactFragment, render_fragments, select_answer_fragm
 FALLBACK_ANSWER = "我不太确定您的问题，能否换一种方式询问？"
 # Fixed, fact-free replies the backend may use when no fact is disclosed (see disclosure.py).
 NON_FACT_REPLIES = frozenset({
+    "我只知道自己哪儿不舒服，您想问我什么感受？",
+    *(line for _, line in MISSING_DETAILS),
     *UNCLEAR, *(line for _, line in SMALL_TALK),
+    "您问的是他们的情况吧？这个我说不准。", "您是说什么的量？",
     "医生您好。", "好的，谢谢医生。", "这个我也不清楚，得请医生帮我看看。", "这个我没太注意，说不好。", "检查结果我不清楚，您看看报告吧。",
     "具体是什么时候发现的我说不准。",
     CLARIFY_REPLY, CLARIFY_TOPIC_REPLY, DONE_REPLY, TREATMENT_DECISION_REPLY,
