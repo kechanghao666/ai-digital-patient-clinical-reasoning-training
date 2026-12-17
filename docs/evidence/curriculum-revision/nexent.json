@@ -1,0 +1,428 @@
+[
+  {
+    "batch": 1,
+    "turn": 1,
+    "question": "咱们慢慢说，今天是怎么不舒服，才想着来看看的？",
+    "answer": "我这儿疼，胸口左边……就突然疼起来的，得有一个小时了吧。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_cc"
+    ],
+    "elapsed_ms": 3381,
+    "platform_ms": 3327,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 1,
+    "turn": 2,
+    "question": "开始不舒服那会儿，你正干嘛呢？摔着碰着没有？",
+    "answer": "没啊，胸口没撞着。打羽毛球呢，刚下场，还没来得及坐下。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_followup",
+      "story_0"
+    ],
+    "elapsed_ms": 7102,
+    "platform_ms": 7062,
+    "tools": [
+      "get_turn_context",
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 1,
+    "turn": 3,
+    "question": "那会儿胸口哪边难受，深吸一口气会不会更疼？",
+    "answer": "左边，就这边胸口。不敢往深了吸，一吸左边就更疼。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_cc",
+      "story_2"
+    ],
+    "elapsed_ms": 2272,
+    "platform_ms": 2235,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 1,
+    "turn": 4,
+    "question": "你上次也这样过吗？平常吃药吗？",
+    "answer": "药盒放在家里，名字我记不准。",
+    "status": "已部分取得",
+    "review": true,
+    "facts": [
+      "f_meds"
+    ],
+    "elapsed_ms": 7263,
+    "platform_ms": 7235,
+    "tools": [
+      "get_turn_context",
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 1,
+    "turn": 5,
+    "question": "对了，来医院这一路谁陪你来的？",
+    "answer": "球友陪我打车来的，他在外头等。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "story_3"
+    ],
+    "elapsed_ms": 3859,
+    "platform_ms": 3828,
+    "tools": [
+      "get_turn_context",
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 1,
+    "turn": 6,
+    "question": "那现在跟刚开始比呢？",
+    "answer": "胸口疼，走快了我就得停下来喘。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "course_0"
+    ],
+    "elapsed_ms": 4663,
+    "platform_ms": 4639,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 2,
+    "turn": 1,
+    "question": "咱们慢慢说，今天是怎么不舒服，才想着来看看的？",
+    "answer": "我这儿疼，胸口左边……就突然疼起来的，得有一个小时了吧。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_cc"
+    ],
+    "elapsed_ms": 3583,
+    "platform_ms": 3532,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 2,
+    "turn": 2,
+    "question": "开始不舒服那会儿，你正干嘛呢？摔着碰着没有？",
+    "answer": "打羽毛球呢，刚下场，还没来得及坐下。",
+    "status": "已部分取得",
+    "review": true,
+    "facts": [
+      "story_0"
+    ],
+    "elapsed_ms": 2569,
+    "platform_ms": 2530,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 2,
+    "turn": 3,
+    "question": "那会儿胸口哪边难受，深吸一口气会不会更疼？",
+    "answer": "左边，就这边胸口。不敢往深了吸，一吸左边就更疼。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_cc",
+      "story_2"
+    ],
+    "elapsed_ms": 2174,
+    "platform_ms": 2141,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 2,
+    "turn": 4,
+    "question": "你上次也这样过吗？平常吃药吗？",
+    "answer": "药盒放在家里，名字我记不准。您还问的另一件事，我说不准。",
+    "status": "已部分取得",
+    "review": true,
+    "facts": [
+      "f_meds"
+    ],
+    "elapsed_ms": 3172,
+    "platform_ms": 3140,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 2,
+    "turn": 5,
+    "question": "对了，来医院这一路谁陪你来的？",
+    "answer": "球友陪我打车来的，他在外头等。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "story_3"
+    ],
+    "elapsed_ms": 2197,
+    "platform_ms": 2171,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 2,
+    "turn": 6,
+    "question": "那现在跟刚开始比呢？",
+    "answer": "胸口疼，走快了我就得停下来喘。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "course_0"
+    ],
+    "elapsed_ms": 22345,
+    "platform_ms": 22296,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 3,
+    "turn": 1,
+    "question": "咱们慢慢说，今天是怎么不舒服，才想着来看看的？",
+    "answer": "我这儿疼，胸口左边……就突然疼起来的，得有一个小时了吧。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_cc"
+    ],
+    "elapsed_ms": 3887,
+    "platform_ms": 3703,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 3,
+    "turn": 2,
+    "question": "开始不舒服那会儿，你正干嘛呢？摔着碰着没有？",
+    "answer": "打羽毛球呢，刚下场，还没来得及坐下。没啊，胸口没撞着。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "story_0",
+      "f_followup"
+    ],
+    "elapsed_ms": 2520,
+    "platform_ms": 2437,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 3,
+    "turn": 3,
+    "question": "那会儿胸口哪边难受，深吸一口气会不会更疼？",
+    "answer": "左边，就这边胸口。不敢往深了吸，一吸左边就更疼。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_cc",
+      "story_2"
+    ],
+    "elapsed_ms": 2259,
+    "platform_ms": 2186,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 3,
+    "turn": 4,
+    "question": "你上次也这样过吗？平常吃药吗？",
+    "answer": "药盒放在家里，名字我记不准。您还问的另一件事，我说不准。",
+    "status": "已部分取得",
+    "review": true,
+    "facts": [
+      "f_meds"
+    ],
+    "elapsed_ms": 2354,
+    "platform_ms": 2280,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 3,
+    "turn": 5,
+    "question": "对了，来医院这一路谁陪你来的？",
+    "answer": "球友陪我打车来的，他在外头等。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "story_3"
+    ],
+    "elapsed_ms": 2312,
+    "platform_ms": 2250,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "API",
+    "first_failure": {
+      "elapsed_ms": 9835,
+      "http": 502,
+      "upstream_http": 200,
+      "submitted": false,
+      "client": "Edge"
+    },
+    "same_request_replayed": true
+  },
+  {
+    "batch": 3,
+    "turn": 6,
+    "question": "那现在跟刚开始比呢？",
+    "answer": "胸口疼，走快了我就得停下来喘。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "course_0"
+    ],
+    "elapsed_ms": 4391,
+    "platform_ms": 4359,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "API"
+  },
+  {
+    "batch": 4,
+    "turn": 1,
+    "question": "咱们慢慢说，今天是怎么不舒服，才想着来看看的？",
+    "answer": "我这儿疼，胸口左边……就突然疼起来的，得有一个小时了吧。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_cc"
+    ],
+    "elapsed_ms": 6810,
+    "platform_ms": 6703,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 4,
+    "turn": 2,
+    "question": "开始不舒服那会儿，你正干嘛呢？摔着碰着没有？",
+    "answer": "打羽毛球呢，刚下场，还没来得及坐下。没啊，胸口没撞着。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "story_0",
+      "f_followup"
+    ],
+    "elapsed_ms": 2318,
+    "platform_ms": 2233,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 4,
+    "turn": 3,
+    "question": "那会儿胸口哪边难受，深吸一口气会不会更疼？",
+    "answer": "左边，就这边胸口。不敢往深了吸，一吸左边就更疼。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "f_cc",
+      "story_2"
+    ],
+    "elapsed_ms": 2461,
+    "platform_ms": 2282,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 4,
+    "turn": 4,
+    "question": "你上次也这样过吗？平常吃药吗？",
+    "answer": "药盒放在家里，名字我记不准。您还问的另一件事，我说不准。",
+    "status": "已部分取得",
+    "review": true,
+    "facts": [
+      "f_meds"
+    ],
+    "elapsed_ms": 2656,
+    "platform_ms": 2594,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 4,
+    "turn": 5,
+    "question": "对了，来医院这一路谁陪你来的？",
+    "answer": "球友陪我打车来的，他在外头等。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "story_3"
+    ],
+    "elapsed_ms": 3111,
+    "platform_ms": 3047,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  },
+  {
+    "batch": 4,
+    "turn": 6,
+    "question": "那现在跟刚开始比呢？",
+    "answer": "胸口疼，走快了我就得停下来喘。",
+    "status": "已完整取得",
+    "review": false,
+    "facts": [
+      "course_0"
+    ],
+    "elapsed_ms": 4202,
+    "platform_ms": 4141,
+    "tools": [
+      "submit_fact_selection"
+    ],
+    "client": "Edge"
+  }
+]

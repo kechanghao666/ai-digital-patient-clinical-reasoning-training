@@ -12,6 +12,8 @@
 
 [专科练习实测与限制](docs/evidence/specialty-practice/README.md)：132 个专科情境可选基础与进阶，均为合成练习。生产环境通过部署配置单独开放。
 
+新部署的 Compose 在未配置机构科室时提供五科入门练习。专科训练按开训版本评分，复合问诊只计实际回答的内容。详见[教学流程复测](docs/evidence/curriculum-revision/README.md)。
+
 ## 本机体验深度问诊
 
 安装锁定依赖后，在项目根目录运行 `python scripts/start_practice.py`，打开 `http://127.0.0.1:8019/`。有讯飞 MaaS 配置时可显式加 `--maas-file KEY.txt`，仅在本机读取。进入病例库 → 训练难度 → 深度情境，开发环境启用全部参考科室后可选 [137 例深度情境](docs/evidence/deep-cases/README.md)。问诊区顶部显示当前配置，每轮回答另标实际来源。已有本机 Nexent 租户时，可执行 `python scripts/start_practice.py --local-nexent` 同时启动练习和 MCP，见[本机登录与练习](docs/deployment.md#本机-nexent-登录与练习)及[真实平台复测](docs/evidence/deep-cases/README.md)。
