@@ -2,11 +2,41 @@ services:
   clinical:
     build: .
     environment:
+      NEXENT_MODE: ${NEXENT_MODE:-auto}
+      NEXENT_BASE_URL: ${NEXENT_BASE_URL:-}
+      SPARK_CHAT_API_KEY: ${SPARK_CHAT_API_KEY:-}
+      NEXENT_API_KEY: ${NEXENT_API_KEY:-}
+      NEXENT_PATIENT_AGENT: ${NEXENT_PATIENT_AGENT:-}
+      NEXENT_PATIENT_AGENT_SINGLE: ${NEXENT_PATIENT_AGENT_SINGLE:-}
+      NEXENT_FEEDBACK_AGENT: ${NEXENT_FEEDBACK_AGENT:-}
+      NEXENT_PATIENT_PROTOCOL: ${NEXENT_PATIENT_PROTOCOL:-single}
+      NEXENT_FEEDBACK_PROTOCOL: ${NEXENT_FEEDBACK_PROTOCOL:-compact}
+      NEXENT_CHAT_MODEL_ID: ${NEXENT_CHAT_MODEL_ID:-}
+      NEXENT_SPARK_NONE_ID: ${NEXENT_SPARK_NONE_ID:-}
+      NEXENT_SPARK_LOW_ID: ${NEXENT_SPARK_LOW_ID:-}
+      NEXENT_SPARK_HIGH_ID: ${NEXENT_SPARK_HIGH_ID:-}
+      TEACHER_MAAS_PRESET: ${TEACHER_MAAS_PRESET:-0}
+      PHASE2_API_KEY: ${PHASE2_API_KEY:-}
       APP_SYNTHETIC_PRACTICE: ${APP_SYNTHETIC_PRACTICE:-0}
     ports:
       - "127.0.0.1:8180:8000"
     volumes:
       - clinical-data:/srv/data
     restart: unless-stopped
+  trusted-tools:
+    profiles: [nexent]
+    build: .
+    command: ["python", "-m", "app.mcp_server"]
+    environment:
+      MCP_SERVICE_TOKEN: ${MCP_SERVICE_TOKEN:-}
+      MCP_HOST: 0.0.0.0
+      MCP_TRANSPORT: ${MCP_TRANSPORT:-streamable-http}
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - clinical-data:/srv/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8765),3).close()"]
+    restart: on-failure:3
 volumes:
   clinical-data:

@@ -3,7 +3,7 @@ FROM ${PYTHON_IMAGE}
 WORKDIR /srv/clinical
 COPY requirements.lock .
 RUN python -m pip install --no-cache-dir --require-hashes -r requirements.lock
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/srv/clinical/backend APP_DATA_DIR=/srv/data APP_AUTH_MODE=local APP_ENV=production NEXENT_MODE=simulator
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/srv/clinical/backend APP_DATA_DIR=/srv/data APP_AUTH_MODE=local APP_ENV=production NEXENT_MODE=auto
 RUN groupadd -g 10001 clinical && useradd -M -u 10001 -g clinical clinical && mkdir -p /srv/data && chown 10001:10001 /srv/data
 COPY backend/app backend/app
 COPY cases cases

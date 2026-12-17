@@ -96,7 +96,7 @@ def build_router(get_repository: Callable, get_cases: Callable, get_accounts: Ca
                                       f"规则评分无法自动判定：{names_of_items}"
                                       if names_of_items else "规则评分存在待复核项"))
             stored = get_feedback_store().effective(state.session_id, state.owner_id)
-            if stored is not None and stored.get("source") == "nexent":
+            if stored is not None and stored.get("source") in {"nexent", "spark"}:
                 entries.append(_entry("feedback_pending", state, person, names,
                                       "模型反馈草稿待教师复核后发布"))
         entries.sort(key=lambda entry: (KINDS.index(entry["kind"]), -(entry["created_at"] or 0)))

@@ -10,4 +10,5 @@
 !scripts/manage_accounts.py
 !scripts/configure_department_catalog.py
 !scripts/turn_stats.py
+!scripts/deployment_preflight.py
 !scripts/backup_restore.py

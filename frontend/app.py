@@ -555,6 +555,8 @@ else:
             patient_mode = service_health.get("patient_adapter")
             if patient_mode == "simulator":
                 st.caption("本地规则模拟 · 未连接大模型 · 回答来自病例已授权信息")
+            elif patient_mode == "spark":
+                st.caption("星火直连 · 回答仅限本病例已授权的信息")
             elif patient_mode == "nexent":
                 st.caption("Nexent 患者智能体 · 回答仅限本病例已授权的信息")
             else:
@@ -814,7 +816,7 @@ else:
                 if generated:
                     feedback_cache[state["session_id"]] = generated
             shown = feedback_cache.get(state["session_id"])
-            if shown and shown.get("source") == "nexent":
+            if shown and shown.get("source") in {"spark", "nexent"}:
                 st.warning("模型反馈草稿已生成，待教师复核后展示。请将训练编号提供给教师，复核后点击刷新。")
                 shown = None
             if shown:

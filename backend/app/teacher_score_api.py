@@ -17,6 +17,14 @@ from .storage import ConcurrentUpdateError, SessionRepository
 from .teacher_scope import require_teacher_student
 
 
+def _direct_receipt(trace: dict) -> dict:
+    """Project only validated response metadata; keep the request digest private."""
+    if trace.get("provider") != "spark" or not trace.get("real_platform") or not trace.get("provider_request_id"):
+        return {}
+    return {"receipt": {key: trace[key] for key in ("model", "effort", "elapsed_ms", "total_tokens", "priority_stage")
+                        if key in trace}}
+
+
 def _effective_config_summary(state, conditions: dict | None, feedback_trace: dict | None,
                               feedback: dict | None) -> dict:
     """Selected-at-start vs actually-effective config, split by evidence type.
@@ -44,6 +52,7 @@ def _effective_config_summary(state, conditions: dict | None, feedback_trace: di
             "source": adapter.get("source") or "当时未记录",
             "real_platform": trace.get("real_platform", False if adapter.get("source") == "simulator" else None),
             "tool_calls": tool_calls,
+            **_direct_receipt(trace),
         })
     sources = sorted({request["source"] for request in requests})
     trace = feedback_trace or {}
@@ -68,7 +77,7 @@ def _effective_config_summary(state, conditions: dict | None, feedback_trace: di
             "requests": requests,
             "sources": sources or ["无问诊请求记录"],
             "notice": (
-                "每次问诊只记录适配器来源与工具调用回执，不包含供应商返回的型号字段。"
+                "星火直连核对型号与推理档后保存请求摘要；Nexent 记录适配器来源与工具调用回执，不包含供应商返回的型号字段。"
                 "模拟器请求未调用真实供应商。"
             ),
         },
@@ -77,8 +86,9 @@ def _effective_config_summary(state, conditions: dict | None, feedback_trace: di
             "source": (feedback or {}).get("source") or "当时未记录",
             "real_platform": feedback_real,
             "tool_calls": feedback_calls,
+            **_direct_receipt(trace),
             "notice": (
-                "反馈回执只证明平台调用与工具是否成功，不含供应商型号。"
+                "星火直连选择讲评重点，核对型号与档位；Nexent 回执只证明平台调用与工具是否成功。"
                 if feedback_real is not None else "缺少平台调用回执。"
             ),
         },
@@ -149,7 +159,7 @@ def build_router(get_repository: Callable[[], SessionRepository], get_cases: Cal
         reviews = get_runtime().score_reviews.list(session_id, owner_id)
         feedback = get_runtime().feedback_store.get(session_id, owner_id)
         model_comments = {item["stage"]: item.get("comment", "") for item in feedback["items"]} if (
-            feedback and feedback.get("source") == "nexent") else {}
+            feedback and feedback.get("source") in {"nexent", "spark"}) else {}
         # Frozen exam conditions + per-request effective config, for the teacher to reconstruct
         # what this training actually ran with. Missing records show "当时未记录", never
         # inferred from today's defaults; reading never triggers a re-score.

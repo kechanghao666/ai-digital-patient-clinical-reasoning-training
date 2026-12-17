@@ -467,6 +467,8 @@ class FeedbackService:
             if self.settings.uses_nexent:
                 items, source, trace = self._from_nexent(
                     state, case, request_id, effort or self.settings.default_effort())
+            elif self.settings.mode == "spark":
+                items, source, trace = self._from_spark(state, case)
             elif self.settings.mode == "simulator":
                 items, source, trace = self._from_local_rules(state, case)
             else:
@@ -634,7 +636,30 @@ class FeedbackService:
             raise FeedbackUnavailable("invalid_feedback", "反馈未通过校验，请稍后重试")
         return checked, "nexent", trace
 
-    # ------------------------------------------------------------ deterministic path
+    def _from_spark(self, state, case):
+        # Model sets a coaching priority, never scores or invents event references.
+        from .spark_direct import choose
+        items, _, _ = self._from_local_rules(state, case)
+        gaps = {i.stage for i in state.score_snapshot.items if i.score < i.max_score}
+        candidates = [item for item in items if item["stage"] in gaps] or items
+        try:
+            selected, trace = choose(self.settings,
+                "请从以下教学环节中选择最值得优先复盘的一项，重视决策风险、证据缺失与可改进性。只返回一个数字编号。",
+                [i["stage"] + "：" + i["improvement"] for i in candidates])
+        except NexentError as exc:
+            raise FeedbackUnavailable(exc.kind, "星火反馈未取得有效回执，请稍后重试") from None
+        focus = candidates[selected[0]]
+        trace["priority_stage"] = focus["stage"]
+        prefix = "建议优先复盘本环节。"
+        if len(focus["comment"]) + len(prefix) <= 600:
+            focus["comment"] = prefix + focus["comment"]
+        else:
+            focus["improvement"] = prefix + focus["improvement"][:300-len(prefix)]
+        checked = validate_feedback_items(items, state, case, self.knowledge)
+        if isinstance(checked, str):
+            raise FeedbackUnavailable("invalid_feedback", "反馈未通过校验，请教师复核")
+        return checked, "spark", trace
+
     def _from_local_rules(self, state: SessionState, case: CaseDefinition):
         snapshot = state.score_snapshot
         assert snapshot is not None

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT / "backend"))
 try:
-    from app.integration.config import LEVELS, effort_agents_from_env, validate_effort_agents
+    from app.integration.config import LEVELS, runtime_mode, effort_agents_from_env, validate_effort_agents
     from app.integration.selected_models import CHAT, TEACHER_MODELS, teacher_environment
 finally:
     sys.path.pop(0)
@@ -39,43 +39,53 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True,
     add("app_environment", app_env == "production" or (not strict_production and app_env == "development"),
         "production required" if strict_production else "development accepted for this preflight")
     add("authentication", auth_mode == "local", "local account authentication required; demo identity is not allowed")
-    add("model_mode", env.get("NEXENT_MODE", "simulator").strip().lower() == "nexent",
-        "NEXENT_MODE must be nexent; simulator does not call the model platform")
-
-    base_url = env.get("NEXENT_BASE_URL", "").strip()
     try:
-        parsed = urlsplit(base_url)
-        safe_url = (parsed.scheme in {"http", "https"} and bool(parsed.hostname) and not parsed.username
-                    and not parsed.password and not parsed.query and not parsed.fragment
-                    and parsed.port != 0 and not any(c.isspace() for c in base_url)
-                    and not re.search(r"/nb/v1/?$", parsed.path))
+        mode = runtime_mode(env)
     except ValueError:
-        safe_url = False
-    add("nexent_base_url", safe_url,
-        "HTTP(S) base URL without credentials/query; omit the /nb/v1 API suffix")
-    add("nexent_api_key", bool(env.get("NEXENT_API_KEY", "").strip()), "configured" if env.get("NEXENT_API_KEY", "").strip() else "missing")
-    patient_protocol = env.get("NEXENT_PATIENT_PROTOCOL", "dual").strip().lower() or "dual"
-    add("patient_protocol", patient_protocol in {"single", "dual"}, "single or dual")
-    patient_agent = env.get("NEXENT_PATIENT_AGENT", env.get("NEXENT_AGENT_NAME", "")).strip()
-    if patient_protocol == "single":
-        patient_agent = env.get("NEXENT_PATIENT_AGENT_SINGLE", "").strip() or patient_agent
-    add("patient_agent", bool(patient_agent), "published patient agent name required")
-    feedback_protocol = env.get("NEXENT_FEEDBACK_PROTOCOL", "review_tool").strip()
-    add("feedback_protocol", feedback_protocol in {"review_tool", "compact"}, "review_tool or compact")
-    add("feedback_agent", bool(env.get("NEXENT_FEEDBACK_AGENT", "").strip()),
-        "published feedback agent name required")
+        mode = "invalid"
+    direct = mode == "spark" and not selected_models
+    if direct:
+        add("model_mode", True, "Direct Spark; no Nexent acceptance implied")
+        add("spark_chat_key", bool(env.get("SPARK_CHAT_API_KEY", "").strip()), "SPARK_CHAT_API_KEY required")
+        patient_agent = ""
+    else:
+        add("model_mode", mode == "nexent",
+            "Use nexent or auto with a tenant key; simulator does not call the model platform")
 
-    token = env.get("MCP_SERVICE_TOKEN", "")
-    add("mcp_service_token", len(token.strip()) >= 16 and token == token.strip(),
-        "at least 16 characters without surrounding whitespace; value is never displayed")
-    try:
-        port = int(env.get("MCP_PORT", "8765"))
-        transport = env.get("MCP_TRANSPORT", "streamable-http")
-        add("mcp_listener", 1 <= port <= 65535 and bool(env.get("MCP_HOST", "127.0.0.1").strip())
-            and transport in {"streamable-http", "sse"},
-            "host and TCP port must be configured")
-    except ValueError:
-        add("mcp_listener", False, "MCP_PORT must be an integer from 1 to 65535")
+        base_url = env.get("NEXENT_BASE_URL", "").strip()
+        try:
+            parsed = urlsplit(base_url)
+            safe_url = (parsed.scheme in {"http", "https"} and bool(parsed.hostname) and not parsed.username
+                        and not parsed.password and not parsed.query and not parsed.fragment
+                        and parsed.port != 0 and not any(c.isspace() for c in base_url)
+                        and not re.search(r"/nb/v1/?$", parsed.path))
+        except ValueError:
+            safe_url = False
+        add("nexent_base_url", safe_url,
+            "HTTP(S) base URL without credentials/query; omit the /nb/v1 API suffix")
+        add("nexent_api_key", bool(env.get("NEXENT_API_KEY", "").strip()), "configured" if env.get("NEXENT_API_KEY", "").strip() else "missing")
+        patient_protocol = env.get("NEXENT_PATIENT_PROTOCOL", "dual").strip().lower() or "dual"
+        add("patient_protocol", patient_protocol in {"single", "dual"}, "single or dual")
+        patient_agent = env.get("NEXENT_PATIENT_AGENT", env.get("NEXENT_AGENT_NAME", "")).strip()
+        if patient_protocol == "single":
+            patient_agent = env.get("NEXENT_PATIENT_AGENT_SINGLE", "").strip() or patient_agent
+        add("patient_agent", bool(patient_agent), "published patient agent name required")
+        feedback_protocol = env.get("NEXENT_FEEDBACK_PROTOCOL", "review_tool").strip()
+        add("feedback_protocol", feedback_protocol in {"review_tool", "compact"}, "review_tool or compact")
+        add("feedback_agent", bool(env.get("NEXENT_FEEDBACK_AGENT", "").strip()),
+            "published feedback agent name required")
+
+        token = env.get("MCP_SERVICE_TOKEN", "")
+        add("mcp_service_token", len(token.strip()) >= 16 and token == token.strip(),
+            "at least 16 characters without surrounding whitespace; value is never displayed")
+        try:
+            port = int(env.get("MCP_PORT", "8765"))
+            transport = env.get("MCP_TRANSPORT", "streamable-http")
+            add("mcp_listener", 1 <= port <= 65535 and bool(env.get("MCP_HOST", "127.0.0.1").strip())
+                and transport in {"streamable-http", "sse"},
+                "host and TCP port must be configured")
+        except ValueError:
+            add("mcp_listener", False, "MCP_PORT must be an integer from 1 to 65535")
 
     positive_fields = {
         "NEXENT_CONNECT_TIMEOUT_S": "5", "NEXENT_FIRST_EVENT_TIMEOUT_S": "20",
@@ -148,18 +158,20 @@ def check_environment(env: Mapping[str, str], *, strict_production: bool = True,
     return checks
 
 
-def check_health(url: str) -> dict:
+def check_health(url: str, expected: str = "nexent") -> dict:
     try:
         with urlopen(url, timeout=3) as response:
             if response.status != 200:
                 return {"name": "live_health", "ok": False, "level": "error", "detail": "health endpoint did not return HTTP 200"}
             body = json.loads(response.read(65536))
-        ok = (isinstance(body, dict) and body.get("status") == "ok" and body.get("patient_adapter") == "nexent"
+        ok = (isinstance(body, dict) and body.get("status") == "ok" and body.get("patient_adapter") == expected
+              and ("role_configuration" not in body or
+                   body["role_configuration"] == {"patient": expected, "feedback": expected})
               and all(isinstance(body.get(key), str) and body[key].strip()
                       for key in ("patient_agent", "feedback_agent")))
         return {"name": "live_health", "ok": ok, "level": "ok" if ok else "error",
-                "detail": "running API reports Nexent mode and both agent names" if ok else
-                "health endpoint is alive but does not report the configured Nexent business path"}
+                "detail": "running API reports expected mode and both roles" if ok else
+                "health endpoint is alive but does not report the configured business path"}
     except (OSError, URLError, ValueError, TimeoutError):
         return {"name": "live_health", "ok": False, "level": "error", "detail": "health endpoint unavailable or invalid JSON"}
 
@@ -174,7 +186,8 @@ def main() -> int:
     args = parser.parse_args()
     checks = check_environment(os.environ, strict_production=not args.allow_development, selected_models=args.selected_models)
     if args.health_url:
-        checks.append(check_health(args.health_url))
+        expected = "spark" if any(c["name"] == "spark_chat_key" for c in checks) else "nexent"
+        checks.append(check_health(args.health_url, expected))
     print(json.dumps({"ok": all(item["ok"] or item["level"] == "warning" for item in checks),
                       "read_only": True, "checks": checks}, ensure_ascii=False, indent=2))
     return 0 if all(item["ok"] or item["level"] == "warning" for item in checks) else 1

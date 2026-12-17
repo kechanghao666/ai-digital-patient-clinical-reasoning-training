@@ -2,13 +2,25 @@ from __future__ import annotations
 
 import os
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .selected_models import teacher_environment
 
 ROOT = Path(__file__).resolve().parents[3]
 LEVELS = ("none", "low", "high")
+
+
+def runtime_mode(env):
+    mode = env.get("NEXENT_MODE", "").strip().lower() or "auto"
+    if mode not in {"auto", "nexent", "spark", "simulator"}:
+        raise ValueError("NEXENT_MODE must be auto, nexent, spark or simulator")
+    if mode != "auto":
+        return mode
+    # Once a tenant key is configured never silently turn an outage into simulation.
+    if env.get("NEXENT_API_KEY", "").strip():
+        return "nexent"
+    return "spark" if env.get("SPARK_CHAT_API_KEY", "").strip() else "simulator"
 
 
 def effort_agents_from_env(env):
@@ -91,13 +103,15 @@ class IntegrationSettings:
     # Each ID is a separately configured Nexent profile of the same Spark model.
     effort_profiles: tuple[tuple[str, int], ...] = ()
     chat_model_id: int | None = None
+    spark_key: str = field(default="", repr=False)
     effort_agents: tuple[tuple[str, str, str], ...] = ()
 
     @classmethod
     def from_env(cls) -> "IntegrationSettings":
         teacher = teacher_environment(os.environ)
         return cls(
-            mode=os.getenv("NEXENT_MODE", "simulator").strip().lower() or "simulator",
+            mode=runtime_mode(os.environ),
+            spark_key=os.getenv("SPARK_CHAT_API_KEY", "").strip(),
             nexent_base_url=os.getenv("NEXENT_BASE_URL", "").strip().rstrip("/"),
             nexent_api_key=os.getenv("NEXENT_API_KEY", ""),
             patient_agent_name=os.getenv("NEXENT_PATIENT_AGENT", os.getenv("NEXENT_AGENT_NAME", "")).strip(),
@@ -163,12 +177,26 @@ class IntegrationSettings:
             return self.patient_agent_single
         return self.patient_agent_name
 
+    def patient_mode(self):
+        return self.role_mode("patient")
+
+    def role_mode(self, role):
+        if self.mode == "spark":
+            return "spark" if self.spark_key else "incomplete"
+        if not self.uses_nexent:
+            return "simulator"
+        configured = (self.nexent_base_url, self.nexent_api_key,
+                      self.agent_for(role, self.default_effort()))
+        return "nexent" if all(value.strip() for value in configured) else "incomplete"
+
     def requested_model_id(self, effort: str | None) -> int | None:
         if not self.uses_nexent:
             return None
         return self.chat_model_id if effort is None else dict(self.effort_profiles).get(effort)
 
     def default_effort(self) -> str | None:
+        if self.mode == "spark":
+            return "none"
         return "none" if self.chat_model_id is None and "none" in self.efforts() else None
 
     def efforts(self) -> list[str]:
@@ -178,6 +206,9 @@ class IntegrationSettings:
     def agent_for(self, role: str, effort: str | None) -> str:
         if role not in ("patient", "feedback"):
             raise ValueError("Unknown teaching role")
+        if self.mode == "spark":
+            from .selected_models import CHAT
+            return CHAT
         for level, patient, feedback in self.effort_agents:
             if self.uses_nexent and level == effort:
                 return patient if role == "patient" else feedback

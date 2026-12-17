@@ -92,6 +92,9 @@ class IntegrationRuntime:
 
     def patient_adapter(self) -> PatientAdapter:
         settings = self.settings
+        if settings.mode == "spark":
+            from .spark_direct import SparkPatientAdapter
+            return SparkPatientAdapter(settings)
         if settings.mode == "simulator":
             return SimulatorPatientAdapter()
         if settings.mode == "nexent":

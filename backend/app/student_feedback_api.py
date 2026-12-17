@@ -57,9 +57,9 @@ def public_feedback(stored: dict[str, Any], state: SessionState, case: CaseDefin
     if isinstance(checked, str):
         raise HTTPException(status_code=409, detail="已存反馈不符合当前五环节与安全规则，请教师复核；原记录保持不变。")
     items, saved_entries = checked
-    if stored["source"] == "nexent":
+    if stored["source"] in {"nexent", "spark"}:
         return {
-            "source": "nexent", "review_status": "pending_teacher_review", "review_revision": 0,
+            "source": stored["source"], "review_status": "pending_teacher_review", "review_revision": 0,
             "items": [], "teaching_basis": [], "basis_status": stored["basis_status"],
             "notice": "模型反馈草稿已生成，待教师复核后展示。原封存评分仍可查看，请将训练编号提供给教师。",
         }

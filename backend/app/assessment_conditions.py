@@ -100,8 +100,8 @@ def model_descriptor_from_settings(settings) -> dict[str, Any]:
         "mode": settings.mode,
         "patient_agent_name": settings.agent_for("patient", settings.default_effort()),
         "feedback_agent_name": settings.agent_for("feedback", settings.default_effort()),
-        "patient_protocol": settings.patient_protocol,
-        "feedback_protocol": settings.feedback_protocol,
+        "patient_protocol": "direct" if settings.mode == "spark" else settings.patient_protocol,
+        "feedback_protocol": "direct" if settings.mode == "spark" else settings.feedback_protocol,
         "default_effort": settings.default_effort(),
         "default_model_id": settings.requested_model_id(settings.default_effort()),
         # Explicitly not recorded: base urls, keys, tokens, any auth header.
