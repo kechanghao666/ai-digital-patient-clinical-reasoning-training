@@ -127,7 +127,9 @@ const openTraining = async (page, sid) => {
   await page.getByLabel("问诊内容").waitFor();
   await page.waitForFunction((id) => document.body.innerText.includes(id.slice(0, 8)), sid);
 };
-const patientTexts = (page) => page.locator(PATIENT).allInnerTexts();
+// Source labels and nonverbal cues are outside the verbatim answer.
+const patientTexts = (page) => page.locator(PATIENT).evaluateAll(nodes =>
+  nodes.map(node => node.querySelector(".patient-answer")?.innerText ?? ""));
 const doctorTexts = (page) => page.locator(DOCTOR).allInnerTexts();
 const postResponse = (page, sid) => page.waitForResponse((response) =>
   response.request().method() === "POST" && new URL(response.url()).pathname === `/api/sessions/${sid}/ask`);
@@ -295,6 +297,36 @@ await scenario("post-failure", async (sequence) => {
     await setControl({ hang: 0 });
     await context.close();
   }
+});
+
+await scenario("queued-failure", async () => {
+  const sid = await createSession();
+  const { context, page } = await newPage();
+  const release = deferred(), seen = deferred();
+  const bodies = [];
+  try {
+    await openTraining(page, sid);
+    await page.route(`**/api/sessions/${sid}/ask`, async route => {
+      bodies.push(route.request().postDataJSON());
+      if (bodies.length > 1) return route.continue();
+      seen.resolve();
+      await release.promise;
+      await route.fulfill({ status: 504, contentType: "application/json", body: JSON.stringify({detail:"timeout"}) });
+    });
+    await clickSend(page, "有高血压吗");
+    await seen.promise;
+    const field = page.getByLabel("问诊内容");
+    await field.fill("有糖尿病吗");
+    await field.press("Enter");
+    await page.getByRole("button", { name: "待发送", exact:true }).waitFor();
+    release.resolve();
+    await page.getByRole("button", {name:"原样重试上一问"}).click();
+    await page.locator(PATIENT).waitFor();
+    await page.locator(".sync-note").waitFor({state:"detached"});
+    check("queued-failure", "原问题复用编号，排队中的下一问仍为草稿", bodies.length === 2
+      && bodies[0].request_id === bodies[1].request_id && bodies[1].question === "有高血压吗"
+      && await field.inputValue() === "有糖尿病吗" && (await detail(sid)).state.events.length === 1);
+  } finally { release.resolve(); await context.close(); }
 });
 
 await scenario("request-replay", async (sequence) => {

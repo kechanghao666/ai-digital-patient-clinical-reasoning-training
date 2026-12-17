@@ -3,7 +3,7 @@ import { enc, get } from "../../api";
 import { preference, remember } from "../../preferences";
 import { Loading, pct, useLoad } from "../../ui";
 
-type Attempt = {owner_id:string; assignment_id:string|null; sealed_at:string|null; ratio:number|null;
+type Attempt = {owner_id:string; assignment_id:string|null; sealed_at:string|null; ratio:number|null; score_status?:string;
   review:{total_score:number; max_score:number}|null};
 type Group = {id:string; name:string; member_ids:string[]};
 type Member = {id:string; display_name:string; username:string};
@@ -38,6 +38,8 @@ export function PolicyPreview({classId, tasks, groups, members}: {classId:string
     {!data ? <Loading error={error} onRetry={reload}/> : task && rows.map(m=>{
       const attempts = data.rows.filter(r=>r.assignment_id===task.id && r.owner_id===m.id && r.sealed_at && r.ratio!=null)
         .sort((a,b)=>Date.parse(a.sealed_at!)-Date.parse(b.sealed_at!)).slice(0,form.retries+1);
+      if (attempts.some(a => a.score_status === "needs_review" && !a.review))
+        return <div key={m.id}>{m.display_name || m.username}　待教师复核，暂不取分</div>;
       const scores = attempts.map(a=>form.reviewed && a.review?.max_score ? a.review.total_score/a.review.max_score : a.ratio!);
       const score = form.rule==="最高分" ? Math.max(...scores) : form.rule==="首次" ? scores[0] : form.rule==="平均分" ? scores.reduce((a,b)=>a+b,0)/scores.length : scores[scores.length-1];
       return <div key={m.id}>{m.display_name || m.username}　{scores.length ? scores.map(x=>pct(x)).join(" / ")+" → "+pct(score) : "暂无封存成绩"}</div>;

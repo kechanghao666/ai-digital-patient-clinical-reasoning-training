@@ -85,7 +85,7 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
     .map(evidenceOption);
   const lost = score.items.filter((i) => i.score < i.max_score);
   // 优先练习目标：改由后端 practice-targets 按能力依据给出配对或缺口（见下方面板）。
-  const priority = [...(adjudication?.reviewed_score ?? score).items].filter(i => i.score < i.max_score)
+  const priority = !adjudication && score.status === "needs_review" ? null : [...(adjudication?.reviewed_score ?? score).items].filter(i => i.score < i.max_score)
     .sort((a,b) => (b.max_score-b.score) - (a.max_score-a.score))[0];
   const unclear = data.state.events.filter(e => e.result.review_question);
   const submitAppeal = () => appealFor && run("appeal", async () => {
@@ -97,10 +97,10 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
   }, "异议已提交给教师，教师裁定后在本页显示结论");
   return (
     <div className="stack">
-      <Panel title="临床思维评分" actions={score.status === "needs_review" ? <span className="status warn">部分项目待教师复核</span> : score.status === "failed" ? <span className="status bad">评分失败</span> : <span className="status ok">已评分</span>}>
+      <Panel title="临床思维评分" actions={adjudication ? <span className="status ok">教师已裁定</span> : score.status === "needs_review" ? <span className="status warn">部分项目待教师复核</span> : score.status === "failed" ? <span className="status bad">评分失败</span> : <span className="status ok">已评分</span>}>
         <div className="score-top">
           <div className="score-total"><b>{fmt(score.total_score)}</b> <span>/ {fmt(score.max_score)}</span>
-            <div className="faint">规则评分{adjudication ? `　教师裁定 ${fmt(adjudication.reviewed_score.total_score)}` : ""}</div></div>
+            <div className="faint">{!adjudication && score.status === "needs_review" ? "暂计分，待教师确认" : "规则评分"}{adjudication ? `　教师裁定 ${fmt(adjudication.reviewed_score.total_score)}` : ""}</div></div>
           <div>{stages.filter((s) => s.max > 0).map((s) => (
             <div key={s.stage} className="stage"><span>{s.stage}</span><Bar value={s.ratio || 0} tone={toneFor(s.ratio)} /><span className="num faint" style={{ textAlign: "right" }}>{fmt(s.got)} / {fmt(s.max)}</span></div>))}</div>
         </div>
@@ -111,7 +111,7 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
       </div>}
       {!!unclear.length && <details className="fold"><summary>问答待核对 · {unclear.length} 轮</summary>
         <p>回答可能未覆盖原问题。可在下方对相关评分项提出异议，并引用对应事件。</p>
-        {unclear.map(e => <p key={e.event_id}>#{e.seq} {e.intent} → {e.result.answer}</p>)}
+        {unclear.map(e => <p key={e.event_id}>#{e.seq} {e.result.review_reason} · {e.intent} → {e.result.answer}</p>)}
       </details>}
       {data.state.communication?.length && <Panel title="问诊沟通回顾">
         <p className="small">根据提问用语定位相关记录，供复盘参考，不计入医学成绩。</p>
@@ -337,7 +337,7 @@ function Item({ event: e, labels, examName, replay }: { event: TrainingEvent; re
         {(r.exam_results || []).map((x, i) => <span key={i}>{x.name}：<span className="muted">{x.result}</span></span>)}
         {r.diagnosis && <span>{r.diagnosis}</span>}
         {(r.candidates || []).map((c) => <span key={c.candidate_id}>{labels.ddx[c.candidate_id] || "候选"}：<span className="muted">支持 {c.supporting_evidence.join("；") || "未记录"}；不支持 {c.opposing_evidence.join("；") || "未记录"}</span></span>)}
-        {r.treatment && <span>{labels.tx[r.treatment.treatment_id] || "处置"}（{r.executed ? "已执行" : "计划"}）{r.treatment.treatment_id === "propose" && r.treatment.parameters?.rationale}</span>}
+        {r.treatment && <span>{labels.tx[r.treatment.treatment_id] || "处置"}（{r.executed ? "已执行" : "计划"}）{r.treatment.parameters?.rationale && "：" + r.treatment.parameters.rationale}</span>}
         {(r.clinical_updates || []).map((u, i) => <span key={i} style={{ color: e.state_after?.clinical_state?.startsWith("deteriorat") ? "var(--bad)" : "var(--ink-2)" }}>病程更新：{u}</span>)}
       </div>
     </div>

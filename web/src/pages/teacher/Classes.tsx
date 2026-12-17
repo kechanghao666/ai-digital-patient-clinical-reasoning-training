@@ -171,7 +171,7 @@ interface SnapshotData {
   rows: { session_id: string | null; owner_id: string; username: string; display_name: string; group_name: string | null;
     assignment_title: string; assignment_id: string;
     assignment_archived: boolean; case_public_id: string; case_version: number | null; status: string;
-    total_score: number | null; max_score: number | null;
+    total_score: number | null; max_score: number | null; score_status?: string;
     review: { revision: number; total_score: number; max_score: number } | null }[];
 }
 
@@ -207,7 +207,7 @@ function GradeSnapshots({ classId, course }: { classId: string; course?: CourseR
               <td>{r.display_name || r.username}{r.group_name && <div className="faint">{r.group_name}</div>}</td><td>{r.assignment_title || r.assignment_id}{r.assignment_archived && "（已撤回）"}</td>
               <td>{r.case_public_id}{r.case_version != null && ` v${r.case_version}`}</td><td>{r.status}</td>
               <td>{r.total_score == null || r.max_score == null ? "暂无成绩" : `${fmt(r.total_score)}/${fmt(r.max_score)}`}</td>
-              <td>{r.review ? `第 ${r.review.revision} 版 · ${fmt(r.review.total_score)}/${fmt(r.review.max_score)}` : "未裁定"}</td>
+              <td>{r.review ? `第 ${r.review.revision} 版 · ${fmt(r.review.total_score)}/${fmt(r.review.max_score)}` : r.score_status === "needs_review" ? "待复核，暂计分" : "未裁定"}</td>
               <td className="mono" style={{ overflowWrap: "anywhere" }}>{r.session_id ?? "未开始"}</td>
             </tr>)}</tbody>
           </table></div>

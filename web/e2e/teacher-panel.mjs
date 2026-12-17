@@ -293,6 +293,15 @@ try {
     stack.child.stdin.write(command + "\n");
   });
   await page.goto(stack.base + "/#/teacher/cases");
+  const shelf = page.getByRole("region", {name: "正式教学内容"});
+  await shelf.getByRole("button").first().click();
+  await shelf.getByText("返回全部病例").click();
+  const preflight = page.waitForResponse(r => r.url().endsWith("/api/teacher/cases/validate"));
+  await page.getByRole("button", {name: "复制并预检"}).click();
+  const validated = await (await preflight).json();
+  await page.getByText(/来源病例：.*v/).first().waitFor();
+  ok("内置范例复制预检，不自动发布", validated.valid && await page.getByText(/结构校验通过。结构校验不代表/).isVisible());
+  await page.reload();
   const catalog = page.locator("details").filter({has:page.getByText("地方登记编码参考（不自动启用）",{exact:true})});
   await catalog.locator("summary").click();
   ok("地方登记示例五项不作为全国目录", (await catalog.locator("a").allTextContents()).sort().join(",") === "07.07,14.01,14.02,14.03,14.04");

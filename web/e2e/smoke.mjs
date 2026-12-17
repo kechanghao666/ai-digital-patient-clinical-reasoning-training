@@ -446,6 +446,7 @@ try {
   await page.goto(BASE + "/#/teacher/cases");
   await page.getByRole("button").filter({ has: page.getByText(`${publicCase} v${opened.case.version}`, { exact: true }) }).click();
   await page.getByText("症状与体征").first().waitFor();
+  await page.locator(".release-shelf").getByText(/可练习 [1-9]\d* 例/).waitFor();
   await shot("13-teacher-cases");
   await step("病例管理可打开病例");
   if (!RECORD) {

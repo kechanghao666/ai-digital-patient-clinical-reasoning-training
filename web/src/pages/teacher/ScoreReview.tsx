@@ -10,7 +10,7 @@ import { ACTION } from "../PracticeComparison";
 import { STAGES } from "../../types";
 import { Pick, JsonView, Msg, Panel, fmt, useAction, useLoad } from "../../ui";
 
-export interface Digest { event_id: string; seq: number; action: string; sim_time: number; question?: string; demeanor?: string; answer?: string; exam?: string; [k: string]: unknown; }
+export interface Digest { event_id: string; seq: number; action: string; sim_time: number; question?: string; demeanor?: string; answer?: string; exam?: string; rationale?: string; review_reason?: string; exam_results?: { name: string; result: string }[]; [k: string]: unknown; }
 interface TreatmentEvidence {
   处置: string; 已执行: boolean; 执行时间分: number | null;
   关联检查: string | null;
@@ -54,7 +54,7 @@ function ModelActivity({config}: {config: EffectiveConfig}) {
 }
 
 export const digestLabel = (e: Digest) => {
-  const results = e.exam_results as { name: string }[] | undefined;
+  const results = e.exam_results;
   if (e.treatment_id) return `#${e.seq}　${e.sim_time}分　${e.executed ? "执行" : "计划"}：${e.treatment_name || "临床处置"}${e.rationale ? "：" + e.rationale : ""}`;
   if (e.question) return `#${e.seq}　${e.sim_time}分　问诊：${e.question}`;
   if (e.exam) return `#${e.seq}　${e.sim_time}分　检查：${e.exam}`;
@@ -202,8 +202,8 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
     const disputed = pending?.item_ids.includes(item.item_id);
     const missing = item.score > 0 && !item.evidence_event_ids.some(id => events.some(e => e.id === id));
     const partial = item.score > 0 && item.score < item.max_score;
-    const rank = disputed ? 0 : missing ? 1 : partial ? 2 : item.score < item.max_score ? 3 : -1;
-    return rank < 0 ? [] : [{ item, rank, label: ["学生异议", "得分缺少可定位证据", "部分得分", "未得分"][rank] }];
+    const rank = disputed ? 0 : missing ? 1 : item.reason.includes("复核") ? 2 : partial ? 3 : item.score < item.max_score ? 4 : -1;
+    return rank < 0 ? [] : [{ item, rank, label: ["学生异议", "得分缺少可定位证据", "需人工判断", "部分得分", "未得分"][rank] }];
   }).sort((a,b) => a.rank - b.rank);
   const back = () => navigate(reviewReturn(params));
   const stash = () => {
@@ -252,6 +252,13 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
         <Fact icon="chart" label="原规则分" value={`${fmt(record.original_score.total_score)}/${fmt(record.original_score.max_score)}`}/>
         <Fact icon="todo" label="当前待办" value={pending ? "异议待处理" : record.current_revision ? "已裁定" : "待复核"} warn={!!pending}/>
       </section>
+      {record.events.some(e => e.review_reason) && <section className="review-focus">
+        <strong>优先核实问答 · 区分漏答和漏问</strong>
+        {record.events.filter(e => e.review_reason).map(e => <p key={e.event_id}>
+          <button type="button" className="btn btn-sm" onClick={() => locateEvidence(selectedItem, [e.event_id], 0)}>
+            第 {e.seq} 次 · {String(e.review_reason)}</button> {e.question} → {e.answer}
+        </p>)}
+      </section>}
       {queue.length > 0 && <details className="coach">
         <summary>重点复核 · {queue.length} 项（按原始评分与待处理异议筛选）</summary>
         {queue.map(({item, label}) => <button className="btn btn-sm" key={item.item_id}
@@ -296,6 +303,9 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
               <div className="dialogue" key={selectedItem}>{evidence.map(e => <button key={e.event_id} onClick={() => locateEvidence(selectedItem,[e.event_id],0)} aria-label={`定位证据 ${e.seq}`}>
                 <Speech event={e} text={e.question || e.exam || ACTION[e.action] || "训练记录"}/>
                 {e.answer && <Speech patient event={e} text={e.answer}/>}
+                {e.exam_results?.map(r =>
+                  <span key={r.name} className="review-report">回报：{r.name} · {r.result}</span>)}
+                {e.rationale && <span className="review-report">处置依据：{String(e.rationale)}</span>}
               </button>)}
               {!evidence.length && <p>本项没有引用封存前事件，可查阅完整记录。</p>}</div>
               <button className="btn context-btn" onClick={viewConsultation}><Icon name="search"/>查看完整问诊上下文</button>
@@ -361,7 +371,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
             </div>
           </Panel>}
           <Panel title={`封存前事件（${record.events.length}）`} className="sealed-events-panel">
-            <div className="stack sealed-events" id="sealed-events">{record.events.map((event) => <div key={event.event_id} id={`ev-${event.event_id}`} className={`event-row ${located?.eventId === event.event_id ? "ev-located" : ""}`}><strong>{digestLabel(event)}</strong>{event.answer && <p>答：{event.demeanor && <small className="patient-cue">{event.demeanor}</small>}{event.answer}</p>}{(event.exam_results as { name: string; result: string }[] | undefined)?.map((r) => <p key={r.name}>回报：{r.name}：{r.result}</p>)}{(event.clinical_updates as string[] | undefined)?.map((u) => <p className="warn-text" key={u}>{u}</p>)}</div>)}</div>
+            <div className="stack sealed-events" id="sealed-events">{record.events.map((event) => <div key={event.event_id} id={`ev-${event.event_id}`} className={`event-row ${located?.eventId === event.event_id ? "ev-located" : ""}`}><strong>{digestLabel(event)}</strong>{event.answer && <p>答：{event.demeanor && <small className="patient-cue">{event.demeanor}</small>}{event.answer}</p>}{event.exam_results?.map((r) => <p key={r.name}>回报：{r.name}：{r.result}</p>)}{(event.clinical_updates as string[] | undefined)?.map((u) => <p className="warn-text" key={u}>{u}</p>)}</div>)}</div>
           </Panel>
       <div className="review-secondary">
         <Panel title="学生提交"><dl className="kv"><dt>诊断</dt><dd>{String((record.submissions.diagnosis as { diagnosis?: string } | null)?.diagnosis || "未提交")}</dd><dt>病历</dt><dd className="prewrap">{record.case_notes || "未填写"}</dd></dl></Panel>

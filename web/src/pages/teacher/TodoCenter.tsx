@@ -41,7 +41,9 @@ export function TodoCenter({ params }: { params: URLSearchParams }) {
         <small>{k.hint}</small><i className="metric-icon"><Icon name={k.icon}/></i>
       </button>)}
     </div>
-    {entries.length > 0 && <div className="row"><button className="btn btn-primary" onClick={() => open(entries[0])}>处理首项</button>
+    {data.entries.length > 0 && <div className="row">{entries.length > 0 && <button className="btn btn-primary" onClick={() => open(entries[0])}>处理首项</button>}
+      {["处置依据", "替代", "复合问题"].filter(label => data.entries.some(e => e.detail.includes(label))).map(label =>
+        <button key={label} className="btn" aria-pressed={query === label} onClick={() => {setQuery(query === label ? "" : label); navigate("/teacher/todo?kind=all");}}>{label}</button>)}
       {data.entries.some(e => e.detail.includes("问答待核对")) &&
         <button className="btn" aria-pressed={query === "问答待核对"} onClick={() => {setQuery(query === "问答待核对" ? "" : "问答待核对"); navigate("/teacher/todo?kind=all");}}>问答待核对</button>}
     </div>}

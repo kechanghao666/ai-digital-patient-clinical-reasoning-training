@@ -79,6 +79,45 @@ try {
       await page.locator(".turn.patient .text").filter({ hasText: "羽毛球" }).waitFor();
       assert.equal(await page.getByText(source, {exact:true}).count(), 2);
     }
+    if (!direct && width === 1366) {
+      // Hold the round-trip after saving. Enter must queue exactly once; an
+      // edited draft must stay unsent. Count requests, not loading bubbles.
+      const field = page.locator("#patient-question");
+      await page.locator(".turn.patient .reply-source").first().waitFor();
+      await page.locator(".sync-note").waitFor({state:"detached"});
+      let posts = 0;
+      page.on("request", r => { if (r.url().endsWith("/ask")) posts++; });
+      for (const edit of [false, true]) {
+        let resume;
+        const barrier = new Promise(resolve => { resume = resolve; });
+        const path = "**/api/sessions/" + id;
+        const hold = async route => {
+          if (route.request().method() === "GET") await barrier;
+          await route.continue();
+        };
+        await page.route(path, hold);
+        const heldResponse = page.waitForResponse(r => r.url().endsWith("/api/sessions/" + id) && r.request().method() === "GET");
+        try {
+          await field.fill("以前得过什么病？");
+          await field.press("Enter");
+          await page.locator(".sync-note").waitFor();
+          await field.fill("有什么过敏吗？");
+          await field.press("Enter");
+          await page.getByRole("button", {name:"待发送", exact:true}).waitFor();
+          if (edit) await field.fill("以前有哪些药物过敏？");
+          assert.equal(posts, edit ? 3 : 1);
+        } finally {
+          resume();
+          await heldResponse;
+          await page.unroute(path, hold);
+        }
+        if (!edit) await page.locator(".turn.patient .reply-source").nth(2).waitFor();
+        await page.locator(".sync-note").waitFor({state:"detached"});
+        assert.equal(await field.inputValue(), edit ? "以前有哪些药物过敏？" : "");
+        assert.equal(posts, edit ? 3 : 2);
+      }
+      await field.fill("");
+    }
     const cue = await page.locator(".turn .patient-cue").first().innerText();
     assert.ok(cue.trim());
     await page.locator("#exam-search").fill("血氧饱和度");

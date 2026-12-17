@@ -196,3 +196,41 @@
   background:var(--primary-dark); color:white;
 }
 .todo-table td[data-label="待办事项"] { overflow-wrap:anywhere; white-space:normal; }
+
+/* Keep the question, newest result and decision in view while reading evidence. */
+.release-shelf { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 16px; border:1px solid var(--line); background:white; border-radius:var(--r-panel); }
+.release-shelf span { color:var(--ink-2); font-size:13px; }
+.release-shelf button[aria-pressed=true] { color:white; background:var(--primary-dark); }
+.clinical .todo-list .empty-action { min-height:100px; padding:22px; gap:6px; }
+.clinical .todo-list .empty-action p { margin:0; }
+.training-page .catalog-tools { gap:8px; padding:8px 14px; border-bottom:1px solid var(--line); }
+.training-page .catalog-tools .select { width:8.2em; flex-shrink:0; }
+.training-page .catalog-tools .input { flex:1; }
+@media (max-width:480px) {
+  .training-page .catalog-tools { display:grid; grid-template-columns:1fr auto; }
+  .training-page .catalog-tools .input { grid-column:1/-1; grid-row:2; width:100%; }
+  .training-page .catalog-tools .select { grid-row:3; width:100%; }
+  .training-page .catalog-tools span { grid-row:3; }
+}
+.training-page .sync-note { grid-column:1/-1; color:var(--primary-dark); font-size:13px; }
+.clinical .training-page { gap:10px; }
+.training-page .phase-rail { padding-block:9px; }
+.training-page .monitor .facts { font-size:12px; color:var(--ink-2); }
+@media (min-width:1121px) {
+  .clinical .training-page .page-title:not(:focus-within) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .training-page .monitor { padding:9px 16px; gap:12px; grid-template-columns:minmax(0,1.5fr) minmax(100px,.65fr) auto; }
+  .training-page .monitor .who { grid-column:auto; }
+  .training-page .alert-line { padding-block:7px; }
+  .clinical .training-page .consultation { height:max(560px,calc(100dvh - 320px)); }
+  .clinical .training-page:has(.alert-line) .consultation { height:max(560px,calc(100dvh - 370px)); }
+  .training-page .exam-desk { grid-template-rows:minmax(330px,55fr) minmax(208px,45fr); gap:10px; }
+  .training-page .exam-request .catalog-list { min-height:72px; }
+  .training-page .exam-request .panel-body > p { margin:4px 14px; }
+  .training-page .consultation .panel-head { padding-block:8px; min-height:41px; }
+  .training-page .catalog-tools,.training-page .chips,.training-page .wait-bar { padding-block:5px; }
+  .training-page .dialog-log,.training-page .exam-desk .report-list { scrollbar-gutter:stable; }
+  .clinical .adjudicate { align-items:start; }
+  .clinical .adjudicate > .panel { min-height:0; }
+  .clinical .adjudicate > .panel:last-child { position:sticky; top:10px; max-height:calc(100dvh - 32px); overflow:auto; }
+}
+.evidence-desk .review-report { display:block; padding:6px 10px; text-align:left; overflow-wrap:anywhere; color:var(--ink-2); }

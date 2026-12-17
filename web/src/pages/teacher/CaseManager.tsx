@@ -1,7 +1,7 @@
 import { exportName } from "../../ui";
 import { useMemo, useRef, useState } from "react";
 import { ApiError, enc, get, mutate, request } from "../../api";
-import { REVIEW_STATUS, type DepartmentCatalog, type DepartmentCoverage, type ScoreBasis } from "../../types";
+import { REVIEW_STATUS, type CaseSummary, type DepartmentCatalog, type DepartmentCoverage, type ScoreBasis } from "../../types";
 import { Loading, Msg, Panel, useAction, useLoad } from "../../ui";
 
 interface Version {
@@ -83,6 +83,9 @@ function CaseBrief({version}: {version: Version}) {
 
 export function CaseManager({ selected, department }: { selected?: string; department: string }) {
   const { data: versions, error, reload } = useLoad(() => get<Version[]>("/api/teacher/cases"), []);
+  const { data: catalog, error: catalogError, reload: reloadAvailable } = useLoad(
+    async () => versions ? { versions, rows: await get<CaseSummary[]>("/api/cases") } : null, [versions]);
+  const available = catalog && catalog.versions === versions ? catalog.rows : null;
   const { data: deptCatalog, error: deptCatalogError } = useLoad(() => get<DepartmentCatalog>("/api/teacher/department-catalog"), []);
   const { data: departmentCoverage, reload: reloadCoverage } = useLoad(
     () => get<DepartmentCoverage>("/api/teacher/department-coverage"), []);
@@ -123,6 +126,7 @@ export function CaseManager({ selected, department }: { selected?: string; depar
   const [rollbackOpen, setRollbackOpen] = useState(false);
   const [rollbackReason, setRollbackReason] = useState("");
   const [rollbackConfirm, setRollbackConfirm] = useState(false);
+  const [releaseFilter, setReleaseFilter] = useState("");
   const [showVersions, setShowVersions] = useState(false);
   const [filter, setFilter] = useState(selected || "");
   const [deptFilter, setDeptFilter] = useState(department);
@@ -158,6 +162,7 @@ export function CaseManager({ selected, department }: { selected?: string; depar
   };
 
   const grouped = useMemo(() => (versions || []).filter((v) => {
+    if (releaseFilter && (v.review_status !== releaseFilter || v.source !== "teacher")) return false;
     if (deptFilter && v.department_code !== deptFilter) return false;
     const searchable = [
       v.title, v.case_id, v.public_id, v.specialty,
@@ -165,7 +170,7 @@ export function CaseManager({ selected, department }: { selected?: string; depar
     ].join(" ");
     return searchable.toLowerCase().includes(filter.toLowerCase());
   }).sort((a, b) => a.public_id.localeCompare(b.public_id) || b.version - a.version),
-  [versions, filter, deptFilter, deptCatalog]);
+  [versions, filter, deptFilter, deptCatalog, releaseFilter]);
   if (!versions) return <Loading error={error} onRetry={reload} />;
 
   const path = (v: { case_id: string; version: number }) => `/api/teacher/cases/${enc(v.case_id)}/versions/${v.version}`;
@@ -221,6 +226,7 @@ export function CaseManager({ selected, department }: { selected?: string; depar
   }, "已保存为新版本草稿（尚未医学审核）");
   const transition = (action: string, body?: unknown) => current && run(action, async () => {
     await request("POST", `${path(current)}/${action}`, body);
+    setReleaseFilter("");
     await reload();
     const list = await get<Version[]>("/api/teacher/cases");
     setCurrent(list.find((v) => v.case_id === current.case_id && v.version === current.version) || null);
@@ -316,6 +322,20 @@ export function CaseManager({ selected, department }: { selected?: string; depar
           <button className="btn" onClick={() => fileInput.current?.click()}>导入 JSON</button>
         </div>
       </div>
+      <section className="release-shelf" aria-label="正式教学内容">
+        <strong>教学发布</strong>
+        {["draft", "validated", "under_review", "published"].map(key =>
+          <button key={key} type="button" className="btn btn-sm" aria-pressed={releaseFilter === key}
+            onClick={() => { setReleaseFilter(key === releaseFilter ? "" : key); setDeptFilter(""); setFilter(""); setShowVersions(true); }}>
+            {REVIEW_STATUS[key]} · {versions.filter(v => v.source === "teacher" && v.review_status === key).length} 版
+          </button>)}
+        {catalogError ? <button className="btn btn-link" onClick={() => reloadAvailable()}>重新核对学生可见病例</button>
+          : !available ? <span role="status">正在核对学生可见病例…</span> : <span role="status">可练习 {available.length} 例 · 已发布且开放 {available.filter(c => !c.practice_only && c.review_status === "published").length} 例。
+            {!available.some(c => !c.practice_only && c.review_status === "published") &&
+              (versions.some(v => v.review_status === "published") ? "请检查科室启用、病例版本与停训状态。" : "暂无正式考核病例。复制范例并校验，送审通过后再发布。")}
+          </span>}
+        {releaseFilter && <button type="button" className="btn btn-link" onClick={() => {setReleaseFilter(""); setShowVersions(false);}}>返回全部病例</button>}
+      </section>
       <div className="split case-desk">
         <section className="panel case-index" aria-label="病例版本列表">
           <div className="panel-head">
@@ -353,7 +373,14 @@ export function CaseManager({ selected, department }: { selected?: string; depar
           </div>
         </section>
         <section className="case-editor" aria-label="病例详情" tabIndex={0} ref={editor}>
-        {!draft ? <Panel title="病例预览" actions={sample && <button className="btn btn-primary" disabled={!!busy} onClick={() => open(sample)}>打开此版本</button>}>
+        {!draft ? <Panel title="病例预览" actions={sample && <>
+          {sample.source === "fixture" && <button className="btn" disabled={!!busy} onClick={() => run("prepare", async () => {
+            const copy = newDraft(await get<CaseJson>(path(sample)), true);
+            const report = await request<{ valid: boolean; issues: Issue[] }>("POST", "/api/teacher/cases/validate", {public_id:"CASE-T-DRAFT", ...copy});
+            loadEditor(copy, null);
+            setIssues(report);
+          })}>复制并预检</button>}
+          <button className="btn btn-primary" disabled={!!busy} onClick={() => open(sample)}>打开此版本</button></>}>
           {!sample ? <div className="empty empty-action">暂无可预览的病例
             {(filter || deptFilter) && <button className="btn" onClick={() => {setFilter(""); setDeptFilter("");}}>清除筛选</button>}
           </div> : <div className="case-preview">

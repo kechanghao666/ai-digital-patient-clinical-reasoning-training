@@ -124,7 +124,7 @@ export function Training({ sessionId, identity }: { sessionId: string; identity:
           提问范围由你自主决定；条件在开训时冻结，续训沿用。
         </Msg>
       )}
-      {!sealed && !introSeen && <Msg tone="info" >
+      {!sealed && !introSeen && state.events.length === 0 && <Msg tone="info" >
         本训练分四步：问诊与检查 → 病历与诊断 → 处置 → 提交评分。每一问、每一单、每次保存都会立即记录到本次训练；
         中途退出后，可从「我的任务」或「训练记录」回到这同一训练继续；「提交并评分」后训练锁定，不能再修改，
         教师复核与反馈会在评分页出现。
@@ -237,10 +237,10 @@ const ExamCatalog = memo(function ExamCatalog({ exams, active, disabled, onOrder
     <>
       <div className="catalog-tools">
         <label htmlFor="exam-search">检索检查</label><input id="exam-search" type="search" ref={search} className="input" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="检索检查" />
+        <select className="select" aria-label="检查分类" value={category} onChange={e => setCategory(e.target.value)}>
+          {categories.map(c => <option key={c} value={c}>{c === "全部" ? "全部分类" : c}</option>)}
+        </select>
         <span role="status" className="faint num">{shown.length} 项</span>
-      </div>
-      <div className="chips" role="group" aria-label="检查分类">
-        {categories.map((c) => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}
       </div>
       <div className="catalog-list" ref={list}>
         {shown.length === 0 ? <div className="empty empty-action">
@@ -292,6 +292,11 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   }, [sessionId, state.orders.length]);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    // The disabled send button loses focus during the request. Restore the
+    // input for keyboard retry only if the learner hasn't focused another control.
+    if (askError && !busy && document.activeElement === document.body) input.current?.focus();
+  }, [askError, busy]);
   const [readingHistory, setReadingHistory] = useState(false);
   const scrollLatest = useCallback(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
@@ -317,11 +322,17 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
     } catch { /* storage may be unavailable in restricted contexts */ }
   }, [draftKey, question, sealed]);
   const examNames = useExamNames(state);
-  const edit = (text: string) => { setQuestion(text); setAskError(null); };
+  const [queued, setQueued] = useState("");
+  const submitted = useRef("");
+  const syncing = busy === "ask" && !askError && (latency !== null || (!!question.trim() && question.trim() !== submitted.current));
+  const edit = (text: string) => { setQueued(""); setQuestion(text); setAskError(null); };
   const voice = useVoice(sessionId, sealed, { question, edit, busy: busy !== null, send: () => ask() });
-  const ask = () => {
-    const q = question.trim();
-    if (!q || sealed || busy || voice.capturing) return;
+  const ask = (retry = false) => {
+    const q = retry ? submitted.current : question.trim();
+    if (!q || sealed || voice.capturing) return;
+    if (syncing) { setQueued(q); return; }
+    if (busy) return;
+    submitted.current = q;
     setReadingHistory(false);
     voice.beforeSend();
     setAskError(null);
@@ -357,6 +368,11 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
       if (isActive(sessionId) && refreshed !== null) setRefreshFailed(refreshed === false);
     });
   };
+  useEffect(() => {
+    if (!queued || busy) return;
+    setQueued("");
+    if (queued === question.trim() && isActive(sessionId) && !refreshFailed && !askError && !sealed) ask();
+  }, [queued, busy, question, sessionId, refreshFailed, askError, sealed]);
   const reread = () => run("refresh", async () => {
     const refreshed = await reload();
     if (isActive(sessionId) && refreshed !== null) setRefreshFailed(refreshed === false);
@@ -384,18 +400,23 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           {state.events.filter(e => !dialogOnly || e.action === "ask").map((e) => <Line key={e.event_id} event={e} replay={voice.replay(e)} examName={examNames.get(e.event_id)} />)}
           {busy === "ask" && latency === null && <div className="turn patient"><span className="who">患者</span><span className="text faint">{slowTurn ? "回答比平时慢，提问已保留，无需重复发送。" : "正在回答…"}</span></div>}
         </div>
-        {askError && <Msg tone="warn">{askError.unconfirmed
+        {askError && <Msg tone="warn">{question.trim() !== submitted.current ? <>
+          上一问“{submitted.current}”未确认。下一问已保留，尚未发送。
+          <button type="button" className="btn btn-link" disabled={busy !== null || sealed || voice.capturing}
+            onClick={() => ask(true)}>原样重试上一问</button>
+        </> : askError.unconfirmed
           ? "未收到本次提问的结果。输入已保留，请先原样重试以确认记录。"
           : `本次提问未取得有效回答（${askError.reason}）。输入已保留，请先原样重试以确认记录。`}</Msg>}
         {refreshFailed && <Msg tone="warn">回答已保存并显示，但训练记录重新读取失败。请重新读取。
           <button type="button" className="btn-link btn" disabled={busy !== null} onClick={reread}>重新读取</button></Msg>}
         {!sealed && !!data.reasoning_efforts?.length && <label className="row">问诊推理强度
-          <select className="select" value={effort} disabled={busy !== null} onChange={e => setEffort(e.target.value)}>
+          <select className="select" value={effort} disabled={busy !== null || !!askError} onChange={e => setEffort(e.target.value)}>
             <option value="">默认</option>
             {data.reasoning_efforts.map(v => <option key={v} value={v}>{v === "none" ? "关闭" : v === "low" ? "低" : "高"}</option>)}
           </select></label>}
         {voice.controls}
         <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(); }}>
+          {syncing && <span role="status" className="sync-note">{queued ? "本轮成功后自动发送，编辑可取消" : "本轮处理中，可输入下一问"}</span>}
           <label className="question-caption" htmlFor="patient-question">{sealed ? "已提交，只读" : "问诊内容 · 回车发送，Shift + 回车换行"}</label>
           <textarea id="patient-question" ref={input} className="input" rows={1} enterKeyHint="send"
             title="回车发送，Shift + 回车换行" onKeyDown={e => {
@@ -404,12 +425,12 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
               if (!e.repeat) ask();
             }} value={question} disabled={sealed || voice.capturing}
             onChange={(e) => { voice.stop(); edit(e.target.value); }} aria-label="问诊内容" autoComplete="off" />
-          <button className="btn btn-primary" disabled={sealed || voice.capturing || !question.trim() || busy !== null}>发送</button>
+          <button className="btn btn-primary" disabled={sealed || voice.capturing || !question.trim() || !!queued || (busy !== null && !syncing)}>{queued ? "待发送" : "发送"}</button>
         </form>
       </section>
       <div className="exam-desk">
         <Panel className="exam-request" title="检查申请" flush actions={<span className="faint">{instant ? "即时回报 · 按检查选择计分" : "按模拟时间回报"}</span>}>
-          {instant && options.treatments.some(t=>t.treatment_id === "propose") && <p className="small">每次开单推进 1–12 分钟模拟时间，可能触发病情变化。</p>}
+          {instant && options.treatments.some(t=>t.treatment_id === "propose") && <p className="small">每单推进 1–12 分钟；问诊和处置也可能推进病程。</p>}
           <ExamCatalog instant={instant} exams={options.exams} active={active} disabled={sealed || busy !== null}
             onOrder={orderExam} />
           <div className="wait-bar">
@@ -469,11 +490,12 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
 }
 
 function Line({ event: e, examName, replay }: { event: TrainingEvent; replay: React.ReactNode; examName?: string }) {
+  let turns: React.ReactNode = null;
   if (e.action === "ask") {
     const answer = e.result.answer || "";
-    return <>
+    turns = <>
       <div className="turn doctor"><span className="who"><Icon name="user"/>医生</span><span className="text">{e.intent}<span className="meta">#{e.seq}　{e.sim_time}分</span></span></div>
-      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who"><Icon name="user"/>患者{replay}</span><span className="text">{e.result.demeanor && <small className="patient-cue">{e.result.demeanor}</small>}{answer}{e.result.reply_source && <small className="reply-source">{e.result.reply_source}</small>}</span></div>
+      <div className={`turn patient${answer === FALLBACK ? " fallback" : ""}`}><span className="who"><Icon name="user"/>患者{replay}</span><span className="text">{e.result.demeanor && <small className="patient-cue">{e.result.demeanor}</small>}<span className="patient-answer">{answer}</span>{e.result.reply_source && <small className="reply-source">{e.result.reply_source}</small>}</span></div>
     </>;
   }
   const lines: [string, boolean?][] = [];
@@ -483,7 +505,7 @@ function Line({ event: e, examName, replay }: { event: TrainingEvent; replay: Re
   for (const u of e.result.clinical_updates || []) lines.push([`病程更新：${u}`, e.state_after?.clinical_state?.startsWith("deteriorat")]);
   const named: Record<string, string> = { execute_treatment: "执行处置", plan_treatment: "记录处置计划", submit_diagnosis: "提交诊断", submit_differential: "提交鉴别诊断", seal: "提交训练" };
   if (named[e.action]) lines.push([named[e.action]]);
-  return <>{lines.map(([t, alert], i) => <div key={i} className={`sys-line${alert ? " alert" : ""}`}>{t}</div>)}</>;
+  return <>{turns}{lines.map(([t, alert], i) => <div key={i} className={`sys-line${alert ? " alert" : ""}`}>{t}</div>)}</>;
 }
 
 function Treatment({ data, sealed, busy, run, reload, pending, sessionId, onSealed }: {
@@ -492,7 +514,11 @@ function Treatment({ data, sealed, busy, run, reload, pending, sessionId, onSeal
 }) {
   const { state, options } = data;
   const [choice, setChoice] = useState("");
-  const [plan, setPlan] = useState(state.submissions.treatment?.parameters?.rationale ?? "");
+  const [plans, setPlans] = useState<Record<string,string>>(() => {
+    const previous = state.submissions.treatment;
+    return previous ? { [previous.treatment_id]: previous.parameters?.rationale ?? "" } : {};
+  });
+  const plan = plans[choice] || "";
   const invalid = !choice || (choice === "propose" && !plan.trim());
   const [confirm, setConfirm] = useState(false);
   useEffect(() => setConfirm(false), [choice]);
@@ -500,7 +526,7 @@ function Treatment({ data, sealed, busy, run, reload, pending, sessionId, onSeal
   const submitted = state.submissions.treatment;
   const executed = state.events.filter((e) => e.action === "execute_treatment").length;
   const submit = (execute: boolean) => run("treat", async () => {
-    await mutate(`${sessionId}:treat`, "POST", `${base}/treatment`, { treatment_id: choice, confirm_execution: execute, ...(choice === "propose" ? {parameters:{rationale:plan.trim()}} : {}) });
+    await mutate(`${sessionId}:treat`, "POST", `${base}/treatment`, { treatment_id: choice, confirm_execution: execute, ...(plan.trim() ? {parameters:{rationale:plan.trim()}} : {}) });
     setConfirm(false);
     await reload();
   }, execute ? "已执行" : "已记录计划");
@@ -519,14 +545,14 @@ function Treatment({ data, sealed, busy, run, reload, pending, sessionId, onSeal
           <table className="table"><tbody>{options.treatments.map((t) => (
             <tr key={t.treatment_id}><td style={{ width: 28 }}><input type="radio" name="tx" aria-label={t.name} disabled={sealed} checked={choice === t.treatment_id} onChange={() => {setConfirm(false); setChoice(t.treatment_id)}} /></td>
               <td onClick={() => !sealed && (setConfirm(false), setChoice(t.treatment_id))} style={{ cursor: sealed ? "default" : "pointer" }}>{t.name}</td></tr>))}</tbody></table>
-          {choice === "propose" && <label>自拟处置、依据及复评计划（教师复核）
-            <textarea className="textarea" disabled={sealed} maxLength={1200} value={plan} onChange={e=>{setPlan(e.target.value);setConfirm(false)}} /></label>}
+          {choice && <label>{choice === "propose" ? "自拟处置、依据及复评计划（教师复核）" : "处置依据、风险与复评安排（选填，供教师复核）"}
+            <textarea className="textarea" disabled={sealed} maxLength={1200} value={plan} onChange={e=>{setPlans({...plans, [choice]:e.target.value});setConfirm(false)}} /></label>}
           <label className="check"><input type="checkbox" disabled={sealed || invalid} checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />确认执行所选处置（执行后影响病情，不可撤销）</label>
           <div className="row">
             <button className="btn" disabled={sealed || invalid || busy !== null} onClick={() => submit(false)}>仅记录计划</button>
             <button className="btn btn-primary" disabled={sealed || invalid || !confirm || busy !== null} onClick={() => submit(true)}>执行</button>
           </div>
-          {submitted && <p className="small muted">最近：{submitted.treatment_name || options.treatments.find(t=>t.treatment_id === submitted.treatment_id)?.name || "处置"}{submitted.treatment_id === "propose" && "：" + submitted.parameters?.rationale}（{submitted.confirm_execution ? "已执行" : "仅计划"}）</p>}
+          {submitted && <p className="small muted">最近：{submitted.treatment_name || options.treatments.find(t=>t.treatment_id === submitted.treatment_id)?.name || "处置"}{submitted.parameters?.rationale && "：" + submitted.parameters.rationale}（{submitted.confirm_execution ? "已执行" : "仅计划"}）</p>}
         </div>
       </Panel>
       <Panel title="提交训练">
