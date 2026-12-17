@@ -19,7 +19,46 @@ def clarify_topics(question, case, state):
     explicit = {t for f in facts.values() if f.fact_id.startswith(("story_", "f_context", "f_followup"))
                 for t in f.disclosure_triggers}
 
+    # Interpret only complete clauses, so relatives, dosages and time qualifiers
+    # cannot silently change the subject. These are prompts, not patient facts.
+    prior = last.result.get("answer", "") if last and last.payload.get("question") else ""
+    insulin_context = "胰岛素" in prior and not re.search("家人|父亲|母亲|爸|妈|哥哥|姐姐", prior)
+    if "f_pain_onset" in facts and re.fullmatch(
+            r"(?:你|您|请问|这次){0,4}(?:胸口|胸部)(?:不舒服|疼|痛)[，, ]?(?:当时|那会儿|是){0,3}"
+            r"在?(?:干活|运动|活动|走路)(?:的|时候|时|起|开始|发作){0,5}还是"
+            r"在?(?:休息|歇着|坐着)(?:时|的时候|起|开始|发作|的|吗|呢){0,6}", text):
+        return "胸痛发作时在做什么"
+    if insulin_context and re.fullmatch(
+            r"(?:那|最近|这两天|这几天|有没有|有没|有){0,3}(?:漏打|停打|断过|漏过)[，, ]*"
+            r"(?:停|断|漏打)(?:有|了)?(?:几天|多久|多少天)(?:了|呢|吗){0,3}", text):
+        return "胰岛素停了几天"
+
     def rewrite(part):
+        simple = re.sub(r"^(?:我问的是|我想问|请问|那|你|您|自己|这次|最近|这几天|这两天)+", "", part.strip()).rstrip("呀啊吗呢吧啦嘛哈？?")
+        if re.fullmatch(r"(?:在)?家里?(?:自己)?(?:测|量)(?:出来|过|了|的)*血糖(?:的|结果|读数|数值|显示|是|有)*(?:什么|多少|多高|多少了)", simple):
+            return "血糖仪显示多少"
+        if re.fullmatch(r"(?:打|用|注射|使用)?胰岛素(?:打了?|用了?|有|得有){0,3}(?:几年|多少年|多久|多长时间)了?", simple):
+            return "打胰岛素多久"
+        if insulin_context and re.fullmatch(r"(?:有没有|有没|有)?(?:漏打|断了|停打|停了)(?:过|几天|多久|多少天|了|没){0,3}", simple):
+            return "胰岛素停了几天"
+        if re.fullmatch(r"(?:最早|开始|刚开始|起初|一开始)(?:肚子|腹部)?[疼痛](?:的)?(?:地方|位置|部位)(?:跟|和|与)现在(?:是|还|的|在|一样|相同|同一|一个|地方|不|吗){1,8}", simple):
+            return "腹痛位置有转移吗"
+        if re.fullmatch(r"(?:走路|活动|走动)(?:时候|的时候|时|后)?(?:肚子|腹部)?[疼痛](?:会|有没有|会不会)?(?:加重|更明显|厉害些)", simple):
+            return "活动会加重疼痛吗"
+        if re.fullmatch(r"(?:说话|讲话|说)(?:含糊|不清楚?|不利索)(?:是|从|在|大概){0,3}(?:几|多少)点(?:钟)?(?:开始|发生|出现)的?", simple):
+            return "准确发病时间是几点"
+        if re.fullmatch(r"(?:一动|活动|动一动|走路|走几步|走动)(?:起来|一下|会不会|会|就|的时候|时|是不是)*(?:更|还|加重|疼|痛|得|厉害|重|些|凶|一点|吗)+", simple) and re.search("疼|痛", simple):
+            return "活动会加重疼痛吗"
+        if re.fullmatch(r"(?:上大号|大号|大便|排便|拉的屎|拉的)(?:有点|很|是|会不会|是不是)?(?:稀不稀|稀|稀的|拉稀|稀了)", simple):
+            return "有没有腹泻"
+        if re.fullmatch(r"(?:是)?哪(?:一)?(?:只|个|边的|侧的)?手(?:抓|拿|握)(?:不住|不了|不稳|不起)(?:东西|物品)?", simple):
+            return "哪只手拿不住东西"
+        if re.fullmatch(r"(?:最高|发|体温|烧|到|有|过|了|达|曾经|得|最厉害时){1,10}(?:几|多少)度了?", simple) and re.search("发烧|烧|体温", simple):
+            return "最高体温是多少"
+        if re.search("家族|家里|家人|亲属", part) and "卒中" in part:
+            return re.sub("脑?卒中", "中风", part)
+        if re.fullmatch(r"(?:是)?(?:胸口|胸部)?[疼痛](?:的?时候|时|起来|那会儿)(?:身上|有没有|有没|会不会|会|有)*(?:出汗|冒汗|冒冷汗|出冷汗)(?:了|没|没有)*", simple):
+            return "有没有出汗"
         if part.rstrip("吗呢啊呀") in explicit:
             return part
         if re.search(r"家里|家人|父母|爸爸|妈妈|父亲|母亲|亲属|爱人|兄弟|姐妹", part):
@@ -68,6 +107,6 @@ def review_reason(question, kind, fallback, partial):
     if kind == "unknown":
         return "未识别提问意图"
     if kind == "unconfigured" and re.search(
-            r"疼|痛|喘|过敏|忌口|气短|恶心|出汗|睡|胸闷|呼吸|走路|咳|痰|发热|出血|晕|腹泻|血糖|血压|服药|吃药", question):
+            r"疼|痛|喘|过敏|忌口|气短|恶心|出汗|睡|胸闷|呼吸|走路|咳|痰|发热|出血|晕|腹泻|血糖|血压|服药|吃药|胰岛素|剂量|漏打|停药|停打|断药|血糖仪", question):
         return "症状或风险问题未取得信息"
     return ""

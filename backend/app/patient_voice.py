@@ -396,6 +396,10 @@ def split_nonclinical(question):
 def conversational_turn(case, state, question):
     if _RESTRICTED.search(question):
         return question, [], "social"
+    # A patient's own meter is history. Only allow a complete, single-subject
+    # request through this exception; clinical report requests stay protected.
+    if re.fullmatch(r"(?:请问|你|您|自己|最近|这两天){0,4}在家里?(?:自己)?[测量](?:过|了|的|出来){0,3}血糖(?:的|结果|读数|数值|显示|是|有){0,4}(?:什么|多少|多高)[？?。吗呢]*", question):
+        question = "血糖仪显示多少"
     if social_intent(question) not in {"exam_request", "diagnosis_request", "treatment_decision"}:
         from .interview_intents import clarify_topics
         question = clarify_topics(question, case, state)

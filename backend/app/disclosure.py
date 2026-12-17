@@ -425,8 +425,39 @@ _COUGH_AGGRAVATION = re.compile(
 )
 
 
+FOCUSED_DETAILS = {"insulin_duration", "hand_function", "movement_pain", "antibiotics", "relief_position"}
+
+
+def focused_detail(topic, field, content, *, source=None):
+    """Evidence that must exist in the case as well as in the spoken fragment."""
+    if topic == "insulin_duration":
+        history = source or content
+        return (field == "既往史" and re.search(r"(?:打|用|注射)胰岛素", history)
+                and re.search(r"(?:\d+|[一二三四五六七八九十半]+)(?:年|个月|周|天)", history)
+                and re.search(r"胰岛素|糖尿病.{0,6}(?:年|个月|周|天)", content))
+    if topic == "hand_function":
+        return field == "症状细节" and re.search("手.*(?:拿|抓|握)", content)
+    if topic == "relief_position":
+        return field == "缓解因素" and re.search("躺|蜷|姿势", content)
+    if topic == "movement_pain":
+        return field in {"疼痛性质", "缓解因素"} and re.search("走路|活动|一动", content)
+    if topic == "antibiotics":
+        return field in {"就诊经过", "用药史"} and re.search("抗生素|抗菌药", content)
+    return None
+
+
 def focused_history_topic(question: str) -> str | None:
     query = _clean(question)
+    if re.fullmatch(r"(?:请问|你|您|疼起来|痛起来|肚子疼|肚子痛){0,3}(?:怎么躺|什么姿势|哪种姿势)(?:会|能|可以|才|更|稍微){0,3}(?:舒服点|舒服一点|缓解腹痛|缓解疼痛|好一点|好点)", query):
+        return "relief_position"
+    if re.fullmatch(r"(?:走路|走动|活动)(?:时|的时候|后)?(?:会|会不会|能否)?(?:加重腹痛|加重疼痛|更疼|更痛)吗?", query):
+        return "movement_pain"
+    if query == "打胰岛素多久":
+        return "insulin_duration"
+    if query == "哪只手拿不住东西":
+        return "hand_function"
+    if re.fullmatch(r"(?:最近|请问|你|您|这几天|这两天|之前|来之前|有没|有没有|有|用|吃|服|打|过|了){0,7}(?:抗生素|抗菌药)(?:了|没|有|没有|吗|呢){0,3}", query):
+        return "antibiotics"
     if _CONTACT_FEVER.fullmatch(query):
         return "contact"
     if _COUGH_AGGRAVATION.fullmatch(query) or re.fullmatch(
@@ -545,6 +576,10 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         triggers = [normalize(t) for t in fact.disclosure_triggers]
         return any(_trigger_hit(trigger, query, masked, canonicals) for trigger in triggers)
 
+    if "胰岛素" in query and re.search(r"父亲|母亲|爸爸|妈妈|家人|家里人|哥哥|姐姐|爷爷|奶奶|家属", query):
+        return [], "relative_detail"
+    if "胰岛素" in query and re.search(r"剂量|几针|几次|单位|多少毫|多少量|打多少|打了多少|用多少|用量", query):
+        return [], "unconfigured"
     if state.practice_revision and query == "现在感觉怎么样":
         return [f for f in visible if f.fact_id.startswith("course_")], "fact"
     if state.case_version == 6 and social_intent(question) is None:
@@ -608,6 +643,9 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
     if evidence and not any(evidence.search(f.content) for f in visible):
         return [], "unconfigured"
     topic = focused_history_topic(question)
+    if topic in FOCUSED_DETAILS:
+        matches = [f for f in visible if focused_detail(topic, f.field, f.content)]
+        return matches, "fact" if matches else "unconfigured"
     if topic == "usual_insulin":
         matches = [f for f in visible if f.field == "既往史" and "胰岛素" in f.content]
         return matches, "fact" if matches else "unconfigured"

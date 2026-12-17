@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from .disclosure import (
     DISEASE_ALIASES, REST_RELIEF, asks_about_rest_only, detail_requirement, detect_intents,
-    focused_history_topic, independent_history_questions, normalize,
+    FOCUSED_DETAILS, focused_detail, focused_history_topic, independent_history_questions, normalize,
 )
 from .models import Fact
 
@@ -226,6 +226,8 @@ def fragment_matches_question(question: str, fragment: FactFragment, fact: Fact,
         return "外地" in content
     if topics == {"nausea"} and re.search(r"恶心|反胃|想吐", question) and not re.search(r"(?<!想)吐", question):
         return bool(re.search(r"恶心|反胃|想吐", content))
+    if "nausea" in topics and topics <= {"nausea", "sweat"} and fact.field in {"伴随症状", "消化道症状"} and "吐" in question and re.search(r"恶心|反胃|想吐", content) and not re.search(r"恶心|反胃|想吐", question):
+        return False
     if topics == {"nausea"} and "吐" in question and not re.search(r"恶心|反胃|想吐", question):
         return "吐" in content
     if topics == {"general"} and "睡" in question and not re.search(r"体重|瘦|胖|精神|乏力", question):
@@ -366,6 +368,10 @@ def select_answer_fragments(
     already_answered_atom_ids: set[str] | None = None,
 ) -> list[FactFragment]:
     """Project adapter-selected facts to source atoms asked on this turn."""
+    topic = focused_history_topic(question)
+    if topic in FOCUSED_DETAILS:
+        return [atom for fact in candidates for atom in fact_fragments(fact)
+                if focused_detail(topic, fact.field, atom.content, source=fact.content)]
     parts = independent_history_questions(question)
     if parts:
         # Keep the adapter's selection and de-duplicate overlapping source atoms.
