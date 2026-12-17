@@ -1,5 +1,6 @@
 """Version 6 teaching variants; personal details and trajectories are fictional."""
 import re
+from pathlib import Path
 
 from .models import CaseDefinition
 
@@ -25,7 +26,7 @@ PROFILES = {
     ),
     "SP-28": (
         ("饮水量", "喝水|进水|喝了多少水", "早上倒了杯水，到现在就喝了两口。"),
-        ("寒战", "打哆嗦|冷得发抖|冷得直抖|冻得发抖|寒战|打寒颤|发冷", "先冷得牙直打架，盖两床被子都没用。"),
+        ("寒战", "打哆嗦|冷得发抖|冷得直抖|冻得发抖|寒战|打寒颤|发冷", "先是发冷，冷得牙直打架，盖两床被子都没用。"),
         ("意识", "记得今天|神志|意识清楚|发蒙", "人我认得，今天几号……一下想不起来。"),
         ("就医过程", "怎么来的|谁送|怎么过来的", "儿子叫的车，他扶我上来的。"),
     ),
@@ -45,6 +46,20 @@ PROFILES = {
 
 # Clinical changes are scripted observations, not a treatment model.
 COURSE = {
+    "SP-0402": ("摔过以后头一直发沉。", "家属：叫他好几声才应，左手也握不紧了。", "家属：能睁眼看我了，左手还是没劲。"),
+    "SP-0406": ("胸口疼得我直冒汗。", "疼……头也发晕，站不稳。", "头没那么晕了，胸口还不舒服。"),
+    "SP-0502": ("还是能看到血。", "我手脚好凉，眼前发黑。", "手暖一点了，我还是怕再出血。"),
+    "SP-0701": ("家属：他吃奶吃一会儿就停。", "家属：怎么叫都不太醒，奶也不肯吃。", "家属：碰他会睁一下眼，还吸不动奶。"),
+    "SP-0709": ("家属：孩子一直要喝水。", "家属：他喘得又深又快，说肚子不舒服。", "家属：喘得没那么急了，还是乏力。"),
+    "SP-0801": ("家属：一阵一阵地哭，停下来还看看玩具。", "家属：不哭的时候也蔫了，逗他没反应。", "家属：刚刚肯看我一会儿了，还不想玩。"),
+    "SP-0805": ("家属：他最近老想睡。", "家属：叫他也不怎么理了。", "家属：刚才能叫醒，没多久又睡着了。"),
+    "SP-1503": ("我手还在抖，心慌。", "心跳得更厉害了，衣服都汗湿了。", "心跳慢了些，手还是抖。"),
+    "SP-2301": ("脑袋昏沉沉的。", "我……咱这是在哪儿？", "知道在医院了，脑袋还是有点木。"),
+    "SP-3001": ("鼻子刚才出过血。", "又往下滴了，纸巾上都是血。", "现在没再滴，鼻子里还有血腥味。"),
+    "SP-3003": ("大腿没劲，站起来费事。", "腿都抬不起来了，胳膊也发软。", "没比刚才更差，可还站不起来。"),
+    "SP-3202": ("我右边使不上劲。", "家属：她一直打瞌睡，右手抬不起来。", "家属：叫她睁眼能照做，右边还是没劲。"),
+    "SP-3209": ("咳出血以后有点喘。", "喘得厉害……说不上话。", "能多说几句了，还是气短。"),
+    "SP-5016": ("喉咙紧，喘得慌。", "气……吸不进来……", "比刚才好喘一点，还有点响。"),
     "SP-0405": ("胸口疼，走快了我就得停下来喘。", "先……让我喘口气，说几句就费劲。", "比刚才喘得轻点了，胸口还疼。"),
     "SP-0503": ("右边小肚子还在疼。", "我眼前直发黑，能让我躺会儿吗？", "眼前没那么黑了，小肚子还是疼。"),
     "SP-20": ("心跳得特别快，我得坐一会儿。", "头也晕了，感觉坐不稳。", "没刚才那么晕了，心还在扑通扑通跳。"),
@@ -61,15 +76,61 @@ BACKGROUND = {
 }
 
 
+def _load_histories():
+    path = Path(__file__).with_name("deep_histories.tsv")
+    for line in path.read_text(encoding="utf8").splitlines():
+        code, role, concern, first, answer, second, detail = line.split("\t")
+        key = "SP-" + code
+        if key in PROFILES:
+            raise ValueError(f"重复的深度病例 {key}")
+        BACKGROUND[key] = (None, concern + "。", role + "。")
+        PROFILES[key] = tuple((topic.split("/")[0], topic.replace("/", "|"), text + "。")
+                              for topic, text in ((first, answer), (second, detail)))
+
+
+_load_histories()
+
+# Keep the original core cases, rubrics and released exercise versions immutable.
+CORE = {
+    "STEMI-001": (3, ("发作场景", "发作时在哪|当时在哪", "车停在路边，我在车里等下一单。"),
+                  ("就医顾虑", "最担心|最怕什么", "就怕再开车的时候又这么疼。")),
+    "APPY-001": (2, ("颠簸影响", "路上颠|车一颠", "过减速带那一下，肚子疼得我都缩起来了。"),
+                 ("最后进食", "最后吃东西|上次吃饭", "昨天傍晚吃了点面，后来就没胃口了。")),
+    "STROKE-001": (2, ("发作见证", "谁在旁边|谁看见的", "老伴儿就坐对面，她看着筷子从我手里掉下来的。"),
+                   ("起病前功能", "之前走路|平时走路", "昨天还自己下楼去买菜，不用拐杖。")),
+    "CAP-001": (2, ("活动耐量", "走多远|能走几步", "这两天从卧室走到客厅就要歇一下。"),
+                ("排痰困难", "痰好咳吗|好咳出来", "有点黏，得咳好几下才出来。")),
+    "DKA-001": (2, ("停药缘由", "为什么停针|怎么没打针", "吃不下饭，我就怕再打针会晕。"),
+                ("饮水耐受", "喝水也吐|喝得进去吗", "早上喝了一杯水，没多久又吐出来了。")),
+}
+
+
+def core_challenge(base):
+    version, *topics = CORE[base.case_id]
+    if base.version != version:
+        raise ValueError("核心情境版本不匹配")
+    data = base.model_dump()
+    data.update(version=6, title=base.title+" · 深度情境")
+    for i, (field, triggers, answer) in enumerate(topics):
+        data["facts"].append(dict(fact_id=f"story_{i}", field=field, content=answer,
+                                  answer_as_unit=True, disclosure_triggers=triggers.split("|")))
+    return CaseDefinition.model_validate(data)
+
+
 def challenge(base):
     data = base.model_dump()
     data.update(version=6, title=base.title.removesuffix(" · 进阶") + " · 深度情境")
     life, concern, job = BACKGROUND[base.case_id]
     for fact in data["facts"]:
-        if fact["fact_id"] in {"f_life", "f_concern"}:
+        if fact["fact_id"] == "f_concern" or (life and fact["fact_id"] == "f_life"):
             fact["content"] = life if fact["fact_id"] == "f_life" else concern
-    data["facts"].append(dict(fact_id="story_job", field="职业", content=job, answer_as_unit=True,
-                              disclosure_triggers=["做什么工作", "职业", "做啥工作", "干哪行", "干啥的", "在哪上班"]))
+    minor = int(re.search(r"(\d+)岁", base.target_population)[1]) < 18
+    prompts = (["平时在哪", "上几年级", "上学了吗", "上幼儿园", "平时在哪里"] if minor
+               else ["做什么工作", "做啥工作", "干哪行", "干啥的", "在哪上班"])
+    if not minor and not any("职业" in f["disclosure_triggers"] for f in data["facts"]):
+        prompts.append("职业")
+    data["facts"].append(dict(fact_id="story_job", field="日常环境" if minor else "职业",
+                              content=job, answer_as_unit=True, disclosure_triggers=prompts))
     for i, (field, triggers, answer) in enumerate(PROFILES[base.case_id]):
         key = f"story_{i}"
         data["facts"].append(dict(fact_id=key, field=field, content=answer,
@@ -93,9 +154,94 @@ def challenge(base):
     return CaseDefinition.model_validate(data)
 
 
+# Independent companion findings, including negative findings. Their presence
+# does not by itself award points for an order.
+COMPANIONS = {
+    "SP-1102": ("眼科检查", "双眼结膜轻度充血，流泪，未见脓性分泌物", "abnormal"),
+    "SP-01": ("心电图", "窦性心律，未见明确左室高电压表现", "normal"),
+    "SP-02": ("流感与新冠抗原", "甲流、乙流及新冠抗原均阴性，未排除其他病原", "undeterminable"),
+    "SP-0302": ("粪便常规加潜血", "标本呈棕色，潜血阴性，未见肉眼血便", "normal"),
+    "SP-0305": ("皮肤检查", "掌纹及甲床色淡，未见新鲜出血点", "abnormal"),
+    "SP-0309": ("气道评估", "发声清晰，未见口咽肿胀或吸气性喉鸣", "normal"),
+    "SP-0310": ("心电图", "静息窦性心律，未见高度房室传导阻滞", "normal"),
+    "SP-0407": ("功能评估", "牵拉创面时疼痛加重，主动活动受限", "abnormal"),
+    "SP-0601": ("凝血功能", "PT 12.1 s，APTT 30.2 s，常规筛查未见明显延长", "normal"),
+    "SP-0602": ("盆腔超声", "宫内单活胎，可见胎心搏动，大小与孕周相符", "normal"),
+    "SP-0603": ("生殖系统检查", "未见活动性出血，宫颈表面未见明显占位", "normal"),
+    "SP-0604": ("功能评估", "照护婴儿和日常起居需要家人协助", "abnormal"),
+    "SP-0605": ("功能评估", "持续活动耐力偏低，短距离步行可独立完成", "abnormal"),
+    "SP-0704": ("血氧饱和度", "静息 SpO₂ 97%，非运动负荷测定", "normal"),
+    "SP-0708": ("神经查体", "发作间歇意识清楚，四肢肌力对称", "normal"),
+    "SP-0711": ("血常规", "外周血白细胞及淋巴细胞计数在同龄参考范围", "normal"),
+    "SP-0803": ("发育评估", "粗大运动、语言及社交表现与年龄相符", "normal"),
+    "SP-0901": ("发育评估", "语言及运动发育与年龄相符，身高另见生长曲线", "normal"),
+    "SP-0902": ("生长营养评估", "膳食以奶类为主，含铁辅食摄入不足", "abnormal"),
+    "SP-0903": ("听力检查", "双耳听力筛查通过，行为反应需结合发育评估", "normal"),
+    "SP-10": ("功能评估", "阅读小字及辨认远处目标困难", "abnormal"),
+    "SP-1201": ("牙片检查", "患牙深龋影接近髓腔，根尖区未见明显透亮影", "abnormal"),
+    "SP-1203": ("牙片检查", "溃疡邻近区域未见明显牙槽骨破坏", "normal"),
+    "SP-1207": ("牙片检查", "前牙区牙冠影重叠，未见额外多生牙", "abnormal"),
+    "SP-1212": ("牙片检查", "未见明确牙本质透射影，不能排除浅表脱矿", "undeterminable"),
+    "SP-1301": ("关节超声", "本次受检关节未见滑膜增厚及明显积液", "normal"),
+    "SP-14": ("精神心理评估", "就诊顾虑集中于面部外观，尚需评估困扰程度", "undeterminable"),
+    "SP-1501": ("神经查体", "能完成简单指令，未见局灶性神经功能缺损", "normal"),
+    "SP-1502": ("功能评估", "白天注意力下降，工作效率受影响", "abnormal"),
+    "SP-1504": ("功能评估", "日常活动需提醒，主动社交明显减少", "abnormal"),
+    "SP-1505": ("功能评估", "独自外出辨认路线困难，复杂日常活动需协助", "abnormal"),
+    "SP-1506": ("功能评估", "反复清洗占用较多时间，影响日常安排", "abnormal"),
+    "SP-1606": ("皮肤检查", "肛周散在抓痕，未见明显化脓", "abnormal"),
+    "SP-18": ("甲状腺功能", "TSH 2.4 mIU/L，FT4 15 pmol/L", "normal"),
+    "SP-2303": ("血常规", "白细胞 5.7×10⁹/L，血红蛋白 132 g/L，血小板 201×10⁹/L", "normal"),
+    "SP-2304": ("耳鼻喉检查", "双侧外耳道通畅，鼓膜完整，未见积液征象", "normal"),
+    "SP-2305": ("胸部X线", "两肺未见局灶实变，未见胸腔积液", "normal"),
+    "SP-24": ("精神心理评估", "疼痛反复打断睡眠，情绪及疲劳需进一步评估", "abnormal"),
+    "SP-31": ("皮肤检查", "乳房局部皮肤未见明显凹陷及橘皮样改变", "normal"),
+    "SP-3207": ("头颅MRI", "常规序列未见明确颞叶占位，需结合脑电图", "undeterminable"),
+    "SP-5001": ("粪便常规加潜血", "粪便潜血阴性，未见红细胞", "normal"),
+    "SP-5003": ("妊娠试验", "尿 hCG 阴性，需结合取样时点判断", "undeterminable"),
+    "SP-5004": ("神经查体", "查体中可见短暂挤眼，四肢肌力对称", "abnormal"),
+    "SP-5007": ("头颅CT平扫", "扫描范围内副鼻窦黏膜增厚，颅内未见急性出血", "abnormal"),
+    "SP-5008": ("牙片检查", "牙槽骨未见明显破坏，本片不能判断唾液流率", "undeterminable"),
+    "SP-5009": ("功能评估", "活动耐受下降，休息后疲劳未完全缓解", "abnormal"),
+    "SP-5011": ("肠镜", "退镜见肛管近端血管垫隆起，余结直肠未见明确出血点", "abnormal"),
+    "SP-5012": ("神经查体", "步速偏慢，双侧握力偏低，未见单侧瘫痪", "abnormal"),
+    "SP-5014": ("神经查体", "双上肢肌力、反射对称，未见明显感觉缺失", "normal"),
+    "SP-5101": ("腹部CT", "胆囊壁小隆起显示不清，未见胆道扩张", "undeterminable"),
+    "SP-5103": ("功能评估", "远端指间关节屈伸受限，精细捏持受影响", "abnormal"),
+    "SP-5104": ("粪便常规加潜血", "本次潜血阴性，不能判断胃黏膜糜烂程度", "undeterminable"),
+    "SP-5105": ("粪便常规加潜血", "稀便，镜检无明显白细胞，潜血阴性", "undeterminable"),
+}
+
+
 # Sample at order time. Use the same phase for every linked measurement and
 # never rewrite an earlier report. Values are scenario data, not clinical cutoffs.
 LINKED = {
+    "STEMI-001": {"血压评估": ("血压 134/84 mmHg", "血压 82/50 mmHg，末梢湿冷", None)},
+    "APPY-001": {"心电图": ("窦性心律，心率 92 次/分", "窦性心动过速，心率 118 次/分", None)},
+    "STROKE-001": {"神经查体": ("右侧肢体肌力下降", "呼之反应迟钝，右侧肢体无主动活动", None)},
+    "CAP-001": {
+        "血氧饱和度": (None, "复测 SpO₂ 85%，呼吸急促", None),
+        "血气分析": ("PaO₂ 65 mmHg", "PaO₂ 51 mmHg", None),
+    },
+    "DKA-001": {"血压评估": ("血压 106/68 mmHg", "血压 86/52 mmHg，末梢凉", None)},
+    "SP-0402": {"神经查体": ("嗜睡，能按指令握手", None, None)},
+    "SP-0406": {"血压评估": ("右臂血压 156/94 mmHg，左臂血压 124/78 mmHg", None, None)},
+    "SP-0502": {"血压评估": ("血压 110/72 mmHg", None, None),
+                "心电图": ("窦性心律，心率 94 次/分", "窦性心动过速，心率 124 次/分", "窦性心动过速，心率 106 次/分")},
+    "SP-0701": {"神经查体": ("可唤醒，吸吮持续时间短", None, None)},
+    "SP-0709": {"血气分析": ("动脉血 pH 7.38，HCO₃⁻ 23 mmol/L", None, None)},
+    "SP-0801": {"功能评估": ("哭闹间歇可与家属互动", None, None)},
+    "SP-0805": {"神经查体": ("前囟饱满，能对声音作出反应", None, None)},
+    "SP-1503": {"心电图": ("窦性心动过速，心率 104 次/分", None, None)},
+    "SP-2301": {"神经查体": ("应答稍慢，定向力尚可", None, None)},
+    "SP-3001": {"耳鼻喉检查": ("鼻腔少量陈旧血痂，无活动性渗血", None, None)},
+    "SP-3003": {"神经查体": ("双下肢近端轻度乏力", None, None)},
+    "SP-3202": {"神经查体": ("右侧轻度无力，能对答", None, None),
+                "血压评估": ("血压 178/104 mmHg", "血压 196/110 mmHg", "复测血压 168/96 mmHg，仍偏高")},
+    "SP-3209": {"血氧饱和度": ("静息 SpO₂ 94%", None, None), "血气分析": ("PaO₂ 73 mmHg", None, None)},
+    "SP-5016": {"血压评估": (None, "血压 70/40 mmHg，喘鸣明显", "复测血压 96/60 mmHg，仍有喘鸣"),
+                "血气分析": ("PaO₂ 58 mmHg", "PaO₂ 50 mmHg", "PaO₂ 70 mmHg")},
+
     "SP-0503": {
         "心电图": ("窦性心律，心率 96 次/分", "窦性心动过速，心率 122 次/分", "窦性心动过速，心率 108 次/分"),
         "血压评估": ("血压 108/70 mmHg，心率 96 次/分", None, None),

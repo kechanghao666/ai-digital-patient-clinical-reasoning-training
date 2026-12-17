@@ -162,8 +162,7 @@ app.include_router(library_api.build_router(
     lambda public_id: CASE_STORE.resolve_for_student(public_id, _development(), practice=_practice_enabled()),
     lambda case: CASE_STORE.practice_case(case) and case.version == 5
     and not RUNTIME.case_training.is_stopped(case.case_id, 4),
-    lambda case: CASE_STORE.practice_case(case) and case.version == 5
-    and any(CASE_STORE.challenge_case(c) for c in CASE_STORE.versions(case.case_id))
+    lambda case: CASE_STORE.has_challenge(case)
     and not RUNTIME.case_training.is_stopped(case.case_id, 6),
     variant=lambda cid, version: CASE_STORE.get(cid, version),
 ))

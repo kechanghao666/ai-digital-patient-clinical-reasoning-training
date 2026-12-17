@@ -26,7 +26,7 @@ try {
     const challenge = width === 320 || width === 1366;
     if (challenge) {
       await page.getByLabel("训练难度").selectOption({ label: "深度情境" });
-      assert.equal(await page.getByRole("button", {name:"深度情境", exact:true}).count(), 6);
+      assert.equal(await page.getByRole("button", {name:"深度情境", exact:true}).count(), 137);
       await row.getByText("v6", {exact:true}).waitFor();
     }
     const creation = page.waitForResponse(r => r.request().method() === "POST" && r.url().includes("case_id=SIM-0405"));

@@ -152,7 +152,24 @@ def _order_classification(case: CaseDefinition, order, *, instant=False) -> str 
                 "不适用", "尿 hCG 定性阳性", "指脉氧 98%", "未见明确盆腔占位", "未见胆道扩张")):
             return "undeterminable"
         from .clinical_practice import current, observations
-        if current(case) and result == observations(case, entry.name):
+        from .immersive import COMPANIONS, CORE, LINKED
+        if case.version == 6 and not case.source_case_id:
+            companion = COMPANIONS.get(case.case_id)
+            if companion and companion[:2] == (entry.name, result):
+                return companion[2]
+            phases = LINKED.get(case.case_id, {}).get(entry.name)
+            if phases and result == phases[0]:
+                if (case.case_id, entry.name) in {
+                    ("SP-0402", "神经查体"), ("SP-0801", "功能评估"), ("SP-2301", "神经查体")
+                }:
+                    return "undeterminable"
+                if (case.case_id, entry.name) in {
+                    ("SP-0502", "血压评估"), ("SP-0502", "心电图"), ("SP-0503", "心电图"),
+                    ("SP-0503", "血压评估"), ("SP-0405", "心电图"), ("SP-0709", "血气分析"),
+                    ("DKA-001", "血压评估"), ("APPY-001", "心电图"),
+                }:
+                    return "normal"
+        if (current(case) or (case.version == 6 and case.case_id in CORE and not case.source_case_id)) and result == observations(case, entry.name):
             return "normal"
         if "同龄参考范围" in result or (entry.name == "血常规" and result.startswith("白细胞 6.3×")):
             return "normal"
@@ -167,6 +184,11 @@ def _order_classification(case: CaseDefinition, order, *, instant=False) -> str 
         return "undeterminable"
     if result == exam.negative_explicit:
         return "normal"
+    if case.version == 6 and not case.source_case_id:
+        if case.case_id in {"SP-0603", "SP-5003"} and exam.exam_id == "ex_focus":
+            return "normal"
+        if case.case_id == "CAP-001" and exam.exam_id == "ex_spo2":
+            return "abnormal"
     if case.case_id.startswith("SP-") and exam.exam_id == "ex_focus":
         return "abnormal"
     if result in {"II/III/aVF导联ST段抬高", "升高", "心房颤动", "阳性（强）", "代谢性酸中毒",
@@ -193,10 +215,10 @@ _ADULT_RANGES = {
     ("动脉血 pH", ""): (7.38, 7.42),
 }
 _MEASUREMENT = re.compile(
-    r"(血红蛋白|白细胞|血小板|中性粒细胞|血钾|钾|钠|氯|肌酐|尿素|静脉血乳酸|乳酸|CRP|"
+    r"(SpO₂|心率|脉率|血红蛋白|白细胞|血小板|中性粒细胞|血钾|钾|钠|氯|肌酐|尿素|静脉血乳酸|乳酸|CRP|"
     r"PaCO₂|PaO₂|HCO₃⁻|ALT|AST|总胆红素|白蛋白|PT|APTT|纤维蛋白原|指尖血糖|随机血糖|HbA1c|PCT|TSH|FT4|"
     r"总胆固醇|甘油三酯|LDL-C|血淀粉酶|脂肪酶|BNP|AFP|CEA|CA19-9)"
-    r"为?\s*([0-9]+(?:\.[0-9]+)?)\s*(×10⁹/L|μmol/L|mmol/L|g/L|mg/L|%|s|U/L|U/mL|pg/mL|ng/mL|mIU/L|pmol/L|mmHg)(.*)"
+    r"为?\s*([0-9]+(?:\.[0-9]+)?)\s*(×10⁹/L|μmol/L|mmol/L|g/L|mg/L|%|s|U/L|U/mL|pg/mL|ng/mL|mIU/L|pmol/L|mmHg|次/分)(.*)"
 )
 
 
@@ -218,6 +240,8 @@ def report_rows(case, order):
     rows = []
     for value in order.result.split("，"):
         match = _MEASUREMENT.fullmatch(value)
+        if not match and case.version == 6:
+            match = _MEASUREMENT.fullmatch(re.sub(r"^(?:静息空气下 |静息 |复测 )(?=SpO₂)", "", value))
         ph = re.fullmatch(r"动脉血 pH ([0-9]+[.][0-9]+)", value)
         if ph:
             name, number, unit, note = "动脉血 pH", ph[1], "", ""
@@ -227,6 +251,9 @@ def report_rows(case, order):
             rows.append({"label": "所见", "value": value})
             continue
         name = "钾" if name == "血钾" else name
+        if name == "SpO₂":
+            rows.append({"label": value.partition("SpO₂")[0] + name, "value": number + unit + note})
+            continue
         row = {"label": name, "value": (number + " " + unit).rstrip() + note}
         interval = _ADULT_RANGES.get((name, unit))
         if name == "血红蛋白" and unit == "g/L":

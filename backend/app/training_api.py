@@ -34,9 +34,9 @@ def build_router(get_state: Callable[[str, str], SessionState],
             raise HTTPException(status_code=404, detail="病例不存在") from exc
         if challenge:
             store = get_case_store()
-            if (advanced or not (development() or practice()) or case.version != 5 or not store.practice_case(case)
+            if (advanced or not (development() or (practice() and store.practice_case(case)))
                     or get_runtime().case_training.is_stopped(case.case_id, case.version)
-                    or not any(store.challenge_case(c) for c in store.versions(case.case_id))):
+                    or not store.has_challenge(case)):
                 raise HTTPException(status_code=409, detail="该病例未开放深度情境")
             case = store.get(case.case_id, 6)
         if advanced:

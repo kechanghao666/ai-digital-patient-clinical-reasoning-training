@@ -82,6 +82,9 @@ class CaseStore:
         self.teacher_dir = Path(teacher_dir) if teacher_dir else None
         self._cases: dict[tuple[str, int], CaseDefinition] = {}
         self._teacher_keys: set[tuple[str, int]] = set()
+        # Generated versions are immutable application data, like their Python
+        # rules. Keep them local to this store, never cache teacher files.
+        self._exercises: dict[tuple[str, int], CaseDefinition] | None = None
         self._lock = RLock()
         self.reload()
 
@@ -97,14 +100,33 @@ class CaseStore:
                 _check_identifiers(case, cases.values())
                 cases[key] = case
             if self.extended:
-                from .specialty_cases import exercises
-                for case in exercises():
-                    key = (case.case_id, case.version)
-                    if key in cases:
+                from .immersive import CORE, core_challenge
+                for cid, (version, *_) in CORE.items():
+                    if (cid, version) in cases and (cid, 6) not in cases:
+                        cases[cid, 6] = core_challenge(cases[cid, version])
+                if self._exercises is None:
+                    from .specialty_cases import exercises
+                    generated = {}
+                    owners = {}
+                    for case in exercises():
+                        key = (case.case_id, case.version)
+                        if key in generated:
+                            raise CaseStoreError(f"duplicate exercise: {key}")
+                        for identifier in (case.case_id, case.public_id):
+                            if owners.setdefault(identifier, case.case_id) != case.case_id:
+                                raise CaseStoreError(f"duplicate exercise identifier: {identifier}")
+                        generated[key] = case
+                    self._exercises = generated
+                for key, case in cases.items():
+                    if key in self._exercises:
                         raise CaseStoreError(f"duplicate exercise: {key}")
-                    _check_identifiers(case, cases.values())
-                    cases[key] = case
+                    _check_identifiers(case, self._exercises.values())
+                cases.update(self._exercises)
             decisions = _exam_decisions(self.cases_dir, cases)
+            if self.extended:
+                for cid, (version, *_) in CORE.items():
+                    if (cid, version) in decisions:
+                        decisions[cid, 6] = decisions[cid, version]
             if self.teacher_dir and self.teacher_dir.exists():
                 for path in sorted(self.teacher_dir.glob("*.json")):
                     case = load_case_file(path)
@@ -147,8 +169,18 @@ class CaseStore:
         return max(matches, key=lambda case: case.version)
 
     def challenge_case(self, case):
-        from .immersive import PROFILES
-        return case.version == 6 and case.case_id in PROFILES and self.practice_case(case)
+        if case.version != 6 or not self.extended or case.source_case_id:
+            return False
+        from .immersive import CORE, PROFILES
+        if case.case_id in CORE:
+            return case.title.endswith(" · 深度情境") and not self.is_teacher_case(case.case_id, 6)
+        return case.case_id in PROFILES and self.practice_case(case)
+
+    def has_challenge(self, case):
+        from .immersive import CORE
+        original = CORE[case.case_id][0] if case.case_id in CORE else 5
+        variant = self._cases.get((case.case_id, 6))
+        return bool(variant and case.version == original and self.challenge_case(variant))
 
     def resolve_for_student(self, identifier: str, include_unpublished: bool, *, practice=False) -> CaseDefinition:
         """Pick the version a new student session should use: latest published, or latest draft in dev."""

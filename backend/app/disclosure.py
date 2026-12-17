@@ -540,11 +540,13 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         triggers = [normalize(t) for t in fact.disclosure_triggers]
         return any(_trigger_hit(trigger, query, masked, canonicals) for trigger in triggers)
 
-    if state.case_version == 6 and state.case_id.startswith("SP-") and social_intent(question) is None:
-        story = [f for f in visible if f.fact_id.startswith(("story_", "course_"))
-                 and any(t in query for t in f.disclosure_triggers)]
-        if story:
-            return story, "fact"
+    if state.case_version == 6 and social_intent(question) is None:
+        from .immersive import CORE, PROFILES
+        if state.case_id in PROFILES or state.case_id in CORE:
+            story = [f for f in visible if f.fact_id.startswith(("story_", "course_"))
+                     and any(t in query for t in f.disclosure_triggers)]
+            if story:
+                return story, "fact"
     if opening:
         chief = [fact for fact in visible if fact.field == "主诉"]
         # "哪里不舒服" asks where the patient is uncomfortable. Once the chief complaint is already

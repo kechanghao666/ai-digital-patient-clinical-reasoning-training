@@ -222,6 +222,8 @@ def observations(case, name):
         return low + seed(case, field) % width
     # Linked synthetic panels share a single within-case baseline, never a
     # random draw at display time. Dedicated case results are resolved first.
+    if name == "血压评估" and case.version == 6:
+        return f"静息血压 {n('sbp', 106, 22)}/{n('dbp', 64, 15)} mmHg"
     if name in {"快速血糖", "糖化血红蛋白"}:
         rank = n("glucose", 0, 12)
         return (f"指尖血糖 {(46+rank)/10:.1f} mmol/L" if name == "快速血糖"

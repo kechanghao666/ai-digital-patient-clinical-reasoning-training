@@ -276,7 +276,13 @@ class StateMachine:
                     # Compressed teaching clock: even immediate UI reports consume time.
                     elapsed = min(12, max(1, (lead_minutes + 9) // 10))
                 lead_minutes = 0
-                if exam is None:
+                if exam is not None and case_def.version == 6 and not case_def.source_case_id:
+                    from .immersive import longitudinal_report
+                    exam_result = longitudinal_report(
+                        case_def.case_id, exam.standard_name,
+                        state.clinical_state in {ClinicalState.DETERIORATING, ClinicalState.DETERIORATED},
+                        exam_catalog.rescue_started(state)) or exam.result
+                elif exam is None:
                     exam_result = exam_catalog.practice_report(
                         case_def, entry, rescued=exam_catalog.rescue_started(state), declining=state.clinical_state in {
                             ClinicalState.DETERIORATING, ClinicalState.DETERIORATED,
