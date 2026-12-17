@@ -56,3 +56,34 @@ def test_no_unearned_history(ask, question):
     assert not event["answer_atom_ids"] and not event["fact_ids"], event["answer"]
     if "单位" in question or "剂量" in question:
         assert event.get("review_reason")
+
+
+def test_location_history_requires_both_phases(ask):
+    first = ask("002", "肚子一开始在哪儿疼？")
+    assert "肚脐" in first["answer"] and "右下腹" not in first["answer"]
+    assert not first["fact_ids"]
+    later = ask("002", "后来挪地方了吗？")
+    assert "右下腹" in later["answer"] and "肚脐" not in later["answer"]
+    assert later["fact_ids"] == ["f_pain_migration"]
+    ask("002", "有没有拉肚子？")
+    assert not ask("002", "后来换地方了吗？")["answer_atom_ids"]
+
+
+def test_ambiguous_movement_requires_clarification(ask):
+    answer = ask("001", "走到别的地方还疼吗？")
+    assert "还是" in answer["answer"] and not answer["answer_atom_ids"]
+    assert not answer.get("fallback")
+
+
+@pytest.mark.parametrize("case, question, expected, exclude", [
+    ("002", "一咳肚子会更疼吗？", "咳嗽", "没有咳嗽"),
+    ("003", "啥时候开始说话含糊的？", "9点半", "右手"),
+    ("004", "有没有咳出过血？", "没有咯血", "黄绿"),
+    ("004", "发病以后吃了抗菌药没？", "没用过抗生素", "退烧"),
+    ("005", "平常靠什么控制血糖？", "胰岛素", "血糖仪"),
+    ("005", "近一个月轻了几斤？", "三四斤", "头痛"),
+])
+def test_distinguish_condition_from_its_measurement(ask, case, question, expected, exclude):
+    result = ask(case, question)
+    assert result["answer_atom_ids"]
+    assert expected in result["answer"] and exclude not in result["answer"]

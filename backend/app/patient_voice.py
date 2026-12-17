@@ -377,6 +377,7 @@ def natural_question(question, *, case=None, state=None):
 
 
 BILLING_REPLY = "费用和报销的事，我得去收费窗口确认一下。"
+PAIN_CLARIFICATION = "您是问走路的时候疼不疼，还是问别的地方也疼不疼？"
 
 
 def split_nonclinical(question):
@@ -396,6 +397,8 @@ def split_nonclinical(question):
 def conversational_turn(case, state, question):
     if _RESTRICTED.search(question):
         return question, [], "social"
+    if re.fullmatch(r"(?:您|你)?走到(?:别的地方|别处|其他地方)(?:还|也|会)?[疼痛]吗[？?。]*", question):
+        return question, [], "unclear_pain"
     # A patient's own meter is history. Only allow a complete, single-subject
     # request through this exception; clinical report requests stay protected.
     if re.fullmatch(r"(?:请问|你|您|自己|最近|这两天){0,4}在家里?(?:自己)?[测量](?:过|了|的|出来){0,3}血糖(?:的|结果|读数|数值|显示|是|有){0,4}(?:什么|多少|多高)[？?。吗呢]*", question):
@@ -593,6 +596,8 @@ UNCLEAR = ("嗯？您说的是哪方面啊？", "我有点没跟上，您能说�
 
 
 def conversational_reply(question, kind, state):
+    if kind == "unclear_pain":
+        return PAIN_CLARIFICATION
     if _RESTRICTED.search(question):
         return "我只知道自己哪儿不舒服，您想问我什么感受？"
     if question == "我理解，别着急":

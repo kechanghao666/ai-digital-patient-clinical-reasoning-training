@@ -425,11 +425,18 @@ _COUGH_AGGRAVATION = re.compile(
 )
 
 
-FOCUSED_DETAILS = {"insulin_duration", "hand_function", "movement_pain", "antibiotics", "relief_position"}
+FOCUSED_DETAILS = {"insulin_duration", "hand_function", "movement_pain", "antibiotics", "relief_position",
+                   "initial_site", "later_site", "glucose_control"}
 
 
 def focused_detail(topic, field, content, *, source=None):
     """Evidence that must exist in the case as well as in the spoken fragment."""
+    if topic in {"initial_site", "later_site"}:
+        phase = r"一开始|起初|最初" if topic == "initial_site" else r"后来|转移到|现在"
+        return field == "疼痛部位与转移" and re.search(phase, content)
+    if topic == "glucose_control":
+        return (field in {"既往史", "用药史"} and re.search("胰岛素|降糖药|二甲双胍", content)
+                and not re.search("过敏|停用|停了|漏打", content))
     if topic == "insulin_duration":
         history = source or content
         return (field == "既往史" and re.search(r"(?:打|用|注射)胰岛素", history)
@@ -448,6 +455,12 @@ def focused_detail(topic, field, content, *, source=None):
 
 def focused_history_topic(question: str) -> str | None:
     query = _clean(question)
+    if re.fullmatch(r"(?:请问)?(?:您|你)?(?:平时|平常|一直|日常)?(?:是)?(?:(?:用|靠|吃|打)(?:什么|啥)(?:药|针)?(?:来)?控制血糖|怎么控制血糖|血糖(?:平时)?怎么控制)(?:的|呢|啊)*", query):
+        return "glucose_control"
+    if re.fullmatch(r"(?:你|您)?(?:肚子|腹部)?(?:最初|起初|一开始|刚开始)(?:肚子|腹部)?(?:是|在|疼在|痛在)?(?:哪里|哪儿|哪个位置|什么地方)(?:疼|痛|疼的|痛的)", query):
+        return "initial_site"
+    if query == "腹痛后来转移到哪里":
+        return "later_site"
     if re.fullmatch(r"(?:请问|你|您|疼起来|痛起来|肚子疼|肚子痛){0,3}(?:怎么躺|什么姿势|哪种姿势)(?:会|能|可以|才|更|稍微){0,3}(?:舒服点|舒服一点|缓解腹痛|缓解疼痛|好一点|好点)", query):
         return "relief_position"
     if re.fullmatch(r"(?:走路|走动|活动)(?:时|的时候|后)?(?:会|会不会|能否)?(?:加重腹痛|加重疼痛|更疼|更痛)吗?", query):
@@ -544,6 +557,9 @@ def resolve_question(state: SessionState, question: str) -> str:
         return question
     query = re.sub(r"^那(?!个)", "", _clean(question)).rstrip("了呀啊呢吗的")
     answer = state.events[-1].result.get("answer", "")
+    if re.fullmatch(r"(?:后来|然后|之后|再后来)(?:又|有|有没有|疼的地方)?(?:挪|移|换|变)了?(?:地方|位置|部位)", query):
+        if focused_history_topic(state.events[-1].payload.get("question", "")) == "initial_site":
+            return "腹痛后来转移到哪里"
     if re.fullmatch(r"(?:您|你)?(?:总共|一共)?(?:抽|吸)(?:了|过)?(?:几|多少)年", query) and re.search(r"烟|每天.{1,4}包", answer):
         return "吸烟几年"
     if re.fullmatch(r"(?:(?:它|这个|那个)?(?:是|有)?(?:什么|啥)|(?:它|这个|那个)的)颜色", query) and "痰" in answer and not re.search(r"无痰|没.{0,2}痰", answer):

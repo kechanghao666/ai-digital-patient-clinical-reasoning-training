@@ -5,12 +5,13 @@ from typing import Any, Protocol
 
 from .disclosure import MISSING_DETAILS, CLARIFY_REPLY, CLARIFY_TOPIC_REPLY, DONE_REPLY, TREATMENT_DECISION_REPLY
 from .models import CaseDefinition, Fact
-from .patient_voice import REASSURANCE, SMALL_TALK, UNCLEAR
+from .patient_voice import PAIN_CLARIFICATION, REASSURANCE, SMALL_TALK, UNCLEAR
 from .patient_answers import FactFragment, render_fragments, select_answer_fragments
 
 FALLBACK_ANSWER = "我不太确定您的问题，能否换一种方式询问？"
 # Fixed, fact-free replies the backend may use when no fact is disclosed (see disclosure.py).
 NON_FACT_REPLIES = frozenset({
+    PAIN_CLARIFICATION,
     "您还问的另一件事，我说不准。",
     "我只知道自己哪儿不舒服，您想问我什么感受？",
     *(line for _, line in MISSING_DETAILS),
