@@ -105,6 +105,7 @@ class IntegrationSettings:
     chat_model_id: int | None = None
     spark_key: str = field(default="", repr=False)
     effort_agents: tuple[tuple[str, str, str], ...] = ()
+    patient_timeout_s: float = 15.0
 
     @classmethod
     def from_env(cls) -> "IntegrationSettings":
@@ -119,6 +120,7 @@ class IntegrationSettings:
             connect_timeout_s=_float("NEXENT_CONNECT_TIMEOUT_S", 5.0),
             first_event_timeout_s=_float("NEXENT_FIRST_EVENT_TIMEOUT_S", 20.0),
             total_timeout_s=_float("NEXENT_TOTAL_TIMEOUT_S", 55.0),
+            patient_timeout_s=_float("NEXENT_PATIENT_TIMEOUT_S", 15.0),
             turn_ttl_s=_float("TURN_TTL_S", 120.0),
             mcp_service_token=os.getenv("MCP_SERVICE_TOKEN", ""),
             integration_db_path=Path(
@@ -159,7 +161,7 @@ class IntegrationSettings:
             raise ValueError("NEXENT_FEEDBACK_PROTOCOL must be review_tool or compact")
         if self.patient_protocol not in {"dual", "single"}:
             raise ValueError("NEXENT_PATIENT_PROTOCOL must be dual or single")
-        for name in ("connect_timeout_s", "first_event_timeout_s", "total_timeout_s", "turn_ttl_s"):
+        for name in ("connect_timeout_s", "first_event_timeout_s", "total_timeout_s", "patient_timeout_s", "turn_ttl_s"):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
                 raise ValueError(f"{name} must be a finite positive number")

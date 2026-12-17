@@ -422,3 +422,22 @@ def test_cancels_waiting_transport_before_headers_without_reader_task(tmp_path):
     with pytest.raises(NexentError) as raised:
         client.run(agent_name="a", query="q")
     assert raised.value.kind == "timeout" and cancelled == [True]
+
+
+def test_single_patient_attempt_control_does_not_extend_interview_budget(tmp_path):
+    class Attempts(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            yield b'data: {"type":"model_attempt_control"}\n\n'
+            await asyncio.sleep(.8)
+            yield b'data: {"type":"final_answer","content":"done"}\n\n'
+
+    def handler(request):
+        return httpx.Response(200, stream=Attempts()) if request.method == "POST" else httpx.Response(200)
+
+    settings = settings_for(tmp_path, total_timeout_s=4, patient_protocol="single", patient_timeout_s=.5)
+    client = NexentClient(settings, httpx.MockTransport(handler))
+    with pytest.raises(NexentError) as error:
+        client.run(agent_name="a", query="q", metadata={"role":"patient"}, trusted_completion=lambda: False)
+    assert error.value.kind == "timeout"
+    assert error.value.attempt_summary["total"] == 1
+    assert client.run(agent_name="a", query="q", metadata={"role":"feedback"}).final_text == "done"

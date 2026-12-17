@@ -202,6 +202,37 @@ class NexentRun:
         }, separators=(",", ":"))
 
 
+async def _patient_stream(response, submitted):
+    """Do not wait for trailing model prose when a single-turn tool already committed.
+
+    Wake up on real SSE data or a *local* submission; never synthesize tool calls.
+    Keep at most one read in flight and close it on timeout or early exit.
+    """
+    lines = response.aiter_lines()
+    if submitted is None:
+        async for line in lines:
+            yield line
+        return
+    pending = None
+    try:
+        while True:
+            pending = asyncio.create_task(anext(lines))
+            while not (await asyncio.wait({pending}, timeout=0.20))[0]:
+                if submitted():
+                    yield None
+                    return
+            try:
+                line = pending.result()
+            except StopAsyncIteration:
+                return
+            pending = None
+            yield line
+    finally:
+        if pending is not None:
+            pending.cancel()
+            await asyncio.gather(pending, return_exceptions=True)
+
+
 class NexentClient:
     """Northbound SSE client. One run per call; tools make automatic retries unsafe.
 
@@ -349,9 +380,15 @@ class NexentClient:
         if idempotency_key:
             headers["Idempotency-Key"] = idempotency_key
 
-        deadline = started + self.settings.total_timeout_s
+        budget = self.settings.total_timeout_s
+        if ((metadata or {}).get("role") == "patient" and self.settings.patient_protocol == "single"
+                and effort in (None, "none", "low")):
+            # One deadline across attempts, including streams which keep sending
+            # control events without ever submitting an authorised answer.
+            budget = min(budget, self.settings.patient_timeout_s)
+        deadline = started + budget
         # Reserve a small part of the same budget for advisory stop, never an extra five seconds.
-        work_deadline = deadline - min(0.25, self.settings.total_timeout_s * 0.25)
+        work_deadline = deadline - min(0.25, budget * 0.25)
         types: dict[str, int] = {}
         attempt_controls: list[dict[str, Any]] = []
         final_parts: list[str] = []
@@ -397,7 +434,14 @@ class NexentClient:
                                 raise _attach_diag(NexentError("unavailable", f"Nexent server error {response.status_code}"))
                             if response.status_code >= 400:
                                 raise _attach_diag(NexentError("rejected", f"Nexent rejected the request ({response.status_code})"))
-                            async for line in response.aiter_lines():
+                            poll = (trusted_completion if (metadata or {}).get("role") == "patient"
+                                    and self.settings.patient_protocol == "single" else None)
+                            async for line in _patient_stream(response, poll):
+                                if line is None:
+                                    completed_by_tool = True
+                                    final_text = ""
+                                    trusted_completion_ms = int((time.monotonic() - started) * 1000)
+                                    break
                                 if time.monotonic() >= work_deadline:
                                     raise TimeoutError
                                 line = line.strip()

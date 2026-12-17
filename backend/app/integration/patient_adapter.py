@@ -65,6 +65,7 @@ class NexentPatientAdapter:
                 audit_metadata={"turn_id": turn.turn_id, "request_id": turn.turn_id,
                                 "requested_effort": request.reasoning_effort},
                 idempotency_key=f"{turn.turn_id}",
+                preserve_submission_on_stream_failure=self.settings.patient_protocol == "single",
                 patient_unstarted=lambda: (self.turns.get(turn.turn_id).status == turn_states.OPEN
                                             and not self.turns.calls(turn.turn_id)),
                 retry_empty_selection=retry_empty_selection if self.settings.patient_protocol == "single" else None,
