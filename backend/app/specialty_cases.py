@@ -58,7 +58,11 @@ def exercises():
         from .clinical_practice import scenario
         third = longitudinal(previous, code)
         yield third
-        yield scenario(third, advanced=True)
+        from .immersive import PROFILES, challenge
+        hard = scenario(third, advanced=True)
+        yield hard
+        if hard.case_id in PROFILES:
+            yield challenge(hard)
         yield scenario(third, advanced=False)
 
 

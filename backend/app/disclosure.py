@@ -220,6 +220,11 @@ def _trigger_hit(trigger: str, query: str, masked: str, canonicals: list[str]) -
 
 
 def _visible(fact: Fact, state: SessionState) -> bool:
+    if state.case_version == 6 and state.case_id.startswith("SP-") and fact.fact_id.startswith("course_"):
+        from .exam_catalog import rescue_started
+        phase = 2 if rescue_started(state) else int(state.clinical_state.value == "deteriorating")
+        if fact.fact_id != f"course_{phase}":
+            return False
     if not fact.current or fact.patient_known is False:
         return False
     if fact.status_valid_from > state.sim_time_minutes:
@@ -535,6 +540,11 @@ def classify_turn(state: SessionState, question: str, facts: list[Fact]) -> tupl
         triggers = [normalize(t) for t in fact.disclosure_triggers]
         return any(_trigger_hit(trigger, query, masked, canonicals) for trigger in triggers)
 
+    if state.case_version == 6 and state.case_id.startswith("SP-") and social_intent(question) is None:
+        story = [f for f in visible if f.fact_id.startswith(("story_", "course_"))
+                 and any(t in query for t in f.disclosure_triggers)]
+        if story:
+            return story, "fact"
     if opening:
         chief = [fact for fact in visible if fact.field == "主诉"]
         # "哪里不舒服" asks where the patient is uncomfortable. Once the chief complaint is already

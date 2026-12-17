@@ -27,11 +27,18 @@ def build_router(get_state: Callable[[str, str], SessionState],
     router = APIRouter()
 
     @router.post("/api/sessions")
-    def create_session(case_id: str, owner_id: str = Depends(current_owner), advanced: bool = False) -> dict:
+    def create_session(case_id: str, owner_id: str = Depends(current_owner), advanced: bool = False, challenge: bool = False) -> dict:
         try:
             case = get_case_store().resolve_for_student(case_id, include_unpublished=development(), practice=practice())
         except KeyError as exc:
             raise HTTPException(status_code=404, detail="病例不存在") from exc
+        if challenge:
+            store = get_case_store()
+            if (advanced or not (development() or practice()) or case.version != 5 or not store.practice_case(case)
+                    or get_runtime().case_training.is_stopped(case.case_id, case.version)
+                    or not any(store.challenge_case(c) for c in store.versions(case.case_id))):
+                raise HTTPException(status_code=409, detail="该病例未开放深度情境")
+            case = store.get(case.case_id, 6)
         if advanced:
             store = get_case_store()
             if (not (development() or practice()) or not store.practice_case(case) or case.version != 5
@@ -55,6 +62,12 @@ def build_router(get_state: Callable[[str, str], SessionState],
         }
 
 
+    @router.get("/api/learning-progress")
+    def progress(owner_id: str = Depends(current_owner)) -> dict:
+        from .learning_progress import learning_progress
+        return learning_progress(get_repository().list_for_owner(owner_id), owner_id,
+                                 get_runtime().score_reviews, instant_reports)
+
     @router.get("/api/sessions")
     def list_sessions(owner_id: str = Depends(current_owner)) -> list[dict]:
         result = []
@@ -63,7 +76,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
             feedback = get_runtime().feedback_store.effective(state.session_id, owner_id) if state.sealed else None
             feedback_status = (
                 "none" if feedback is None
-                else "pending_teacher_review" if feedback.get("source") == "nexent"
+                else "pending_teacher_review" if feedback.get("source") in {"nexent", "spark"}
                 else "teacher_reviewed" if feedback.get("source") == "teacher_review"
                 else "local_rules"
             )
@@ -104,7 +117,7 @@ def build_router(get_state: Callable[[str, str], SessionState],
         state = get_state(session_id, owner_id)
         case = get_case_store().get(state.case_id, state.case_version)
         policy = session_hint_policy(state)
-        return {"instant_reports": instant_reports(state), "state": safe_state(state), "case": safe_case(case), "options": safe_options(case, state.session_id),
+        return {"patient_mode": get_runtime().settings.patient_mode(), "instant_reports": instant_reports(state), "state": safe_state(state), "case": safe_case(case), "options": safe_options(case, state.session_id),
                 "history_coverage": _coverage_for_session(state, policy),
                 "reasoning_efforts": [] if policy == "denied" else get_runtime().settings.efforts(),
                 "assessment": project_conditions(get_runtime().assessment_conditions.get(state.session_id),

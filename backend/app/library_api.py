@@ -4,7 +4,7 @@ from .department_catalog import catalog_for_student
 from .student_views import _patient_profile
 
 
-def build_router(current_owner, settings, get_config, available_cases, resolve, advanced=lambda case: False):
+def build_router(current_owner, settings, get_config, available_cases, resolve, advanced=lambda case: False, challenge=lambda case: False, variant=None):
     router = APIRouter(prefix="/api", dependencies=[Depends(current_owner)])
 
     @router.get("/training-options")
@@ -23,8 +23,17 @@ def build_router(current_owner, settings, get_config, available_cases, resolve, 
                 item["patient"] = {"age": None, "sex": None}
                 continue
             item["patient"] = _patient_profile(case)
+            if challenge(case):
+                item["challenge"] = True
             if advanced(case):
                 item["advanced"] = True
+            if variant and (item.get("challenge") or item.get("advanced")):
+                item["variants"] = {}
+                for label, key, version in (("进阶", "advanced", 4), ("深度情境", "challenge", 6)):
+                    if item.get(key):
+                        alternate = variant(case.case_id, version)
+                        item["variants"][label] = {"version": alternate.version,
+                                                  "chief_complaint": alternate.chief_complaint}
             # Coarse workload and non-diagnostic skills only; no expected findings or rubric text.
             item["workload"] = "进阶" if len(case.rubric) >= 12 else "基础"
             skills = ["病史采集", "检查选择", "鉴别推理", "诊疗决策"]

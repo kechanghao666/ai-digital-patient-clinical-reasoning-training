@@ -341,9 +341,13 @@ class StateMachine:
                 raise ValueError("treatment execution requires explicit confirmation")
             self._require_known_treatment(state, treatment_id)
             case = self._case(state)
-            if case.case_id.startswith("SP-") and case.version in (3, 4, 5) and not case.source_case_id:
+            if case.case_id.startswith("SP-") and case.version in (3, 4, 5, 6) and not case.source_case_id:
                 if treatment_id == "reassess":
-                    samples = exam_catalog.AFTER_RESCUE.get(case.case_id, {})
+                    if case.version == 6:
+                        from .immersive import reassessment_samples
+                        samples = reassessment_samples(case.case_id)
+                    else:
+                        samples = exam_catalog.AFTER_RESCUE.get(case.case_id, {})
                     if (state.clinical_state != ClinicalState.DETERIORATING
                             or not exam_catalog.rescue_started(state)
                             or not any(o.result in samples.values() and (case.version == 3 or any(

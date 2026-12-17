@@ -12,9 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 
-def run(folder, live, output, advanced=False, start_mcp=False, smoke=False):
+def run(folder, live, output, advanced=False, start_mcp=False, smoke=False, challenge=False, spark=False, breadth=False):
     os.environ.update(APP_DATA_DIR=str(folder), APP_AUTH_MODE="demo", APP_ENV="development",
-                      NEXENT_MODE="nexent" if live else "simulator")
+                      NEXENT_MODE="nexent" if live else "spark" if spark else "simulator")
+    if spark and not os.getenv("SPARK_CHAT_API_KEY", "").strip():
+        raise SystemExit("Missing SPARK_CHAT_API_KEY")
+    source = "spark" if spark else "nexent"
+    receipt = "provider_request_id" if spark else "nexent_request_id"
     if live:
         if start_mcp:
             os.environ["INTEGRATION_DB_PATH"] = str(folder / "integration.db")
@@ -56,22 +60,31 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False):
                 continue
             case = main.CASE_STORE.get_by_public_id(public)
             harder = advanced and case.case_id.startswith("SP-")
-            if harder:
+            if challenge:
+                if not any(main.CASE_STORE.challenge_case(c) for c in main.CASE_STORE.versions(case.case_id)):
+                    continue
+                case = main.CASE_STORE.get(case.case_id, 6)
+            elif harder:
                 case = main.CASE_STORE.get(case.case_id, 4)
-            row = dict(public_id=public, version=case.version, passed=False, turns=0, live_receipts=0, feedback_receipts=0)
+            row = dict(public_id=public, version=case.version, provider=source if live or spark else "simulator", passed=False, turns=0, live_receipts=0, feedback_receipts=0)
             rows.append(row)
             try:
                 row["step"] = "create"
-                sid = client.post("/api/sessions", params={"case_id": public, "advanced": harder}).raise_for_status().json()["session_id"]
+                sid = client.post("/api/sessions", params={"case_id": public, "advanced": harder, "challenge": challenge}).raise_for_status().json()["session_id"]
                 path = "/api/sessions/" + sid
                 questions = [("哪里不舒服", None)]
-                if case.case_id.startswith("SP-"):
+                if breadth:
+                    row["scope"] = "opening_and_feedback"
+                if not breadth and case.case_id.startswith("SP-"):
                     questions += [("然后呢", "f_followup"), ("还有什么症状", "f_detail"), ("以前得过什么病", "f_past"),
                                   ("吃什么药", "f_meds"), ("有过敏史吗", "f_allergy"),
                                   ("有什么影响", "f_impact"), ("你有什么担心", "f_concern")]
                     topic = next(f.disclosure_triggers[0] for f in case.facts if f.fact_id == "f_context")
                     questions += [(topic + "呢？", "f_context"), ("最希望解决什么", "f_goal"),
                                   ("希望我怎么说", "f_preference"), ("带病历了吗", "f_records")]
+                    if challenge:
+                        questions += [(f.disclosure_triggers[0], f.fact_id) for f in case.facts
+                                      if f.fact_id.startswith("story_")]
                 for num, (question, target) in enumerate(questions):
                     row["step"] = "ask-" + str(num)
                     response = client.post(path+"/ask", json=dict(question=question, request_id="ask-"+str(num)))
@@ -83,9 +96,11 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False):
                         row["cue_turns"] = row.get("cue_turns", 0) + 1
                     adapter = event["adapter"]
                     trace = adapter["trace"]
-                    if adapter["source"] == "nexent" and trace.get("real_platform") and trace.get("nexent_request_id"):
+                    if adapter["source"] == source and trace.get("real_platform") and trace.get(receipt):
+                        if spark:
+                            row.setdefault("elapsed_ms", []).append(trace["elapsed_ms"])
                         row["live_receipts"] += 1
-                    if live and row["live_receipts"] != num+1:
+                    if (live or spark) and row["live_receipts"] != num+1:
                         raise ValueError("no live receipt")
                     if event["fallback"] or not event["answer_atom_ids"] or event["answer"] != answer:
                         raise ValueError("answer mismatch")
@@ -122,7 +137,7 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False):
                         if row["followup"] != "reviewed":
                             raise ValueError("missing post-report assessment")
                     missed = [i.item_id for i in saved.score_snapshot.items if not i.hit]
-                    if missed:
+                    if missed and not breadth:
                         row["missed"] = missed
                         raise ValueError("rubric evidence mismatch")
                 row["step"] = "feedback"
@@ -133,21 +148,21 @@ def run(folder, live, output, advanced=False, start_mcp=False, smoke=False):
                 trace = store.trace(sid, owner) or {}
                 if not record or not record["items"] or generated != replay:
                     raise ValueError("feedback replay mismatch")
-                if record["source"] == "nexent" and trace.get("real_platform") and trace.get("nexent_request_id"):
+                if record["source"] == source and trace.get("real_platform") and trace.get(receipt):
                     row["feedback_receipts"] = 1
-                if live and not row["feedback_receipts"]:
+                if (live or spark) and (not row["feedback_receipts"] or generated["items"]):
                     raise ValueError("missing feedback receipt")
                 row.update(passed=True, step="complete")
             except Exception as exc:
                 row["failure"] = type(exc).__name__
                 if hasattr(exc, "response"):
                     row["http_status"] = exc.response.status_code
-            if live:
+            if live or spark:
                 output.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf8")
     output.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     passed = sum(row["passed"] for row in rows)
     print(f"{passed}/{len(rows)}; turns={sum(r['turns'] for r in rows)}; live={sum(r['live_receipts'] for r in rows)}; feedback_live={sum(r['feedback_receipts'] for r in rows)}")
-    return 0 if passed == len(rows) == (1 if smoke else 137) else 1
+    return 0 if passed == len(rows) == (1 if smoke else 6 if challenge else 137) else 1
 
 
 def local_live():
@@ -165,7 +180,7 @@ def local_live():
     local.mkdir(exist_ok=True)
     folder = Path(mkdtemp(prefix="specialty-live-", dir=local))
     print(f"Reports: {folder}", flush=True)
-    for label, extra in (("smoke", ["--smoke"]), ("basic", []), ("advanced", ["--advanced"])):
+    for label, extra in (("smoke", ["--smoke"]), ("basic", []), ("advanced", ["--advanced"]), ("challenge", ["--challenge"])):
         report = folder / (label + ".json")
         print(f"Starting {label}", flush=True)
         result = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve()),
@@ -173,23 +188,28 @@ def local_live():
         if result.returncode:
             raise SystemExit(f"{label} failed; remaining runs cancelled.")
         rows = json.loads(report.read_text(encoding="utf8"))
-        count, turns = (1, 12) if label == "smoke" else (137, 1589)
+        count, turns = (1, 12) if label == "smoke" else (6, 102) if label == "challenge" else (137, 1589)
         if (len(rows) != count or len({r["public_id"] for r in rows}) != count
                 or sum(r["turns"] for r in rows) != turns
                 or not all(r["passed"] and r["turns"] == r["live_receipts"] and
                            r["feedback_receipts"] == 1 for r in rows)):
             raise SystemExit(f"{label} receipt check failed; remaining runs cancelled.")
-    print("Verified smoke, basic and advanced live receipts.")
+    print("Verified smoke, basic, advanced and challenge live receipts.")
     return 0
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path, nargs="?")
-    parser.add_argument("--local-live", action="store_true", help="Run local Nexent smoke and both grades")
+    parser.add_argument("--local-live", action="store_true", help="Run local Nexent smoke and all three grades")
+    parser.add_argument("--breadth", action="store_true", help="One opening and one feedback per case; not a full rubric test")
     parser.add_argument("--smoke", action="store_true", help="Only run SIM-0405")
-    parser.add_argument("--live", action="store_true")
-    parser.add_argument("--advanced", action="store_true")
+    provider = parser.add_mutually_exclusive_group()
+    provider.add_argument("--live", action="store_true")
+    provider.add_argument("--spark", action="store_true", help="Direct Spark; never counted as Nexent")
+    grade = parser.add_mutually_exclusive_group()
+    grade.add_argument("--advanced", action="store_true")
+    grade.add_argument("--challenge", action="store_true")
     parser.add_argument("--start-mcp", action="store_true", help="Start an isolated loopback MCP alongside the live run")
     parser.add_argument("--roles-file", type=Path, help="Load only role names and protocol settings")
     args = parser.parse_args()
@@ -213,4 +233,4 @@ if __name__ == "__main__":
     if args.output.exists():
         parser.error("output already exists")
     with TemporaryDirectory() as temp:
-        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced, args.start_mcp, args.smoke))
+        raise SystemExit(run(Path(temp), args.live, args.output, args.advanced, args.start_mcp, args.smoke, args.challenge, args.spark, args.breadth))

@@ -143,8 +143,12 @@ CONTEXT = {key: (dx, topic, reply) for key, dx, topic, reply in
 
 
 def current(case):
-    return (not case.source_case_id and case.case_id.startswith("SP-")
-            and case.case_id[3:] in CONTEXT and case.version in (4, 5))
+    if case.source_case_id or not case.case_id.startswith("SP-") or case.case_id[3:] not in CONTEXT:
+        return False
+    if case.version == 6:
+        from .immersive import PROFILES
+        return case.case_id in PROFILES
+    return case.version in (4, 5)
 
 
 def seed(case, key):

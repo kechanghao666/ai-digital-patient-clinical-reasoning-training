@@ -197,6 +197,9 @@ def spoken_fragments(case, fragments, question, known):
                 line = "就运动完那会儿，觉得气不够用"
             elif source == "没有撞到胸口":
                 line = "胸口真没撞着"
+        if case.version == 6 and item.atom_id in known and item.fact_id.startswith("story_"):
+            from .clinical_practice import seed
+            line = ("嗯，我是说……", "我想想……", "对，就是，", "嗯……")[seed(case, item.fact_id) % 4] + line
         if len(fragments) > 1 and not line.endswith(("。", "？", "！")):
             line += "。"
         result.append(replace(item, content=line))
@@ -205,6 +208,10 @@ def spoken_fragments(case, fragments, question, known):
 
 # Map conversational questions to existing disclosure topics, never to an answer.
 _ALIASES = (
+    ("说说|跟我讲讲|为啥来看病|怎么想起来来医院了|哪里不得劲|哪儿不得劲|哪不对劲|啥地方难受", "哪里不舒服"),
+    ("平时吃的什么药|有在吃药没|药一直吃着没|平常有用药", "吃什么药"),
+    ("在哪上班|干啥的|平时干嘛的|做啥活的", "做什么工作"),
+    ("最怕啥|有啥顾虑|愁啥|担心点啥", "你有什么担心"),
     ("咋了|咋回事|怎么个不舒服法|咋不舒服|哪儿不对劲|今天怎么来医院了|跟我说说咋回事", "哪里不舒服"),
     ("有啥别的不舒服|还哪儿难受|还有别的感觉|除了这个还有啥|还有啥症状", "还有什么症状"),
     ("多大岁数|多大年纪|今年多大了|几岁啦", "多大"),
@@ -265,6 +272,40 @@ def conversational_turn(case, state, question):
         return None
 
     simple = question.strip("？?。！! ")
+    if case.version == 6:
+        from .immersive import clarify
+        subject = clarify(case.case_id, state.events, simple)
+        if subject is None:
+            return question, [], "relative_detail"
+        if not subject:
+            return question, [], "unclear_quantity"
+        if subject != simple:
+            return question, *classify_turn(state, subject, case.facts)
+        if simple in {"之前有过吗", "以前也这样吗", "平时也会吗"} and case.case_id == "SP-20":
+            return question, *classify_turn(state, "还有什么症状", case.facts)
+        if simple in {"之后呢", "后来呢", "那后来呢", "那然后呢"} and state.events:
+            previous = state.events[-1].result.get("fact_ids", [])
+            topic = {("SP-0405", "story_0"): "还有什么症状", ("SP-20", "f_detail"): "上次多久",
+                     ("SP-0503", "f_detail"): "出血量"}.get((case.case_id, previous[0])) if len(previous) == 1 else None
+            if topic:
+                return question, *classify_turn(state, topic, case.facts)
+        if re.fullmatch(r"(?:那|你|您|这会儿|现在|感觉|觉得|好些|有没|有没有|好点|好转|舒服点|怎么样|如何|了|吗|呢|呀|啊|，|,| )+", simple) and re.search("好些|好点|好转|舒服点|怎么样|如何", simple):
+            if any(f.fact_id.startswith("course_") for f in case.facts):
+                return question, *classify_turn(state, "现在感觉怎么样", case.facts)
+        if re.fullmatch(r"(?:那|它|刚才说的|是|啥|什么|的|呢|啊|呀|颜色)+", simple) and "颜色" in simple and state.events:
+            last = state.events[-1].result.get("answer", "")
+            if case.case_id == "SP-1102" and "鼻涕" in last:
+                return question, *classify_turn(state, "鼻涕颜色", case.facts)
+            if case.case_id == "SP-0306" and "尿" in last:
+                return question, *classify_turn(state, "尿色", case.facts)
+        if any(t in simple for f in case.facts if f.fact_id.startswith("story_") for t in f.disclosure_triggers):
+            parts = re.split(r"[，,、；;？?]|还有就是|以及", simple)
+            if 1 < len(parts) <= 5:
+                targets = [match(part) or part for part in parts if part.strip()]
+                allowed = {f.fact_id for target in targets for f in classify_turn(state, target, case.facts)[0]}
+                if allowed:
+                    return "，".join(targets), [f for f in case.facts if f.fact_id in allowed], "fact"
+            return question, *classify_turn(state, question, case.facts)
     if re.fullmatch(r"(?:你|您|麻烦|请|我没听清|刚才|能不能|能|可以|再|重新|，|,| )*(?:说一遍|重复一下|说一次|说下刚才的话)[吗嘛]?", simple):
         last = state.events[-1] if state.events else None
         if last and last.payload.get("question") and last.result.get("answer_atom_ids"):
@@ -320,6 +361,10 @@ UNCLEAR = ("嗯？您说的是哪方面啊？", "我有点没跟上，您能说�
 
 
 def conversational_reply(question, kind, state):
+    if kind == "relative_detail":
+        return "您问的是他们的情况吧？这个我说不准。"
+    if kind == "unclear_quantity":
+        return "您是说什么的量？"
     if kind not in {"unconfigured", "unknown", "social"}:
         return None
     if social_intent(question) in {"exam_request", "diagnosis_request", "treatment_decision"}:

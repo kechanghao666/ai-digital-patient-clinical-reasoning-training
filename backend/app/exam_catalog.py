@@ -376,7 +376,7 @@ def latest_rescue(state):
     for e in reversed(state.events):
         if e.rule_id == "rescue":
             return e.seq
-        if state.case_version in (4, 5) and e.rule_id and e.rule_id.startswith(("stabilized_", "deteriorating_")):
+        if state.case_version in (4, 5, 6) and e.rule_id and e.rule_id.startswith(("stabilized_", "deteriorating_")):
             break
     return 0
 
@@ -387,13 +387,16 @@ def rescue_started(state):
 
 def can_repeat(case, state, order):
     """Allow one new sample per changed observation, never overwrite a prior sample."""
-    if case.source_case_id or case.version not in (3, 4, 5) or state.sealed or state.clinical_state.value != "deteriorating":
+    if case.source_case_id or case.version not in (3, 4, 5, 6) or state.sealed or state.clinical_state.value != "deteriorating":
         return False
     entry = find(order.exam_id)
     samples = AFTER_RESCUE if rescue_started(state) else AFTER_DECLINE
     changed = entry and samples.get(case.case_id, {}).get(entry.name)
+    if case.version == 6 and entry:
+        from .immersive import longitudinal_report
+        changed = longitudinal_report(case.case_id, entry.name, True, rescue_started(state)) or changed
     fresh_cycle = False
-    if changed and state.case_version in (4, 5):
+    if changed and state.case_version in (4, 5, 6):
         boundary = next((e.seq for e in reversed(state.events) if e.rule_id == "rescue"
                          or (e.rule_id or "").startswith(("stabilized_", "deteriorating_"))), 0)
         fresh_cycle = any(e.seq < boundary and e.result.get("order_id") == order.order_id for e in state.events)
@@ -402,7 +405,12 @@ def can_repeat(case, state, order):
 
 
 def practice_report(case, entry, *, declining=False, rescued=False):
-    if rescued and not case.source_case_id and case.version in (3, 4, 5):
+    if case.version == 6 and not case.source_case_id:
+        from .immersive import longitudinal_report
+        linked = longitudinal_report(case.case_id, entry.name, declining, rescued)
+        if linked:
+            return linked
+    if rescued and not case.source_case_id and case.version in (3, 4, 5, 6):
         changed = AFTER_RESCUE.get(case.case_id, {}).get(entry.name)
         if changed:
             return changed

@@ -131,7 +131,7 @@ class CaseStore:
         if not candidates:
             raise KeyError(case_id)
         if version is None:
-            version = max(case.version for case in candidates)
+            version = max(case.version for case in candidates if not self.challenge_case(case))
         return self._cases[(case_id, version)]
 
     def versions(self, case_id: str) -> list[CaseDefinition]:
@@ -141,10 +141,14 @@ class CaseStore:
         return (case_id, version) in self._teacher_keys
 
     def get_by_public_id(self, public_id: str) -> CaseDefinition:
-        matches = [case for case in self._cases.values() if case.public_id == public_id]
+        matches = [case for case in self._cases.values() if case.public_id == public_id and not self.challenge_case(case)]
         if not matches:
             raise KeyError(public_id)
         return max(matches, key=lambda case: case.version)
+
+    def challenge_case(self, case):
+        from .immersive import PROFILES
+        return case.version == 6 and case.case_id in PROFILES and self.practice_case(case)
 
     def resolve_for_student(self, identifier: str, include_unpublished: bool, *, practice=False) -> CaseDefinition:
         """Pick the version a new student session should use: latest published, or latest draft in dev."""
@@ -153,7 +157,8 @@ class CaseStore:
         except KeyError:
             versions = self.versions(self.get_by_public_id(identifier).case_id)
         allowed = {ReviewStatus.PUBLISHED} | ({ReviewStatus.DRAFT} if include_unpublished else set())
-        eligible = [c for c in versions if c.review_status in allowed or (practice and self.practice_case(c))]
+        eligible = [c for c in versions if not self.challenge_case(c)
+                    and (c.review_status in allowed or (practice and self.practice_case(c)))]
         if not eligible:
             raise KeyError(identifier)
         return eligible[-1]
@@ -168,6 +173,8 @@ class CaseStore:
         allowed = {ReviewStatus.PUBLISHED} | ({ReviewStatus.DRAFT} if include_unpublished else set())
         latest: dict[str, CaseDefinition] = {}
         for case in self._cases.values():
+            if self.challenge_case(case):
+                continue
             if (case.review_status in allowed or (practice and self.practice_case(case))) and (
                 case.case_id not in latest or case.version > latest[case.case_id].version
             ):

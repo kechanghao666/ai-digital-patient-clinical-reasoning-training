@@ -521,9 +521,11 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                 evidence = [event.event_id for event in events if event.action == ActionKind.SUBMIT_DIAGNOSIS]
         elif rubric.evidence_type == "treatment_execution":
             accepted = {rubric.item_id}
-            if (case.case_id.startswith("SP-") and case.version in (3, 4, 5) and not case.source_case_id
+            if (case.case_id.startswith("SP-") and case.version in (3, 4, 5, 6) and not case.source_case_id
                     and rubric.item_id == "assess"):
                 accepted.add("consult")
+                if guided and case.version == 6:
+                    accepted.add("handoff")
             evidence = [
                 event.event_id
                 for event in events
@@ -554,11 +556,11 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
 
         if hit:
             reason = "已找到符合条件的事件证据" if rubric.evidence_type != "ddx_evidence" or rubric.differential is None else reason
-        if (case.case_id.startswith("SP-") and case.version in {2, 3, 4, 5} and
+        if (case.case_id.startswith("SP-") and case.version in {2, 3, 4, 5, 6} and
                 rubric.evidence_type == "treatment_execution" and hit):
             earlier = [e for e in events if e.rule_id in {"deferred", "premature_closure", "late",
                        "late_after_exam", "review_due", "result_due", "unsafe_discharge"}
-                       or (case.version in (3, 4, 5) and e.action == ActionKind.EXECUTE_TREATMENT and e.executed
+                       or (case.version in (3, 4, 5, 6) and e.action == ActionKind.EXECUTE_TREATMENT and e.executed
                            and e.payload.get("treatment_id") in {"defer", "dismiss", "symptom_only"})]
             if earlier:
                 corrected = [e for e in events if e.event_id in evidence and e.seq > earlier[-1].seq]
@@ -580,6 +582,8 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
             if any(e.payload["treatment_id"] in accepted for e in decisions):
                 last = next(e for e in reversed(decisions) if e.payload["treatment_id"] in accepted)
                 keys = {"f_detail", "f_followup", "f_context"}
+                if case.version == 6:
+                    keys.update({"story_0", "story_1"})
                 prior = [e for e in events if e.seq < last.seq and keys & _event_keys(e)]
                 # A targeted result can substitute for history only if the learner
                 # actually used it in the differential before intervening.
@@ -628,6 +632,38 @@ def score_session(state: SessionState, case) -> ScoreSnapshot:
                 improvement=improvement,
             )
         )
+
+    if guided and case.version == 6:
+        # A diagnosis guessed before evidence is a hypothesis. Reconsideration after
+        # obtaining evidence is permitted; a late order alone cannot change the grade.
+        diagnosis = next(i for i in items if i.item_id == "diagnosis")
+        if diagnosis.hit:
+            final = next(e for e in reversed(events) if e.action == ActionKind.SUBMIT_DIAGNOSIS)
+            supporting = [e for e in events if e.seq < final.seq and
+                          ({"f_detail", "f_context", "f_followup", "story_0", "story_1", "ex_focus"} & _event_keys(e))]
+            if not supporting:
+                diagnosis.score = diagnosis.max_score / 2
+                diagnosis.hit = False
+                diagnosis.reason = "诊断名称吻合，但提交前没有取得关键病史或目标报告，保留一半分值。"
+                diagnosis.improvement = "取得证据后重新提交诊断；紧急情形可请教师复核。"
+                needs_review = True
+            else:
+                diagnosis.evidence_event_ids.insert(0, supporting[-1].event_id)
+        treatment = next(i for i in items if i.item_id == "assess")
+        from .exam_catalog import latest_rescue
+        rescue_seq = latest_rescue(state)
+        rescue = next((e for e in events if e.seq == rescue_seq and e.rule_id == "rescue"), None)
+        if rescue and treatment.score:
+            observed = next((e for e in events if e.rule_id == "observed" and e.seq > rescue.seq), None)
+            if not observed or state.clinical_state.value != "stabilized":
+                treatment.score = min(treatment.score, treatment.max_score / 4)
+                treatment.hit = False
+                treatment.reason = "已启动补救，尚未完成本轮复查与床旁复评。"
+                treatment.improvement = "按本次病情变化获取新报告，并再次评估。"
+            else:
+                treatment.evidence_event_ids.extend(e.event_id for e in events if rescue.seq < e.seq <= observed.seq
+                                                    and (e == observed or _exam_result_keys(e)))
+                treatment.reason = "已补救并完成复查与复评；保留此前延误或不当处置记录。"
 
     if guided:
         if extras:

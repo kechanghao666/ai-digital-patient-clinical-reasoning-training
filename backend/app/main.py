@@ -137,8 +137,9 @@ def health() -> dict:
     return {
         "status": "ok",
         "patient_adapter": settings.mode,
-        "patient_protocol": settings.patient_protocol,
-        "feedback_protocol": settings.feedback_protocol,
+        "role_configuration": {role: settings.role_mode(role) for role in ("patient", "feedback")},
+        "patient_protocol": "direct" if settings.mode == "spark" else settings.patient_protocol,
+        "feedback_protocol": "direct" if settings.mode == "spark" else settings.feedback_protocol,
         "patient_agent": settings.agent_for("patient", settings.default_effort()),
         "feedback_agent": settings.agent_for("feedback", settings.default_effort()),
     }
@@ -161,6 +162,10 @@ app.include_router(library_api.build_router(
     lambda public_id: CASE_STORE.resolve_for_student(public_id, _development(), practice=_practice_enabled()),
     lambda case: CASE_STORE.practice_case(case) and case.version == 5
     and not RUNTIME.case_training.is_stopped(case.case_id, 4),
+    lambda case: CASE_STORE.practice_case(case) and case.version == 5
+    and any(CASE_STORE.challenge_case(c) for c in CASE_STORE.versions(case.case_id))
+    and not RUNTIME.case_training.is_stopped(case.case_id, 6),
+    variant=lambda cid, version: CASE_STORE.get(cid, version),
 ))
 
 
