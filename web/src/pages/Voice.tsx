@@ -7,17 +7,20 @@ type Options = { question: string; edit: (text: string) => void; send: () => voi
 
 const dictationTerms = [
   ["出汗麻", "出汗吗"], ["痛的是后", "痛的时候"], ["转一道右下", "转移到右下"], ["右下附麻", "右下腹吗"],
-  ["急点开始", "几点开始"], ["何俗有没有台", "咳嗽有没有痰"], ["咳嗽有没有谈", "咳嗽有没有痰"],
+  ["急点开始", "几点开始"], ["河手有没有台", "咳嗽有没有痰"], ["何俗有没有台", "咳嗽有没有痰"], ["咳嗽有没有谈", "咳嗽有没有痰"],
   ["又没有慢性", "有没有慢性"], ["支气管盐", "支气管炎"],
   ["即点开始", "几点开始"], ["次数登家", "次数增加"], ["又没有服用", "有没有服用"], ["阿斯匹林", "阿司匹林"],
   ["心房暂动", "心房颤动"], ["滑法灵", "华法林"], ["华法灵", "华法林"], ["教物过敏", "药物过敏"],
   ["教辨次数", "小便次数"], ["咳嗽又没有谈", "咳嗽有没有痰"],
   ["右下附", "右下腹"], ["已倒数停", "胰岛素停"],
+  ["胸闷气端", "胸闷气短"], ["心季", "心悸"], ["有效物过敏", "有药物过敏"], ["要变次数", "小便次数"], ["停精", "停经"], ["尿泡末", "尿泡沫"],
+  ["心电途", "心电图"], ["休克了嘛", "休克了吗"], ["喘不伤气", "喘不上气"], ["咳黄谈", "咳黄痰"],
+  ["支气管哮船", "支气管哮喘"], ["阿莫西淋", "阿莫西林"], ["头抱", "头孢"], ["硝酸干油", "硝酸甘油"],
   ["青梅树", "青霉素"], ["二甲双刮", "二甲双胍"], ["吃不落分", "吃布洛芬"], ["替温", "体温"],
 ] as const;
 
 // A missing digit can still leave a unit in the transcript. Keep those turns manual too.
-const verifyDictation = /[0-9０-９]|[零〇一二三四五六七八九十百千万两半]+(?:点|分|天|年|克|片|次|度|瓶|支|粒|包|滴|小时|毫升|单位)|毫克|微克|毫升|毫摩尔|毫米汞柱|国际单位|(?:^|[^a-z])(?:mg|mcg|[μµu]g|ml|mmol|mmhg|iu)(?![a-z])|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林|青霉素|二甲双胍|头孢|硝酸甘油|布洛芬/i;
+const verifyDictation = /[0-9０-９]|[零〇一二三四五六七八九十百千万两半]+(?:点|分|天|年|克|片|次|度|瓶|支|粒|包|滴|小时|毫升|单位)|毫克|微克|毫升|毫摩尔|毫米汞柱|国际单位|毫安|吸入剂|喷雾|滴注|停服|停用|漏服|从来没|并非|没有|阿莫西林|利伐沙班|氯吡格雷|阿托伐他汀|沙丁胺醇|肝素|抗凝|抗生素|％|%|℃|(?:^|[^a-z])(?:mg|mcg|[μµu]g|[μµu]l|ml|mmol|mmhg|iu|bpm|kpa|kg|g|l)(?![a-z])|没|否|不(?!舒服)|无|未|过敏|药|胰岛素|华法林|阿司匹林|青霉素|二甲双胍|头孢|硝酸甘油|布洛芬/i;
 
 export function useVoice(sessionId: string, sealed: boolean, options?: Options) {
   const base = `/api/sessions/${enc(sessionId)}/voice`;
@@ -28,6 +31,9 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
   const [notice, setNotice] = useState("");
   const [continuous, setContinuous] = useState(false);
   const [read, setRead] = useState(false);
+  const [rawDraft, setRawDraft] = useState("");
+  const [beforeDictation, setBeforeDictation] = useState("");
+  const recorded = useRef<Int16Array | null>(null);
   const current = useRef(options);
   current.current = options;
   const loop = useRef(false);
@@ -63,6 +69,9 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
   }
   useEffect(() => {
     active.current = true;
+    recorded.current = null;
+    setRawDraft("");
+    setBeforeDictation("");
     let disposed = false;
     setSupport({ asr: false, tts: false });
     setRead(false);
@@ -123,6 +132,36 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
     }
   }
 
+  // Keep only the last unsent segment in memory. Listening cancels automatic send.
+  async function checkRecording() {
+    const samples = recorded.current;
+    if (!samples) return;
+    stop();
+    const signal = begin();
+    try {
+      const context = new AudioContext();
+      signal.addEventListener("abort", () => { void context.close(); }, {once: true});
+      const buffer = context.createBuffer(1, samples.length, 16000);
+      const channel = buffer.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) channel[i] = samples[i] / 32768;
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.onended = () => {
+        if (signal.aborted) return;
+        stop("已暂停自动发送，请确认后手动发送");
+        if (dictationTerms.some(([heard]) => current.current?.question.includes(heard))) setPhase("checking");
+      };
+      await context.resume();
+      if (signal.aborted) return;
+      setPhase("playing");
+      setNotice("正在回听本段录音");
+      source.start();
+    } catch {
+      if (!signal.aborted) stop("回听不可用，请核对转写或重新录音");
+    }
+  }
+
   async function recognize(pcm: Int16Array<ArrayBuffer>, signal: AbortSignal) {
     setPhase("decoding");
     setNotice("正在转写…");
@@ -133,7 +172,12 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
       if (signal.aborted || !current.current) return;
       clearTimeout(timer);
       if (!text?.trim()) return stop("没听清，请重说");
-      const draft = current.current.question + text.trim();
+      const before = current.current.question;
+      const separator = before && !/[，。？！、,;；?!.\s]$/.test(before) && !/^[，。？！、,;；?!.]/.test(text.trim()) ? "，" : "";
+      const draft = before + separator + text.trim();
+      recorded.current = pcm;
+      setBeforeDictation(before);
+      setRawDraft(draft);
       current.current.edit(draft);
       // Do not suggest a dose, a change of medication status or a polarity reversal.
       if (/时好客|廷用|还在不用|可血队|咳瘀/.test(draft)) {
@@ -246,8 +290,16 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
     {support.tts && !sealed && !continuous && !capturing && <label className="small"><input type="checkbox" checked={read}
       onChange={e => toggleRead(e.target.checked)} /> 朗读回答</label>}
     {(phase !== "idle" || continuous) && <button className="btn btn-sm" type="button" onClick={endConversation}>
-      {continuous ? "结束对话" : capturing ? "取消录音" : "停止播放"}</button>}
+      {continuous ? "结束对话" : capturing ? "取消录音" : phase === "checking" ? "结束校对" : "停止播放"}</button>}
     <span role="status" className="small muted">{notice}</span>
+    {!sealed && options && rawDraft && options.question && !capturing && <>
+      {recorded.current && phase !== "playing" && <button type="button" className="btn btn-link btn-sm" disabled={options.busy}
+        onClick={() => void checkRecording()}>回听本段录音</button>}
+      {rawDraft !== options.question && <button type="button" className="btn btn-link btn-sm" disabled={options.busy}
+        onClick={() => { stop("已恢复转写原文，请校对后发送"); options.edit(rawDraft); }}>恢复转写原文</button>}
+      {options.question === rawDraft && <button type="button" className="btn btn-link btn-sm" disabled={options.busy}
+        onClick={() => { stop("已撤销本段录音"); recorded.current = null; options.edit(beforeDictation); setRawDraft(""); }}>撤销本段转写</button>}
+    </>}
     {suggestion && options && <button type="button" className="btn btn-link btn-sm"
       disabled={options.busy} onClick={() => {
         const corrected = options.question.replace(suggestion[0], suggestion[1]);
@@ -263,6 +315,9 @@ export function useVoice(sessionId: string, sealed: boolean, options?: Options) 
   </div>;
   return { controls, capturing, stop, play,
     beforeSend: () => {
+      recorded.current = null;
+      setRawDraft("");
+      setBeforeDictation("");
       if (loop.current) { operation.current?.abort(); setPhase("idle"); setNotice("等待患者回答"); }
       else stop();
     },

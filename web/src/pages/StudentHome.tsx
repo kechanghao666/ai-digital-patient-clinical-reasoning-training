@@ -53,8 +53,41 @@ export function StudentHome() {
         <div className="study-tip"><Icon name="score"/><p><strong>训练建议</strong><span>先完整采集病史，再选择检查；每一条诊断与处置都应能回到事件证据。</span></p></div>
       </Panel>
     </div>
+    {sealed.length > 0 && <LearningProgress/>}
     <Panel title="最近训练" flush actions={<button className="btn btn-link" onClick={() => navigate("/trainings")}>查看全部 <Icon name="arrow" size={14}/></button>}>
       {data.sessions.length === 0 ? <div className="empty">还没有训练记录。</div> : <div className="table-wrap"><table className="table compact-list"><thead><tr><th>病例</th><th>科室</th><th>模拟时间</th><th>状态</th><th/></tr></thead><tbody>{data.sessions.slice(0, 5).map((s) => <tr key={s.session_id}><td className="list-heading"><strong>{s.case.public_id}</strong><div className="faint">{s.case.title}</div></td><td data-label="科室">{s.case.specialty}</td><td data-label="模拟时间">{s.sim_time_minutes} 分钟</td><td className="list-state"><span className={`status ${s.sealed ? "ok" : "info"}`}>{s.sealed ? "已完成" : "进行中"}</span></td><td className="list-actions"><button className="btn" onClick={() => navigate(`/training/${s.session_id}${s.sealed ? "/review" : ""}`)}>{s.sealed ? "查看复盘" : "继续训练"}</button></td></tr>)}</tbody></table></div>}
     </Panel>
   </div>;
+}
+
+interface Progress {
+  count: number; reviewed: number;
+  stages: { stage: string; overall: number; recent: number; previous: number | null;
+    count: number; window: number; review_id: string | null }[];
+}
+
+function LearningProgress() {
+  const {data, error, reload} = useLoad(() => get<Progress>("/api/learning-progress"), []);
+  if (error) return <button className="btn" onClick={reload}>重新加载能力趋势</button>;
+  if (!data?.stages?.length) return null;
+  const focus = data.stages.find(s => s.review_id);
+  return <Panel title="练习能力趋势" actions={focus && <button className="btn btn-link"
+    onClick={() => navigate(`/training/${focus.review_id}/review`)}>优先复盘：{focus.stage}</button>}>
+    <p className="muted small">已封存练习 {data.count} 次，其中 {data.reviewed} 次采用最新教师裁定。按每次环节得分率取平均，考核不计入。不同病例难度可能不同。</p>
+    <div className="table-wrap"><table className="table compact-list">
+      <thead><tr><th>环节</th><th>累计均值</th><th>最近表现</th><th>与前一组相比</th><th>失分回看</th></tr></thead>
+      <tbody>{data.stages.map(s => {
+        const change = s.previous == null ? null : Math.round(100 * (s.recent - s.previous));
+        return <tr key={s.stage}>
+          <td className="list-heading">{s.stage}</td>
+          <td data-label="累计均值">{pct(s.overall)}（{s.count} 次）</td>
+          <td data-label="最近表现">{pct(s.recent)}（{s.window} 次）</td>
+          <td data-label="与前一组相比">{change == null ? "再练一次可对比" : change === 0 ? "持平" :
+            (change > 0 ? "提高 " : "降低 ") + Math.abs(change) + " 个百分点"}</td>
+          <td className="list-actions">{s.review_id ? <button className="btn btn-sm"
+            onClick={() => navigate(`/training/${s.review_id}/review`)}>复盘{s.stage}</button> : "近期满分"}</td>
+        </tr>;
+      })}</tbody>
+    </table></div>
+  </Panel>;
 }

@@ -3,7 +3,8 @@
 export interface CaseSummary {
   public_id: string; version: number; title: string; specialty: string;
   department_code: string | null; subspecialty_code: string | null;
-  chief_complaint: string; review_status: string; advanced?: boolean; workload?: string; skills?: string[]; department_terms?: string[];
+  chief_complaint: string; review_status: string; advanced?: boolean; challenge?: boolean; workload?: string; skills?: string[]; department_terms?: string[];
+  variants?: Record<string, { version: number; chief_complaint: string }>;
   patient?: { age: number | null; sex: string | null };
 }
 export interface SessionSummary {
@@ -32,6 +33,9 @@ export interface AssessmentConditions {
 
 // 教师复核页的“开训选定 vs 本次实际生效”配置摘要。
 // 选定值只是服务器记录的模式/角色名，不是供应商型号；实际值按事件与回执逐条列出。
+interface ModelReceipt {
+  model: string; effort: string; elapsed_ms: number; total_tokens?: number; priority_stage?: string;
+}
 export interface EffectiveConfig {
   selected: {
     recorded: boolean;
@@ -40,12 +44,12 @@ export interface EffectiveConfig {
   };
   patient: {
     request_count: number;
-    requests: { seq: number; event_id: string; source: string; real_platform: boolean | null; tool_calls: string[] }[];
+    requests: { seq: number; event_id: string; receipt?: ModelReceipt; source: string; real_platform: boolean | null; tool_calls: string[] }[];
     sources: string[];
     notice: string;
   };
   feedback: {
-    generated: boolean; source: string; real_platform: boolean | null; tool_calls: string[]; notice: string;
+    generated: boolean; receipt?: ModelReceipt; source: string; real_platform: boolean | null; tool_calls: string[]; notice: string;
   };
 }
 export interface Appeal {
@@ -102,6 +106,7 @@ export interface Coverage {
   hint_denied?: boolean;
 }
 export interface SessionDetail {
+  patient_mode?: "spark" | "nexent" | "simulator" | "incomplete";
   reasoning_efforts?: string[];
   instant_reports?: boolean;
   state: TrainingState; case: CaseSummary; history_coverage: Coverage;

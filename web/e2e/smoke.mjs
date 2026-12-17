@@ -401,6 +401,14 @@ try {
   await page.getByRole("button", { name: "评分复核" }).first().click();
   await page.locator(".decision-form").first().waitFor();
   if (!RECORD) {
+    const coach = page.locator(".coach");
+    if (await coach.count()) {
+      await coach.locator("summary").click();
+      const target = coach.getByRole("button").first();
+      await target.click();
+      await step("重点复核直达原评分项", await target.getAttribute("aria-pressed") === "true");
+      await coach.locator("summary").click();
+    }
     await page.getByText("处置路径复核", { exact: true }).waitFor();
     await page.getByRole("link", { name: /^查看依据：/ }).waitFor();
     const action = page.getByRole("button", { name: /^#[0-9]+ · [0-9]+ 分 · / }).last();
@@ -440,9 +448,21 @@ try {
   await page.getByText("症状与体征").first().waitFor();
   await shot("13-teacher-cases");
   await step("病例管理可打开病例");
+  if (!RECORD) {
+    await page.locator(".coach summary").click();
+    const outline = page.getByLabel("教师备课提纲（随草稿更新）");
+    await step("备课提纲覆盖目标与讲评", /教学目标：.+/s.test(await outline.inputValue()) && (await outline.inputValue()).includes("讲评："));
+    await page.getByLabel("主诉", {exact:true}).fill("新的模拟主诉");
+    await step("备课助手随主诉同步更新", (await outline.inputValue()).includes("新的模拟主诉"));
+  }
   await logout();
   await login(STUDENT, NEW_PW);
   await page.getByRole("heading",{name:"我的任务"}).waitFor();
+  if (!RECORD && process.env.EXAM_DEMO !== "1") {
+    await page.goto(BASE + "/#/home");
+    await page.getByText(/其中 1 次采用最新教师裁定/).waitFor();
+    await step("学生趋势读取最新裁定", await panel("练习能力趋势").locator("tbody tr").count() === 5);
+  }
   await page.getByRole("link",{name:"训练记录"}).first().click();
   await page.locator("tr",{hasText:"教师已发布"}).getByRole("button",{name:"复盘"}).click();
   await page.getByText("教师已发布反馈",{exact:true}).first().waitFor();

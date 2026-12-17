@@ -97,7 +97,7 @@ export function Header({ identity, onLogout, route }: { identity?: Identity | nu
     return () => window.removeEventListener("review:saved", refresh);
   }, []);
   const [noticeCount, setNoticeCount] = useState(0);
-  useEffect(() => { get<{ patient_adapter: string }>("/health").then((h) => setMode(h.patient_adapter)).catch(() => setMode(null)); }, []);
+  useEffect(() => { get<{ patient_adapter: string; role_configuration?: Record<string,string> }>("/health").then((h) => setMode(Object.values(h.role_configuration || {}).includes("incomplete") ? "incomplete" : h.patient_adapter)).catch(() => setMode(null)); }, []);
   const name = identity ? identity.user.display_name || identity.user.username : "";
   const teacher = identity?.user.role === "teacher";
   useEffect(() => {
@@ -137,7 +137,7 @@ export function Header({ identity, onLogout, route }: { identity?: Identity | nu
         <button aria-label="提交病例搜索" disabled={!query.trim()} title="搜索病例">↵</button>
       </form>}
       <div className="header-spacer"/>
-      <span className={`engine ${mode ? "online" : "offline"}`}><i/>{mode === "nexent" ? "Nexent 智能体" : mode === "simulator" ? "本地规则引擎" : "服务未连接"}</span>
+      <span className={`engine ${mode ? "online" : "offline"}`}><i/>{mode === "incomplete" ? "模型配置不全" : mode === "spark" ? "星火直连" : mode === "nexent" ? "Nexent 智能体" : mode === "simulator" ? "本地规则引擎" : "服务未连接"}</span>
       {identity ? <div className="user">
         <button className="header-icon" aria-label="待办通知" title={noticeCount ? `${noticeCount} 项待办` : "暂无待办"} onClick={() => navigate(teacher ? identity.mode === "local" ? "/teacher/todo" : "/teacher/dashboard" : "/tasks")}><Icon name="bell"/>{noticeCount > 0 && <i className="notify-dot"/>}</button>
         {identity.mode === "local" && <button className="header-icon" aria-label="账号设置" onClick={() => navigate("/account")}><Icon name="settings"/></button>}

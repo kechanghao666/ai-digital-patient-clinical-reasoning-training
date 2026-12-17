@@ -27,7 +27,8 @@ export function Library() {
 
   // 筛选后的病例列表
   const rows = useMemo(() => (data || [])
-    .filter(c => (!level || c.workload === level || (level === '进阶' && c.advanced)) && (!skill || c.skills?.includes(skill)))
+    .map(c => c.variants?.[level] ? { ...c, ...c.variants[level] } : c)
+    .filter(c => (!level || (level === '深度情境' && c.challenge) || c.workload === level || (level === '进阶' && c.advanced)) && (!skill || c.skills?.includes(skill)))
     .filter((c) => !department || (!c.subspecialty_code && c.department_code === department) ||
       (c.subspecialty_code && deptCatalog?.departments.find(d => d.code === department)?.subspecialties.some(s => s.code === c.subspecialty_code)))
     .filter((c) => !subspecialty || c.subspecialty_code === subspecialty)
@@ -35,8 +36,8 @@ export function Library() {
     .sort((a, b) => a.public_id.localeCompare(b.public_id)), [data, query, department, subspecialty, deptCatalog, level, skill]);
 
   if (!data) return <Loading error={error} onRetry={reload} />;
-  const start = (c: CaseSummary, advanced = false) => run(c.public_id, async () => {
-    const created = await request<{ session_id: string }>("POST", `/api/sessions?case_id=${enc(c.public_id)}${advanced ? '&advanced=true' : ''}`);
+  const start = (c: CaseSummary, advanced = false, challenge = false) => run(c.public_id, async () => {
+    const created = await request<{ session_id: string }>("POST", `/api/sessions?case_id=${enc(c.public_id)}${challenge ? '&challenge=true' : advanced ? '&advanced=true' : ''}`);
     navigate(`/training/${created.session_id}`);
   });
   return (
@@ -55,7 +56,7 @@ export function Library() {
             </select>
           )}
           <select aria-label="训练难度" className="select" value={level} onChange={e=>setLevel(e.target.value)}>
-            <option value="">全部难度（按训练任务量）</option>{[...new Set(data.flatMap(c=>c.advanced ? [c.workload, '进阶'] : [c.workload]))].filter(Boolean).map(v=><option key={v}>{v}</option>)}
+            <option value="">全部难度（按训练任务量）</option>{data.some(c => c.challenge) && <option>深度情境</option>}{[...new Set(data.flatMap(c=>c.advanced ? [c.workload, '进阶'] : [c.workload]))].filter(Boolean).map(v=><option key={v}>{v}</option>)}
           </select>
           <select aria-label="学习目标" className="select" value={skill} onChange={e=>setSkill(e.target.value)}>
             <option value="">全部学习目标</option>{[...new Set(data.flatMap(c=>c.skills || []))].map(v=><option key={v}>{v}</option>)}
@@ -70,14 +71,14 @@ export function Library() {
           <thead><tr><th>编号</th><th>主诉</th><th>患者</th><th>专科</th><th>病例</th><th>审核</th><th>操作</th></tr></thead>
           <tbody>{rows.map((c) => (
             <tr key={c.public_id}>
-              <td className="mono" data-label="编号">{c.public_id}<span className="faint"> v{c.version}</span></td>
+              <td className="mono" data-label="编号">{c.public_id}{(level || !c.variants) && <span className="faint"> v{c.version}</span>}</td>
               <td data-label="主诉" style={{ fontWeight: 600 }}>{c.chief_complaint}</td>
               <td data-label="患者">{patientLine(c)}</td>
               <td data-label="专科">{c.specialty}</td>
               <td data-label="病例" className="muted">{c.advanced ? c.title.replace(/ · 基础$/, "") : c.title} <small>{c.advanced ? "合成练习" : c.workload}</small></td>
               <td data-label="审核">{c.review_status === "published" ? <span className="status ok">已审核</span> : <span className="status warn">教学草稿</span>}</td>
-              <td className="num"><div className="library-actions">{c.advanced && level !== "基础" && <button className="btn" disabled={busy !== null} onClick={() => start(c, true)}>进阶练习</button>}
-                {(!c.advanced || level !== "进阶") && <button className="btn btn-primary" disabled={busy !== null} onClick={() => start(c)}>{busy === c.public_id ? "创建中…" : "开始训练"}</button>}</div></td>
+              <td className="num"><div className="library-actions">{c.challenge && (!level || level === "深度情境") && <button className="btn" disabled={busy !== null} onClick={() => start(c, false, true)}>深度情境</button>}{c.advanced && (!level || level === "进阶") && <button className="btn" disabled={busy !== null} onClick={() => start(c, true)}>进阶练习</button>}
+                {level !== "深度情境" && (!c.advanced || level !== "进阶") && <button className="btn btn-primary" disabled={busy !== null} onClick={() => start(c)}>{busy === c.public_id ? "创建中…" : "开始训练"}</button>}</div></td>
             </tr>))}</tbody>
         </table></div>
         {rows.length === 0 && <div className="empty" role="status">

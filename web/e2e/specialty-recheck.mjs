@@ -4,14 +4,15 @@ import { chromium } from "playwright-core";
 
 const base = new URL(process.env.BASE).origin;
 assert.equal(new URL(base).hostname, "127.0.0.1");
-assert.equal((await (await fetch(base + "/health")).json()).patient_adapter, "simulator");
+const direct = process.env.TEST_SPARK === "1";
+assert.equal((await (await fetch(base + "/health")).json()).patient_adapter, direct ? "spark" : "simulator");
 assert.equal((await (await fetch(base + "/api/auth/config")).json()).mode, "demo");
 const browser = await chromium.launch(process.env.CHROME ?
   { executablePath: process.env.CHROME } : { channel: "msedge" });
 try {
-  for (const width of [1366, 768, 390, 320]) {
+  for (const width of direct ? [1366] : [1366, 768, 390, 320]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    page.setDefaultTimeout(8000);
+    page.setDefaultTimeout(direct ? 65000 : 8000);
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(base);
@@ -22,10 +23,16 @@ try {
     const row = page.locator("tbody tr").filter({hasText:"SIM-0405"});
     await row.waitFor();
     assert.ok(await row.evaluate(el => el.closest(".table-wrap").scrollWidth <= el.closest(".table-wrap").clientWidth));
+    const challenge = width === 320 || width === 1366;
+    if (challenge) {
+      await page.getByLabel("训练难度").selectOption({ label: "深度情境" });
+      assert.equal(await page.getByRole("button", {name:"深度情境", exact:true}).count(), 6);
+      await row.getByText("v6", {exact:true}).waitFor();
+    }
     const creation = page.waitForResponse(r => r.request().method() === "POST" && r.url().includes("case_id=SIM-0405"));
-    await row.getByRole("button", {name:width === 390 ? "进阶练习" : "开始训练"}).click();
+    await row.getByRole("button", {name:challenge ? "深度情境" : width === 390 ? "进阶练习" : "开始训练"}).click();
     const created = await (await creation).json();
-    assert.equal(created.case.version, width === 390 ? 4 : 5);
+    assert.equal(created.case.version, challenge ? 6 : width === 390 ? 4 : 5);
     const id = created.session_id;
     const click = text => page.getByText(text, { exact: true }).click();
     const report = value => page.locator("table[aria-label='血氧饱和度模拟报告']")
@@ -51,7 +58,14 @@ try {
     await page.locator("#patient-question").fill("哪里不舒服");
     await page.locator("#patient-question").press("Enter");
     assert.ok((await ask).ok());
-    const cue = await page.locator(".turn .patient-cue").innerText();
+    if (direct) {
+      await page.getByText("星火直连选取事实", { exact: true }).waitFor();
+      await page.locator("#patient-question").fill("具体是什么运动，喘不喘？");
+      await page.locator("#patient-question").press("Enter");
+      await page.locator(".turn.patient .text").filter({ hasText: "羽毛球" }).waitFor();
+      assert.equal(await page.getByText("星火直连选取事实", {exact:true}).count(), 2);
+    }
+    const cue = await page.locator(".turn .patient-cue").first().innerText();
     assert.ok(cue.trim());
     await page.locator("#exam-search").fill("血氧饱和度");
     await click("开单");
@@ -60,12 +74,12 @@ try {
     await click("推进时间");
     await click("病情变化后复查血氧饱和度");
     await report("88%");
-    await treat(/^紧急评估呼吸循环/);
+    await treat(challenge ? /^启动急诊联合处置/ : /^紧急评估呼吸循环/);
     await click("病情变化后复查血氧饱和度");
     await report("94%");
     await treat(/^补救后床旁/);
     await page.reload();
-    assert.equal(await page.locator(".turn .patient-cue").innerText(), cue);
+    assert.equal(await page.locator(".turn .patient-cue").first().innerText(), cue);
     for (const value of ["98%", "88%", "94%"]) await report(value);
     assert.equal(await page.getByText("病情变化后复查血氧饱和度").count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -74,6 +88,15 @@ try {
     await click("提交并评分");
     await page.getByText("问诊沟通回顾").waitFor();
     await page.getByText(/相关事件：.*1/).first().waitFor();
+    if (direct) {
+      const response = page.waitForResponse(r => r.url().endsWith("/feedback") && r.request().method() === "POST");
+      await click("生成反馈");
+      const draft = await (await response).json();
+      assert.equal(draft.source, "spark");
+      assert.deepEqual(draft.items, []);
+      await page.getByText("模型反馈已生成，教师复核后可见。").waitFor();
+      assert.ok(await page.getByRole("button", {name:"等待教师复核"}).isDisabled());
+    }
     assert.deepEqual(errors, []);
     console.log(width, "SIM-0405: 98% → 88% → 94%, reload OK");
     await page.close();

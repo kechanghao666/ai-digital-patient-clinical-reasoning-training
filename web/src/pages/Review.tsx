@@ -69,8 +69,9 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
   const feedback = generated || loaded.feedback;
   const appeals = appealsData?.appeals || [];
   const pendingAppeal = appeals.some((a) => a.status === "pending");
+  const pendingModel = feedback?.source === "nexent" || feedback?.source === "spark";
   const feedbackKey = feedback
-    ? (feedback.source === "nexent" ? "pending_teacher_review"
+    ? (pendingModel ? "pending_teacher_review"
       : feedback.source === "teacher_review" ? "teacher_reviewed" : "local_rules")
     : "none";
   const [feedbackLabel, feedbackTone] = FEEDBACK_STATUS[feedbackKey] || FEEDBACK_STATUS.none;
@@ -255,12 +256,12 @@ export function Review({ data, identity }: { data: SessionDetail; identity: Iden
       })()}
       <Panel title="分环节反馈" actions={<>
         <button className="btn" disabled={busy !== null} onClick={() => { setGenerated(null); reload(); }}>刷新</button>
-        <button className="btn btn-primary" disabled={busy !== null || (!!feedback && feedback.source !== "nexent")}
+        <button className="btn btn-primary" disabled={busy !== null || !!feedback}
           onClick={() => run("fb", async () => setGenerated(await mutate<Feedback>(`${sid}:feedback`, "POST", `${base}/feedback`, {})), "反馈已生成")}>
-          {busy === "fb" ? "生成中…" : "生成反馈"}</button></>}>
+          {busy === "fb" ? "生成中…" : pendingModel ? "等待教师复核" : feedback ? "已生成反馈" : "生成反馈"}</button></>}>
         {!feedback && <p className="small muted">尚未生成。</p>}
-        {feedback?.source === "nexent" && <Msg tone="warn">模型反馈已生成，教师复核后可见。</Msg>}
-        {feedback && feedback.source !== "nexent" && <FeedbackView feedback={feedback} />}
+        {pendingModel && <Msg tone="warn">模型反馈已生成，教师复核后可见。</Msg>}
+        {feedback && !pendingModel && <FeedbackView feedback={feedback} />}
       </Panel>
       <Panel title="操作回放"><Replay data={data} /></Panel>
     </div>

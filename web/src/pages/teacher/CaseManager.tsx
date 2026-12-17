@@ -471,6 +471,7 @@ export function CaseManager({ selected }: { selected?: string }) {
               {current && <button className="btn " onClick={() => loadEditor(newDraft(draft, true), null)}>复制为新草稿</button>}
               <button className="btn " onClick={download}>下载 JSON</button></>}>
               <div className="stack">
+                <CaseCoach compose={compose}/>
                 {draft.source_case_id && <Msg tone="info">来源病例：{draft.source_case_id} v{draft.source_version}。保存后该来源不可更改。</Msg>}
                 <div className="form-grid">
                   <label className="field"><span>病例编号</span><input className="input mono" value={draft.case_id || ""} onChange={(e) => set("case_id", e.target.value)} />
@@ -673,4 +674,39 @@ export function CaseManager({ selected }: { selected?: string }) {
       </div>
     </div>
   );
+}
+
+function CaseCoach({ compose }: { compose: () => CaseJson }) {
+  let data: CaseJson;
+  try { data = compose(); } catch { return <Msg tone="warn">修正高级配置后可继续生成备课提纲。</Msg>; }
+  const issues: string[] = [];
+  const rows = (key: string): CaseJson[] => Array.isArray(data[key]) ? data[key].filter(Boolean) : [];
+  const questions = rows("facts").filter(f => f.patient_known !== false && f.current !== false);
+  const exams = rows("exams").filter(e => e.configured !== false);
+  const stages = ["病史采集", "检查选择", "鉴别诊断", "诊断", "治疗"];
+  const missing = stages.filter(stage => !rows("rubric").some(i => i.stage === stage && i.weight > 0));
+  if (!data.chief_complaint?.trim()) issues.push("补充患者开场主诉");
+  if (data.hidden_diagnosis && [data.title, data.chief_complaint].some(t => String(t).includes(data.hidden_diagnosis)))
+    issues.push("标题或主诉含参考诊断，检查是否提前揭示答案");
+  if (!data.learning_goals.length) issues.push("写明希望学生完成的具体操作");
+  if (!questions.length) issues.push("增加患者能回答的病史");
+  for (const f of questions) if (!f.disclosure_triggers?.length || !f.content?.trim?.())
+    issues.push((f.field || f.fact_id || "病史") + "：补充触发词与患者原话");
+  if (!exams.length) issues.push("设置可回报的检查");
+  for (const e of exams) if (!e.result?.trim?.()) issues.push((e.standard_name || "检查") + "：补充结果");
+  if (!rows("treatments").length) issues.push("设置可执行的处置选项");
+  if (missing.length) issues.push("补充评分依据：" + missing.join("、"));
+  const outline = [
+    "开场：" + (data.chief_complaint || "请补充主诉"),
+    ...data.learning_goals.map((goal: string) => "教学目标：" + goal),
+    ...questions.slice(0, 4).map(f => "追问：" + (f.field || "病史") + "；核对：" + (f.content || "待补充")),
+    ...exams.slice(0, 3).map(e => "读报告：" + e.standard_name + "；讨论其对鉴别诊断的影响"),
+    "讲评：请学生说明处置依据、替代方案及复评时间。"
+  ].join("\n");
+  return <details className="coach">
+    <summary>备课助手 · {issues.length ? issues.length + " 处建议" : "查看提纲"}</summary>
+    {issues.length > 0 && <ul>{issues.map((text, i) => <li key={i}>{text}</li>)}</ul>}
+    <label className="field"><span>教师备课提纲（随草稿更新）</span>
+      <textarea className="textarea" rows={6} readOnly value={outline} onFocus={e => e.target.select()}/></label>
+  </details>;
 }

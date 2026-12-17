@@ -277,6 +277,13 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
   const active = useMemo(() => new Set(state.orders.filter((o) => o.state === "pending" || o.state === "ready").map((o) => o.catalog_id || "")), [state.orders]);
   const instant = data.instant_reports ?? !data.history_coverage?.hint_denied;
   const orderExam = useCallback((e: CatalogExam) => act("order", "order_exam", { exam_id: e.exam_id, ...(instant ? {instant: true} : {}) }, `${instant ? "已回报" : "已开单"}：${e.name}`), [act, instant]);
+  const [slowTurn, setSlowTurn] = useState(false);
+  useEffect(() => {
+    setSlowTurn(false);
+    if (busy !== "ask") return;
+    const timer = window.setTimeout(() => setSlowTurn(true), 5000);
+    return () => clearTimeout(timer);
+  }, [busy]);
   const [latency, setLatency] = useState<number | null>(null);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -353,6 +360,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
     <div className="work">
       <section className="panel dialog" aria-label="问诊记录">
         <div className="panel-head"><h3>问诊</h3>
+          {data.patient_mode && <span className="small" role="status">{data.patient_mode === "spark" ? "星火直连 · 逐条显示来源" : data.patient_mode === "nexent" ? "Nexent 模式 · 逐条显示来源" : data.patient_mode === "incomplete" ? "模型配置不全，请联系教师" : "本地模拟 · 未调用模型"}</span>}
           <div className="row">
             {readingHistory && <button className="btn btn-link" onClick={() => { scrollLatest(); log.current?.focus({ preventScroll: true }); }}>回到最新</button>}
             <span className="faint num" title={latency !== null ? `应答 ${(latency / 1000).toFixed(1)} 秒` : undefined}>已问 {state.events.filter((e) => e.action === "ask").length} 次</span>
@@ -366,7 +374,7 @@ function Intake({ data, sealed, busy, run, reload, act, sessionId, isActive, onS
           onScroll={({ currentTarget: el }) => setReadingHistory(el.scrollHeight - el.clientHeight - el.scrollTop > 32)}>
           {state.events.length === 0 && <div className="empty">尚无记录。{!coverage.hint_denied && "从患者的主诉问起。"}</div>}
           {state.events.map((e) => <Line key={e.event_id} event={e} replay={voice.replay(e)} examName={examNames.get(e.event_id)} />)}
-          {busy === "ask" && latency === null && <div className="turn patient"><span className="who">患者</span><span className="text faint">正在回答…</span></div>}
+          {busy === "ask" && latency === null && <div className="turn patient"><span className="who">患者</span><span className="text faint">{slowTurn ? "回答比平时慢，提问已保留，无需重复发送。" : "正在回答…"}</span></div>}
         </div>
         {askError && <Msg tone="warn">{askError.unconfirmed
           ? "未收到本次提问的结果。输入已保留，请先原样重试以确认记录。"

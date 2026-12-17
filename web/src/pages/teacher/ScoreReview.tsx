@@ -32,6 +32,26 @@ interface Record_ {
 }
 interface Decision { item_id: string; score: number; reason: string; evidence_event_ids: string[]; }
 
+function ModelActivity({config}: {config: EffectiveConfig}) {
+  const {patient, feedback} = config;
+  function label(row: EffectiveConfig["feedback"] | EffectiveConfig["patient"]["requests"][number]) {
+    const receipt = row.receipt;
+    if (receipt) return "星火直连 · " + receipt.model + " · " + (receipt.effort === "none" ? "关闭推理" : receipt.effort)
+      + " · " + receipt.elapsed_ms + " 毫秒" + (receipt.total_tokens == null ? "" : " · " + receipt.total_tokens + " tokens");
+    if (row.source === "local_no_candidates") return "本地应答，未调用模型";
+    if (row.source === "simulator" || row.source === "local_rules") return "本地模拟";
+    if (row.source === "nexent" && row.real_platform) return "Nexent 平台回执";
+    return "缺少可核对的回执";
+  }
+  return <details className="fold"><summary>问诊与反馈来源（问诊 {patient.request_count} 轮）</summary>
+    <div className="stack">
+      {patient.requests.map(r => <p key={r.event_id}>第 {r.seq} 条事件：{label(r)}</p>)}
+      <p>教学反馈：{feedback.generated ? label(feedback) : "尚未生成"}</p>
+      {feedback.receipt?.priority_stage && <p>模型建议优先讲评：{feedback.receipt.priority_stage}。各项分值来自封存成绩。</p>}
+    </div>
+  </details>;
+}
+
 export const digestLabel = (e: Digest) => {
   const results = e.exam_results as { name: string }[] | undefined;
   if (e.treatment_id) return `#${e.seq}　${e.sim_time}分　${e.executed ? "执行" : "计划"}：${e.treatment_name || "临床处置"}${e.rationale ? "：" + e.rationale : ""}`;
@@ -153,6 +173,13 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
   });
 
   const pending = record?.appeals.find(a => a.status === "pending");
+  const queue = (record?.original_score.items || []).flatMap(item => {
+    const disputed = pending?.item_ids.includes(item.item_id);
+    const missing = item.score > 0 && !item.evidence_event_ids.some(id => events.some(e => e.id === id));
+    const partial = item.score > 0 && item.score < item.max_score;
+    const rank = disputed ? 0 : missing ? 1 : partial ? 2 : item.score < item.max_score ? 3 : -1;
+    return rank < 0 ? [] : [{ item, rank, label: ["学生异议", "得分缺少可定位证据", "部分得分", "未得分"][rank] }];
+  }).sort((a,b) => a.rank - b.rank);
   const back = () => navigate(reviewReturn(params));
   const stash = () => {
     if (!record) return;
@@ -168,6 +195,10 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
   const appeals = record?.appeals.filter(a => a.item_ids.includes(selectedItem)) || [];
   const disputed = pending?.item_ids.includes(selectedItem);
   const references = original?.evidence_event_ids || [];
+  const lastRoute = selectedItem === "assess" && record?.events.slice().reverse().find(e =>
+    references.includes(e.event_id) && typeof e.treatment_id === "string" && ["assess", "consult", "handoff"].includes(e.treatment_id)
+    && record.treatment_evidence[e.treatment_id]?.已执行);
+  const treatment = record?.treatment_evidence[lastRoute && typeof lastRoute.treatment_id === "string" ? lastRoute.treatment_id : selectedItem];
   const focusIds = references.length ? references : appeals.flatMap(a => a.evidence_event_ids);
   const evidence = record?.events.filter(e => focusIds.includes(e.event_id)) || [];
   const history = useRef<HTMLDetailsElement>(null);
@@ -196,6 +227,17 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
         <Fact icon="chart" label="原规则分" value={`${fmt(record.original_score.total_score)}/${fmt(record.original_score.max_score)}`}/>
         <Fact icon="todo" label="当前待办" value={pending ? "异议待处理" : record.current_revision ? "已裁定" : "待复核"} warn={!!pending}/>
       </section>
+      {queue.length > 0 && <details className="coach">
+        <summary>重点复核 · {queue.length} 项（按原始评分与待处理异议筛选）</summary>
+        {queue.map(({item, label}) => <button className="btn btn-sm" key={item.item_id}
+          aria-pressed={item.item_id === selectedItem} onClick={() => {
+            const ids = [...item.evidence_event_ids, ...(pending?.item_ids.includes(item.item_id) ? pending.evidence_event_ids : [])]
+              .filter(id => events.some(e => e.id === id));
+            if (ids.length) locateEvidence(item.item_id, ids, 0);
+            else { setLocated(null); setCollapsed(false); setSelectedItem(item.item_id); }
+          }}>{label} · {descriptions[item.item_id] || item.stage}（{fmt(item.score)}/{fmt(item.max_score)}）</button>)}
+        <p className="small">讲评建议：{queue.slice(0, 3).map(({item}) => item.stage + "：" + (item.improvement || item.reason)).join(" ")}</p>
+      </details>}
       <div className="adjudicate">
         <Panel className="stage-rail" title="五环节评分" actions={<Hint text="展开环节选择评分项。这里显示封存时的原规则分。"/>}>
           {STAGES.map((stage, index) => {
@@ -278,8 +320,8 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
       </div>
       {original && decision && <div className="stack">
             <details className="fold"><summary>引用证据 {decision.evidence_event_ids.length} 条</summary><div><Pick label="选择封存前事件" items={events} value={decision.evidence_event_ids} onChange={(v) => update(selectedIndex, { evidence_event_ids: v })}/></div></details>
-            {original.stage === "治疗" && record.treatment_evidence[original.item_id] && <div className="treatment-evidence"><strong>处置证据</strong><p>{record.treatment_evidence[original.item_id].已执行 ? `已执行「${record.treatment_evidence[original.item_id].处置}」` : `未见「${record.treatment_evidence[original.item_id].处置}」执行记录`}</p></div>}
-            {original.stage === "治疗" && record.events.filter(e=>e.rationale || e.treatment_id === "consult").map(e=><p key={e.event_id}>{digestLabel(e)}</p>)}
+            {original.stage === "治疗" && treatment && <div className="treatment-evidence"><strong>处置证据</strong><p>{treatment.已执行 ? `已执行「${treatment.处置}」` : `未见「${treatment.处置}」执行记录`}</p></div>}
+            {original.stage === "治疗" && record.events.filter(e=>e.rationale || e.treatment_id === "consult" || e.treatment_id === "handoff").map(e=><p key={e.event_id}>{digestLabel(e)}</p>)}
             {original.stage === "治疗" && record.model_comments["治疗"] && <p className="faint">模型原评语：{record.model_comments["治疗"]}</p>}
       </div>}
           {pathway && <Panel title="处置路径复核" actions={<span className="tag">教学参考 · 不自动改分</span>}>
@@ -299,6 +341,7 @@ export function ScoreReview({ params }: { params: URLSearchParams }) {
       <div className="review-secondary">
         <Panel title="学生提交"><dl className="kv"><dt>诊断</dt><dd>{String((record.submissions.diagnosis as { diagnosis?: string } | null)?.diagnosis || "未提交")}</dd><dt>病历</dt><dd className="prewrap">{record.case_notes || "未填写"}</dd></dl></Panel>
         <div className="stack">
+          {record.effective_config && <ModelActivity config={record.effective_config}/>}
           {record.assessment_conditions && <details className="fold"><summary>考核条件与实际模型配置（开训时冻结）</summary><div><JsonView value={{ assessment: record.assessment_conditions, effective: record.effective_config }}/></div></details>}
           <details ref={history} className="fold"><summary>历次裁定与原始数据（只读）</summary><div><JsonView value={{ reviews: record.reviews, submissions: record.submissions }}/></div></details>
         </div>
